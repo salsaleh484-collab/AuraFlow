@@ -47,12 +47,57 @@ window.AuraSpiritual = (() => {
     };
   };
 
+  // Algorithmic Hijri Fallback (Julian Day Number -> Tabular Islamic / Kuwaiti Calendar)
+  const algorithmicGregorianToHijri = (date) => {
+    const gy = date.getFullYear();
+    const gm = date.getMonth() + 1;
+    const gd = date.getDate();
+
+    const a = Math.floor((14 - gm) / 12);
+    const y = gy + 4800 - a;
+    const m = gm + 12 * a - 3;
+    const jd =
+      gd +
+      Math.floor((153 * m + 2) / 5) +
+      365 * y +
+      Math.floor(y / 4) -
+      Math.floor(y / 100) +
+      Math.floor(y / 400) -
+      32045;
+
+    let l = jd - 1948440 + 10632;
+    const n = Math.floor((l - 1) / 10631);
+    l = l - 10631 * n + 354;
+    const j =
+      Math.floor((10985 - l) / 5316) * Math.floor((50 * l) / 17719) +
+      Math.floor(l / 5670) * Math.floor((43 * l) / 15238);
+    l =
+      l -
+      Math.floor((30 - j) / 15) * Math.floor((17719 * j) / 50) -
+      Math.floor(j / 16) * Math.floor((15238 * j) / 43) +
+      29;
+
+    const month = Math.floor((24 * l) / 709);
+    const day = l - Math.floor((709 * month) / 24);
+    const year = 30 * n + j - 30;
+    const safeMonth = Math.max(1, Math.min(12, month));
+    const monthName = HIJRI_MONTHS[safeMonth] || '';
+
+    return {
+      day,
+      month: safeMonth,
+      year,
+      monthName,
+      formatted: `${day} ${monthName} ${year} هـ`,
+      short: `${day} ${monthName}`
+    };
+  };
+
   const extractHijriParts = (date) => {
     const locales = [
-      'ar-SA-u-ca-islamic-umalqura-nu-latn',
-      'ar-SA-u-ca-islamic-umalqura',
-      'ar-SA-u-ca-islamic-civil-nu-latn',
-      'ar-SA-u-ca-islamic'
+      'en-u-ca-islamic-umalqura',
+      'en-u-ca-islamic-civil',
+      'en-u-ca-islamic'
     ];
     for (const loc of locales) {
       try {
@@ -61,6 +106,10 @@ window.AuraSpiritual = (() => {
           month: 'numeric',
           year: 'numeric'
         });
+        const resolvedCal = fmt.resolvedOptions && fmt.resolvedOptions().calendar;
+        if (resolvedCal && !String(resolvedCal).includes('islamic')) {
+          continue;
+        }
         const parts = fmt.formatToParts(date);
         const dayPart = parts.find((p) => p.type === 'day');
         const monthPart = parts.find((p) => p.type === 'month');
@@ -69,7 +118,17 @@ window.AuraSpiritual = (() => {
           const day = parseInt(toAsciiDigits(dayPart.value), 10);
           const month = parseInt(toAsciiDigits(monthPart.value), 10);
           const year = parseInt(toAsciiDigits(yearPart.value), 10);
-          if (!Number.isNaN(day) && !Number.isNaN(month) && !Number.isNaN(year) && month >= 1 && month <= 12) {
+          if (
+            !Number.isNaN(day) &&
+            !Number.isNaN(month) &&
+            !Number.isNaN(year) &&
+            day >= 1 &&
+            day <= 30 &&
+            month >= 1 &&
+            month <= 12 &&
+            year >= 1300 &&
+            year <= 1600
+          ) {
             const monthName = HIJRI_MONTHS[month] || '';
             return {
               day,
@@ -85,14 +144,7 @@ window.AuraSpiritual = (() => {
         // try next locale
       }
     }
-    return {
-      day: 1,
-      month: 1,
-      year: 1448,
-      monthName: 'محرم',
-      formatted: '1 محرم 1448 هـ',
-      short: '1 محرم'
-    };
+    return algorithmicGregorianToHijri(date);
   };
 
   const getUmmAlQuraDateInfo = (date = new Date()) => {

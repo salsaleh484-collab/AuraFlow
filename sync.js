@@ -1,0 +1,268 @@
+/* ==========================================================================
+   AuraFlow — Cloud-Ready Storage & Cross-Device Sync Layer (Firebase-Ready)
+   Provides LocalStorage persistence + structured metadata (schemaVersion,
+   updatedAt, deviceId) + pluggable Firebase Firestore/RTDB adapter hooks.
+   ========================================================================== */
+
+window.AuraSync = (() => {
+  'use strict';
+
+  const STORAGE_KEY = 'auraflow_state_v2';
+  const META_KEY = 'auraflow_sync_meta_v2';
+  const CLOUD_CFG_KEY = 'auraflow_cloud_config_v1';
+  const SCHEMA_VERSION = 4;
+
+  const getOrCreateDeviceId = () => {
+    try {
+      const meta = JSON.parse(localStorage.getItem(META_KEY) || '{}');
+      if (meta.deviceId) return meta.deviceId;
+      const id = 'af-' + Math.random().toString(36).slice(2, 10) + '-' + Date.now().toString(36);
+      localStorage.setItem(META_KEY, JSON.stringify({ ...meta, deviceId: id }));
+      return id;
+    } catch {
+      return 'af-local-device';
+    }
+  };
+
+  const deviceId = getOrCreateDeviceId();
+  let cloudAdapter = null; // Plug Firebase Firestore/RTDB adapter here when enabled
+  let statusListeners = [];
+
+  const notifyStatus = (statusObj) => {
+    statusListeners.forEach((fn) => {
+      try { fn(statusObj); } catch {}
+    });
+  };
+
+  const getCloudConfig = () => {
+    try {
+      return JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || 'null');
+    } catch {
+      return null;
+    }
+  };
+
+  const saveCloudConfig = (cfg) => {
+    try {
+      if (!cfg) localStorage.removeItem(CLOUD_CFG_KEY);
+      else localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cfg));
+      notifyStatus(getStatus());
+    } catch {}
+  };
+
+  const getMeta = () => {
+    try {
+      return JSON.parse(localStorage.getItem(META_KEY) || '{}');
+    } catch {
+      return {};
+    }
+  };
+
+  const mergeWithBase = (parsed, defaultStateFactory) => {
+    const base = defaultStateFactory();
+    if (!parsed || typeof parsed !== 'object') return base;
+    const merged = { ...base, ...parsed };
+
+    ['finance', 'kitchen', 'health', 'fitness', 'wardrobe', 'coffeeTea', 'homeNature', 'spiritual'].forEach((k) => {
+      if (base[k] && parsed[k] && typeof parsed[k] === 'object') {
+        merged[k] = { ...base[k], ...parsed[k] };
+      }
+    });
+
+    if (!Array.isArray(merged.smartTasks)) {
+      merged.smartTasks = base.smartTasks || [];
+    }
+    if (!Array.isArray(merged.husbandDays)) {
+      merged.husbandDays = base.husbandDays || [5, 6];
+    }
+
+    // Migrate legacy waterCups -> waterMl if importing an older backup
+    if (parsed.kitchen && typeof parsed.kitchen.waterMl !== 'number' && typeof parsed.kitchen.waterCups === 'number') {
+      merged.kitchen.waterMl = parsed.kitchen.waterCups * 250;
+    }
+    if (merged.kitchen && !Array.isArray(merged.kitchen.waterPresets)) {
+      merged.kitchen.waterPresets = base.kitchen.waterPresets;
+    }
+
+    // Ensure Reverse Tamara array stays intact
+    if (merged.finance && !Array.isArray(merged.finance.reverseTamara)) {
+      merged.finance.reverseTamara = base.finance.reverseTamara;
+    }
+
+    // Ensure nested Picky Eater profile lists stay intact across older backups
+    if (base.kitchen && base.kitchen.pickyEater) {
+      const parsedPicky = (parsed.kitchen && parsed.kitchen.pickyEater) || {};
+      merged.kitchen.pickyEater = { ...base.kitchen.pickyEater, ...parsedPicky };
+      ['disliked', 'addicted', 'challenge', 'produceChallenge'].forEach((listKey) => {
+        if (!Array.isArray(merged.kitchen.pickyEater[listKey])) {
+          merged.kitchen.pickyEater[listKey] = base.kitchen.pickyEater[listKey];
+        }
+      });
+    }
+
+    if (merged.wardrobe && !Array.isArray(merged.wardrobe.shoppingRenewals)) {
+      merged.wardrobe.shoppingRenewals = (base.wardrobe && base.wardrobe.shoppingRenewals) || [];
+    }
+
+    // Ensure nested Sourdough, Dough, Protein & Pantry structures stay intact across older backups
+    if (base.kitchen && base.kitchen.sourdough) {
+      const parsedSd = (parsed.kitchen && parsed.kitchen.sourdough) || {};
+      merged.kitchen.sourdough = { ...base.kitchen.sourdough, ...parsedSd };
+      if (!merged.kitchen.sourdough.dough || typeof merged.kitchen.sourdough.dough !== 'object') {
+        merged.kitchen.sourdough.dough = base.kitchen.sourdough.dough;
+      } else {
+        merged.kitchen.sourdough.dough = {
+          ...base.kitchen.sourdough.dough,
+          ...merged.kitchen.sourdough.dough,
+          stageDurationsMin: {
+            ...base.kitchen.sourdough.dough.stageDurationsMin,
+            ...(merged.kitchen.sourdough.dough.stageDurationsMin || {})
+          }
+        };
+      }
+      if (!merged.kitchen.sourdough.proteinLogsByDay || typeof merged.kitchen.sourdough.proteinLogsByDay !== 'object') {
+        merged.kitchen.sourdough.proteinLogsByDay = {};
+      }
+      if (!Array.isArray(merged.kitchen.sourdough.recipes)) {
+        merged.kitchen.sourdough.recipes = base.kitchen.sourdough.recipes;
+      }
+    }
+
+    if (base.kitchen && base.kitchen.pantry) {
+      const parsedPantry = (parsed.kitchen && parsed.kitchen.pantry) || {};
+      merged.kitchen.pantry = { ...base.kitchen.pantry, ...parsedPantry };
+      if (!Array.isArray(merged.kitchen.pantry.categories) || !merged.kitchen.pantry.categories.length) {
+        merged.kitchen.pantry.categories = base.kitchen.pantry.categories;
+      }
+    }
+
+    // Ensure wardrobe arrays (including weekendBag) stay intact
+    if (base.wardrobe) {
+      if (!Array.isArray(merged.wardrobe.outfits)) merged.wardrobe.outfits = base.wardrobe.outfits;
+      if (!Array.isArray(merged.wardrobe.closetAudit)) merged.wardrobe.closetAudit = base.wardrobe.closetAudit;
+      if (!Array.isArray(merged.wardrobe.weekendBag)) merged.wardrobe.weekendBag = base.wardrobe.weekendBag;
+    }
+
+    // Ensure Coffee & Tea and Home Nature arrays stay intact
+    if (base.coffeeTea && !Array.isArray(merged.coffeeTea.recipes)) {
+      merged.coffeeTea.recipes = base.coffeeTea.recipes;
+    }
+    if (base.homeNature) {
+      if (!Array.isArray(merged.homeNature.plants)) merged.homeNature.plants = base.homeNature.plants;
+      if (!Array.isArray(merged.homeNature.fish)) merged.homeNature.fish = base.homeNature.fish;
+    }
+
+    if (!Array.isArray(merged.dailyMovedTasks)) merged.dailyMovedTasks = base.dailyMovedTasks;
+    if (!Array.isArray(merged.inspirations)) merged.inspirations = base.inspirations;
+    if (!Array.isArray(merged.spots)) merged.spots = base.spots;
+    return merged;
+  };
+
+  const loadLocal = (defaultStateFactory) => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultStateFactory();
+      const parsed = JSON.parse(raw);
+      return mergeWithBase(parsed, defaultStateFactory);
+    } catch {
+      return defaultStateFactory();
+    }
+  };
+
+  const saveLocal = (state) => {
+    const nowIso = new Date().toISOString();
+    const payload = {
+      ...state,
+      _sync: {
+        schemaVersion: SCHEMA_VERSION,
+        updatedAt: nowIso,
+        deviceId
+      }
+    };
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      const meta = getMeta();
+      localStorage.setItem(
+        META_KEY,
+        JSON.stringify({ ...meta, deviceId, lastLocalSave: nowIso, schemaVersion: SCHEMA_VERSION })
+      );
+      if (cloudAdapter && typeof cloudAdapter.push === 'function') {
+        cloudAdapter.push(payload).then(() => {
+          const m = getMeta();
+          localStorage.setItem(META_KEY, JSON.stringify({ ...m, lastCloudSync: nowIso }));
+          notifyStatus(getStatus());
+        }).catch(() => {});
+      }
+    } catch (e) {
+      console.warn('AuraSync local save error:', e);
+    }
+    return payload;
+  };
+
+  const resetAllData = (defaultStateFactory) => {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem('auraflow_state_v1');
+    } catch {}
+    const fresh = defaultStateFactory();
+    saveLocal(fresh);
+    notifyStatus(getStatus());
+    return fresh;
+  };
+
+  const exportBackupJSON = (state) => {
+    const payload = {
+      ...state,
+      _sync: {
+        schemaVersion: SCHEMA_VERSION,
+        exportedAt: new Date().toISOString(),
+        deviceId
+      }
+    };
+    return JSON.stringify(payload, null, 2);
+  };
+
+  const importBackupJSON = (jsonText, defaultStateFactory) => {
+    const parsed = JSON.parse(jsonText);
+    const merged = mergeWithBase(parsed, defaultStateFactory);
+    saveLocal(merged);
+    return merged;
+  };
+
+  // Register a future Firebase / Supabase adapter implementing { push(payload), pull(), subscribe(cb) }
+  const registerCloudAdapter = (adapter) => {
+    cloudAdapter = adapter;
+    notifyStatus(getStatus());
+  };
+
+  const getStatus = () => {
+    const meta = getMeta();
+    const cfg = getCloudConfig();
+    return {
+      mode: cloudAdapter ? 'connected' : cfg && cfg.projectId ? 'configured' : 'local-ready',
+      deviceId,
+      schemaVersion: SCHEMA_VERSION,
+      lastLocalSave: meta.lastLocalSave || null,
+      lastCloudSync: meta.lastCloudSync || null,
+      projectId: cfg ? cfg.projectId : ''
+    };
+  };
+
+  const onStatusChange = (fn) => {
+    statusListeners.push(fn);
+  };
+
+  return {
+    SCHEMA_VERSION,
+    loadLocal,
+    saveLocal,
+    resetAllData,
+    exportBackupJSON,
+    importBackupJSON,
+    getCloudConfig,
+    saveCloudConfig,
+    registerCloudAdapter,
+    getStatus,
+    onStatusChange
+  };
+})();

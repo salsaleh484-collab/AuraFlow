@@ -1,0 +1,2295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="pastel">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F1E2E" />
+  <meta name="description" content="AuraFlow — لوحة التحكم الشخصية التفاعلية بنظام الزجاج السائل لإدارة اليوم، الأهداف، القطة، المالية، المطبخ، الصحة، واللياقة." />
+  <title>AuraFlow | لوحتي الشخصية</title>
+
+  <!-- PWA Manifest & Icons -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+
+  <!-- Arabic & Victorian Serif Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Background Visual Layers -->
+  <div class="ambient-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="victorian-filigree" aria-hidden="true"></div>
+
+  <!-- Hidden Reusable Cute Companion SVG Symbols -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- 6-Month Creamy Fluffy Kitten with Soft Grey Markings & Clear Blue Eyes -->
+      <symbol id="svg-kitten" viewBox="0 0 80 80">
+        <!-- Fluffy creamy head & cheeks -->
+        <path d="M18 32 L14 12 L31 21 C36 19 44 19 49 21 L66 12 L62 32 C68 39 69 51 62 60 C55 68 25 68 18 60 C11 51 12 39 18 32 Z" fill="#FAF4E8" stroke="#C8B9A6" stroke-width="2" stroke-linejoin="round"/>
+        <!-- Soft grey ear tips & forehead markings -->
+        <path d="M16 15 L26 21 L19 29 Z" fill="#B6BDC6" opacity="0.72"/>
+        <path d="M64 15 L54 21 L61 29 Z" fill="#B6BDC6" opacity="0.72"/>
+        <path d="M35 20 Q40 28 45 20" fill="none" stroke="#A8B0BC" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M26 24 Q31 29 34 23" fill="none" stroke="#B6BDC6" stroke-width="2" stroke-linecap="round"/>
+        <path d="M54 24 Q49 29 46 23" fill="none" stroke="#B6BDC6" stroke-width="2" stroke-linecap="round"/>
+        <!-- Soft grey face blush/mask shading -->
+        <ellipse cx="26" cy="44" rx="8" ry="5" fill="#C9CFD8" opacity="0.35"/>
+        <ellipse cx="54" cy="44" rx="8" ry="5" fill="#C9CFD8" opacity="0.35"/>
+        <!-- Clear luminous sky-blue eyes -->
+        <circle cx="29" cy="40" r="6.2" fill="#6BB6E8"/>
+        <circle cx="51" cy="40" r="6.2" fill="#6BB6E8"/>
+        <circle cx="29" cy="40" r="3.4" fill="#1C3D5A"/>
+        <circle cx="51" cy="40" r="3.4" fill="#1C3D5A"/>
+        <circle cx="27" cy="37.8" r="1.8" fill="#FFFFFF"/>
+        <circle cx="49" cy="37.8" r="1.8" fill="#FFFFFF"/>
+        <circle cx="31" cy="42.2" r="0.9" fill="#E3F5FF"/>
+        <circle cx="53" cy="42.2" r="0.9" fill="#E3F5FF"/>
+        <!-- Cute pink nose & smile -->
+        <polygon points="37.5,47 42.5,47 40,50.2" fill="#EBA4A8"/>
+        <path d="M35 52 Q37.5 55 40 52 Q42.5 55 45 52" fill="none" stroke="#8C7B75" stroke-width="1.7" stroke-linecap="round"/>
+        <!-- Whiskers -->
+        <path d="M12 45 L21 46 M11 50 L20 50 M68 45 L59 46 M69 50 L60 50" stroke="#B6A89A" stroke-width="1.3" stroke-linecap="round"/>
+      </symbol>
+
+      <!-- Cute Relaxed Panda Companion -->
+      <symbol id="svg-panda" viewBox="0 0 80 80">
+        <!-- Ears -->
+        <circle cx="20" cy="22" r="10" fill="#2E2C36"/>
+        <circle cx="60" cy="22" r="10" fill="#2E2C36"/>
+        <!-- Round head -->
+        <ellipse cx="40" cy="44" rx="26" ry="23" fill="#FFFDF9" stroke="#D5CFC4" stroke-width="2"/>
+        <!-- Eye patches -->
+        <ellipse cx="29" cy="42" rx="8.2" ry="6.5" transform="rotate(-18 29 42)" fill="#2E2C36"/>
+        <ellipse cx="51" cy="42" rx="8.2" ry="6.5" transform="rotate(18 51 42)" fill="#2E2C36"/>
+        <!-- Relaxed happy eyes -->
+        <path d="M25.5 41.5 Q29 38.5 32.5 41.5" fill="none" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round"/>
+        <path d="M47.5 41.5 Q51 38.5 54.5 41.5" fill="none" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round"/>
+        <!-- Soft peach cheeks -->
+        <ellipse cx="21" cy="50" rx="4.5" ry="2.6" fill="#F2ACA0" opacity="0.65"/>
+        <ellipse cx="59" cy="50" rx="4.5" ry="2.6" fill="#F2ACA0" opacity="0.65"/>
+        <!-- Nose & gentle smile -->
+        <ellipse cx="40" cy="48" rx="4" ry="2.6" fill="#2E2C36"/>
+        <path d="M35.5 53 Q40 56.5 44.5 53" fill="none" stroke="#2E2C36" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- Tiny bamboo leaf -->
+        <path d="M56 17 Q66 10 68 20 Q60 22 56 17 Z" fill="#6BB89C"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <!-- ==================== 1. SMART HEADER ==================== -->
+    <header class="glass-card featured smart-header">
+      <div class="header-top-row">
+        <div class="brand-wrap">
+          <img src="./icon-192.png" alt="AuraFlow" class="brand-icon" />
+          <div>
+            <h1 class="brand-title">AuraFlow</h1>
+            <p class="brand-subtitle" id="todayGreeting">مساحتك اللطيفة للتوازن والإنجاز بهدوء ✨</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <!-- Focus Mode Toggle -->
+          <button type="button" class="btn btn-sm btn-sky" id="focusModeBtn" title="إخفاء المهام المكتملة والأقسام الثانوية لتقليل التشتت">
+            🎯 وضع التركيز
+          </button>
+
+          <!-- Dual Theme Switcher -->
+          <button type="button" class="btn btn-gold" id="themeToggleBtn" title="تبديل المظهر">
+            <span id="themeToggleIcon">☀️</span>
+            <span id="themeToggleLabel">نهاري باستيل</span>
+          </button>
+
+          <!-- Random 10-Min Step Picker -->
+          <button type="button" class="btn btn-plum" id="randomStepBtn">
+            🎲 محتارة؟ اختر لي خطوة
+          </button>
+
+          <!-- Prominent JSON Export / Import + Cloud Sync & Settings -->
+          <div class="backup-group" title="نقل البيانات بين الجوال والكمبيوتر بضغطة واحدة">
+            <button type="button" class="btn btn-sm btn-gold" id="exportJsonBtn" title="تصدير نسخة احتياطية JSON">⬇️ تصدير JSON</button>
+            <label class="btn btn-sm btn-mint" style="cursor:pointer" title="استيراد نسخة احتياطية JSON">
+              ⬆️ استيراد JSON
+              <input type="file" id="importJsonInput" accept="application/json" style="display:none" />
+            </label>
+            <button type="button" class="btn btn-sm" id="openSyncModalBtn" title="الإعدادات والمزامنة السحابية وتصفير البيانات">
+              <span class="sync-dot" id="syncStatusDot"></span>
+              <span>⚙️ الإعدادات والمزامنة</span>
+            </button>
+          </div>
+          <button type="button" class="btn btn-sm btn-mint hidden" id="installPwaBtn">📲 تثبيت التطبيق</button>
+        </div>
+      </div>
+
+      <!-- Triple Date System: Gregorian + Umm al-Qura + Ja'fari -->
+      <div class="triple-date-strip" id="tripleDateStrip" aria-label="نظام التواريخ الثلاثي">
+        <div class="date-pill date-pill-greg">
+          <div class="date-pill-head">
+            <span class="date-pill-icon">📅</span>
+            <span class="date-pill-label">الميلادي (للحسابات وInBody)</span>
+          </div>
+          <strong class="date-pill-val" id="headerGregDate">--</strong>
+        </div>
+
+        <div class="date-pill date-pill-umalqura">
+          <div class="date-pill-head">
+            <span class="date-pill-icon">🇸🇦</span>
+            <span class="date-pill-label">هجري أم القرى (المواعيد، المستشفى، وSTEP)</span>
+          </div>
+          <strong class="date-pill-val" id="headerUmmAlQuraDate">--</strong>
+        </div>
+
+        <div class="date-pill date-pill-jafari">
+          <div class="date-pill-head">
+            <span class="date-pill-icon">🌙</span>
+            <span class="date-pill-label">هجري شرعي جعفري (المناسبات والأيام البيض)</span>
+          </div>
+          <div class="date-pill-jafari-row">
+            <strong class="date-pill-val" id="headerJafariDate">--</strong>
+            <div class="jafari-adjust-group" role="group" aria-label="تعديل بداية الشهر الهجري الشرعي">
+              <button type="button" class="btn-mini-adj" id="jafariMinusBtn" title="تأخير يوم واحد (-1 يوم)">−1 يوم</button>
+              <span class="jafari-offset-badge" id="jafariOffsetBadge" title="مقدار التعديل اليدوي">0</span>
+              <button type="button" class="btn-mini-adj" id="jafariPlusBtn" title="تقديم يوم واحد (+1 يوم)">+1 يوم</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-controls-row">
+        <!-- Weekly Mode Toggle -->
+        <div class="control-group">
+          <div class="segmented-control" role="group" aria-label="الوضع الأسبوعي">
+            <button type="button" class="seg-btn active" id="modeAchievementBtn" data-weekmode="achievement">
+              ✨ وضع الإنجاز (الأحد - الخميس)
+            </button>
+            <button type="button" class="seg-btn" id="modeHusbandBtn" data-weekmode="husband">
+              🤍 وضع تواجد زوجي / الويكند
+            </button>
+          </div>
+        </div>
+
+        <!-- Daily Energy + Mandatory Rest Day -->
+        <div class="control-group">
+          <span class="text-muted">طاقتي اليوم:</span>
+          <button type="button" class="btn btn-sm energy-btn" data-energy="low">🔋 منخفضة</button>
+          <button type="button" class="btn btn-sm energy-btn active-state" data-energy="medium">⚡ متوسطة</button>
+          <button type="button" class="btn btn-sm energy-btn" data-energy="high">🔥 عالية</button>
+          <button type="button" class="btn btn-sm btn-mint" id="restDayBtn">🐼🌿 يوم راحة إجبارية</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Active Mode Soft Banners (Zero Guilt / No Red Alerts) -->
+    <div class="mode-banner" id="husbandModeBanner">
+      <div class="mode-banner-text">
+        <span>🤍</span>
+        <span>وضع تواجد زوجي / عطلة نهاية الأسبوع مفعّل — أخفينا مهام العمل والدراسة والتنظيف الثقيل لتستمتعي بوقتك بهدوء وحب.</span>
+      </div>
+      <span class="badge badge-peach">تذكير لطيف: الليتر بوكس اليوم مسؤولية زوجك 🐱</span>
+    </div>
+
+    <div class="mode-banner" id="restDayBanner">
+      <div class="mode-banner-text">
+        <svg width="28" height="28"><use href="#svg-panda"></use></svg>
+        <span>يوم راحة إجبارية مفعّل 🐼🌿 — تم تأجيل مهام العمل والتنظيف بكل لطف وبدون أي تأنيب أو تصفير لسلسلتك!</span>
+      </div>
+      <button type="button" class="btn btn-sm" id="endRestDayBtn">إنهاء وضع الراحة</button>
+    </div>
+
+    <div class="mode-banner" id="focusModeBanner">
+      <div class="mode-banner-text">
+        <span>🎯</span>
+        <span>وضع التركيز مفعّل — تم إخفاء المهام المكتملة والأقسام الثانوية ليبقى أمامكِ ما تبقّى لليوم فقط بهدوء.</span>
+      </div>
+      <button type="button" class="btn btn-sm btn-sky" id="exitFocusModeBtn">إغلاق وضع التركيز</button>
+    </div>
+
+    <!-- ==================== NAVIGATION TABS ==================== -->
+    <nav class="nav-tabs" id="mainNav" aria-label="أقسام التطبيق">
+      <button type="button" class="nav-tab active" data-tab="overview">✨ لوحتي</button>
+      <button type="button" class="nav-tab" data-tab="planner">🗓️ المخطط اليومي</button>
+      <button type="button" class="nav-tab work-only" data-tab="career">🎓 المسار وSTEP</button>
+      <button type="button" class="nav-tab" data-tab="home">🐱 البيت والطبيعة</button>
+      <button type="button" class="nav-tab" data-tab="finance">💰 المستشار المالي</button>
+      <button type="button" class="nav-tab" data-tab="kitchen">🍽️ المطبخ والماء</button>
+      <button type="button" class="nav-tab" data-tab="coffee">☕ الشاي والقهوة</button>
+      <button type="button" class="nav-tab" data-tab="health">🌸 الصحة والمكملات</button>
+      <button type="button" class="nav-tab" data-tab="fitness">🧘‍♀️ اللياقة والمواعيد</button>
+      <button type="button" class="nav-tab" data-tab="wardrobe">🛍️💄 الملابس والمكياج</button>
+      <button type="button" class="nav-tab" data-tab="vault">✨📍 الإلهام والأماكن</button>
+    </nav>
+
+    <!-- ==================== TAB 0: BENTO OVERVIEW ==================== -->
+    <section class="section-view active" id="tab-overview">
+      <div class="bento-grid">
+        <!-- Spiritual Daily Card: النفحات اليومية والأدعية والمناسبات الدينية (مرتبطة بالتقويم الجعفري) -->
+        <article class="glass-card featured span-12 spiritual-card" id="spiritualDailyCard" data-occasion="normal">
+          <div class="card-head spiritual-card-head">
+            <div class="card-title-wrap">
+              <div class="spiritual-emblem" id="spiritualEmblem">🕌</div>
+              <div>
+                <h2 class="card-title">نفحات اليوم، الأدعية، والمناسبات الدينية 🕌📿</h2>
+                <p class="card-sub" id="spiritualDateSub">مرتبطة بالتقويم الهجري الجعفري ومفاتيح الجنان</p>
+              </div>
+            </div>
+            <div class="flex-gap">
+              <span class="badge spiritual-occasion-pill hidden" id="spiritualOccasionBadge"></span>
+            </div>
+          </div>
+
+          <!-- Dynamic Religious Occasion Banner (Joy / Mourning / Special) -->
+          <div class="spiritual-occasion-banner hidden" id="spiritualOccasionBanner">
+            <div class="occasion-banner-icon" id="occasionBannerIcon">✨</div>
+            <div class="occasion-banner-body">
+              <strong id="occasionBannerTitle"></strong>
+              <p id="occasionBannerMsg"></p>
+            </div>
+          </div>
+
+          <!-- 4 Bento Sub-tiles: Dua, Tasbih Counter, Ziyarah, Extra Deeds -->
+          <div class="spiritual-bento-grid">
+            <!-- 1. Daily Dua -->
+            <div class="glass-card-inner spiritual-tile">
+              <div class="spiritual-tile-head">
+                <span class="spiritual-tile-tag">📖 دعاء اليوم</span>
+                <span class="text-muted" id="dailyDuaSource">مفاتيح الجنان</span>
+              </div>
+              <h3 class="spiritual-tile-title" id="dailyDuaTitle">دعاء اليوم</h3>
+              <p class="spiritual-excerpt" id="dailyDuaExcerpt">...</p>
+              <button type="button" class="btn btn-sm btn-gold spiritual-read-btn" id="openDailyDuaBtn">
+                📖 قراءة الدعاء كاملاً بهدوء
+              </button>
+            </div>
+
+            <!-- 2. Daily Dhikr & Interactive Tasbih Counter -->
+            <div class="glass-card-inner spiritual-tile spiritual-tasbih-tile">
+              <div class="spiritual-tile-head">
+                <span class="spiritual-tile-tag">📿 التسبيحة والذكر اليومي</span>
+                <span class="badge badge-mint" id="tasbihCountBadge">0 / 100</span>
+              </div>
+              <div class="tasbih-dhikr-text" id="dailyDhikrText">...</div>
+              <p class="text-muted" style="font-size:0.78rem;" id="dailyDhikrVirtue"></p>
+              <div class="progress-track mt-8 mb-8">
+                <div class="progress-fill" id="tasbihProgressBar" style="width:0%"></div>
+              </div>
+              <div class="tasbih-actions">
+                <button type="button" class="btn btn-primary tasbih-tap-btn" id="tasbihTapBtn">
+                  <span>📿 تسبيح</span>
+                  <strong id="tasbihTapCount">0</strong>
+                </button>
+                <button type="button" class="btn btn-sm" id="tasbihPlus10Btn" title="إضافة 10">+10</button>
+                <button type="button" class="btn btn-sm" id="tasbihResetBtn" title="تصفير العداد">↺</button>
+              </div>
+            </div>
+
+            <!-- 3. Daily Ziyarah -->
+            <div class="glass-card-inner spiritual-tile">
+              <div class="spiritual-tile-head">
+                <span class="spiritual-tile-tag">🕌 زيارة اليوم</span>
+                <span class="text-muted" id="dailyZiyarahDay"></span>
+              </div>
+              <h3 class="spiritual-tile-title" id="dailyZiyarahTitle">زيارة اليوم</h3>
+              <p class="spiritual-excerpt" id="dailyZiyarahExcerpt">...</p>
+              <button type="button" class="btn btn-sm btn-mint spiritual-read-btn" id="openDailyZiyarahBtn">
+                🕌 قراءة الزيارة كاملة
+              </button>
+            </div>
+
+            <!-- 4. Extra Deeds & Timed Supplications -->
+            <div class="glass-card-inner spiritual-tile">
+              <div class="spiritual-tile-head">
+                <span class="spiritual-tile-tag">🌿 أعمال ومستحبات إضافية</span>
+              </div>
+              <div class="extra-deeds-list" id="extraDeedsList"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Weekly Progress & Weekend Reward Card -->
+        <article class="glass-card featured span-5">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="companion-avatar">
+                <svg width="38" height="38"><use href="#svg-panda"></use></svg>
+              </div>
+              <div>
+                <h2 class="card-title">تقدّم الأسبوع ومكافأة الويكند</h2>
+                <p class="card-sub">الوصول إلى 70% يفتح قسيمة المكافأة 🎁</p>
+              </div>
+            </div>
+            <span class="badge" id="streakBadge">🔥 سلسلة 1 يوم</span>
+          </div>
+
+          <div class="flex-between">
+            <div class="ring-wrap">
+              <svg class="ring-svg" width="96" height="96" viewBox="0 0 96 96">
+                <circle class="ring-bg" cx="48" cy="48" r="39"></circle>
+                <circle class="ring-fg" id="overviewWeekRing" cx="48" cy="48" r="39" stroke-dasharray="245" stroke-dashoffset="245"></circle>
+              </svg>
+              <div class="ring-label" id="overviewWeekPct">0%</div>
+            </div>
+
+            <div style="flex:1; min-width: 170px;">
+              <div class="flex-between mb-8">
+                <span class="text-muted">إنجاز اليوم</span>
+                <strong id="overviewTodayCount">0 / 4 أهداف</strong>
+              </div>
+              <div class="progress-track mb-12">
+                <div class="progress-fill" id="overviewWeekBar" style="width:0%"></div>
+              </div>
+              <div id="weekendVoucherBox" class="glass-card-inner text-muted" style="font-size:0.82rem;">
+                🎁 تابعي بخطوات صغيرة للوصول إلى 70% وفتح قسيمة مكافأة نهاية الأسبوع!
+              </div>
+            </div>
+          </div>
+
+          <div class="flex-between mt-12">
+            <button type="button" class="btn btn-sm btn-gold" id="freshStartOverviewBtn">✨ بداية جديدة من هذه اللحظة</button>
+            <button type="button" class="btn btn-sm" data-goto="planner">فتح المخطط ←</button>
+          </div>
+        </article>
+
+        <!-- Quick Glass Water Tracker Widget -->
+        <article class="glass-card span-3">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">💧 أمواج الماء</h2>
+              <p class="card-sub" id="overviewWaterGoalSub">الهدف: 2.5 لتر</p>
+            </div>
+            <strong class="text-gold" id="overviewWaterText">0 مل</strong>
+          </div>
+          <div class="water-vessel" style="height:125px;">
+            <div class="water-level" id="overviewWaterLevel"></div>
+            <div class="water-overlay-info">
+              <strong style="font-size:1.25rem;" id="overviewWaterPct">0%</strong>
+              <span class="text-muted" style="font-size:0.76rem;">انتعاش البحر الزجاجي 🌊</span>
+            </div>
+          </div>
+          <div class="flex-between mt-12">
+            <button type="button" class="btn btn-sm btn-sky" id="quickAddWaterBtn">+ 250 مل 🥛</button>
+            <button type="button" class="btn btn-sm" id="quickResetWaterBtn">تصفير</button>
+          </div>
+        </article>
+
+        <!-- Kitten Quick Status & Reminders -->
+        <article class="glass-card span-4">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="companion-avatar">
+                <svg width="38" height="38"><use href="#svg-kitten"></use></svg>
+              </div>
+              <div>
+                <h2 class="card-title">قطتي الصغيرة (6 شهور) 🐱</h2>
+                <p class="card-sub">العناية اليومية والمنزل</p>
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm" data-goto="home">التفاصيل ←</button>
+          </div>
+          <div id="overviewCatSummary" class="check-list"></div>
+        </article>
+
+        <!-- Dual Wallet Quick Snapshot -->
+        <article class="glass-card span-4 focus-secondary">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">💰 المحفظة المزدوجة (SAR)</h2>
+              <p class="card-sub">ملخص مالي سريع بدون قلق</p>
+            </div>
+            <button type="button" class="btn btn-sm" data-goto="finance">المالية ←</button>
+          </div>
+          <div class="form-row">
+            <div class="glass-card-inner">
+              <div class="text-muted">برطمان الادخار</div>
+              <strong class="text-gold" id="overviewSavingsVal">0 ر.س</strong>
+            </div>
+            <div class="glass-card-inner">
+              <div class="text-muted">صندوق الدلع</div>
+              <strong id="overviewTreatVal">0 ر.س</strong>
+            </div>
+            <div class="glass-card-inner">
+              <div class="text-muted">مصروف البيت</div>
+              <strong id="overviewHomeWalletVal">0 ر.س</strong>
+            </div>
+            <div class="glass-card-inner">
+              <div class="text-muted">أيام عدم الصرف</div>
+              <strong id="overviewNoSpendVal">0 يوم</strong>
+            </div>
+          </div>
+        </article>
+
+        <!-- Date Night & Me-Time + Win Jar Snapshot -->
+        <article class="glass-card span-4 focus-secondary">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🃏 بطاقة اليوم وخزنة الامتنان</h2>
+              <p class="card-sub">رفع المعنويات والترفيه اللطيف</p>
+            </div>
+          </div>
+          <div class="glass-card-inner mb-8" id="overviewCardDrawBox">
+            اسحبي بطاقة لطيفة لوقتكِ وحدكِ أو مع زوجكِ ✨
+          </div>
+          <div class="flex-gap">
+            <button type="button" class="btn btn-sm btn-peach" id="quickDrawSoloBtn">🃏 وقتي وحدي</button>
+            <button type="button" class="btn btn-sm btn-plum" id="quickDrawCoupleBtn">🤍 مع زوجي</button>
+            <button type="button" class="btn btn-sm btn-gold" id="quickRandomWinBtn">✨ اسحبي انتصاراً</button>
+          </div>
+        </article>
+
+        <!-- Upcoming Appointments & STEP Snapshot -->
+        <article class="glass-card span-4">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">📅 المواعيد القادمة وSTEP</h2>
+              <p class="card-sub">عدّ تنازلي واضح</p>
+            </div>
+            <button type="button" class="btn btn-sm" data-goto="fitness">الكل ←</button>
+          </div>
+          <div id="overviewUpcomingList" class="check-list"></div>
+        </article>
+
+        <!-- 9. SMART GOOGLE AI MODE INTEGRATION BAR -->
+        <article class="glass-card featured span-12 ai-bar focus-secondary">
+          <div class="card-title-wrap">
+            <span style="font-size:1.55rem;">✨🤖</span>
+            <div>
+              <h2 class="card-title">الربط الذكي مع Google AI Mode</h2>
+              <p class="card-sub">ينسخ بياناتك الحالية تلقائياً ويفتح Google AI Mode بضغطة واحدة</p>
+            </div>
+          </div>
+          <div class="flex-gap">
+            <button type="button" class="btn btn-peach" id="aiSuggestDishesBtn">🍽️ اقتراح أطباق عالمية بالصور من جدولي</button>
+            <button type="button" class="btn btn-mint" id="aiMergeGroceriesBtn">🛒 دمج قائمة مشترياتي ومشتريات زوجي</button>
+            <button type="button" class="btn btn-gold" id="aiWeeklyReportBtn">📊 نسخ تقرير الأسبوع الشامل لتحليله</button>
+          </div>
+        </article>
+
+        <!-- Recent Quick Ideas Preview -->
+        <article class="glass-card span-7 focus-secondary">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">💡 أفكاري السريعة المحفوظة</h2>
+              <p class="card-sub">مصنّفة (متجر / بيت / صحة / دراسة / مانهوا)</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-gold" id="openIdeaModalFromCard">+ فكرة جديدة</button>
+          </div>
+          <div id="ideasListPreview" class="flex-gap"></div>
+        </article>
+
+        <!-- Wardrobe & Makeup Shopping/Renewal Quick Snapshot -->
+        <article class="glass-card span-5 focus-secondary">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🛍️💄 مواعيد الملابس والمكياج</h2>
+              <p class="card-sub">متابعة مواعيد الشراء والتجديد بدون تشتت</p>
+            </div>
+            <button type="button" class="btn btn-sm" data-goto="wardrobe">التفاصيل ←</button>
+          </div>
+          <div class="glass-card-inner mb-8" id="overviewShopRenewBox">
+            لا توجد مواعيد شراء أو تجديد قريبة بعد — أضيفي أول عنصر من قسم الملابس والمكياج 🛍️
+          </div>
+          <div class="flex-between">
+            <button type="button" class="btn btn-sm btn-gold" data-goto="wardrobe">+ إضافة موعد شراء / تجديد</button>
+            <span class="badge badge-plum" id="overviewWardrobeSummary">0 موعد شراء • 0 للجرد</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: DAILY & WEEKLY PLANNER ==================== -->
+    <section class="section-view" id="tab-planner">
+      <div class="bento-grid">
+        <!-- 4 Core Goal Cards (2-Tier Anti-Laziness) -->
+        <article class="glass-card featured span-8">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🎯 الأهداف الأربعة الرئيسية (نظام المستويين)</h2>
+              <p class="card-sub">الوضع العادي (مؤقت 15-20 دقيقة) أو نسخة الكسل (دقيقتان فقط للاستمرار)</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-gold" id="freshStartBtn">✨ بداية جديدة من هذه اللحظة</button>
+          </div>
+
+          <div class="goal-grid" id="coreGoalsGrid"></div>
+
+          <!-- Weekly Reward Bar -->
+          <div class="glass-card-inner mt-16">
+            <div class="flex-between mb-8">
+              <strong>🎁 شريط مكافأة نهاية الأسبوع (الهدف: 70%)</strong>
+              <span class="text-gold" id="plannerWeekPct">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="plannerWeekBar" style="width:0%"></div>
+            </div>
+            <p class="text-muted mt-8" id="plannerVoucherStatus">أكملي المهام (حتى بنسخة الكسل!) لجمع نقاط الأسبوع.</p>
+          </div>
+        </article>
+
+        <!-- Date Night & Me-Time Deck -->
+        <article class="glass-card span-4 focus-secondary">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="companion-avatar">
+                <svg width="38" height="38"><use href="#svg-panda"></use></svg>
+              </div>
+              <div>
+                <h2 class="card-title">🃏 بطاقات المواعيد والترفيه</h2>
+                <p class="card-sub">Date Night & Me-Time Deck</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="segmented-control mb-12" style="width:100%;">
+            <button type="button" class="seg-btn active" style="flex:1;justify-content:center;" data-deck="solo">🌸 لي وحدي</button>
+            <button type="button" class="seg-btn" style="flex:1;justify-content:center;" data-deck="couple">🤍 مع زوجي</button>
+          </div>
+
+          <div class="glass-card-inner" id="deckCardResult" style="min-height:92px; display:flex; align-items:center; justify-content:center; text-align:center; font-weight:600;">
+            اضغطي "اسحب بطاقة" لاقتراح نشاط لطيف الآن ✨
+          </div>
+
+          <button type="button" class="btn btn-primary mt-12" style="width:100%;" id="drawDeckCardBtn">🃏 اسحب بطاقة</button>
+        </article>
+
+        <!-- Smart Recurring Tasks Hub (General + All Sections) -->
+        <article class="glass-card featured span-12" id="smartTasksPlannerCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🔄 المهام الذكية والتكرار المرن (Smart Task Recurrence)</h2>
+              <p class="card-sub">أضيفي مهام لأي قسم (تنظيف، عناية، دراسة، عامة) مع تكرار مرن أو جدولة تلقائية ذكية بين الأحد والخميس 🤖</p>
+            </div>
+            <button type="button" class="btn btn-primary" data-open-smart-task="general">+ مهمة جديدة بتكرار مرن 🔄</button>
+          </div>
+
+          <!-- Husband Presence Days Selector (used by Smart Auto-Schedule) -->
+          <div class="glass-card-inner mb-12 husband-days-bar">
+            <div class="husband-days-label">
+              <span>🤍 أيام تواجد زوجي (يتجنبها التحديد التلقائي الذكي):</span>
+            </div>
+            <div class="flex-gap" id="husbandDaysPicker"></div>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="flex-gap mb-12" id="smartTasksFilterBar">
+            <button type="button" class="btn btn-sm active-state" data-st-filter="today">📅 مستحقة اليوم</button>
+            <button type="button" class="btn btn-sm" data-st-filter="all">الكل</button>
+            <button type="button" class="btn btn-sm" data-st-filter="cleaning">🏡 تنظيف</button>
+            <button type="button" class="btn btn-sm" data-st-filter="care">🌸 عناية</button>
+            <button type="button" class="btn btn-sm" data-st-filter="study">📘 دراسة</button>
+            <button type="button" class="btn btn-sm" data-st-filter="general">✨ مهام عامة</button>
+          </div>
+
+          <div id="plannerSmartTasksList" class="check-list"></div>
+        </article>
+
+        <!-- Moved Inspiration Tasks for Today -->
+        <article class="glass-card span-12">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">⚡ مهام اليوم المنقولة من خزنة الإلهام</h2>
+              <p class="card-sub">أي روتين أو فيديو تضغطين عليه "نقل إلى مهام اليوم" يظهر هنا فوراً للتطبيق</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-gold" data-goto="vault">فتح خزنة الإلهام ✨ ←</button>
+          </div>
+          <div id="dailyMovedTasksList" class="check-list"></div>
+        </article>
+
+        <!-- Win Jar (Gratitude & Small Wins) -->
+        <article class="glass-card span-12 focus-secondary">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">✨ خزنة الامتنان والانتصارات الصغيرة (Win Jar)</h2>
+              <p class="card-sub">سجّلي أي إنجاز بسيط اليوم واسحبي منه كلما احتجتِ دفعة معنوية</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-plum" id="drawRandomWinBtn">🎲 اسحب انتصاراً عشوائياً</button>
+          </div>
+
+          <div class="form-row mb-12">
+            <input type="text" id="winInput" placeholder="مثلاً: شربت كوب ماء فور الاستيقاظ، أو ذاكرت 5 دقائق..." />
+            <button type="button" class="btn btn-gold" style="flex:0 0 auto;" id="addWinBtn">+ حفظ في الخزنة ✨</button>
+          </div>
+
+          <div id="winJarHighlight" class="glass-card-inner mb-12 hidden"></div>
+          <div id="winJarList" class="flex-gap"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CAREER, STEP & DOROOB ==================== -->
+    <section class="section-view" id="tab-career">
+      <div class="bento-grid">
+        <!-- STEP Readiness Gauge & Mock Scores -->
+        <article class="glass-card featured span-6 rest-deferrable">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">📘 مقياس الاستعداد لاختبار STEP</h2>
+              <p class="card-sub">سجّلي درجات الاختبارات التجريبية وتابعي التطور</p>
+            </div>
+            <div class="flex-gap">
+              <a href="https://etec.gov.sa/" target="_blank" rel="noopener" class="btn btn-sm btn-sky">منصة قياس ↗</a>
+              <a href="https://www.youtube.com/results?search_query=STEP+exam+preparation" target="_blank" rel="noopener" class="btn btn-sm">شروحات STEP ↗</a>
+            </div>
+          </div>
+
+          <div class="flex-between mb-12">
+            <div class="ring-wrap">
+              <svg class="ring-svg" width="98" height="98" viewBox="0 0 98 98">
+                <circle class="ring-bg" cx="49" cy="49" r="40"></circle>
+                <circle class="ring-fg" id="stepRing" cx="49" cy="49" r="40" stroke-dasharray="251" stroke-dashoffset="251"></circle>
+              </svg>
+              <div class="ring-label" id="stepAvgScore">0%</div>
+            </div>
+
+            <div style="flex:1; min-width:190px;">
+              <div class="form-row">
+                <div>
+                  <label class="text-muted">الاستماع (Listening)</label>
+                  <input type="number" id="stepListening" min="0" max="100" placeholder="0-100" />
+                </div>
+                <div>
+                  <label class="text-muted">القراءة (Reading)</label>
+                  <input type="number" id="stepReading" min="0" max="100" placeholder="0-100" />
+                </div>
+                <div>
+                  <label class="text-muted">القواعد (Grammar)</label>
+                  <input type="number" id="stepGrammar" min="0" max="100" placeholder="0-100" />
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm mt-8" id="addStepScoreBtn">+ تسجيل اختبار تجريبي</button>
+            </div>
+          </div>
+
+          <div id="stepHistoryList" class="check-list"></div>
+        </article>
+
+        <!-- Doroob & Pro Courses Tracker -->
+        <article class="glass-card span-6 rest-deferrable">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">💻 دورات دروب والمنصات الاحترافية</h2>
+              <p class="card-sub">يدعم نسخة الكسل (+ فيديو واحد) وينقلها للشهادات عند 100%</p>
+            </div>
+            <a href="https://doroob.sa/" target="_blank" rel="noopener" class="btn btn-sm btn-mint">منصة دروب ↗</a>
+          </div>
+
+          <div class="form-row mb-12">
+            <input type="text" id="courseNameInput" placeholder="اسم الدورة..." />
+            <input type="text" id="coursePlatformInput" placeholder="المنصة (دروب، كورسيرا...)" style="flex:0.6 1 110px;" />
+            <input type="number" id="courseTotalInput" min="1" value="10" placeholder="عدد الفيديوهات" style="flex:0.4 1 85px;" />
+            <button type="button" class="btn btn-gold" style="flex:0 0 auto;" id="addCourseBtn">+ إضافة</button>
+          </div>
+
+          <div id="activeCoursesList" class="check-list"></div>
+        </article>
+
+        <!-- Smart Recurring Study Tasks -->
+        <article class="glass-card span-12 rest-deferrable">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🔄 مهام الدراسة المتكررة والذكية 📘</h2>
+              <p class="card-sub">جدولي مراجعات STEP أو الدورات بتكرار مرن أو تحديد تلقائي ذكي 🤖</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" data-open-smart-task="study">+ مهمة دراسة متكررة 🔄</button>
+          </div>
+          <div id="sectionSmartTasks-study" class="check-list"></div>
+        </article>
+
+        <!-- Certificates Vault -->
+        <article class="glass-card span-12">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🎓 خزنة الشهادات المهنية المكتملة</h2>
+              <p class="card-sub">كل دورة تصل إلى 100% تنتقل هنا تلقائياً لتفخري بإنجازك!</p>
+            </div>
+            <span class="badge" id="certCountBadge">0 شهادة</span>
+          </div>
+          <div id="certificatesVault" class="flex-gap"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: HOME CLEANING & 6-MONTH KITTEN ==================== -->
+    <section class="section-view" id="tab-home">
+      <div class="bento-grid">
+        <!-- Daily Fixed Kitten & Home Checklist -->
+        <article class="glass-card featured span-6">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="companion-avatar lg">
+                <svg width="54" height="54"><use href="#svg-kitten"></use></svg>
+              </div>
+              <div>
+                <h2 class="card-title">القائمة اليومية الثابتة لقطتي والبيت 🐱</h2>
+                <p class="card-sub">قطتي بعمر 6 شهور — عناية آمنة ومستمرة</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card-inner mb-12 husband-only" style="border-color: var(--accent-peach);">
+            🤍 <strong>تذكير تواجد زوجك:</strong> اليوم دور زوجك في تنظيف الليتر بوكس لحمايتكِ وراحتكِ!
+          </div>
+
+          <div id="dailyCatHomeList" class="check-list"></div>
+        </article>
+
+        <!-- Kitten 6-Month Inventory & Health Tracker -->
+        <article class="glass-card span-6">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">📦 متتبع مخزون وصحة قطتي (6 شهور)</h2>
+              <p class="card-sub">تاريخ فتح الرمل والأكل، جرعات الوقاية والتطعيمات</p>
+            </div>
+          </div>
+
+          <div class="form-row mb-12">
+            <input type="text" id="catInvName" placeholder="الصنف (رمل، أكل جاف، تطعيم...)" />
+            <input type="date" id="catInvDate" />
+            <input type="text" id="catInvNote" placeholder="ملاحظة (مثلاً: جرعة الديدان)" />
+            <button type="button" class="btn btn-peach" style="flex:0 0 auto;" id="addCatInvBtn">+ حفظ</button>
+          </div>
+
+          <div id="catInventoryList" class="check-list"></div>
+        </article>
+
+        <!-- 7 Rooms Distributed Strictly Sun-Wed -->
+        <article class="glass-card span-12 work-only rest-deferrable">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🏡 جدول تنظيف الغرف الـ 7 (الأحد إلى الأربعاء فقط)</h2>
+              <p class="card-sub">الخميس والجمعة والسبت إجازة كاملة من التنظيف الثقيل ✨</p>
+            </div>
+            <span class="badge badge-mint">7 غرف موزعة بذكاء</span>
+          </div>
+          <div class="room-days-grid" id="roomsScheduleGrid"></div>
+        </article>
+
+        <!-- Smart Recurring Cleaning Tasks -->
+        <article class="glass-card span-12 work-only rest-deferrable">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🔄 مهام التنظيف المتكررة والذكية 🏡</h2>
+              <p class="card-sub">أضيفي أي مهمة تنظيف بتكرار (مرة واحدة، يومي، كل يومين، أسبوعي، شهري، أو تلقائي ذكي 🤖)</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" data-open-smart-task="cleaning">+ مهمة تنظيف متكررة 🔄</button>
+          </div>
+          <div id="sectionSmartTasks-cleaning" class="check-list"></div>
+        </article>
+
+        <!-- My Plants Corner (Bamboo Activated by Default) -->
+        <article class="glass-card featured span-6">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🎍 نباتاتي (نبتة البامبو)</h2>
+              <p class="card-sub">تتبع تغيير الماء، السماد، وملاحظات العناية — مع إمكانية إضافة نباتات جديدة</p>
+            </div>
+            <span class="badge badge-mint" id="plantsCountBadge">1 نبتة</span>
+          </div>
+
+          <div class="form-row mb-12">
+            <input type="text" id="newPlantNameInput" placeholder="اسم نبتة جديدة (مثلاً: بوتس، مونستيرا...)" />
+            <input type="text" id="newPlantNoteInput" placeholder="ملاحظة العناية (اختياري)" />
+            <button type="button" class="btn btn-mint" style="flex:0 0 auto;" id="addPlantBtn">+ إضافة نبتة</button>
+          </div>
+
+          <div id="plantsList" class="check-list"></div>
+        </article>
+
+        <!-- My Fish & Aquarium Corner (Activatable / Future-Ready) -->
+        <article class="glass-card span-6">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🐠 أسماكي وأحواضي</h2>
+              <p class="card-sub">تتبع الإطعام، تغيير جزء من ماء الحوض، وتنظيف الفلتر عند اقتنائها</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-sky" id="toggleAddFishFormBtn">+ إضافة سمكة / حوض 🐠</button>
+          </div>
+
+          <div id="addFishFormWrap" class="glass-card-inner mb-12 hidden">
+            <div class="form-row mb-8">
+              <input type="text" id="newFishNameInput" placeholder="اسم السمكة أو الحوض (مثلاً: سمكة فايتر، حوض الصالة...)" />
+              <input type="text" id="newFishNoteInput" placeholder="ملاحظات الإطعام أو الفلتر..." />
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="addFishBtn">+ حفظ في ركن الأسماك 🐠</button>
+          </div>
+
+          <div id="fishList" class="check-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: FINANCIAL ADVISOR & DUAL WALLET ==================== -->
+    <section class="section-view" id="tab-finance">
+      <div class="bento-grid">
+        <!-- Wallet 1: Personal Income & 3-Bucket Splitter + Savings Jar -->
+        <article class="glass-card featured span-6">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">💳 المحفظة الأولى: دخلي الحر ومكافأتي (SAR)</h2>
+              <p class="card-sub">تقسيم فوري لأي مبلغ جديد إلى 3 صناديق قابلة للتعديل</p>
+            </div>
+          </div>
+
+          <div class="form-row mb-8">
+            <input type="number" id="incomeAmountInput" placeholder="أدخلي مبلغ الدخل الجديد (ر.س)" />
+            <button type="button" class="btn btn-primary" style="flex:0 0 auto;" id="splitIncomeBtn">تقسيم وحفظ ✨</button>
+          </div>
+
+          <div class="form-row mb-12">
+            <div>
+              <label class="text-muted">الأساسيات والقطة %</label>
+              <input type="number" id="pctEssentials" value="50" min="0" max="100" />
+            </div>
+            <div>
+              <label class="text-muted">الادخار والاستثمار %</label>
+              <input type="number" id="pctSavings" value="30" min="0" max="100" />
+            </div>
+            <div>
+              <label class="text-muted">مكافأة نفسي %</label>
+              <input type="number" id="pctTreat" value="20" min="0" max="100" />
+            </div>
+          </div>
+
+          <div class="savings-jar-wrap glass-card-inner mb-12">
+            <div class="savings-jar" title="برطمان الادخار البصري">
+              <div class="savings-jar-fill" id="savingsJarFill" style="height:20%"></div>
+            </div>
+            <div style="flex:1;">
+              <div class="flex-between mb-8">
+                <strong>🏺 برطمان الادخار والاستثمار</strong>
+                <strong class="text-gold" id="savingsBalanceText">0 ر.س</strong>
+              </div>
+              <div class="flex-between mb-8">
+                <span class="text-muted">الهدف الادخاري:</span>
+                <div class="flex-gap">
+                  <input type="number" id="savingsGoalInput" style="width:110px; padding:4px 8px;" value="5000" />
+                  <span class="text-muted">ر.س</span>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="badge badge-sky">أساسيات وقطة: <span id="essentialsBalanceText">0</span> ر.س</div>
+                <div class="badge badge-peach">صندوق الدلع: <span id="treatBalanceText">0</span> ر.س</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Wallet 2: Home & Groceries Allowance from Husband -->
+        <article class="glass-card span-6">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🏠 المحفظة الثانية: مصروف البيت والمقاضي</h2>
+              <p class="card-sub">منفصلة تماماً عن أموالكِ الخاصة مع خيار تحويل الهدية لصندوق الدلع</p>
+            </div>
+            <strong class="text-gold" style="font-size:1.2rem;" id="homeWalletBalance">0 ر.س</strong>
+          </div>
+
+          <div class="form-row mb-8">
+            <input type="number" id="homeWalletInput" placeholder="المبلغ (ر.س)" />
+            <input type="text" id="homeWalletNote" placeholder="الوصف (مقاضي، هدية، سوبرماركت...)" />
+          </div>
+          <div class="flex-gap mb-12">
+            <button type="button" class="btn btn-sm btn-mint" id="addHomeFundBtn">+ إضافة لمصروف البيت</button>
+            <button type="button" class="btn btn-sm btn-peach" id="deductHomeFundBtn">- خصم مشتريات بيت</button>
+            <button type="button" class="btn btn-sm btn-gold" id="giftToTreatBtn">🎁 تحويل هدية لصندوق الدلع</button>
+          </div>
+
+          <div id="homeWalletLog" class="check-list" style="max-height:175px; overflow-y:auto;"></div>
+        </article>
+
+        <!-- Reverse Tamara (4-Month Pre-Saving Calculator & Tracker) -->
+        <article class="glass-card featured span-12">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">💳✨ تمارا المعكوسة (ادخار مسبق 4 أشهر)</h2>
+              <p class="card-sub">قسّمي سعر الغرض على 4 دفعات ادخار شهرية مسبقة — واشتريه كاش بدون أي ديون 🎉</p>
+            </div>
+            <span class="badge badge-gold" id="tamaraMonthlyPreview">قيمة الدفعة الشهرية: 0 ر.س × 4</span>
+          </div>
+
+          <div class="form-row mb-12">
+            <input type="text" id="tamaraItemNameInput" placeholder="اسم الغرض (مثلاً: حقيبة، آيباد، ماكينة قهوة...)" />
+            <input type="number" id="tamaraTotalPriceInput" min="1" placeholder="السعر الإجمالي بالريال السعودي (SAR)" style="flex:0.65 1 160px;" />
+            <button type="button" class="btn btn-primary" style="flex:0 0 auto;" id="addTamaraGoalBtn">+ إضافة خطة ادخار 4 أشهر ✨</button>
+          </div>
+
+          <div id="reverseTamaraList" class="bento-grid" style="gap:12px;"></div>
+        </article>
+
+        <!-- Daily Spending Tracker Calendar (SAR Brackets) -->
+        <article class="glass-card span-7">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🗓️ تقويم الصرف اليومي (Spending Tracker)</h2>
+              <p class="card-sub">اضغطي على أي يوم لتسجيل مصروفه وتلوينه حسب الشريحة</p>
+            </div>
+            <span class="badge badge-mint" id="noSpendCounter">🌿 أيام عدم الصرف: 0</span>
+          </div>
+
+          <div class="calendar-grid" id="spendingCalendarGrid"></div>
+
+          <div class="legend-row">
+            <span class="legend-chip"><span class="legend-dot" style="background:var(--spend-0)"></span>0 SR</span>
+            <span class="legend-chip"><span class="legend-dot" style="background:var(--spend-1)"></span>1-10</span>
+            <span class="legend-chip"><span class="legend-dot" style="background:var(--spend-2)"></span>11-50</span>
+            <span class="legend-chip"><span class="legend-dot" style="background:var(--spend-3)"></span>51-100</span>
+            <span class="legend-chip"><span class="legend-dot" style="background:var(--spend-4)"></span>101-150</span>
+            <span class="legend-chip"><span class="legend-dot" style="background:var(--spend-5)"></span>151-200</span>
+            <span class="legend-chip"><span class="legend-dot" style="background:var(--spend-6)"></span>201-250</span>
+            <span class="legend-chip"><span class="legend-dot" style="background:var(--spend-7)"></span>+250 SR</span>
+          </div>
+        </article>
+
+        <!-- 72-Hour Impulse Box -->
+        <article class="glass-card span-5">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">⏳ صندوق الـ 72 ساعة</h2>
+              <p class="card-sub">عدّ تنازلي 3 أيام لأي رغبة شراء عشوائية</p>
+            </div>
+          </div>
+
+          <div class="form-row mb-12">
+            <input type="text" id="impulseItemInput" placeholder="الشيء الذي أرغب بشرائه..." />
+            <input type="number" id="impulsePriceInput" placeholder="السعر (ر.س)" style="flex:0.5 1 90px;" />
+            <button type="button" class="btn btn-plum" style="flex:0 0 auto;" id="addImpulseBtn">+ إضافة</button>
+          </div>
+
+          <div id="impulseList" class="check-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: SHARED KITCHEN, DESSERT & WATER ==================== -->
+    <section class="section-view" id="tab-kitchen">
+      <div class="bento-grid">
+        <!-- Meal Schedules & Husband Meal Prep -->
+        <article class="glass-card featured span-7">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🍽️ المطبخ المشترك وتجهيز الوجبات</h2>
+              <p class="card-sub">تحديث منفصل لجدولي (الأحد) وجدول زوجي (الخميس)</p>
+            </div>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-sm btn-peach" id="updateMyMealsBtn">تحديث جدولي: الأحد</button>
+              <button type="button" class="btn btn-sm btn-sky" id="updateHusbandMealsBtn">تحديث جدول زوجي: الخميس</button>
+            </div>
+          </div>
+
+          <!-- Husband Meal Prep Mode -->
+          <div class="glass-card-inner mb-12">
+            <div class="flex-between">
+              <strong>🥗 نظام تجهيز وجبات زوجي (غداء وسلطات):</strong>
+              <div class="segmented-control">
+                <button type="button" class="seg-btn active" data-mealprep="full">السبت للأسبوع كامل</button>
+                <button type="button" class="seg-btn" data-mealprep="split">دفعتين (السبت + وسط الأسبوع)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row mb-12">
+            <div>
+              <label class="text-muted">جدول وجباتي (يُحدّث الأحد)</label>
+              <textarea id="myMealsText" rows="3" placeholder="مثال: سلمون مشوي، باستا بالخضار، شوربة عدس..."></textarea>
+            </div>
+            <div>
+              <label class="text-muted">جدول وجبات زوجي (يُحدّث الخميس)</label>
+              <textarea id="husbandMealsText" rows="3" placeholder="مثال: صدور دجاج بالأعشاب + سلطة كينوا، رز بسمتي..."></textarea>
+            </div>
+          </div>
+          <div class="flex-between">
+            <span class="text-muted" id="mealsLastUpdated">آخر تحديث: اليوم</span>
+            <button type="button" class="btn btn-sm btn-gold" id="saveMealsBtn">حفظ الجداول</button>
+          </div>
+        </article>
+
+        <!-- Smart Dessert Allowance + Sugar Craving Emergency + Fast Food -->
+        <article class="glass-card span-5">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="companion-avatar">
+                <svg width="38" height="38"><use href="#svg-panda"></use></svg>
+              </div>
+              <div>
+                <h2 class="card-title">🍫 حصة الحلى اليومية الذكية</h2>
+                <p class="card-sub">بديل صحي أيام الأسبوع / حلى مفتوح بالويكند</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card-inner mb-12">
+            <div class="flex-between mb-8">
+              <span id="dessertModeLabel">🌿 بديل صحي لذيذ اليوم</span>
+              <button type="button" class="btn btn-sm btn-mint" id="toggleDessertDoneBtn">لم أتناولها بعد</button>
+            </div>
+            <input type="text" id="dessertNoteInput" placeholder="حلاي اليوم (تمر باللوز، دارك تشوكلت، أو حلى الويكند...)" />
+          </div>
+
+          <button type="button" class="btn btn-gold mb-8" style="width:100%;" id="openMoodSweetFromKitchenBtn">
+            ☕🍫 جلسة المزاج والحلى (استراحة دافئة 15 دقيقة)
+          </button>
+
+          <button type="button" class="btn btn-peach mb-12" style="width:100%;" id="sugarEmergencyBtn">
+            🍫🐼 طوارئ شهوة السكر (خطة تهدئة 3 خطوات)
+          </button>
+
+          <div class="glass-card-inner flex-between">
+            <div>
+              <strong>🍔 الوجبات السريعة هذا الأسبوع</strong>
+              <div class="text-muted">بمرونة لطيفة في الويكند</div>
+            </div>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-sm" id="decFastFoodBtn">-</button>
+              <strong class="text-gold" id="fastFoodCount">0</strong>
+              <button type="button" class="btn btn-sm" id="incFastFoodBtn">+</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Smart Hydration Tracker (ml / L + Custom Presets) -->
+        <article class="glass-card span-5">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🌊 متتبع شرب الماء الذكي</h2>
+              <p class="card-sub">حدّدي هدفك بالمل أو اللتر مع أزرار إضافة سريعة قابلة للتعديل</p>
+            </div>
+            <strong class="text-gold" id="kitchenWaterPct">0%</strong>
+          </div>
+
+          <div class="form-row mb-8">
+            <input type="number" id="waterGoalInput" min="200" step="any" placeholder="الهدف اليومي" style="flex:1 1 90px;" />
+            <select id="waterGoalUnitSelect" style="flex:0 0 85px;">
+              <option value="ml">مل</option>
+              <option value="L">لتر</option>
+            </select>
+            <button type="button" class="btn btn-sm btn-sky" style="flex:0 0 auto;" id="saveWaterGoalBtn">حفظ الهدف</button>
+          </div>
+
+          <div class="water-vessel" style="height:155px;">
+            <div class="water-level" id="kitchenWaterLevel"></div>
+            <div class="water-overlay-info">
+              <strong style="font-size:1.35rem;" id="kitchenWaterText">0 مل</strong>
+              <span class="text-muted" id="kitchenWaterLiters">0.00 / 2.50 لتر</span>
+            </div>
+          </div>
+
+          <div class="hydration-presets-grid" id="hydrationPresetsGrid"></div>
+
+          <div class="form-row mt-8">
+            <input type="number" id="customBottleMlInput" min="10" placeholder="سعة قارورتي الخاصة (مل)..." />
+            <button type="button" class="btn btn-sm btn-sky" style="flex:0 0 auto;" id="addCustomBottleBtn">+ إضافة</button>
+            <button type="button" class="btn btn-sm" style="flex:0 0 auto;" id="toggleEditPresetsBtn" title="تعديل سعة الأزرار السريعة">✏️ تعديل الأزرار</button>
+            <button type="button" class="btn btn-sm" style="flex:0 0 auto;" id="resetKitchenWaterBtn" title="تصفير ماء اليوم">🔄</button>
+          </div>
+
+          <div id="editPresetsPanel" class="glass-card-inner mt-8 hidden"></div>
+        </article>
+
+        <!-- Smart Checkable Grocery List (Mine & Husband's) -->
+        <article class="glass-card span-4">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🛒 قائمة المشتريات الذكية</h2>
+              <p class="card-sub">مشترياتي + مشتريات زوجي</p>
+            </div>
+          </div>
+
+          <div class="form-row mb-8">
+            <input type="text" id="groceryItemInput" placeholder="أضيفي غرضاً..." />
+            <select id="groceryOwnerSelect" style="flex:0.55 1 95px;">
+              <option value="mine">مشترياتي</option>
+              <option value="husband">مشتريات زوجي</option>
+            </select>
+            <button type="button" class="btn btn-mint" style="flex:0 0 auto;" id="addGroceryBtn">+</button>
+          </div>
+
+          <div id="groceryList" class="check-list" style="max-height:260px; overflow-y:auto;"></div>
+        </article>
+
+        <!-- Favorite Dishes Archive -->
+        <article class="glass-card span-3">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">❤️ أرشيف أطباقنا المفضلة</h2>
+              <p class="card-sub">وصفات نحب تكرارها</p>
+            </div>
+          </div>
+          <div class="form-row mb-8">
+            <input type="text" id="favDishInput" placeholder="اسم الطبق..." />
+            <button type="button" class="btn btn-peach" style="flex:0 0 auto;" id="addFavDishBtn">+</button>
+          </div>
+          <div id="favDishesList" class="flex-gap"></div>
+        </article>
+
+        <!-- Picky Eater Profile Panel (3 Editable Quick Lists) -->
+        <article class="glass-card featured span-12">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🍽️ بصمتي في الأكل (Picky Eater)</h2>
+              <p class="card-sub">3 قوائم سريعة قابلة للتعديل — تجنّبي الممنوعات، اختاري سريعاً أيام الكسل، واحصلي على نقاط مكافأة عند تجربة تحدٍ لطيف ✨</p>
+            </div>
+            <span class="badge badge-mint" id="pickyBonusBadge">🌟 تحديات منجزة: 0</span>
+          </div>
+
+          <div class="picky-grid">
+            <!-- List 1: Disliked / Forbidden -->
+            <div class="picky-box picky-disliked">
+              <div class="flex-between mb-8">
+                <strong>🚫 أكلات ممنوعة / أكرهها</strong>
+                <span class="text-muted">لتجنبها تماماً</span>
+              </div>
+              <div class="form-row mb-8">
+                <input type="text" id="pickyDislikedInput" placeholder="مثلاً: كزبرة، باذنجان..." />
+                <button type="button" class="btn btn-sm" style="flex:0 0 auto;" data-add-picky="disliked">+ إضافة</button>
+              </div>
+              <div id="pickyDislikedList" class="flex-gap"></div>
+            </div>
+
+            <!-- List 2: Addicted / Cravings -->
+            <div class="picky-box picky-addicted">
+              <div class="flex-between mb-8">
+                <strong>❤️ أكلات أدمن عليها</strong>
+                <span class="text-muted">للاختيار السريع أيام الكسل</span>
+              </div>
+              <div class="form-row mb-8">
+                <input type="text" id="pickyAddictedInput" placeholder="مثلاً: باستا بالجبن، بطاطس..." />
+                <button type="button" class="btn btn-sm btn-peach" style="flex:0 0 auto;" data-add-picky="addicted">+ إضافة</button>
+              </div>
+              <div id="pickyAddictedList" class="flex-gap"></div>
+            </div>
+
+            <!-- List 3: Gentle Challenge with Grocery + Bonus Points -->
+            <div class="picky-box picky-challenge">
+              <div class="flex-between mb-8">
+                <strong>✨ قائمة التحدي اللطيف</strong>
+                <span class="badge badge-mint">+10 نقاط مكافأة 🎁</span>
+              </div>
+              <div class="form-row mb-8">
+                <input type="text" id="pickyChallengeInput" placeholder="أكلة أود التشجع لتجربتها..." />
+                <button type="button" class="btn btn-sm btn-gold" style="flex:0 0 auto;" data-add-picky="challenge">+ إضافة</button>
+              </div>
+              <div id="pickyChallengeList" class="check-list"></div>
+            </div>
+          </div>
+
+          <!-- List 4: Veggies, Fruits & Grains Mini Challenge -->
+          <div class="picky-box picky-produce mt-12">
+            <div class="flex-between mb-8">
+              <div>
+                <strong>🥦🍎🌾 تحدي الخضار، الفواكه، والحبوب</strong>
+                <span class="text-muted" style="margin-right:8px; font-size:0.8rem;">أضيفي عنصراً جديداً كل فترة واضغطي «جربته بنجاح!» عند تجربته</span>
+              </div>
+              <span class="badge badge-mint" id="pickyProduceCountBadge">0 مجرّب بنجاح</span>
+            </div>
+            <div class="form-row mb-8">
+              <input type="text" id="pickyProduceInput" placeholder="مثلاً: بروكلي، كيوي، شوفان، كينوا، أفوكادو..." />
+              <select id="pickyProduceKindSelect" style="flex:0.55 1 130px;">
+                <option value="🥦 خضار">🥦 خضار</option>
+                <option value="🍎 فواكه">🍎 فواكه</option>
+                <option value="🌾 حبوب">🌾 حبوب</option>
+              </select>
+              <button type="button" class="btn btn-sm btn-mint" style="flex:0 0 auto;" id="addPickyProduceBtn">+ إضافة للتحدي</button>
+            </div>
+            <div id="pickyProduceList" class="check-list"></div>
+          </div>
+        </article>
+
+        <!-- Sourdough Bakery, Dough Timer, Protein & Pantry Inventory (2 Sleek Tabs) -->
+        <article class="glass-card featured span-12" id="sourdoughPantryCard">
+          <div class="card-head sp-card-head">
+            <div>
+              <h2 class="card-title">🍞🫙 مخبز الساوردو، البروتين، ومخزون المطبخ</h2>
+              <p class="card-sub">متتبع خميرة الساوردو ومراحل العجينة، سكوبات البروتين، وجرد المطبخ الذكي المرتبط بالمقاضي والنوت بوك</p>
+            </div>
+            <div class="subtabs-bar" role="tablist" aria-label="تبويبات مخبز الساوردو ومخزون المطبخ">
+              <button type="button" class="seg-btn active" data-kitchen-sp-tab="bakery" role="tab" aria-selected="true">🍞🥤 مخبز الساوردو، العجينة، والبروتين</button>
+              <button type="button" class="seg-btn" data-kitchen-sp-tab="pantry" role="tab" aria-selected="false">🧂🫙 مخزون مطبخي (Pantry)</button>
+            </div>
+          </div>
+
+          <!-- ========== SUB-TAB 1: SOURDOUGH BAKERY, DOUGH & PROTEIN ========== -->
+          <div class="sp-tab-panel active" id="sp-panel-bakery">
+            <div class="sp-bento-grid">
+              <!-- 1. Sourdough Starter Tracker -->
+              <div class="glass-card-inner sp-box sp-starter-box">
+                <div class="flex-between mb-8">
+                  <div>
+                    <strong class="sp-box-title">🫙 متتبع حالة خميرة الساوردو (Sourdough Starter)</strong>
+                    <div class="text-muted">حدّدي مكان الخميرة وسجّلي التغذية والفائض بضغطة زر</div>
+                  </div>
+                  <span class="badge badge-gold" id="starterDueBadge">بانتظار أول تغذية</span>
+                </div>
+
+                <!-- Location Toggle -->
+                <div class="sp-location-toggle mb-12">
+                  <button type="button" class="sp-loc-btn active" data-starter-loc="fridge">
+                    <span>❄️ في الثلاجة</span>
+                    <small>تغذية أسبوعية (كل 7 أيام)</small>
+                  </button>
+                  <button type="button" class="sp-loc-btn" data-starter-loc="counter">
+                    <span>🌡️ على الرخامة</span>
+                    <small>تغذية كل 12 / 24 ساعة</small>
+                  </button>
+                </div>
+
+                <!-- Counter Interval Selector (shown when on counter) -->
+                <div class="sp-counter-interval hidden mb-12" id="starterCounterIntervalWrap">
+                  <span class="text-muted">وتيرة التغذية على الرخامة:</span>
+                  <div class="segmented-control">
+                    <button type="button" class="seg-btn active" data-starter-interval="12">كل 12 ساعة</button>
+                    <button type="button" class="seg-btn" data-starter-interval="24">كل 24 ساعة</button>
+                  </div>
+                </div>
+
+                <!-- Feed Now Action & Timestamps -->
+                <div class="sp-feed-hero mb-12">
+                  <div class="sp-feed-times">
+                    <div>
+                      <span class="text-muted">آخر تغذية:</span>
+                      <strong id="starterLastFedText">لم تُسجّل بعد</strong>
+                    </div>
+                    <div>
+                      <span class="text-muted">موعد التغذية القادم:</span>
+                      <strong class="text-gold" id="starterNextFedText">—</strong>
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-gold sp-feed-now-btn" id="starterFeedNowBtn">
+                    تمت التغذية الآن 🌾
+                  </button>
+                </div>
+
+                <!-- Ratio & Discard Inputs -->
+                <div class="sp-meta-grid">
+                  <div class="sp-meta-field">
+                    <label class="text-muted" for="starterRatioInput">نسبة التغذية (Ratio)</label>
+                    <div class="form-row">
+                      <input type="text" id="starterRatioInput" placeholder="مثلاً: 1:1:1 أو 1:2:2" dir="ltr" />
+                    </div>
+                    <div class="sp-ratio-pills mt-8">
+                      <button type="button" class="btn btn-sm" data-starter-ratio="1:1:1">1:1:1</button>
+                      <button type="button" class="btn btn-sm" data-starter-ratio="1:2:2">1:2:2</button>
+                      <button type="button" class="btn btn-sm" data-starter-ratio="1:3:3">1:3:3</button>
+                      <button type="button" class="btn btn-sm" data-starter-ratio="1:5:5">1:5:5</button>
+                    </div>
+                  </div>
+
+                  <div class="sp-meta-field">
+                    <label class="text-muted" for="starterDiscardInput">كمية الفائض المتاح (Discard)</label>
+                    <div class="sp-discard-row">
+                      <button type="button" class="btn btn-sm" id="decDiscardBtn" title="نقص 25 جم">-25</button>
+                      <input type="number" id="starterDiscardInput" min="0" step="5" placeholder="0" dir="ltr" />
+                      <span class="text-muted">جم</span>
+                      <button type="button" class="btn btn-sm btn-mint" id="incDiscardBtn" title="زيادة 25 جم">+25</button>
+                    </div>
+                    <div class="text-muted mt-8" style="font-size:0.78rem;">يُنسخ تلقائياً مع مكونات المطبخ للوصفات ✨</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. Dough Stage Tracker & Timer -->
+              <div class="glass-card-inner sp-box sp-dough-box">
+                <div class="flex-between mb-8">
+                  <div>
+                    <strong class="sp-box-title">⏱️ مؤقت مراحل العجينة (Dough Stage Tracker)</strong>
+                    <div class="text-muted">اختاري المرحلة عند البدء بالعجن وشغّلي المؤقت حتى لا تنسي العجينة</div>
+                  </div>
+                  <span class="badge badge-peach" id="doughActiveBadge">المرحلة: الخلط والراحة</span>
+                </div>
+
+                <!-- Interactive 4-Stage Pipeline -->
+                <div class="dough-stages-bar mb-12" id="doughStagesBar">
+                  <button type="button" class="dough-stage-step active" data-dough-stage="autolyse">
+                    <span class="dough-step-icon">🥣</span>
+                    <strong>الخلط والراحة</strong>
+                    <small>Autolyse</small>
+                  </button>
+                  <span class="dough-arrow" aria-hidden="true">←</span>
+                  <button type="button" class="dough-stage-step" data-dough-stage="bulk">
+                    <span class="dough-step-icon">👐</span>
+                    <strong>الطي والتخمير الأول</strong>
+                    <small>Bulk Ferment</small>
+                  </button>
+                  <span class="dough-arrow" aria-hidden="true">←</span>
+                  <button type="button" class="dough-stage-step" data-dough-stage="cold">
+                    <span class="dough-step-icon">❄️</span>
+                    <strong>التشكيل والتخمير البارد</strong>
+                    <small>بالثلاجة</small>
+                  </button>
+                  <span class="dough-arrow" aria-hidden="true">←</span>
+                  <button type="button" class="dough-stage-step" data-dough-stage="bake">
+                    <span class="dough-step-icon">🔥</span>
+                    <strong>الخبز</strong>
+                    <small>Baking</small>
+                  </button>
+                </div>
+
+                <!-- Stage Timer Display & Controls -->
+                <div class="dough-timer-panel">
+                  <div class="dough-timer-top">
+                    <div>
+                      <div class="text-muted" id="doughStageLabel">الخلط والراحة (Autolyse)</div>
+                      <div class="dough-timer-clock" id="doughTimerDisplay" dir="ltr">00:45:00</div>
+                    </div>
+                    <div class="dough-duration-edit">
+                      <label class="text-muted" for="doughDurationHours">مدة المرحلة:</label>
+                      <div class="flex-gap">
+                        <input type="number" id="doughDurationHours" min="0" max="72" value="0" style="width:62px;" dir="ltr" title="ساعات" />
+                        <span class="text-muted">س</span>
+                        <input type="number" id="doughDurationMins" min="0" max="59" value="45" style="width:62px;" dir="ltr" title="دقائق" />
+                        <span class="text-muted">د</span>
+                        <button type="button" class="btn btn-sm" id="applyDoughDurationBtn">ضبط</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dough-progress-track mb-12">
+                    <div class="dough-progress-fill" id="doughProgressFill" style="width:0%;"></div>
+                  </div>
+
+                  <div class="flex-gap" style="flex-wrap:wrap;">
+                    <button type="button" class="btn btn-primary" id="toggleDoughTimerBtn">▶️ تشغيل المؤقت</button>
+                    <button type="button" class="btn btn-sm" id="resetDoughTimerBtn">🔄 إعادة المرحلة</button>
+                    <button type="button" class="btn btn-sm btn-mint" id="nextDoughStageBtn">✓ إنهاء والانتقال للتالية</button>
+                    <button type="button" class="btn btn-sm" id="resetAllDoughBtn" title="بدء عجينة جديدة">🍞 عجينة جديدة</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. Protein Scoop Tracker & Sourdough/Protein Recipe Book -->
+              <div class="glass-card-inner sp-box sp-protein-box">
+                <div class="flex-between mb-8">
+                  <div>
+                    <strong class="sp-box-title">🥤 متتبع سكوب البروتين اليومي</strong>
+                    <div class="text-muted">سجّلي سكوب البروتين بضغطة زر واحدة</div>
+                  </div>
+                  <span class="badge badge-mint" id="proteinTodayCountBadge">اليوم: 0 سكوب</span>
+                </div>
+
+                <div class="protein-quick-grid mb-12">
+                  <button type="button" class="protein-quick-btn" data-log-protein="shake">
+                    <span>🥛</span>
+                    <strong>مخفوق بالحليب</strong>
+                    <small>+1 سكوب</small>
+                  </button>
+                  <button type="button" class="protein-quick-btn" data-log-protein="dessert">
+                    <span>🍪</span>
+                    <strong>في حلى منزلي</strong>
+                    <small>+1 سكوب</small>
+                  </button>
+                  <button type="button" class="protein-quick-btn" data-log-protein="meal">
+                    <span>🥣</span>
+                    <strong>في وجبة</strong>
+                    <small>+1 سكوب</small>
+                  </button>
+                </div>
+
+                <div id="proteinTodayLogList" class="flex-gap"></div>
+              </div>
+
+              <!-- 4. Sourdough & Protein Recipe Book -->
+              <div class="glass-card-inner sp-box sp-recipes-box">
+                <div class="flex-between mb-8">
+                  <div>
+                    <strong class="sp-box-title">📖 دفتر وصفات «ساوردو & بروتين» المفضلة</strong>
+                    <div class="text-muted">احفظي وصفاتكِ المفضلة وأرسلي مكوناتها للمقاضي بضغطة زر</div>
+                  </div>
+                  <span class="badge badge-peach" id="spRecipesCountBadge">0 وصفات</span>
+                </div>
+
+                <div class="sp-recipe-form mb-12">
+                  <div class="form-row mb-8">
+                    <input type="text" id="spRecipeNameInput" placeholder="اسم الوصفة (مثلاً: بروتين بار الساوردو، بانكيك فائض الساوردو...)" />
+                    <select id="spRecipeTagSelect" style="flex:0 0 155px;">
+                      <option value="ساوردو & بروتين">🍞🥤 ساوردو & بروتين</option>
+                      <option value="فائض الساوردو">🫙 فائض الساوردو</option>
+                      <option value="حلى بروتين">🍪 حلى بروتين</option>
+                      <option value="خبز ساوردو">🥖 خبز ساوردو</option>
+                    </select>
+                  </div>
+                  <div class="form-row">
+                    <input type="text" id="spRecipeIngredientsInput" placeholder="المكونات (افصليها بفاصلة: شوفان، سكوب بروتين فانيلا، فائض ساوردو، عسل...)" />
+                    <button type="button" class="btn btn-gold" style="flex:0 0 auto;" id="addSpRecipeBtn">+ حفظ الوصفة</button>
+                  </div>
+                </div>
+
+                <div id="spRecipesList" class="sp-recipes-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========== SUB-TAB 2: PANTRY INVENTORY ========== -->
+          <div class="sp-tab-panel" id="sp-panel-pantry">
+            <!-- Top Actions Bar: Smart Copy for Notebook + Add Category -->
+            <div class="pantry-toolbar glass-card-inner mb-12">
+              <div class="pantry-toolbar-info">
+                <div class="flex-gap" style="flex-wrap:wrap;">
+                  <span class="badge badge-mint" id="pantryAvailableCount">🟢 متوفر: 0</span>
+                  <span class="badge badge-gold" id="pantryLowCount">🟡 قارب على النفاد: 0</span>
+                  <span class="badge badge-rose" id="pantryOutCount">🔴 نفد: 0</span>
+                  <span class="badge badge-sky" id="pantryDiscardPreview">🫙 فائض الساوردو: 0 جم</span>
+                </div>
+                <button type="button" class="btn btn-gold" id="copyPantryPromptBtn">
+                  📋 انسخ المتوفر للوصفات
+                </button>
+              </div>
+
+              <div class="form-row mt-8">
+                <input type="text" id="newPantryCatInput" placeholder="أضيفي تصنيفاً جديداً (مثلاً: مكسرات وبذور 🥜، مشروبات صحية 🍵...)" />
+                <button type="button" class="btn btn-sm btn-primary" style="flex:0 0 auto;" id="addPantryCatBtn">+ تصنيف جديد</button>
+              </div>
+            </div>
+
+            <!-- Pantry Categories Grid -->
+            <div class="pantry-grid" id="pantryCategoriesGrid"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5B: POUR-OVER COFFEE & TEA CORNER ==================== -->
+    <section class="section-view" id="tab-coffee">
+      <div class="bento-grid">
+        <!-- Pour-Over Calculator (V60 / Chemex) & Interactive Pour Timer -->
+        <article class="glass-card featured span-7">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">☕ حاسبة القهوة المقطرة ومؤقت الصبّات</h2>
+              <p class="card-sub">V60 / Chemex — أدخلي وزن البن والريشيو لحساب الماء وتشغيل مؤقت التقطير التفاعلي</p>
+            </div>
+            <div class="segmented-control">
+              <button type="button" class="seg-btn active" data-brew-method="V60">V60</button>
+              <button type="button" class="seg-btn" data-brew-method="Chemex">Chemex</button>
+            </div>
+          </div>
+
+          <div class="form-row mb-12">
+            <div>
+              <label class="text-muted">وزن البن (جرام)</label>
+              <input type="number" id="coffeeGramsInput" min="5" max="100" value="15" />
+            </div>
+            <div>
+              <label class="text-muted">الريشيو (Ratio)</label>
+              <div class="segmented-control" style="width:100%;">
+                <button type="button" class="seg-btn active" style="flex:1;justify-content:center;" data-brew-ratio="15">1:15</button>
+                <button type="button" class="seg-btn" style="flex:1;justify-content:center;" data-brew-ratio="16">1:16</button>
+              </div>
+            </div>
+            <div class="glass-card-inner" style="text-align:center;">
+              <div class="text-muted">كمية الماء المطلوبة</div>
+              <strong class="text-gold" style="font-size:1.25rem;" id="brewTotalWaterText">225 مل</strong>
+            </div>
+          </div>
+
+          <div class="pour-stages-grid mb-12" id="pourStagesGrid">
+            <div class="pour-stage" id="pourStage1">
+              <div class="text-muted">1. الترطيب (Bloom)</div>
+              <strong id="stageBloomWater">30 مل</strong>
+              <div class="text-muted">0:00 – 0:45</div>
+            </div>
+            <div class="pour-stage" id="pourStage2">
+              <div class="text-muted">2. الصبة الأولى</div>
+              <strong id="stagePour1Water">حتى 135 مل</strong>
+              <div class="text-muted">0:45 – 1:30</div>
+            </div>
+            <div class="pour-stage" id="pourStage3">
+              <div class="text-muted">3. الصبة الثانية</div>
+              <strong id="stagePour2Water">حتى 225 مل</strong>
+              <div class="text-muted">1:30 – 2:30</div>
+            </div>
+          </div>
+
+          <div class="glass-card-inner flex-between">
+            <div class="flex-gap">
+              <span class="timer-pill" id="pourTimerDisplay" style="font-size:1.15rem; padding:6px 16px;">00:00</span>
+              <strong id="pourStageLiveLabel" class="text-muted">جاهزة للترطيب (Bloom) ☕</strong>
+            </div>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-sm btn-primary" id="startPourTimerBtn">▶️ ابدأ التقطير</button>
+              <button type="button" class="btn btn-sm" id="pausePourTimerBtn">⏸️ إيقاف</button>
+              <button type="button" class="btn btn-sm" id="resetPourTimerBtn">🔄 إعادة</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Mood & Sweet Pairing Card -->
+        <article class="glass-card span-5">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="companion-avatar">
+                <svg width="40" height="40"><use href="#svg-panda"></use></svg>
+              </div>
+              <div>
+                <h2 class="card-title">☕🍫 جلسة المزاج والحلى</h2>
+                <p class="card-sub">Mood & Sweet Pairing • استراحة دافئة 15 دقيقة</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card-inner mb-12">
+            <div class="flex-between mb-8">
+              <span class="text-muted">مشروبي الحالي:</span>
+              <strong id="pairingDrinkLabel">قهوة مقطرة V60 (15g)</strong>
+            </div>
+            <div class="flex-between">
+              <span class="text-muted">حصة الحلى من مخطط الوجبات:</span>
+              <strong class="text-gold" id="pairingDessertLabel">حصة الحلى اليومية 🍫</strong>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary mb-12" style="width:100%;" id="startMoodSweetBtn">
+            ☕🍫 ابدأ جلسة المزاج والحلى (استراحة دافئة 15 دقيقة)
+          </button>
+
+          <p class="text-muted" style="text-align:center;">
+            تُحتسب تلقائياً ضمن نقاط العناية بالذات والمكافأة اليومية (+8 نقاط ✨) مع الباندا المسترخية 🐼
+          </p>
+        </article>
+
+        <!-- Tea & Coffee Recipes Notebook -->
+        <article class="glass-card span-12">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🍵📖 دفتر وصفات الشاي والقهوة</h2>
+              <p class="card-sub">احفظي نوع البن أو الشاي، درجة الحرارة، الإضافات، وتقييمك للطعم — مع الإضافة السريعة للمقاضي</p>
+            </div>
+            <button type="button" class="btn btn-gold" id="whatToDrinkBtn">🎲 ماذا أحتسي اليوم؟</button>
+          </div>
+
+          <div id="whatToDrinkResult" class="spot-random-banner mb-12 hidden"></div>
+
+          <div class="glass-card-inner mb-12">
+            <div class="form-row mb-8">
+              <input type="text" id="recipeNameInput" placeholder="اسم البن أو الشاي (مثلاً: إثيوبي مغسول، شاي ياسمين...)" />
+              <select id="recipeTypeSelect" style="flex:0.55 1 130px;">
+                <option value="قهوة مقطرة">☕ قهوة مقطرة</option>
+                <option value="شاي">🍵 شاي</option>
+                <option value="إسبريسو">🤎 إسبريسو / لاتيه</option>
+                <option value="مشروب بارد">🧊 مشروب بارد</option>
+              </select>
+              <input type="number" id="recipeTempInput" min="4" max="100" placeholder="الحرارة °C (مثلاً 92)" style="flex:0.45 1 115px;" />
+            </div>
+            <div class="form-row">
+              <input type="text" id="recipeNotesInput" placeholder="الإضافات والملاحظات (مثلاً: حليب شوفان، هيل، عسل...)" />
+              <div class="star-picker" id="recipeStarPicker" aria-label="تقييم الطعم">
+                <button type="button" class="star-btn active" data-rstar="1">★</button>
+                <button type="button" class="star-btn active" data-rstar="2">★</button>
+                <button type="button" class="star-btn active" data-rstar="3">★</button>
+                <button type="button" class="star-btn active" data-rstar="4">★</button>
+                <button type="button" class="star-btn active" data-rstar="5">★</button>
+              </div>
+              <button type="button" class="btn btn-primary" style="flex:0 0 auto;" id="addCoffeeRecipeBtn">+ حفظ الوصفة ☕</button>
+            </div>
+          </div>
+
+          <div id="coffeeRecipesList" class="bento-grid" style="gap:12px;"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: FEMININE HEALTH, SUPPLEMENTS & EXPIRY ==================== -->
+    <section class="section-view" id="tab-health">
+      <div class="bento-grid">
+        <!-- Cycle, Ovulation & Mood Calendar -->
+        <article class="glass-card featured span-6">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🌸 متتبع الدورة والخصوبة والمزاج</h2>
+              <p class="card-sub">تحديد أيام الدورة والتبويض (للتخطيط للحمل) وأنماط المزاج</p>
+            </div>
+          </div>
+
+          <div class="form-row mb-12">
+            <div>
+              <label class="text-muted">تاريخ بداية آخر دورة</label>
+              <input type="date" id="lastPeriodDate" />
+            </div>
+            <div>
+              <label class="text-muted">طول الدورة (أيام)</label>
+              <input type="number" id="cycleLengthInput" value="28" min="21" max="40" />
+            </div>
+          </div>
+
+          <div class="glass-card-inner mb-12 flex-between" id="fertilitySummaryBox">
+            <span>حدّدي تاريخ آخر دورة لحساب أيام التبويض والخصوبة 🌸</span>
+          </div>
+
+          <div class="calendar-grid" id="cycleCalendarGrid"></div>
+
+          <div class="legend-row">
+            <span class="legend-chip"><span class="legend-dot" style="background:var(--accent-rose)"></span>أيام الدورة</span>
+            <span class="legend-chip"><span class="legend-dot" style="background:var(--accent-mint)"></span>نافذة الخصوبة</span>
+            <span class="legend-chip"><span class="legend-dot" style="background:var(--gold)"></span>يوم التبويض</span>
+          </div>
+        </article>
+
+        <!-- Time-Slotted Supplements & Products -->
+        <article class="glass-card span-6">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">💊 المكملات والمنتجات حسب الوقت</h2>
+              <p class="card-sub">على الريق / مع الوجبات / قبل التمرين / قبل النوم / أيام محددة</p>
+            </div>
+          </div>
+
+          <div class="form-row mb-12">
+            <input type="text" id="suppNameInput" placeholder="اسم المكمل أو المنتج..." />
+            <select id="suppTimeSelect">
+              <option value="على الريق">🌅 على الريق</option>
+              <option value="مع الوجبات">🍽️ مع الوجبات</option>
+              <option value="قبل التمرين">⚡ قبل التمرين</option>
+              <option value="قبل النوم">🌙 قبل النوم</option>
+              <option value="أيام محددة">📅 أيام محددة في الأسبوع</option>
+            </select>
+            <button type="button" class="btn btn-mint" style="flex:0 0 auto;" id="addSuppBtn">+ إضافة</button>
+          </div>
+
+          <div id="supplementsList" class="check-list"></div>
+        </article>
+
+        <!-- Smart Recurring Self-Care Tasks -->
+        <article class="glass-card span-12">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🔄 مهام العناية المتكررة والذكية 🌸</h2>
+              <p class="card-sub">روتينات البشرة، الشعر، والماسكات بتكرار مرن (يومي، كل يومين، أسبوعي، شهري، أو تلقائي ذكي 🤖)</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" data-open-smart-task="care">+ مهمة عناية متكررة 🔄</button>
+          </div>
+          <div id="sectionSmartTasks-care" class="check-list"></div>
+        </article>
+
+        <!-- Periodic Renewal & Expiry Countdowns -->
+        <article class="glass-card span-12">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🔄 التجديد الدوري وتواريخ الصلاحية</h2>
+              <p class="card-sub">فرشاة الأسنان، إسفنجة المواعين، منتجات البشرة المفتوحة — مع اقتراح الإضافة للمشتريات</p>
+            </div>
+          </div>
+
+          <div class="form-row mb-12">
+            <input type="text" id="renewalNameInput" placeholder="الأداة أو المنتج (مثلاً: فرشاة الأسنان، سيروم فيتامين C)..." />
+            <input type="number" id="renewalDaysInput" placeholder="تُجدد كل (يوم)" value="90" style="flex:0.45 1 110px;" />
+            <button type="button" class="btn btn-gold" style="flex:0 0 auto;" id="addRenewalBtn">+ إضافة متابعة</button>
+          </div>
+
+          <div id="renewalsList" class="bento-grid" style="gap:10px;"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: FITNESS, INBODY & APPOINTMENTS ==================== -->
+    <section class="section-view" id="tab-fitness">
+      <div class="bento-grid">
+        <!-- Planfit-Compatible Workouts + Sleep & Steps -->
+        <article class="glass-card featured span-5">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🧘‍♀️ التمارين (متوافق مع Planfit)</h2>
+              <p class="card-sub">مرونة، قوة لطيفة للاستعداد للحمل، ومشي</p>
+            </div>
+            <a href="https://planfit.ai/" target="_blank" rel="noopener" class="btn btn-sm btn-sky">فتح Planfit ↗</a>
+          </div>
+
+          <div id="workoutsList" class="check-list mb-12"></div>
+
+          <div class="glass-card-inner">
+            <div class="flex-between mb-8">
+              <div class="flex-gap">
+                <svg width="26" height="26"><use href="#svg-panda"></use></svg>
+                <strong>النوم والخطوات اليومية</strong>
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <label class="text-muted">ساعات النوم 🌙</label>
+                <input type="number" id="sleepHoursInput" step="0.5" min="0" max="16" value="7.5" />
+              </div>
+              <div>
+                <label class="text-muted">الخطوات اليومية 👟</label>
+                <input type="number" id="dailyStepsInput" step="100" min="0" value="5000" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- InBody Log & Interactive Line Chart -->
+        <article class="glass-card span-7">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">📈 سجل قياسات الـ InBody</h2>
+              <p class="card-sub">Weight • SMM • Fat Mass • PBF • VFL • BMR</p>
+            </div>
+            <select id="inbodyMetricSelect" style="width:auto; padding:5px 10px;">
+              <option value="weight">الوزن (Weight)</option>
+              <option value="smm">كتلة العضلات (SMM)</option>
+              <option value="fatMass">كتلة الدهون (Fat Mass)</option>
+              <option value="pbf">نسبة الدهون (PBF %)</option>
+              <option value="vfl">الدهون الحشوية (VFL)</option>
+              <option value="bmr">معدل الأيض (BMR)</option>
+            </select>
+          </div>
+
+          <div class="chart-box mb-12" id="inbodyChartBox"></div>
+
+          <div class="form-row mb-8">
+            <input type="number" step="0.1" id="ibWeight" placeholder="الوزن kg" />
+            <input type="number" step="0.1" id="ibSmm" placeholder="العضلات SMM" />
+            <input type="number" step="0.1" id="ibFat" placeholder="الدهون Fat" />
+            <input type="number" step="0.1" id="ibPbf" placeholder="نسبة PBF%" />
+            <input type="number" step="1" id="ibVfl" placeholder="الحشوية VFL" />
+            <input type="number" step="1" id="ibBmr" placeholder="الأيض BMR" />
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="addInbodyBtn">+ تسجيل قياس InBody جديد</button>
+        </article>
+
+        <!-- 3-Color Appointments, Events & Guest Hosting Prep -->
+        <article class="glass-card span-12">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">📅 المواعيد والمناسبات واستقبال الضيوف</h2>
+              <p class="card-sub">🔵 طبي وInBody • 🍑 بيطري للقطة • 🟡 STEP ومناسبات • 🫖 تحضير استقبال ضيوف</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-peach" id="quickGuestPrepBtn">🫖 تحضير استقبال ضيوف</button>
+          </div>
+
+          <div class="form-row mb-12">
+            <input type="text" id="apptTitleInput" placeholder="عنوان الموعد أو المناسبة (مثلاً: استقبال أهلي / صديقاتي)..." />
+            <input type="date" id="apptDateInput" />
+            <select id="apptCatSelect">
+              <option value="medical">🔵 طبي / InBody</option>
+              <option value="vet">🍑 بيطري لقطتي</option>
+              <option value="event">🟡 STEP / مناسبة سعيدة</option>
+              <option value="guests">🫖 تحضير استقبال ضيوف</option>
+            </select>
+            <input type="text" id="apptPrepInput" placeholder="تجهيزات إضافية مفصولة بفاصلة (اختياري)..." />
+            <button type="button" class="btn btn-gold" style="flex:0 0 auto;" id="addApptBtn">+ إضافة موعد</button>
+          </div>
+
+          <!-- Guest Hosting Hospitality Type & Majlis Quick Prep Panel -->
+          <div id="guestPrepPanel" class="glass-card-inner guest-prep-panel mb-12 hidden">
+            <div class="flex-between mb-8">
+              <strong>🫖 إعدادات استقبال الضيوف ومجلس الضيوف</strong>
+              <span class="badge badge-peach">تُضاف قائمة تجهيز المجلس تلقائياً</span>
+            </div>
+            <div class="form-row mb-8" style="align-items:center;">
+              <span class="text-muted" style="flex:0 0 auto;">نوع الضيافة:</span>
+              <div class="flex-gap" id="guestHospitalityPicker">
+                <button type="button" class="btn btn-sm active-state" data-hosp-type="طبخ منزلي">🍲 طبخ منزلي</button>
+                <button type="button" class="btn btn-sm" data-hosp-type="طلب جاهز">🛵 طلب جاهز</button>
+                <button type="button" class="btn btn-sm" data-hosp-type="قهوة وحلى">☕🍰 قهوة وحلى</button>
+              </div>
+            </div>
+            <div class="text-muted" id="guestMajlisPreview" style="font-size:0.82rem;"></div>
+          </div>
+
+          <div id="appointmentsList" class="bento-grid" style="gap:10px;"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 8: WARDROBE & MAKEUP SHOPPING/RENEWAL ==================== -->
+    <section class="section-view" id="tab-wardrobe">
+      <div class="bento-grid">
+        <!-- Wardrobe & Makeup Shopping / Renewal Schedule -->
+        <article class="glass-card featured span-7">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🛍️💄 مواعيد شراء وتجديد الملابس والمكياج</h2>
+              <p class="card-sub">تابعي مواعيد تجديد مستحضرات المكياج وشراء احتياجات الملابس والعبايات بالعدّ التنازلي</p>
+            </div>
+            <span class="badge badge-gold" id="shopRenewCountBadge">0 عنصر قادم</span>
+          </div>
+
+          <div class="glass-card-inner mb-12">
+            <div class="form-row mb-8">
+              <input type="text" id="shopRenewNameInput" placeholder="اسم القطعة أو المنتج (مثلاً: ماسكارا، فاونديشن، عباية، حذاء رياضي...)" />
+              <select id="shopRenewCatSelect" style="flex:0.75 1 150px;">
+                <option value="مكياج وتجميل">💄 مكياج وتجميل</option>
+                <option value="ملابس وعبايات">👗 ملابس وعبايات</option>
+                <option value="أحذية وحقائب">👠 أحذية وحقائب</option>
+                <option value="عطور وإكسسوارات">🧴 عطور وإكسسوارات</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <input type="date" id="shopRenewDateInput" style="flex:0.55 1 135px;" title="موعد الشراء أو التجديد" />
+              <input type="text" id="shopRenewNoteInput" placeholder="الميزانية / الماركة / ملاحظة (اختياري)..." />
+              <button type="button" class="btn btn-primary" style="flex:0 0 auto;" id="addShopRenewBtn">+ إضافة موعد 🛍️</button>
+            </div>
+          </div>
+
+          <div class="flex-gap mb-12" id="shopRenewFilterBar">
+            <button type="button" class="btn btn-sm active-state" data-shoprenew-filter="all">الكل</button>
+            <button type="button" class="btn btn-sm" data-shoprenew-filter="مكياج وتجميل">💄 مكياج</button>
+            <button type="button" class="btn btn-sm" data-shoprenew-filter="ملابس وعبايات">👗 ملابس وعبايات</button>
+            <button type="button" class="btn btn-sm" data-shoprenew-filter="أحذية وحقائب">👠 أحذية وحقائب</button>
+            <button type="button" class="btn btn-sm" data-shoprenew-filter="عطور وإكسسوارات">🧴 عطور وإكسسوارات</button>
+          </div>
+
+          <div id="shopRenewGrid" class="bento-grid" style="gap:12px;"></div>
+        </article>
+
+        <!-- Closet Audit & Organization Tracker -->
+        <article class="glass-card span-5">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🧺 متتبع جرد وتنظيم غرفة الملابس</h2>
+              <p class="card-sub">سجّلي القطع التي تحتاج غسيل جاف أو تعديل أو تبرع لتبقى غرفتك مرتبة دائماً</p>
+            </div>
+          </div>
+
+          <div class="glass-card-inner mb-12">
+            <div class="form-row mb-8">
+              <input type="text" id="auditItemInput" placeholder="اسم القطعة (مثلاً: عباية كريب، بليزر...)" />
+              <select id="auditStatusSelect" style="flex:0.65 1 120px;">
+                <option value="غسيل جاف">🧼 غسيل جاف</option>
+                <option value="تعديل">🧵 تعديل</option>
+                <option value="تبرع">🤍 تبرع</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <input type="text" id="auditNoteInput" placeholder="ملاحظة سريعة (مثلاً: تقصير الكم، مغسلة الحي...)" />
+              <button type="button" class="btn btn-mint" style="flex:0 0 auto;" id="addAuditBtn">+ تسجيل</button>
+            </div>
+          </div>
+
+          <div class="flex-gap mb-12" id="auditFilterBar">
+            <button type="button" class="btn btn-sm active-state" data-audit-filter="all">الكل</button>
+            <button type="button" class="btn btn-sm" data-audit-filter="غسيل جاف">🧼 غسيل جاف</button>
+            <button type="button" class="btn btn-sm" data-audit-filter="تعديل">🧵 تعديل</button>
+            <button type="button" class="btn btn-sm" data-audit-filter="تبرع">🤍 تبرع</button>
+          </div>
+
+          <div id="closetAuditList" class="check-list"></div>
+        </article>
+
+        <!-- Weekend Bag Packing Checklist -->
+        <article class="glass-card featured span-12">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🧳 قائمة 'حقيبة الويكند'</h2>
+              <p class="card-sub">قائمة تجهيز سريعة قابلة للتعديل والتصفير لأساسيات السفر القصير</p>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-mint" id="weekendBagCountBadge">0 / 4 جاهز</span>
+              <button type="button" class="btn btn-sm btn-gold" id="resetWeekendBagBtn">🔄 تصفير الحقيبة</button>
+            </div>
+          </div>
+
+          <div class="form-row mb-12">
+            <input type="text" id="weekendBagInput" placeholder="أضيفي غرضاً لحقيبة الويكند (مثلاً: عطر، نظارة شمسية...)" />
+            <button type="button" class="btn btn-primary" style="flex:0 0 auto;" id="addWeekendBagBtn">+ إضافة للحقيبة 🧳</button>
+          </div>
+
+          <div id="weekendBagList" class="bento-grid" style="gap:10px;"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 9: INSPIRATION VAULT & MY SPOTS ==================== -->
+    <section class="section-view" id="tab-vault">
+      <div class="bento-grid">
+        <!-- Header & Sleek Dual Sub-Tabs -->
+        <article class="glass-card featured span-12">
+          <div class="flex-between">
+            <div>
+              <h2 class="card-title">✨📍 خزنة الإلهام وتجارب الأماكن</h2>
+              <p class="card-sub">احفظي الروتينات والأفكار الملهمة وقيّمي أفضل المطاعم والمقاهي والأماكن</p>
+            </div>
+            <div class="subtabs-bar" role="tablist">
+              <button type="button" class="seg-btn active" data-vault-subtab="inspiration">✨ خزنة الإلهام والروتينات</button>
+              <button type="button" class="seg-btn" data-vault-subtab="spots">📍 دليل وتقييم الأماكن</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- SUB-TAB 1: SAVED INSPIRATION -->
+        <div class="span-12 subtab-panel active" id="subtab-inspiration">
+          <div class="bento-grid">
+            <article class="glass-card span-5">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">✨ إضافة فيديو أو روتين ملهم</h3>
+                  <p class="card-sub">احفظيه هنا وانقليه لمهام يومك متى قررتِ تطبيقه</p>
+                </div>
+              </div>
+              <div class="check-list">
+                <input type="text" id="inspTitleInput" placeholder="عنوان الفيديو أو الروتين..." />
+                <input type="text" id="inspUrlInput" placeholder="الرابط (URL) — يوتيوب، تيك توك، إنستغرام..." dir="ltr" />
+                <select id="inspCatSelect">
+                  <option value="تمرين مرونة">🧘‍♀️ تمرين مرونة</option>
+                  <option value="عناية بالبشرة">🌸 عناية بالبشرة</option>
+                  <option value="تنسيق ملابس">👗 تنسيق ملابس</option>
+                  <option value="وصفة حلى وقهوة">☕🍰 وصفة حلى وقهوة</option>
+                  <option value="فكرة لمتجر الشموع">🕯️ فكرة لمتجر الشموع</option>
+                </select>
+                <button type="button" class="btn btn-primary" id="addInspBtn">+ حفظ في خزنة الإلهام ✨</button>
+              </div>
+            </article>
+
+            <article class="glass-card span-7">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">📚 الروتينات المحفوظة (Saved Inspiration)</h3>
+                  <p class="card-sub">اضغطي "نقل إلى مهام اليوم ⚡" أو "أضف للمقاضي 🛒"</p>
+                </div>
+                <select id="inspFilterSelect" style="width:auto; padding:5px 10px;">
+                  <option value="all">الكل</option>
+                  <option value="تمرين مرونة">تمرين مرونة</option>
+                  <option value="عناية بالبشرة">عناية بالبشرة</option>
+                  <option value="تنسيق ملابس">تنسيق ملابس</option>
+                  <option value="وصفة حلى وقهوة">وصفة حلى وقهوة</option>
+                  <option value="فكرة لمتجر الشموع">فكرة لمتجر الشموع</option>
+                </select>
+              </div>
+              <div id="inspirationVaultList" class="bento-grid" style="gap:12px;"></div>
+            </article>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 2: MY SPOTS & REVIEWS -->
+        <div class="span-12 subtab-panel" id="subtab-spots">
+          <div class="bento-grid">
+            <article class="glass-card span-5">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">📍 تسجيل وتقييم مكان جديد</h3>
+                  <p class="card-sub">مطاعم، مقاهي، نزهات، وأماكن مناسبة للقطط</p>
+                </div>
+              </div>
+              <div class="check-list">
+                <input type="text" id="spotNameInput" placeholder="اسم المطعم، المقهى، أو المكان الترفيهي..." />
+                <select id="spotCatSelect">
+                  <option value="مطعم">🍽️ مطعم</option>
+                  <option value="مقهى">☕ مقهى</option>
+                  <option value="نزهة">🌿 نزهة</option>
+                  <option value="مكان مناسب للقطط">🐱 مكان مناسب للقطط</option>
+                </select>
+
+                <div class="glass-card-inner flex-between">
+                  <span class="text-muted">التقييم (نجوم ذهبية):</span>
+                  <div class="star-picker" id="spotStarPicker" aria-label="تقييم من 1 إلى 5 نجوم">
+                    <button type="button" class="star-btn active" data-star="1">★</button>
+                    <button type="button" class="star-btn active" data-star="2">★</button>
+                    <button type="button" class="star-btn active" data-star="3">★</button>
+                    <button type="button" class="star-btn active" data-star="4">★</button>
+                    <button type="button" class="star-btn active" data-star="5">★</button>
+                  </div>
+                </div>
+
+                <textarea id="spotNoteInput" rows="2" placeholder="أفضل طلب جربته / ملاحظتي..."></textarea>
+
+                <div class="segmented-control" style="width:100%;">
+                  <button type="button" class="seg-btn active" style="flex:1;justify-content:center;" data-spot-verdict="return">❤️ يستحق العودة</button>
+                  <button type="button" class="seg-btn" style="flex:1;justify-content:center;" data-spot-verdict="once">✨ تجربة لمرة واحدة</button>
+                </div>
+
+                <button type="button" class="btn btn-primary" id="addSpotBtn">+ حفظ المكان في الدليل 📍</button>
+              </div>
+            </article>
+
+            <article class="glass-card span-7">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">🌟 دليل وتقييم الأماكن (My Spots & Reviews)</h3>
+                  <p class="card-sub">اختاري مكاناً للويكند من الأماكن ذات الـ 5 نجوم</p>
+                </div>
+                <button type="button" class="btn btn-gold" id="whereToGoBtn">🎲 وين نروح اليوم؟</button>
+              </div>
+
+              <div id="whereToGoResult" class="spot-random-banner mb-12 hidden"></div>
+              <div id="spotsReviewsList" class="bento-grid" style="gap:12px;"></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== FLOATING QUICK IDEA BUTTON ==================== -->
+  <button type="button" class="fab-idea" id="fabQuickIdea">
+    <span>+</span>
+    <span>فكرة سريعة</span>
+  </button>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Quick Idea Modal -->
+  <div class="modal-backdrop" id="ideaModal">
+    <div class="modal-box">
+      <div class="card-head">
+        <h3 class="card-title">💡 تدوين فكرة سريعة في ثانيتين</h3>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="ideaModal">✕</button>
+      </div>
+      <div class="form-row mb-12">
+        <select id="ideaCategorySelect">
+          <option value="متجر">🕯️ متجر الشموع</option>
+          <option value="بيت">🏡 بيت</option>
+          <option value="صحة">🌸 صحة</option>
+          <option value="دراسة">📘 دراسة</option>
+          <option value="مانهوا">🌙 مانهوا</option>
+        </select>
+      </div>
+      <textarea id="ideaTextInput" rows="3" placeholder="اكتبي فكرتك العابرة هنا قبل أن تطير..."></textarea>
+      <div class="flex-between mt-12">
+        <button type="button" class="btn" data-close-modal="ideaModal">إغلاق</button>
+        <button type="button" class="btn btn-primary" id="saveIdeaBtn">حفظ الفكرة ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Random 10-Min Step Modal -->
+  <div class="modal-backdrop" id="randomStepModal">
+    <div class="modal-box">
+      <div class="card-head">
+        <h3 class="card-title">🎲 خطوتك السريعة (10 دقائق فقط!)</h3>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="randomStepModal">✕</button>
+      </div>
+      <div class="glass-card-inner mb-12" style="text-align:center; padding:20px;">
+        <p class="text-muted mb-8">لتجاوز الكسل والبدء الآن بدون ضغط:</p>
+        <h4 id="randomStepText" style="font-size:1.15rem; margin-bottom:12px;">...</h4>
+        <div class="timer-pill" id="randomTimerDisplay" style="display:inline-block; font-size:1.25rem; padding:6px 18px;">10:00</div>
+      </div>
+      <div class="flex-between">
+        <button type="button" class="btn btn-plum" id="rerollStepBtn">🎲 اختيار أخرى</button>
+        <button type="button" class="btn btn-primary" id="startRandomTimerBtn">▶️ ابدأي الـ 10 دقائق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sugar Craving Emergency 3-Step Modal -->
+  <div class="modal-backdrop" id="sugarModal">
+    <div class="modal-box">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <svg width="36" height="36"><use href="#svg-panda"></use></svg>
+          <h3 class="card-title">🍫🐼 خطة طوارئ شهوة السكر</h3>
+        </div>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="sugarModal">✕</button>
+      </div>
+      <div class="check-list mb-12">
+        <div class="glass-card-inner">
+          <strong>1. كوب ماء بارد + 3 أنفاس عميقة 💧</strong>
+          <p class="text-muted">أحياناً العطش أو التوتر يتنكران على شكل رغبة مفاجئة في السكر.</p>
+        </div>
+        <div class="glass-card-inner">
+          <strong>2. تأجيل لطيف لمدة 10 دقائق ⏳</strong>
+          <p class="text-muted">قومي بتغيير مكانك أو افتحي فصلاً من المانهوا أو اشربي شاياً دافئاً بالقرفة.</p>
+        </div>
+        <div class="glass-card-inner">
+          <strong>3. بديل ذكي ومُشبع بدون حرمان 🍓</strong>
+          <p class="text-muted">إذا استمرت الرغبة: مكعبان شوكولاتة داكنة، تمرة مع زبدة لوز، أو زبادي يوناني بالعسل.</p>
+        </div>
+      </div>
+      <button type="button" class="btn btn-mint" style="width:100%;" data-close-modal="sugarModal">شكراً يا باندا، هدأت الآن 🐼✨</button>
+    </div>
+  </div>
+
+  <!-- Spending Day Editor Modal -->
+  <div class="modal-backdrop" id="spendModal">
+    <div class="modal-box">
+      <div class="card-head">
+        <h3 class="card-title" id="spendModalTitle">تسجيل صرف اليوم</h3>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="spendModal">✕</button>
+      </div>
+      <label class="text-muted">المبلغ المصروف بالريال السعودي (اكتبي 0 ليوم عدم الصرف 🌿)</label>
+      <input type="number" id="spendDayAmountInput" min="0" class="mt-8 mb-12" />
+      <div class="flex-between">
+        <button type="button" class="btn" data-close-modal="spendModal">إلغاء</button>
+        <button type="button" class="btn btn-primary" id="saveSpendDayBtn">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mood Day Editor Modal -->
+  <div class="modal-backdrop" id="moodModal">
+    <div class="modal-box">
+      <div class="card-head">
+        <h3 class="card-title" id="moodModalTitle">تسجيل الحالة المزاجية</h3>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="moodModal">✕</button>
+      </div>
+      <div class="flex-gap mb-12" id="moodOptionsRow">
+        <button type="button" class="btn btn-sm mood-pick" data-mood="😊">😊 سعيدة</button>
+        <button type="button" class="btn btn-sm mood-pick" data-mood="😌">😌 هادئة</button>
+        <button type="button" class="btn btn-sm mood-pick" data-mood="😴">😴 متعبة</button>
+        <button type="button" class="btn btn-sm mood-pick" data-mood="🥺">🥺 حساسة</button>
+        <button type="button" class="btn btn-sm mood-pick" data-mood="🔥">🔥 نشيطة</button>
+        <button type="button" class="btn btn-sm mood-pick" data-mood="">مسح</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cloud Sync & Settings Modal (Firebase-Ready + Full Data Reset) -->
+  <div class="modal-backdrop" id="syncModal">
+    <div class="modal-box">
+      <div class="card-head">
+        <h3 class="card-title">⚙️ الإعدادات والمزامنة السحابية</h3>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="syncModal">✕</button>
+      </div>
+      <div class="glass-card-inner mb-12" id="syncStatusSummary"></div>
+      <p class="text-muted mb-8">
+        بنية البيانات في AuraFlow مهيأة تلقائياً بمعرّف جهاز وطوابع زمنية وإصدار مخطط (Schema v4) لتدعم الربط السحابي مع <strong>Firebase Firestore</strong> مستقبلاً لاستخدامه على الجوال والكمبيوتر معاً بدون فقدان أي بيانات.
+      </p>
+      <div class="check-list mb-12">
+        <input type="text" id="firebaseProjectIdInput" placeholder="Firebase Project ID (اختياري للربط المستقبلي)" dir="ltr" />
+        <input type="text" id="firebaseApiKeyInput" placeholder="Firebase API Key (اختياري)" dir="ltr" />
+      </div>
+      <div class="flex-between mb-12">
+        <button type="button" class="btn btn-sm" id="clearCloudCfgBtn">مسح إعدادات السحابة</button>
+        <div class="flex-gap">
+          <button type="button" class="btn btn-sm btn-gold" id="modalExportJsonBtn">⬇️ تصدير JSON الآن</button>
+          <button type="button" class="btn btn-sm btn-primary" id="saveCloudCfgBtn">حفظ إعدادات السحابة</button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="glass-card-inner flex-between" style="border-color: var(--accent-rose);">
+        <div>
+          <strong>🗑️ تصفير جميع البيانات</strong>
+          <div class="text-muted">مسح كل البيانات المحفوظة والبدء بصفحة نظيفة تماماً</div>
+        </div>
+        <button type="button" class="btn btn-sm btn-danger-soft" id="resetAllDataBtn">تصفير جميع البيانات 🗑️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cozy 15-Min Warm Break Modal (Mood & Sweet Pairing) -->
+  <div class="modal-backdrop" id="cozyBreakModal">
+    <div class="modal-box">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <div class="companion-avatar">
+            <svg width="42" height="42"><use href="#svg-panda"></use></svg>
+          </div>
+          <div>
+            <h3 class="card-title">☕🍫 استراحة دافئة (15 دقيقة)</h3>
+            <p class="card-sub">جلسة المزاج والحلى مع الباندا المسترخية 🐼</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="cozyBreakModal">✕</button>
+      </div>
+
+      <div class="cozy-break-box mb-12">
+        <svg width="68" height="68" style="margin-bottom:6px;"><use href="#svg-panda"></use></svg>
+        <div id="cozyBreakPairSummary" style="font-weight:700; font-size:1rem; margin-bottom:10px;"></div>
+        <div class="timer-pill" id="cozyBreakTimerDisplay" style="display:inline-block; font-size:1.5rem; padding:8px 24px;">15:00</div>
+        <p class="text-muted mt-8">تنفّسي بهدوء، استمتعي بمشروبكِ وحلاكِ بدون أي استعجال ✨</p>
+      </div>
+
+      <div class="flex-between">
+        <button type="button" class="btn btn-sm" id="pauseCozyBreakBtn">⏸️ إيقاف مؤقت</button>
+        <button type="button" class="btn btn-primary" id="finishCozyBreakBtn">🐼✨ إنهاء الاستراحة بحب</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calm Spiritual Reading Modal (Full Dua / Ziyarah / Supplications) -->
+  <div class="modal-backdrop" id="spiritualReaderModal">
+    <div class="modal-box spiritual-reader-box">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title" id="readerModalTitle">📖 دعاء اليوم</h3>
+          <p class="card-sub" id="readerModalSource">مفاتيح الجنان</p>
+        </div>
+        <div class="flex-gap">
+          <button type="button" class="btn btn-sm" id="readerFontMinusBtn" title="تصغير الخط">A−</button>
+          <button type="button" class="btn btn-sm" id="readerFontPlusBtn" title="تكبير الخط">A+</button>
+          <button type="button" class="btn btn-icon btn-sm" data-close-modal="spiritualReaderModal">✕</button>
+        </div>
+      </div>
+      <div class="spiritual-reader-content" id="readerModalContent"></div>
+      <div class="flex-between mt-12">
+        <span class="text-muted" style="font-size:0.82rem;">تقبّل الله أعمالكم ودعاءكم بكل خير وسكينة 🕊️</span>
+        <button type="button" class="btn btn-gold" data-close-modal="spiritualReaderModal">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Smart Task Recurrence Modal (Works for Cleaning, Care, Study, General) -->
+  <div class="modal-backdrop" id="smartTaskModal">
+    <div class="modal-box">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title">🔄 إضافة مهمة بتكرار مرن أو تحديد ذكي</h3>
+          <p class="card-sub">اختاري القسم ونوع التكرار أو دعي التطبيق يختار أنسب يوم بين الأحد والخميس 🤖</p>
+        </div>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="smartTaskModal">✕</button>
+      </div>
+
+      <div class="check-list mb-12">
+        <div>
+          <label class="text-muted">عنوان المهمة</label>
+          <input type="text" id="smartTaskTitleInput" class="mt-4" placeholder="مثلاً: ماسك للشعر، مراجعة قواعد STEP، مسح المرايا..." />
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label class="text-muted">القسم</label>
+            <select id="smartTaskSectionSelect" class="mt-4">
+              <option value="general">✨ مهام عامة</option>
+              <option value="cleaning">🏡 تنظيف</option>
+              <option value="care">🌸 عناية</option>
+              <option value="study">📘 دراسة</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-muted">نوع التكرار</label>
+            <select id="smartTaskRecurrenceSelect" class="mt-4">
+              <option value="once">📌 مرة واحدة</option>
+              <option value="daily">☀️ يومي</option>
+              <option value="every2days">🔁 كل يومين</option>
+              <option value="weekly">📅 أسبوعي (اختيار اليوم)</option>
+              <option value="monthly">🗓️ شهري (اختيار يوم الشهر)</option>
+              <option value="smart">🤖 تحديد تلقائي ذكي (الأحد - الخميس)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Conditional Pickers -->
+        <div id="smartTaskWeeklyWrap" class="hidden">
+          <label class="text-muted">اختاري يوم الأسبوع</label>
+          <select id="smartTaskWeekDaySelect" class="mt-4">
+            <option value="0">الأحد</option>
+            <option value="1">الإثنين</option>
+            <option value="2">الثلاثاء</option>
+            <option value="3">الأربعاء</option>
+            <option value="4">الخميس</option>
+            <option value="5">الجمعة</option>
+            <option value="6">السبت</option>
+          </select>
+        </div>
+
+        <div id="smartTaskMonthlyWrap" class="hidden">
+          <label class="text-muted">اختاري يوم الشهر (1 - 31)</label>
+          <input type="number" id="smartTaskMonthDayInput" class="mt-4" min="1" max="31" value="1" />
+        </div>
+
+        <!-- Smart Auto-Schedule Live Preview -->
+        <div id="smartTaskAutoPreview" class="glass-card-inner smart-auto-preview hidden">
+          <div class="flex-between">
+            <strong>🤖 اقتراح الجدولة الذكية:</strong>
+            <span class="badge badge-mint" id="smartAutoDayBadge">--</span>
+          </div>
+          <p class="text-muted mt-4" id="smartAutoReasonText" style="font-size:0.84rem;"></p>
+        </div>
+      </div>
+
+      <div class="flex-between">
+        <button type="button" class="btn" data-close-modal="smartTaskModal">إلغاء</button>
+        <button type="button" class="btn btn-primary" id="saveSmartTaskBtn">+ حفظ وجدولة المهمة ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./sync.js"></script>
+  <script src="./spiritual-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

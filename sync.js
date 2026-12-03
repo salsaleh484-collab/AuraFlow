@@ -63,7 +63,7 @@ window.AuraSync = (() => {
     if (!parsed || typeof parsed !== 'object') return base;
     const merged = { ...base, ...parsed };
 
-    ['finance', 'kitchen', 'health', 'fitness', 'wardrobe', 'coffeeTea', 'homeNature', 'spiritual'].forEach((k) => {
+    ['finance', 'kitchen', 'health', 'fitness', 'wardrobe', 'coffeeTea', 'homeNature', 'spiritual', 'artStudio'].forEach((k) => {
       if (base[k] && parsed[k] && typeof parsed[k] === 'object') {
         merged[k] = { ...base[k], ...parsed[k] };
       }
@@ -155,6 +155,43 @@ window.AuraSync = (() => {
     if (!Array.isArray(merged.dailyMovedTasks)) merged.dailyMovedTasks = base.dailyMovedTasks;
     if (!Array.isArray(merged.inspirations)) merged.inspirations = base.inspirations;
     if (!Array.isArray(merged.spots)) merged.spots = base.spots;
+
+    // Ensure Art & DIY Crafts Studio structure stays intact
+    if (base.artStudio) {
+      if (!merged.artStudio || typeof merged.artStudio !== 'object') {
+        merged.artStudio = base.artStudio;
+      }
+      if (!Array.isArray(merged.artStudio.projects)) {
+        merged.artStudio.projects = base.artStudio.projects || [];
+      }
+      if (typeof merged.artStudio.warmupsDone !== 'number') {
+        merged.artStudio.warmupsDone = 0;
+      }
+    }
+
+    // Ensure Therapeutic Skincare & Body Protocol structure stays intact
+    if (base.health && base.health.skincareProtocol) {
+      const parsedSp = (parsed.health && parsed.health.skincareProtocol) || {};
+      merged.health.skincareProtocol = { ...base.health.skincareProtocol, ...parsedSp };
+      if (!Array.isArray(merged.health.skincareProtocol.plans) || !merged.health.skincareProtocol.plans.length) {
+        merged.health.skincareProtocol.plans = base.health.skincareProtocol.plans;
+      }
+      if (!Array.isArray(merged.health.skincareProtocol.products)) {
+        merged.health.skincareProtocol.products = base.health.skincareProtocol.products || [];
+      }
+    }
+
+    // Upgrade 4th Core Goal title/description to include Art & DIY Crafts if still on legacy text
+    if (Array.isArray(merged.coreGoals)) {
+      const selfGoal = merged.coreGoals.find((g) => g && g.id === 'selfcare');
+      const baseSelfGoal = Array.isArray(base.coreGoals) ? base.coreGoals.find((g) => g.id === 'selfcare') : null;
+      if (selfGoal && baseSelfGoal && selfGoal.title === 'العناية بالذات (بشرة / مانهوا) 🌸') {
+        selfGoal.title = baseSelfGoal.title;
+        selfGoal.normalDesc = baseSelfGoal.normalDesc;
+        selfGoal.lazyDesc = baseSelfGoal.lazyDesc;
+      }
+    }
+
     return merged;
   };
 

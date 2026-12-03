@@ -560,6 +560,90 @@
           <button type="button" class="btn btn-primary mt-12" style="width:100%;" id="drawDeckCardBtn">🃏 اسحب بطاقة</button>
         </article>
 
+        <!-- Art & DIY Crafts Studio (Passion Revival) -->
+        <article class="glass-card featured span-12 art-studio-card" id="artStudioCard">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="studio-emblem">🎨</div>
+              <div>
+                <h2 class="card-title">استوديو الرسم والأعمال اليدوية 🎨🧶</h2>
+                <p class="card-sub">عودة الشغف بعد انقطاع بهدوء وبدون أي ضغط — خطوة صغيرة كل يوم تعيد لكِ المتعة والمهارة ✨</p>
+              </div>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-plum" id="artWarmupCountBadge">✏️ إحماءات مكتملة: 0</span>
+              <span class="badge badge-mint" id="artProjectsCountBadge">🖼️ مشاريعي: 0</span>
+            </div>
+          </div>
+
+          <div class="bento-grid art-studio-grid">
+            <!-- 5-Min Warmup Mode (Creative Lazy Version) -->
+            <div class="glass-card-inner span-5 art-warmup-panel">
+              <div class="flex-between mb-8">
+                <strong>✏️ وضع "إحماء الـ 5 دقائق" (نسخة الكسل الإبداعية)</strong>
+                <span class="badge badge-gold" id="artWarmupCategoryBadge">رسم ✏️</span>
+              </div>
+              <p class="text-muted mb-12" style="font-size:0.84rem;">
+                لكسر رهبة الصفحة البيضاء بدون أي توقعات مثالية — فقط 5 دقائق ممتعة!
+              </p>
+
+              <div class="art-challenge-box mb-12" id="artChallengeBox">
+                <div class="art-challenge-text" id="artChallengeText">تظليل دائرة بسيطة بقلم رصاص لاستعادة الإحساس بالظل والنور ✏️</div>
+                <div class="art-challenge-tip text-muted" id="artChallengeTip">نصيحة لطيفة: لا تستخدمي المسّاحة، الهدف فقط تحريك اليد بمتعة.</div>
+              </div>
+
+              <div class="art-timer-bar mb-12">
+                <div class="flex-gap">
+                  <button type="button" class="btn btn-sm btn-gold" id="artStartTimerBtn">⏱️ ابدئي 5 دقائق</button>
+                  <button type="button" class="btn btn-sm" id="artResetTimerBtn" title="إعادة المؤقت">↺</button>
+                </div>
+                <span class="timer-pill" id="artTimerDisplay">05:00</span>
+              </div>
+
+              <div class="flex-gap">
+                <button type="button" class="btn btn-sm btn-plum" style="flex:1;" id="artNextChallengeBtn">🎲 تحدي سريع آخر</button>
+                <button type="button" class="btn btn-sm btn-mint" style="flex:1;" id="artCompleteWarmupBtn">✨ تم الإحماء (+5 نقاط)</button>
+              </div>
+            </div>
+
+            <!-- My Art Gallery & DIY Projects -->
+            <div class="glass-card-inner span-7 art-gallery-panel">
+              <div class="flex-between mb-8">
+                <strong>🖼️ معرض أعمالي ومشاريعي الفنية</strong>
+                <div class="flex-gap" id="artFilterBar">
+                  <button type="button" class="btn btn-sm active-state" data-art-filter="all">الكل</button>
+                  <button type="button" class="btn btn-sm" data-art-filter="in_progress">قيد التنفيذ 🖌️</button>
+                  <button type="button" class="btn btn-sm" data-art-filter="done">مكتمل 🖼️</button>
+                  <button type="button" class="btn btn-sm" data-art-filter="idea">أفكار 💡</button>
+                </div>
+              </div>
+
+              <div class="form-row mb-8">
+                <input type="text" id="artProjectTitleInput" placeholder="اسم الرسمة أو العمل اليدوي (مثلاً: رسم بورتريه، كوستر كروشيه)..." />
+                <select id="artProjectTypeSelect" style="flex:0.55 1 130px;">
+                  <option value="رسم ✏️">رسم ✏️ </option>
+                  <option value="أعمال يدوية 🧶">أعمال يدوية 🧶</option>
+                  <option value="تلوين 🎨">تلوين 🎨</option>
+                  <option value="تطريز وكروشيه 🧵">تطريز وكروشيه 🧵</option>
+                </select>
+                <select id="artProjectStatusSelect" style="flex:0.5 1 120px;">
+                  <option value="in_progress">قيد التنفيذ 🖌️</option>
+                  <option value="idea">فكرة 💡</option>
+                  <option value="done">مكتمل 🖼️</option>
+                </select>
+              </div>
+
+              <div class="form-row mb-8">
+                <input type="text" id="artProjectMaterialsInput" placeholder="الخامات التي أحتاجها (افصلي بفاصلة، مثلاً: ورق مائي، قلم 2B، خيط قطن)..." />
+                <input type="text" id="artProjectSkillInput" placeholder="ملاحظة تطور مهارتي (اختياري)..." />
+                <button type="button" class="btn btn-primary" style="flex:0 0 auto;" id="addArtProjectBtn">+ إضافة 🖼️</button>
+              </div>
+
+              <div id="artProjectsList" class="art-projects-list"></div>
+            </div>
+          </div>
+        </article>
+
         <!-- Smart Recurring Tasks Hub (General + All Sections) -->
         <article class="glass-card featured span-12" id="smartTasksPlannerCard">
           <div class="card-head">
@@ -1664,6 +1748,89 @@
             <button type="button" class="btn btn-sm btn-primary" data-open-smart-task="care">+ مهمة عناية متكررة 🔄</button>
           </div>
           <div id="sectionSmartTasks-care" class="check-list"></div>
+        </article>
+
+        <!-- Therapeutic Skincare & Body Renewal Protocol -->
+        <article class="glass-card featured span-12 skincare-protocol-card" id="skincareProtocolCard">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="skincare-emblem">🧴</div>
+              <div>
+                <h2 class="card-title">بروتوكول العناية العلاجية والتجديد ✨🧴</h2>
+                <p class="card-sub">خطط عناية محددة الأهداف للبشرة والجسم مع تنبيه ذكي لتعارض المكونات وعدّاد التزام أسبوعي</p>
+              </div>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-mint" id="skincareWeeklyBadge">✨ التزام الأسبوع: 0%</span>
+            </div>
+          </div>
+
+          <!-- Weekly Consistency Progress Bar -->
+          <div class="glass-card-inner mb-12">
+            <div class="flex-between mb-8">
+              <strong>📊 عداد الالتزام الأسبوعي بالبروتوكول العلاجي</strong>
+              <span class="text-gold" id="skincareWeeklyStatsText">0 / 0 تطبيق هذا الأسبوع</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="skincareWeeklyBar" style="width:0%"></div>
+            </div>
+          </div>
+
+          <!-- Smart Ingredient Conflict Alert Banner -->
+          <div class="skincare-conflict-banner hidden mb-12" id="skincareConflictBanner" role="alert"></div>
+
+          <!-- Care Plans Tabs + Add Custom Plan -->
+          <div class="glass-card-inner mb-12">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+              <strong>🎯 خطط العناية العلاجية والجمالية</strong>
+              <span class="text-muted" style="font-size:0.82rem;">اختاري خطة للتصفية أو أضيفي هدف عناية جديد</span>
+            </div>
+            <div class="flex-gap mb-12" id="skincarePlansBar"></div>
+            <div class="form-row">
+              <input type="text" id="newSkincarePlanTitleInput" placeholder="خطة جديدة (مثلاً: نضارة تحت العين، العناية بالشعر...)" />
+              <input type="text" id="newSkincarePlanGoalInput" placeholder="الهدف المتوقع من الخطة (اختياري)..." />
+              <button type="button" class="btn btn-sm btn-gold" style="flex:0 0 auto;" id="addSkincarePlanBtn">+ خطة جديدة 🎯</button>
+            </div>
+          </div>
+
+          <!-- Add Therapeutic Product Form -->
+          <div class="glass-card-inner mb-12">
+            <div class="mb-8"><strong>🧴 إضافة منتج علاجي أو جمالي للبروتوكول</strong></div>
+            <div class="form-row mb-8">
+              <input type="text" id="skinProdNameInput" placeholder="اسم المنتج (مثلاً: سيروم فيتامين C، كريم ريتينول، زيت بيو أويل)..." />
+              <select id="skinProdTypeSelect" style="flex:0.55 1 120px;">
+                <option value="سيروم 💧">سيروم 💧</option>
+                <option value="كريم 🧴">كريم 🧴</option>
+                <option value="مقشر ✨">مقشر ✨</option>
+                <option value="زيت 🌿">زيت 🌿</option>
+                <option value="مرطب / لوشن 🫧">مرطب / لوشن 🫧</option>
+              </select>
+              <select id="skinProdPlanSelect" style="flex:0.9 1 170px;"></select>
+            </div>
+            <div class="form-row">
+              <select id="skinProdIngredientSelect" style="flex:1 1 180px;" title="المكون الفعّال للفحص الذكي ضد التعارضات">
+                <option value="gentle">🌿 مرطب / مهدئ / زيوت طبيعية (آمن مع الكل)</option>
+                <option value="retinol">🌙 ريتينول / ريتينويد (Retinol / Tretinoin)</option>
+                <option value="vitc">🍊 فيتامين C (Vitamin C)</option>
+                <option value="acids">🧪 أحماض تقشير (AHA / BHA / جليكوليك / ساليسيليك)</option>
+                <option value="benzoyl">🛡️ بنزويل بيروكسايد (Benzoyl Peroxide)</option>
+                <option value="niacinamide">💎 نياسيناميد / ألفا أربوتين (تفتيح لطيف)</option>
+                <option value="exfoliant">✨ مقشر جسم / سنفرة</option>
+              </select>
+              <select id="skinProdTimingSelect" style="flex:0.8 1 150px;">
+                <option value="morning">☀️ صباحي (يومياً)</option>
+                <option value="evening">🌙 مسائي (يومياً)</option>
+                <option value="both">☀️🌙 صباحي ومسائي</option>
+                <option value="twice_weekly">📅 مرتين أسبوعياً (مسائي)</option>
+                <option value="thrice_weekly">📅 3 مرات أسبوعياً (مسائي)</option>
+                <option value="weekly">📅 مرة أسبوعياً</option>
+              </select>
+              <button type="button" class="btn btn-mint" style="flex:0 0 auto;" id="addSkinProdBtn">+ إضافة للبروتوكول ✨</button>
+            </div>
+          </div>
+
+          <!-- Therapeutic Products List -->
+          <div id="skincareProductsList" class="bento-grid skincare-products-grid"></div>
         </article>
 
         <!-- Periodic Renewal & Expiry Countdowns -->

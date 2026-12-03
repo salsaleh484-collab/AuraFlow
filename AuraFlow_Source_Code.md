@@ -3,19 +3,19 @@
 يحتوي هذا الملف المرجعي على جميع الأكواد المصدرية الحالية لمشروع **AuraFlow** بشكل كامل ومنظم ومفهرس لتسهيل التتبع والمراجعة والتعديلات المستقبلية.
 
 - **عدد ملفات الكود المضمّنة:** 7 ملفات
-- **إجمالي عدد الأسطر:** 10777 سطر
-- **الحجم الإجمالي للأكواد:** 483.36 كيلوبايت
+- **إجمالي عدد الأسطر:** 12010 سطر
+- **الحجم الإجمالي للأكواد:** 537.1 كيلوبايت
 - **ملاحظة:** الملفات الرسومية الثنائية (`icon-192.png`، `icon-512.png`) وملفات إعدادات Git (`.gitattributes`) غير مضمّنة كنص برمجي.
 
 ## فهرس المحتويات
 
 | # | اسم الملف | الوصف | عدد الأسطر | الحجم |
 |---:|---|---|---:|---:|
-| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق | 2296 | 126 KB |
-| 2 | [`styles.css`](#2-stylescss) | ملف التنسيقات والتصميم العام | 2728 | 64.32 KB |
-| 3 | [`app.js`](#3-appjs) | منطق التطبيق الرئيسي والوظائف البرمجية | 4710 | 206.42 KB |
+| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق | 2463 | 136.79 KB |
+| 2 | [`styles.css`](#2-stylescss) | ملف التنسيقات والتصميم العام | 2999 | 70.28 KB |
+| 3 | [`app.js`](#3-appjs) | منطق التطبيق الرئيسي والوظائف البرمجية | 5468 | 241.67 KB |
 | 4 | [`spiritual-data.js`](#4-spiritual-datajs) | بيانات المحتوى الروحاني والأذكار | 698 | 75.49 KB |
-| 5 | [`sync.js`](#5-syncjs) | منطق المزامنة والنسخ الاحتياطي | 269 | 9.19 KB |
+| 5 | [`sync.js`](#5-syncjs) | منطق المزامنة والنسخ الاحتياطي | 306 | 10.92 KB |
 | 6 | [`sw.js`](#6-swjs) | ملف Service Worker لدعم العمل دون اتصال (PWA) | 49 | 1.18 KB |
 | 7 | [`manifest.json`](#7-manifestjson) | إعدادات تطبيق الويب التقدمي (PWA Manifest) | 27 | 0.76 KB |
 
@@ -25,7 +25,7 @@
 
 - **المسار:** `index.html`
 - **الوصف:** الهيكل الرئيسي وواجهات التطبيق
-- **عدد الأسطر:** 2296 سطر | **الحجم:** 126 KB
+- **عدد الأسطر:** 2463 سطر | **الحجم:** 136.79 KB
 
 ```html
 <!DOCTYPE html>
@@ -588,6 +588,90 @@
           </div>
 
           <button type="button" class="btn btn-primary mt-12" style="width:100%;" id="drawDeckCardBtn">🃏 اسحب بطاقة</button>
+        </article>
+
+        <!-- Art & DIY Crafts Studio (Passion Revival) -->
+        <article class="glass-card featured span-12 art-studio-card" id="artStudioCard">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="studio-emblem">🎨</div>
+              <div>
+                <h2 class="card-title">استوديو الرسم والأعمال اليدوية 🎨🧶</h2>
+                <p class="card-sub">عودة الشغف بعد انقطاع بهدوء وبدون أي ضغط — خطوة صغيرة كل يوم تعيد لكِ المتعة والمهارة ✨</p>
+              </div>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-plum" id="artWarmupCountBadge">✏️ إحماءات مكتملة: 0</span>
+              <span class="badge badge-mint" id="artProjectsCountBadge">🖼️ مشاريعي: 0</span>
+            </div>
+          </div>
+
+          <div class="bento-grid art-studio-grid">
+            <!-- 5-Min Warmup Mode (Creative Lazy Version) -->
+            <div class="glass-card-inner span-5 art-warmup-panel">
+              <div class="flex-between mb-8">
+                <strong>✏️ وضع "إحماء الـ 5 دقائق" (نسخة الكسل الإبداعية)</strong>
+                <span class="badge badge-gold" id="artWarmupCategoryBadge">رسم ✏️</span>
+              </div>
+              <p class="text-muted mb-12" style="font-size:0.84rem;">
+                لكسر رهبة الصفحة البيضاء بدون أي توقعات مثالية — فقط 5 دقائق ممتعة!
+              </p>
+
+              <div class="art-challenge-box mb-12" id="artChallengeBox">
+                <div class="art-challenge-text" id="artChallengeText">تظليل دائرة بسيطة بقلم رصاص لاستعادة الإحساس بالظل والنور ✏️</div>
+                <div class="art-challenge-tip text-muted" id="artChallengeTip">نصيحة لطيفة: لا تستخدمي المسّاحة، الهدف فقط تحريك اليد بمتعة.</div>
+              </div>
+
+              <div class="art-timer-bar mb-12">
+                <div class="flex-gap">
+                  <button type="button" class="btn btn-sm btn-gold" id="artStartTimerBtn">⏱️ ابدئي 5 دقائق</button>
+                  <button type="button" class="btn btn-sm" id="artResetTimerBtn" title="إعادة المؤقت">↺</button>
+                </div>
+                <span class="timer-pill" id="artTimerDisplay">05:00</span>
+              </div>
+
+              <div class="flex-gap">
+                <button type="button" class="btn btn-sm btn-plum" style="flex:1;" id="artNextChallengeBtn">🎲 تحدي سريع آخر</button>
+                <button type="button" class="btn btn-sm btn-mint" style="flex:1;" id="artCompleteWarmupBtn">✨ تم الإحماء (+5 نقاط)</button>
+              </div>
+            </div>
+
+            <!-- My Art Gallery & DIY Projects -->
+            <div class="glass-card-inner span-7 art-gallery-panel">
+              <div class="flex-between mb-8">
+                <strong>🖼️ معرض أعمالي ومشاريعي الفنية</strong>
+                <div class="flex-gap" id="artFilterBar">
+                  <button type="button" class="btn btn-sm active-state" data-art-filter="all">الكل</button>
+                  <button type="button" class="btn btn-sm" data-art-filter="in_progress">قيد التنفيذ 🖌️</button>
+                  <button type="button" class="btn btn-sm" data-art-filter="done">مكتمل 🖼️</button>
+                  <button type="button" class="btn btn-sm" data-art-filter="idea">أفكار 💡</button>
+                </div>
+              </div>
+
+              <div class="form-row mb-8">
+                <input type="text" id="artProjectTitleInput" placeholder="اسم الرسمة أو العمل اليدوي (مثلاً: رسم بورتريه، كوستر كروشيه)..." />
+                <select id="artProjectTypeSelect" style="flex:0.55 1 130px;">
+                  <option value="رسم ✏️">رسم ✏️ </option>
+                  <option value="أعمال يدوية 🧶">أعمال يدوية 🧶</option>
+                  <option value="تلوين 🎨">تلوين 🎨</option>
+                  <option value="تطريز وكروشيه 🧵">تطريز وكروشيه 🧵</option>
+                </select>
+                <select id="artProjectStatusSelect" style="flex:0.5 1 120px;">
+                  <option value="in_progress">قيد التنفيذ 🖌️</option>
+                  <option value="idea">فكرة 💡</option>
+                  <option value="done">مكتمل 🖼️</option>
+                </select>
+              </div>
+
+              <div class="form-row mb-8">
+                <input type="text" id="artProjectMaterialsInput" placeholder="الخامات التي أحتاجها (افصلي بفاصلة، مثلاً: ورق مائي، قلم 2B، خيط قطن)..." />
+                <input type="text" id="artProjectSkillInput" placeholder="ملاحظة تطور مهارتي (اختياري)..." />
+                <button type="button" class="btn btn-primary" style="flex:0 0 auto;" id="addArtProjectBtn">+ إضافة 🖼️</button>
+              </div>
+
+              <div id="artProjectsList" class="art-projects-list"></div>
+            </div>
+          </div>
         </article>
 
         <!-- Smart Recurring Tasks Hub (General + All Sections) -->
@@ -1696,6 +1780,89 @@
           <div id="sectionSmartTasks-care" class="check-list"></div>
         </article>
 
+        <!-- Therapeutic Skincare & Body Renewal Protocol -->
+        <article class="glass-card featured span-12 skincare-protocol-card" id="skincareProtocolCard">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="skincare-emblem">🧴</div>
+              <div>
+                <h2 class="card-title">بروتوكول العناية العلاجية والتجديد ✨🧴</h2>
+                <p class="card-sub">خطط عناية محددة الأهداف للبشرة والجسم مع تنبيه ذكي لتعارض المكونات وعدّاد التزام أسبوعي</p>
+              </div>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-mint" id="skincareWeeklyBadge">✨ التزام الأسبوع: 0%</span>
+            </div>
+          </div>
+
+          <!-- Weekly Consistency Progress Bar -->
+          <div class="glass-card-inner mb-12">
+            <div class="flex-between mb-8">
+              <strong>📊 عداد الالتزام الأسبوعي بالبروتوكول العلاجي</strong>
+              <span class="text-gold" id="skincareWeeklyStatsText">0 / 0 تطبيق هذا الأسبوع</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="skincareWeeklyBar" style="width:0%"></div>
+            </div>
+          </div>
+
+          <!-- Smart Ingredient Conflict Alert Banner -->
+          <div class="skincare-conflict-banner hidden mb-12" id="skincareConflictBanner" role="alert"></div>
+
+          <!-- Care Plans Tabs + Add Custom Plan -->
+          <div class="glass-card-inner mb-12">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+              <strong>🎯 خطط العناية العلاجية والجمالية</strong>
+              <span class="text-muted" style="font-size:0.82rem;">اختاري خطة للتصفية أو أضيفي هدف عناية جديد</span>
+            </div>
+            <div class="flex-gap mb-12" id="skincarePlansBar"></div>
+            <div class="form-row">
+              <input type="text" id="newSkincarePlanTitleInput" placeholder="خطة جديدة (مثلاً: نضارة تحت العين، العناية بالشعر...)" />
+              <input type="text" id="newSkincarePlanGoalInput" placeholder="الهدف المتوقع من الخطة (اختياري)..." />
+              <button type="button" class="btn btn-sm btn-gold" style="flex:0 0 auto;" id="addSkincarePlanBtn">+ خطة جديدة 🎯</button>
+            </div>
+          </div>
+
+          <!-- Add Therapeutic Product Form -->
+          <div class="glass-card-inner mb-12">
+            <div class="mb-8"><strong>🧴 إضافة منتج علاجي أو جمالي للبروتوكول</strong></div>
+            <div class="form-row mb-8">
+              <input type="text" id="skinProdNameInput" placeholder="اسم المنتج (مثلاً: سيروم فيتامين C، كريم ريتينول، زيت بيو أويل)..." />
+              <select id="skinProdTypeSelect" style="flex:0.55 1 120px;">
+                <option value="سيروم 💧">سيروم 💧</option>
+                <option value="كريم 🧴">كريم 🧴</option>
+                <option value="مقشر ✨">مقشر ✨</option>
+                <option value="زيت 🌿">زيت 🌿</option>
+                <option value="مرطب / لوشن 🫧">مرطب / لوشن 🫧</option>
+              </select>
+              <select id="skinProdPlanSelect" style="flex:0.9 1 170px;"></select>
+            </div>
+            <div class="form-row">
+              <select id="skinProdIngredientSelect" style="flex:1 1 180px;" title="المكون الفعّال للفحص الذكي ضد التعارضات">
+                <option value="gentle">🌿 مرطب / مهدئ / زيوت طبيعية (آمن مع الكل)</option>
+                <option value="retinol">🌙 ريتينول / ريتينويد (Retinol / Tretinoin)</option>
+                <option value="vitc">🍊 فيتامين C (Vitamin C)</option>
+                <option value="acids">🧪 أحماض تقشير (AHA / BHA / جليكوليك / ساليسيليك)</option>
+                <option value="benzoyl">🛡️ بنزويل بيروكسايد (Benzoyl Peroxide)</option>
+                <option value="niacinamide">💎 نياسيناميد / ألفا أربوتين (تفتيح لطيف)</option>
+                <option value="exfoliant">✨ مقشر جسم / سنفرة</option>
+              </select>
+              <select id="skinProdTimingSelect" style="flex:0.8 1 150px;">
+                <option value="morning">☀️ صباحي (يومياً)</option>
+                <option value="evening">🌙 مسائي (يومياً)</option>
+                <option value="both">☀️🌙 صباحي ومسائي</option>
+                <option value="twice_weekly">📅 مرتين أسبوعياً (مسائي)</option>
+                <option value="thrice_weekly">📅 3 مرات أسبوعياً (مسائي)</option>
+                <option value="weekly">📅 مرة أسبوعياً</option>
+              </select>
+              <button type="button" class="btn btn-mint" style="flex:0 0 auto;" id="addSkinProdBtn">+ إضافة للبروتوكول ✨</button>
+            </div>
+          </div>
+
+          <!-- Therapeutic Products List -->
+          <div id="skincareProductsList" class="bento-grid skincare-products-grid"></div>
+        </article>
+
         <!-- Periodic Renewal & Expiry Countdowns -->
         <article class="glass-card span-12">
           <div class="card-head">
@@ -2331,7 +2498,7 @@
 
 - **المسار:** `styles.css`
 - **الوصف:** ملف التنسيقات والتصميم العام
-- **عدد الأسطر:** 2728 سطر | **الحجم:** 64.32 KB
+- **عدد الأسطر:** 2999 سطر | **الحجم:** 70.28 KB
 
 ```css
 /* ==========================================================================
@@ -5061,6 +5228,277 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
   border-color: var(--gold);
   box-shadow: 0 0 16px -6px rgba(212, 175, 55, 0.25);
 }
+
+/* ==========================================================================
+   ART & DIY CRAFTS STUDIO (PASSION REVIVAL)
+   ========================================================================== */
+.studio-emblem,
+.skincare-emblem {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, var(--accent-plum-soft) 0%, var(--accent-peach-soft) 100%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular);
+}
+
+.skincare-emblem {
+  background: linear-gradient(135deg, var(--accent-mint-soft) 0%, var(--accent-rose-soft) 100%);
+}
+
+.art-studio-grid {
+  gap: 14px;
+}
+
+.art-warmup-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(145deg, var(--accent-plum-soft) 0%, var(--glass-bg-soft) 100%);
+  border-color: var(--glass-border-strong);
+}
+
+.art-challenge-box {
+  background: var(--glass-bg);
+  border: 1px dashed var(--glass-border-strong);
+  border-radius: var(--radius-md);
+  padding: 14px;
+}
+
+.art-challenge-text {
+  font-weight: 700;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.art-challenge-tip {
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.art-timer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+}
+
+.art-projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.art-project-item {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  transition: transform var(--trans-fast), border-color var(--trans-fast);
+}
+
+.art-project-item:hover {
+  border-color: var(--glass-border-strong);
+  transform: translateY(-1px);
+}
+
+.art-project-item.done {
+  border-color: var(--accent-mint);
+  background: linear-gradient(135deg, var(--accent-mint-soft) 0%, var(--glass-bg-soft) 100%);
+}
+
+.art-project-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.art-materials-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.art-material-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  font-size: 0.78rem;
+  color: var(--text-primary);
+}
+
+.btn-chip-grocery {
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 2px 8px;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--accent-mint-soft);
+  color: var(--text-primary);
+  transition: background var(--trans-fast), transform var(--trans-fast);
+}
+
+.btn-chip-grocery:hover {
+  background: var(--accent-mint);
+  color: #fff;
+  transform: scale(1.03);
+}
+
+/* ==========================================================================
+   THERAPEUTIC SKINCARE & BODY RENEWAL PROTOCOL
+   ========================================================================== */
+.skincare-conflict-banner {
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  border: 1px solid var(--glass-border);
+}
+
+.skincare-conflict-banner.warning {
+  background: linear-gradient(135deg, var(--accent-peach-soft) 0%, var(--accent-rose-soft) 100%);
+  border-color: var(--accent-rose);
+  color: var(--text-primary);
+}
+
+.skincare-conflict-banner.safe {
+  background: linear-gradient(135deg, var(--accent-mint-soft) 0%, var(--glass-bg-soft) 100%);
+  border-color: var(--accent-mint);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.skincare-conflict-title {
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.skincare-conflict-list {
+  margin: 0;
+  padding-inline-start: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.skin-plan-pill-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-mini-del {
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-soft);
+  color: var(--text-muted);
+  border-radius: var(--radius-pill);
+  width: 24px;
+  height: 24px;
+  font-size: 0.72rem;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+  transition: background var(--trans-fast), color var(--trans-fast);
+}
+
+.btn-mini-del:hover {
+  background: var(--accent-rose-soft);
+  color: var(--accent-rose);
+}
+
+.skincare-products-grid {
+  gap: 12px;
+}
+
+.skincare-prod-card {
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform var(--trans-fast), border-color var(--trans-fast);
+}
+
+.skincare-prod-card:hover {
+  border-color: var(--glass-border-strong);
+  transform: translateY(-2px);
+}
+
+.skincare-prod-card.applied-today {
+  border-color: var(--accent-mint);
+  background: linear-gradient(135deg, var(--accent-mint-soft) 0%, var(--glass-bg-soft) 100%);
+}
+
+.skincare-prod-card.has-conflict {
+  border-color: var(--accent-rose);
+  box-shadow: 0 0 14px -6px rgba(217, 119, 138, 0.35);
+}
+
+.skincare-week-strip {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+
+.skincare-day-dots {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.skin-day-dot {
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 4px 2px;
+  border-radius: 8px;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  color: var(--text-muted);
+}
+
+.skin-day-dot.today {
+  border-color: var(--gold);
+  color: var(--text-primary);
+}
+
+.skin-day-dot.hit {
+  background: var(--accent-mint);
+  border-color: var(--accent-mint);
+  color: #fff;
+}
+
+.mb-4 {
+  margin-bottom: 4px;
+}
+
+.text-mint {
+  color: var(--accent-mint);
+}
 ```
 
 ---
@@ -5069,7 +5507,7 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
 
 - **المسار:** `app.js`
 - **الوصف:** منطق التطبيق الرئيسي والوظائف البرمجية
-- **عدد الأسطر:** 4710 سطر | **الحجم:** 206.42 KB
+- **عدد الأسطر:** 5468 سطر | **الحجم:** 241.67 KB
 
 ```javascript
 /* ==========================================================================
@@ -5130,10 +5568,10 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
       },
       {
         id: 'selfcare',
-        title: 'العناية بالذات (بشرة / مانهوا) 🌸',
-        normalDesc: 'روتين البشرة الكامل + قراءة فصل مانهوا أو كتاب بهدوء',
+        title: 'العناية بالذات، القراءة/المانهوا، والرسم والأعمال اليدوية 🌸🎨',
+        normalDesc: 'روتين البشرة الكامل، قراءة فصل مانهوا أو كتاب، أو جلسة رسم وأعمال يدوية هادئة',
         normalMin: 15,
-        lazyDesc: 'نسخة الكسل: مرطب الشفاه وكريم اليدين فقط (دقيقتان)',
+        lazyDesc: 'نسخة الكسل: مرطب الشفاه، صفحة مانهوا، أو إحماء رسم 5 دقائق فقط (دقيقتان)',
         done: false,
         workOnly: false
       }
@@ -5264,13 +5702,30 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
       recipes: []
     },
 
-    // Feminine Health, Supplements & Renewals (clean)
+    // Feminine Health, Supplements, Therapeutic Skincare & Renewals (clean)
     health: {
       lastPeriodDate: '',
       cycleLength: 28,
       moodsByDay: {},
       supplements: [],
-      renewals: []
+      renewals: [],
+      skincareProtocol: {
+        activePlanFilter: 'all',
+        plans: [
+          { id: 'plan-spots', title: 'تفتيح البقع الداكنة والتصبغات ✨', goal: 'توحيد لون البشرة وتخفيف التصبغات تدريجياً' },
+          { id: 'plan-stretch', title: 'علاج علامات التمدد وترطيب الجسم العميق 🧴', goal: 'تعزيز مرونة الجلد وترطيبه بعمق يومياً' },
+          { id: 'plan-facehands', title: 'العناية بالبشرة واليدين 🌸', goal: 'نضارة البشرة ونعومة اليدين وحماية حاجز الجلد' }
+        ],
+        products: []
+      }
+    },
+
+    // Art & DIY Crafts Studio (Passion Revival)
+    artStudio: {
+      warmupsDone: 0,
+      lastChallengeIdx: 0,
+      activeFilter: 'all',
+      projects: []
     },
 
     // Fitness, InBody & Appointments (clean)
@@ -5754,6 +6209,166 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
         ✨ ${escapeHtml(w.text)}
       </span>`
       )
+      .join('');
+
+    renderArtStudio();
+  };
+
+  // =========================================================================
+  // Art & DIY Crafts Studio (5-Min Warmup + Gallery & Skill Tracker)
+  // =========================================================================
+  const ART_WARMUP_CHALLENGES = [
+    {
+      category: 'رسم ✏️',
+      text: 'تخطيط بسيط (سكتش سريع) لكوب قهوتكِ أو أي غرض قريب منكِ في 5 دقائق',
+      tip: 'نصيحة لطيفة: لا تستخدمي المسّاحة، الهدف فقط كسر رهبة الصفحة البيضاء.'
+    },
+    {
+      category: 'رسم ✏️',
+      text: 'تظليل دائرة بسيطة بقلم رصاص لإعادة الإحساس بالظل والنور تدريجياً',
+      tip: 'ابدئي بضغط خفيف جداً ثم زيدي التظليل في الجهة المعاكسة للضوء.'
+    },
+    {
+      category: 'رسم ✏️',
+      text: 'رسم عين واحدة أو ملامح بسيطة بخطوط ناعمة ومسترخية',
+      tip: 'لا تبحثي عن المثالية — كل خط ترسمينه يعيد ذاكرة يدكِ الفنية.'
+    },
+    {
+      category: 'رسم ✏️',
+      text: 'رسم ورقة شجر أو وردة صغيرة بخط واحد متصل دون رفع القلم',
+      tip: 'تمرين ممتاز لمرونة اليد وتخفيف التوتر الإبداعي.'
+    },
+    {
+      category: 'أعمال يدوية 🧶',
+      text: 'لمسة يدوية خفيفة: 5 غرز كروشيه، تنسيق خرز، أو طيّ ورقة أوريغامي صغيرة',
+      tip: '5 دقائق فقط كافية لتشعري بمتعة الإنجاز اليدوي.'
+    },
+    {
+      category: 'رسم ✏️',
+      text: 'خربشة أنماط وزخارف عشوائية (Doodles) داخل مربع صغير في دفتركِ',
+      tip: 'دعي القلم يتحرك بحرية بدون تخطيط مسبق.'
+    },
+    {
+      category: 'تلوين 🎨',
+      text: 'اختيار لونين مريحين وتجربة دمجهما على ورقة جانبية بهدوء',
+      tip: 'استمتعي بتدرج الألوان بدون الحاجة لرسم لوحة كاملة.'
+    },
+    {
+      category: 'رسم ✏️',
+      text: 'رسم سكتش لطيف لقطتكِ الصغيرة بـ 5 خطوط بسيطة فقط 🐱',
+      tip: 'الأشكال البسيطة (دوائر ومثلثات) تصنع أجمل الرسومات العفوية.'
+    },
+    {
+      category: 'أعمال يدوية 🧶',
+      text: 'ترتيب زاوية أدواتكِ الفنية واختيار خامة واحدة للمشروع القادم',
+      tip: 'تجهيز الأدوات خطوة ذكية تشجعكِ على البدء لاحقاً.'
+    },
+    {
+      category: 'رسم ✏️',
+      text: 'رسم سحابة وهلال بسيط مع تظليل خفيف حولهما 🌙',
+      tip: 'تنفسي بعمق واستمتعي بـ 5 دقائق لنفسكِ فقط.'
+    }
+  ];
+
+  const ART_SKILL_LEVELS = ['بداية هادئة 🌱', 'استعادة الثقة ✨', 'تطور ملحوظ 🖌️', 'مهارة متقدمة 🎨', 'إتقان وشغف 🌟'];
+  const ART_STATUS_META = {
+    idea: { label: 'فكرة 💡', badge: 'badge-sky', next: 'in_progress' },
+    in_progress: { label: 'قيد التنفيذ 🖌️', badge: 'badge-gold', next: 'done' },
+    done: { label: 'مكتمل 🖼️', badge: 'badge-mint', next: 'idea' }
+  };
+
+  let artTimerInterval = null;
+  let artTimerSeconds = 5 * 60;
+
+  const ensureArtStudio = () => {
+    if (!state.artStudio || typeof state.artStudio !== 'object') {
+      state.artStudio = { warmupsDone: 0, lastChallengeIdx: 0, activeFilter: 'all', projects: [] };
+    }
+    if (!Array.isArray(state.artStudio.projects)) state.artStudio.projects = [];
+    if (typeof state.artStudio.warmupsDone !== 'number') state.artStudio.warmupsDone = 0;
+    if (typeof state.artStudio.lastChallengeIdx !== 'number') state.artStudio.lastChallengeIdx = 0;
+    if (!state.artStudio.activeFilter) state.artStudio.activeFilter = 'all';
+    return state.artStudio;
+  };
+
+  const updateArtTimerUI = () => {
+    const disp = $('#artTimerDisplay');
+    const btn = $('#artStartTimerBtn');
+    if (disp) disp.textContent = formatTimer(Math.max(0, artTimerSeconds));
+    if (btn) btn.textContent = artTimerInterval ? '⏸️ إيقاف مؤقت' : '⏱️ ابدئي 5 دقائق';
+  };
+
+  const renderArtStudio = () => {
+    const studio = ensureArtStudio();
+    const challenge = ART_WARMUP_CHALLENGES[studio.lastChallengeIdx % ART_WARMUP_CHALLENGES.length];
+
+    if ($('#artWarmupCountBadge')) $('#artWarmupCountBadge').textContent = `✏️ إحماءات مكتملة: ${studio.warmupsDone}`;
+    if ($('#artProjectsCountBadge')) $('#artProjectsCountBadge').textContent = `🖼️ مشاريعي: ${studio.projects.length}`;
+    if ($('#artWarmupCategoryBadge')) $('#artWarmupCategoryBadge').textContent = challenge.category;
+    if ($('#artChallengeText')) $('#artChallengeText').textContent = challenge.text;
+    if ($('#artChallengeTip')) $('#artChallengeTip').textContent = challenge.tip;
+    updateArtTimerUI();
+
+    $$('#artFilterBar [data-art-filter]').forEach((b) => {
+      b.classList.toggle('active-state', b.dataset.artFilter === studio.activeFilter);
+    });
+
+    const listEl = $('#artProjectsList');
+    if (!listEl) return;
+
+    const filtered = studio.projects.filter((p) => studio.activeFilter === 'all' || p.status === studio.activeFilter);
+    if (!filtered.length) {
+      listEl.innerHTML =
+        '<p class="text-muted" style="padding:10px 4px;">لا توجد مشاريع في هذا التصنيف بعد — سجلي أول رسمة أو عمل يدوي وخاماته لتبدأ رحلة عودة الشغف 🎨✨</p>';
+      return;
+    }
+
+    listEl.innerHTML = filtered
+      .map((p) => {
+        const st = ART_STATUS_META[p.status] || ART_STATUS_META.in_progress;
+        const skillIdx = Math.max(0, Math.min(ART_SKILL_LEVELS.length - 1, (p.skillLevel || 1) - 1));
+        const materials = Array.isArray(p.materials) ? p.materials.filter(Boolean) : [];
+        return `
+      <div class="art-project-item ${p.status === 'done' ? 'done' : ''}">
+        <div class="art-project-top">
+          <div>
+            <strong>${escapeHtml(p.title)}</strong>
+            <div class="flex-gap mt-4">
+              <span class="badge badge-plum">${escapeHtml(p.type || 'رسم ✏️')}</span>
+              <span class="badge ${st.badge}">${st.label}</span>
+              <span class="badge badge-peach">تطور المهارة: ${ART_SKILL_LEVELS[skillIdx]}</span>
+            </div>
+          </div>
+          <div class="flex-gap">
+            <button type="button" class="btn btn-sm btn-mint" data-art-cycle-status="${p.id}" title="تغيير حالة المشروع">↻ الحالة</button>
+            <button type="button" class="btn btn-sm btn-gold" data-art-skill-up="${p.id}" title="رفع مستوى تطور المهارة">⭐ +تطور</button>
+            <button type="button" class="btn btn-sm" data-art-del="${p.id}" title="حذف المشروع">✕</button>
+          </div>
+        </div>
+        ${p.skillNote ? `<div class="text-muted mt-4" style="font-size:0.84rem;">📝 ${escapeHtml(p.skillNote)}</div>` : ''}
+        ${
+          materials.length
+            ? `<div class="art-materials-row mt-8">
+                <span class="text-muted" style="font-size:0.8rem;">الخامات المطلوبة:</span>
+                ${materials
+                  .map(
+                    (m) => `
+                  <span class="art-material-chip">
+                    <span>${escapeHtml(m)}</span>
+                    <button type="button" class="btn-chip-grocery" data-art-add-grocery="${escapeHtml(m)}" title="إضافة إلى قائمة المقاضي">أضف للمقاضي 🛒</button>
+                  </span>`
+                  )
+                  .join('')}
+                ${
+                  materials.length > 1
+                    ? `<button type="button" class="btn btn-sm btn-sky" data-art-add-all-groceries="${p.id}">أضف كل الخامات للمقاضي 🛒</button>`
+                    : ''
+                }
+              </div>`
+            : ''
+        }
+      </div>`;
+      })
       .join('');
   };
 
@@ -6878,6 +7493,284 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
         </div>
         <div class="text-muted mb-8">كل ${r.cycleDays} يوم • آخر تجديد: ${r.lastRenewed}</div>
         <button type="button" class="btn btn-sm btn-gold" data-renew-item="${r.id}">🔄 تم التجديد</button>
+      </div>`;
+      })
+      .join('');
+
+    renderSkincareProtocol();
+  };
+
+  // =========================================================================
+  // Therapeutic Skincare & Body Renewal Protocol (Conflict Check + Weekly Tracker)
+  // =========================================================================
+  const SKINCARE_TIMING_META = {
+    morning: { label: '☀️ صباحي', isMorning: true, isEvening: false, weeklyTarget: 7 },
+    evening: { label: '🌙 مسائي', isMorning: false, isEvening: true, weeklyTarget: 7 },
+    both: { label: '☀️🌙 صباحي ومسائي', isMorning: true, isEvening: true, weeklyTarget: 7 },
+    twice_weekly: { label: '📅 مرتين أسبوعياً (مسائي)', isMorning: false, isEvening: true, weeklyTarget: 2 },
+    thrice_weekly: { label: '📅 3 مرات أسبوعياً (مسائي)', isMorning: false, isEvening: true, weeklyTarget: 3 },
+    weekly: { label: '📅 مرة أسبوعياً', isMorning: false, isEvening: true, weeklyTarget: 1 }
+  };
+
+  const SKINCARE_INGREDIENT_LABELS = {
+    gentle: '🌿 مرطب / مهدئ',
+    retinol: '🌙 ريتينول / ريتينويد',
+    vitc: '🍊 فيتامين C',
+    acids: '🧪 أحماض تقشير (AHA/BHA)',
+    benzoyl: '🛡️ بنزويل بيروكسايد',
+    niacinamide: '💎 نياسيناميد / تفتيح لطيف',
+    exfoliant: '✨ مقشر / سنفرة'
+  };
+
+  const ensureSkincareProtocol = () => {
+    if (!state.health) state.health = defaultState().health;
+    if (!state.health.skincareProtocol || typeof state.health.skincareProtocol !== 'object') {
+      state.health.skincareProtocol = defaultState().health.skincareProtocol;
+    }
+    const sp = state.health.skincareProtocol;
+    if (!Array.isArray(sp.plans) || !sp.plans.length) {
+      sp.plans = defaultState().health.skincareProtocol.plans;
+    }
+    if (!Array.isArray(sp.products)) sp.products = [];
+    if (!sp.activePlanFilter) sp.activePlanFilter = 'all';
+    return sp;
+  };
+
+  const getCurrentWeekDates = () => {
+    const now = new Date();
+    now.setHours(0, 0, 0, 0);
+    const sunday = new Date(now);
+    sunday.setDate(now.getDate() - now.getDay());
+    const labels = ['أحد', 'إثن', 'ثلا', 'أرب', 'خمي', 'جمع', 'سبت'];
+    const dates = [];
+    for (let i = 0; i < 7; i++) {
+      const dt = new Date(sunday);
+      dt.setDate(sunday.getDate() + i);
+      const iso = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+      dates.push({ iso, label: labels[i] });
+    }
+    return dates;
+  };
+
+  const detectSkincareIngredient = (prod) => {
+    if (prod.ingredient && prod.ingredient !== 'gentle') return prod.ingredient;
+    const n = String(prod.name || '').toLowerCase();
+    if (/ريتينول|ريتينويد|تريتينوين|ديفرين|أكرتين|ادابالين|retinol|retinoid|tretinoin|adapalene|differin/.test(n)) return 'retinol';
+    if (/فيتامين\s*c|فيتامين\s*سي|vitamin\s*c|ascorbic/.test(n)) return 'vitc';
+    if (/جليكوليك|ساليسيليك|لاكتيك|أحماض|احماض|aha|bha|pha|glycolic|salicylic|azelaic/.test(n)) return 'acids';
+    if (/بنزويل|benzoyl/.test(n)) return 'benzoyl';
+    if (/مقشر|سنفرة|سكراب|scrub|exfoliat/.test(n)) return 'exfoliant';
+    if (/نياسيناميد|أربوتين|اربوتين|niacinamide|arbutin/.test(n)) return 'niacinamide';
+    return prod.ingredient || 'gentle';
+  };
+
+  const analyzeSkincareConflicts = (products) => {
+    const warnings = [];
+    const conflictIds = new Set();
+    const enriched = products.map((p) => ({
+      ...p,
+      detectedIng: detectSkincareIngredient(p),
+      meta: SKINCARE_TIMING_META[p.timing] || SKINCARE_TIMING_META.evening
+    }));
+
+    const sharesWindow = (a, b) => (a.meta.isMorning && b.meta.isMorning) || (a.meta.isEvening && b.meta.isEvening);
+
+    // 1. Sun sensitivity: Retinol or Acids scheduled in morning
+    const sunSensitiveMorning = enriched.filter((p) => (p.detectedIng === 'retinol' || p.detectedIng === 'acids') && p.meta.isMorning);
+    if (sunSensitiveMorning.length) {
+      sunSensitiveMorning.forEach((p) => conflictIds.add(p.id));
+      warnings.push(
+        `☀️ تنبيه حساسية الشمس: (${sunSensitiveMorning.map((p) => p.name).join('، ')}) مضاف في التوقيت الصباحي — الريتينول والأحماض يُفضّل استخدامها مساءً فقط مع الالتزام بواقي الشمس صباحاً.`
+      );
+    }
+
+    // 2. Pairwise ingredient conflicts
+    const seenPairs = new Set();
+    for (let i = 0; i < enriched.length; i++) {
+      for (let j = i + 1; j < enriched.length; j++) {
+        const a = enriched[i];
+        const b = enriched[j];
+        const pair = [a.detectedIng, b.detectedIng].sort().join('+');
+        const sameSlot = sharesWindow(a, b);
+
+        if (pair === 'acids+retinol' && sameSlot && !seenPairs.has('acids+retinol')) {
+          seenPairs.add('acids+retinol');
+          conflictIds.add(a.id);
+          conflictIds.add(b.id);
+          warnings.push(
+            `⚠️ تعارض مكونات (${a.name} + ${b.name}): الجمع بين الريتينول وأحماض التقشير في نفس التوقيت يسبب تهيّجاً وجفافاً — افصلي بينهما بأيام متبادلة (يوم ريتينول ويوم أحماض).`
+          );
+        } else if (pair === 'retinol+vitc' && sameSlot && !seenPairs.has('retinol+vitc')) {
+          seenPairs.add('retinol+vitc');
+          conflictIds.add(a.id);
+          conflictIds.add(b.id);
+          warnings.push(
+            `⚠️ تعارض مكونات (${a.name} + ${b.name}): يُفضّل وضع فيتامين C في الروتين الصباحي والريتينول في الروتين المسائي لتعزيز النتائج وتجنب التهيّج.`
+          );
+        } else if (pair === 'benzoyl+retinol' && sameSlot && !seenPairs.has('benzoyl+retinol')) {
+          seenPairs.add('benzoyl+retinol');
+          conflictIds.add(a.id);
+          conflictIds.add(b.id);
+          warnings.push(
+            `⚠️ تعارض مكونات (${a.name} + ${b.name}): البنزويل بيروكسايد قد يُضعف فعالية الريتينول — افصلي بينهما (صباحاً / مساءً).`
+          );
+        } else if (pair === 'acids+vitc' && sameSlot && !seenPairs.has('acids+vitc')) {
+          seenPairs.add('acids+vitc');
+          conflictIds.add(a.id);
+          conflictIds.add(b.id);
+          warnings.push(
+            `⚠️ تعارض مكونات (${a.name} + ${b.name}): استخدام فيتامين C مع أحماض التقشير في نفس التوقيت قد يرفع حساسية البشرة — اجعلي فيتامين C صباحاً والأحماض مساءً.`
+          );
+        } else if (
+          (a.detectedIng === 'acids' || a.detectedIng === 'exfoliant') &&
+          (b.detectedIng === 'acids' || b.detectedIng === 'exfoliant') &&
+          sameSlot &&
+          !seenPairs.has('double-exfoliant')
+        ) {
+          seenPairs.add('double-exfoliant');
+          conflictIds.add(a.id);
+          conflictIds.add(b.id);
+          warnings.push(
+            `⚠️ تنبيه فرط تقشير (${a.name} + ${b.name}): يوجد أكثر من مقشر في نفس التوقيت — اكتفي بمقشر واحد في الجلسة لحماية حاجز البشرة.`
+          );
+        }
+      }
+    }
+
+    return { warnings, conflictIds };
+  };
+
+  const renderSkincareProtocol = () => {
+    const sp = ensureSkincareProtocol();
+    const weekDates = getCurrentWeekDates();
+    const weekSet = new Set(weekDates.map((d) => d.iso));
+    const today = todayISO();
+
+    // Populate plan select dropdown
+    const planSelect = $('#skinProdPlanSelect');
+    if (planSelect) {
+      const prevVal = planSelect.value;
+      planSelect.innerHTML = sp.plans.map((pl) => `<option value="${pl.id}">${escapeHtml(pl.title)}</option>`).join('');
+      if (prevVal && sp.plans.some((pl) => pl.id === prevVal)) planSelect.value = prevVal;
+    }
+
+    // Render plans filter pills
+    const plansBar = $('#skincarePlansBar');
+    if (plansBar) {
+      plansBar.innerHTML =
+        `<button type="button" class="btn btn-sm ${sp.activePlanFilter === 'all' ? 'active-state' : ''}" data-skin-plan-filter="all">✨ كل الخطط (${sp.products.length})</button>` +
+        sp.plans
+          .map((pl) => {
+            const cnt = sp.products.filter((p) => p.planId === pl.id).length;
+            const isDefault = ['plan-spots', 'plan-stretch', 'plan-facehands'].includes(pl.id);
+            return `
+          <span class="skin-plan-pill-wrap">
+            <button type="button" class="btn btn-sm ${sp.activePlanFilter === pl.id ? 'active-state' : ''}" data-skin-plan-filter="${pl.id}" title="${escapeHtml(pl.goal || pl.title)}">
+              ${escapeHtml(pl.title)} (${cnt})
+            </button>
+            ${!isDefault ? `<button type="button" class="btn-mini-del" data-skin-plan-del="${pl.id}" title="حذف الخطة">✕</button>` : ''}
+          </span>`;
+          })
+          .join('');
+    }
+
+    // Weekly adherence calculation across all products
+    let totalDoneWeek = 0;
+    let totalTargetWeek = 0;
+    sp.products.forEach((p) => {
+      const meta = SKINCARE_TIMING_META[p.timing] || SKINCARE_TIMING_META.evening;
+      const dates = Array.isArray(p.appliedDates) ? p.appliedDates : [];
+      const doneThisWeek = dates.filter((d) => weekSet.has(d)).length;
+      totalDoneWeek += Math.min(doneThisWeek, meta.weeklyTarget);
+      totalTargetWeek += meta.weeklyTarget;
+    });
+    const weekPct = totalTargetWeek > 0 ? Math.min(100, Math.round((totalDoneWeek / totalTargetWeek) * 100)) : 0;
+
+    if ($('#skincareWeeklyBadge')) $('#skincareWeeklyBadge').textContent = `✨ التزام الأسبوع: ${weekPct}%`;
+    if ($('#skincareWeeklyStatsText')) {
+      $('#skincareWeeklyStatsText').textContent = `${totalDoneWeek} / ${totalTargetWeek} تطبيق هذا الأسبوع`;
+    }
+    if ($('#skincareWeeklyBar')) $('#skincareWeeklyBar').style.width = `${weekPct}%`;
+
+    // Smart Conflict Analysis
+    const { warnings, conflictIds } = analyzeSkincareConflicts(sp.products);
+    const banner = $('#skincareConflictBanner');
+    if (banner) {
+      if (warnings.length) {
+        banner.classList.remove('hidden', 'safe');
+        banner.classList.add('warning');
+        banner.innerHTML = `
+          <div class="skincare-conflict-title">🧠 تنبيه ذكي لتعارض المكونات (${warnings.length})</div>
+          <ul class="skincare-conflict-list">
+            ${warnings.map((w) => `<li>${escapeHtml(w)}</li>`).join('')}
+          </ul>`;
+      } else if (sp.products.length >= 2) {
+        banner.classList.remove('hidden', 'warning');
+        banner.classList.add('safe');
+        banner.innerHTML = '✅ الفحص الذكي للمكونات: لا يوجد تعارض بين منتجاتكِ المسجّلة — روتينكِ آمن ومتوازن ✨';
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    // Render products grid
+    const listEl = $('#skincareProductsList');
+    if (!listEl) return;
+
+    const filtered = sp.products.filter((p) => sp.activePlanFilter === 'all' || p.planId === sp.activePlanFilter);
+    if (!filtered.length) {
+      listEl.innerHTML =
+        '<div class="span-12"><p class="text-muted">لا توجد منتجات علاجية مسجّلة في هذه الخطة بعد — أضيفي كريماتكِ أو سيروماتكِ أو مقشراتكِ لمتابعة الالتزام الأسبوعي وفحص التعارضات تلقائياً ✨🧴</p></div>';
+      return;
+    }
+
+    listEl.innerHTML = filtered
+      .map((p) => {
+        const meta = SKINCARE_TIMING_META[p.timing] || SKINCARE_TIMING_META.evening;
+        const plan = sp.plans.find((pl) => pl.id === p.planId);
+        const ingKey = detectSkincareIngredient(p);
+        const ingLabel = SKINCARE_INGREDIENT_LABELS[ingKey] || SKINCARE_INGREDIENT_LABELS.gentle;
+        const appliedDates = Array.isArray(p.appliedDates) ? p.appliedDates : [];
+        const appliedToday = appliedDates.includes(today);
+        const doneThisWeek = appliedDates.filter((d) => weekSet.has(d)).length;
+        const hasConflict = conflictIds.has(p.id);
+
+        return `
+      <div class="skincare-prod-card span-6 ${appliedToday ? 'applied-today' : ''} ${hasConflict ? 'has-conflict' : ''}">
+        <div class="flex-between" style="align-items:flex-start; gap:8px;">
+          <div>
+            <strong>${escapeHtml(p.name)}</strong>
+            <div class="flex-gap mt-4">
+              <span class="badge badge-sky">${escapeHtml(p.type || 'سيروم 💧')}</span>
+              <span class="badge badge-gold">${meta.label}</span>
+              <span class="badge badge-plum">${ingLabel}</span>
+              ${hasConflict ? '<span class="badge badge-peach">⚠️ راجعي التنبيه</span>' : ''}
+            </div>
+            ${plan ? `<div class="text-muted mt-4" style="font-size:0.8rem;">🎯 ${escapeHtml(plan.title)}</div>` : ''}
+          </div>
+          <button type="button" class="btn btn-sm" data-skin-del="${p.id}" title="حذف المنتج">✕</button>
+        </div>
+
+        <div class="skincare-week-strip mt-8">
+          <div class="flex-between mb-4" style="font-size:0.8rem;">
+            <span class="text-muted">الالتزام الأسبوعي:</span>
+            <strong class="${doneThisWeek >= meta.weeklyTarget ? 'text-mint' : 'text-gold'}">${doneThisWeek} / ${meta.weeklyTarget}</strong>
+          </div>
+          <div class="skincare-day-dots">
+            ${weekDates
+              .map((d) => {
+                const hit = appliedDates.includes(d.iso);
+                return `<span class="skin-day-dot ${hit ? 'hit' : ''} ${d.iso === today ? 'today' : ''}" title="${d.iso}">${d.label}</span>`;
+              })
+              .join('')}
+          </div>
+        </div>
+
+        <div class="flex-between mt-8">
+          <button type="button" class="btn btn-sm ${appliedToday ? 'btn-mint' : 'btn-primary'}" style="width:100%;" data-skin-apply="${p.id}">
+            ${appliedToday ? '✓ تم التطبيق اليوم ✨' : 'تم التطبيق ✨'}
+          </button>
+        </div>
       </div>`;
       })
       .join('');
@@ -9748,6 +10641,309 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
         }
       });
     }
+
+    // ---- Art & DIY Crafts Studio Events ----
+    if ($('#artStartTimerBtn')) {
+      $('#artStartTimerBtn').addEventListener('click', () => {
+        if (artTimerInterval) {
+          clearInterval(artTimerInterval);
+          artTimerInterval = null;
+          updateArtTimerUI();
+          showToast('⏸️ تم إيقاف مؤقت الإحماء مؤقتاً');
+          return;
+        }
+        if (artTimerSeconds <= 0) artTimerSeconds = 5 * 60;
+        artTimerInterval = setInterval(() => {
+          artTimerSeconds--;
+          updateArtTimerUI();
+          if (artTimerSeconds <= 0) {
+            clearInterval(artTimerInterval);
+            artTimerInterval = null;
+            artTimerSeconds = 5 * 60;
+            const studio = ensureArtStudio();
+            studio.warmupsDone = (studio.warmupsDone || 0) + 1;
+            state.weeklyPoints = Math.min(100, state.weeklyPoints + 5);
+            saveState();
+            renderPlanner();
+            renderOverview();
+            burstSparkles();
+            showToast('🎨 رائع! أتممتِ إحماء الـ 5 دقائق الإبداعي (+5 نقاط) ✨');
+          }
+        }, 1000);
+        updateArtTimerUI();
+        showToast('✏️ بدأ مؤقت إحماء الـ 5 دقائق — استمتعي بدون أي ضغط!');
+      });
+    }
+
+    if ($('#artResetTimerBtn')) {
+      $('#artResetTimerBtn').addEventListener('click', () => {
+        if (artTimerInterval) {
+          clearInterval(artTimerInterval);
+          artTimerInterval = null;
+        }
+        artTimerSeconds = 5 * 60;
+        updateArtTimerUI();
+      });
+    }
+
+    if ($('#artNextChallengeBtn')) {
+      $('#artNextChallengeBtn').addEventListener('click', () => {
+        const studio = ensureArtStudio();
+        studio.lastChallengeIdx = (studio.lastChallengeIdx + 1) % ART_WARMUP_CHALLENGES.length;
+        saveState();
+        renderArtStudio();
+      });
+    }
+
+    if ($('#artCompleteWarmupBtn')) {
+      $('#artCompleteWarmupBtn').addEventListener('click', (e) => {
+        if (artTimerInterval) {
+          clearInterval(artTimerInterval);
+          artTimerInterval = null;
+          artTimerSeconds = 5 * 60;
+        }
+        const studio = ensureArtStudio();
+        studio.warmupsDone = (studio.warmupsDone || 0) + 1;
+        studio.lastChallengeIdx = (studio.lastChallengeIdx + 1) % ART_WARMUP_CHALLENGES.length;
+        state.weeklyPoints = Math.min(100, state.weeklyPoints + 5);
+        saveState();
+        renderPlanner();
+        renderOverview();
+        burstSparkles(e.clientX, e.clientY);
+        showToast('✨ بطلة! تم تسجيل إحماء الـ 5 دقائق (+5 نقاط) — شغفكِ يعود خطوة بخطوة 🎨');
+      });
+    }
+
+    if ($('#artFilterBar')) {
+      $('#artFilterBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-art-filter]');
+        if (!btn) return;
+        const studio = ensureArtStudio();
+        studio.activeFilter = btn.dataset.artFilter;
+        saveState();
+        renderArtStudio();
+      });
+    }
+
+    if ($('#addArtProjectBtn')) {
+      $('#addArtProjectBtn').addEventListener('click', (e) => {
+        const title = ($('#artProjectTitleInput') && $('#artProjectTitleInput').value.trim()) || '';
+        if (!title) {
+          showToast('🎨 اكتبي اسم الرسمة أو العمل اليدوي أولاً');
+          return;
+        }
+        const type = ($('#artProjectTypeSelect') && $('#artProjectTypeSelect').value) || 'رسم ✏️';
+        const status = ($('#artProjectStatusSelect') && $('#artProjectStatusSelect').value) || 'in_progress';
+        const rawMats = ($('#artProjectMaterialsInput') && $('#artProjectMaterialsInput').value.trim()) || '';
+        const materials = rawMats
+          ? rawMats
+              .split(/[,،]+/)
+              .map((s) => s.trim())
+              .filter(Boolean)
+          : [];
+        const skillNote = ($('#artProjectSkillInput') && $('#artProjectSkillInput').value.trim()) || '';
+
+        const studio = ensureArtStudio();
+        studio.projects.unshift({
+          id: 'art-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          title,
+          type,
+          status,
+          materials,
+          skillNote,
+          skillLevel: 1,
+          createdAt: todayISO()
+        });
+        if ($('#artProjectTitleInput')) $('#artProjectTitleInput').value = '';
+        if ($('#artProjectMaterialsInput')) $('#artProjectMaterialsInput').value = '';
+        if ($('#artProjectSkillInput')) $('#artProjectSkillInput').value = '';
+        saveState();
+        renderArtStudio();
+        burstSparkles(e.clientX, e.clientY);
+        showToast(`🖼️ تمت إضافة "${title}" إلى معرض أعمالكِ الفنية!`);
+      });
+    }
+
+    if ($('#artProjectsList')) {
+      $('#artProjectsList').addEventListener('click', (e) => {
+        const studio = ensureArtStudio();
+        const cycleBtn = e.target.closest('[data-art-cycle-status]');
+        if (cycleBtn) {
+          const proj = studio.projects.find((p) => p.id === cycleBtn.dataset.artCycleStatus);
+          if (!proj) return;
+          const cur = ART_STATUS_META[proj.status] || ART_STATUS_META.in_progress;
+          proj.status = cur.next;
+          if (proj.status === 'done') {
+            state.weeklyPoints = Math.min(100, state.weeklyPoints + 5);
+            burstSparkles(e.clientX, e.clientY);
+            showToast(`🎉 مبروك! تم إكمال "${proj.title}" (+5 نقاط) 🖼️✨`);
+          }
+          saveState();
+          renderPlanner();
+          renderOverview();
+          return;
+        }
+
+        const skillBtn = e.target.closest('[data-art-skill-up]');
+        if (skillBtn) {
+          const proj = studio.projects.find((p) => p.id === skillBtn.dataset.artSkillUp);
+          if (!proj) return;
+          proj.skillLevel = ((proj.skillLevel || 1) % ART_SKILL_LEVELS.length) + 1;
+          saveState();
+          renderArtStudio();
+          burstSparkles(e.clientX, e.clientY);
+          showToast(`⭐ تطور رائع! مستوى "${proj.title}": ${ART_SKILL_LEVELS[proj.skillLevel - 1]}`);
+          return;
+        }
+
+        const addMatBtn = e.target.closest('[data-art-add-grocery]');
+        if (addMatBtn) {
+          addToGroceries(`🎨 خامة فنية: ${addMatBtn.dataset.artAddGrocery}`, 'mine');
+          return;
+        }
+
+        const addAllBtn = e.target.closest('[data-art-add-all-groceries]');
+        if (addAllBtn) {
+          const proj = studio.projects.find((p) => p.id === addAllBtn.dataset.artAddAllGroceries);
+          if (!proj || !Array.isArray(proj.materials)) return;
+          proj.materials.forEach((m) => {
+            if (m) {
+              state.kitchen.groceries = state.kitchen.groceries || [];
+              state.kitchen.groceries.unshift({
+                id: Date.now() + Math.random(),
+                text: `🎨 خامة فنية: ${m}`,
+                owner: 'mine',
+                done: false
+              });
+            }
+          });
+          saveState();
+          renderKitchen();
+          showToast(`🛒 تمت إضافة ${proj.materials.length} خامات إلى قائمة المقاضي الذكية!`);
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-art-del]');
+        if (delBtn) {
+          studio.projects = studio.projects.filter((p) => p.id !== delBtn.dataset.artDel);
+          saveState();
+          renderArtStudio();
+        }
+      });
+    }
+
+    // ---- Therapeutic Skincare & Body Renewal Protocol Events ----
+    if ($('#addSkincarePlanBtn')) {
+      $('#addSkincarePlanBtn').addEventListener('click', (e) => {
+        const title = ($('#newSkincarePlanTitleInput') && $('#newSkincarePlanTitleInput').value.trim()) || '';
+        if (!title) {
+          showToast('🎯 اكتبي اسم خطة العناية الجديدة أولاً');
+          return;
+        }
+        const goal = ($('#newSkincarePlanGoalInput') && $('#newSkincarePlanGoalInput').value.trim()) || '';
+        const sp = ensureSkincareProtocol();
+        const newPlan = {
+          id: 'plan-' + Date.now(),
+          title,
+          goal
+        };
+        sp.plans.push(newPlan);
+        sp.activePlanFilter = newPlan.id;
+        if ($('#newSkincarePlanTitleInput')) $('#newSkincarePlanTitleInput').value = '';
+        if ($('#newSkincarePlanGoalInput')) $('#newSkincarePlanGoalInput').value = '';
+        saveState();
+        renderSkincareProtocol();
+        burstSparkles(e.clientX, e.clientY);
+        showToast(`✨ تمت إضافة خطة العناية: "${title}"`);
+      });
+    }
+
+    if ($('#skincarePlansBar')) {
+      $('#skincarePlansBar').addEventListener('click', (e) => {
+        const sp = ensureSkincareProtocol();
+        const delPlan = e.target.closest('[data-skin-plan-del]');
+        if (delPlan) {
+          const id = delPlan.dataset.skinPlanDel;
+          sp.plans = sp.plans.filter((pl) => pl.id !== id);
+          if (sp.activePlanFilter === id) sp.activePlanFilter = 'all';
+          saveState();
+          renderSkincareProtocol();
+          showToast('🗑️ تم حذف الخطة');
+          return;
+        }
+        const filterBtn = e.target.closest('[data-skin-plan-filter]');
+        if (filterBtn) {
+          sp.activePlanFilter = filterBtn.dataset.skinPlanFilter;
+          saveState();
+          renderSkincareProtocol();
+        }
+      });
+    }
+
+    if ($('#addSkinProdBtn')) {
+      $('#addSkinProdBtn').addEventListener('click', (e) => {
+        const name = ($('#skinProdNameInput') && $('#skinProdNameInput').value.trim()) || '';
+        if (!name) {
+          showToast('🧴 اكتبي اسم المنتج العلاجي أو الجمالي أولاً');
+          return;
+        }
+        const sp = ensureSkincareProtocol();
+        const type = ($('#skinProdTypeSelect') && $('#skinProdTypeSelect').value) || 'سيروم 💧';
+        const planId = ($('#skinProdPlanSelect') && $('#skinProdPlanSelect').value) || (sp.plans[0] && sp.plans[0].id) || 'plan-spots';
+        const ingredient = ($('#skinProdIngredientSelect') && $('#skinProdIngredientSelect').value) || 'gentle';
+        const timing = ($('#skinProdTimingSelect') && $('#skinProdTimingSelect').value) || 'evening';
+
+        sp.products.unshift({
+          id: 'sp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          name,
+          type,
+          planId,
+          ingredient,
+          timing,
+          appliedDates: []
+        });
+        if ($('#skinProdNameInput')) $('#skinProdNameInput').value = '';
+        saveState();
+        renderSkincareProtocol();
+        burstSparkles(e.clientX, e.clientY);
+        showToast(`✨ تمت إضافة "${name}" إلى بروتوكول العناية!`);
+      });
+    }
+
+    if ($('#skincareProductsList')) {
+      $('#skincareProductsList').addEventListener('click', (e) => {
+        const sp = ensureSkincareProtocol();
+        const applyBtn = e.target.closest('[data-skin-apply]');
+        if (applyBtn) {
+          const prod = sp.products.find((p) => p.id === applyBtn.dataset.skinApply);
+          if (!prod) return;
+          prod.appliedDates = Array.isArray(prod.appliedDates) ? prod.appliedDates : [];
+          const today = todayISO();
+          const idx = prod.appliedDates.indexOf(today);
+          if (idx === -1) {
+            prod.appliedDates.push(today);
+            state.weeklyPoints = Math.min(100, state.weeklyPoints + 3);
+            burstSparkles(e.clientX, e.clientY);
+            showToast(`✨ تم تسجيل تطبيق "${prod.name}" اليوم (+3 نقاط) — استمري للنتائج الرائعة!`);
+          } else {
+            prod.appliedDates.splice(idx, 1);
+            showToast(`↺ تم إلغاء تسجيل "${prod.name}" لليوم`);
+          }
+          saveState();
+          renderSkincareProtocol();
+          renderOverview();
+          renderPlanner();
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-skin-del]');
+        if (delBtn) {
+          sp.products = sp.products.filter((p) => p.id !== delBtn.dataset.skinDel);
+          saveState();
+          renderSkincareProtocol();
+        }
+      });
+    }
   };
 
   // =========================================================================
@@ -10497,7 +11693,7 @@ window.AuraSpiritual = (() => {
 
 - **المسار:** `sync.js`
 - **الوصف:** منطق المزامنة والنسخ الاحتياطي
-- **عدد الأسطر:** 269 سطر | **الحجم:** 9.19 KB
+- **عدد الأسطر:** 306 سطر | **الحجم:** 10.92 KB
 
 ```javascript
 /* ==========================================================================
@@ -10565,7 +11761,7 @@ window.AuraSync = (() => {
     if (!parsed || typeof parsed !== 'object') return base;
     const merged = { ...base, ...parsed };
 
-    ['finance', 'kitchen', 'health', 'fitness', 'wardrobe', 'coffeeTea', 'homeNature', 'spiritual'].forEach((k) => {
+    ['finance', 'kitchen', 'health', 'fitness', 'wardrobe', 'coffeeTea', 'homeNature', 'spiritual', 'artStudio'].forEach((k) => {
       if (base[k] && parsed[k] && typeof parsed[k] === 'object') {
         merged[k] = { ...base[k], ...parsed[k] };
       }
@@ -10657,6 +11853,43 @@ window.AuraSync = (() => {
     if (!Array.isArray(merged.dailyMovedTasks)) merged.dailyMovedTasks = base.dailyMovedTasks;
     if (!Array.isArray(merged.inspirations)) merged.inspirations = base.inspirations;
     if (!Array.isArray(merged.spots)) merged.spots = base.spots;
+
+    // Ensure Art & DIY Crafts Studio structure stays intact
+    if (base.artStudio) {
+      if (!merged.artStudio || typeof merged.artStudio !== 'object') {
+        merged.artStudio = base.artStudio;
+      }
+      if (!Array.isArray(merged.artStudio.projects)) {
+        merged.artStudio.projects = base.artStudio.projects || [];
+      }
+      if (typeof merged.artStudio.warmupsDone !== 'number') {
+        merged.artStudio.warmupsDone = 0;
+      }
+    }
+
+    // Ensure Therapeutic Skincare & Body Protocol structure stays intact
+    if (base.health && base.health.skincareProtocol) {
+      const parsedSp = (parsed.health && parsed.health.skincareProtocol) || {};
+      merged.health.skincareProtocol = { ...base.health.skincareProtocol, ...parsedSp };
+      if (!Array.isArray(merged.health.skincareProtocol.plans) || !merged.health.skincareProtocol.plans.length) {
+        merged.health.skincareProtocol.plans = base.health.skincareProtocol.plans;
+      }
+      if (!Array.isArray(merged.health.skincareProtocol.products)) {
+        merged.health.skincareProtocol.products = base.health.skincareProtocol.products || [];
+      }
+    }
+
+    // Upgrade 4th Core Goal title/description to include Art & DIY Crafts if still on legacy text
+    if (Array.isArray(merged.coreGoals)) {
+      const selfGoal = merged.coreGoals.find((g) => g && g.id === 'selfcare');
+      const baseSelfGoal = Array.isArray(base.coreGoals) ? base.coreGoals.find((g) => g.id === 'selfcare') : null;
+      if (selfGoal && baseSelfGoal && selfGoal.title === 'العناية بالذات (بشرة / مانهوا) 🌸') {
+        selfGoal.title = baseSelfGoal.title;
+        selfGoal.normalDesc = baseSelfGoal.normalDesc;
+        selfGoal.lazyDesc = baseSelfGoal.lazyDesc;
+      }
+    }
+
     return merged;
   };
 

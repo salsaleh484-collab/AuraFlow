@@ -34,8 +34,9 @@ window.AuraApp = (() => {
     // Personal Biometrics & Profile
     profile: {
       birthDate: '',
-      heightCm: 0,
-      targetWeight: 0
+      age: 26,
+      heightCm: 153,
+      targetWeight: 55.4
     },
 
     // Configurable Supabase Health Sync
@@ -187,8 +188,10 @@ window.AuraApp = (() => {
       ],
       favDishes: [],
       groceries: [],
+      pickyCollapsed: true,
       pickyEater: {
         disliked: [],
+        conditional: [],
         addicted: [],
         challenge: [],
         produceChallenge: [],
@@ -265,17 +268,44 @@ window.AuraApp = (() => {
     // Fitness, InBody & Appointments
     fitness: {
       workouts: [
-        { id: 'w1', name: 'Yoga للمرونة والاسترخاء 🧘‍♀️', done: false },
-        { id: 'w2', name: 'Lower Body (متوافق مع Planfit)', done: false },
-        { id: 'w3', name: 'تمارين لطيفة للاستعداد للحمل 🌸', done: false },
-        { id: 'w4', name: 'مشي هادئ 30 دقيقة 🚶‍♀️', done: false },
-        { id: 'w5', name: 'يوم راحة (Off Day) 🐼', done: false }
+        { id: 'w1', name: 'خطة Planfit اليومية (Shaping Plan — الشد ونحت الجسم) 💪', done: false },
+        { id: 'w2', name: 'تعديل القوام: الحوض والأكتاف ورفع الصدر (Glute Bridge & Wall Angels) 🦵', done: false },
+        { id: 'w3', name: 'التدرج في البوش أب والبلانك (نسخة الجدار / الركبتين) ✨', done: false },
+        { id: 'w4', name: 'روتين شد الوجه والرقبة وتخفيف اللقلوق (5 دقائق يومياً) 🌸', done: false },
+        { id: 'w5', name: 'إطالة الكتف والظهر بالمنشفة (تحدي الوصول للظهر) 🧘‍♀️', done: false },
+        { id: 'w6', name: 'نسخة الكسل: مشي هادئ 15 دقيقة + تنفس عميق 🐼', done: false }
       ],
+      backReachLevel: 'start', // 'start' | 'fingertips' | 'full_palm'
       sleepHours: 0,
       dailySteps: 0,
       healthHistory: [],
       weeklyChartMetric: 'steps',
-      inbody: [],
+      inbody: [
+        {
+          id: 'ib-baseline-2026-08-01',
+          date: '2026-08-01',
+          weight: 83.4,
+          smm: 23.2,
+          fatMass: 41.9,
+          pbf: 50.2,
+          bmi: 35.6,
+          vfl: 16,
+          vfa: 255,
+          whr: 1.04,
+          waistCm: 105.2,
+          bodyWater: 30.5,
+          protein: 8.1,
+          minerals: 2.9,
+          ecwRatio: 0.386,
+          bmr: 1267,
+          tdee: 1951,
+          bioAge: 31,
+          totalScore: 54,
+          smi: 6.9,
+          ffmi: 17.75,
+          specialistNote: 'بداية خطة النحت والشد — التركيز على البروتين وشرب الماء'
+        }
+      ],
       appointments: []
     },
 
@@ -1241,8 +1271,12 @@ window.AuraApp = (() => {
       $('#aiSuggestDishesBtn').addEventListener('click', () => {
         const pe = App.state.kitchen.pickyEater || {};
         const dislikedStr = (pe.disliked || []).join('، ') || 'لا يوجد';
+        const conditionalStr =
+          (pe.conditional || [])
+            .map((c) => (typeof c === 'string' ? c : c.condition ? `${c.name} (${c.condition})` : c.name))
+            .join('، ') || 'لا يوجد';
         const addictedStr = (pe.addicted || []).join('، ') || 'لا يوجد';
-        const prompt = `اقترح لي 5 أطباق عالمية صحية ولذيذة بالصور والخطوات المختصرة بناءً على جدولي وبصمتي الغذائية:\nجدولي: ${App.state.kitchen.myMeals}\nجدول زوجي: ${App.state.kitchen.husbandMeals}\nأكلات ممنوعة (تجنبها تماماً): ${dislikedStr}\nأكلات أحبها وأدمن عليها: ${addictedStr}\nأطباقنا المفضلة: ${App.state.kitchen.favDishes.join('، ')}`;
+        const prompt = `اقترح لي 5 أطباق عالمية صحية ولذيذة بالصور والخطوات المختصرة بناءً على جدولي وبصمتي الغذائية:\nجدولي: ${App.state.kitchen.myMeals}\nجدول زوجي: ${App.state.kitchen.husbandMeals}\nأكلات ممنوعة (تجنبها تماماً): ${dislikedStr}\nأكلات مقبولة بشروط (التزم بالطريقة المحددة): ${conditionalStr}\nأكلات أحبها وأدمن عليها: ${addictedStr}\nأطباقنا المفضلة: ${App.state.kitchen.favDishes.join('، ')}`;
         triggerGoogleAI(prompt, 'اقتراح أطباق عالمية');
       });
     }

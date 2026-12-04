@@ -382,13 +382,138 @@
       .join('');
   };
 
+  // =========================================================================
+  // InBody Detailed Suite: Chart, Comparison, Records, Report Modal & Parser
+  // =========================================================================
+  let editingInbodyIdx = null;
+
+  const INBODY_NUMERIC_FIELD_MAP = [
+    ['weight', '#ibWeight'],
+    ['smm', '#ibSmm'],
+    ['fatMass', '#ibFat'],
+    ['pbf', '#ibPbf'],
+    ['vfl', '#ibVfl'],
+    ['bmr', '#ibBmr'],
+    ['bmi', '#ibBmi'],
+    ['bodyWater', '#ibBodyWater'],
+    ['protein', '#ibProtein'],
+    ['minerals', '#ibMinerals'],
+    ['ecwRatio', '#ibEcwRatio'],
+    ['tdee', '#ibTdee'],
+    ['bioAge', '#ibBioAge'],
+    ['totalScore', '#ibTotalScore'],
+    ['vfa', '#ibVfa'],
+    ['whr', '#ibWhr'],
+    ['smi', '#ibSmi'],
+    ['ffmi', '#ibFfmi'],
+    ['waistCm', '#ibWaistCm'],
+    ['thighCm', '#ibThighCm'],
+    ['calfCm', '#ibCalfCm']
+  ];
+
+  const INBODY_SEG_FIELD_MAP = [
+    ['rightArm', '#ibSegRightArm'],
+    ['leftArm', '#ibSegLeftArm'],
+    ['trunk', '#ibSegTrunk'],
+    ['rightLeg', '#ibSegRightLeg'],
+    ['leftLeg', '#ibSegLeftLeg']
+  ];
+
+  const computeAutoBmi = (weightKg) => {
+    const w = Number(weightKg);
+    const hCm = Number((App.state.profile && App.state.profile.heightCm) || 153);
+    if (!w || w <= 0 || !hCm || hCm <= 0) return null;
+    const hM = hCm / 100;
+    return +(w / (hM * hM)).toFixed(1);
+  };
+
+  const parseInbodyText = (raw) => {
+    const text = String(raw || '').replace(/,/g, '.');
+    const result = { segmental: {} };
+
+    const extractNum = (patterns) => {
+      for (const re of patterns) {
+        const m = text.match(re);
+        if (m && m[1] !== undefined) {
+          const val = parseFloat(m[1]);
+          if (!Number.isNaN(val)) return val;
+        }
+      }
+      return null;
+    };
+
+    // Date detection (YYYY-MM-DD or YYYY/MM/DD or DD/MM/YYYY)
+    const isoDateMatch = text.match(/\b(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})\b/);
+    if (isoDateMatch) {
+      result.date = `${isoDateMatch[1]}-${String(isoDateMatch[2]).padStart(2, '0')}-${String(isoDateMatch[3]).padStart(2, '0')}`;
+    } else {
+      const dmyMatch = text.match(/\b(\d{1,2})[-/.](\d{1,2})[-/.](20\d{2})\b/);
+      if (dmyMatch) {
+        result.date = `${dmyMatch[3]}-${String(dmyMatch[2]).padStart(2, '0')}-${String(dmyMatch[1]).padStart(2, '0')}`;
+      }
+    }
+
+    const rules = {
+      weight: [/(?:body\s*weight|weight|الوزن)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      smm: [/(?:skeletal\s*muscle\s*mass|smm|كتلة\s*العضلات|العضلات)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      fatMass: [/(?:body\s*fat\s*mass|fat\s*mass|bfm|كتلة\s*الدهون)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      pbf: [/(?:percent\s*body\s*fat|pbf|نسبة\s*الدهون)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      bmi: [/(?:body\s*mass\s*index|bmi|مؤشر\s*كتلة\s*الجسم)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      vfl: [/(?:visceral\s*fat\s*level|vfl|الدهون\s*الحشوية)\s*[:=\-]?\s*(?:level\s*)?(\d+(?:\.\d+)?)/i],
+      vfa: [/(?:visceral\s*fat\s*area|vfa|مساحة\s*الدهون\s*الحشوية)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      whr: [/(?:waist[\s\-]*hip\s*ratio|whr|نسبة\s*الخصر\s*للورك)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      bmr: [/(?:basal\s*metabolic\s*rate|bmr|معدل\s*الأيض)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      tdee: [/(?:total\s*daily\s*energy|tdee|recommended\s*calorie|إجمالي\s*الصرف)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      bodyWater: [/(?:total\s*body\s*water|body\s*water|tbw|ماء\s*الجسم)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      protein: [/(?:protein|البروتين)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      minerals: [/(?:minerals?|المعادن)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      ecwRatio: [/(?:ecw\s*\/?\s*tbw|ecw\s*ratio|ecw|الماء\s*الخارجي)\s*[:=\-]?\s*(0\.\d+|\d+(?:\.\d+)?)/i],
+      bioAge: [/(?:biological\s*age|bio\s*age|body\s*age|العمر\s*البيولوجي)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      totalScore: [/(?:total\s*score|inbody\s*score|نتيجة\s*الفحص)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      smi: [/(?:\bsmi\b|skeletal\s*muscle\s*index)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      ffmi: [/(?:\bffmi\b|fat[\s\-]*free\s*mass\s*index)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      waistCm: [/(?:waist\s*circumference|waist|محيط\s*البطن|محيط\s*الخصر)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      thighCm: [/(?:thigh\s*circumference|thigh|محيط\s*الفخذ)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      calfCm: [/(?:calf\s*circumference|calf|محيط\s*الساق)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i]
+    };
+
+    Object.entries(rules).forEach(([key, pats]) => {
+      const val = extractNum(pats);
+      if (val !== null) result[key] = val;
+    });
+
+    const segRules = {
+      rightArm: /(?:right\s*arm|الذراع\s*اليمنى)\s*[:=\-]?\s*([^\n;،]{1,36})/i,
+      leftArm: /(?:left\s*arm|الذراع\s*اليسرى)\s*[:=\-]?\s*([^\n;،]{1,36})/i,
+      trunk: /(?:trunk|الجذع)\s*[:=\-]?\s*([^\n;،]{1,36})/i,
+      rightLeg: /(?:right\s*leg|الساق\s*اليمنى)\s*[:=\-]?\s*([^\n;،]{1,36})/i,
+      leftLeg: /(?:left\s*leg|الساق\s*اليسرى)\s*[:=\-]?\s*([^\n;،]{1,36})/i
+    };
+    Object.entries(segRules).forEach(([segKey, re]) => {
+      const m = text.match(re);
+      if (m && m[1] && m[1].trim()) {
+        result.segmental[segKey] = m[1].trim();
+      }
+    });
+
+    if (result.weight && !result.bmi) {
+      const autoBmi = computeAutoBmi(result.weight);
+      if (autoBmi) result.bmi = autoBmi;
+    }
+
+    return result;
+  };
+
   const renderInbodyChart = () => {
-    const metric = $('#inbodyMetricSelect').value;
-    const data = App.state.fitness.inbody;
+    const selectEl = $('#inbodyMetricSelect');
+    const metric = selectEl ? selectEl.value : 'weight';
+    const rawData = (App.state.fitness && App.state.fitness.inbody) || [];
+    const data = rawData.filter((d) => d && d[metric] !== undefined && d[metric] !== null && d[metric] !== '' && !Number.isNaN(Number(d[metric])));
     const box = $('#inbodyChartBox');
+    if (!box) return;
 
     if (!data.length) {
-      box.innerHTML = '<p class="text-muted">أضيفي قياسات InBody لعرض الرسم البياني.</p>';
+      box.innerHTML = '<p class="text-muted">لا توجد قيم مسجلة لهذا المؤشر بعد — سجّلي قياساً يتضمنه لعرض الرسم البياني 📊</p>';
       return;
     }
 
@@ -407,7 +532,7 @@
     const pts = data.map((d, idx) => {
       const x = data.length === 1 ? W / 2 : padX + (idx / (data.length - 1)) * (W - padX * 2);
       const y = H - padY - ((Number(d[metric]) - low) / (high - low)) * (H - padY * 2);
-      return { x, y, val: d[metric], date: d.date.slice(5) };
+      return { x, y, val: d[metric], date: String(d.date || '').slice(5) };
     });
 
     const polyPoints = pts.map((p) => `${p.x},${p.y}`).join(' ');
@@ -421,8 +546,8 @@
             <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.02" />
           </linearGradient>
         </defs>
-        <polygon points="${areaPoints}" fill="url(#inbodyGrad)" />
-        <polyline points="${polyPoints}" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        ${pts.length > 1 ? `<polygon points="${areaPoints}" fill="url(#inbodyGrad)" />` : ''}
+        ${pts.length > 1 ? `<polyline points="${polyPoints}" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />` : ''}
         ${pts
           .map(
             (p) => `
@@ -433,6 +558,199 @@
           )
           .join('')}
       </svg>`;
+  };
+
+  const renderInbodyComparison = () => {
+    const box = $('#inbodyComparisonBox');
+    if (!box) return;
+    const list = (App.state.fitness && App.state.fitness.inbody) || [];
+    if (!list.length) {
+      box.innerHTML = '<span class="text-muted">سجّلي قياسات InBody لعرض مقارنة التطور التلقائية بين الفحوصات 📊</span>';
+      return;
+    }
+    if (list.length === 1) {
+      const first = list[0];
+      box.innerHTML = `
+        <div class="flex-between" style="flex-wrap:wrap; gap:6px;">
+          <strong>🌱 قياس البداية المرجعي (${escapeHtml(first.date)})</strong>
+          <span class="badge badge-gold">النتيجة: ${first.totalScore || '--'}/100</span>
+        </div>
+        <div class="text-muted mt-4" style="font-size:0.82rem;">
+          الوزن: <strong>${first.weight} كجم</strong> • العضلات: <strong>${first.smm || '--'} كجم</strong> • الدهون: <strong>${first.fatMass || '--'} كجم (${first.pbf || '--'}%)</strong> — بمجرد تسجيل القياس القادم ستظهر هنا مقارنة تلقائية لمقدار نزول الدهون وزيادة العضل ✨
+        </div>`;
+      return;
+    }
+
+    const prev = list[list.length - 2];
+    const curr = list[list.length - 1];
+    const fmtDelta = (currVal, prevVal, unit, lowerIsBetter) => {
+      const a = Number(currVal);
+      const b = Number(prevVal);
+      if (Number.isNaN(a) || Number.isNaN(b)) return { text: '--', cls: '' };
+      const d = +(a - b).toFixed(2);
+      const sign = d > 0 ? '+' : '';
+      const isGood = lowerIsBetter ? d <= 0 : d >= 0;
+      return {
+        text: `${sign}${d} ${unit}`,
+        cls: d === 0 ? '' : isGood ? 'good' : 'warn'
+      };
+    };
+
+    const wDelta = fmtDelta(curr.weight, prev.weight, 'كجم', true);
+    const fatDelta = fmtDelta(curr.fatMass, prev.fatMass, 'كجم', true);
+    const smmDelta = fmtDelta(curr.smm, prev.smm, 'كجم', false);
+    const pbfDelta = fmtDelta(curr.pbf, prev.pbf, '%', true);
+
+    box.innerHTML = `
+      <div class="flex-between" style="flex-wrap:wrap; gap:6px;">
+        <strong>📊 مقارنة تلقائية بين آخر فحصين</strong>
+        <span class="text-muted" style="font-size:0.78rem;">${escapeHtml(prev.date)} ← ${escapeHtml(curr.date)}</span>
+      </div>
+      <div class="inbody-comp-grid">
+        <div class="inbody-comp-tile ${wDelta.cls}">
+          <span class="text-muted" style="font-size:0.74rem;">⚖️ تغيّر الوزن</span>
+          <strong>${wDelta.text}</strong>
+        </div>
+        <div class="inbody-comp-tile ${fatDelta.cls}">
+          <span class="text-muted" style="font-size:0.74rem;">🔥 تغيّر الدهون</span>
+          <strong>${fatDelta.text}</strong>
+        </div>
+        <div class="inbody-comp-tile ${smmDelta.cls}">
+          <span class="text-muted" style="font-size:0.74rem;">💪 تغيّر العضلات</span>
+          <strong>${smmDelta.text}</strong>
+        </div>
+        <div class="inbody-comp-tile ${pbfDelta.cls}">
+          <span class="text-muted" style="font-size:0.74rem;">📉 نسبة الدهون PBF</span>
+          <strong>${pbfDelta.text}</strong>
+        </div>
+      </div>`;
+  };
+
+  const renderInbodyRecordsList = () => {
+    const listEl = $('#inbodyRecordsList');
+    if (!listEl) return;
+    const records = (App.state.fitness && App.state.fitness.inbody) || [];
+    if (!records.length) {
+      listEl.innerHTML = '<p class="text-muted">لا توجد قياسات محفوظة بعد.</p>';
+      return;
+    }
+
+    listEl.innerHTML = records
+      .map((rec, origIdx) => ({ rec, origIdx }))
+      .reverse()
+      .map(({ rec, origIdx }) => {
+        const bmiVal = rec.bmi || computeAutoBmi(rec.weight) || '--';
+        return `
+          <div class="inbody-record-card">
+            <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+              <div class="flex-gap">
+                <strong>📅 ${escapeHtml(rec.date || '--')}</strong>
+                ${rec.totalScore ? `<span class="badge badge-gold">⭐ ${rec.totalScore}/100</span>` : ''}
+                ${origIdx === 0 ? '<span class="badge badge-sky">قياس البداية</span>' : ''}
+              </div>
+              <div class="flex-gap">
+                <button type="button" class="btn btn-sm btn-gold" data-view-inbody="${origIdx}">عرض التقرير الكامل 📄</button>
+                <button type="button" class="btn btn-sm" data-edit-inbody="${origIdx}" title="تعديل القياس">✏️</button>
+                <button type="button" class="btn btn-sm" data-del-inbody="${origIdx}" title="حذف القياس">✕</button>
+              </div>
+            </div>
+            <div class="inbody-metrics-pills">
+              <span class="inbody-metric-pill">⚖️ الوزن: ${rec.weight ?? '--'} kg</span>
+              <span class="inbody-metric-pill">💪 عضلات: ${rec.smm ?? '--'} kg</span>
+              <span class="inbody-metric-pill">🔥 دهون: ${rec.fatMass ?? '--'} kg</span>
+              <span class="inbody-metric-pill">📉 PBF: ${rec.pbf ?? '--'}%</span>
+              <span class="inbody-metric-pill">📊 BMI: ${bmiVal}</span>
+              <span class="inbody-metric-pill">🎯 VFL: ${rec.vfl ?? '--'}</span>
+              <span class="inbody-metric-pill">⚡ BMR: ${rec.bmr ?? '--'}</span>
+            </div>
+            ${
+              rec.specialistNote
+                ? `<div class="inbody-specialist-card"><strong>🩺 تعليق وتوصيات الأخصائية:</strong> ${escapeHtml(rec.specialistNote)}</div>`
+                : ''
+            }
+          </div>`;
+      })
+      .join('');
+  };
+
+  const openInbodyReportModal = (idx) => {
+    const records = (App.state.fitness && App.state.fitness.inbody) || [];
+    const rec = records[idx];
+    if (!rec) return;
+
+    if ($('#inbodyReportModalTitle')) {
+      $('#inbodyReportModalTitle').textContent = `📄 تقرير فحص InBody الكامل — ${rec.date || ''}`;
+    }
+    if ($('#inbodyReportModalSub')) {
+      const h = (App.state.profile && App.state.profile.heightCm) || 153;
+      const target = (App.state.profile && App.state.profile.targetWeight) || 55.4;
+      $('#inbodyReportModalSub').textContent = `الطول: ${h} سم • الهدف: ${target} كجم${rec.totalScore ? ` • نتيجة الفحص: ${rec.totalScore}/100` : ''}`;
+    }
+
+    const tile = (label, val, unit = '') =>
+      `<div class="inbody-report-tile"><span class="text-muted" style="font-size:0.75rem;">${label}</span><strong>${val !== undefined && val !== null && val !== '' ? `${escapeHtml(val)}${unit}` : '--'}</strong></div>`;
+
+    const seg = rec.segmental || {};
+    const hasSeg = ['rightArm', 'leftArm', 'trunk', 'rightLeg', 'leftLeg'].some((k) => seg[k]);
+
+    const bodyEl = $('#inbodyReportModalBody');
+    if (bodyEl) {
+      bodyEl.innerHTML = `
+        ${
+          rec.specialistNote
+            ? `<div class="inbody-specialist-card mb-12"><strong>🩺 تعليق وتوصيات الأخصائية يوم الوزن:</strong><div class="mt-4">${escapeHtml(rec.specialistNote)}</div></div>`
+            : ''
+        }
+
+        <div class="inbody-report-section-title">⚖️ المؤشرات الأساسية</div>
+        <div class="inbody-report-grid">
+          ${tile('الوزن (Weight)', rec.weight, ' kg')}
+          ${tile('كتلة العضلات (SMM)', rec.smm, ' kg')}
+          ${tile('كتلة الدهون (Fat Mass)', rec.fatMass, ' kg')}
+          ${tile('نسبة الدهون (PBF)', rec.pbf, '%')}
+          ${tile('مؤشر كتلة الجسم (BMI)', rec.bmi || computeAutoBmi(rec.weight))}
+          ${tile('الدهون الحشوية (VFL)', rec.vfl)}
+          ${tile('مساحة الحشوية (VFA)', rec.vfa, ' cm²')}
+          ${tile('نسبة الخصر للورك (WHR)', rec.whr)}
+        </div>
+
+        <div class="inbody-report-section-title">💧 التركيبة الحيوية والأيض</div>
+        <div class="inbody-report-grid">
+          ${tile('ماء الجسم الكلي', rec.bodyWater, ' L')}
+          ${tile('البروتين (Protein)', rec.protein, ' kg')}
+          ${tile('المعادن (Minerals)', rec.minerals, ' kg')}
+          ${tile('نسبة الماء الخارجي (ECW)', rec.ecwRatio)}
+          ${tile('معدل الأيض (BMR)', rec.bmr, ' kcal')}
+          ${tile('إجمالي الصرف (TDEE)', rec.tdee, ' kcal')}
+          ${tile('العمر البيولوجي', rec.bioAge, ' سنة')}
+          ${tile('نتيجة الفحص', rec.totalScore, '/100')}
+          ${tile('مؤشر العضلات (SMI)', rec.smi)}
+          ${tile('مؤشر الكتلة الصافية (FFMI)', rec.ffmi)}
+        </div>
+
+        <div class="inbody-report-section-title">📐 المقاسات (سم)</div>
+        <div class="inbody-report-grid">
+          ${tile('محيط البطن', rec.waistCm, ' سم')}
+          ${tile('محيط الفخذ', rec.thighCm, ' سم')}
+          ${tile('محيط الساق', rec.calfCm, ' سم')}
+        </div>
+
+        ${
+          hasSeg
+            ? `
+          <div class="inbody-report-section-title">🦾 توزيع العضلات والدهون للأطراف الخمسة (Segmental)</div>
+          <div class="inbody-report-grid">
+            ${tile('الذراع اليمنى', seg.rightArm)}
+            ${tile('الذراع اليسرى', seg.leftArm)}
+            ${tile('الجذع (Trunk)', seg.trunk)}
+            ${tile('الساق اليمنى', seg.rightLeg)}
+            ${tile('الساق اليسرى', seg.leftLeg)}
+          </div>`
+            : ''
+        }
+      `;
+    }
+    openModal('inbodyReportModal');
   };
 
   const renderWeeklyHealthChart = () => {
@@ -543,21 +861,26 @@
   };
 
   const renderBiometrics = () => {
-    const p = App.state.profile || { birthDate: '', heightCm: 0, targetWeight: 0 };
-    if ($('#profileBirthDateInput')) $('#profileBirthDateInput').value = p.birthDate || '';
-    if ($('#profileHeightInput')) $('#profileHeightInput').value = p.heightCm || '';
-    if ($('#profileTargetWeightInput')) $('#profileTargetWeightInput').value = p.targetWeight || '';
+    const p = App.state.profile || { birthDate: '', age: 26, heightCm: 153, targetWeight: 55.4 };
+    const heightCm = Number(p.heightCm) > 0 ? Number(p.heightCm) : 153;
+    const targetW = Number(p.targetWeight) > 0 ? Number(p.targetWeight) : 55.4;
+    const calcAge = calculateAgeYears(p.birthDate);
+    const age = calcAge !== null ? calcAge : Number(p.age) > 0 ? Number(p.age) : 26;
 
-    const age = calculateAgeYears(p.birthDate);
-    if ($('#bioAgeVal')) {
-      $('#bioAgeVal').textContent = age !== null ? `${age} سنة` : 'غير محدد';
-    }
+    if ($('#profileBirthDateInput')) $('#profileBirthDateInput').value = p.birthDate || '';
+    if ($('#profileAgeInput')) $('#profileAgeInput').value = age;
+    if ($('#profileHeightInput')) $('#profileHeightInput').value = heightCm;
+    if ($('#profileTargetWeightInput')) $('#profileTargetWeightInput').value = targetW;
+
+    if ($('#bioHeightVal')) $('#bioHeightVal').textContent = `${heightCm} سم`;
+    if ($('#bioAgeVal')) $('#bioAgeVal').textContent = `${age} سنة`;
+    if ($('#bioTargetWeightVal')) $('#bioTargetWeightVal').textContent = `${targetW} كجم`;
 
     const inbody = (App.state.fitness && App.state.fitness.inbody) || [];
     const latestIb = inbody.length ? inbody[inbody.length - 1] : null;
     const firstIb = inbody.length ? inbody[0] : null;
     const currentWeight = latestIb ? Number(latestIb.weight) : 0;
-    const heightM = Number(p.heightCm) > 0 ? Number(p.heightCm) / 100 : 0;
+    const heightM = heightCm / 100;
 
     if ($('#bioLatestWeightVal')) {
       $('#bioLatestWeightVal').textContent = currentWeight > 0 ? `${currentWeight} كجم` : 'سجّلي InBody';
@@ -578,7 +901,7 @@
           cat = 'زيادة طفيفة 🌤️';
           cls = 'badge badge-gold';
         } else if (bmi >= 30) {
-          cat = 'يحتاج عناية 🌸';
+          cat = 'رحلة النحت والشد 🌸';
           cls = 'badge badge-peach';
         }
         bmiBadgeEl.className = cls;
@@ -590,31 +913,35 @@
       }
     }
 
-    const targetW = Number(p.targetWeight) || 0;
     const barEl = $('#bioTargetProgressBar');
     const labelEl = $('#bioTargetProgressText');
+    const remBadge = $('#bioRemainingWeightBadge');
     if (barEl && labelEl) {
       if (currentWeight > 0 && targetW > 0) {
         const diff = +(currentWeight - targetW).toFixed(1);
         const absDiff = Math.abs(diff);
         let pct = 100;
         if (absDiff > 0.1) {
-          const startW = firstIb && Number(firstIb.weight) > 0 ? Number(firstIb.weight) : currentWeight + (diff > 0 ? 5 : -5);
+          const startW = firstIb && Number(firstIb.weight) > 0 ? Number(firstIb.weight) : currentWeight;
           const totalDist = Math.abs(startW - targetW);
-          if (totalDist > 0.1) {
+          if (totalDist > 0.1 && startW !== currentWeight) {
             pct = Math.max(8, Math.min(100, Math.round(((totalDist - absDiff) / totalDist) * 100)));
           } else {
-            pct = Math.max(10, Math.min(95, Math.round(100 - absDiff * 5)));
+            pct = 8;
           }
         }
         barEl.style.width = `${pct}%`;
+        if (remBadge) {
+          remBadge.textContent = absDiff <= 0.2 ? '🎉 وصلتِ للهدف!' : `متبقي ${absDiff} كجم للهدف`;
+        }
         if (absDiff <= 0.2) {
           labelEl.textContent = `🎉 وصلتِ إلى وزنكِ المستهدف (${targetW} كجم)! حافظي على توازنكِ الجميل ✨`;
         } else {
-          labelEl.textContent = `الوزن الحالي: ${currentWeight} كجم ← المستهدف: ${targetW} كجم (متبقي ${absDiff} كجم بلطف وثبات ✨)`;
+          labelEl.textContent = `الوزن الحالي: ${currentWeight} كجم ← المستهدف: ${targetW} كجم (متبقي ${absDiff} كجم بخطة Planfit والثبات اللطيف ✨)`;
         }
       } else {
         barEl.style.width = '0%';
+        if (remBadge) remBadge.textContent = `الهدف: ${targetW} كجم`;
         labelEl.textContent = 'حدّدي وزنكِ المستهدف وسجّلي قياس InBody لعرض شريط التقدم نحو هدفكِ 🌿';
       }
     }
@@ -696,8 +1023,26 @@
 
     $('#sleepHoursInput').value = f.sleepHours;
     $('#dailyStepsInput').value = f.dailySteps;
+
+    // Back Reach Flexibility Challenge Meter
+    const reachLevel = f.backReachLevel || 'start';
+    const reachMeta = {
+      start: { pct: 33, badge: 'بداية التمرين 🌱', msg: 'استمري على إطالة المنشفة بلطف — كل يوم خطوة أقرب للمرونة الكاملة ✨' },
+      fingertips: { pct: 66, badge: 'لمس أطراف الأصابع 🤏', msg: 'تطوّر رائع في مرونة الكتف والظهر! خطوة واحدة وتصلين لراحة اليد الكاملة 💪' },
+      full_palm: { pct: 100, badge: 'راحة اليد كاملة 🙌', msg: '🎉 إنجاز مرونة رائع! وصلتِ لراحة اليد كاملة خلف الظهر ✨' }
+    };
+    const rm = reachMeta[reachLevel] || reachMeta.start;
+    if ($('#backReachBadge')) $('#backReachBadge').textContent = rm.badge;
+    if ($('#backReachProgressBar')) $('#backReachProgressBar').style.width = `${rm.pct}%`;
+    if ($('#backReachStatusText')) $('#backReachStatusText').textContent = rm.msg;
+    $$('[data-back-reach]').forEach((b) => b.classList.toggle('active', b.dataset.backReach === reachLevel));
+
+    if ($('#ibDate') && !$('#ibDate').value) $('#ibDate').value = todayISO();
+
     renderBiometrics();
     renderInbodyChart();
+    renderInbodyComparison();
+    renderInbodyRecordsList();
     renderWeeklyHealthChart();
 
     // Appointments
@@ -1144,23 +1489,175 @@
     });
     $('#inbodyMetricSelect').addEventListener('change', renderInbodyChart);
 
+    // Auto-calculate BMI when weight changes
+    if ($('#ibWeight')) {
+      $('#ibWeight').addEventListener('input', () => {
+        const autoBmi = computeAutoBmi($('#ibWeight').value);
+        if (autoBmi && $('#ibBmi')) $('#ibBmi').value = autoBmi;
+      });
+    }
+
+    // Back Reach Flexibility Challenge Meter clicks
+    $$('[data-back-reach]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        const lvl = btn.dataset.backReach;
+        App.state.fitness.backReachLevel = lvl;
+        saveState();
+        if (lvl === 'fingertips' || lvl === 'full_palm') burstSparkles(e.clientX, e.clientY);
+        renderFitness();
+        showToast(lvl === 'full_palm' ? '🙌🎉 مبروك! وصلتِ لراحة اليد كاملة في تحدي مرونة الظهر!' : '🧘‍♀️ تم تحديث مستوى مرونة الوصول للظهر!');
+      });
+    });
+
+    // Smart InBody Text Parser Toggle & Run
+    if ($('#toggleInbodyParserBtn')) {
+      $('#toggleInbodyParserBtn').addEventListener('click', () => {
+        const panel = $('#inbodyParserPanel');
+        if (panel) panel.classList.toggle('hidden');
+      });
+    }
+    if ($('#clearInbodyParserBtn')) {
+      $('#clearInbodyParserBtn').addEventListener('click', () => {
+        if ($('#inbodyRawTextInput')) $('#inbodyRawTextInput').value = '';
+      });
+    }
+    if ($('#parseInbodyTextBtn')) {
+      $('#parseInbodyTextBtn').addEventListener('click', (e) => {
+        const raw = $('#inbodyRawTextInput') ? $('#inbodyRawTextInput').value.trim() : '';
+        if (!raw) return showToast('الصقي نص فحص InBody أولاً لتعبئة الخانات تلقائياً ✨');
+        const parsed = parseInbodyText(raw);
+        let filled = 0;
+
+        if (parsed.date && $('#ibDate')) {
+          $('#ibDate').value = parsed.date;
+          filled++;
+        }
+        const detailKeys = new Set([
+          'bodyWater', 'protein', 'minerals', 'ecwRatio', 'tdee', 'bioAge',
+          'totalScore', 'vfa', 'whr', 'smi', 'ffmi', 'waistCm', 'thighCm', 'calfCm'
+        ]);
+        let hasDetails = false;
+
+        INBODY_NUMERIC_FIELD_MAP.forEach(([key, sel]) => {
+          if (parsed[key] !== undefined && parsed[key] !== null && $(sel)) {
+            $(sel).value = parsed[key];
+            filled++;
+            if (detailKeys.has(key)) hasDetails = true;
+          }
+        });
+
+        INBODY_SEG_FIELD_MAP.forEach(([segKey, sel]) => {
+          if (parsed.segmental && parsed.segmental[segKey] && $(sel)) {
+            $(sel).value = parsed.segmental[segKey];
+            filled++;
+            hasDetails = true;
+          }
+        });
+
+        if (hasDetails && $('#inbodyDetailsFormSection')) {
+          $('#inbodyDetailsFormSection').classList.remove('hidden');
+          if ($('#toggleInbodyDetailsBtn')) {
+            $('#toggleInbodyDetailsBtn').textContent = 'تفاصيل الفحص الكاملة 🔼';
+            $('#toggleInbodyDetailsBtn').setAttribute('aria-expanded', 'true');
+          }
+        }
+
+        if (filled > 0) {
+          burstSparkles(e.clientX, e.clientY);
+          showToast(`⚡ تم استخراج وتعبئة ${filled} خانة من نص الفحص تلقائياً! راجعيها واضغطي تسجيل ✨`);
+        } else {
+          showToast('⚠️ لم يتم العثور على مؤشرات InBody معروفة في النص — تأكدي من وجود الأسماء والأرقام.');
+        }
+      });
+    }
+
+    // Collapsible Full Details Section inside InBody Form
+    if ($('#toggleInbodyDetailsBtn')) {
+      $('#toggleInbodyDetailsBtn').addEventListener('click', () => {
+        const sec = $('#inbodyDetailsFormSection');
+        if (!sec) return;
+        const willOpen = sec.classList.contains('hidden');
+        sec.classList.toggle('hidden', !willOpen);
+        $('#toggleInbodyDetailsBtn').textContent = willOpen ? 'تفاصيل الفحص الكاملة 🔼' : 'تفاصيل الفحص الكاملة 🔽';
+        $('#toggleInbodyDetailsBtn').setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+    }
+
+    const resetInbodyForm = () => {
+      editingInbodyIdx = null;
+      if ($('#ibDate')) $('#ibDate').value = todayISO();
+      INBODY_NUMERIC_FIELD_MAP.forEach(([, sel]) => {
+        if ($(sel)) $(sel).value = '';
+      });
+      INBODY_SEG_FIELD_MAP.forEach(([, sel]) => {
+        if ($(sel)) $(sel).value = '';
+      });
+      if ($('#ibSpecialistNote')) $('#ibSpecialistNote').value = '';
+      if ($('#inbodyFormHeading')) $('#inbodyFormHeading').textContent = '📝 تسجيل قياس InBody جديد';
+      if ($('#addInbodyBtn')) $('#addInbodyBtn').textContent = '+ تسجيل قياس InBody جديد';
+      if ($('#cancelEditInbodyBtn')) $('#cancelEditInbodyBtn').classList.add('hidden');
+    };
+
+    if ($('#cancelEditInbodyBtn')) {
+      $('#cancelEditInbodyBtn').addEventListener('click', resetInbodyForm);
+    }
+
     $('#addInbodyBtn').addEventListener('click', (e) => {
       const weight = Number($('#ibWeight').value);
-      if (!weight) return showToast('أدخلي الوزن على الأقل لتسجيل القياس');
-      App.state.fitness.inbody.push({
-        date: todayISO(),
-        weight,
-        smm: Number($('#ibSmm').value) || 0,
-        fatMass: Number($('#ibFat').value) || 0,
-        pbf: Number($('#ibPbf').value) || 0,
-        vfl: Number($('#ibVfl').value) || 0,
-        bmr: Number($('#ibBmr').value) || 0
+      if (!weight) return showToast('أدخلي الوزن على الأقل لتسجيل القياس ⚖️');
+
+      const dateVal = ($('#ibDate') && $('#ibDate').value) || todayISO();
+      const record = {
+        id:
+          editingInbodyIdx !== null && App.state.fitness.inbody[editingInbodyIdx]
+            ? App.state.fitness.inbody[editingInbodyIdx].id || `ib-${Date.now()}`
+            : `ib-${Date.now()}`,
+        date: dateVal,
+        weight
+      };
+
+      INBODY_NUMERIC_FIELD_MAP.forEach(([key, sel]) => {
+        if (key === 'weight') return;
+        const el = $(sel);
+        if (el && el.value !== '') {
+          const num = Number(el.value);
+          if (!Number.isNaN(num)) record[key] = num;
+        }
       });
-      ['#ibWeight', '#ibSmm', '#ibFat', '#ibPbf', '#ibVfl', '#ibBmr'].forEach((id) => ($(id).value = ''));
+
+      if (!record.bmi) {
+        const autoBmi = computeAutoBmi(weight);
+        if (autoBmi) record.bmi = autoBmi;
+      }
+
+      record.specialistNote = ($('#ibSpecialistNote') && $('#ibSpecialistNote').value.trim()) || '';
+
+      const segmental = {};
+      let hasSeg = false;
+      INBODY_SEG_FIELD_MAP.forEach(([segKey, sel]) => {
+        const val = $(sel) ? $(sel).value.trim() : '';
+        if (val) {
+          segmental[segKey] = val;
+          hasSeg = true;
+        }
+      });
+      if (hasSeg) record.segmental = segmental;
+
+      if (editingInbodyIdx !== null && App.state.fitness.inbody[editingInbodyIdx]) {
+        App.state.fitness.inbody[editingInbodyIdx] = record;
+      } else {
+        App.state.fitness.inbody.push(record);
+      }
+
+      // Keep chronologically sorted by date
+      App.state.fitness.inbody.sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+
+      const wasEditing = editingInbodyIdx !== null;
+      resetInbodyForm();
       saveState();
       burstSparkles(e.clientX, e.clientY);
       renderFitness();
-      showToast('📈 تم تسجيل قياس InBody وتحديث الرسم البياني!');
+      showToast(wasEditing ? '✏️ تم تحديث قياس InBody بنجاح!' : '📈 تم تسجيل قياس InBody وتحديث الرسم البياني والمقارنة!');
     });
 
     // Guest Hosting Hospitality Prep (Majlis quick checklist)
@@ -1262,10 +1759,12 @@
       };
 
       if ($('#syncProfileBirthDateInput') || $('#syncProfileHeightInput') || $('#syncProfileTargetWeightInput')) {
+        const prevAge = (App.state.profile && App.state.profile.age) || 26;
         App.state.profile = {
           birthDate: ($('#syncProfileBirthDateInput') && $('#syncProfileBirthDateInput').value) || '',
-          heightCm: Math.max(0, Number($('#syncProfileHeightInput') && $('#syncProfileHeightInput').value) || 0),
-          targetWeight: Math.max(0, Number($('#syncProfileTargetWeightInput') && $('#syncProfileTargetWeightInput').value) || 0)
+          age: prevAge,
+          heightCm: Math.max(0, Number($('#syncProfileHeightInput') && $('#syncProfileHeightInput').value) || 153),
+          targetWeight: Math.max(0, Number($('#syncProfileTargetWeightInput') && $('#syncProfileTargetWeightInput').value) || 55.4)
         };
       }
 
@@ -1286,10 +1785,13 @@
     // Personal Biometrics Save (Fitness Tab)
     if ($('#saveBiometricsBtn')) {
       $('#saveBiometricsBtn').addEventListener('click', (e) => {
+        const birthDate = ($('#profileBirthDateInput') && $('#profileBirthDateInput').value) || '';
+        const ageInput = Number($('#profileAgeInput') && $('#profileAgeInput').value) || 26;
         App.state.profile = {
-          birthDate: ($('#profileBirthDateInput') && $('#profileBirthDateInput').value) || '',
-          heightCm: Math.max(0, Number($('#profileHeightInput') && $('#profileHeightInput').value) || 0),
-          targetWeight: Math.max(0, Number($('#profileTargetWeightInput') && $('#profileTargetWeightInput').value) || 0)
+          birthDate,
+          age: ageInput,
+          heightCm: Math.max(0, Number($('#profileHeightInput') && $('#profileHeightInput').value) || 153),
+          targetWeight: Math.max(0, Number($('#profileTargetWeightInput') && $('#profileTargetWeightInput').value) || 55.4)
         };
         saveState();
         renderAll();
@@ -1597,7 +2099,7 @@
 
     // Delegated Clicks for Health, Fitness, Wardrobe & Vault
     document.addEventListener('click', (e) => {
-      const t = e.target.closest('[data-toggle-bag], [data-del-bag], [data-del-outfit], [data-toggle-shoprenew], [data-del-shoprenew], [data-toggle-audit], [data-del-audit], [data-mood-day], [data-toggle-supp], [data-del-supp], [data-renew-item], [data-toggle-workout], [data-toggle-prep], [data-del-appt], [data-export-ics], [data-move-insp], [data-grocery-insp], [data-del-insp], [data-toggle-spot-verdict], [data-del-spot]');
+      const t = e.target.closest('[data-toggle-bag], [data-del-bag], [data-del-outfit], [data-toggle-shoprenew], [data-del-shoprenew], [data-toggle-audit], [data-del-audit], [data-mood-day], [data-toggle-supp], [data-del-supp], [data-renew-item], [data-toggle-workout], [data-view-inbody], [data-edit-inbody], [data-del-inbody], [data-toggle-prep], [data-del-appt], [data-export-ics], [data-move-insp], [data-grocery-insp], [data-del-insp], [data-toggle-spot-verdict], [data-del-spot]');
       if (!t) return;
 
       if (t.dataset.moodDay) {
@@ -1646,6 +2148,46 @@
           saveState();
           renderFitness();
         }
+      } else if (t.dataset.viewInbody !== undefined) {
+        openInbodyReportModal(Number(t.dataset.viewInbody));
+      } else if (t.dataset.editInbody !== undefined) {
+        const idx = Number(t.dataset.editInbody);
+        const rec = App.state.fitness.inbody[idx];
+        if (!rec) return;
+        editingInbodyIdx = idx;
+        if ($('#ibDate')) $('#ibDate').value = rec.date || todayISO();
+        INBODY_NUMERIC_FIELD_MAP.forEach(([key, sel]) => {
+          if ($(sel)) $(sel).value = rec[key] !== undefined && rec[key] !== null ? rec[key] : '';
+        });
+        INBODY_SEG_FIELD_MAP.forEach(([segKey, sel]) => {
+          if ($(sel)) $(sel).value = (rec.segmental && rec.segmental[segKey]) || '';
+        });
+        if ($('#ibSpecialistNote')) $('#ibSpecialistNote').value = rec.specialistNote || '';
+        if ($('#inbodyDetailsFormSection')) $('#inbodyDetailsFormSection').classList.remove('hidden');
+        if ($('#toggleInbodyDetailsBtn')) {
+          $('#toggleInbodyDetailsBtn').textContent = 'تفاصيل الفحص الكاملة 🔼';
+          $('#toggleInbodyDetailsBtn').setAttribute('aria-expanded', 'true');
+        }
+        if ($('#inbodyFormHeading')) $('#inbodyFormHeading').textContent = `✏️ تعديل قياس ${rec.date}`;
+        if ($('#addInbodyBtn')) $('#addInbodyBtn').textContent = '💾 حفظ تعديل القياس';
+        if ($('#cancelEditInbodyBtn')) $('#cancelEditInbodyBtn').classList.remove('hidden');
+        if ($('#ibWeight')) $('#ibWeight').focus();
+      } else if (t.dataset.delInbody !== undefined) {
+        const idx = Number(t.dataset.delInbody);
+        const removed = App.state.fitness.inbody[idx];
+        if (!removed) return;
+        App.state.fitness.inbody.splice(idx, 1);
+        if (editingInbodyIdx === idx) resetInbodyForm();
+        saveState();
+        renderFitness();
+        showToast(`🗑️ تم حذف قياس ${removed.date}`, {
+          onUndo: () => {
+            App.state.fitness.inbody.splice(idx, 0, removed);
+            saveState();
+            renderFitness();
+            showToast('↩️ تمت استعادة قياس InBody ✨');
+          }
+        });
       } else if (t.dataset.togglePrep) {
         const [aId, pIdx] = t.dataset.togglePrep.split(':');
         const appt = App.state.fitness.appointments.find((x) => String(x.id) === aId);

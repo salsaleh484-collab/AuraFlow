@@ -1445,76 +1445,125 @@
           <div id="favDishesList" class="flex-gap"></div>
         </article>
 
-        <!-- Picky Eater Profile Panel (3 Editable Quick Lists) -->
-        <article class="glass-card featured span-12">
-          <div class="card-head">
+        <!-- Picky Eater Profile Panel (Collapsible • 4 Editable Lists • Quick Food Sorter) -->
+        <article class="glass-card featured span-12" id="pickyEaterCard">
+          <div class="card-head picky-card-head">
             <div>
               <h2 class="card-title">🍽️ بصمتي في الأكل (Picky Eater)</h2>
-              <p class="card-sub">3 قوائم سريعة قابلة للتعديل — تجنّبي الممنوعات، اختاري سريعاً أيام الكسل، واحصلي على نقاط مكافأة عند تجربة تحدٍ لطيف ✨</p>
+              <p class="card-sub">4 قوائم ذكية قابلة للترقية والنقل ومعالج فرز سريع — تجنّبي الممنوعات، حدّدي شروطكِ، واحصلي على نقاط مكافأة عند التجربة ✨</p>
             </div>
-            <span class="badge badge-mint" id="pickyBonusBadge">🌟 تحديات منجزة: 0</span>
-          </div>
-
-          <div class="picky-grid">
-            <!-- List 1: Disliked / Forbidden -->
-            <div class="picky-box picky-disliked">
-              <div class="flex-between mb-8">
-                <strong>🚫 أكلات ممنوعة / أكرهها</strong>
-                <span class="text-muted">لتجنبها تماماً</span>
-              </div>
-              <div class="form-row mb-8">
-                <input type="text" id="pickyDislikedInput" placeholder="مثلاً: كزبرة، باذنجان..." />
-                <button type="button" class="btn btn-sm" style="flex:0 0 auto;" data-add-picky="disliked">+ إضافة</button>
-              </div>
-              <div id="pickyDislikedList" class="flex-gap"></div>
-            </div>
-
-            <!-- List 2: Addicted / Cravings -->
-            <div class="picky-box picky-addicted">
-              <div class="flex-between mb-8">
-                <strong>❤️ أكلات أدمن عليها</strong>
-                <span class="text-muted">للاختيار السريع أيام الكسل</span>
-              </div>
-              <div class="form-row mb-8">
-                <input type="text" id="pickyAddictedInput" placeholder="مثلاً: باستا بالجبن، بطاطس..." />
-                <button type="button" class="btn btn-sm btn-peach" style="flex:0 0 auto;" data-add-picky="addicted">+ إضافة</button>
-              </div>
-              <div id="pickyAddictedList" class="flex-gap"></div>
-            </div>
-
-            <!-- List 3: Gentle Challenge with Grocery + Bonus Points -->
-            <div class="picky-box picky-challenge">
-              <div class="flex-between mb-8">
-                <strong>✨ قائمة التحدي اللطيف</strong>
-                <span class="badge badge-mint">+10 نقاط مكافأة 🎁</span>
-              </div>
-              <div class="form-row mb-8">
-                <input type="text" id="pickyChallengeInput" placeholder="أكلة أود التشجع لتجربتها..." />
-                <button type="button" class="btn btn-sm btn-gold" style="flex:0 0 auto;" data-add-picky="challenge">+ إضافة</button>
-              </div>
-              <div id="pickyChallengeList" class="check-list"></div>
+            <div class="flex-gap picky-head-actions">
+              <span class="badge badge-mint" id="pickyBonusBadge">🌟 تحديات منجزة: 0</span>
+              <button type="button" class="btn btn-sm btn-gold picky-collapse-btn" id="togglePickyCollapseBtn" aria-expanded="false" aria-controls="pickyCardBody">
+                🔽 عرض
+              </button>
             </div>
           </div>
 
-          <!-- List 4: Veggies, Fruits & Grains Mini Challenge -->
-          <div class="picky-box picky-produce mt-12">
-            <div class="flex-between mb-8">
-              <div>
-                <strong>🥦🍎🌾 تحدي الخضار، الفواكه، والحبوب</strong>
-                <span class="text-muted" style="margin-right:8px; font-size:0.8rem;">أضيفي عنصراً جديداً كل فترة واضغطي «جربته بنجاح!» عند تجربته</span>
+          <!-- Compact Summary Strip (Shown when collapsed) -->
+          <div class="picky-collapsed-summary" id="pickyCollapsedSummary" aria-live="polite"></div>
+
+          <!-- Collapsible Card Body -->
+          <div class="picky-card-body hidden" id="pickyCardBody">
+            <!-- Quick Food Sorter Bar -->
+            <div class="picky-sorter-bar mb-12">
+              <div class="flex-gap">
+                <button type="button" class="btn btn-sm btn-gold" id="toggleQuickSorterBtn">
+                  📋 فرز سريع من القائمة الجاهزة
+                </button>
+                <span class="badge badge-sky" id="pickySorterRemainingBadge">72 صنف جاهز للفرز</span>
               </div>
-              <span class="badge badge-mint" id="pickyProduceCountBadge">0 مجرّب بنجاح</span>
+              <span class="text-muted" style="font-size:0.8rem;">💡 يمكنكِ إضافة عدة أصناف دفعة واحدة بفصلها بفاصلة (، أو ,)</span>
             </div>
-            <div class="form-row mb-8">
-              <input type="text" id="pickyProduceInput" placeholder="مثلاً: بروكلي، كيوي، شوفان، كينوا، أفوكادو..." />
-              <select id="pickyProduceKindSelect" style="flex:0.55 1 130px;">
-                <option value="🥦 خضار">🥦 خضار</option>
-                <option value="🍎 فواكه">🍎 فواكه</option>
-                <option value="🌾 حبوب">🌾 حبوب</option>
-              </select>
-              <button type="button" class="btn btn-sm btn-mint" style="flex:0 0 auto;" id="addPickyProduceBtn">+ إضافة للتحدي</button>
+
+            <!-- Interactive Quick Food Sorter Panel -->
+            <div class="picky-sorter-panel hidden mb-12" id="pickyQuickSorterPanel">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+                <div>
+                  <strong>📋 معالج الفرز السريع التفاعلي (Quick Food Sorter)</strong>
+                  <p class="text-muted" style="font-size:0.8rem; margin-top:2px;">صنّفي أشهر الأطعمة بضغطة واحدة — وتختفي الأصناف المصنّفة تلقائياً ✨</p>
+                </div>
+                <button type="button" class="btn btn-sm" id="closeQuickSorterBtn">✕ إغلاق الفرز</button>
+              </div>
+              <div class="picky-sorter-cats mb-12" id="pickySorterCats"></div>
+              <div class="picky-sorter-items" id="pickySorterItems"></div>
             </div>
-            <div id="pickyProduceList" class="check-list"></div>
+
+            <div class="picky-grid">
+              <!-- List 1: Disliked / Forbidden -->
+              <div class="picky-box picky-disliked">
+                <div class="flex-between mb-8">
+                  <strong>🚫 أكلات ممنوعة / أكرهها</strong>
+                  <span class="text-muted">لتجنبها تماماً</span>
+                </div>
+                <div class="form-row mb-8">
+                  <input type="text" id="pickyDislikedInput" placeholder="مثلاً: كزبرة، باذنجان، بامية..." />
+                  <button type="button" class="btn btn-sm" style="flex:0 0 auto;" data-add-picky="disliked">+ إضافة</button>
+                </div>
+                <div id="pickyDislikedList" class="picky-smart-list"></div>
+              </div>
+
+              <!-- List 2: Conditional / Accepted with Conditions -->
+              <div class="picky-box picky-conditional">
+                <div class="flex-between mb-8">
+                  <strong>🟡 مقبولة بشروط / بطريقة معينة</strong>
+                  <span class="text-muted">مثلاً: الكوسا محشي أو مبشورة</span>
+                </div>
+                <div class="form-row mb-8">
+                  <input type="text" id="pickyConditionalInput" placeholder="الصنف (مثلاً: كوسة، جزر...)" />
+                  <input type="text" id="pickyConditionalNoteInput" placeholder="الشرط (مثلاً: مبشور، مطبوخ...)" style="flex:0.85 1 130px;" />
+                  <button type="button" class="btn btn-sm btn-gold" style="flex:0 0 auto;" data-add-picky="conditional">+ إضافة</button>
+                </div>
+                <div id="pickyConditionalList" class="check-list"></div>
+              </div>
+
+              <!-- List 3: Addicted / Cravings -->
+              <div class="picky-box picky-addicted">
+                <div class="flex-between mb-8">
+                  <strong>❤️ أكلات أدمن عليها</strong>
+                  <span class="text-muted">للاختيار السريع أيام الكسل</span>
+                </div>
+                <div class="form-row mb-8">
+                  <input type="text" id="pickyAddictedInput" placeholder="مثلاً: باستا بالجبن، بطاطس..." />
+                  <button type="button" class="btn btn-sm btn-peach" style="flex:0 0 auto;" data-add-picky="addicted">+ إضافة</button>
+                </div>
+                <div id="pickyAddictedList" class="flex-gap"></div>
+              </div>
+
+              <!-- List 4: Gentle Challenge with Grocery + Bonus Points -->
+              <div class="picky-box picky-challenge">
+                <div class="flex-between mb-8">
+                  <strong>✨ قائمة التحدي اللطيف</strong>
+                  <span class="badge badge-mint">+10 نقاط مكافأة 🎁</span>
+                </div>
+                <div class="form-row mb-8">
+                  <input type="text" id="pickyChallengeInput" placeholder="أكلة أود التشجع لتجربتها..." />
+                  <button type="button" class="btn btn-sm btn-gold" style="flex:0 0 auto;" data-add-picky="challenge">+ إضافة</button>
+                </div>
+                <div id="pickyChallengeList" class="check-list"></div>
+              </div>
+            </div>
+
+            <!-- List 5: Veggies, Fruits & Grains Mini Challenge -->
+            <div class="picky-box picky-produce mt-12">
+              <div class="flex-between mb-8">
+                <div>
+                  <strong>🥦🍎🌾 تحدي الخضار، الفواكه، والحبوب</strong>
+                  <span class="text-muted" style="margin-right:8px; font-size:0.8rem;">أضيفي عنصراً جديداً كل فترة واضغطي «جربته بنجاح!» أو انقليه حسب تجربتكِ</span>
+                </div>
+                <span class="badge badge-mint" id="pickyProduceCountBadge">0 مجرّب بنجاح</span>
+              </div>
+              <div class="form-row mb-8">
+                <input type="text" id="pickyProduceInput" placeholder="مثلاً: بروكلي، كيوي، شوفان، كينوا، أفوكادو..." />
+                <select id="pickyProduceKindSelect" style="flex:0.55 1 130px;">
+                  <option value="🥦 خضار">🥦 خضار</option>
+                  <option value="🍎 فواكه">🍎 فواكه</option>
+                  <option value="🌾 حبوب">🌾 حبوب</option>
+                </select>
+                <button type="button" class="btn btn-sm btn-mint" style="flex:0 0 auto;" id="addPickyProduceBtn">+ إضافة للتحدي</button>
+              </div>
+              <div id="pickyProduceList" class="check-list"></div>
+            </div>
           </div>
         </article>
 
@@ -2092,58 +2141,77 @@
         <article class="glass-card featured span-12 biometrics-card" id="biometricsCard">
           <div class="card-head">
             <div>
-              <h2 class="card-title">🧬 بياناتي الحيوية والشخصية (العمر وBMI)</h2>
-              <p class="card-sub">حساب تلقائي للعمر ومؤشر كتلة الجسم BMI من الطول وآخر قياس InBody مع تتبع الوزن المستهدف</p>
+              <h2 class="card-title">🧬 بياناتي الحيوية الثابتة والقياسات (العمر، الطول، والهدف)</h2>
+              <p class="card-sub">حساب تلقائي لمؤشر كتلة الجسم BMI من الطول الثابت وآخر قياس InBody مع تتبع الوزن المتبقي للهدف</p>
             </div>
-            <span class="badge badge-mint" id="bioBmiCategoryBadge">أدخلي الطول ووزن InBody</span>
+            <span class="badge badge-mint" id="bioBmiCategoryBadge">جاهز للحساب ✨</span>
           </div>
 
-          <div class="health-summary-grid mb-12">
+          <div class="bio-stats-grid mb-12">
+            <div class="glass-card-inner health-stat-tile">
+              <span class="health-stat-icon">📏</span>
+              <div>
+                <div class="text-muted">الطول الثابت</div>
+                <strong class="health-stat-val" id="bioHeightVal">153 سم</strong>
+              </div>
+            </div>
             <div class="glass-card-inner health-stat-tile">
               <span class="health-stat-icon">🎂</span>
               <div>
-                <div class="text-muted">العمر الحالي</div>
-                <strong class="health-stat-val" id="bioAgeVal">غير محدد</strong>
+                <div class="text-muted">العمر</div>
+                <strong class="health-stat-val" id="bioAgeVal">26 سنة</strong>
               </div>
             </div>
             <div class="glass-card-inner health-stat-tile">
               <span class="health-stat-icon">⚖️</span>
               <div>
                 <div class="text-muted">آخر وزن (InBody)</div>
-                <strong class="health-stat-val" id="bioLatestWeightVal">سجّلي InBody</strong>
+                <strong class="health-stat-val" id="bioLatestWeightVal">83.4 كجم</strong>
+              </div>
+            </div>
+            <div class="glass-card-inner health-stat-tile">
+              <span class="health-stat-icon">🎯</span>
+              <div>
+                <div class="text-muted">الوزن المستهدف</div>
+                <strong class="health-stat-val text-gold" id="bioTargetWeightVal">55.4 كجم</strong>
               </div>
             </div>
             <div class="glass-card-inner health-stat-tile">
               <span class="health-stat-icon">📊</span>
               <div>
                 <div class="text-muted">مؤشر كتلة الجسم (BMI)</div>
-                <strong class="health-stat-val" id="bioBmiVal">--</strong>
+                <strong class="health-stat-val" id="bioBmiVal">35.6</strong>
               </div>
             </div>
           </div>
 
           <div class="glass-card-inner mb-12">
-            <div class="flex-between mb-8">
-              <strong>🎯 التقدّم نحو الوزن المستهدف</strong>
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+              <strong>🎯 التقدّم نحو الوزن المستهدف (55.4 كجم)</strong>
+              <span class="badge badge-gold" id="bioRemainingWeightBadge">متبقي -- كجم</span>
             </div>
             <div class="progress-track mb-8">
               <div class="progress-fill" id="bioTargetProgressBar" style="width:0%"></div>
             </div>
-            <p class="text-muted" id="bioTargetProgressText" style="font-size:0.84rem;">حدّدي وزنكِ المستهدف وسجّلي قياس InBody لعرض شريط التقدم نحو هدفكِ 🌿</p>
+            <p class="text-muted" id="bioTargetProgressText" style="font-size:0.84rem;">جاري حساب التقدم نحو هدفكِ 🌿</p>
           </div>
 
           <div class="form-row">
             <div>
-              <label class="text-muted" for="profileBirthDateInput">تاريخ الميلاد 🎂</label>
-              <input type="date" id="profileBirthDateInput" class="mt-4" />
-            </div>
-            <div>
               <label class="text-muted" for="profileHeightInput">الطول (سم) 📏</label>
-              <input type="number" id="profileHeightInput" class="mt-4" min="100" max="230" step="0.5" placeholder="مثلاً: 162" />
+              <input type="number" id="profileHeightInput" class="mt-4" min="100" max="230" step="0.5" value="153" placeholder="153" />
             </div>
             <div>
               <label class="text-muted" for="profileTargetWeightInput">الوزن المستهدف (كجم) 🎯</label>
-              <input type="number" id="profileTargetWeightInput" class="mt-4" min="30" max="180" step="0.1" placeholder="مثلاً: 58" />
+              <input type="number" id="profileTargetWeightInput" class="mt-4" min="30" max="180" step="0.1" value="55.4" placeholder="55.4" />
+            </div>
+            <div>
+              <label class="text-muted" for="profileAgeInput">العمر (سنة) 🎂</label>
+              <input type="number" id="profileAgeInput" class="mt-4" min="12" max="100" step="1" value="26" placeholder="26" />
+            </div>
+            <div>
+              <label class="text-muted" for="profileBirthDateInput">تاريخ الميلاد (اختياري للحساب التلقائي)</label>
+              <input type="date" id="profileBirthDateInput" class="mt-4" />
             </div>
             <div style="display:flex; align-items:flex-end;">
               <button type="button" class="btn btn-primary" id="saveBiometricsBtn" style="width:100%;">💾 حفظ بياناتي الحيوية</button>
@@ -2151,17 +2219,34 @@
           </div>
         </article>
 
-        <!-- Planfit-Compatible Workouts + Sleep & Steps -->
+        <!-- Planfit Shaping Plan (6 Weeks) + Face/Neck Routine + Back Reach Challenge -->
         <article class="glass-card featured span-5">
           <div class="card-head">
             <div>
-              <h2 class="card-title">🧘‍♀️ التمارين (متوافق مع Planfit)</h2>
-              <p class="card-sub">مرونة، قوة لطيفة للاستعداد للحمل، ومشي</p>
+              <h2 class="card-title">💪 التمارين (خطة Planfit وشد الوجه)</h2>
+              <p class="card-sub">Shaping Plan (6 أسابيع) • القوام • روتين الوجه والرقبة</p>
             </div>
             <a href="https://planfit.ai/" target="_blank" rel="noopener" class="btn btn-sm btn-sky">فتح Planfit ↗</a>
           </div>
 
           <div id="workoutsList" class="check-list mb-12"></div>
+
+          <!-- Back Reach Flexibility Challenge Meter -->
+          <div class="glass-card-inner back-reach-box mb-12" id="backReachMeter">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+              <strong>🧘‍♀️ تحدي مرونة الوصول للظهر</strong>
+              <span class="badge badge-mint" id="backReachBadge">بداية التمرين 🌱</span>
+            </div>
+            <div class="progress-track mb-8">
+              <div class="progress-fill" id="backReachProgressBar" style="width:33%"></div>
+            </div>
+            <div class="back-reach-steps" role="group" aria-label="مستوى تحدي مرونة الوصول للظهر">
+              <button type="button" class="back-reach-btn active" data-back-reach="start">🌱 بداية التمرين</button>
+              <button type="button" class="back-reach-btn" data-back-reach="fingertips">🤏 لمس أطراف الأصابع</button>
+              <button type="button" class="back-reach-btn" data-back-reach="full_palm">🙌 راحة اليد كاملة</button>
+            </div>
+            <p class="text-muted mt-8" id="backReachStatusText" style="font-size:0.78rem;">استمري على إطالة المنشفة بلطف — كل يوم خطوة أقرب للمرونة الكاملة ✨</p>
+          </div>
 
           <div class="glass-card-inner">
             <div class="flex-between mb-8">
@@ -2184,34 +2269,209 @@
           </div>
         </article>
 
-        <!-- InBody Log & Interactive Line Chart -->
-        <article class="glass-card span-7">
+        <!-- InBody Log, Smart Parser, Comparison & Interactive Line Chart -->
+        <article class="glass-card span-7" id="inbodyCard">
           <div class="card-head">
             <div>
-              <h2 class="card-title">📈 سجل قياسات الـ InBody</h2>
-              <p class="card-sub">Weight • SMM • Fat Mass • PBF • VFL • BMR</p>
+              <h2 class="card-title">📈 سجل قياسات الـ InBody التفصيلي</h2>
+              <p class="card-sub">قراءة ذكية للنص • جميع مؤشرات الورقة • تعليق الأخصائية ومقارنة التطور</p>
             </div>
-            <select id="inbodyMetricSelect" style="width:auto; padding:5px 10px;">
-              <option value="weight">الوزن (Weight)</option>
-              <option value="smm">كتلة العضلات (SMM)</option>
-              <option value="fatMass">كتلة الدهون (Fat Mass)</option>
+            <select id="inbodyMetricSelect" style="width:auto; max-width:210px; padding:5px 10px;">
+              <option value="weight">الوزن (Weight kg)</option>
+              <option value="smm">كتلة العضلات (SMM kg)</option>
+              <option value="fatMass">كتلة الدهون (Fat Mass kg)</option>
               <option value="pbf">نسبة الدهون (PBF %)</option>
+              <option value="bmi">مؤشر كتلة الجسم (BMI)</option>
               <option value="vfl">الدهون الحشوية (VFL)</option>
-              <option value="bmr">معدل الأيض (BMR)</option>
+              <option value="vfa">مساحة الدهون الحشوية (VFA cm²)</option>
+              <option value="whr">نسبة الخصر للورك (WHR)</option>
+              <option value="bmr">معدل الأيض (BMR kcal)</option>
+              <option value="tdee">إجمالي الصرف اليومي (TDEE)</option>
+              <option value="bodyWater">ماء الجسم الكلي (Body Water)</option>
+              <option value="protein">البروتين (Protein kg)</option>
+              <option value="minerals">المعادن (Minerals kg)</option>
+              <option value="ecwRatio">نسبة الماء الخارجي (ECW)</option>
+              <option value="bioAge">العمر البيولوجي (Bio Age)</option>
+              <option value="totalScore">نتيجة الفحص (Total Score)</option>
+              <option value="waistCm">محيط البطن (سم)</option>
+              <option value="thighCm">محيط الفخذ (سم)</option>
+              <option value="calfCm">محيط الساق (سم)</option>
+              <option value="smi">مؤشر العضلات (SMI)</option>
+              <option value="ffmi">مؤشر الكتلة الصافية (FFMI)</option>
             </select>
           </div>
 
           <div class="chart-box mb-12" id="inbodyChartBox"></div>
 
-          <div class="form-row mb-8">
-            <input type="number" step="0.1" id="ibWeight" placeholder="الوزن kg" />
-            <input type="number" step="0.1" id="ibSmm" placeholder="العضلات SMM" />
-            <input type="number" step="0.1" id="ibFat" placeholder="الدهون Fat" />
-            <input type="number" step="0.1" id="ibPbf" placeholder="نسبة PBF%" />
-            <input type="number" step="1" id="ibVfl" placeholder="الحشوية VFL" />
-            <input type="number" step="1" id="ibBmr" placeholder="الأيض BMR" />
+          <!-- Automatic Comparison Summary (Latest 2 Records) -->
+          <div class="inbody-comparison-box mb-12" id="inbodyComparisonBox"></div>
+
+          <!-- Smart InBody Text Parser -->
+          <div class="inbody-entry-form glass-card-inner mb-12">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+              <strong id="inbodyFormHeading">📝 تسجيل قياس InBody جديد</strong>
+              <button type="button" class="btn btn-sm btn-gold" id="toggleInbodyParserBtn">✨ قراءة ذكية (لصق نص الفحص)</button>
+            </div>
+
+            <div class="inbody-parser-panel hidden mb-12" id="inbodyParserPanel">
+              <label class="text-muted" for="inbodyRawTextInput" style="display:block; margin-bottom:6px;">
+                الصقي النص المستخرج من ورقة أو صورة InBody وسيتم التعرف على الأرقام وتعبئة الخانات تلقائياً:
+              </label>
+              <textarea id="inbodyRawTextInput" rows="4" placeholder="مثال: Weight: 83.4 kg, SMM: 23.2, Fat Mass: 41.9, PBF: 50.2%, BMI: 35.6, VFL: 16, BMR: 1267, Body Water: 30.5, Protein: 8.1, Minerals: 2.9, ECW: 0.386, Total Score: 54..."></textarea>
+              <div class="flex-gap mt-8">
+                <button type="button" class="btn btn-sm btn-primary" id="parseInbodyTextBtn">تعبئة الخانات تلقائياً ⚡</button>
+                <button type="button" class="btn btn-sm" id="clearInbodyParserBtn">مسح النص</button>
+              </div>
+            </div>
+
+            <!-- Primary Row (Always Visible) -->
+            <div class="inbody-inputs-grid mb-8">
+              <div>
+                <label class="text-muted" for="ibDate">تاريخ الفحص 📅</label>
+                <input type="date" id="ibDate" class="mt-4" />
+              </div>
+              <div>
+                <label class="text-muted" for="ibWeight">الوزن (kg) ⚖️</label>
+                <input type="number" step="0.1" id="ibWeight" class="mt-4" placeholder="مثلاً: 83.4" />
+              </div>
+              <div>
+                <label class="text-muted" for="ibSmm">العضلات SMM (kg)</label>
+                <input type="number" step="0.1" id="ibSmm" class="mt-4" placeholder="23.2" />
+              </div>
+              <div>
+                <label class="text-muted" for="ibFat">الدهون Fat Mass</label>
+                <input type="number" step="0.1" id="ibFat" class="mt-4" placeholder="41.9" />
+              </div>
+              <div>
+                <label class="text-muted" for="ibPbf">نسبة الدهون PBF%</label>
+                <input type="number" step="0.1" id="ibPbf" class="mt-4" placeholder="50.2" />
+              </div>
+              <div>
+                <label class="text-muted" for="ibVfl">الحشوية VFL</label>
+                <input type="number" step="1" id="ibVfl" class="mt-4" placeholder="16" />
+              </div>
+              <div>
+                <label class="text-muted" for="ibBmr">الأيض BMR</label>
+                <input type="number" step="1" id="ibBmr" class="mt-4" placeholder="1267" />
+              </div>
+              <div>
+                <label class="text-muted" for="ibBmi">BMI (تلقائي)</label>
+                <input type="number" step="0.1" id="ibBmi" class="mt-4" placeholder="يُحسب تلقائياً" />
+              </div>
+            </div>
+
+            <!-- Specialist Note Field -->
+            <div class="mb-8">
+              <label class="text-muted" for="ibSpecialistNote" style="display:block; margin-bottom:4px; font-weight:700;">
+                🩺 تعليق وتوصيات الأخصائية يوم الوزن
+              </label>
+              <textarea id="ibSpecialistNote" rows="2" placeholder="سجّلي ملاحظات الأخصائية حول النزول، تعديل النظام الغذائي أو الرياضي..."></textarea>
+            </div>
+
+            <!-- Collapsible Full Details Section -->
+            <div class="mb-12">
+              <button type="button" class="btn btn-sm" id="toggleInbodyDetailsBtn" aria-expanded="false" aria-controls="inbodyDetailsFormSection">
+                تفاصيل الفحص الكاملة 🔽
+              </button>
+              <div class="inbody-details-collapse hidden mt-8" id="inbodyDetailsFormSection">
+                <div class="inbody-sub-label">💧 التركيبة الحيوية والأيض</div>
+                <div class="inbody-inputs-grid mb-8">
+                  <div>
+                    <label class="text-muted" for="ibBodyWater">ماء الجسم (L)</label>
+                    <input type="number" step="0.1" id="ibBodyWater" class="mt-4" placeholder="30.5" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibProtein">البروتين (kg)</label>
+                    <input type="number" step="0.1" id="ibProtein" class="mt-4" placeholder="8.1" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibMinerals">المعادن (kg)</label>
+                    <input type="number" step="0.01" id="ibMinerals" class="mt-4" placeholder="2.9" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibEcwRatio">نسبة ECW</label>
+                    <input type="number" step="0.001" id="ibEcwRatio" class="mt-4" placeholder="0.386" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibTdee">الصرف اليومي TDEE</label>
+                    <input type="number" step="1" id="ibTdee" class="mt-4" placeholder="1951" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibBioAge">العمر البيولوجي</label>
+                    <input type="number" step="1" id="ibBioAge" class="mt-4" placeholder="31" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibTotalScore">نتيجة الفحص (/100)</label>
+                    <input type="number" step="1" id="ibTotalScore" class="mt-4" placeholder="54" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibVfa">مساحة VFA (cm²)</label>
+                    <input type="number" step="0.1" id="ibVfa" class="mt-4" placeholder="255" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibWhr">الخصر للورك WHR</label>
+                    <input type="number" step="0.01" id="ibWhr" class="mt-4" placeholder="1.04" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibSmi">مؤشر SMI</label>
+                    <input type="number" step="0.01" id="ibSmi" class="mt-4" placeholder="6.90" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibFfmi">مؤشر FFMI</label>
+                    <input type="number" step="0.01" id="ibFfmi" class="mt-4" placeholder="17.75" />
+                  </div>
+                </div>
+
+                <div class="inbody-sub-label">📐 المقاسات بالمتر (سم)</div>
+                <div class="inbody-inputs-grid mb-8">
+                  <div>
+                    <label class="text-muted" for="ibWaistCm">محيط البطن (سم)</label>
+                    <input type="number" step="0.1" id="ibWaistCm" class="mt-4" placeholder="105.2" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibThighCm">محيط الفخذ (سم)</label>
+                    <input type="number" step="0.1" id="ibThighCm" class="mt-4" placeholder="مثلاً: 58" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibCalfCm">محيط الساق (سم)</label>
+                    <input type="number" step="0.1" id="ibCalfCm" class="mt-4" placeholder="مثلاً: 36" />
+                  </div>
+                </div>
+
+                <div class="inbody-sub-label">🦾 توزيع العضلات والدهون للأطراف الخمسة (Segmental)</div>
+                <div class="inbody-inputs-grid">
+                  <div>
+                    <label class="text-muted" for="ibSegRightArm">الذراع اليمنى</label>
+                    <input type="text" id="ibSegRightArm" class="mt-4" placeholder="مثلاً: عضل 2.1 / دهون 3.2" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibSegLeftArm">الذراع اليسرى</label>
+                    <input type="text" id="ibSegLeftArm" class="mt-4" placeholder="مثلاً: عضل 2.0 / دهون 3.2" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibSegTrunk">الجذع (Trunk)</label>
+                    <input type="text" id="ibSegTrunk" class="mt-4" placeholder="مثلاً: عضل 19.5 / دهون 20.4" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibSegRightLeg">الساق اليمنى</label>
+                    <input type="text" id="ibSegRightLeg" class="mt-4" placeholder="مثلاً: عضل 6.5 / دهون 6.8" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibSegLeftLeg">الساق اليسرى</label>
+                    <input type="text" id="ibSegLeftLeg" class="mt-4" placeholder="مثلاً: عضل 6.4 / دهون 6.7" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex-gap">
+              <button type="button" class="btn btn-primary btn-sm" id="addInbodyBtn">+ تسجيل قياس InBody جديد</button>
+              <button type="button" class="btn btn-sm hidden" id="cancelEditInbodyBtn">إلغاء التعديل</button>
+            </div>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" id="addInbodyBtn">+ تسجيل قياس InBody جديد</button>
+
+          <!-- Saved InBody Records History -->
+          <div id="inbodyRecordsList" class="inbody-records-list"></div>
         </article>
 
         <!-- Weekly 7-Day Health Trends SVG Chart (Supabase) -->
@@ -2800,6 +3060,20 @@
       </div>
       <input type="search" id="quickSearchInput" placeholder="اكتبي كلمة للبحث الفوري (مثلاً: شموع، ساوردو، قهوة، موعد...)" class="mb-12" autocomplete="off" />
       <div id="quickSearchResults" class="quick-search-results"></div>
+    </div>
+  </div>
+
+  <!-- Full InBody Report Modal -->
+  <div class="modal-backdrop" id="inbodyReportModal">
+    <div class="modal-box inbody-report-modal-box">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title" id="inbodyReportModalTitle">📄 تقرير فحص InBody الكامل</h3>
+          <p class="card-sub" id="inbodyReportModalSub">تفاصيل التركيبة الحيوية، المقاسات، وتوصيات الأخصائية</p>
+        </div>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="inbodyReportModal">✕</button>
+      </div>
+      <div id="inbodyReportModalBody"></div>
     </div>
   </div>
 

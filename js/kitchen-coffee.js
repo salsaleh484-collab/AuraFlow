@@ -8,6 +8,227 @@
   const App = window.AuraApp;
   const { $, $$, escapeHtml, todayISO, formatTimer, saveState, showToast, burstSparkles, openModal, closeModal, defaultState, addToGroceries, addGroceryUnique } = App;
   const renderAll = () => App.renderAll();
+
+  // =========================================================================
+  // Picky Eater Profile & Quick Food Sorter Helpers
+  // =========================================================================
+  const QUICK_FOOD_SORTER_CATALOG = [
+    {
+      id: 'herbs',
+      label: '🌿 الورقيات والأعشاب',
+      items: ['الكزبرة', 'البقدونس', 'الجرجير', 'السبانخ', 'النعناع', 'الريحان', 'الكرفس', 'الشبنت']
+    },
+    {
+      id: 'veggies',
+      label: '🥦 الخضار الشائعة',
+      items: [
+        'الباذنجان', 'البامية', 'الكوسة', 'القرنبيط', 'البروكلي', 'الفلفل الرومي',
+        'الطماطم النيئة', 'البصل النيء', 'الثوم', 'الفطر (المشروم)', 'الزيتون',
+        'الخيار', 'الجزر', 'البطاطا الحلوة', 'القرع'
+      ]
+    },
+    {
+      id: 'protein',
+      label: '🍗 اللحوم والبروتين',
+      items: [
+        'الكبدة', 'السمك (سلمون/تونة)', 'الروبيان', 'لحم الغنم', 'اللحم المفروم',
+        'صدور الدجاج', 'البيض المسلوق', 'البيض المقلي', 'التوفو'
+      ]
+    },
+    {
+      id: 'dairy',
+      label: '🧀 الألبان والأجبان',
+      items: ['الزبادي اليوناني', 'الجبن القريش', 'جبن الفيتا', 'اللبنة', 'الحليب السادة', 'القشطة']
+    },
+    {
+      id: 'grains',
+      label: '🌾 الحبوب والبقوليات',
+      items: ['الشوفان', 'الكينوا', 'البرغل', 'الفريك', 'العدس', 'الحمص', 'الفول', 'الفاصوليا الحمراء', 'الذرة', 'الباستا', 'الأرز']
+    },
+    {
+      id: 'fruits',
+      label: '🍓 الفواكه',
+      items: ['الأفوكادو', 'الكيوي', 'الرمان', 'التوت', 'الفراولة', 'المانجو', 'الأناناس', 'البابايا', 'التمر', 'الموز', 'التفاح', 'البرتقال', 'البطيخ']
+    },
+    {
+      id: 'sauces',
+      label: '🫙 الصلصات والإضافات',
+      items: ['المايونيز', 'الخردل', 'الطحينة', 'زبدة الفول السوداني', 'دبس الرمان', 'الخل', 'القرفة', 'الزنجبيل', 'الكركم', 'الشوكولاتة الداكنة']
+    }
+  ];
+
+  let quickSorterOpen = false;
+  let quickSorterActiveCat = 'all';
+
+  const normalizeFoodKey = (str) => String(str || '').trim().toLowerCase().replace(/^ال/, '');
+  const splitMultiItems = (raw) =>
+    String(raw || '')
+      .split(/[,،]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+  const ensurePickyState = () => {
+    const k = App.state.kitchen;
+    if (typeof k.pickyCollapsed !== 'boolean') k.pickyCollapsed = true;
+    if (!k.pickyEater || typeof k.pickyEater !== 'object') {
+      k.pickyEater = {
+        disliked: [],
+        conditional: [],
+        addicted: [],
+        challenge: [],
+        produceChallenge: [],
+        bonusPointsEarned: 0
+      };
+    }
+    const pe = k.pickyEater;
+    if (!Array.isArray(pe.disliked)) pe.disliked = [];
+    if (!Array.isArray(pe.conditional)) pe.conditional = [];
+    if (!Array.isArray(pe.addicted)) pe.addicted = [];
+    if (!Array.isArray(pe.challenge)) pe.challenge = [];
+    if (!Array.isArray(pe.produceChallenge)) pe.produceChallenge = [];
+    if (typeof pe.bonusPointsEarned !== 'number') pe.bonusPointsEarned = 0;
+
+    // Normalize any legacy string entries in conditional
+    pe.conditional = pe.conditional.map((c, i) =>
+      typeof c === 'string'
+        ? { id: Date.now() + i, name: c, condition: '' }
+        : { id: c.id || Date.now() + i, name: String(c.name || '').trim(), condition: String(c.condition || '').trim() }
+    );
+    return pe;
+  };
+
+  const getSortedFoodSet = (pe) => {
+    const set = new Set();
+    (pe.disliked || []).forEach((x) => set.add(normalizeFoodKey(x)));
+    (pe.conditional || []).forEach((x) => set.add(normalizeFoodKey(typeof x === 'string' ? x : x.name)));
+    (pe.addicted || []).forEach((x) => set.add(normalizeFoodKey(x)));
+    (pe.challenge || []).forEach((x) => set.add(normalizeFoodKey(x && x.name)));
+    (pe.produceChallenge || []).forEach((x) => set.add(normalizeFoodKey(x && x.name)));
+    return set;
+  };
+
+  const addUniqueToPickyList = (pe, listKey, name, extra = {}) => {
+    const clean = String(name || '').trim();
+    if (!clean) return false;
+    const norm = normalizeFoodKey(clean);
+    if (listKey === 'disliked' || listKey === 'addicted') {
+      if (pe[listKey].some((x) => normalizeFoodKey(x) === norm)) return false;
+      pe[listKey].unshift(clean);
+      return true;
+    }
+    if (listKey === 'conditional') {
+      const existing = pe.conditional.find((x) => normalizeFoodKey(x.name) === norm);
+      if (existing) {
+        if (extra.condition) existing.condition = extra.condition;
+        return false;
+      }
+      pe.conditional.unshift({
+        id: Date.now() + Math.floor(Math.random() * 10000),
+        name: clean,
+        condition: String(extra.condition || '').trim()
+      });
+      return true;
+    }
+    if (listKey === 'challenge') {
+      if (pe.challenge.some((x) => normalizeFoodKey(x.name) === norm)) return false;
+      pe.challenge.unshift({
+        id: Date.now() + Math.floor(Math.random() * 10000),
+        name: clean,
+        tried: false,
+        triedCount: 0
+      });
+      return true;
+    }
+    return false;
+  };
+
+  const awardPickyBonus = (pe, winText) => {
+    pe.bonusPointsEarned = (pe.bonusPointsEarned || 0) + 10;
+    App.state.weeklyPoints = Math.min(100, (App.state.weeklyPoints || 0) + 10);
+    App.state.wins.push({
+      id: Date.now() + Math.floor(Math.random() * 1000),
+      text: winText,
+      date: todayISO()
+    });
+  };
+
+  const renderQuickFoodSorter = () => {
+    const pe = ensurePickyState();
+    const sortedSet = getSortedFoodSet(pe);
+
+    const catStats = QUICK_FOOD_SORTER_CATALOG.map((cat) => {
+      const remaining = cat.items.filter((item) => !sortedSet.has(normalizeFoodKey(item)));
+      return { ...cat, remaining };
+    });
+    const totalRemaining = catStats.reduce((sum, c) => sum + c.remaining.length, 0);
+
+    if ($('#pickySorterRemainingBadge')) {
+      $('#pickySorterRemainingBadge').textContent =
+        totalRemaining > 0 ? `${totalRemaining} صنف متبقي للفرز` : '✅ تم فرز القائمة بالكامل!';
+    }
+
+    const panel = $('#pickyQuickSorterPanel');
+    if (!panel) return;
+    panel.classList.toggle('hidden', !quickSorterOpen);
+    if (!quickSorterOpen) return;
+
+    const catsEl = $('#pickySorterCats');
+    if (catsEl) {
+      const pills = [
+        `<button type="button" class="picky-sorter-cat-pill ${quickSorterActiveCat === 'all' ? 'active' : ''}" data-sorter-cat="all">الكل (${totalRemaining})</button>`,
+        ...catStats.map(
+          (cat) =>
+            `<button type="button" class="picky-sorter-cat-pill ${quickSorterActiveCat === cat.id ? 'active' : ''}" data-sorter-cat="${cat.id}">${cat.label} (${cat.remaining.length})</button>`
+        )
+      ];
+      catsEl.innerHTML = pills.join('');
+    }
+
+    const itemsEl = $('#pickySorterItems');
+    if (!itemsEl) return;
+
+    if (totalRemaining === 0) {
+      itemsEl.innerHTML =
+        '<div class="glass-card-inner text-muted" style="text-align:center; padding:18px;">🎉 ما شاء الله! قمتِ بفرز جميع الأطعمة في القائمة الجاهزة بالكامل ✨</div>';
+      return;
+    }
+
+    const visibleCats =
+      quickSorterActiveCat === 'all'
+        ? catStats.filter((c) => c.remaining.length > 0)
+        : catStats.filter((c) => c.id === quickSorterActiveCat);
+
+    if (!visibleCats.length || visibleCats.every((c) => c.remaining.length === 0)) {
+      itemsEl.innerHTML =
+        '<div class="glass-card-inner text-muted" style="text-align:center; padding:14px;">✅ تم فرز جميع أصناف هذا التصنيف بالكامل! اختاري تصنيفاً آخر ✨</div>';
+      return;
+    }
+
+    itemsEl.innerHTML = visibleCats
+      .map(
+        (cat) => `
+        <div class="picky-sorter-group">
+          <div class="picky-sorter-group-title">${cat.label}</div>
+          <div class="picky-sorter-group-grid">
+            ${cat.remaining
+              .map(
+                (food) => `
+              <div class="picky-sorter-row">
+                <span class="picky-sorter-food-name">${escapeHtml(food)}</span>
+                <div class="picky-sorter-actions">
+                  <button type="button" class="picky-mini-btn mini-rose" data-sort-food="disliked" data-food-name="${escapeHtml(food)}" title="إضافة لأكرهها">🚫 أكرهها</button>
+                  <button type="button" class="picky-mini-btn mini-amber" data-sort-food="conditional" data-food-name="${escapeHtml(food)}" title="مقبولة بشروط">🟡 بشروط</button>
+                  <button type="button" class="picky-mini-btn mini-peach" data-sort-food="addicted" data-food-name="${escapeHtml(food)}" title="إضافة لأدمن عليها">❤️ أدمن عليها</button>
+                  <button type="button" class="picky-mini-btn mini-gold" data-sort-food="challenge" data-food-name="${escapeHtml(food)}" title="إضافة للتحدي">✨ للتحدي</button>
+                </div>
+              </div>`
+              )
+              .join('')}
+          </div>
+        </div>`
+      )
+      .join('');
+  };
   const renderKitchen = () => {
     const k = App.state.kitchen;
     $$('[data-mealprep]').forEach((b) => b.classList.toggle('active', b.dataset.mealprep === k.mealPrepMode));
@@ -108,29 +329,97 @@
           .join('')
       : '<span class="text-muted">أضيفي أطباقك المفضلة هنا ❤️</span>';
 
-    // Picky Eater Profile (3 Editable Quick Lists)
-    const pe = k.pickyEater || { disliked: [], addicted: [], challenge: [], bonusPointsEarned: 0 };
-    const triedTotal = (pe.challenge || []).reduce((acc, c) => acc + (c.triedCount || (c.tried ? 1 : 0)), 0);
+    // Picky Eater Profile (Collapsible • 4 Interactive Lists + Produce Challenge + Quick Sorter)
+    const pe = ensurePickyState();
+    const isCollapsed = Boolean(k.pickyCollapsed);
+    const triedTotal =
+      (pe.challenge || []).reduce((acc, c) => acc + (c.triedCount || (c.tried ? 1 : 0)), 0) +
+      (pe.produceChallenge || []).reduce((acc, c) => acc + (c.triedCount || (c.tried ? 1 : 0)), 0);
+
     if ($('#pickyBonusBadge')) {
       $('#pickyBonusBadge').textContent = `🌟 تحديات منجزة: ${triedTotal} (+${pe.bonusPointsEarned || 0} نقطة)`;
     }
 
-    const renderPickyChips = (list, key, icon) =>
-      list.length
-        ? list
+    const collapseBtn = $('#togglePickyCollapseBtn');
+    if (collapseBtn) {
+      collapseBtn.textContent = isCollapsed ? '🔽 عرض' : '🔼 طيّ';
+      collapseBtn.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+    }
+    if ($('#pickyCardBody')) {
+      $('#pickyCardBody').classList.toggle('hidden', isCollapsed);
+    }
+    const summaryEl = $('#pickyCollapsedSummary');
+    if (summaryEl) {
+      summaryEl.classList.toggle('hidden', !isCollapsed);
+      summaryEl.innerHTML = `
+        <span class="picky-summary-pill pill-disliked">🚫 ${pe.disliked.length} ممنوعة</span>
+        <span class="picky-summary-pill pill-conditional">🟡 ${pe.conditional.length} بشروط</span>
+        <span class="picky-summary-pill pill-addicted">❤️ ${pe.addicted.length} أدمن عليها</span>
+        <span class="picky-summary-pill pill-challenge">✨ ${pe.challenge.length} تحدي</span>
+        <span class="picky-summary-pill pill-produce">🥦 ${pe.produceChallenge.length} خضار وفواكه</span>
+      `;
+    }
+
+    // List 1: Disliked with smart promote/conditional buttons
+    if ($('#pickyDislikedList')) {
+      $('#pickyDislikedList').innerHTML = pe.disliked.length
+        ? pe.disliked
+            .map(
+              (item, idx) => `
+          <div class="picky-smart-row">
+            <strong>🚫 ${escapeHtml(item)}</strong>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="picky-mini-btn mini-gold" data-promote-disliked-challenge="${idx}" title="ترقية لقائمة التحدي اللطيف">✨ ترقية للتحدي</button>
+              <button type="button" class="picky-mini-btn mini-amber" data-move-disliked-conditional="${idx}" title="نقل لمقبولة بشروط">🟡 بشروط</button>
+              <button type="button" class="btn btn-sm" data-del-picky="disliked:${idx}" title="حذف">✕</button>
+            </div>
+          </div>`
+            )
+            .join('')
+        : '<span class="text-muted">لا توجد عناصر بعد — أضيفي أول صنف أو استخدمي الفرز السريع ✨</span>';
+    }
+
+    // List 2: Conditional / Accepted with conditions (Golden/Amber)
+    if ($('#pickyConditionalList')) {
+      $('#pickyConditionalList').innerHTML = pe.conditional.length
+        ? pe.conditional
+            .map(
+              (item) => `
+          <div class="picky-smart-row">
+            <div>
+              <strong>🟡 ${escapeHtml(item.name)}</strong>
+              <div>
+                <span class="picky-cond-note">${item.condition ? escapeHtml(item.condition) : 'اضغطي ✏️ لكتابة الشرط'}</span>
+              </div>
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="picky-mini-btn mini-amber" data-edit-conditional="${item.id}" title="كتابة أو تعديل الشرط">✏️ الشرط</button>
+              <button type="button" class="picky-mini-btn mini-peach" data-move-conditional-addicted="${item.id}" title="نقل لأدمن عليها">❤️ لأدمن عليها</button>
+              <button type="button" class="picky-mini-btn mini-rose" data-move-conditional-disliked="${item.id}" title="نقل لأكرهها">🚫 لأكرهها</button>
+              <button type="button" class="btn btn-sm" data-del-picky="conditional:${item.id}" title="حذف">✕</button>
+            </div>
+          </div>`
+            )
+            .join('')
+        : '<span class="text-muted">مثلاً: الكوسة (محشي أو مبشورة)، الجزر (مطبوخ)... 🟡</span>';
+    }
+
+    // List 3: Addicted
+    if ($('#pickyAddictedList')) {
+      $('#pickyAddictedList').innerHTML = pe.addicted.length
+        ? pe.addicted
             .map(
               (item, idx) => `
         <span class="picky-chip">
-          <span>${icon} ${escapeHtml(item)}</span>
-          <button type="button" data-del-picky="${key}:${idx}" title="حذف">✕</button>
+          <span>❤️ ${escapeHtml(item)}</span>
+          <button type="button" data-del-picky="addicted:${idx}" title="حذف">✕</button>
         </span>`
             )
             .join('')
-        : '<span class="text-muted">لا توجد عناصر بعد — أضيفي أول صنف ✨</span>';
+        : '<span class="text-muted">لا توجد عناصر بعد — أضيفي أكلاتكِ المفضلة أيام الكسل ❤️</span>';
+    }
 
-    if ($('#pickyDislikedList')) $('#pickyDislikedList').innerHTML = renderPickyChips(pe.disliked || [], 'disliked', '🚫');
-    if ($('#pickyAddictedList')) $('#pickyAddictedList').innerHTML = renderPickyChips(pe.addicted || [], 'addicted', '❤️');
-
+    // List 4: Gentle Challenge with flexible post-trial move buttons
     if ($('#pickyChallengeList')) {
       const challenges = pe.challenge || [];
       $('#pickyChallengeList').innerHTML = challenges.length
@@ -142,11 +431,13 @@
               <strong>✨ ${escapeHtml(c.name)}</strong>
               ${c.triedCount ? `<div class="text-muted">🎉 تمت التجربة ${c.triedCount} مرة</div>` : ''}
             </div>
-            <div class="flex-gap">
-              <button type="button" class="btn btn-sm btn-sky" data-grocery-picky="${escapeHtml(c.name)}" title="أضف للمقاضي">🛒 أضف للمقاضي</button>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-sky" data-grocery-picky="${escapeHtml(c.name)}" title="أضف للمقاضي">🛒</button>
               <button type="button" class="btn btn-sm ${c.tried ? 'btn-mint' : 'btn-gold'}" data-try-challenge="${c.id}">
-                ${c.tried ? '🎉 جربتها مجدداً! (+10)' : '🎉 جربتها اليوم!'}
+                ${c.tried ? '🎉 مجدداً (+10)' : '🎉 جربتها!'}
               </button>
+              <button type="button" class="picky-mini-btn mini-peach" data-move-challenge-addicted="${c.id}" title="نقل لأدمن عليها (+10 نقاط مكافأة)">❤️ نقل لأدمن عليها</button>
+              <button type="button" class="picky-mini-btn mini-rose" data-move-challenge-disliked="${c.id}" title="نقل لأكرهها بدون تأنيب">🚫 نقل لأكرهها</button>
               <button type="button" class="btn btn-sm" data-del-picky="challenge:${c.id}" title="حذف">✕</button>
             </div>
           </div>`
@@ -155,7 +446,7 @@
         : '<span class="text-muted">أضيفي أكلة جديدة تودين التشجع لتجربتها 💛</span>';
     }
 
-    // List 4: Veggies, Fruits & Grains Mini Challenge
+    // List 5: Veggies, Fruits & Grains Mini Challenge with flexible post-trial move buttons
     const produceList = pe.produceChallenge || [];
     const triedProduceCount = produceList.filter((p) => p.tried).length;
     if ($('#pickyProduceCountBadge')) {
@@ -171,11 +462,13 @@
               <strong>${escapeHtml(item.kind || '🥦')} — ${escapeHtml(item.name)}</strong>
               ${item.triedCount ? `<div class="text-muted">✅ جُرب بنجاح ${item.triedCount} مرة${item.lastTriedAt ? ` (${item.lastTriedAt})` : ''}</div>` : '<div class="text-muted">عنصر جديد بانتظار التجربة 🌱</div>'}
             </div>
-            <div class="flex-gap">
+            <div class="flex-gap" style="flex-wrap:wrap;">
               <button type="button" class="btn btn-sm btn-sky" data-grocery-picky="${escapeHtml(item.name)}" title="أضف للمقاضي">🛒</button>
               <button type="button" class="btn btn-sm ${item.tried ? 'btn-mint' : 'btn-gold'}" data-try-produce="${item.id}">
-                ${item.tried ? '✅ جربته مجدداً!' : 'جربته بنجاح! ✅'}
+                ${item.tried ? '✅ مجدداً!' : 'جربته بنجاح! ✅'}
               </button>
+              <button type="button" class="picky-mini-btn mini-peach" data-move-produce-addicted="${item.id}" title="نقل لأدمن عليها (+10 نقاط مكافأة)">❤️ نقل لأدمن عليها</button>
+              <button type="button" class="picky-mini-btn mini-rose" data-move-produce-disliked="${item.id}" title="نقل لأكرهها بدون تأنيب">🚫 نقل لأكرهها</button>
               <button type="button" class="btn btn-sm" data-del-produce="${item.id}" title="حذف">✕</button>
             </div>
           </div>`
@@ -183,6 +476,8 @@
             .join('')
         : '<span class="text-muted">أضيفي نوع خضار أو فاكهة أو حبوب جديدة لتجربتها هذا الأسبوع 🥦🍎🌾</span>';
     }
+
+    renderQuickFoodSorter();
 
     renderSourdoughPantry();
   };
@@ -847,33 +1142,63 @@
       renderKitchen();
     });
 
-    // Picky Eater Profile: Add items to the 3 quick lists
+    // Picky Eater Profile: Collapse Toggle, Quick Food Sorter & Multi-Add for 4 Lists
+    if ($('#togglePickyCollapseBtn')) {
+      $('#togglePickyCollapseBtn').addEventListener('click', () => {
+        ensurePickyState();
+        App.state.kitchen.pickyCollapsed = !App.state.kitchen.pickyCollapsed;
+        saveState();
+        renderKitchen();
+      });
+    }
+
+    if ($('#toggleQuickSorterBtn')) {
+      $('#toggleQuickSorterBtn').addEventListener('click', () => {
+        quickSorterOpen = !quickSorterOpen;
+        renderQuickFoodSorter();
+      });
+    }
+    if ($('#closeQuickSorterBtn')) {
+      $('#closeQuickSorterBtn').addEventListener('click', () => {
+        quickSorterOpen = false;
+        renderQuickFoodSorter();
+      });
+    }
+
     const pickyInputMap = {
       disliked: '#pickyDislikedInput',
+      conditional: '#pickyConditionalInput',
       addicted: '#pickyAddictedInput',
       challenge: '#pickyChallengeInput'
     };
     const addPickyItem = (listKey, e) => {
       const inputEl = $(pickyInputMap[listKey]);
       if (!inputEl) return;
-      const val = inputEl.value.trim();
-      if (!val) return;
-      App.state.kitchen.pickyEater = App.state.kitchen.pickyEater || {
-        disliked: [],
-        addicted: [],
-        challenge: [],
-        bonusPointsEarned: 0
-      };
-      if (listKey === 'challenge') {
-        App.state.kitchen.pickyEater.challenge.unshift({ id: Date.now(), name: val, tried: false, triedCount: 0 });
-      } else {
-        App.state.kitchen.pickyEater[listKey].unshift(val);
-      }
+      const items = splitMultiItems(inputEl.value);
+      if (!items.length) return;
+      const pe = ensurePickyState();
+      const condNoteEl = listKey === 'conditional' ? $('#pickyConditionalNoteInput') : null;
+      const condNote = condNoteEl ? condNoteEl.value.trim() : '';
+
+      let addedCount = 0;
+      items.forEach((name) => {
+        if (addUniqueToPickyList(pe, listKey, name, { condition: condNote })) {
+          addedCount++;
+        }
+      });
+
       inputEl.value = '';
+      if (condNoteEl) condNoteEl.value = '';
       saveState();
-      if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      if (addedCount > 0 && e && e.clientX) burstSparkles(e.clientX, e.clientY);
       renderKitchen();
-      showToast('🍽️ تم التحديث في بصمتكِ الغذائية!');
+      showToast(
+        addedCount > 1
+          ? `🍽️ تمت إضافة ${addedCount} أصناف إلى بصمتكِ الغذائية!`
+          : addedCount === 1
+            ? '🍽️ تم التحديث في بصمتكِ الغذائية!'
+            : '✨ الصنف موجود بالفعل في هذه القائمة'
+      );
     };
     $$('[data-add-picky]').forEach((btn) => {
       btn.addEventListener('click', (e) => addPickyItem(btn.dataset.addPicky, e));
@@ -889,6 +1214,14 @@
         });
       }
     });
+    if ($('#pickyConditionalNoteInput')) {
+      $('#pickyConditionalNoteInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addPickyItem('conditional');
+        }
+      });
+    }
 
     // Sourdough Bakery, Dough Timer, Protein & Pantry Inventory Module
     const spCard = $('#sourdoughPantryCard');
@@ -1498,35 +1831,38 @@
       });
     }
 
-    // Picky Eater: Veggies, Fruits & Grains Mini Challenge
+    // Picky Eater: Veggies, Fruits & Grains Mini Challenge (Supports multi-add with comma)
     const addPickyProduceItem = (e) => {
       const inp = $('#pickyProduceInput');
-      const val = inp ? inp.value.trim() : '';
-      if (!val) return showToast('أدخلي اسم الخضار أو الفاكهة أو الحبوب أولاً 🥦🍎🌾');
-      App.state.kitchen.pickyEater = App.state.kitchen.pickyEater || {
-        disliked: [],
-        addicted: [],
-        challenge: [],
-        produceChallenge: [],
-        bonusPointsEarned: 0
-      };
-      if (!Array.isArray(App.state.kitchen.pickyEater.produceChallenge)) {
-        App.state.kitchen.pickyEater.produceChallenge = [];
-      }
+      const items = splitMultiItems(inp ? inp.value : '');
+      if (!items.length) return showToast('أدخلي اسم الخضار أو الفاكهة أو الحبوب أولاً 🥦🍎🌾');
+      const pe = ensurePickyState();
       const kind = ($('#pickyProduceKindSelect') && $('#pickyProduceKindSelect').value) || '🥦 خضار';
-      App.state.kitchen.pickyEater.produceChallenge.unshift({
-        id: Date.now(),
-        name: val,
-        kind,
-        tried: false,
-        triedCount: 0,
-        lastTriedAt: ''
+      let addedCount = 0;
+      items.forEach((val, idx) => {
+        if (!pe.produceChallenge.some((p) => normalizeFoodKey(p.name) === normalizeFoodKey(val))) {
+          pe.produceChallenge.unshift({
+            id: Date.now() + idx,
+            name: val,
+            kind,
+            tried: false,
+            triedCount: 0,
+            lastTriedAt: ''
+          });
+          addedCount++;
+        }
       });
       inp.value = '';
       saveState();
-      if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      if (addedCount > 0 && e && e.clientX) burstSparkles(e.clientX, e.clientY);
       renderKitchen();
-      showToast(`🌱 تمت إضافة "${val}" إلى تحدي الخضار والفواكه والحبوب!`);
+      showToast(
+        addedCount > 1
+          ? `🌱 تمت إضافة ${addedCount} أصناف إلى تحدي الخضار والفواكه والحبوب!`
+          : addedCount === 1
+            ? `🌱 تمت إضافة "${items[0]}" إلى تحدي الخضار والفواكه والحبوب!`
+            : '✨ هذا الصنف موجود بالفعل في التحدي'
+      );
     };
     if ($('#addPickyProduceBtn')) $('#addPickyProduceBtn').addEventListener('click', addPickyProduceItem);
     if ($('#pickyProduceInput')) {
@@ -1555,7 +1891,9 @@
         return;
       }
 
-      const t = e.target.closest('[data-add-water-ml], [data-toggle-grocery], [data-del-grocery], [data-del-fav], [data-del-picky], [data-grocery-picky], [data-try-challenge], [data-try-produce], [data-del-produce], [data-pair-recipe], [data-grocery-recipe], [data-del-recipe]');
+      const t = e.target.closest(
+        '[data-add-water-ml], [data-toggle-grocery], [data-del-grocery], [data-del-fav], [data-del-picky], [data-grocery-picky], [data-try-challenge], [data-try-produce], [data-del-produce], [data-sorter-cat], [data-sort-food], [data-promote-disliked-challenge], [data-move-disliked-conditional], [data-edit-conditional], [data-move-conditional-addicted], [data-move-conditional-disliked], [data-move-challenge-addicted], [data-move-challenge-disliked], [data-move-produce-addicted], [data-move-produce-disliked], [data-pair-recipe], [data-grocery-recipe], [data-del-recipe]'
+      );
       if (!t) return;
 
       if (t.dataset.addWaterMl) {
@@ -1599,16 +1937,134 @@
         }
       } else if (t.dataset.delPicky) {
         const [key, idOrIdx] = t.dataset.delPicky.split(':');
-        const pe = App.state.kitchen.pickyEater;
+        const pe = ensurePickyState();
         if (pe && Array.isArray(pe[key])) {
-          if (key === 'challenge') {
-            pe.challenge = pe.challenge.filter((c) => String(c.id) !== idOrIdx);
+          if (key === 'challenge' || key === 'conditional') {
+            pe[key] = pe[key].filter((c) => String(c.id) !== idOrIdx);
           } else {
             pe[key].splice(Number(idOrIdx), 1);
           }
           saveState();
           renderKitchen();
         }
+      } else if (t.dataset.sorterCat) {
+        quickSorterActiveCat = t.dataset.sorterCat;
+        renderQuickFoodSorter();
+      } else if (t.dataset.sortFood) {
+        const targetList = t.dataset.sortFood;
+        const foodName = t.dataset.foodName;
+        const pe = ensurePickyState();
+        if (targetList === 'conditional') {
+          const cond = window.prompt(`كيف تتقبلين "${foodName}"؟ (مثلاً: مبشور، مطبوخ، محشي، في صوص...)`, '');
+          if (cond === null) return;
+          addUniqueToPickyList(pe, 'conditional', foodName, { condition: cond.trim() });
+          saveState();
+          renderKitchen();
+          showToast(`🟡 تم فرز "${foodName}" في قائمة مقبولة بشروط!`);
+        } else {
+          addUniqueToPickyList(pe, targetList, foodName);
+          saveState();
+          if (targetList === 'addicted' || targetList === 'challenge') burstSparkles(e.clientX, e.clientY);
+          renderKitchen();
+          const labels = {
+            disliked: '🚫 أكلات ممنوعة / أكرهها',
+            addicted: '❤️ أكلات أدمن عليها',
+            challenge: '✨ قائمة التحدي اللطيف'
+          };
+          showToast(`تم فرز "${foodName}" ← ${labels[targetList] || ''}`);
+        }
+      } else if (t.dataset.promoteDislikedChallenge !== undefined) {
+        const idx = Number(t.dataset.promoteDislikedChallenge);
+        const pe = ensurePickyState();
+        const name = pe.disliked[idx];
+        if (!name) return;
+        pe.disliked.splice(idx, 1);
+        addUniqueToPickyList(pe, 'challenge', name);
+        saveState();
+        burstSparkles(e.clientX, e.clientY);
+        renderKitchen();
+        showToast(`✨ خطوة شجاعة! تمت ترقية "${name}" إلى قائمة التحدي اللطيف!`);
+      } else if (t.dataset.moveDislikedConditional !== undefined) {
+        const idx = Number(t.dataset.moveDislikedConditional);
+        const pe = ensurePickyState();
+        const name = pe.disliked[idx];
+        if (!name) return;
+        const cond = window.prompt(`كيف تتقبلين "${name}"؟ (مثلاً: مبشور، مطبوخ، محشي...)`, '');
+        if (cond === null) return;
+        pe.disliked.splice(idx, 1);
+        addUniqueToPickyList(pe, 'conditional', name, { condition: cond.trim() });
+        saveState();
+        renderKitchen();
+        showToast(`🟡 تم نقل "${name}" إلى مقبولة بشروط!`);
+      } else if (t.dataset.editConditional) {
+        const pe = ensurePickyState();
+        const item = pe.conditional.find((c) => String(c.id) === t.dataset.editConditional);
+        if (!item) return;
+        const nextCond = window.prompt(`عدّلي الشرط لـ "${item.name}":`, item.condition || '');
+        if (nextCond === null) return;
+        item.condition = nextCond.trim();
+        saveState();
+        renderKitchen();
+        showToast(`✏️ تم تحديث شرط "${item.name}"!`);
+      } else if (t.dataset.moveConditionalAddicted) {
+        const pe = ensurePickyState();
+        const item = pe.conditional.find((c) => String(c.id) === t.dataset.moveConditionalAddicted);
+        if (!item) return;
+        pe.conditional = pe.conditional.filter((c) => String(c.id) !== t.dataset.moveConditionalAddicted);
+        addUniqueToPickyList(pe, 'addicted', item.name);
+        saveState();
+        burstSparkles(e.clientX, e.clientY);
+        renderKitchen();
+        showToast(`❤️ رائع! تم نقل "${item.name}" إلى أكلات أدمن عليها!`);
+      } else if (t.dataset.moveConditionalDisliked) {
+        const pe = ensurePickyState();
+        const item = pe.conditional.find((c) => String(c.id) === t.dataset.moveConditionalDisliked);
+        if (!item) return;
+        pe.conditional = pe.conditional.filter((c) => String(c.id) !== t.dataset.moveConditionalDisliked);
+        addUniqueToPickyList(pe, 'disliked', item.name);
+        saveState();
+        renderKitchen();
+        showToast(`🚫 تم نقل "${item.name}" إلى قائمة الممنوعات بهدوء.`);
+      } else if (t.dataset.moveChallengeAddicted) {
+        const pe = ensurePickyState();
+        const item = pe.challenge.find((c) => String(c.id) === t.dataset.moveChallengeAddicted);
+        if (!item) return;
+        pe.challenge = pe.challenge.filter((c) => String(c.id) !== t.dataset.moveChallengeAddicted);
+        addUniqueToPickyList(pe, 'addicted', item.name);
+        awardPickyBonus(pe, `إنجاز غذائي رائع ❤️: أعجبتني "${item.name}" وانتقلت لأكلات أدمن عليها (+10 نقاط مكافأة)!`);
+        saveState();
+        burstSparkles(e.clientX, e.clientY);
+        renderAll();
+        showToast(`❤️🎉 مبروك! تم نقل "${item.name}" لأدمن عليها وحصلتِ على +10 نقاط مكافأة!`);
+      } else if (t.dataset.moveChallengeDisliked) {
+        const pe = ensurePickyState();
+        const item = pe.challenge.find((c) => String(c.id) === t.dataset.moveChallengeDisliked);
+        if (!item) return;
+        pe.challenge = pe.challenge.filter((c) => String(c.id) !== t.dataset.moveChallengeDisliked);
+        addUniqueToPickyList(pe, 'disliked', item.name);
+        saveState();
+        renderKitchen();
+        showToast(`🤍 ولا يهمكِ! تم نقل "${item.name}" لقائمة أكرهها — الأهم أنكِ جرّبتِ بدون أي ضغط ✨`);
+      } else if (t.dataset.moveProduceAddicted) {
+        const pe = ensurePickyState();
+        const item = pe.produceChallenge.find((x) => String(x.id) === t.dataset.moveProduceAddicted);
+        if (!item) return;
+        pe.produceChallenge = pe.produceChallenge.filter((x) => String(x.id) !== t.dataset.moveProduceAddicted);
+        addUniqueToPickyList(pe, 'addicted', item.name);
+        awardPickyBonus(pe, `تحدي الخضار والفواكه 🥦❤️: أعجبني "${item.name}" وانتقل لأدمن عليها (+10 نقاط مكافأة)!`);
+        saveState();
+        burstSparkles(e.clientX, e.clientY);
+        renderAll();
+        showToast(`❤️🎉 رائع! تم نقل "${item.name}" لأدمن عليها وحصلتِ على +10 نقاط مكافأة!`);
+      } else if (t.dataset.moveProduceDisliked) {
+        const pe = ensurePickyState();
+        const item = pe.produceChallenge.find((x) => String(x.id) === t.dataset.moveProduceDisliked);
+        if (!item) return;
+        pe.produceChallenge = pe.produceChallenge.filter((x) => String(x.id) !== t.dataset.moveProduceDisliked);
+        addUniqueToPickyList(pe, 'disliked', item.name);
+        saveState();
+        renderKitchen();
+        showToast(`🤍 بكل لطف! تم نقل "${item.name}" لقائمة أكرهها بدون أي تأنيب ✨`);
       } else if (t.dataset.groceryPicky) {
         addToGroceries(t.dataset.groceryPicky, 'mine');
       } else if (t.dataset.tryChallenge) {

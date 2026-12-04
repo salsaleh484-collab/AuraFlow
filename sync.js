@@ -102,15 +102,18 @@ window.AuraSync = (() => {
       merged.finance.reverseTamara = base.finance.reverseTamara;
     }
 
-    // Ensure nested Picky Eater profile lists stay intact across older backups
+    // Ensure nested Picky Eater profile lists & collapse state stay intact across older backups
     if (base.kitchen && base.kitchen.pickyEater) {
       const parsedPicky = (parsed.kitchen && parsed.kitchen.pickyEater) || {};
       merged.kitchen.pickyEater = { ...base.kitchen.pickyEater, ...parsedPicky };
-      ['disliked', 'addicted', 'challenge', 'produceChallenge'].forEach((listKey) => {
+      ['disliked', 'conditional', 'addicted', 'challenge', 'produceChallenge'].forEach((listKey) => {
         if (!Array.isArray(merged.kitchen.pickyEater[listKey])) {
           merged.kitchen.pickyEater[listKey] = base.kitchen.pickyEater[listKey];
         }
       });
+    }
+    if (merged.kitchen && typeof merged.kitchen.pickyCollapsed !== 'boolean') {
+      merged.kitchen.pickyCollapsed = base.kitchen ? Boolean(base.kitchen.pickyCollapsed) : true;
     }
 
     if (merged.wardrobe && !Array.isArray(merged.wardrobe.shoppingRenewals)) {
@@ -201,12 +204,13 @@ window.AuraSync = (() => {
 
     // Ensure Profile (Biometrics), Atmosphere, Supabase Config, Overview Widgets & Backup Date stay intact
     if (!merged.profile || typeof merged.profile !== 'object') {
-      merged.profile = base.profile || { birthDate: '', heightCm: 0, targetWeight: 0 };
+      merged.profile = base.profile || { birthDate: '', age: 26, heightCm: 153, targetWeight: 55.4 };
     } else {
       merged.profile = {
         birthDate: typeof merged.profile.birthDate === 'string' ? merged.profile.birthDate : '',
-        heightCm: Number(merged.profile.heightCm) || 0,
-        targetWeight: Number(merged.profile.targetWeight) || 0
+        age: Number(merged.profile.age) > 0 ? Number(merged.profile.age) : (base.profile && base.profile.age) || 26,
+        heightCm: Number(merged.profile.heightCm) > 0 ? Number(merged.profile.heightCm) : (base.profile && base.profile.heightCm) || 153,
+        targetWeight: Number(merged.profile.targetWeight) > 0 ? Number(merged.profile.targetWeight) : (base.profile && base.profile.targetWeight) || 55.4
       };
     }
 
@@ -239,13 +243,36 @@ window.AuraSync = (() => {
       merged.spiritual.prayersDoneByDay = {};
     }
 
-    // Ensure Fitness 7-Day Health History stays intact
+    // Ensure Fitness 7-Day Health History, Planfit Workouts, Back Reach & Detailed InBody stay intact
     if (merged.fitness) {
       if (!Array.isArray(merged.fitness.healthHistory)) {
         merged.fitness.healthHistory = [];
       }
       if (!merged.fitness.weeklyChartMetric) {
         merged.fitness.weeklyChartMetric = 'steps';
+      }
+      const validReachLevels = ['start', 'fingertips', 'full_palm'];
+      if (!validReachLevels.includes(merged.fitness.backReachLevel)) {
+        merged.fitness.backReachLevel = 'start';
+      }
+      // Upgrade legacy default workouts to Planfit 6-Week Shaping Plan + Face/Neck routine
+      if (
+        !Array.isArray(merged.fitness.workouts) ||
+        !merged.fitness.workouts.length ||
+        merged.fitness.workouts.some((w) => w && w.name === 'Yoga للمرونة والاسترخاء 🧘‍♀️')
+      ) {
+        merged.fitness.workouts = (base.fitness && base.fitness.workouts) || [];
+      }
+      // Preserve detailed InBody records & specialistNote; seed 2026-08-01 baseline if empty
+      if (!Array.isArray(merged.fitness.inbody) || !merged.fitness.inbody.length) {
+        merged.fitness.inbody = (base.fitness && base.fitness.inbody) || [];
+      } else {
+        merged.fitness.inbody = merged.fitness.inbody.map((rec, idx) => ({
+          ...rec,
+          id: rec.id || `ib-${rec.date || idx}-${idx}`,
+          specialistNote: typeof rec.specialistNote === 'string' ? rec.specialistNote : '',
+          segmental: rec.segmental && typeof rec.segmental === 'object' ? { ...rec.segmental } : undefined
+        }));
       }
     }
 

@@ -191,7 +191,11 @@ window.AuraApp = (() => {
       pickyCollapsed: true,
       pickyEater: {
         disliked: [],
+        sensitive: [],
         conditional: [],
+        neutral: [],
+        loved: [],
+        unknown: [],
         addicted: [],
         challenge: [],
         produceChallenge: [],
@@ -1266,18 +1270,34 @@ window.AuraApp = (() => {
       });
     });
 
-    // Google AI Mode Smart Buttons
+    // Google AI Mode / Gemini Smart Buttons
+    const buildMealsGeminiPrompt = () => {
+      const pe = App.state.kitchen.pickyEater || {};
+      const dislikedStr = (pe.disliked || []).join('، ') || 'لا يوجد';
+      const sensitiveStr = (pe.sensitive || []).join('، ') || 'لا يوجد';
+      const conditionalStr =
+        (pe.conditional || [])
+          .map((c) => (typeof c === 'string' ? c : c.condition ? `${c.name} (${c.condition})` : c.name))
+          .join('، ') || 'لا يوجد';
+      const neutralStr = (pe.neutral || []).join('، ') || 'لا يوجد';
+      const lovedStr = (pe.loved || []).join('، ') || 'لا يوجد';
+      const unknownStr = (pe.unknown || []).join('، ');
+      const addictedStr = (pe.addicted || []).join('، ') || 'لا يوجد';
+      const unknownExclusionLine = unknownStr
+        ? `\nأكلات لم أجربها بعد (استبعدها من اقتراحات الوجبات الأساسية): ${unknownStr}`
+        : '';
+      return `اقترح لي 5 أطباق عالمية صحية ولذيذة بالصور والخطوات المختصرة بناءً على جدولي وبصمتي الغذائية:\nجدولي: ${App.state.kitchen.myMeals}\nجدول زوجي: ${App.state.kitchen.husbandMeals}\nأكلات تتعبني / أتحسس منها (ممنوعة صحياً — يجب استبعادها تماماً): ${sensitiveStr}\nأكلات ممنوعة / أكرهها (تجنبها تماماً): ${dislikedStr}${unknownExclusionLine}\nأكلات مقبولة بشروط (التزم بالطريقة المحددة): ${conditionalStr}\nأكلات عادية ومقبولة (خيارات إضافية متاحة لتنويع جدول الوجبات): ${neutralStr}\nأكلات أحبها (خيارات أساسية مفضلة لبناء جدول وجباتي): ${lovedStr}\nأكلات أدمن عليها: ${addictedStr}\nأطباقنا المفضلة: ${App.state.kitchen.favDishes.join('، ')}`;
+    };
+
     if ($('#aiSuggestDishesBtn')) {
       $('#aiSuggestDishesBtn').addEventListener('click', () => {
-        const pe = App.state.kitchen.pickyEater || {};
-        const dislikedStr = (pe.disliked || []).join('، ') || 'لا يوجد';
-        const conditionalStr =
-          (pe.conditional || [])
-            .map((c) => (typeof c === 'string' ? c : c.condition ? `${c.name} (${c.condition})` : c.name))
-            .join('، ') || 'لا يوجد';
-        const addictedStr = (pe.addicted || []).join('، ') || 'لا يوجد';
-        const prompt = `اقترح لي 5 أطباق عالمية صحية ولذيذة بالصور والخطوات المختصرة بناءً على جدولي وبصمتي الغذائية:\nجدولي: ${App.state.kitchen.myMeals}\nجدول زوجي: ${App.state.kitchen.husbandMeals}\nأكلات ممنوعة (تجنبها تماماً): ${dislikedStr}\nأكلات مقبولة بشروط (التزم بالطريقة المحددة): ${conditionalStr}\nأكلات أحبها وأدمن عليها: ${addictedStr}\nأطباقنا المفضلة: ${App.state.kitchen.favDishes.join('، ')}`;
-        triggerGoogleAI(prompt, 'اقتراح أطباق عالمية');
+        triggerGoogleAI(buildMealsGeminiPrompt(), 'اقتراح أطباق عالمية');
+      });
+    }
+
+    if ($('#sendPlanToGeminiBtn')) {
+      $('#sendPlanToGeminiBtn').addEventListener('click', () => {
+        triggerGoogleAI(buildMealsGeminiPrompt(), 'إرسال خطة الوجبات وبصمتي إلى Gemini');
       });
     }
 

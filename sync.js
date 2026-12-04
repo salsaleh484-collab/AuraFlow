@@ -106,7 +106,7 @@ window.AuraSync = (() => {
     if (base.kitchen && base.kitchen.pickyEater) {
       const parsedPicky = (parsed.kitchen && parsed.kitchen.pickyEater) || {};
       merged.kitchen.pickyEater = { ...base.kitchen.pickyEater, ...parsedPicky };
-      ['disliked', 'conditional', 'addicted', 'challenge', 'produceChallenge'].forEach((listKey) => {
+      ['disliked', 'sensitive', 'conditional', 'neutral', 'loved', 'unknown', 'addicted', 'challenge', 'produceChallenge'].forEach((listKey) => {
         if (!Array.isArray(merged.kitchen.pickyEater[listKey])) {
           merged.kitchen.pickyEater[listKey] = base.kitchen.pickyEater[listKey];
         }

@@ -1321,9 +1321,12 @@
               <textarea id="husbandMealsText" rows="3" placeholder="مثال: صدور دجاج بالأعشاب + سلطة كينوا، رز بسمتي..."></textarea>
             </div>
           </div>
-          <div class="flex-between">
+          <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
             <span class="text-muted" id="mealsLastUpdated">آخر تحديث: اليوم</span>
-            <button type="button" class="btn btn-sm btn-gold" id="saveMealsBtn">حفظ الجداول</button>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-sm btn-mint" id="sendPlanToGeminiBtn">✨ إرسال الجدول وبصمتي إلى Gemini</button>
+              <button type="button" class="btn btn-sm btn-gold" id="saveMealsBtn">حفظ الجداول</button>
+            </div>
           </div>
         </article>
 
@@ -1450,7 +1453,7 @@
           <div class="card-head picky-card-head">
             <div>
               <h2 class="card-title">🍽️ بصمتي في الأكل (Picky Eater)</h2>
-              <p class="card-sub">4 قوائم ذكية قابلة للترقية والنقل ومعالج فرز سريع — تجنّبي الممنوعات، حدّدي شروطكِ، واحصلي على نقاط مكافأة عند التجربة ✨</p>
+              <p class="card-sub">5 قوائم ذكية قابلة للترقية والنقل ومعالج فرز سريع — تجنّبي الممنوعات، حدّدي شروطكِ والعادي والمفضل، واحصلي على نقاط مكافأة ✨</p>
             </div>
             <div class="flex-gap picky-head-actions">
               <span class="badge badge-mint" id="pickyBonusBadge">🌟 تحديات منجزة: 0</span>
@@ -1503,6 +1506,19 @@
                 <div id="pickyDislikedList" class="picky-smart-list"></div>
               </div>
 
+              <!-- List 2: Sensitive / Digestive Discomfort or Allergy -->
+              <div class="picky-box picky-sensitive">
+                <div class="flex-between mb-8">
+                  <strong>😣 تتعبني / أتحسس منها</strong>
+                  <span class="text-muted">تسبب حساسية أو ثقلاً — تُستبعد صحياً</span>
+                </div>
+                <div class="form-row mb-8">
+                  <input type="text" id="pickySensitiveInput" placeholder="مثلاً: حليب، بصل نيء، بقوليات..." />
+                  <button type="button" class="btn btn-sm btn-peach" style="flex:0 0 auto;" data-add-picky="sensitive">+ إضافة</button>
+                </div>
+                <div id="pickySensitiveList" class="picky-smart-list"></div>
+              </div>
+
               <!-- List 2: Conditional / Accepted with Conditions -->
               <div class="picky-box picky-conditional">
                 <div class="flex-between mb-8">
@@ -1517,7 +1533,33 @@
                 <div id="pickyConditionalList" class="check-list"></div>
               </div>
 
-              <!-- List 3: Addicted / Cravings -->
+              <!-- List 3: Neutral / Normal Acceptable Foods -->
+              <div class="picky-box picky-neutral">
+                <div class="flex-between mb-8">
+                  <strong>🟢 عادي / آكلها</strong>
+                  <span class="text-muted">مقبولة بشكل طبيعي لتنويع الوجبات</span>
+                </div>
+                <div class="form-row mb-8">
+                  <input type="text" id="pickyNeutralInput" placeholder="مثلاً: خيار، أرز، تفاح، صدور دجاج..." />
+                  <button type="button" class="btn btn-sm btn-mint" style="flex:0 0 auto;" data-add-picky="neutral">+ إضافة</button>
+                </div>
+                <div id="pickyNeutralList" class="picky-smart-list"></div>
+              </div>
+
+              <!-- List: Loved / Favorite Everyday Foods -->
+              <div class="picky-box picky-loved">
+                <div class="flex-between mb-8">
+                  <strong>😍 أحبها</strong>
+                  <span class="text-muted">خيارات أساسية مفضلة لجدول وجباتي</span>
+                </div>
+                <div class="form-row mb-8">
+                  <input type="text" id="pickyLovedInput" placeholder="مثلاً: سلمون، أفوكادو، فراولة، دجاج..." />
+                  <button type="button" class="btn btn-sm btn-peach" style="flex:0 0 auto;" data-add-picky="loved">+ إضافة</button>
+                </div>
+                <div id="pickyLovedList" class="picky-smart-list"></div>
+              </div>
+
+              <!-- List 4: Addicted / Cravings -->
               <div class="picky-box picky-addicted">
                 <div class="flex-between mb-8">
                   <strong>❤️ أكلات أدمن عليها</strong>
@@ -1530,7 +1572,7 @@
                 <div id="pickyAddictedList" class="flex-gap"></div>
               </div>
 
-              <!-- List 4: Gentle Challenge with Grocery + Bonus Points -->
+              <!-- List 5: Gentle Challenge with Grocery + Bonus Points -->
               <div class="picky-box picky-challenge">
                 <div class="flex-between mb-8">
                   <strong>✨ قائمة التحدي اللطيف</strong>
@@ -1541,6 +1583,19 @@
                   <button type="button" class="btn btn-sm btn-gold" style="flex:0 0 auto;" data-add-picky="challenge">+ إضافة</button>
                 </div>
                 <div id="pickyChallengeList" class="check-list"></div>
+              </div>
+
+              <!-- List 6: Unknown / Haven't Tried Yet -->
+              <div class="picky-box picky-unknown">
+                <div class="flex-between mb-8">
+                  <strong>❓ ما أدري / لم أجربها</strong>
+                  <span class="text-muted">للتصنيف لاحقاً بعد تذوقها</span>
+                </div>
+                <div class="form-row mb-8">
+                  <input type="text" id="pickyUnknownInput" placeholder="مثلاً: توفو، بابايا، كينوا، فريك..." />
+                  <button type="button" class="btn btn-sm btn-plum" style="flex:0 0 auto;" data-add-picky="unknown">+ إضافة</button>
+                </div>
+                <div id="pickyUnknownList" class="picky-smart-list"></div>
               </div>
             </div>
 

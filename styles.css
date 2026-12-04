@@ -1412,7 +1412,11 @@ body.husband-mode .husband-only {
 }
 
 .picky-summary-pill.pill-disliked    { border-color: rgba(217, 119, 138, 0.45); }
+.picky-summary-pill.pill-sensitive   { border-color: rgba(224, 114, 72, 0.55); }
 .picky-summary-pill.pill-conditional { border-color: rgba(224, 165, 38, 0.55); }
+.picky-summary-pill.pill-neutral     { border-color: rgba(90, 168, 151, 0.55); }
+.picky-summary-pill.pill-loved       { border-color: rgba(235, 118, 138, 0.55); }
+.picky-summary-pill.pill-unknown     { border-color: rgba(154, 119, 181, 0.55); }
 .picky-summary-pill.pill-addicted    { border-color: rgba(232, 154, 135, 0.5); }
 .picky-summary-pill.pill-challenge   { border-color: rgba(212, 175, 55, 0.5); }
 .picky-summary-pill.pill-produce     { border-color: rgba(90, 168, 151, 0.5); }
@@ -1543,11 +1547,35 @@ body.husband-mode .husband-only {
 }
 
 .picky-disliked    { border-right-color: var(--accent-rose); }
+.picky-sensitive {
+  border-right-color: #E07248;
+  border-color: rgba(224, 114, 72, 0.48);
+  border-right-width: 4px;
+  background: linear-gradient(135deg, rgba(224, 114, 72, 0.14) 0%, var(--glass-bg-soft) 100%);
+}
+.picky-loved {
+  border-right-color: #EB768A;
+  border-color: rgba(235, 118, 138, 0.48);
+  border-right-width: 4px;
+  background: linear-gradient(135deg, rgba(235, 118, 138, 0.14) 0%, var(--accent-peach-soft) 50%, var(--glass-bg-soft) 100%);
+}
 .picky-conditional {
   border-right-color: #E0A526;
   border-color: rgba(224, 165, 38, 0.48);
   border-right-width: 4px;
   background: linear-gradient(135deg, rgba(224, 165, 38, 0.12) 0%, var(--glass-bg-soft) 100%);
+}
+.picky-neutral {
+  border-right-color: var(--accent-mint);
+  border-color: rgba(90, 168, 151, 0.46);
+  border-right-width: 4px;
+  background: linear-gradient(135deg, var(--accent-mint-soft) 0%, var(--glass-bg-soft) 100%);
+}
+.picky-unknown {
+  border-right-color: var(--accent-plum);
+  border-color: rgba(154, 119, 181, 0.46);
+  border-right-width: 4px;
+  background: linear-gradient(135deg, var(--accent-plum-soft) 0%, var(--accent-sky-soft) 45%, var(--glass-bg-soft) 100%);
 }
 .picky-addicted    { border-right-color: var(--accent-peach); }
 .picky-challenge   { border-right-color: var(--gold); }
@@ -1632,6 +1660,21 @@ body.husband-mode .husband-only {
 .picky-mini-btn.mini-mint {
   background: var(--accent-mint-soft);
   border-color: rgba(90, 168, 151, 0.48);
+}
+
+.picky-mini-btn.mini-plum {
+  background: var(--accent-plum-soft);
+  border-color: rgba(154, 119, 181, 0.5);
+}
+
+.picky-mini-btn.mini-coral {
+  background: rgba(235, 118, 138, 0.18);
+  border-color: rgba(235, 118, 138, 0.52);
+}
+
+.picky-mini-btn.mini-orange {
+  background: rgba(224, 114, 72, 0.18);
+  border-color: rgba(224, 114, 72, 0.52);
 }
 
 .picky-chip {

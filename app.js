@@ -5432,6 +5432,88 @@
         }
       });
     }
+
+    // ---- Supabase Daily Health Sync Button ----
+    if ($('#syncHealthSupabaseBtn')) {
+      $('#syncHealthSupabaseBtn').addEventListener('click', () => {
+        fetchHealthFromSupabase(true);
+      });
+    }
+  };
+
+  // =========================================================================
+  // Supabase Daily Health Sync (Steps, Sleep Hours & Water Intake)
+  // =========================================================================
+  const SUPABASE_HEALTH_URL = 'https://znpkpounwlsitjhrwfgm.supabase.co/rest/v1/daily_health';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_vmJdcvWGrl8hGdD-tkdRQA_vZHqIYCN';
+
+  const fetchHealthFromSupabase = async (manual = false) => {
+    const syncBtn = $('#syncHealthSupabaseBtn');
+    if (manual && syncBtn) {
+      syncBtn.disabled = true;
+      syncBtn.textContent = '⏳ جاري المزامنة...';
+    }
+    try {
+      const url = `${SUPABASE_HEALTH_URL}?date=eq.${encodeURIComponent(todayISO())}&select=steps,sleep_hours,water_ml`;
+      const res = await fetch(url, {
+        method: 'GET',
+        cache: 'no-store',
+        headers: {
+          apikey: SUPABASE_PUBLISHABLE_KEY,
+          Accept: 'application/json'
+        }
+      });
+
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+
+      const rows = await res.json();
+      if (Array.isArray(rows) && rows.length > 0) {
+        const row = rows[0] || {};
+        const steps = Number(row.steps);
+        const sleepHours = Number(row.sleep_hours);
+        const waterMl = Number(row.water_ml);
+        let updated = false;
+
+        if (!Number.isNaN(steps) && steps > 0) {
+          state.fitness.dailySteps = steps;
+          updated = true;
+        }
+        if (!Number.isNaN(sleepHours) && sleepHours > 0) {
+          state.fitness.sleepHours = sleepHours;
+          updated = true;
+        }
+        if (!Number.isNaN(waterMl) && waterMl > 0) {
+          state.kitchen.waterMl = waterMl;
+          updated = true;
+        }
+
+        if (updated) {
+          saveState();
+          renderAll();
+          if (manual) {
+            showToast(
+              `✅ تمت مزامنة صحتكِ — الخطوات: ${state.fitness.dailySteps} 👟 | النوم: ${state.fitness.sleepHours} س 🌙 | الماء: ${state.kitchen.waterMl} مل 💧`
+            );
+          }
+        } else if (manual) {
+          showToast('ℹ️ تم الاتصال بنجاح، لكن أرقام اليوم ما زالت صفراً في السحابة.');
+        }
+      } else if (manual) {
+        showToast('ℹ️ لا توجد بيانات مسجّلة لليوم في السحابة بعد.');
+      }
+    } catch (err) {
+      console.warn('Supabase health sync error:', err);
+      if (manual) {
+        showToast('⚠️ تعذّر الاتصال بسحابة الصحة حالياً — تأكدي من الاتصال بالإنترنت وحاولي مجدداً.');
+      }
+    } finally {
+      if (manual && syncBtn) {
+        syncBtn.disabled = false;
+        syncBtn.textContent = '🔄 مزامنة صحتي';
+      }
+    }
   };
 
   // =========================================================================
@@ -5464,4 +5546,5 @@
 
   bindEvents();
   renderAll();
+  fetchHealthFromSupabase(false);
 })();

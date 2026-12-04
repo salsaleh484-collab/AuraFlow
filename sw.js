@@ -1,4 +1,4 @@
-const CACHE_NAME = 'auraflow-cache-v8';
+const CACHE_NAME = 'auraflow-cache-v9';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -29,6 +29,7 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  if (event.request.url.includes('supabase.co')) return;
 
   event.respondWith(
     caches.match(event.request).then((cached) => {

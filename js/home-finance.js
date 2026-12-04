@@ -1,0 +1,756 @@
+/* ==========================================================================
+   AuraFlow — Home, Cat (Prep & Daily Care), Plants, Fish & Finance (js/home-finance.js)
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  const App = window.AuraApp;
+  const { $, , escapeHtml, todayISO, daysUntil, saveState, showToast, burstSparkles, openModal, closeModal, defaultState, addToGroceries } = App;
+  const renderAll = () => App.renderAll();
+  const renderHome = () => {
+    const catArrived = Boolean(App.state.catArrived);
+    if (!Array.isArray(App.state.catPrepChecklist)) {
+      App.state.catPrepChecklist = defaultState().catPrepChecklist;
+    }
+
+    if ($('#homeCatCardTitle')) {
+      $('#homeCatCardTitle').textContent = catArrived
+        ? 'القائمة اليومية الثابتة لقطتي والبيت 🐱'
+        : 'بانتظار استلام قطتي (وضع التجهيز) 🐱';
+    }
+    if ($('#homeCatCardSub')) {
+      $('#homeCatCardSub').textContent = catArrived
+        ? 'قطتي بعمر 6 شهور — عناية آمنة ومستمرة'
+        : 'جهّزي مستلزمات قطتكِ بهدوء قبل وصولها بالسلامة ✨';
+    }
+    if ($('#catModeWaitingBtn')) $('#catModeWaitingBtn').classList.toggle('active', !catArrived);
+    if ($('#catModeArrivedBtn')) $('#catModeArrivedBtn').classList.toggle('active', catArrived);
+    if ($('#homeCatPrepPanel')) $('#homeCatPrepPanel').classList.toggle('hidden', catArrived);
+    if ($('#homeCatDailyPanel')) $('#homeCatDailyPanel').classList.toggle('hidden', !catArrived);
+
+    if ($('#catExpectedDateInput')) {
+      $('#catExpectedDateInput').value = App.state.catExpectedDate || '';
+    }
+    if ($('#catCountdownBadge')) {
+      if (App.state.catExpectedDate) {
+        const remDays = daysUntil(App.state.catExpectedDate);
+        $('#catCountdownBadge').textContent =
+          remDays > 0
+            ? `باقي ${remDays} يوم على وصول قطتي 🐱`
+            : remDays === 0
+              ? '🎉 اليوم يوم وصول قطتي بالسلامة!'
+              : `مضى ${Math.abs(remDays)} يوم على الموعد — يمكنكِ تفعيل "وصلت بالسلامة" 🐱`;
+      } else {
+        $('#catCountdownBadge').textContent = 'حدّدي موعد الاستلام للعد التنازلي 🐱';
+      }
+    }
+
+    if ($('#catPrepChecklistEl')) {
+      $('#catPrepChecklistEl').innerHTML = App.state.catPrepChecklist.length
+        ? App.state.catPrepChecklist
+            .map(
+              (item) => `
+      <div class="check-item ${item.done ? 'checked' : ''}">
+        <div class="check-left" data-toggle-catprep="${item.id}">
+          <span class="custom-check">${item.done ? '✓' : ''}</span>
+          <span class="check-text">${escapeHtml(item.text)}</span>
+        </div>
+        <button type="button" class="btn btn-sm" data-del-catprep="${item.id}" title="حذف">✕</button>
+      </div>`
+            )
+            .join('')
+        : '<p class="text-muted">لا توجد عناصر تجهيز بعد — أضيفي ما تحتاجينه لاستقبال قطتكِ 🐱</p>';
+    }
+
+    $('#dailyCatHomeList').innerHTML = App.state.dailyCatHome
+      .map(
+        (item) => `
+      <div class="check-item ${item.done ? 'checked' : ''}">
+        <div class="check-left" data-toggle-cat="${item.id}">
+          <span class="custom-check">${item.done ? '✓' : ''}</span>
+          <span class="check-text">${escapeHtml(item.text)}</span>
+        </div>
+      </div>`
+      )
+      .join('');
+
+    $('#catInventoryList').innerHTML = App.state.catInventory
+      .map(
+        (inv) => `
+      <div class="check-item">
+        <div>
+          <strong>${escapeHtml(inv.name)}</strong>
+          <div class="text-muted">${inv.date} • ${escapeHtml(inv.note)}</div>
+        </div>
+        <button type="button" class="btn btn-sm" data-del-catinv="${inv.id}">✕</button>
+      </div>`
+      )
+      .join('');
+
+    const todayDayIdx = new Date().getDay(); // 0=Sun..3=Wed
+    $('#roomsScheduleGrid').innerHTML = App.state.roomsSchedule
+      .map(
+        (dayObj) => `
+      <div class="room-day-card ${dayObj.dayIndex === todayDayIdx ? 'today-highlight' : ''}">
+        <div class="flex-between">
+          <strong>${dayObj.day}</strong>
+          ${dayObj.dayIndex === todayDayIdx ? '<span class="badge">اليوم</span>' : ''}
+        </div>
+        <div class="check-list">
+          ${dayObj.tasks
+            .map(
+              (t) => `
+            <div class="check-item ${t.done ? 'checked' : ''}" style="padding:7px 9px;">
+              <div class="check-left" data-toggle-room="${dayObj.dayIndex}:${t.id}">
+                <span class="custom-check">${t.done ? '✓' : ''}</span>
+                <span class="check-text" style="font-size:0.84rem;">${escapeHtml(t.text)}</span>
+              </div>
+            </div>`
+            )
+            .join('')}
+        </div>
+      </div>`
+      )
+      .join('');
+
+    // Plants (Bamboo & Future Plants)
+    const nature = App.state.homeNature || { plants: [], fish: [] };
+    const plants = nature.plants || [];
+    if ($('#plantsCountBadge')) $('#plantsCountBadge').textContent = `${plants.length} نبتة`;
+    if ($('#plantsList')) {
+      $('#plantsList').innerHTML = plants.length
+        ? plants
+            .map(
+              (p) => `
+          <div class="nature-card">
+            <div class="flex-between">
+              <strong>🎍 ${escapeHtml(p.name)}</strong>
+              <button type="button" class="btn btn-sm" data-del-plant="${p.id}" title="حذف">✕</button>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-sky">💧 آخر تغيير ماء: ${p.lastWaterChange || 'لم يُسجّل بعد'}</span>
+              <span class="badge badge-mint">🌱 آخر تسميد: ${p.lastFertilized || 'لم يُسجّل بعد'}</span>
+            </div>
+            ${p.note ? `<p class="text-muted">📝 ${escapeHtml(p.note)}</p>` : ''}
+            <div class="flex-gap mt-8">
+              <button type="button" class="btn btn-sm btn-sky" data-water-plant="${p.id}">💧 تم تغيير الماء</button>
+              <button type="button" class="btn btn-sm btn-mint" data-fert-plant="${p.id}">🌱 تم التسميد</button>
+              <button type="button" class="btn btn-sm btn-gold" data-grocery-plant="${p.id}">🛒 أضف سماد للمقاضي</button>
+            </div>
+          </div>`
+            )
+            .join('')
+        : '<p class="text-muted">لا توجد نباتات مسجلة حالياً — أضيفي أول نبتة 🎍</p>';
+    }
+
+    // Fish & Aquariums (Future-Ready)
+    const fish = nature.fish || [];
+    if ($('#fishList')) {
+      $('#fishList').innerHTML = fish.length
+        ? fish
+            .map(
+              (f) => `
+          <div class="nature-card fish-card">
+            <div class="flex-between">
+              <strong>🐠 ${escapeHtml(f.name)}</strong>
+              <div class="flex-gap">
+                <button type="button" class="btn btn-sm ${f.fedToday ? 'btn-mint' : 'btn-gold'}" data-feed-fish="${f.id}">
+                  ${f.fedToday ? '✓ تم الإطعام اليوم' : '🍽️ تم الإطعام'}
+                </button>
+                <button type="button" class="btn btn-sm" data-del-fish="${f.id}" title="حذف">✕</button>
+              </div>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-sky">💧 تغيير جزء من الماء: ${f.lastWaterChange || 'لم يُسجّل'}</span>
+              <span class="badge badge-plum">🧽 تنظيف الفلتر: ${f.lastFilterClean || 'لم يُسجّل'}</span>
+            </div>
+            ${f.note ? `<p class="text-muted">📝 ${escapeHtml(f.note)}</p>` : ''}
+            <div class="flex-gap mt-8">
+              <button type="button" class="btn btn-sm btn-sky" data-water-fish="${f.id}">💧 تغيير ماء الحوض</button>
+              <button type="button" class="btn btn-sm btn-mint" data-filter-fish="${f.id}">🧽 تنظيف الفلتر</button>
+              <button type="button" class="btn btn-sm btn-gold" data-grocery-fish="${f.id}">🛒 أضف للمقاضي</button>
+            </div>
+          </div>`
+            )
+            .join('')
+        : '<div class="glass-card-inner text-muted" style="text-align:center; padding:18px;">🐠 ركن الأسماك جاهز للتفعيل مستقبلاً — اضغطي <strong>"+ إضافة سمكة / حوض 🐠"</strong> عند اقتنائها لتتبع الإطعام وتغيير الماء وتنظيف الفلتر.</div>';
+    }
+  };
+
+  const getSpendBracketClass = (val) => {
+    if (val === undefined || val === null || val === '') return '';
+    const n = Number(val);
+    if (n === 0) return 'spend-0';
+    if (n <= 10) return 'spend-1';
+    if (n <= 50) return 'spend-2';
+    if (n <= 100) return 'spend-3';
+    if (n <= 150) return 'spend-4';
+    if (n <= 200) return 'spend-5';
+    if (n <= 250) return 'spend-6';
+    return 'spend-7';
+  };
+
+  const renderFinance = () => {
+    const f = App.state.finance;
+    $('#pctEssentials').value = f.pctEssentials;
+    $('#pctSavings').value = f.pctSavings;
+    $('#pctTreat').value = f.pctTreat;
+    $('#savingsGoalInput').value = f.savingsGoal;
+
+    $('#essentialsBalanceText').textContent = f.essentialsBalance.toLocaleString('ar-SA');
+    $('#savingsBalanceText').textContent = `${f.savingsBalance.toLocaleString('ar-SA')} ر.س`;
+    $('#treatBalanceText').textContent = f.treatBalance.toLocaleString('ar-SA');
+
+    const jarPct = Math.min(100, Math.max(5, Math.round((f.savingsBalance / Math.max(1, f.savingsGoal)) * 100)));
+    $('#savingsJarFill').style.height = `${jarPct}%`;
+
+    // Wallet 2
+    $('#homeWalletBalance').textContent = `${f.homeWalletBalance.toLocaleString('ar-SA')} ر.س`;
+    $('#homeWalletLog').innerHTML = f.homeWalletLog
+      .slice()
+      .reverse()
+      .slice(0, 8)
+      .map(
+        (item) => `
+      <div class="check-item">
+        <span>${item.type === 'add' ? '➕' : item.type === 'gift' ? '🎁' : '➖'} ${escapeHtml(item.note)}</span>
+        <strong class="${item.type === 'deduct' ? '' : 'text-gold'}">${item.amount} ر.س</strong>
+      </div>`
+      )
+      .join('');
+
+    // Spending Calendar (current month)
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth();
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const dayNames = ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
+
+    let html = dayNames.map((d) => `<div class="cal-day-head">${d}</div>`).join('');
+    for (let i = 0; i < firstDay; i++) html += '<div></div>';
+
+    let noSpendCount = 0;
+    for (let d = 1; d <= daysInMonth; d++) {
+      const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const val = f.spendingByDay[iso];
+      if (val === 0) noSpendCount++;
+      const cls = getSpendBracketClass(val);
+      const isToday = iso === todayISO();
+      html += `
+        <button type="button" class="cal-cell ${cls} ${isToday ? 'today' : ''}" data-spend-day="${iso}">
+          <span>${d}</span>
+          ${val !== undefined ? `<span class="cal-sub">${val}</span>` : ''}
+        </button>`;
+    }
+    $('#spendingCalendarGrid').innerHTML = html;
+    $('#noSpendCounter').textContent = `🌿 أيام عدم الصرف: ${noSpendCount}`;
+
+    // 72-Hour Impulse Box
+    $('#impulseList').innerHTML = f.impulseBox.length
+      ? f.impulseBox
+          .map((item) => {
+            const elapsedH = (Date.now() - item.addedAt) / (1000 * 3600);
+            const remainH = Math.max(0, Math.ceil(72 - elapsedH));
+            return `
+      <div class="check-item">
+        <div>
+          <strong>${escapeHtml(item.name)} (${item.price} ر.س)</strong>
+          <div class="text-muted">${remainH > 0 ? `⏳ متبقي ${remainH} ساعة للتفكير` : '✅ انتهت الـ 72 ساعة! هل ما زلتِ تريدينه؟'}</div>
+        </div>
+        <button type="button" class="btn btn-sm" data-del-impulse="${item.id}">حذف</button>
+      </div>`;
+          })
+          .join('')
+      : '<p class="text-muted">صندوق الـ 72 ساعة فارغ — تحكّم رائع بالمشتريات! ✨</p>';
+
+    // Reverse Tamara (4-Month Pre-Saving)
+    const tamaraBox = $('#reverseTamaraList');
+    if (tamaraBox) {
+      const list = f.reverseTamara || [];
+      tamaraBox.innerHTML = list.length
+        ? list
+            .map((item) => {
+              const paidArr = Array.isArray(item.paidMonths) ? item.paidMonths : [false, false, false, false];
+              const paidCount = paidArr.filter(Boolean).length;
+              const pct = Math.round((paidCount / 4) * 100);
+              const perMonth = +(item.totalPrice / 4).toFixed(2);
+              const savedAmt = +(perMonth * paidCount).toFixed(2);
+              const isReady = paidCount === 4;
+              return `
+          <div class="tamara-card span-6 ${isReady ? 'completed' : ''}">
+            <div class="flex-between">
+              <div>
+                <strong style="font-size:1rem;">💳 ${escapeHtml(item.name)}</strong>
+                <div class="text-muted">الإجمالي: ${Number(item.totalPrice).toLocaleString('ar-SA')} ر.س • الدفعة الشهرية: <strong class="text-gold">${perMonth.toLocaleString('ar-SA')} ر.س</strong></div>
+              </div>
+              <button type="button" class="btn btn-sm" data-del-tamara="${item.id}" title="حذف">✕</button>
+            </div>
+            <div>
+              <div class="flex-between mb-8">
+                <span class="text-muted">تم ادخار ${savedAmt.toLocaleString('ar-SA')} ر.س (${paidCount}/4 دفعات)</span>
+                <strong class="text-gold">${pct}%</strong>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            </div>
+            <div class="tamara-months-grid">
+              ${[0, 1, 2, 3]
+                .map(
+                  (mIdx) => `
+                <button type="button" class="tamara-month-btn ${paidArr[mIdx] ? 'paid' : ''}" data-toggle-tamara="${item.id}:${mIdx}">
+                  <span>${paidArr[mIdx] ? '✓' : '○'} الشهر ${mIdx + 1}</span>
+                  <span class="text-muted">${perMonth.toLocaleString('ar-SA')} ر.س</span>
+                </button>`
+                )
+                .join('')}
+            </div>
+            ${
+              isReady
+                ? '<div class="tamara-ready-badge">جاهز للشراء كاش بدون ديون 🎉</div>'
+                : ''
+            }
+          </div>`;
+            })
+            .join('')
+        : '<p class="text-muted span-12">أضيفي أي غرض ترغبين بشرائه ليقسّمه التطبيق على 4 دفعات ادخار شهرية مسبقة بدون ديون 💳✨</p>';
+    }
+  };
+
+
+  const bindHomeFinanceEvents = () => {
+    // Home: Cat Inventory
+    $('#addCatInvBtn').addEventListener('click', () => {
+      const name = $('#catInvName').value.trim();
+      const date = $('#catInvDate').value || todayISO();
+      const note = $('#catInvNote').value.trim() || 'متابعة 6 شهور';
+      if (!name) return;
+      App.state.catInventory.unshift({ id: Date.now(), name, date, note });
+      $('#catInvName').value = '';
+      $('#catInvNote').value = '';
+      saveState();
+      renderHome();
+      showToast('🐱 تم تحديث مخزون قطتكِ الصغيرة!');
+    });
+
+    // Finance: Wallet 1 Splitter
+    $('#splitIncomeBtn').addEventListener('click', (e) => {
+      const amount = Number($('#incomeAmountInput').value);
+      if (!amount || amount <= 0) return showToast('أدخلي مبلغاً صحيحاً بالريال');
+      const pE = Number($('#pctEssentials').value) || 0;
+      const pS = Number($('#pctSavings').value) || 0;
+      const pT = Number($('#pctTreat').value) || 0;
+      if (pE + pS + pT !== 100) return showToast('يجب أن يكون مجموع النسب 100%');
+
+      App.state.finance.pctEssentials = pE;
+      App.state.finance.pctSavings = pS;
+      App.state.finance.pctTreat = pT;
+      App.state.finance.essentialsBalance += Math.round((amount * pE) / 100);
+      App.state.finance.savingsBalance += Math.round((amount * pS) / 100);
+      App.state.finance.treatBalance += Math.round((amount * pT) / 100);
+      $('#incomeAmountInput').value = '';
+      saveState();
+      burstSparkles(e.clientX, e.clientY);
+      renderAll();
+      showToast(`💰 تم تقسيم ${amount} ر.س على صناديقك الثلاثة!`);
+    });
+
+    $('#savingsGoalInput').addEventListener('change', (e) => {
+      App.state.finance.savingsGoal = Math.max(100, Number(e.target.value) || 5000);
+      saveState();
+      renderFinance();
+    });
+
+    // Finance: Wallet 2 (Home & Gift)
+    const handleHomeWallet = (type) => {
+      const amount = Number($('#homeWalletInput').value);
+      if (!amount || amount <= 0) return showToast('أدخلي المبلغ أولاً');
+      const note = $('#homeWalletNote').value.trim() || (type === 'add' ? 'مصروف بيت' : type === 'gift' ? 'هدية شخصية' : 'مشتريات بيت');
+      if (type === 'add') {
+        App.state.finance.homeWalletBalance += amount;
+      } else if (type === 'deduct') {
+        App.state.finance.homeWalletBalance = Math.max(0, App.state.finance.homeWalletBalance - amount);
+      } else if (type === 'gift') {
+        App.state.finance.treatBalance += amount;
+      }
+      App.state.finance.homeWalletLog.push({ id: Date.now(), type, amount, note, date: todayISO() });
+      $('#homeWalletInput').value = '';
+      $('#homeWalletNote').value = '';
+      saveState();
+      renderAll();
+      showToast(type === 'gift' ? `🎁 تم تحويل ${amount} ر.س مباشرة لصندوق الدلع!` : '✅ تم تحديث محفظة مصروف البيت');
+    };
+    $('#addHomeFundBtn').addEventListener('click', () => handleHomeWallet('add'));
+    $('#deductHomeFundBtn').addEventListener('click', () => handleHomeWallet('deduct'));
+    $('#giftToTreatBtn').addEventListener('click', () => handleHomeWallet('gift'));
+
+    // Finance: 72-Hour Impulse Box
+    $('#addImpulseBtn').addEventListener('click', () => {
+      const name = $('#impulseItemInput').value.trim();
+      const price = Number($('#impulsePriceInput').value) || 0;
+      if (!name) return;
+      App.state.finance.impulseBox.unshift({ id: Date.now(), name, price, addedAt: Date.now() });
+      $('#impulseItemInput').value = '';
+      $('#impulsePriceInput').value = '';
+      saveState();
+      renderFinance();
+      showToast('⏳ أُضيف لصندوق الـ 72 ساعة — قرار حكيم!');
+    });
+
+    // Finance: Reverse Tamara (4-Month Pre-Saving)
+    if ($('#tamaraTotalPriceInput')) {
+      $('#tamaraTotalPriceInput').addEventListener('input', (e) => {
+        const total = Math.max(0, Number(e.target.value) || 0);
+        const monthly = +(total / 4).toFixed(2);
+        if ($('#tamaraMonthlyPreview')) {
+          $('#tamaraMonthlyPreview').textContent = `قيمة الدفعة الشهرية: ${monthly.toLocaleString('ar-SA')} ر.س × 4`;
+        }
+      });
+    }
+    if ($('#addTamaraGoalBtn')) {
+      $('#addTamaraGoalBtn').addEventListener('click', (e) => {
+        const name = $('#tamaraItemNameInput').value.trim();
+        const totalPrice = Number($('#tamaraTotalPriceInput').value);
+        if (!name || !totalPrice || totalPrice <= 0) {
+          return showToast('أدخلي اسم الغرض وسعره الإجمالي بالريال السعودي 💳');
+        }
+        App.state.finance.reverseTamara = App.state.finance.reverseTamara || [];
+        App.state.finance.reverseTamara.unshift({
+          id: Date.now(),
+          name,
+          totalPrice,
+          paidMonths: [false, false, false, false]
+        });
+        $('#tamaraItemNameInput').value = '';
+        $('#tamaraTotalPriceInput').value = '';
+        if ($('#tamaraMonthlyPreview')) $('#tamaraMonthlyPreview').textContent = 'قيمة الدفعة الشهرية: 0 ر.س × 4';
+        saveState();
+        burstSparkles(e.clientX, e.clientY);
+        renderFinance();
+        showToast(`💳✨ تمت إضافة "${name}" لخطة تمارا المعكوسة (4 دفعات ادخار)!`);
+      });
+    }
+
+    // Spending Day Modal Save
+    let editingSpendDay = null;
+    $('#saveSpendDayBtn').addEventListener('click', () => {
+      if (!editingSpendDay) return;
+      const val = $('#spendDayAmountInput').value;
+      if (val === '') delete App.state.finance.spendingByDay[editingSpendDay];
+      else App.state.finance.spendingByDay[editingSpendDay] = Math.max(0, Number(val));
+      saveState();
+      closeModal('spendModal');
+      renderAll();
+    });
+
+    // Home Nature: Plants (Bamboo) & Fish
+    if ($('#addPlantBtn')) {
+      $('#addPlantBtn').addEventListener('click', (e) => {
+        const name = $('#newPlantNameInput').value.trim();
+        if (!name) return showToast('أدخلي اسم النبتة أولاً 🎍');
+        App.state.homeNature = App.state.homeNature || { plants: [], fish: [] };
+        App.state.homeNature.plants.push({
+          id: 'pl-' + Date.now(),
+          name,
+          lastWaterChange: '',
+          lastFertilized: '',
+          note: $('#newPlantNoteInput').value.trim()
+        });
+        $('#newPlantNameInput').value = '';
+        $('#newPlantNoteInput').value = '';
+        saveState();
+        burstSparkles(e.clientX, e.clientY);
+        renderHome();
+        showToast(`🎍 تمت إضافة "${name}" لركن نباتاتكِ!`);
+      });
+    }
+    if ($('#toggleAddFishFormBtn')) {
+      $('#toggleAddFishFormBtn').addEventListener('click', () => {
+        if ($('#addFishFormWrap')) $('#addFishFormWrap').classList.toggle('hidden');
+      });
+    }
+    if ($('#addFishBtn')) {
+      $('#addFishBtn').addEventListener('click', (e) => {
+        const name = $('#newFishNameInput').value.trim();
+        if (!name) return showToast('أدخلي اسم السمكة أو الحوض أولاً 🐠');
+        App.state.homeNature = App.state.homeNature || { plants: [], fish: [] };
+        App.state.homeNature.fish.push({
+          id: 'fs-' + Date.now(),
+          name,
+          fedToday: false,
+          lastWaterChange: '',
+          lastFilterClean: '',
+          note: $('#newFishNoteInput').value.trim()
+        });
+        $('#newFishNameInput').value = '';
+        $('#newFishNoteInput').value = '';
+        if ($('#addFishFormWrap')) $('#addFishFormWrap').classList.add('hidden');
+        saveState();
+        burstSparkles(e.clientX, e.clientY);
+        renderHome();
+        showToast(`🐠 تمت إضافة "${name}" لركن أسماككِ!`);
+      });
+    }
+
+    // ---- Cat Pre-Arrival Prep Mode Events (Home & Overview) ----
+    const setCatArrivedMode = (arrived, ev) => {
+      App.state.catArrived = Boolean(arrived);
+      App.state.catPrepMode = !App.state.catArrived;
+      saveState();
+      renderHome();
+      App.renderOverview();
+      if (arrived && ev && ev.clientX) burstSparkles(ev.clientX, ev.clientY);
+      showToast(
+        arrived
+          ? '🎉 مبروك! تم تفعيل وضع العناية اليومية بقطتكِ الصغيرة 🐱✨'
+          : '🛍️ تم تفعيل وضع التجهيز قبل الاستلام لقطتكِ 🐱'
+      );
+    };
+
+    if ($('#catModeWaitingBtn')) {
+      $('#catModeWaitingBtn').addEventListener('click', (e) => setCatArrivedMode(false, e));
+    }
+    if ($('#catModeArrivedBtn')) {
+      $('#catModeArrivedBtn').addEventListener('click', (e) => setCatArrivedMode(true, e));
+    }
+    if ($('#overviewToggleCatModeBtn')) {
+      $('#overviewToggleCatModeBtn').addEventListener('click', (e) => setCatArrivedMode(!App.state.catArrived, e));
+    }
+    if ($('#catExpectedDateInput')) {
+      $('#catExpectedDateInput').addEventListener('change', (e) => {
+        App.state.catExpectedDate = e.target.value || '';
+        saveState();
+        renderHome();
+        App.renderOverview();
+        if (App.state.catExpectedDate) {
+          showToast('📅 تم حفظ موعد استلام قطتكِ المتوقع وتحديث العدّ التنازلي 🐱');
+        }
+      });
+    }
+    if ($('#addCatPrepBtn')) {
+      $('#addCatPrepBtn').addEventListener('click', () => {
+        const txt = ($('#newCatPrepInput') && $('#newCatPrepInput').value.trim()) || '';
+        if (!txt) return;
+        if (!Array.isArray(App.state.catPrepChecklist)) App.state.catPrepChecklist = [];
+        App.state.catPrepChecklist.push({ id: 'cp-' + Date.now(), text: txt, done: false });
+        if ($('#newCatPrepInput')) $('#newCatPrepInput').value = '';
+        saveState();
+        renderHome();
+        App.renderOverview();
+        showToast(`🐱 تمت إضافة "${txt}" إلى قائمة تجهيز القطة`);
+      });
+    }
+
+    // Delegated toggle & delete for Cat Prep Checklist (works in both Overview & Home)
+    document.addEventListener('click', (e) => {
+      const togglePrep = e.target.closest('[data-toggle-catprep]');
+      if (togglePrep) {
+        if (!Array.isArray(App.state.catPrepChecklist)) return;
+        const item = App.state.catPrepChecklist.find((x) => x.id === togglePrep.dataset.toggleCatprep);
+        if (!item) return;
+        item.done = !item.done;
+        if (item.done) burstSparkles(e.clientX, e.clientY);
+        saveState();
+        renderHome();
+        App.renderOverview();
+        return;
+      }
+      const delPrep = e.target.closest('[data-del-catprep]');
+      if (delPrep) {
+        if (!Array.isArray(App.state.catPrepChecklist)) return;
+        const removed = App.state.catPrepChecklist.find((x) => x.id === delPrep.dataset.delCatprep);
+        if (!removed) return;
+        const idx = App.state.catPrepChecklist.indexOf(removed);
+        App.state.catPrepChecklist = App.state.catPrepChecklist.filter((x) => x.id !== delPrep.dataset.delCatprep);
+        saveState();
+        renderHome();
+        App.renderOverview();
+        showToast(`🗑️ تم حذف "${removed.text}"`, {
+          onUndo: () => {
+            App.state.catPrepChecklist.splice(idx, 0, removed);
+            saveState();
+            renderHome();
+            App.renderOverview();
+            showToast('↩️ تمت استعادة عنصر تجهيز القطة ✨');
+          }
+        });
+      }
+    });
+
+
+    // Delegated Clicks for Home, Cat, Rooms, Plants, Fish & Finance
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-toggle-cat], [data-toggle-room], [data-del-catinv], [data-spend-day], [data-del-impulse], [data-toggle-tamara], [data-del-tamara], [data-water-plant], [data-fert-plant], [data-grocery-plant], [data-del-plant], [data-feed-fish], [data-water-fish], [data-filter-fish], [data-grocery-fish], [data-del-fish]');
+      if (!t) return;
+
+      if (t.dataset.toggleCat) {
+        const item = App.state.dailyCatHome.find((x) => x.id === t.dataset.toggleCat);
+        if (item) {
+          item.done = !item.done;
+          if (item.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          if (App.renderOverview) App.renderOverview();
+          renderHome();
+        }
+      } else if (t.dataset.toggleRoom) {
+        const [dIdx, rId] = t.dataset.toggleRoom.split(':');
+        const dayObj = App.state.roomsSchedule.find((d) => String(d.dayIndex) === dIdx);
+        const task = dayObj && dayObj.tasks.find((x) => x.id === rId);
+        if (task) {
+          task.done = !task.done;
+          if (task.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHome();
+        }
+      } else if (t.dataset.delCatinv) {
+        const removed = App.state.catInventory.find((i) => String(i.id) === t.dataset.delCatinv);
+        if (!removed) return;
+        const idx = App.state.catInventory.indexOf(removed);
+        App.state.catInventory = App.state.catInventory.filter((i) => String(i.id) !== t.dataset.delCatinv);
+        saveState();
+        renderHome();
+        showToast(\🗑️ تم حذف "\"\, {
+          onUndo: () => {
+            App.state.catInventory.splice(idx, 0, removed);
+            saveState();
+            renderHome();
+          }
+        });
+      } else if (t.dataset.spendDay) {
+        editingSpendDay = t.dataset.spendDay;
+        #spendModalTitle.textContent = \تسجيل صرف يوم \\;
+        const existing = App.state.finance.spendingByDay[editingSpendDay];
+        #spendDayAmountInput.value = existing !== undefined ? existing : '';
+        openModal('spendModal');
+      } else if (t.dataset.delImpulse) {
+        const removed = App.state.finance.impulseBox.find((i) => String(i.id) === t.dataset.delImpulse);
+        if (!removed) return;
+        const idx = App.state.finance.impulseBox.indexOf(removed);
+        App.state.finance.impulseBox = App.state.finance.impulseBox.filter((i) => String(i.id) !== t.dataset.delImpulse);
+        saveState();
+        renderFinance();
+        showToast(\🗑️ تم حذف "\"\, {
+          onUndo: () => {
+            App.state.finance.impulseBox.splice(idx, 0, removed);
+            saveState();
+            renderFinance();
+          }
+        });
+      } else if (t.dataset.toggleTamara) {
+        const [itemId, mIdxStr] = t.dataset.toggleTamara.split(':');
+        const mIdx = Number(mIdxStr);
+        const item = (App.state.finance.reverseTamara || []).find((x) => String(x.id) === itemId);
+        if (item && Array.isArray(item.paidMonths)) {
+          item.paidMonths[mIdx] = !item.paidMonths[mIdx];
+          const allPaid = item.paidMonths.every(Boolean);
+          if (item.paidMonths[mIdx]) burstSparkles(e.clientX, e.clientY);
+          if (allPaid) showToast(\🎉 مبروك! "\" جاهز للشراء كاش بدون ديون!\);
+          saveState();
+          renderFinance();
+        }
+      } else if (t.dataset.delTamara) {
+        const list = App.state.finance.reverseTamara || [];
+        const removed = list.find((x) => String(x.id) === t.dataset.delTamara);
+        if (!removed) return;
+        const idx = list.indexOf(removed);
+        App.state.finance.reverseTamara = list.filter((x) => String(x.id) !== t.dataset.delTamara);
+        saveState();
+        renderFinance();
+        showToast(\🗑️ تم حذف "\"\, {
+          onUndo: () => {
+            App.state.finance.reverseTamara.splice(idx, 0, removed);
+            saveState();
+            renderFinance();
+          }
+        });
+      } else if (t.dataset.waterPlant) {
+        const p = (App.state.homeNature.plants || []).find((x) => String(x.id) === t.dataset.waterPlant);
+        if (p) {
+          p.lastWaterChange = todayISO();
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHome();
+          showToast(\💧 تم تسجيل تغيير ماء "\" اليوم!\);
+        }
+      } else if (t.dataset.fertPlant) {
+        const p = (App.state.homeNature.plants || []).find((x) => String(x.id) === t.dataset.fertPlant);
+        if (p) {
+          p.lastFertilized = todayISO();
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHome();
+          showToast(\🌱 تم تسجيل تسميد "\" اليوم!\);
+        }
+      } else if (t.dataset.groceryPlant) {
+        const p = (App.state.homeNature.plants || []).find((x) => String(x.id) === t.dataset.groceryPlant);
+        if (p) addToGroceries(\سماد / مستلزمات \\, 'mine');
+      } else if (t.dataset.delPlant) {
+        const list = App.state.homeNature.plants || [];
+        const removed = list.find((x) => String(x.id) === t.dataset.delPlant);
+        if (!removed) return;
+        const idx = list.indexOf(removed);
+        App.state.homeNature.plants = list.filter((x) => String(x.id) !== t.dataset.delPlant);
+        saveState();
+        renderHome();
+        showToast(\🗑️ تم حذف النبتة "\"\, {
+          onUndo: () => {
+            App.state.homeNature.plants.splice(idx, 0, removed);
+            saveState();
+            renderHome();
+          }
+        });
+      } else if (t.dataset.feedFish) {
+        const f = (App.state.homeNature.fish || []).find((x) => String(x.id) === t.dataset.feedFish);
+        if (f) {
+          f.fedToday = !f.fedToday;
+          if (f.fedToday) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHome();
+        }
+      } else if (t.dataset.waterFish) {
+        const f = (App.state.homeNature.fish || []).find((x) => String(x.id) === t.dataset.waterFish);
+        if (f) {
+          f.lastWaterChange = todayISO();
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHome();
+          showToast(\💧 تم تسجيل تغيير جزء من ماء حوض "\"!\);
+        }
+      } else if (t.dataset.filterFish) {
+        const f = (App.state.homeNature.fish || []).find((x) => String(x.id) === t.dataset.filterFish);
+        if (f) {
+          f.lastFilterClean = todayISO();
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHome();
+          showToast(\🧽 تم تسجيل تنظيف فلتر "\"!\);
+        }
+      } else if (t.dataset.groceryFish) {
+        const f = (App.state.homeNature.fish || []).find((x) => String(x.id) === t.dataset.groceryFish);
+        if (f) addToGroceries(\أكل ومستلزمات \\, 'mine');
+      } else if (t.dataset.delFish) {
+        const list = App.state.homeNature.fish || [];
+        const removed = list.find((x) => String(x.id) === t.dataset.delFish);
+        if (!removed) return;
+        const idx = list.indexOf(removed);
+        App.state.homeNature.fish = list.filter((x) => String(x.id) !== t.dataset.delFish);
+        saveState();
+        renderHome();
+        showToast(\🗑️ تم حذف "\"\, {
+          onUndo: () => {
+            App.state.homeNature.fish.splice(idx, 0, removed);
+            saveState();
+            renderHome();
+          }
+        });
+      }
+    });
+  };
+
+  App.renderHome = renderHome;
+  App.renderFinance = renderFinance;
+
+  App.registerRenderer(renderHome);
+  App.registerRenderer(renderFinance);
+  App.registerBinder(bindHomeFinanceEvents);
+})();

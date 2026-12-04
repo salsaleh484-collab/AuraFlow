@@ -1,0 +1,1801 @@
+/* ==========================================================================
+   AuraFlow — Health, Skincare, Fitness, Biometrics, Supabase, Wardrobe & Vault
+   (js/health-lifestyle.js)
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  const App = window.AuraApp;
+  const { $, , escapeHtml, todayISO, daysUntil, saveState, showToast, burstSparkles, openModal, closeModal, defaultState, addToGroceries } = App;
+  const renderAll = () => App.renderAll();
+  const renderHealth = () => {
+    const h = App.state.health;
+    $('#lastPeriodDate').value = h.lastPeriodDate || '';
+    $('#cycleLengthInput').value = h.cycleLength || 28;
+
+    const hasPeriod = Boolean(h.lastPeriodDate);
+    const start = hasPeriod ? new Date(h.lastPeriodDate + 'T00:00:00') : null;
+    const ovulDayOffset = Math.max(10, (h.cycleLength || 28) - 14);
+    const fmtDate = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+
+    if (hasPeriod && start && !isNaN(start.getTime())) {
+      const ovulDate = new Date(start);
+      ovulDate.setDate(start.getDate() + ovulDayOffset);
+      const nextPeriod = new Date(start);
+      nextPeriod.setDate(start.getDate() + (h.cycleLength || 28));
+      $('#fertilitySummaryBox').innerHTML = `
+        <span>🌸 التبويض المتوقع: <strong class="text-gold">${fmtDate(ovulDate)}</strong></span>
+        <span>📅 الدورة القادمة: <strong>${fmtDate(nextPeriod)}</strong></span>
+      `;
+    } else {
+      $('#fertilitySummaryBox').innerHTML = '<span>حدّدي تاريخ آخر دورة لحساب أيام التبويض والخصوبة 🌸</span>';
+    }
+
+    // Cycle calendar for current month
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth();
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const dayNames = ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
+
+    let html = dayNames.map((d) => `<div class="cal-day-head">${d}</div>`).join('');
+    for (let i = 0; i < firstDay; i++) html += '<div></div>';
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      let cls = '';
+      if (hasPeriod && start && !isNaN(start.getTime())) {
+        const cellDate = new Date(iso + 'T00:00:00');
+        const diff = Math.round((cellDate - start) / (1000 * 3600 * 24));
+        const len = h.cycleLength || 28;
+        const cycleDay = ((diff % len) + len) % len;
+        if (cycleDay >= 0 && cycleDay <= 4) cls = 'cycle-period';
+        else if (cycleDay === ovulDayOffset) cls = 'cycle-ovulation';
+        else if (cycleDay >= ovulDayOffset - 4 && cycleDay <= ovulDayOffset + 1) cls = 'cycle-fertile';
+      }
+
+      const mood = (h.moodsByDay && h.moodsByDay[iso]) || '';
+      html += `
+        <button type="button" class="cal-cell ${cls} ${iso === todayISO() ? 'today' : ''}" data-mood-day="${iso}">
+          <span>${d}</span>
+          ${mood ? `<span class="cal-sub">${mood}</span>` : ''}
+        </button>`;
+    }
+    $('#cycleCalendarGrid').innerHTML = html;
+
+    // Supplements
+    $('#supplementsList').innerHTML = h.supplements
+      .map(
+        (s) => `
+      <div class="check-item ${s.done ? 'checked' : ''}">
+        <div>
+          <strong>${escapeHtml(s.name)}</strong>
+          <div class="text-muted">⏰ ${escapeHtml(s.timing)}</div>
+        </div>
+        <div class="flex-gap">
+          <button type="button" class="btn btn-sm ${s.done ? 'btn-mint' : 'btn-gold'}" data-toggle-supp="${s.id}">
+            ${s.done ? '✓ تم الاستخدام' : 'تم الاستخدام'}
+          </button>
+          <button type="button" class="btn btn-sm" data-del-supp="${s.id}">✕</button>
+        </div>
+      </div>`
+      )
+      .join('');
+
+    // Periodic Renewals
+    $('#renewalsList').innerHTML = h.renewals
+      .map((r) => {
+        const last = new Date(r.lastRenewed + 'T00:00:00');
+        const next = new Date(last);
+        next.setDate(last.getDate() + Number(r.cycleDays));
+        const rem = daysUntil(`${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, '0')}-${String(next.getDate()).padStart(2, '0')}`);
+        return `
+      <div class="glass-card-inner span-4">
+        <div class="flex-between mb-8">
+          <strong>${escapeHtml(r.name)}</strong>
+          <span class="badge ${rem <= 5 ? 'badge-peach' : 'badge-mint'}">${rem > 0 ? `متبقي ${rem} يوم` : 'حان وقت التجديد!'}</span>
+        </div>
+        <div class="text-muted mb-8">كل ${r.cycleDays} يوم • آخر تجديد: ${r.lastRenewed}</div>
+        <button type="button" class="btn btn-sm btn-gold" data-renew-item="${r.id}">🔄 تم التجديد</button>
+      </div>`;
+      })
+      .join('');
+
+    renderSkincareProtocol();
+  };
+
+  // =========================================================================
+  // Therapeutic Skincare & Body Renewal Protocol (Conflict Check + Weekly Tracker)
+  // =========================================================================
+  const SKINCARE_TIMING_META = {
+    morning: { label: '☀️ صباحي', isMorning: true, isEvening: false, weeklyTarget: 7 },
+    evening: { label: '🌙 مسائي', isMorning: false, isEvening: true, weeklyTarget: 7 },
+    both: { label: '☀️🌙 صباحي ومسائي', isMorning: true, isEvening: true, weeklyTarget: 7 },
+    twice_weekly: { label: '📅 مرتين أسبوعياً (مسائي)', isMorning: false, isEvening: true, weeklyTarget: 2 },
+    thrice_weekly: { label: '📅 3 مرات أسبوعياً (مسائي)', isMorning: false, isEvening: true, weeklyTarget: 3 },
+    weekly: { label: '📅 مرة أسبوعياً', isMorning: false, isEvening: true, weeklyTarget: 1 }
+  };
+
+  const SKINCARE_INGREDIENT_LABELS = {
+    gentle: '🌿 مرطب / مهدئ',
+    retinol: '🌙 ريتينول / ريتينويد',
+    vitc: '🍊 فيتامين C',
+    acids: '🧪 أحماض تقشير (AHA/BHA)',
+    benzoyl: '🛡️ بنزويل بيروكسايد',
+    niacinamide: '💎 نياسيناميد / تفتيح لطيف',
+    exfoliant: '✨ مقشر / سنفرة'
+  };
+
+  const ensureSkincareProtocol = () => {
+    if (!App.state.health) App.state.health = defaultState().health;
+    if (!App.state.health.skincareProtocol || typeof App.state.health.skincareProtocol !== 'object') {
+      App.state.health.skincareProtocol = defaultState().health.skincareProtocol;
+    }
+    const sp = App.state.health.skincareProtocol;
+    if (!Array.isArray(sp.plans) || !sp.plans.length) {
+      sp.plans = defaultState().health.skincareProtocol.plans;
+    }
+    if (!Array.isArray(sp.products)) sp.products = [];
+    if (!sp.activePlanFilter) sp.activePlanFilter = 'all';
+    return sp;
+  };
+
+  const getCurrentWeekDates = () => {
+    const now = new Date();
+    now.setHours(0, 0, 0, 0);
+    const sunday = new Date(now);
+    sunday.setDate(now.getDate() - now.getDay());
+    const labels = ['أحد', 'إثن', 'ثلا', 'أرب', 'خمي', 'جمع', 'سبت'];
+    const dates = [];
+    for (let i = 0; i < 7; i++) {
+      const dt = new Date(sunday);
+      dt.setDate(sunday.getDate() + i);
+      const iso = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+      dates.push({ iso, label: labels[i] });
+    }
+    return dates;
+  };
+
+  const detectSkincareIngredient = (prod) => {
+    if (prod.ingredient && prod.ingredient !== 'gentle') return prod.ingredient;
+    const n = String(prod.name || '').toLowerCase();
+    if (/ريتينول|ريتينويد|تريتينوين|ديفرين|أكرتين|ادابالين|retinol|retinoid|tretinoin|adapalene|differin/.test(n)) return 'retinol';
+    if (/فيتامين\s*c|فيتامين\s*سي|vitamin\s*c|ascorbic/.test(n)) return 'vitc';
+    if (/جليكوليك|ساليسيليك|لاكتيك|أحماض|احماض|aha|bha|pha|glycolic|salicylic|azelaic/.test(n)) return 'acids';
+    if (/بنزويل|benzoyl/.test(n)) return 'benzoyl';
+    if (/مقشر|سنفرة|سكراب|scrub|exfoliat/.test(n)) return 'exfoliant';
+    if (/نياسيناميد|أربوتين|اربوتين|niacinamide|arbutin/.test(n)) return 'niacinamide';
+    return prod.ingredient || 'gentle';
+  };
+
+  const analyzeSkincareConflicts = (products) => {
+    const warnings = [];
+    const conflictIds = new Set();
+    const enriched = products.map((p) => ({
+      ...p,
+      detectedIng: detectSkincareIngredient(p),
+      meta: SKINCARE_TIMING_META[p.timing] || SKINCARE_TIMING_META.evening
+    }));
+
+    const sharesWindow = (a, b) => (a.meta.isMorning && b.meta.isMorning) || (a.meta.isEvening && b.meta.isEvening);
+
+    // 1. Sun sensitivity: Retinol or Acids scheduled in morning
+    const sunSensitiveMorning = enriched.filter((p) => (p.detectedIng === 'retinol' || p.detectedIng === 'acids') && p.meta.isMorning);
+    if (sunSensitiveMorning.length) {
+      sunSensitiveMorning.forEach((p) => conflictIds.add(p.id));
+      warnings.push(
+        `☀️ تنبيه حساسية الشمس: (${sunSensitiveMorning.map((p) => p.name).join('، ')}) مضاف في التوقيت الصباحي — الريتينول والأحماض يُفضّل استخدامها مساءً فقط مع الالتزام بواقي الشمس صباحاً.`
+      );
+    }
+
+    // 2. Pairwise ingredient conflicts
+    const seenPairs = new Set();
+    for (let i = 0; i < enriched.length; i++) {
+      for (let j = i + 1; j < enriched.length; j++) {
+        const a = enriched[i];
+        const b = enriched[j];
+        const pair = [a.detectedIng, b.detectedIng].sort().join('+');
+        const sameSlot = sharesWindow(a, b);
+
+        if (pair === 'acids+retinol' && sameSlot && !seenPairs.has('acids+retinol')) {
+          seenPairs.add('acids+retinol');
+          conflictIds.add(a.id);
+          conflictIds.add(b.id);
+          warnings.push(
+            `⚠️ تعارض مكونات (${a.name} + ${b.name}): الجمع بين الريتينول وأحماض التقشير في نفس التوقيت يسبب تهيّجاً وجفافاً — افصلي بينهما بأيام متبادلة (يوم ريتينول ويوم أحماض).`
+          );
+        } else if (pair === 'retinol+vitc' && sameSlot && !seenPairs.has('retinol+vitc')) {
+          seenPairs.add('retinol+vitc');
+          conflictIds.add(a.id);
+          conflictIds.add(b.id);
+          warnings.push(
+            `⚠️ تعارض مكونات (${a.name} + ${b.name}): يُفضّل وضع فيتامين C في الروتين الصباحي والريتينول في الروتين المسائي لتعزيز النتائج وتجنب التهيّج.`
+          );
+        } else if (pair === 'benzoyl+retinol' && sameSlot && !seenPairs.has('benzoyl+retinol')) {
+          seenPairs.add('benzoyl+retinol');
+          conflictIds.add(a.id);
+          conflictIds.add(b.id);
+          warnings.push(
+            `⚠️ تعارض مكونات (${a.name} + ${b.name}): البنزويل بيروكسايد قد يُضعف فعالية الريتينول — افصلي بينهما (صباحاً / مساءً).`
+          );
+        } else if (pair === 'acids+vitc' && sameSlot && !seenPairs.has('acids+vitc')) {
+          seenPairs.add('acids+vitc');
+          conflictIds.add(a.id);
+          conflictIds.add(b.id);
+          warnings.push(
+            `⚠️ تعارض مكونات (${a.name} + ${b.name}): استخدام فيتامين C مع أحماض التقشير في نفس التوقيت قد يرفع حساسية البشرة — اجعلي فيتامين C صباحاً والأحماض مساءً.`
+          );
+        } else if (
+          (a.detectedIng === 'acids' || a.detectedIng === 'exfoliant') &&
+          (b.detectedIng === 'acids' || b.detectedIng === 'exfoliant') &&
+          sameSlot &&
+          !seenPairs.has('double-exfoliant')
+        ) {
+          seenPairs.add('double-exfoliant');
+          conflictIds.add(a.id);
+          conflictIds.add(b.id);
+          warnings.push(
+            `⚠️ تنبيه فرط تقشير (${a.name} + ${b.name}): يوجد أكثر من مقشر في نفس التوقيت — اكتفي بمقشر واحد في الجلسة لحماية حاجز البشرة.`
+          );
+        }
+      }
+    }
+
+    return { warnings, conflictIds };
+  };
+
+  const renderSkincareProtocol = () => {
+    const sp = ensureSkincareProtocol();
+    const weekDates = getCurrentWeekDates();
+    const weekSet = new Set(weekDates.map((d) => d.iso));
+    const today = todayISO();
+
+    // Populate plan select dropdown
+    const planSelect = $('#skinProdPlanSelect');
+    if (planSelect) {
+      const prevVal = planSelect.value;
+      planSelect.innerHTML = sp.plans.map((pl) => `<option value="${pl.id}">${escapeHtml(pl.title)}</option>`).join('');
+      if (prevVal && sp.plans.some((pl) => pl.id === prevVal)) planSelect.value = prevVal;
+    }
+
+    // Render plans filter pills
+    const plansBar = $('#skincarePlansBar');
+    if (plansBar) {
+      plansBar.innerHTML =
+        `<button type="button" class="btn btn-sm ${sp.activePlanFilter === 'all' ? 'active-state' : ''}" data-skin-plan-filter="all">✨ كل الخطط (${sp.products.length})</button>` +
+        sp.plans
+          .map((pl) => {
+            const cnt = sp.products.filter((p) => p.planId === pl.id).length;
+            const isDefault = ['plan-spots', 'plan-stretch', 'plan-facehands'].includes(pl.id);
+            return `
+          <span class="skin-plan-pill-wrap">
+            <button type="button" class="btn btn-sm ${sp.activePlanFilter === pl.id ? 'active-state' : ''}" data-skin-plan-filter="${pl.id}" title="${escapeHtml(pl.goal || pl.title)}">
+              ${escapeHtml(pl.title)} (${cnt})
+            </button>
+            ${!isDefault ? `<button type="button" class="btn-mini-del" data-skin-plan-del="${pl.id}" title="حذف الخطة">✕</button>` : ''}
+          </span>`;
+          })
+          .join('');
+    }
+
+    // Weekly adherence calculation across all products
+    let totalDoneWeek = 0;
+    let totalTargetWeek = 0;
+    sp.products.forEach((p) => {
+      const meta = SKINCARE_TIMING_META[p.timing] || SKINCARE_TIMING_META.evening;
+      const dates = Array.isArray(p.appliedDates) ? p.appliedDates : [];
+      const doneThisWeek = dates.filter((d) => weekSet.has(d)).length;
+      totalDoneWeek += Math.min(doneThisWeek, meta.weeklyTarget);
+      totalTargetWeek += meta.weeklyTarget;
+    });
+    const weekPct = totalTargetWeek > 0 ? Math.min(100, Math.round((totalDoneWeek / totalTargetWeek) * 100)) : 0;
+
+    if ($('#skincareWeeklyBadge')) $('#skincareWeeklyBadge').textContent = `✨ التزام الأسبوع: ${weekPct}%`;
+    if ($('#skincareWeeklyStatsText')) {
+      $('#skincareWeeklyStatsText').textContent = `${totalDoneWeek} / ${totalTargetWeek} تطبيق هذا الأسبوع`;
+    }
+    if ($('#skincareWeeklyBar')) $('#skincareWeeklyBar').style.width = `${weekPct}%`;
+
+    // Smart Conflict Analysis
+    const { warnings, conflictIds } = analyzeSkincareConflicts(sp.products);
+    const banner = $('#skincareConflictBanner');
+    if (banner) {
+      if (warnings.length) {
+        banner.classList.remove('hidden', 'safe');
+        banner.classList.add('warning');
+        banner.innerHTML = `
+          <div class="skincare-conflict-title">🧠 تنبيه ذكي لتعارض المكونات (${warnings.length})</div>
+          <ul class="skincare-conflict-list">
+            ${warnings.map((w) => `<li>${escapeHtml(w)}</li>`).join('')}
+          </ul>`;
+      } else if (sp.products.length >= 2) {
+        banner.classList.remove('hidden', 'warning');
+        banner.classList.add('safe');
+        banner.innerHTML = '✅ الفحص الذكي للمكونات: لا يوجد تعارض بين منتجاتكِ المسجّلة — روتينكِ آمن ومتوازن ✨';
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    // Render products grid
+    const listEl = $('#skincareProductsList');
+    if (!listEl) return;
+
+    const filtered = sp.products.filter((p) => sp.activePlanFilter === 'all' || p.planId === sp.activePlanFilter);
+    if (!filtered.length) {
+      listEl.innerHTML =
+        '<div class="span-12"><p class="text-muted">لا توجد منتجات علاجية مسجّلة في هذه الخطة بعد — أضيفي كريماتكِ أو سيروماتكِ أو مقشراتكِ لمتابعة الالتزام الأسبوعي وفحص التعارضات تلقائياً ✨🧴</p></div>';
+      return;
+    }
+
+    listEl.innerHTML = filtered
+      .map((p) => {
+        const meta = SKINCARE_TIMING_META[p.timing] || SKINCARE_TIMING_META.evening;
+        const plan = sp.plans.find((pl) => pl.id === p.planId);
+        const ingKey = detectSkincareIngredient(p);
+        const ingLabel = SKINCARE_INGREDIENT_LABELS[ingKey] || SKINCARE_INGREDIENT_LABELS.gentle;
+        const appliedDates = Array.isArray(p.appliedDates) ? p.appliedDates : [];
+        const appliedToday = appliedDates.includes(today);
+        const doneThisWeek = appliedDates.filter((d) => weekSet.has(d)).length;
+        const hasConflict = conflictIds.has(p.id);
+
+        return `
+      <div class="skincare-prod-card span-6 ${appliedToday ? 'applied-today' : ''} ${hasConflict ? 'has-conflict' : ''}">
+        <div class="flex-between" style="align-items:flex-start; gap:8px;">
+          <div>
+            <strong>${escapeHtml(p.name)}</strong>
+            <div class="flex-gap mt-4">
+              <span class="badge badge-sky">${escapeHtml(p.type || 'سيروم 💧')}</span>
+              <span class="badge badge-gold">${meta.label}</span>
+              <span class="badge badge-plum">${ingLabel}</span>
+              ${hasConflict ? '<span class="badge badge-peach">⚠️ راجعي التنبيه</span>' : ''}
+            </div>
+            ${plan ? `<div class="text-muted mt-4" style="font-size:0.8rem;">🎯 ${escapeHtml(plan.title)}</div>` : ''}
+          </div>
+          <button type="button" class="btn btn-sm" data-skin-del="${p.id}" title="حذف المنتج">✕</button>
+        </div>
+
+        <div class="skincare-week-strip mt-8">
+          <div class="flex-between mb-4" style="font-size:0.8rem;">
+            <span class="text-muted">الالتزام الأسبوعي:</span>
+            <strong class="${doneThisWeek >= meta.weeklyTarget ? 'text-mint' : 'text-gold'}">${doneThisWeek} / ${meta.weeklyTarget}</strong>
+          </div>
+          <div class="skincare-day-dots">
+            ${weekDates
+              .map((d) => {
+                const hit = appliedDates.includes(d.iso);
+                return `<span class="skin-day-dot ${hit ? 'hit' : ''} ${d.iso === today ? 'today' : ''}" title="${d.iso}">${d.label}</span>`;
+              })
+              .join('')}
+          </div>
+        </div>
+
+        <div class="flex-between mt-8">
+          <button type="button" class="btn btn-sm ${appliedToday ? 'btn-mint' : 'btn-primary'}" style="width:100%;" data-skin-apply="${p.id}">
+            ${appliedToday ? '✓ تم التطبيق اليوم ✨' : 'تم التطبيق ✨'}
+          </button>
+        </div>
+      </div>`;
+      })
+      .join('');
+  };
+
+  const renderInbodyChart = () => {
+    const metric = $('#inbodyMetricSelect').value;
+    const data = App.state.fitness.inbody;
+    const box = $('#inbodyChartBox');
+
+    if (!data.length) {
+      box.innerHTML = '<p class="text-muted">أضيفي قياسات InBody لعرض الرسم البياني.</p>';
+      return;
+    }
+
+    const vals = data.map((d) => Number(d[metric]));
+    const minVal = Math.min(...vals);
+    const maxVal = Math.max(...vals);
+    const pad = (maxVal - minVal) * 0.2 || 2;
+    const low = minVal - pad;
+    const high = maxVal + pad;
+
+    const W = 520;
+    const H = 175;
+    const padX = 36;
+    const padY = 24;
+
+    const pts = data.map((d, idx) => {
+      const x = data.length === 1 ? W / 2 : padX + (idx / (data.length - 1)) * (W - padX * 2);
+      const y = H - padY - ((Number(d[metric]) - low) / (high - low)) * (H - padY * 2);
+      return { x, y, val: d[metric], date: d.date.slice(5) };
+    });
+
+    const polyPoints = pts.map((p) => `${p.x},${p.y}`).join(' ');
+    const areaPoints = `${pts[0].x},${H - padY} ${polyPoints} ${pts[pts.length - 1].x},${H - padY}`;
+
+    box.innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:175px; overflow:visible;">
+        <defs>
+          <linearGradient id="inbodyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.38" />
+            <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.02" />
+          </linearGradient>
+        </defs>
+        <polygon points="${areaPoints}" fill="url(#inbodyGrad)" />
+        <polyline points="${polyPoints}" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        ${pts
+          .map(
+            (p) => `
+          <circle cx="${p.x}" cy="${p.y}" r="5" fill="#FDFBF7" stroke="#D4AF37" stroke-width="2.5" />
+          <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">${p.val}</text>
+          <text x="${p.x}" y="${H - 4}" text-anchor="middle" fill="currentColor" opacity="0.65" font-size="10">${p.date}</text>
+        `
+          )
+          .join('')}
+      </svg>`;
+  };
+
+  const renderWeeklyHealthChart = () => {
+    const boxes = [$('#weeklyHealthSvgBox'), $('#overviewWeeklyHealthSvgBox')].filter(Boolean);
+    if (!boxes.length) return;
+
+    const metric = (App.state.fitness && App.state.fitness.weeklyChartMetric) || 'steps';
+    $$('#weeklyHealthMetricBtns [data-health-metric], #overviewWeeklyHealthMetricBtns [data-health-metric]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.healthMetric === metric);
+    });
+
+    const metricConfig = {
+      steps: { label: 'الخطوات', unit: 'خطوة', color: '#D4AF37', gradId: 'whGradSteps' },
+      water_ml: { label: 'شرب الماء', unit: 'مل', color: '#6599C9', gradId: 'whGradWater' },
+      sleep_hours: { label: 'ساعات النوم', unit: 'ساعة', color: '#9A77B5', gradId: 'whGradSleep' }
+    };
+    const cfg = metricConfig[metric] || metricConfig.steps;
+
+    const history = Array.isArray(App.state.fitness.healthHistory) ? App.state.fitness.healthHistory : [];
+    if (!history.length) {
+      if ($('#weeklyHealthAvgLabel')) {
+        $('#weeklyHealthAvgLabel').textContent = 'اضغطي "🔄 تحديث" لجلب بيانات آخر 7 أيام من Supabase';
+      }
+      if ($('#weeklyHealthBestBadge')) $('#weeklyHealthBestBadge').textContent = '--';
+      const emptyHtml =
+        '<p class="text-muted" style="text-align:center; padding:18px 10px;">لا توجد بيانات تاريخية من السحابة بعد — سيتم عرض الرسم البياني تلقائياً بمجرد مزامنة جدول daily_health 📊</p>';
+      boxes.forEach((b) => { b.innerHTML = emptyHtml; });
+      return;
+    }
+
+    const vals = history.map((row) => Math.max(0, Number(row[metric]) || 0));
+    const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+    const maxVal = Math.max(...vals, 1);
+    const fmtVal = (v) => (metric === 'sleep_hours' ? v.toFixed(1) : Math.round(v).toLocaleString('en-US'));
+
+    if ($('#weeklyHealthAvgLabel')) {
+      $('#weeklyHealthAvgLabel').textContent = `متوسط ${cfg.label} (آخر ${history.length} أيام): ${fmtVal(avg)} ${cfg.unit}`;
+    }
+    if ($('#weeklyHealthBestBadge')) {
+      $('#weeklyHealthBestBadge').textContent = `🏆 أعلى يوم: ${fmtVal(maxVal)} ${cfg.unit}`;
+    }
+
+    const W = 560;
+    const H = 190;
+    const padX = 34;
+    const padTop = 30;
+    const padBottom = 30;
+    const plotW = W - padX * 2;
+    const plotH = H - padTop - padBottom;
+    const n = history.length;
+
+    const pts = history.map((row, idx) => {
+      const v = Math.max(0, Number(row[metric]) || 0);
+      const x = n === 1 ? W / 2 : padX + (idx / (n - 1)) * plotW;
+      const y = padTop + plotH - (v / maxVal) * plotH;
+      const shortDate = String(row.date || '').slice(5); // MM-DD
+      return { x, y, v, shortDate };
+    });
+
+    const barW = Math.min(34, Math.max(16, Math.floor(plotW / Math.max(n * 2, 1))));
+    const polyPoints = pts.map((p) => `${p.x},${p.y}`).join(' ');
+    const areaPoints = `${pts[0].x},${padTop + plotH} ${polyPoints} ${pts[pts.length - 1].x},${padTop + plotH}`;
+
+    boxes.forEach((box, boxIdx) => {
+      const gid = `${cfg.gradId}_${boxIdx}`;
+      const svgHeight = box.id === 'overviewWeeklyHealthSvgBox' ? '145px' : '195px';
+      box.innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:${svgHeight}; overflow:visible;" aria-label="رسم بياني أسبوعي لصحتي">
+        <defs>
+          <linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${cfg.color}" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="${cfg.color}" stop-opacity="0.03" />
+          </linearGradient>
+        </defs>
+        <line x1="${padX}" y1="${padTop + plotH}" x2="${W - padX}" y2="${padTop + plotH}" stroke="currentColor" stroke-opacity="0.16" stroke-width="1" />
+        ${n > 1 ? `<polygon points="${areaPoints}" fill="url(#${gid})" />` : ''}
+        ${pts
+          .map(
+            (p) =>
+              `<rect x="${p.x - barW / 2}" y="${p.y}" width="${barW}" height="${Math.max(2, padTop + plotH - p.y)}" rx="7" fill="${cfg.color}" fill-opacity="0.22" />`
+          )
+          .join('')}
+        ${n > 1 ? `<polyline points="${polyPoints}" fill="none" stroke="${cfg.color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+        ${pts
+          .map(
+            (p) => `
+          <circle cx="${p.x}" cy="${p.y}" r="5" fill="#FDFBF7" stroke="${cfg.color}" stroke-width="2.6" />
+          <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">${fmtVal(p.v)}</text>
+          <text x="${p.x}" y="${H - 8}" text-anchor="middle" fill="currentColor" opacity="0.7" font-size="10.5">${p.shortDate}</text>
+        `
+          )
+          .join('')}
+      </svg>`;
+    });
+  };
+
+  // =========================================================================
+  // Personal Biometrics & Profile (Age, BMI, Target Weight Progress)
+  // =========================================================================
+  const calculateAgeYears = (birthDateStr) => {
+    if (!birthDateStr || !/^\d{4}-\d{2}-\d{2}$/.test(birthDateStr)) return null;
+    const [y, m, d] = birthDateStr.split('-').map(Number);
+    const now = new Date();
+    let age = now.getFullYear() - y;
+    const mDiff = now.getMonth() + 1 - m;
+    if (mDiff < 0 || (mDiff === 0 && now.getDate() < d)) age--;
+    return age >= 0 ? age : null;
+  };
+
+  const renderBiometrics = () => {
+    const p = App.state.profile || { birthDate: '', heightCm: 0, targetWeight: 0 };
+    if ($('#profileBirthDateInput')) $('#profileBirthDateInput').value = p.birthDate || '';
+    if ($('#profileHeightInput')) $('#profileHeightInput').value = p.heightCm || '';
+    if ($('#profileTargetWeightInput')) $('#profileTargetWeightInput').value = p.targetWeight || '';
+
+    const age = calculateAgeYears(p.birthDate);
+    if ($('#bioAgeVal')) {
+      $('#bioAgeVal').textContent = age !== null ? `${age} سنة` : 'غير محدد';
+    }
+
+    const inbody = (App.state.fitness && App.state.fitness.inbody) || [];
+    const latestIb = inbody.length ? inbody[inbody.length - 1] : null;
+    const firstIb = inbody.length ? inbody[0] : null;
+    const currentWeight = latestIb ? Number(latestIb.weight) : 0;
+    const heightM = Number(p.heightCm) > 0 ? Number(p.heightCm) / 100 : 0;
+
+    if ($('#bioLatestWeightVal')) {
+      $('#bioLatestWeightVal').textContent = currentWeight > 0 ? `${currentWeight} كجم` : 'سجّلي InBody';
+    }
+
+    const bmiValEl = $('#bioBmiVal');
+    const bmiBadgeEl = $('#bioBmiCategoryBadge');
+    if (bmiValEl && bmiBadgeEl) {
+      if (currentWeight > 0 && heightM > 0) {
+        const bmi = +(currentWeight / (heightM * heightM)).toFixed(1);
+        bmiValEl.textContent = String(bmi);
+        let cat = 'وزن مثالي ✨';
+        let cls = 'badge badge-mint';
+        if (bmi < 18.5) {
+          cat = 'نحافة 🌿';
+          cls = 'badge badge-sky';
+        } else if (bmi >= 25 && bmi < 30) {
+          cat = 'زيادة طفيفة 🌤️';
+          cls = 'badge badge-gold';
+        } else if (bmi >= 30) {
+          cat = 'يحتاج عناية 🌸';
+          cls = 'badge badge-peach';
+        }
+        bmiBadgeEl.className = cls;
+        bmiBadgeEl.textContent = cat;
+      } else {
+        bmiValEl.textContent = '--';
+        bmiBadgeEl.className = 'badge';
+        bmiBadgeEl.textContent = 'أدخلي الطول ووزن InBody';
+      }
+    }
+
+    const targetW = Number(p.targetWeight) || 0;
+    const barEl = $('#bioTargetProgressBar');
+    const labelEl = $('#bioTargetProgressText');
+    if (barEl && labelEl) {
+      if (currentWeight > 0 && targetW > 0) {
+        const diff = +(currentWeight - targetW).toFixed(1);
+        const absDiff = Math.abs(diff);
+        let pct = 100;
+        if (absDiff > 0.1) {
+          const startW = firstIb && Number(firstIb.weight) > 0 ? Number(firstIb.weight) : currentWeight + (diff > 0 ? 5 : -5);
+          const totalDist = Math.abs(startW - targetW);
+          if (totalDist > 0.1) {
+            pct = Math.max(8, Math.min(100, Math.round(((totalDist - absDiff) / totalDist) * 100)));
+          } else {
+            pct = Math.max(10, Math.min(95, Math.round(100 - absDiff * 5)));
+          }
+        }
+        barEl.style.width = `${pct}%`;
+        if (absDiff <= 0.2) {
+          labelEl.textContent = `🎉 وصلتِ إلى وزنكِ المستهدف (${targetW} كجم)! حافظي على توازنكِ الجميل ✨`;
+        } else {
+          labelEl.textContent = `الوزن الحالي: ${currentWeight} كجم ← المستهدف: ${targetW} كجم (متبقي ${absDiff} كجم بلطف وثبات ✨)`;
+        }
+      } else {
+        barEl.style.width = '0%';
+        labelEl.textContent = 'حدّدي وزنكِ المستهدف وسجّلي قياس InBody لعرض شريط التقدم نحو هدفكِ 🌿';
+      }
+    }
+  };
+
+  // =========================================================================
+  // Export Appointment to Mobile Calendar (.ics RFC 5545)
+  // =========================================================================
+  const escapeICS = (text) =>
+    String(text || '')
+      .replace(/\\/g, '\\\\')
+      .replace(/;/g, '\\;')
+      .replace(/,/g, '\\,')
+      .replace(/\n/g, '\\n');
+
+  const exportAppointmentICS = (appt) => {
+    if (!appt || !appt.date) return showToast('⚠️ لا يوجد تاريخ صالح لهذا الموعد');
+    const dtStart = appt.date.replace(/-/g, '');
+    const nextDate = new Date(appt.date + 'T00:00:00');
+    nextDate.setDate(nextDate.getDate() + 1);
+    const dtEnd = `${nextDate.getFullYear()}${String(nextDate.getMonth() + 1).padStart(2, '0')}${String(nextDate.getDate()).padStart(2, '0')}`;
+    const nowStamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+    const prepText =
+      Array.isArray(appt.prep) && appt.prep.length
+        ? `التجهيزات المطلوبة: ${appt.prep.join(' • ')}`
+        : 'موعد مضاف من تطبيق AuraFlow';
+
+    const icsLines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//AuraFlow//Personal Dashboard//AR',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'BEGIN:VEVENT',
+      `UID:auraflow-${appt.id}@auraflow.local`,
+      `DTSTAMP:${nowStamp}`,
+      `DTSTART;VALUE=DATE:${dtStart}`,
+      `DTEND;VALUE=DATE:${dtEnd}`,
+      `SUMMARY:${escapeICS(appt.title)}`,
+      `DESCRIPTION:${escapeICS(prepText)}`,
+      'BEGIN:VALARM',
+      'TRIGGER:-P1D',
+      'ACTION:DISPLAY',
+      `DESCRIPTION:${escapeICS('تذكير غداً: ' + appt.title)}`,
+      'END:VALARM',
+      'BEGIN:VALARM',
+      'TRIGGER:-PT2H',
+      'ACTION:DISPLAY',
+      `DESCRIPTION:${escapeICS('تذكير موعد اليوم: ' + appt.title)}`,
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ];
+
+    const blob = new Blob([icsLines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    const safeName = String(appt.title || 'appointment').replace(/[^\w\u0600-\u06FF-]+/g, '_').slice(0, 40);
+    a.download = `AuraFlow-${safeName}-${appt.date}.ics`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast(`📅 تم تنزيل ملف التقويم (.ics) لموعد "${appt.title}" — افتحيه لإضافته مباشرة!`);
+  };
+
+  const renderFitness = () => {
+    const f = App.state.fitness;
+    $('#workoutsList').innerHTML = f.workouts
+      .map(
+        (w) => `
+      <div class="check-item ${w.done ? 'checked' : ''}">
+        <div class="check-left" data-toggle-workout="${w.id}">
+          <span class="custom-check">${w.done ? '✓' : ''}</span>
+          <span class="check-text">${escapeHtml(w.name)}</span>
+        </div>
+      </div>`
+      )
+      .join('');
+
+    $('#sleepHoursInput').value = f.sleepHours;
+    $('#dailyStepsInput').value = f.dailySteps;
+    renderBiometrics();
+    renderInbodyChart();
+    renderWeeklyHealthChart();
+
+    // Appointments
+    const sorted = [...f.appointments].sort((a, b) => a.date.localeCompare(b.date));
+    $('#appointmentsList').innerHTML = sorted
+      .map((a) => {
+        const d = daysUntil(a.date);
+        const cd = d === 0 ? 'اليوم!' : d > 0 ? `متبقي ${d} يوم` : `مضى ${Math.abs(d)} يوم`;
+        const prepHtml =
+          a.prep && a.prep.length
+            ? `<div class="mt-8 flex-gap">${a.prep
+                .map(
+                  (p, i) => `
+                <button type="button" class="btn btn-sm ${a.prepDone[i] ? 'btn-mint' : ''}" data-toggle-prep="${a.id}:${i}">
+                  ${a.prepDone[i] ? '✓' : '○'} ${escapeHtml(p)}
+                </button>`
+                )
+                .join('')}</div>`
+            : '';
+        const hospBadge =
+          a.category === 'guests' && a.hospitalityType
+            ? `<span class="badge badge-peach">🫖 ضيافة: ${escapeHtml(a.hospitalityType)}</span>`
+            : '';
+        return `
+      <div class="appt-item cat-${a.category} span-4" style="flex-direction:column; align-items:stretch;">
+        <div class="flex-between">
+          <strong>${a.category === 'guests' ? '🫖 ' : ''}${escapeHtml(a.title)}</strong>
+          <span class="badge">${cd}</span>
+        </div>
+        <div class="flex-between mt-8">
+          <div class="flex-gap">
+            <span class="text-muted">📅 ${a.date}</span>
+            ${hospBadge}
+          </div>
+          <div class="flex-gap">
+            <button type="button" class="btn btn-sm btn-sky" data-export-ics="${a.id}" title="تنزيل ملف تقويم .ics للآيفون وجوجل">📅 أضف لتقويم الجوال</button>
+            <button type="button" class="btn btn-sm" data-del-appt="${a.id}">حذف</button>
+          </div>
+        </div>
+        ${prepHtml}
+      </div>`;
+      })
+      .join('');
+  };
+
+  let selectedShopRenewFilter = 'all';
+  let selectedAuditFilter = 'all';
+
+  const getShopRenewIcon = (cat) => {
+    if (cat === 'مكياج وتجميل') return '💄';
+    if (cat === 'ملابس وعبايات') return '👗';
+    if (cat === 'أحذية وحقائب') return '👠';
+    return '🧴';
+  };
+
+  const getAuditBadgeClass = (status) => {
+    if (status === 'غسيل جاف') return 'badge-sky';
+    if (status === 'تعديل') return 'badge-peach';
+    return 'badge-mint';
+  };
+
+  const renderWardrobe = () => {
+    const w = App.state.wardrobe || { outfits: [], shoppingRenewals: [], closetAudit: [], weekendBag: [] };
+    if (!Array.isArray(w.shoppingRenewals)) w.shoppingRenewals = [];
+
+    // 1. Shopping & Renewal Schedule Grid (Clothes & Makeup)
+    const shopBox = $('#shopRenewGrid');
+    if (shopBox) {
+      const pendingCount = w.shoppingRenewals.filter((x) => !x.purchased).length;
+      if ($('#shopRenewCountBadge')) {
+        $('#shopRenewCountBadge').textContent = `${pendingCount} عنصر قادم`;
+      }
+      const list = [...w.shoppingRenewals]
+        .filter((item) => selectedShopRenewFilter === 'all' || item.category === selectedShopRenewFilter)
+        .sort((a, b) => {
+          if (Boolean(a.purchased) !== Boolean(b.purchased)) return a.purchased ? 1 : -1;
+          return (a.date || '9999-12-31').localeCompare(b.date || '9999-12-31');
+        });
+
+      shopBox.innerHTML = list.length
+        ? list
+            .map((item) => {
+              const d = item.date ? daysUntil(item.date) : null;
+              const isDueSoon = !item.purchased && d !== null && d <= 7;
+              const cdText = item.purchased
+                ? '✅ تم الشراء / التجديد'
+                : d === null
+                  ? 'بدون تاريخ محدد'
+                  : d === 0
+                    ? 'اليوم! 🛍️'
+                    : d > 0
+                      ? `متبقي ${d} يوم`
+                      : `حان وقت التجديد ✨`;
+              return `
+          <div class="shop-renew-card ${item.purchased ? 'purchased' : ''} ${isDueSoon ? 'due-soon' : ''} span-6">
+            <div class="flex-between">
+              <span class="badge badge-plum">${getShopRenewIcon(item.category)} ${escapeHtml(item.category)}</span>
+              <span class="badge ${item.purchased ? 'badge-mint' : isDueSoon ? 'badge-gold' : ''}">${cdText}</span>
+            </div>
+            <strong style="font-size:0.98rem;">${escapeHtml(item.name)}</strong>
+            ${item.date ? `<div class="text-muted" style="font-size:0.8rem;">📅 الموعد: ${escapeHtml(item.date)}</div>` : ''}
+            ${item.note ? `<div class="text-muted" style="font-size:0.8rem;">📝 ${escapeHtml(item.note)}</div>` : ''}
+            <div class="flex-between mt-4">
+              <button type="button" class="btn btn-sm ${item.purchased ? 'btn-mint' : 'btn-gold'}" data-toggle-shoprenew="${item.id}">
+                ${item.purchased ? '↺ إعادة للقائمة' : '✓ تم الشراء / التجديد'}
+              </button>
+              <button type="button" class="btn btn-sm" data-del-shoprenew="${item.id}" title="حذف">✕</button>
+            </div>
+          </div>`;
+            })
+            .join('')
+        : '<p class="text-muted span-12">لا توجد مواعيد شراء أو تجديد في هذا التصنيف بعد — أضيفي أول منتج مكياج أو قطعة ملابس 🛍️💄</p>';
+    }
+
+    // 2. Closet Audit List
+    const auditBox = $('#closetAuditList');
+    if (auditBox) {
+      const items = (w.closetAudit || []).filter(
+        (i) => selectedAuditFilter === 'all' || i.status === selectedAuditFilter
+      );
+      auditBox.innerHTML = items.length
+        ? items
+            .map(
+              (item) => `
+          <div class="check-item ${item.done ? 'checked' : ''}">
+            <div class="check-left" data-toggle-audit="${item.id}">
+              <span class="custom-check">${item.done ? '✓' : ''}</span>
+              <div>
+                <div class="check-text">${escapeHtml(item.name)}</div>
+                ${item.note ? `<div class="text-muted" style="font-size:0.75rem;">${escapeHtml(item.note)}</div>` : ''}
+              </div>
+            </div>
+            <div class="flex-gap">
+              <span class="badge ${getAuditBadgeClass(item.status)}">${escapeHtml(item.status)}</span>
+              <button type="button" class="btn btn-sm" data-del-audit="${item.id}" title="حذف">✕</button>
+            </div>
+          </div>`
+            )
+            .join('')
+        : '<p class="text-muted">غرفة الملابس مرتبة تماماً ولا توجد قطع معلّقة هنا ✨</p>';
+    }
+
+    // 3. Weekend Bag Checklist
+    const bagBox = $('#weekendBagList');
+    if (bagBox) {
+      const bag = w.weekendBag || [];
+      const doneBag = bag.filter((b) => b.done).length;
+      if ($('#weekendBagCountBadge')) {
+        $('#weekendBagCountBadge').textContent = `${doneBag} / ${bag.length} جاهز`;
+      }
+      bagBox.innerHTML = bag.length
+        ? bag
+            .map(
+              (item) => `
+          <div class="check-item span-6 ${item.done ? 'checked' : ''}">
+            <div class="check-left" data-toggle-bag="${item.id}">
+              <span class="custom-check">${item.done ? '✓' : ''}</span>
+              <span class="check-text">${escapeHtml(item.text)}</span>
+            </div>
+            <button type="button" class="btn btn-sm" data-del-bag="${item.id}" title="حذف">✕</button>
+          </div>`
+            )
+            .join('')
+        : '<p class="text-muted span-12">أضيفي أساسيات حقيبة الويكند هنا 🧳</p>';
+    }
+  };
+
+  let selectedSpotRating = 5;
+  let selectedSpotVerdict = 'return'; // 'return' | 'once'
+
+  const renderVault = () => {
+    // 1. Saved Inspiration
+    const filterVal = $('#inspFilterSelect') ? $('#inspFilterSelect').value : 'all';
+    const items = (App.state.inspirations || []).filter((i) => filterVal === 'all' || i.category === filterVal);
+    const inspBox = $('#inspirationVaultList');
+    if (inspBox) {
+      inspBox.innerHTML = items.length
+        ? items
+            .map(
+              (item) => `
+          <div class="vault-card span-6">
+            <div>
+              <div class="flex-between mb-8">
+                <span class="badge badge-plum">${escapeHtml(item.category)}</span>
+                <button type="button" class="btn btn-sm" data-del-insp="${item.id}" title="حذف">✕</button>
+              </div>
+              <strong>${escapeHtml(item.title)}</strong>
+              ${
+                item.url
+                  ? `<div class="mt-8"><a class="vault-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">🔗 فتح الرابط ↗</a></div>`
+                  : ''
+              }
+            </div>
+            <div class="flex-gap mt-8">
+              <button type="button" class="btn btn-sm btn-gold" style="flex:1;" data-move-insp="${item.id}">
+                ⚡ نقل إلى مهام اليوم
+              </button>
+              <button type="button" class="btn btn-sm btn-sky" data-grocery-insp="${item.id}">
+                🛒 أضف للمقاضي
+              </button>
+            </div>
+          </div>`
+            )
+            .join('')
+        : '<p class="text-muted span-12">لا توجد عناصر محفوظة في هذا التصنيف بعد — أضيفي أول فيديو أو روتين ملهم!</p>';
+    }
+
+    // 2. My Spots & Reviews
+    const spotsBox = $('#spotsReviewsList');
+    if (spotsBox) {
+      const spots = App.state.spots || [];
+      spotsBox.innerHTML = spots.length
+        ? spots
+            .map((s) => {
+              const stars = '★'.repeat(s.rating) + '☆'.repeat(5 - s.rating);
+              return `
+          <div class="vault-card span-6">
+            <div>
+              <div class="flex-between mb-8">
+                <span class="badge badge-sky">${escapeHtml(s.category)}</span>
+                <span class="stars-display" title="${s.rating} من 5">${stars}</span>
+              </div>
+              <strong style="font-size:1rem;">${escapeHtml(s.name)}</strong>
+              ${s.note ? `<p class="text-muted mt-8">📝 ${escapeHtml(s.note)}</p>` : ''}
+            </div>
+            <div class="flex-between mt-8">
+              <button type="button" class="btn btn-sm ${s.worthReturning ? 'btn-peach' : ''}" data-toggle-spot-verdict="${s.id}">
+                ${s.worthReturning ? '❤️ يستحق العودة' : '✨ تجربة لمرة واحدة'}
+              </button>
+              <button type="button" class="btn btn-sm" data-del-spot="${s.id}">حذف</button>
+            </div>
+          </div>`;
+            })
+            .join('')
+        : '<p class="text-muted span-12">سجّلي أول مطعم أو مقهى جربتيه مع تقييمك بالنجوم الذهبية ✨</p>';
+    }
+  };
+
+  const renderSyncModal = () => {
+    if (!window.AuraSync) return;
+    const st = window.AuraSync.getStatus();
+    const cfg = window.AuraSync.getCloudConfig() || {};
+    const sb = App.state.supabaseConfig || {};
+    const prof = App.state.profile || {};
+    const statusText =
+      st.mode === 'connected'
+        ? 'متصل بالسحابة ☁️'
+        : st.mode === 'configured'
+        ? 'تم حفظ إعدادات Firebase (جاهز للتفعيل) ☁️'
+        : 'حفظ محلي نشط + بنية مهيأة للسحابة ✅';
+    $('#syncStatusSummary').innerHTML = `
+      <div class="flex-between mb-8"><strong>الحالة:</strong><span class="badge badge-mint">${statusText}</span></div>
+      <div class="text-muted">معرّف الجهاز: <code>${escapeHtml(st.deviceId)}</code> • الإصدار: v${st.schemaVersion}</div>
+      <div class="text-muted mt-8">آخر حفظ محلي: ${st.lastLocalSave ? new Date(st.lastLocalSave).toLocaleString('ar-SA') : 'الآن'}</div>
+    `;
+    if ($('#firebaseProjectIdInput')) $('#firebaseProjectIdInput').value = cfg.projectId || '';
+    if ($('#firebaseApiKeyInput')) $('#firebaseApiKeyInput').value = cfg.apiKey || '';
+    if ($('#supabaseUrlInput')) $('#supabaseUrlInput').value = sb.url || '';
+    if ($('#supabaseAnonKeyInput')) $('#supabaseAnonKeyInput').value = sb.anonKey || '';
+    if ($('#syncProfileBirthDateInput')) $('#syncProfileBirthDateInput').value = prof.birthDate || '';
+    if ($('#syncProfileHeightInput')) $('#syncProfileHeightInput').value = prof.heightCm || '';
+    if ($('#syncProfileTargetWeightInput')) $('#syncProfileTargetWeightInput').value = prof.targetWeight || '';
+  };
+
+
+  // =========================================================================
+  // Supabase Daily Health Sync (7-Day History + Today's Steps, Sleep & Water)
+  // =========================================================================
+  const DEFAULT_SUPABASE_URL = 'https://znpkpounwlsitjhrwfgm.supabase.co';
+  const DEFAULT_SUPABASE_KEY = 'sb_publishable_vmJdcvWGrl8hGdD-tkdRQA_vZHqIYCN';
+
+  const getSupabaseEndpoint = () => {
+    const cfg = App.state.supabaseConfig || {};
+    const rawUrl = (cfg.url || DEFAULT_SUPABASE_URL).trim().replace(/\/+$/, '');
+    const endpoint = rawUrl.includes('/rest/v1/') ? rawUrl : `${rawUrl}/rest/v1/daily_health`;
+    const key = (cfg.anonKey || DEFAULT_SUPABASE_KEY).trim();
+    return { endpoint, key };
+  };
+
+  const fetchHealthFromSupabase = async (manual = false) => {
+    const syncBtns = [$('#syncHealthSupabaseBtn'), $('#qaSyncHealthBtn'), $('#overviewSyncHealthBtn'), $('#refreshWeeklyChartBtn')].filter(Boolean);
+    if (manual) {
+      syncBtns.forEach((b) => {
+        b.disabled = true;
+      });
+    }
+    try {
+      const { endpoint, key } = getSupabaseEndpoint();
+      const url = `${endpoint}?select=date,steps,sleep_hours,water_ml&order=date.desc&limit=7`;
+      const res = await fetch(url, {
+        method: 'GET',
+        cache: 'no-store',
+        headers: {
+          apikey: key,
+          Authorization: `Bearer ${key}`,
+          Accept: 'application/json'
+        }
+      });
+
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+
+      const rows = await res.json();
+      if (Array.isArray(rows) && rows.length > 0) {
+        // Store chronological (oldest -> newest) 7-day history
+        App.state.fitness.healthHistory = [...rows]
+          .filter((r) => r && r.date)
+          .sort((a, b) => String(a.date).localeCompare(String(b.date)))
+          .map((r) => ({
+            date: String(r.date),
+            steps: Number(r.steps) || 0,
+            sleep_hours: Number(r.sleep_hours) || 0,
+            water_ml: Number(r.water_ml) || 0
+          }));
+
+        const todayRow = rows.find((r) => r && String(r.date) === todayISO());
+        let updatedToday = false;
+
+        if (todayRow) {
+          const steps = Number(todayRow.steps);
+          const sleepHours = Number(todayRow.sleep_hours);
+          const waterMl = Number(todayRow.water_ml);
+
+          if (!Number.isNaN(steps) && steps > 0) {
+            App.state.fitness.dailySteps = steps;
+            updatedToday = true;
+          }
+          if (!Number.isNaN(sleepHours) && sleepHours > 0) {
+            App.state.fitness.sleepHours = sleepHours;
+            updatedToday = true;
+          }
+          if (!Number.isNaN(waterMl) && waterMl > 0) {
+            App.state.kitchen.waterMl = waterMl;
+            updatedToday = true;
+          }
+        }
+
+        saveState();
+        renderAll();
+
+        if (manual) {
+          if (updatedToday) {
+            showToast(
+              `✅ تمت مزامنة صحتكِ (آخر ${App.state.fitness.healthHistory.length} أيام) — الخطوات: ${App.state.fitness.dailySteps} 👟 | النوم: ${App.state.fitness.sleepHours} س 🌙 | الماء: ${App.state.kitchen.waterMl} مل 💧`
+            );
+          } else {
+            showToast(`✅ تم تحديث الرسم البياني لآخر ${App.state.fitness.healthHistory.length} أيام (لا توجد أرقام لليوم بعد).`);
+          }
+        }
+      } else if (manual) {
+        showToast('ℹ️ لا توجد بيانات مسجّلة في السحابة بعد.');
+      }
+    } catch (err) {
+      console.warn('Supabase health sync error:', err);
+      if (manual) {
+        showToast('⚠️ تعذّر الاتصال بسحابة الصحة حالياً — تأكدي من الاتصال بالإنترنت وحاولي مجدداً.');
+      }
+    } finally {
+      if (manual) {
+        syncBtns.forEach((b) => {
+          b.disabled = false;
+        });
+      }
+    }
+  };
+
+
+  const bindHealthLifestyleEvents = () => {
+    // Wardrobe: Weekend Bag
+    if ($('#addWeekendBagBtn')) {
+      $('#addWeekendBagBtn').addEventListener('click', () => {
+        const text = $('#weekendBagInput').value.trim();
+        if (!text) return;
+        App.state.wardrobe.weekendBag = App.state.wardrobe.weekendBag || [];
+        App.state.wardrobe.weekendBag.push({ id: 'wb-' + Date.now(), text, done: false });
+        $('#weekendBagInput').value = '';
+        saveState();
+        renderWardrobe();
+        showToast('🧳 تمت الإضافة لحقيبة الويكند!');
+      });
+    }
+    if ($('#resetWeekendBagBtn')) {
+      $('#resetWeekendBagBtn').addEventListener('click', () => {
+        (App.state.wardrobe.weekendBag || []).forEach((b) => (b.done = false));
+        saveState();
+        renderWardrobe();
+        showToast('🔄 تم تصفير حقيبة الويكند وجاهزة للرحلة القادمة!');
+      });
+    }
+
+    // Health: Cycle, Mood, Supplements, Renewals
+    $('#lastPeriodDate').addEventListener('change', (e) => {
+      App.state.health.lastPeriodDate = e.target.value;
+      saveState();
+      renderHealth();
+    });
+    $('#cycleLengthInput').addEventListener('change', (e) => {
+      App.state.health.cycleLength = Math.min(40, Math.max(21, Number(e.target.value) || 28));
+      saveState();
+      renderHealth();
+    });
+
+    let editingMoodDay = null;
+    $$('.mood-pick').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!editingMoodDay) return;
+        const mood = btn.dataset.mood;
+        if (!mood) delete App.state.health.moodsByDay[editingMoodDay];
+        else App.state.health.moodsByDay[editingMoodDay] = mood;
+        saveState();
+        closeModal('moodModal');
+        renderHealth();
+      });
+    });
+
+    $('#addSuppBtn').addEventListener('click', () => {
+      const name = $('#suppNameInput').value.trim();
+      if (!name) return;
+      App.state.health.supplements.push({ id: Date.now(), name, timing: $('#suppTimeSelect').value, done: false });
+      $('#suppNameInput').value = '';
+      saveState();
+      renderHealth();
+    });
+
+    $('#addRenewalBtn').addEventListener('click', () => {
+      const name = $('#renewalNameInput').value.trim();
+      const cycleDays = Math.max(1, Number($('#renewalDaysInput').value) || 30);
+      if (!name) return;
+      App.state.health.renewals.push({ id: Date.now(), name, cycleDays, lastRenewed: todayISO() });
+      $('#renewalNameInput').value = '';
+      saveState();
+      renderHealth();
+    });
+
+    // Fitness: Sleep, Steps, InBody, Appointments
+    $('#sleepHoursInput').addEventListener('change', (e) => {
+      App.state.fitness.sleepHours = Number(e.target.value) || 0;
+      saveState();
+    });
+    $('#dailyStepsInput').addEventListener('change', (e) => {
+      App.state.fitness.dailySteps = Number(e.target.value) || 0;
+      saveState();
+    });
+    $('#inbodyMetricSelect').addEventListener('change', renderInbodyChart);
+
+    $('#addInbodyBtn').addEventListener('click', (e) => {
+      const weight = Number($('#ibWeight').value);
+      if (!weight) return showToast('أدخلي الوزن على الأقل لتسجيل القياس');
+      App.state.fitness.inbody.push({
+        date: todayISO(),
+        weight,
+        smm: Number($('#ibSmm').value) || 0,
+        fatMass: Number($('#ibFat').value) || 0,
+        pbf: Number($('#ibPbf').value) || 0,
+        vfl: Number($('#ibVfl').value) || 0,
+        bmr: Number($('#ibBmr').value) || 0
+      });
+      ['#ibWeight', '#ibSmm', '#ibFat', '#ibPbf', '#ibVfl', '#ibBmr'].forEach((id) => ($(id).value = ''));
+      saveState();
+      burstSparkles(e.clientX, e.clientY);
+      renderFitness();
+      showToast('📈 تم تسجيل قياس InBody وتحديث الرسم البياني!');
+    });
+
+    // Guest Hosting Hospitality Prep (Majlis quick checklist)
+    const GUEST_MAJLIS_BASE = [
+      'تهوية وتبخير مجلس الضيوف 🌿',
+      'ترتيب الطاولات والمناديل والماء 💧',
+      'تجهيز فناجين القهوة وأكواب الشاي 🫖',
+      'ترتيب دورة مياه الضيوف ✨'
+    ];
+    const GUEST_HOSP_EXTRA = {
+      'طبخ منزلي': ['تجهيز مقادير الطبخ المسبق 🍲', 'تجهيز أطباق التقديم والسلطة 🥗'],
+      'طلب جاهز': ['تأكيد الطلب قبل الموعد بساعة 🛵', 'تجهيز أطباق التقديم السريعة 🍽️'],
+      'قهوة وحلى': ['تجهيز القهوة السعودية / الشاي ☕', 'ترتيب صينية الحلى والتمور 🍰']
+    };
+    let selectedGuestHospitality = 'طبخ منزلي';
+
+    const updateGuestPrepPanel = () => {
+      const catEl = $('#apptCatSelect');
+      const panel = $('#guestPrepPanel');
+      const prev = $('#guestMajlisPreview');
+      if (!catEl || !panel) return;
+      const isGuests = catEl.value === 'guests';
+      panel.classList.toggle('hidden', !isGuests);
+      if (isGuests && prev) {
+        const items = [...GUEST_MAJLIS_BASE, ...(GUEST_HOSP_EXTRA[selectedGuestHospitality] || [])];
+        prev.innerHTML = `<strong>قائمة تجهيز مجلس الضيوف التلقائية (${escapeHtml(selectedGuestHospitality)}):</strong> ${items.map(escapeHtml).join(' • ')}`;
+      }
+    };
+
+    if ($('#apptCatSelect')) {
+      $('#apptCatSelect').addEventListener('change', updateGuestPrepPanel);
+    }
+    if ($('#quickGuestPrepBtn')) {
+      $('#quickGuestPrepBtn').addEventListener('click', () => {
+        if ($('#apptCatSelect')) $('#apptCatSelect').value = 'guests';
+        updateGuestPrepPanel();
+        if ($('#apptTitleInput') && !$('#apptTitleInput').value.trim()) {
+          $('#apptTitleInput').value = 'استقبال ضيوف في المجلس 🫖';
+        }
+        if ($('#apptDateInput') && !$('#apptDateInput').value) {
+          $('#apptDateInput').value = todayISO();
+        }
+        if ($('#apptTitleInput')) $('#apptTitleInput').focus();
+      });
+    }
+    $$('[data-hosp-type]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedGuestHospitality = btn.dataset.hospType;
+        $$('[data-hosp-type]').forEach((b) => b.classList.toggle('active-state', b === btn));
+        updateGuestPrepPanel();
+      });
+    });
+
+    $('#addApptBtn').addEventListener('click', () => {
+      const title = $('#apptTitleInput').value.trim();
+      const date = $('#apptDateInput').value;
+      if (!title || !date) return showToast('أدخلي عنوان الموعد وتاريخه');
+      const category = $('#apptCatSelect').value;
+      const prepRaw = $('#apptPrepInput').value.trim();
+      const customPrep = prepRaw ? prepRaw.split(/[,،]/).map((s) => s.trim()).filter(Boolean) : [];
+      let prep = customPrep;
+      let hospitalityType = '';
+      if (category === 'guests') {
+        hospitalityType = selectedGuestHospitality;
+        const autoPrep = [...GUEST_MAJLIS_BASE, ...(GUEST_HOSP_EXTRA[selectedGuestHospitality] || [])];
+        prep = [...autoPrep, ...customPrep];
+      }
+      App.state.fitness.appointments.push({
+        id: Date.now(),
+        title,
+        date,
+        category,
+        hospitalityType,
+        prep,
+        prepDone: prep.map(() => false)
+      });
+      $('#apptTitleInput').value = '';
+      $('#apptPrepInput').value = '';
+      saveState();
+      renderAll();
+      showToast(category === 'guests' ? `🫖 تم تجهيز موعد الضيوف وقائمة المجلس (${hospitalityType})!` : '📅 تمت إضافة الموعد بنجاح!');
+    });
+
+    // Cloud Sync, Supabase & Profile Modal
+    $('#openSyncModalBtn').addEventListener('click', () => {
+      renderSyncModal();
+      openModal('syncModal');
+    });
+    $('#saveCloudCfgBtn').addEventListener('click', () => {
+      const projectId = ($('#firebaseProjectIdInput') && $('#firebaseProjectIdInput').value.trim()) || '';
+      const apiKey = ($('#firebaseApiKeyInput') && $('#firebaseApiKeyInput').value.trim()) || '';
+      if (window.AuraSync) {
+        window.AuraSync.saveCloudConfig(projectId || apiKey ? { projectId, apiKey } : null);
+      }
+
+      App.state.supabaseConfig = {
+        url: ($('#supabaseUrlInput') && $('#supabaseUrlInput').value.trim()) || '',
+        anonKey: ($('#supabaseAnonKeyInput') && $('#supabaseAnonKeyInput').value.trim()) || ''
+      };
+
+      if ($('#syncProfileBirthDateInput') || $('#syncProfileHeightInput') || $('#syncProfileTargetWeightInput')) {
+        App.state.profile = {
+          birthDate: ($('#syncProfileBirthDateInput') && $('#syncProfileBirthDateInput').value) || '',
+          heightCm: Math.max(0, Number($('#syncProfileHeightInput') && $('#syncProfileHeightInput').value) || 0),
+          targetWeight: Math.max(0, Number($('#syncProfileTargetWeightInput') && $('#syncProfileTargetWeightInput').value) || 0)
+        };
+      }
+
+      saveState();
+      renderSyncModal();
+      renderAll();
+      fetchHealthFromSupabase(false);
+      showToast('☁️ تم حفظ إعدادات السحابة وSupabase والبيانات الحيوية بنجاح ✨');
+    });
+    $('#clearCloudCfgBtn').addEventListener('click', () => {
+      if (window.AuraSync) window.AuraSync.saveCloudConfig(null);
+      App.state.supabaseConfig = { url: '', anonKey: '' };
+      saveState();
+      renderSyncModal();
+      showToast('تم مسح إعدادات السحابة والعودة للإعدادات الافتراضية.');
+    });
+
+    // Personal Biometrics Save (Fitness Tab)
+    if ($('#saveBiometricsBtn')) {
+      $('#saveBiometricsBtn').addEventListener('click', (e) => {
+        App.state.profile = {
+          birthDate: ($('#profileBirthDateInput') && $('#profileBirthDateInput').value) || '',
+          heightCm: Math.max(0, Number($('#profileHeightInput') && $('#profileHeightInput').value) || 0),
+          targetWeight: Math.max(0, Number($('#profileTargetWeightInput') && $('#profileTargetWeightInput').value) || 0)
+        };
+        saveState();
+        renderAll();
+        burstSparkles(e.clientX, e.clientY);
+        showToast('🧬 تم حفظ بياناتكِ الحيوية وتحديث مؤشر كتلة الجسم BMI ✨');
+      });
+    }
+
+    // Vault Sub-Tabs (Saved Inspiration | My Spots & Reviews)
+    $$('[data-vault-subtab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.vaultSubtab;
+        $$('[data-vault-subtab]').forEach((b) => b.classList.toggle('active', b === btn));
+        $$('.subtab-panel').forEach((p) => p.classList.toggle('active', p.id === `subtab-${target}`));
+      });
+    });
+
+    // Inspiration Vault Form & Filter
+    $('#addInspBtn').addEventListener('click', (e) => {
+      const title = $('#inspTitleInput').value.trim();
+      if (!title) return showToast('أدخلي عنوان الفيديو أو الروتين أولاً');
+      let url = $('#inspUrlInput').value.trim();
+      if (url && !/^https?:\/\//i.test(url)) url = 'https://' + url;
+      App.state.inspirations = App.state.inspirations || [];
+      App.state.inspirations.unshift({
+        id: Date.now(),
+        title,
+        url,
+        category: $('#inspCatSelect').value
+      });
+      $('#inspTitleInput').value = '';
+      $('#inspUrlInput').value = '';
+      saveState();
+      burstSparkles(e.clientX, e.clientY);
+      renderVault();
+      showToast('✨ تم الحفظ في خزنة الإلهام!');
+    });
+    $('#inspFilterSelect').addEventListener('change', renderVault);
+
+    // Spots Star Picker & Verdict Toggle
+    const updateStarPickerUI = () => {
+      $$('#spotStarPicker .star-btn').forEach((b) => {
+        b.classList.toggle('active', Number(b.dataset.star) <= selectedSpotRating);
+      });
+    };
+    $$('#spotStarPicker .star-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedSpotRating = Number(btn.dataset.star);
+        updateStarPickerUI();
+      });
+    });
+    $$('[data-spot-verdict]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedSpotVerdict = btn.dataset.spotVerdict;
+        $$('[data-spot-verdict]').forEach((b) => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    $('#addSpotBtn').addEventListener('click', (e) => {
+      const name = $('#spotNameInput').value.trim();
+      if (!name) return showToast('أدخلي اسم المطعم أو المكان أولاً');
+      App.state.spots = App.state.spots || [];
+      App.state.spots.unshift({
+        id: Date.now(),
+        name,
+        category: $('#spotCatSelect').value,
+        rating: selectedSpotRating,
+        note: $('#spotNoteInput').value.trim(),
+        worthReturning: selectedSpotVerdict === 'return'
+      });
+      $('#spotNameInput').value = '';
+      $('#spotNoteInput').value = '';
+      saveState();
+      burstSparkles(e.clientX, e.clientY);
+      renderVault();
+      showToast('📍 تمت إضافة المكان إلى دليلكِ!');
+    });
+
+    // "وين نروح اليوم؟ 🎲" (5-Star + Worth Returning Weekend Picker)
+    $('#whereToGoBtn').addEventListener('click', (e) => {
+      const candidates = (App.state.spots || []).filter((s) => Number(s.rating) === 5 && s.worthReturning);
+      const box = $('#whereToGoResult');
+      box.classList.remove('hidden');
+      if (!candidates.length) {
+        box.innerHTML = '🎲 لا توجد أماكن بتقييم <strong>5 نجوم</strong> و<strong>يستحق العودة ❤️</strong> بعد — أضيفي مكانكِ المفضل أولاً!';
+        return;
+      }
+      const pick = candidates[Math.floor(Math.random() * candidates.length)];
+      box.innerHTML = `
+        <div class="flex-between">
+          <div>
+            <div class="text-muted">🎲 اقتراح الويكند من مفضلاتكِ (5 نجوم ❤️):</div>
+            <strong style="font-size:1.12rem;">📍 ${escapeHtml(pick.name)}</strong>
+            <span class="badge badge-sky" style="margin-right:6px;">${escapeHtml(pick.category)}</span>
+            ${pick.note ? `<div class="text-muted mt-8">✨ أفضل طلب / ملاحظتك: ${escapeHtml(pick.note)}</div>` : ''}
+          </div>
+          <span class="stars-display" style="font-size:1.15rem;">★★★★★</span>
+        </div>
+      `;
+      burstSparkles(e.clientX, e.clientY);
+    });
+
+    // Wardrobe & Makeup Shopping / Renewal Schedule
+    if ($('#addShopRenewBtn')) {
+      $('#addShopRenewBtn').addEventListener('click', (e) => {
+        const name = ($('#shopRenewNameInput') && $('#shopRenewNameInput').value.trim()) || '';
+        if (!name) return showToast('أدخلي اسم القطعة أو منتج المكياج أولاً 🛍️💄');
+        App.state.wardrobe = App.state.wardrobe || { outfits: [], shoppingRenewals: [], closetAudit: [], weekendBag: [] };
+        if (!Array.isArray(App.state.wardrobe.shoppingRenewals)) App.state.wardrobe.shoppingRenewals = [];
+        App.state.wardrobe.shoppingRenewals.unshift({
+          id: Date.now(),
+          name,
+          category: ($('#shopRenewCatSelect') && $('#shopRenewCatSelect').value) || 'مكياج وتجميل',
+          date: ($('#shopRenewDateInput') && $('#shopRenewDateInput').value) || '',
+          note: ($('#shopRenewNoteInput') && $('#shopRenewNoteInput').value.trim()) || '',
+          purchased: false
+        });
+        $('#shopRenewNameInput').value = '';
+        if ($('#shopRenewDateInput')) $('#shopRenewDateInput').value = '';
+        if ($('#shopRenewNoteInput')) $('#shopRenewNoteInput').value = '';
+        saveState();
+        burstSparkles(e.clientX, e.clientY);
+        App.renderOverview();
+        renderWardrobe();
+        showToast('🛍️ تمت إضافة موعد الشراء / التجديد بنجاح!');
+      });
+    }
+
+    $$('[data-shoprenew-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedShopRenewFilter = btn.dataset.shoprenewFilter;
+        $$('[data-shoprenew-filter]').forEach((b) => b.classList.toggle('active-state', b === btn));
+        renderWardrobe();
+      });
+    });
+
+    $('#addAuditBtn').addEventListener('click', (e) => {
+      const name = $('#auditItemInput').value.trim();
+      if (!name) return showToast('أدخلي اسم القطعة أولاً');
+      App.state.wardrobe = App.state.wardrobe || { outfits: [], closetAudit: [] };
+      App.state.wardrobe.closetAudit.unshift({
+        id: Date.now(),
+        name,
+        status: $('#auditStatusSelect').value,
+        note: $('#auditNoteInput').value.trim(),
+        done: false
+      });
+      $('#auditItemInput').value = '';
+      $('#auditNoteInput').value = '';
+      saveState();
+      burstSparkles(e.clientX, e.clientY);
+      App.renderOverview();
+      renderWardrobe();
+      showToast('🧺 تمت إضافة القطعة لمتتبع جرد غرفة الملابس!');
+    });
+
+    $$('[data-audit-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedAuditFilter = btn.dataset.auditFilter;
+        $$('[data-audit-filter]').forEach((b) => b.classList.toggle('active-state', b === btn));
+        renderWardrobe();
+      });
+    });
+
+    // ---- Therapeutic Skincare & Body Renewal Protocol Events ----
+    if ($('#addSkincarePlanBtn')) {
+      $('#addSkincarePlanBtn').addEventListener('click', (e) => {
+        const title = ($('#newSkincarePlanTitleInput') && $('#newSkincarePlanTitleInput').value.trim()) || '';
+        if (!title) {
+          showToast('🎯 اكتبي اسم خطة العناية الجديدة أولاً');
+          return;
+        }
+        const goal = ($('#newSkincarePlanGoalInput') && $('#newSkincarePlanGoalInput').value.trim()) || '';
+        const sp = ensureSkincareProtocol();
+        const newPlan = {
+          id: 'plan-' + Date.now(),
+          title,
+          goal
+        };
+        sp.plans.push(newPlan);
+        sp.activePlanFilter = newPlan.id;
+        if ($('#newSkincarePlanTitleInput')) $('#newSkincarePlanTitleInput').value = '';
+        if ($('#newSkincarePlanGoalInput')) $('#newSkincarePlanGoalInput').value = '';
+        saveState();
+        renderSkincareProtocol();
+        burstSparkles(e.clientX, e.clientY);
+        showToast(`✨ تمت إضافة خطة العناية: "${title}"`);
+      });
+    }
+
+    if ($('#skincarePlansBar')) {
+      $('#skincarePlansBar').addEventListener('click', (e) => {
+        const sp = ensureSkincareProtocol();
+        const delPlan = e.target.closest('[data-skin-plan-del]');
+        if (delPlan) {
+          const id = delPlan.dataset.skinPlanDel;
+          sp.plans = sp.plans.filter((pl) => pl.id !== id);
+          if (sp.activePlanFilter === id) sp.activePlanFilter = 'all';
+          saveState();
+          renderSkincareProtocol();
+          showToast('🗑️ تم حذف الخطة');
+          return;
+        }
+        const filterBtn = e.target.closest('[data-skin-plan-filter]');
+        if (filterBtn) {
+          sp.activePlanFilter = filterBtn.dataset.skinPlanFilter;
+          saveState();
+          renderSkincareProtocol();
+        }
+      });
+    }
+
+    if ($('#addSkinProdBtn')) {
+      $('#addSkinProdBtn').addEventListener('click', (e) => {
+        const name = ($('#skinProdNameInput') && $('#skinProdNameInput').value.trim()) || '';
+        if (!name) {
+          showToast('🧴 اكتبي اسم المنتج العلاجي أو الجمالي أولاً');
+          return;
+        }
+        const sp = ensureSkincareProtocol();
+        const type = ($('#skinProdTypeSelect') && $('#skinProdTypeSelect').value) || 'سيروم 💧';
+        const planId = ($('#skinProdPlanSelect') && $('#skinProdPlanSelect').value) || (sp.plans[0] && sp.plans[0].id) || 'plan-spots';
+        const ingredient = ($('#skinProdIngredientSelect') && $('#skinProdIngredientSelect').value) || 'gentle';
+        const timing = ($('#skinProdTimingSelect') && $('#skinProdTimingSelect').value) || 'evening';
+
+        sp.products.unshift({
+          id: 'sp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          name,
+          type,
+          planId,
+          ingredient,
+          timing,
+          appliedDates: []
+        });
+        if ($('#skinProdNameInput')) $('#skinProdNameInput').value = '';
+        saveState();
+        renderSkincareProtocol();
+        burstSparkles(e.clientX, e.clientY);
+        showToast(`✨ تمت إضافة "${name}" إلى بروتوكول العناية!`);
+      });
+    }
+
+    if ($('#skincareProductsList')) {
+      $('#skincareProductsList').addEventListener('click', (e) => {
+        const sp = ensureSkincareProtocol();
+        const applyBtn = e.target.closest('[data-skin-apply]');
+        if (applyBtn) {
+          const prod = sp.products.find((p) => p.id === applyBtn.dataset.skinApply);
+          if (!prod) return;
+          prod.appliedDates = Array.isArray(prod.appliedDates) ? prod.appliedDates : [];
+          const today = todayISO();
+          const idx = prod.appliedDates.indexOf(today);
+          if (idx === -1) {
+            prod.appliedDates.push(today);
+            App.state.weeklyPoints = Math.min(100, App.state.weeklyPoints + 3);
+            burstSparkles(e.clientX, e.clientY);
+            showToast(`✨ تم تسجيل تطبيق "${prod.name}" اليوم (+3 نقاط) — استمري للنتائج الرائعة!`);
+          } else {
+            prod.appliedDates.splice(idx, 1);
+            showToast(`↺ تم إلغاء تسجيل "${prod.name}" لليوم`);
+          }
+          saveState();
+          renderSkincareProtocol();
+          App.renderOverview();
+          App.renderPlanner();
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-skin-del]');
+        if (delBtn) {
+          sp.products = sp.products.filter((p) => p.id !== delBtn.dataset.skinDel);
+          saveState();
+          renderSkincareProtocol();
+        }
+      });
+    }
+
+    // ---- Supabase Daily Health Sync Buttons ----
+    if ($('#syncHealthSupabaseBtn')) {
+      $('#syncHealthSupabaseBtn').addEventListener('click', () => fetchHealthFromSupabase(true));
+    }
+    if ($('#qaSyncHealthBtn')) {
+      $('#qaSyncHealthBtn').addEventListener('click', () => fetchHealthFromSupabase(true));
+    }
+    if ($('#overviewSyncHealthBtn')) {
+      $('#overviewSyncHealthBtn').addEventListener('click', () => fetchHealthFromSupabase(true));
+    }
+    if ($('#refreshWeeklyChartBtn')) {
+      $('#refreshWeeklyChartBtn').addEventListener('click', () => fetchHealthFromSupabase(true));
+    }
+
+    // ---- Weekly 7-Day Health Chart Metric Toggle (Fitness & Overview) ----
+    ['#weeklyHealthMetricBtns', '#overviewWeeklyHealthMetricBtns'].forEach((sel) => {
+      if ($(sel)) {
+        $(sel).addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-health-metric]');
+          if (!btn) return;
+          App.state.fitness.weeklyChartMetric = btn.dataset.healthMetric;
+          saveState();
+          renderWeeklyHealthChart();
+        });
+      }
+    });
+
+
+    // Delegated Clicks for Health, Fitness, Wardrobe & Vault
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-toggle-bag], [data-del-bag], [data-del-outfit], [data-toggle-shoprenew], [data-del-shoprenew], [data-toggle-audit], [data-del-audit], [data-mood-day], [data-toggle-supp], [data-del-supp], [data-renew-item], [data-toggle-workout], [data-toggle-prep], [data-del-appt], [data-export-ics], [data-move-insp], [data-grocery-insp], [data-del-insp], [data-toggle-spot-verdict], [data-del-spot]');
+      if (!t) return;
+
+      if (t.dataset.moodDay) {
+        editingMoodDay = t.dataset.moodDay;
+        #moodModalTitle.textContent = \مزاج يوم \\;
+        openModal('moodModal');
+      } else if (t.dataset.toggleSupp) {
+        const s = App.state.health.supplements.find((x) => String(x.id) === t.dataset.toggleSupp);
+        if (s) {
+          s.done = !s.done;
+          if (s.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHealth();
+        }
+      } else if (t.dataset.delSupp) {
+        const removed = App.state.health.supplements.find((x) => String(x.id) === t.dataset.delSupp);
+        if (!removed) return;
+        const idx = App.state.health.supplements.indexOf(removed);
+        App.state.health.supplements = App.state.health.supplements.filter((x) => String(x.id) !== t.dataset.delSupp);
+        saveState();
+        renderHealth();
+        showToast(\🗑️ تم حذف المكمل "\"\, {
+          onUndo: () => {
+            App.state.health.supplements.splice(idx, 0, removed);
+            saveState();
+            renderHealth();
+          }
+        });
+      } else if (t.dataset.renewItem) {
+        const r = App.state.health.renewals.find((x) => String(x.id) === t.dataset.renewItem);
+        if (r) {
+          r.lastRenewed = todayISO();
+          burstSparkles(e.clientX, e.clientY);
+          if (confirm(\تم إعادة ضبط عداد "\" 🔄\nهل ترغبين بإضافته لقائمة المشتريات الذكية للمرة القادمة؟\)) {
+            App.state.kitchen.groceries.unshift({ id: Date.now(), text: r.name, owner: 'mine', done: false });
+          }
+          saveState();
+          renderHealth();
+          if (App.renderKitchen) App.renderKitchen();
+        }
+      } else if (t.dataset.toggleWorkout) {
+        const w = App.state.fitness.workouts.find((x) => x.id === t.dataset.toggleWorkout);
+        if (w) {
+          w.done = !w.done;
+          if (w.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderFitness();
+        }
+      } else if (t.dataset.togglePrep) {
+        const [aId, pIdx] = t.dataset.togglePrep.split(':');
+        const appt = App.state.fitness.appointments.find((x) => String(x.id) === aId);
+        if (appt) {
+          appt.prepDone[Number(pIdx)] = !appt.prepDone[Number(pIdx)];
+          saveState();
+          renderFitness();
+        }
+      } else if (t.dataset.exportIcs) {
+        const appt = App.state.fitness.appointments.find((x) => String(x.id) === t.dataset.exportIcs);
+        if (appt && typeof exportAppointmentICS === 'function') {
+          exportAppointmentICS(appt);
+        }
+      } else if (t.dataset.delAppt) {
+        const removed = App.state.fitness.appointments.find((x) => String(x.id) === t.dataset.delAppt);
+        if (!removed) return;
+        const idx = App.state.fitness.appointments.indexOf(removed);
+        App.state.fitness.appointments = App.state.fitness.appointments.filter((x) => String(x.id) !== t.dataset.delAppt);
+        saveState();
+        renderAll();
+        showToast(\🗑️ تم حذف الموعد "\"\, {
+          onUndo: () => {
+            App.state.fitness.appointments.splice(idx, 0, removed);
+            saveState();
+            renderAll();
+            showToast('↩️ تمت استعادة الموعد ✨');
+          }
+        });
+      } else if (t.dataset.moveInsp) {
+        const item = (App.state.inspirations || []).find((x) => String(x.id) === t.dataset.moveInsp);
+        if (item) {
+          App.state.dailyMovedTasks = App.state.dailyMovedTasks || [];
+          App.state.dailyMovedTasks.unshift({
+            id: Date.now(),
+            title: item.title,
+            category: item.category,
+            url: item.url || '',
+            done: false
+          });
+          saveState();
+          burstSparkles(e.clientX, e.clientY);
+          if (App.renderPlanner) App.renderPlanner();
+          showToast(\⚡ تم نقل "\" إلى مهام اليوم في المخطط اليومي!\);
+        }
+      } else if (t.dataset.groceryInsp) {
+        const item = (App.state.inspirations || []).find((x) => String(x.id) === t.dataset.groceryInsp);
+        if (item) addToGroceries(\مستلزمات: \\, 'mine');
+      } else if (t.dataset.delInsp) {
+        const list = App.state.inspirations || [];
+        const removed = list.find((x) => String(x.id) === t.dataset.delInsp);
+        if (!removed) return;
+        const idx = list.indexOf(removed);
+        App.state.inspirations = list.filter((x) => String(x.id) !== t.dataset.delInsp);
+        saveState();
+        renderVault();
+        showToast(\🗑️ تم حذف "\"\, {
+          onUndo: () => {
+            App.state.inspirations.splice(idx, 0, removed);
+            saveState();
+            renderVault();
+          }
+        });
+      } else if (t.dataset.toggleSpotVerdict) {
+        const spot = (App.state.spots || []).find((x) => String(x.id) === t.dataset.toggleSpotVerdict);
+        if (spot) {
+          spot.worthReturning = !spot.worthReturning;
+          saveState();
+          renderVault();
+        }
+      } else if (t.dataset.delSpot) {
+        const list = App.state.spots || [];
+        const removed = list.find((x) => String(x.id) === t.dataset.delSpot);
+        if (!removed) return;
+        const idx = list.indexOf(removed);
+        App.state.spots = list.filter((x) => String(x.id) !== t.dataset.delSpot);
+        saveState();
+        renderVault();
+        showToast(\🗑️ تم حذف المكان "\"\, {
+          onUndo: () => {
+            App.state.spots.splice(idx, 0, removed);
+            saveState();
+            renderVault();
+          }
+        });
+      } else if (t.dataset.delOutfit) {
+        App.state.wardrobe.outfits = (App.state.wardrobe.outfits || []).filter((o) => String(o.id) !== t.dataset.delOutfit);
+        saveState();
+        if (App.renderOverview) App.renderOverview();
+        renderWardrobe();
+      } else if (t.dataset.toggleAudit) {
+        const item = (App.state.wardrobe.closetAudit || []).find((i) => String(i.id) === t.dataset.toggleAudit);
+        if (item) {
+          item.done = !item.done;
+          if (item.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          if (App.renderOverview) App.renderOverview();
+          renderWardrobe();
+        }
+      } else if (t.dataset.delAudit) {
+        App.state.wardrobe.closetAudit = (App.state.wardrobe.closetAudit || []).filter((i) => String(i.id) !== t.dataset.delAudit);
+        saveState();
+        if (App.renderOverview) App.renderOverview();
+        renderWardrobe();
+      } else if (t.dataset.toggleBag) {
+        const item = (App.state.wardrobe.weekendBag || []).find((b) => String(b.id) === t.dataset.toggleBag);
+        if (item) {
+          item.done = !item.done;
+          if (item.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderWardrobe();
+        }
+      } else if (t.dataset.delBag) {
+        App.state.wardrobe.weekendBag = (App.state.wardrobe.weekendBag || []).filter((b) => String(b.id) !== t.dataset.delBag);
+        saveState();
+        renderWardrobe();
+      } else if (t.dataset.toggleShoprenew) {
+        const list = (App.state.wardrobe && App.state.wardrobe.shoppingRenewals) || [];
+        const item = list.find((x) => String(x.id) === t.dataset.toggleShoprenew);
+        if (item) {
+          item.purchased = !item.purchased;
+          if (item.purchased) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          if (App.renderOverview) App.renderOverview();
+          renderWardrobe();
+          showToast(item.purchased ? \✅ تم شراء / تجديد "\" بنجاح!\ : \↺ أُعيد "\" إلى قائمة الانتظار\);
+        }
+      } else if (t.dataset.delShoprenew) {
+        if (App.state.wardrobe && Array.isArray(App.state.wardrobe.shoppingRenewals)) {
+          App.state.wardrobe.shoppingRenewals = App.state.wardrobe.shoppingRenewals.filter((x) => String(x.id) !== t.dataset.delShoprenew);
+          saveState();
+          if (App.renderOverview) App.renderOverview();
+          renderWardrobe();
+        }
+      }
+    });
+  };
+
+  App.renderHealth = renderHealth;
+  App.renderSkincareProtocol = renderSkincareProtocol;
+  App.renderInbodyChart = renderInbodyChart;
+  App.renderWeeklyHealthChart = renderWeeklyHealthChart;
+  App.renderFitness = renderFitness;
+  App.renderWardrobe = renderWardrobe;
+  App.renderVault = renderVault;
+  App.renderSyncModal = renderSyncModal;
+  App.fetchHealthFromSupabase = fetchHealthFromSupabase;
+
+  App.registerRenderer(renderHealth);
+  App.registerRenderer(renderFitness);
+  App.registerRenderer(renderWardrobe);
+  App.registerRenderer(renderVault);
+  App.registerBinder(bindHealthLifestyleEvents);
+})();

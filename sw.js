@@ -1,11 +1,15 @@
-const CACHE_NAME = 'auraflow-cache-v10';
+const CACHE_NAME = 'auraflow-cache-v12';
 const STATIC_ASSETS = [
   './',
   './index.html',
   './styles.css',
   './sync.js',
   './spiritual-data.js',
-  './app.js',
+  './js/core.js',
+  './js/planner-spiritual.js',
+  './js/home-finance.js',
+  './js/kitchen-coffee.js',
+  './js/health-lifestyle.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
@@ -29,7 +33,11 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-  if (event.request.url.includes('supabase.co') || event.request.url.includes('aladhan.com')) return;
+  if (
+    event.request.url.includes('supabase.co') ||
+    event.request.url.includes('aladhan.com') ||
+    event.request.url.includes('open-meteo.com')
+  ) return;
 
   event.respondWith(
     caches.match(event.request).then((cached) => {

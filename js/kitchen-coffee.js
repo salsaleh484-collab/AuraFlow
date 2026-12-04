@@ -1,0 +1,1692 @@
+/* ==========================================================================
+   AuraFlow — Kitchen, Sourdough, Protein, Picky Eater & Coffee/Tea (js/kitchen-coffee.js)
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  const App = window.AuraApp;
+  const { $, , escapeHtml, todayISO, formatTimer, saveState, showToast, burstSparkles, openModal, closeModal, defaultState, addToGroceries, addGroceryUnique } = App;
+  const renderAll = () => App.renderAll();
+  const renderKitchen = () => {
+    const k = App.state.kitchen;
+    $$('[data-mealprep]').forEach((b) => b.classList.toggle('active', b.dataset.mealprep === k.mealPrepMode));
+    $('#myMealsText').value = k.myMeals || '';
+    $('#husbandMealsText').value = k.husbandMeals || '';
+    $('#mealsLastUpdated').textContent = `تحديث جدولي: ${k.lastUpdatedMy || 'لم يُحدّث بعد'} | تحديث جدول زوجي: ${k.lastUpdatedHusband || 'لم يُحدّث بعد'}`;
+
+    $('#dessertNoteInput').value = k.dessertNote || '';
+    $('#toggleDessertDoneBtn').textContent = k.dessertDone ? '✓ استمتعت بحصتي' : 'لم أتناولها بعد';
+    $('#toggleDessertDoneBtn').classList.toggle('active-state', k.dessertDone);
+    $('#fastFoodCount').textContent = k.fastFoodCount || 0;
+
+    // Smart Hydration Tracker (ml / L + Editable Quick Presets)
+    const waterMl = Number(k.waterMl) || 0;
+    const goalMl = Math.max(200, Number(k.waterGoalMl) || 2500);
+    const unit = k.waterGoalUnit || 'L';
+    const pct = Math.min(100, Math.round((waterMl / goalMl) * 100));
+
+    if ($('#waterGoalUnitSelect')) $('#waterGoalUnitSelect').value = unit;
+    if ($('#waterGoalInput')) {
+      $('#waterGoalInput').value = unit === 'L' ? +(goalMl / 1000).toFixed(2) : goalMl;
+    }
+    if ($('#kitchenWaterPct')) $('#kitchenWaterPct').textContent = `${pct}%`;
+    if ($('#kitchenWaterText')) $('#kitchenWaterText').textContent = `${waterMl.toLocaleString('ar-SA')} مل`;
+    if ($('#kitchenWaterLevel')) $('#kitchenWaterLevel').style.height = `${pct}%`;
+    if ($('#kitchenWaterLiters')) {
+      $('#kitchenWaterLiters').textContent = `${(waterMl / 1000).toFixed(2)} / ${(goalMl / 1000).toFixed(2)} لتر`;
+    }
+
+    const presets = Array.isArray(k.waterPresets) && k.waterPresets.length
+      ? k.waterPresets
+      : [
+          { id: 'p1', label: 'كوب', icon: '🥛', ml: 250 },
+          { id: 'p2', label: 'قارورة صغيرة', icon: '🧴', ml: 330 },
+          { id: 'p3', label: 'قارورة وسط', icon: '💧', ml: 500 },
+          { id: 'p4', label: 'مطارة / كبيرة', icon: '🫗', ml: 1000 }
+        ];
+
+    if ($('#hydrationPresetsGrid')) {
+      $('#hydrationPresetsGrid').innerHTML = presets
+        .map(
+          (p) => `
+        <button type="button" class="hydration-preset-btn" data-add-water-ml="${p.ml}">
+          <span>${p.icon} ${escapeHtml(p.label)}</span>
+          <strong class="text-gold">+${p.ml} مل</strong>
+        </button>`
+        )
+        .join('');
+    }
+
+    if ($('#editPresetsPanel')) {
+      $('#editPresetsPanel').innerHTML = `
+        <div class="text-muted mb-8">عدّلي سعة الأزرار السريعة (بالمل) لتناسب قواريركِ اليومية:</div>
+        <div class="form-row mb-8">
+          ${presets
+            .map(
+              (p, i) => `
+            <div style="flex:1 1 110px;">
+              <label class="text-muted">${p.icon} ${escapeHtml(p.label)}</label>
+              <input type="number" min="50" max="5000" value="${p.ml}" data-preset-edit-idx="${i}" />
+            </div>`
+            )
+            .join('')}
+        </div>
+        <button type="button" class="btn btn-sm btn-primary" id="savePresetsBtn">حفظ سعات الأزرار ✨</button>
+      `;
+    }
+
+    // Grocery List
+    $('#groceryList').innerHTML = k.groceries.length
+      ? k.groceries
+          .map(
+            (g) => `
+      <div class="check-item ${g.done ? 'checked' : ''}">
+        <div class="check-left" data-toggle-grocery="${g.id}">
+          <span class="custom-check">${g.done ? '✓' : ''}</span>
+          <span class="check-text">${escapeHtml(g.text)}</span>
+        </div>
+        <div class="flex-gap">
+          <span class="badge ${g.owner === 'husband' ? 'badge-sky' : 'badge-peach'}">${g.owner === 'husband' ? 'زوجي' : 'لي'}</span>
+          <button type="button" class="btn btn-sm" data-del-grocery="${g.id}">✕</button>
+        </div>
+      </div>`
+          )
+          .join('')
+      : '<p class="text-muted">قائمة المشتريات فارغة وجاهزة ✨</p>';
+
+    // Favorite Dishes
+    $('#favDishesList').innerHTML = k.favDishes.length
+      ? k.favDishes
+          .map(
+            (d, idx) => `
+      <span class="badge badge-rose" style="padding:7px 12px; gap:8px;">
+        ❤️ ${escapeHtml(d)}
+        <button type="button" data-del-fav="${idx}" style="background:none;border:none;color:inherit;cursor:pointer;">✕</button>
+      </span>`
+          )
+          .join('')
+      : '<span class="text-muted">أضيفي أطباقك المفضلة هنا ❤️</span>';
+
+    // Picky Eater Profile (3 Editable Quick Lists)
+    const pe = k.pickyEater || { disliked: [], addicted: [], challenge: [], bonusPointsEarned: 0 };
+    const triedTotal = (pe.challenge || []).reduce((acc, c) => acc + (c.triedCount || (c.tried ? 1 : 0)), 0);
+    if ($('#pickyBonusBadge')) {
+      $('#pickyBonusBadge').textContent = `🌟 تحديات منجزة: ${triedTotal} (+${pe.bonusPointsEarned || 0} نقطة)`;
+    }
+
+    const renderPickyChips = (list, key, icon) =>
+      list.length
+        ? list
+            .map(
+              (item, idx) => `
+        <span class="picky-chip">
+          <span>${icon} ${escapeHtml(item)}</span>
+          <button type="button" data-del-picky="${key}:${idx}" title="حذف">✕</button>
+        </span>`
+            )
+            .join('')
+        : '<span class="text-muted">لا توجد عناصر بعد — أضيفي أول صنف ✨</span>';
+
+    if ($('#pickyDislikedList')) $('#pickyDislikedList').innerHTML = renderPickyChips(pe.disliked || [], 'disliked', '🚫');
+    if ($('#pickyAddictedList')) $('#pickyAddictedList').innerHTML = renderPickyChips(pe.addicted || [], 'addicted', '❤️');
+
+    if ($('#pickyChallengeList')) {
+      const challenges = pe.challenge || [];
+      $('#pickyChallengeList').innerHTML = challenges.length
+        ? challenges
+            .map(
+              (c) => `
+          <div class="picky-challenge-item ${c.tried ? 'tried' : ''}">
+            <div>
+              <strong>✨ ${escapeHtml(c.name)}</strong>
+              ${c.triedCount ? `<div class="text-muted">🎉 تمت التجربة ${c.triedCount} مرة</div>` : ''}
+            </div>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-sm btn-sky" data-grocery-picky="${escapeHtml(c.name)}" title="أضف للمقاضي">🛒 أضف للمقاضي</button>
+              <button type="button" class="btn btn-sm ${c.tried ? 'btn-mint' : 'btn-gold'}" data-try-challenge="${c.id}">
+                ${c.tried ? '🎉 جربتها مجدداً! (+10)' : '🎉 جربتها اليوم!'}
+              </button>
+              <button type="button" class="btn btn-sm" data-del-picky="challenge:${c.id}" title="حذف">✕</button>
+            </div>
+          </div>`
+            )
+            .join('')
+        : '<span class="text-muted">أضيفي أكلة جديدة تودين التشجع لتجربتها 💛</span>';
+    }
+
+    // List 4: Veggies, Fruits & Grains Mini Challenge
+    const produceList = pe.produceChallenge || [];
+    const triedProduceCount = produceList.filter((p) => p.tried).length;
+    if ($('#pickyProduceCountBadge')) {
+      $('#pickyProduceCountBadge').textContent = `${triedProduceCount} مجرّب بنجاح`;
+    }
+    if ($('#pickyProduceList')) {
+      $('#pickyProduceList').innerHTML = produceList.length
+        ? produceList
+            .map(
+              (item) => `
+          <div class="picky-challenge-item ${item.tried ? 'tried' : ''}">
+            <div>
+              <strong>${escapeHtml(item.kind || '🥦')} — ${escapeHtml(item.name)}</strong>
+              ${item.triedCount ? `<div class="text-muted">✅ جُرب بنجاح ${item.triedCount} مرة${item.lastTriedAt ? ` (${item.lastTriedAt})` : ''}</div>` : '<div class="text-muted">عنصر جديد بانتظار التجربة 🌱</div>'}
+            </div>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-sm btn-sky" data-grocery-picky="${escapeHtml(item.name)}" title="أضف للمقاضي">🛒</button>
+              <button type="button" class="btn btn-sm ${item.tried ? 'btn-mint' : 'btn-gold'}" data-try-produce="${item.id}">
+                ${item.tried ? '✅ جربته مجدداً!' : 'جربته بنجاح! ✅'}
+              </button>
+              <button type="button" class="btn btn-sm" data-del-produce="${item.id}" title="حذف">✕</button>
+            </div>
+          </div>`
+            )
+            .join('')
+        : '<span class="text-muted">أضيفي نوع خضار أو فاكهة أو حبوب جديدة لتجربتها هذا الأسبوع 🥦🍎🌾</span>';
+    }
+
+    renderSourdoughPantry();
+  };
+
+  // =========================================================================
+  // Sourdough Bakery, Dough Stage Timer, Protein Tracker & Pantry Inventory
+  // =========================================================================
+  const DOUGH_STAGES = [
+    { key: 'autolyse', label: 'الخلط والراحة (Autolyse)', short: 'الخلط والراحة', defaultMin: 45 },
+    { key: 'bulk', label: 'الطي والتخمير الأول (Bulk)', short: 'الطي والتخمير الأول', defaultMin: 240 },
+    { key: 'cold', label: 'التشكيل والتخمير البارد بالثلاجة', short: 'التشكيل والتخمير البارد', defaultMin: 720 },
+    { key: 'bake', label: 'الخبز 🔥', short: 'الخبز 🔥', defaultMin: 45 }
+  ];
+
+  const PROTEIN_TYPES = {
+    shake: { icon: '🥛', label: 'مخفوق بالحليب' },
+    dessert: { icon: '🍪', label: 'في حلى منزلي' },
+    meal: { icon: '🥣', label: 'في وجبة' }
+  };
+
+  let doughTimerInterval = null;
+
+  const ensureSourdoughPantryState = () => {
+    if (!App.state.kitchen.sourdough) {
+      App.state.kitchen.sourdough = defaultState().kitchen.sourdough;
+    }
+    const sd = App.state.kitchen.sourdough;
+    if (!sd.dough) sd.dough = defaultState().kitchen.sourdough.dough;
+    if (!sd.dough.stageDurationsMin) sd.dough.stageDurationsMin = defaultState().kitchen.sourdough.dough.stageDurationsMin;
+    if (!Array.isArray(sd.dough.completedStages)) sd.dough.completedStages = [];
+    if (!sd.proteinLogsByDay || typeof sd.proteinLogsByDay !== 'object') sd.proteinLogsByDay = {};
+    if (!Array.isArray(sd.recipes)) sd.recipes = [];
+
+    if (!App.state.kitchen.pantry || !Array.isArray(App.state.kitchen.pantry.categories)) {
+      App.state.kitchen.pantry = defaultState().kitchen.pantry;
+    }
+    return { sd, pantry: App.state.kitchen.pantry };
+  };
+
+  const formatClockHMS = (totalSeconds) => {
+    const sec = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = sec % 60;
+    return [h, m, s].map((v) => String(v).padStart(2, '0')).join(':');
+  };
+
+  const formatArabicDateTime = (iso) => {
+    if (!iso) return 'لم تُسجّل بعد';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return 'لم تُسجّل بعد';
+    return d.toLocaleString('ar-SA', {
+      weekday: 'short',
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  };
+
+  const playGentleChime = () => {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+      [523.25, 659.25, 783.99].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + i * 0.14);
+        gain.gain.setValueAtTime(0.001, now + i * 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.12, now + i * 0.14 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.14);
+        osc.stop(now + i * 0.14 + 0.48);
+      });
+    } catch {}
+  };
+
+  const copyTextToClipboard = async (text) => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {}
+    }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch {
+      return false;
+    }
+  };
+
+
+
+  const getDoughRemainingSec = (dough) => {
+    if (dough.running && dough.endAt) {
+      return Math.max(0, Math.ceil((dough.endAt - Date.now()) / 1000));
+    }
+    const stageInfo = DOUGH_STAGES.find((s) => s.key === dough.activeStage) || DOUGH_STAGES[0];
+    const totalSec = Math.max(60, (Number(dough.stageDurationsMin[dough.activeStage]) || stageInfo.defaultMin) * 60);
+    return typeof dough.remainingSec === 'number' ? Math.max(0, dough.remainingSec) : totalSec;
+  };
+
+  const updateDoughTimerUI = () => {
+    const { sd } = ensureSourdoughPantryState();
+    const dough = sd.dough;
+    const stageInfo = DOUGH_STAGES.find((s) => s.key === dough.activeStage) || DOUGH_STAGES[0];
+    const totalSec = Math.max(60, (Number(dough.stageDurationsMin[dough.activeStage]) || stageInfo.defaultMin) * 60);
+    const remSec = getDoughRemainingSec(dough);
+
+    const displayEl = $('#doughTimerDisplay');
+    if (displayEl) {
+      displayEl.textContent = formatClockHMS(remSec);
+      displayEl.classList.toggle('running', !!dough.running);
+    }
+
+    const fillEl = $('#doughProgressFill');
+    if (fillEl) {
+      const pct = Math.min(100, Math.max(0, ((totalSec - remSec) / totalSec) * 100));
+      fillEl.style.width = `${pct}%`;
+    }
+
+    const toggleBtn = $('#toggleDoughTimerBtn');
+    if (toggleBtn) {
+      toggleBtn.textContent = dough.running ? '⏸️ إيقاف مؤقت' : remSec < totalSec && remSec > 0 ? '▶️ استكمال المؤقت' : '▶️ تشغيل المؤقت';
+    }
+  };
+
+  const syncDoughTimerLoop = () => {
+    const { sd } = ensureSourdoughPantryState();
+    const dough = sd.dough;
+    if (doughTimerInterval) {
+      clearInterval(doughTimerInterval);
+      doughTimerInterval = null;
+    }
+    if (!dough.running || !dough.endAt) return;
+
+    doughTimerInterval = setInterval(() => {
+      const rem = getDoughRemainingSec(dough);
+      dough.remainingSec = rem;
+      updateDoughTimerUI();
+      if (rem <= 0) {
+        clearInterval(doughTimerInterval);
+        doughTimerInterval = null;
+        dough.running = false;
+        dough.endAt = null;
+        dough.remainingSec = 0;
+        if (!dough.completedStages.includes(dough.activeStage)) {
+          dough.completedStages.push(dough.activeStage);
+        }
+        saveState();
+        playGentleChime();
+        const stageInfo = DOUGH_STAGES.find((s) => s.key === dough.activeStage) || DOUGH_STAGES[0];
+        renderSourdoughPantry();
+        showToast(`⏱️ انتهى مؤقت مرحلة "${stageInfo.short}"! تفقدي العجينة الآن 🍞`);
+      }
+    }, 1000);
+  };
+
+  const renderSourdoughPantry = () => {
+    if (!$('#sourdoughPantryCard')) return;
+    const { sd, pantry } = ensureSourdoughPantryState();
+
+    // Sub-tabs active state
+    const activeTab = sd.activeSubtab === 'pantry' ? 'pantry' : 'bakery';
+    $$('[data-kitchen-sp-tab]').forEach((btn) => {
+      const isActive = btn.dataset.kitchenSpTab === activeTab;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+    if ($('#sp-panel-bakery')) $('#sp-panel-bakery').classList.toggle('active', activeTab === 'bakery');
+    if ($('#sp-panel-pantry')) $('#sp-panel-pantry').classList.toggle('active', activeTab === 'pantry');
+
+    // 1. Sourdough Starter Tracker
+    $$('[data-starter-loc]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.starterLoc === sd.location);
+    });
+    const counterWrap = $('#starterCounterIntervalWrap');
+    if (counterWrap) {
+      counterWrap.classList.toggle('hidden', sd.location !== 'counter');
+    }
+    $$('[data-starter-interval]').forEach((btn) => {
+      btn.classList.toggle('active', Number(btn.dataset.starterInterval) === Number(sd.counterIntervalHours || 12));
+    });
+
+    if ($('#starterLastFedText')) {
+      $('#starterLastFedText').textContent = formatArabicDateTime(sd.lastFedAt);
+    }
+
+    const nextFedEl = $('#starterNextFedText');
+    const dueBadgeEl = $('#starterDueBadge');
+    if (sd.lastFedAt) {
+      const lastDate = new Date(sd.lastFedAt);
+      const intervalHours = sd.location === 'fridge' ? 7 * 24 : Number(sd.counterIntervalHours || 12);
+      const nextDate = new Date(lastDate.getTime() + intervalHours * 3600 * 1000);
+      const diffMs = nextDate.getTime() - Date.now();
+      if (nextFedEl) nextFedEl.textContent = formatArabicDateTime(nextDate.toISOString());
+
+      if (dueBadgeEl) {
+        dueBadgeEl.classList.remove('badge-gold', 'badge-mint', 'badge-rose');
+        if (diffMs <= 0) {
+          dueBadgeEl.classList.add('badge-rose');
+          dueBadgeEl.textContent = '🌾 حان وقت التغذية الآن!';
+        } else {
+          const totalHrs = Math.ceil(diffMs / (3600 * 1000));
+          const days = Math.floor(totalHrs / 24);
+          const hrs = totalHrs % 24;
+          const remainStr = days > 0 ? `${days} يوم${hrs > 0 ? ` و ${hrs} س` : ''}` : `${totalHrs} ساعة`;
+          if (totalHrs <= 3) {
+            dueBadgeEl.classList.add('badge-gold');
+            dueBadgeEl.textContent = `⏰ قريباً (متبقي ${remainStr})`;
+          } else {
+            dueBadgeEl.classList.add('badge-mint');
+            dueBadgeEl.textContent = `✓ نشطة (متبقي ${remainStr})`;
+          }
+        }
+      }
+    } else {
+      if (nextFedEl) nextFedEl.textContent = 'اضغطي «تمت التغذية الآن» لحساب الموعد';
+      if (dueBadgeEl) {
+        dueBadgeEl.className = 'badge badge-gold';
+        dueBadgeEl.textContent = 'بانتظار أول تغذية';
+      }
+    }
+
+    const ratioInput = $('#starterRatioInput');
+    if (ratioInput && document.activeElement !== ratioInput) {
+      ratioInput.value = sd.feedingRatio || '1:1:1';
+    }
+    $$('[data-starter-ratio]').forEach((btn) => {
+      btn.classList.toggle('active-ratio', btn.dataset.starterRatio === (sd.feedingRatio || '1:1:1'));
+    });
+
+    const discardInput = $('#starterDiscardInput');
+    const discardGrams = Math.max(0, Number(sd.discardGrams) || 0);
+    if (discardInput && document.activeElement !== discardInput) {
+      discardInput.value = discardGrams;
+    }
+
+    // 2. Dough Stage Tracker
+    const dough = sd.dough;
+    const activeStageInfo = DOUGH_STAGES.find((s) => s.key === dough.activeStage) || DOUGH_STAGES[0];
+    if ($('#doughActiveBadge')) $('#doughActiveBadge').textContent = `المرحلة: ${activeStageInfo.short}`;
+    if ($('#doughStageLabel')) $('#doughStageLabel').textContent = activeStageInfo.label;
+
+    $$('[data-dough-stage]').forEach((btn) => {
+      const st = btn.dataset.doughStage;
+      btn.classList.toggle('active', st === dough.activeStage);
+      btn.classList.toggle('completed', dough.completedStages.includes(st) && st !== dough.activeStage);
+    });
+
+    const stageMins = Math.max(1, Number(dough.stageDurationsMin[dough.activeStage]) || activeStageInfo.defaultMin);
+    const hrsInput = $('#doughDurationHours');
+    const minsInput = $('#doughDurationMins');
+    if (hrsInput && document.activeElement !== hrsInput) hrsInput.value = Math.floor(stageMins / 60);
+    if (minsInput && document.activeElement !== minsInput) minsInput.value = stageMins % 60;
+
+    updateDoughTimerUI();
+    if (dough.running && !doughTimerInterval) syncDoughTimerLoop();
+
+    // 3. Protein Scoop Tracker (Today)
+    const todayKey = todayISO();
+    const todayLogs = Array.isArray(sd.proteinLogsByDay[todayKey]) ? sd.proteinLogsByDay[todayKey] : [];
+    if ($('#proteinTodayCountBadge')) {
+      $('#proteinTodayCountBadge').textContent = `اليوم: ${todayLogs.length} سكوب`;
+    }
+    if ($('#proteinTodayLogList')) {
+      $('#proteinTodayLogList').innerHTML = todayLogs.length
+        ? todayLogs
+            .map(
+              (log) => `
+          <span class="protein-log-chip">
+            <span>${escapeHtml(log.icon || '🥤')} ${escapeHtml(log.label)}</span>
+            <small class="text-muted">${escapeHtml(log.time || '')}</small>
+            <button type="button" data-del-protein-log="${log.id}" title="تراجع">✕</button>
+          </span>`
+            )
+            .join('')
+        : '<span class="text-muted">لم تسجلي سكوب بروتين اليوم بعد — اختاري طريقتكِ المفضلة أعلاه ✨</span>';
+    }
+
+    // 4. Sourdough & Protein Recipes
+    const recipes = sd.recipes || [];
+    if ($('#spRecipesCountBadge')) {
+      $('#spRecipesCountBadge').textContent = `${recipes.length} وصفات`;
+    }
+    if ($('#spRecipesList')) {
+      $('#spRecipesList').innerHTML = recipes.length
+        ? recipes
+            .map(
+              (r) => `
+          <div class="sp-recipe-item">
+            <div style="flex:1 1 auto;">
+              <div class="flex-gap" style="flex-wrap:wrap;">
+                <strong>${escapeHtml(r.name)}</strong>
+                <span class="badge badge-gold">${escapeHtml(r.tag || 'ساوردو & بروتين')}</span>
+              </div>
+              ${r.ingredients ? `<div class="sp-recipe-ingredients">🥣 ${escapeHtml(r.ingredients)}</div>` : ''}
+            </div>
+            <div class="flex-gap" style="flex-shrink:0;">
+              <button type="button" class="btn btn-sm btn-sky" data-grocery-sp-recipe="${r.id}" title="أضف المكونات للمقاضي">🛒 أضف المكونات للمقاضي</button>
+              <button type="button" class="btn btn-sm" data-del-sp-recipe="${r.id}" title="حذف الوصفة">✕</button>
+            </div>
+          </div>`
+            )
+            .join('')
+        : '<p class="text-muted">لا توجد وصفات محفوظة بعد — أضيفي مثلاً «بروتين بار الساوردو» 🍞🍪</p>';
+    }
+
+    // 5. Pantry Inventory (Tab 2)
+    let availCount = 0;
+    let lowCount = 0;
+    let outCount = 0;
+    (pantry.categories || []).forEach((cat) => {
+      (cat.items || []).forEach((it) => {
+        if (it.status === 'available') availCount++;
+        else if (it.status === 'low') lowCount++;
+        else if (it.status === 'out') outCount++;
+      });
+    });
+
+    if ($('#pantryAvailableCount')) $('#pantryAvailableCount').textContent = `🟢 متوفر: ${availCount}`;
+    if ($('#pantryLowCount')) $('#pantryLowCount').textContent = `🟡 قارب على النفاد: ${lowCount}`;
+    if ($('#pantryOutCount')) $('#pantryOutCount').textContent = `🔴 نفد: ${outCount}`;
+    if ($('#pantryDiscardPreview')) $('#pantryDiscardPreview').textContent = `🫙 فائض الساوردو: ${discardGrams} جم`;
+
+    const gridEl = $('#pantryCategoriesGrid');
+    if (gridEl) {
+      gridEl.innerHTML = (pantry.categories || []).length
+        ? pantry.categories
+            .map((cat) => {
+              const items = cat.items || [];
+              const itemsHtml = items.length
+                ? items
+                    .map(
+                      (it) => `
+                  <div class="pantry-item-row status-${escapeHtml(it.status || 'available')}">
+                    <span class="pantry-item-name">${escapeHtml(it.name)}</span>
+                    <div class="pantry-status-group">
+                      <button type="button" class="pantry-status-btn ${it.status === 'available' ? 'active-available' : ''}" data-pantry-status="${cat.id}|${it.id}|available" title="متوفر">🟢 متوفر</button>
+                      <button type="button" class="pantry-status-btn ${it.status === 'low' ? 'active-low' : ''}" data-pantry-status="${cat.id}|${it.id}|low" title="قارب على النفاد">🟡 قارب</button>
+                      <button type="button" class="pantry-status-btn ${it.status === 'out' ? 'active-out' : ''}" data-pantry-status="${cat.id}|${it.id}|out" title="نفد - أضف للمقاضي">🔴 نفد</button>
+                      <button type="button" class="btn btn-sm" style="padding:3px 7px;" data-edit-pantry-item="${cat.id}|${it.id}" title="تعديل الاسم">✏️</button>
+                      <button type="button" class="btn btn-sm" style="padding:3px 7px;" data-del-pantry-item="${cat.id}|${it.id}" title="حذف">✕</button>
+                    </div>
+                  </div>`
+                    )
+                    .join('')
+                : '<p class="text-muted" style="font-size:0.82rem;">لا توجد منتجات في هذا التصنيف بعد — أضيفي أول منتج أعلاه ✨</p>';
+
+              return `
+                <div class="pantry-cat-card" data-pantry-cat-card="${cat.id}">
+                  <div class="pantry-cat-head">
+                    <div class="flex-gap">
+                      <span class="pantry-cat-title">${escapeHtml(cat.name)}</span>
+                      <span class="badge">${items.length}</span>
+                    </div>
+                    <div class="flex-gap">
+                      <button type="button" class="btn btn-sm" data-rename-pantry-cat="${cat.id}" title="تعديل اسم التصنيف">✏️</button>
+                      <button type="button" class="btn btn-sm" data-del-pantry-cat="${cat.id}" title="حذف التصنيف">🗑️</button>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <input type="text" data-pantry-add-input="${cat.id}" placeholder="أضيفي منتجاً لهذا التصنيف..." />
+                    <button type="button" class="btn btn-sm btn-mint" style="flex:0 0 auto;" data-pantry-add-btn="${cat.id}">+ إضافة</button>
+                  </div>
+                  <div class="pantry-items-list">${itemsHtml}</div>
+                </div>`;
+            })
+            .join('')
+        : '<p class="text-muted">أضيفي تصنيفاً لبدء جرد مطبخكِ 🧂</p>';
+    }
+  };
+
+  // =========================================================================
+  // Pour-Over Coffee & Tea Corner + Mood & Sweet Pairing (15-Min Cozy Break)
+  // =========================================================================
+  let pourTimerInterval = null;
+  let pourSecondsElapsed = 0;
+  let selectedRecipeRating = 5;
+  let cozyBreakInterval = null;
+  let cozyBreakSeconds = 900; // 15 min
+  let cozyBreakPaused = false;
+
+  const updatePourStageUI = () => {
+    const ct = App.state.coffeeTea || { method: 'V60', grams: 15, ratio: 15 };
+    const grams = Math.max(5, Number(ct.grams) || 15);
+    const ratio = Number(ct.ratio) || 15;
+    const totalWater = Math.round(grams * ratio);
+    const bloomWater = Math.round(grams * 2);
+    const pour1Water = Math.round(totalWater * 0.6);
+
+    if ($('#brewTotalWaterText')) $('#brewTotalWaterText').textContent = `${totalWater} مل`;
+    if ($('#stageBloomWater')) $('#stageBloomWater').textContent = `${bloomWater} مل`;
+    if ($('#stagePour1Water')) $('#stagePour1Water').textContent = `حتى ${pour1Water} مل`;
+    if ($('#stagePour2Water')) $('#stagePour2Water').textContent = `حتى ${totalWater} مل`;
+    if ($('#pourTimerDisplay')) $('#pourTimerDisplay').textContent = formatTimer(pourSecondsElapsed);
+
+    const s1 = $('#pourStage1');
+    const s2 = $('#pourStage2');
+    const s3 = $('#pourStage3');
+    const lbl = $('#pourStageLiveLabel');
+    if (s1 && s2 && s3 && lbl) {
+      [s1, s2, s3].forEach((el) => el.classList.remove('active-stage', 'done-stage'));
+      if (pourSecondsElapsed === 0 && !pourTimerInterval) {
+        lbl.textContent = `جاهزة للترطيب (Bloom: ${bloomWater} مل) ☕`;
+      } else if (pourSecondsElapsed < 45) {
+        s1.classList.add('active-stage');
+        lbl.textContent = `الآن: الترطيب (Bloom) — صبّي ${bloomWater} مل بهدوء 💧`;
+      } else if (pourSecondsElapsed < 90) {
+        s1.classList.add('done-stage');
+        s2.classList.add('active-stage');
+        lbl.textContent = `الآن: الصبة الأولى — حتى ${pour1Water} مل ☕`;
+      } else if (pourSecondsElapsed < 150) {
+        s1.classList.add('done-stage');
+        s2.classList.add('done-stage');
+        s3.classList.add('active-stage');
+        lbl.textContent = `الآن: الصبة الثانية — حتى ${totalWater} مل ✨`;
+      } else {
+        s1.classList.add('done-stage');
+        s2.classList.add('done-stage');
+        s3.classList.add('done-stage');
+        lbl.textContent = 'اكتمل الاستخلاص — بالعافية قهوتكِ المقطرة ☕✨';
+      }
+    }
+  };
+
+  const renderCoffee = () => {
+    const ct = App.state.coffeeTea || { method: 'V60', grams: 15, ratio: 15, currentDrinkLabel: 'قهوة مقطرة V60 (15g)', recipes: [] };
+    $$('[data-brew-method]').forEach((b) => b.classList.toggle('active', b.dataset.brewMethod === ct.method));
+    $$('[data-brew-ratio]').forEach((b) => b.classList.toggle('active', Number(b.dataset.brewRatio) === Number(ct.ratio)));
+    if ($('#coffeeGramsInput')) $('#coffeeGramsInput').value = ct.grams || 15;
+    updatePourStageUI();
+
+    const drinkLabel = ct.currentDrinkLabel || `قهوة مقطرة ${ct.method} (${ct.grams}g)`;
+    const dessertLabel = (App.state.kitchen && App.state.kitchen.dessertNote && App.state.kitchen.dessertNote.trim()) || 'حصة الحلى اليومية 🍫';
+    if ($('#pairingDrinkLabel')) $('#pairingDrinkLabel').textContent = drinkLabel;
+    if ($('#pairingDessertLabel')) $('#pairingDessertLabel').textContent = dessertLabel;
+
+    const listEl = $('#coffeeRecipesList');
+    if (listEl) {
+      const recipes = ct.recipes || [];
+      listEl.innerHTML = recipes.length
+        ? recipes
+            .map((r) => {
+              const stars = '★'.repeat(r.rating || 5) + '☆'.repeat(5 - (r.rating || 5));
+              return `
+          <div class="vault-card span-4">
+            <div>
+              <div class="flex-between mb-8">
+                <span class="badge badge-peach">${escapeHtml(r.type)}</span>
+                <span class="stars-display">${stars}</span>
+              </div>
+              <strong style="font-size:1rem;">☕ ${escapeHtml(r.name)}</strong>
+              <div class="text-muted mt-8">
+                ${r.temp ? `🌡️ ${escapeHtml(r.temp)}°C` : ''}
+                ${r.notes ? `${r.temp ? ' • ' : ''}✨ ${escapeHtml(r.notes)}` : ''}
+              </div>
+            </div>
+            <div class="flex-gap mt-8">
+              <button type="button" class="btn btn-sm btn-gold" data-pair-recipe="${r.id}">☕ اختر للمزاج</button>
+              <button type="button" class="btn btn-sm btn-sky" data-grocery-recipe="${r.id}">🛒 للمقاضي</button>
+              <button type="button" class="btn btn-sm" data-del-recipe="${r.id}" title="حذف">✕</button>
+            </div>
+          </div>`;
+            })
+            .join('')
+        : '<p class="text-muted span-12">دفتر وصفاتكِ فارغ ونظيف — احفظي أول وصفة بن أو شاي مفضلة ☕🍵</p>';
+    }
+  };
+
+  const startMoodSweetSession = (e) => {
+    const ct = App.state.coffeeTea || { method: 'V60', grams: 15, currentDrinkLabel: 'قهوة مقطرة V60 (15g)' };
+    const drink = ct.currentDrinkLabel || `قهوة مقطرة ${ct.method} (${ct.grams}g)`;
+    const dessert = (App.state.kitchen && App.state.kitchen.dessertNote && App.state.kitchen.dessertNote.trim()) || 'حصة الحلى اليومية';
+
+    // Sync with Meal Planner dessert allowance + award self-care & daily reward points
+    App.state.kitchen.dessertDone = true;
+    App.state.weeklyPoints = Math.min(100, App.state.weeklyPoints + 8);
+    const selfCareGoal = App.state.coreGoals.find((g) => g.id === 'selfcare');
+    if (selfCareGoal) selfCareGoal.done = true;
+    App.state.wins.push({
+      id: Date.now(),
+      text: `جلسة المزاج والحلى ☕🍫: ${drink} + ${dessert} (استراحة دافئة 15 دقيقة 🐼)`,
+      date: todayISO()
+    });
+    saveState();
+
+    if ($('#cozyBreakPairSummary')) {
+      $('#cozyBreakPairSummary').textContent = `☕ ${drink}  +  🍫 ${dessert}`;
+    }
+
+    if (cozyBreakInterval) clearInterval(cozyBreakInterval);
+    cozyBreakSeconds = 900;
+    cozyBreakPaused = false;
+    if ($('#cozyBreakTimerDisplay')) $('#cozyBreakTimerDisplay').textContent = '15:00';
+    if ($('#pauseCozyBreakBtn')) $('#pauseCozyBreakBtn').textContent = '⏸️ إيقاف مؤقت';
+
+    openModal('cozyBreakModal');
+    if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+    else burstSparkles();
+    renderAll();
+    showToast('☕🍫🐼 بدأت استراحتكِ الدافئة (15 دقيقة) +8 نقاط عناية بالذات!');
+
+    cozyBreakInterval = setInterval(() => {
+      if (cozyBreakPaused) return;
+      cozyBreakSeconds--;
+      if ($('#cozyBreakTimerDisplay')) {
+        $('#cozyBreakTimerDisplay').textContent = formatTimer(Math.max(0, cozyBreakSeconds));
+      }
+      if (cozyBreakSeconds <= 0) {
+        clearInterval(cozyBreakInterval);
+        cozyBreakInterval = null;
+        burstSparkles();
+        showToast('🐼✨ انتهت الاستراحة الدافئة — بالهناء والعافية!');
+      }
+    }, 1000);
+  };
+
+
+  const bindKitchenCoffeeEvents = () => {
+    // Kitchen: Meal Schedules, Prep Mode, Dessert, Water, Groceries, Favorites
+    $$('[data-mealprep]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        App.state.kitchen.mealPrepMode = btn.dataset.mealprep;
+        saveState();
+        renderKitchen();
+      });
+    });
+
+    const saveMeals = (who) => {
+      App.state.kitchen.myMeals = $('#myMealsText').value;
+      App.state.kitchen.husbandMeals = $('#husbandMealsText').value;
+      if (who === 'my') App.state.kitchen.lastUpdatedMy = todayISO();
+      if (who === 'husband') App.state.kitchen.lastUpdatedHusband = todayISO();
+      saveState();
+      renderKitchen();
+      showToast('🍽️ تم حفظ وتحديث جدول الوجبات!');
+    };
+    $('#saveMealsBtn').addEventListener('click', () => saveMeals('both'));
+    $('#updateMyMealsBtn').addEventListener('click', () => saveMeals('my'));
+    $('#updateHusbandMealsBtn').addEventListener('click', () => saveMeals('husband'));
+
+    $('#toggleDessertDoneBtn').addEventListener('click', (e) => {
+      App.state.kitchen.dessertDone = !App.state.kitchen.dessertDone;
+      saveState();
+      if (App.state.kitchen.dessertDone) burstSparkles(e.clientX, e.clientY);
+      renderKitchen();
+    });
+    $('#dessertNoteInput').addEventListener('change', (e) => {
+      App.state.kitchen.dessertNote = e.target.value;
+      saveState();
+    });
+    $('#sugarEmergencyBtn').addEventListener('click', () => openModal('sugarModal'));
+
+    $('#incFastFoodBtn').addEventListener('click', () => {
+      App.state.kitchen.fastFoodCount++;
+      saveState();
+      renderKitchen();
+    });
+    $('#decFastFoodBtn').addEventListener('click', () => {
+      App.state.kitchen.fastFoodCount = Math.max(0, App.state.kitchen.fastFoodCount - 1);
+      saveState();
+      renderKitchen();
+    });
+
+    // Smart Hydration Tracker (ml / L + Custom Presets)
+    const addWaterAmount = (ml, e) => {
+      const amount = Math.max(0, Number(ml) || 0);
+      if (!amount) return;
+      const goal = Math.max(200, Number(App.state.kitchen.waterGoalMl) || 2500);
+      const prev = Number(App.state.kitchen.waterMl) || 0;
+      App.state.kitchen.waterMl = prev + amount;
+      saveState();
+      if (prev < goal && App.state.kitchen.waterMl >= goal) {
+        burstSparkles(e && e.clientX, e && e.clientY);
+        showToast('🌊🎉 مبروك! وصلتِ لهدفكِ اليومي في شرب الماء!');
+      } else {
+        showToast(`💧 تمت إضافة ${amount} مل — انتعاش رائع!`);
+      }
+      App.renderOverview();
+      renderKitchen();
+    };
+
+    $('#quickAddWaterBtn').addEventListener('click', (e) => {
+      const firstPreset = (App.state.kitchen.waterPresets && App.state.kitchen.waterPresets[0]) || { ml: 250 };
+      addWaterAmount(firstPreset.ml, e);
+    });
+    const resetWaterToday = () => {
+      App.state.kitchen.waterMl = 0;
+      saveState();
+      App.renderOverview();
+      renderKitchen();
+      showToast('🔄 تم تصفير عداد الماء لليوم');
+    };
+    $('#quickResetWaterBtn').addEventListener('click', resetWaterToday);
+    if ($('#resetKitchenWaterBtn')) $('#resetKitchenWaterBtn').addEventListener('click', resetWaterToday);
+
+    if ($('#saveWaterGoalBtn')) {
+      $('#saveWaterGoalBtn').addEventListener('click', () => {
+        const val = Number($('#waterGoalInput').value);
+        const unit = $('#waterGoalUnitSelect').value;
+        if (!val || val <= 0) return showToast('أدخلي هدفاً صالحاً للماء 💧');
+        App.state.kitchen.waterGoalUnit = unit;
+        App.state.kitchen.waterGoalMl = unit === 'L' ? Math.round(val * 1000) : Math.round(val);
+        saveState();
+        App.renderOverview();
+        renderKitchen();
+        showToast(`💧 تم تحديث هدفك اليومي إلى ${(App.state.kitchen.waterGoalMl / 1000).toFixed(2)} لتر!`);
+      });
+    }
+    if ($('#waterGoalUnitSelect')) {
+      $('#waterGoalUnitSelect').addEventListener('change', (e) => {
+        const unit = e.target.value;
+        App.state.kitchen.waterGoalUnit = unit;
+        const goalMl = Math.max(200, Number(App.state.kitchen.waterGoalMl) || 2500);
+        if ($('#waterGoalInput')) $('#waterGoalInput').value = unit === 'L' ? +(goalMl / 1000).toFixed(2) : goalMl;
+        saveState();
+      });
+    }
+    if ($('#addCustomBottleBtn')) {
+      $('#addCustomBottleBtn').addEventListener('click', (e) => {
+        const ml = Number($('#customBottleMlInput').value);
+        if (!ml || ml <= 0) return showToast('أدخلي سعة قارورتكِ بالمل أولاً 🧴');
+        $('#customBottleMlInput').value = '';
+        addWaterAmount(ml, e);
+      });
+    }
+    if ($('#toggleEditPresetsBtn')) {
+      $('#toggleEditPresetsBtn').addEventListener('click', () => {
+        if ($('#editPresetsPanel')) $('#editPresetsPanel').classList.toggle('hidden');
+      });
+    }
+
+    $('#addGroceryBtn').addEventListener('click', () => {
+      const text = $('#groceryItemInput').value.trim();
+      if (!text) return;
+      App.state.kitchen.groceries.unshift({ id: Date.now(), text, owner: $('#groceryOwnerSelect').value, done: false });
+      $('#groceryItemInput').value = '';
+      saveState();
+      renderKitchen();
+    });
+
+    $('#addFavDishBtn').addEventListener('click', () => {
+      const text = $('#favDishInput').value.trim();
+      if (!text) return;
+      App.state.kitchen.favDishes.unshift(text);
+      $('#favDishInput').value = '';
+      saveState();
+      renderKitchen();
+    });
+
+    // Picky Eater Profile: Add items to the 3 quick lists
+    const pickyInputMap = {
+      disliked: '#pickyDislikedInput',
+      addicted: '#pickyAddictedInput',
+      challenge: '#pickyChallengeInput'
+    };
+    const addPickyItem = (listKey, e) => {
+      const inputEl = $(pickyInputMap[listKey]);
+      if (!inputEl) return;
+      const val = inputEl.value.trim();
+      if (!val) return;
+      App.state.kitchen.pickyEater = App.state.kitchen.pickyEater || {
+        disliked: [],
+        addicted: [],
+        challenge: [],
+        bonusPointsEarned: 0
+      };
+      if (listKey === 'challenge') {
+        App.state.kitchen.pickyEater.challenge.unshift({ id: Date.now(), name: val, tried: false, triedCount: 0 });
+      } else {
+        App.state.kitchen.pickyEater[listKey].unshift(val);
+      }
+      inputEl.value = '';
+      saveState();
+      if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      renderKitchen();
+      showToast('🍽️ تم التحديث في بصمتكِ الغذائية!');
+    };
+    $$('[data-add-picky]').forEach((btn) => {
+      btn.addEventListener('click', (e) => addPickyItem(btn.dataset.addPicky, e));
+    });
+    Object.entries(pickyInputMap).forEach(([key, sel]) => {
+      const el = $(sel);
+      if (el) {
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            addPickyItem(key);
+          }
+        });
+      }
+    });
+
+    // Sourdough Bakery, Dough Timer, Protein & Pantry Inventory Module
+    const spCard = $('#sourdoughPantryCard');
+    if (spCard) {
+      // Sub-tab switcher inside the card
+      $$('[data-kitchen-sp-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const { sd } = ensureSourdoughPantryState();
+          sd.activeSubtab = btn.dataset.kitchenSpTab;
+          saveState();
+          renderSourdoughPantry();
+        });
+      });
+
+      // Starter location toggle
+      $$('[data-starter-loc]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const { sd } = ensureSourdoughPantryState();
+          sd.location = btn.dataset.starterLoc;
+          saveState();
+          renderSourdoughPantry();
+          showToast(
+            sd.location === 'fridge'
+              ? '❄️ تم تحويل الستارتر إلى الثلاجة (تغذية أسبوعية)'
+              : `🌡️ تم تحويل الستارتر إلى الرخامة (كل ${sd.counterIntervalHours || 12} ساعة)`
+          );
+        });
+      });
+
+      // Counter feeding interval toggle (12h / 24h)
+      $$('[data-starter-interval]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const { sd } = ensureSourdoughPantryState();
+          sd.counterIntervalHours = Number(btn.dataset.starterInterval) || 12;
+          saveState();
+          renderSourdoughPantry();
+        });
+      });
+
+      // Feed Now button
+      if ($('#starterFeedNowBtn')) {
+        $('#starterFeedNowBtn').addEventListener('click', (e) => {
+          const { sd } = ensureSourdoughPantryState();
+          sd.lastFedAt = new Date().toISOString();
+          saveState();
+          burstSparkles(e.clientX, e.clientY);
+          renderSourdoughPantry();
+          showToast('🌾 تم تسجيل تغذية خميرة الساوردو الآن وحساب الموعد القادم!');
+        });
+      }
+
+      // Feeding ratio input & quick pills
+      if ($('#starterRatioInput')) {
+        $('#starterRatioInput').addEventListener('input', (e) => {
+          const { sd } = ensureSourdoughPantryState();
+          sd.feedingRatio = e.target.value.trim();
+          saveState();
+          $$('[data-starter-ratio]').forEach((b) => b.classList.toggle('active-ratio', b.dataset.starterRatio === sd.feedingRatio));
+        });
+      }
+      $$('[data-starter-ratio]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const { sd } = ensureSourdoughPantryState();
+          sd.feedingRatio = btn.dataset.starterRatio;
+          if ($('#starterRatioInput')) $('#starterRatioInput').value = sd.feedingRatio;
+          saveState();
+          renderSourdoughPantry();
+        });
+      });
+
+      // Discard amount controls
+      const updateDiscardGrams = (val) => {
+        const { sd } = ensureSourdoughPantryState();
+        sd.discardGrams = Math.max(0, Math.round(Number(val) || 0));
+        saveState();
+        renderSourdoughPantry();
+      };
+      if ($('#starterDiscardInput')) {
+        $('#starterDiscardInput').addEventListener('change', (e) => updateDiscardGrams(e.target.value));
+        $('#starterDiscardInput').addEventListener('input', (e) => {
+          const { sd } = ensureSourdoughPantryState();
+          sd.discardGrams = Math.max(0, Math.round(Number(e.target.value) || 0));
+          saveState();
+          if ($('#pantryDiscardPreview')) $('#pantryDiscardPreview').textContent = `🫙 فائض الساوردو: ${sd.discardGrams} جم`;
+        });
+      }
+      if ($('#incDiscardBtn')) {
+        $('#incDiscardBtn').addEventListener('click', () => {
+          const { sd } = ensureSourdoughPantryState();
+          updateDiscardGrams((Number(sd.discardGrams) || 0) + 25);
+        });
+      }
+      if ($('#decDiscardBtn')) {
+        $('#decDiscardBtn').addEventListener('click', () => {
+          const { sd } = ensureSourdoughPantryState();
+          updateDiscardGrams((Number(sd.discardGrams) || 0) - 25);
+        });
+      }
+
+      // Dough Stage Selection & Timer Controls
+      const selectDoughStage = (stageKey) => {
+        const { sd } = ensureSourdoughPantryState();
+        const dough = sd.dough;
+        const info = DOUGH_STAGES.find((s) => s.key === stageKey);
+        if (!info) return;
+        if (doughTimerInterval) {
+          clearInterval(doughTimerInterval);
+          doughTimerInterval = null;
+        }
+        dough.activeStage = stageKey;
+        dough.running = false;
+        dough.endAt = null;
+        const mins = Math.max(1, Number(dough.stageDurationsMin[stageKey]) || info.defaultMin);
+        dough.remainingSec = mins * 60;
+        saveState();
+        renderSourdoughPantry();
+      };
+
+      $$('[data-dough-stage]').forEach((btn) => {
+        btn.addEventListener('click', () => selectDoughStage(btn.dataset.doughStage));
+      });
+
+      if ($('#applyDoughDurationBtn')) {
+        $('#applyDoughDurationBtn').addEventListener('click', () => {
+          const { sd } = ensureSourdoughPantryState();
+          const dough = sd.dough;
+          const hrs = Math.max(0, Math.min(72, Number($('#doughDurationHours').value) || 0));
+          const mins = Math.max(0, Math.min(59, Number($('#doughDurationMins').value) || 0));
+          const totalMin = Math.max(1, hrs * 60 + mins);
+          dough.stageDurationsMin[dough.activeStage] = totalMin;
+          if (doughTimerInterval) {
+            clearInterval(doughTimerInterval);
+            doughTimerInterval = null;
+          }
+          dough.running = false;
+          dough.endAt = null;
+          dough.remainingSec = totalMin * 60;
+          saveState();
+          renderSourdoughPantry();
+          showToast(`⏱️ تم ضبط مدة المرحلة على ${hrs ? `${hrs} ساعة و ` : ''}${mins} دقيقة`);
+        });
+      }
+
+      if ($('#toggleDoughTimerBtn')) {
+        $('#toggleDoughTimerBtn').addEventListener('click', () => {
+          const { sd } = ensureSourdoughPantryState();
+          const dough = sd.dough;
+          const stageInfo = DOUGH_STAGES.find((s) => s.key === dough.activeStage) || DOUGH_STAGES[0];
+          const defaultSec = Math.max(60, (Number(dough.stageDurationsMin[dough.activeStage]) || stageInfo.defaultMin) * 60);
+
+          if (dough.running) {
+            dough.remainingSec = getDoughRemainingSec(dough);
+            dough.running = false;
+            dough.endAt = null;
+            if (doughTimerInterval) {
+              clearInterval(doughTimerInterval);
+              doughTimerInterval = null;
+            }
+          } else {
+            const startSec = dough.remainingSec > 0 ? dough.remainingSec : defaultSec;
+            dough.remainingSec = startSec;
+            dough.endAt = Date.now() + startSec * 1000;
+            dough.running = true;
+            syncDoughTimerLoop();
+          }
+          saveState();
+          updateDoughTimerUI();
+        });
+      }
+
+      if ($('#resetDoughTimerBtn')) {
+        $('#resetDoughTimerBtn').addEventListener('click', () => {
+          const { sd } = ensureSourdoughPantryState();
+          selectDoughStage(sd.dough.activeStage);
+          showToast('🔄 تمت إعادة مؤقت المرحلة الحالية');
+        });
+      }
+
+      if ($('#nextDoughStageBtn')) {
+        $('#nextDoughStageBtn').addEventListener('click', (e) => {
+          const { sd } = ensureSourdoughPantryState();
+          const dough = sd.dough;
+          if (!dough.completedStages.includes(dough.activeStage)) {
+            dough.completedStages.push(dough.activeStage);
+          }
+          const idx = DOUGH_STAGES.findIndex((s) => s.key === dough.activeStage);
+          if (idx >= 0 && idx < DOUGH_STAGES.length - 1) {
+            selectDoughStage(DOUGH_STAGES[idx + 1].key);
+            burstSparkles(e.clientX, e.clientY);
+            showToast(`🍞 انتقلتِ إلى مرحلة: ${DOUGH_STAGES[idx + 1].short}`);
+          } else {
+            if (doughTimerInterval) {
+              clearInterval(doughTimerInterval);
+              doughTimerInterval = null;
+            }
+            dough.running = false;
+            dough.endAt = null;
+            dough.remainingSec = 0;
+            saveState();
+            burstSparkles(e.clientX, e.clientY);
+            renderSourdoughPantry();
+            showToast('🔥🎉 بالعافية! اكتملت جميع مراحل خبز الساوردو بنجاح!');
+          }
+        });
+      }
+
+      if ($('#resetAllDoughBtn')) {
+        $('#resetAllDoughBtn').addEventListener('click', () => {
+          const { sd } = ensureSourdoughPantryState();
+          sd.dough.completedStages = [];
+          selectDoughStage('autolyse');
+          showToast('🍞 جاهزة لعجينة ساوردو جديدة!');
+        });
+      }
+
+      // Protein Scoop Quick Buttons
+      $$('[data-log-protein]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const { sd } = ensureSourdoughPantryState();
+          const type = btn.dataset.logProtein;
+          const meta = PROTEIN_TYPES[type] || { icon: '🥤', label: 'سكوب بروتين' };
+          const key = todayISO();
+          sd.proteinLogsByDay[key] = Array.isArray(sd.proteinLogsByDay[key]) ? sd.proteinLogsByDay[key] : [];
+          const nowStr = new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+          sd.proteinLogsByDay[key].push({
+            id: Date.now() + Math.random(),
+            type,
+            icon: meta.icon,
+            label: meta.label,
+            time: nowStr
+          });
+          saveState();
+          burstSparkles(e.clientX, e.clientY);
+          renderSourdoughPantry();
+          showToast(`${meta.icon} تم تسجيل سكوب البروتين (${meta.label})!`);
+        });
+      });
+
+      // Add Sourdough & Protein Recipe
+      const addSpRecipe = (e) => {
+        const nameEl = $('#spRecipeNameInput');
+        const ingEl = $('#spRecipeIngredientsInput');
+        const tagEl = $('#spRecipeTagSelect');
+        const name = nameEl ? nameEl.value.trim() : '';
+        if (!name) return;
+        const { sd } = ensureSourdoughPantryState();
+        sd.recipes.unshift({
+          id: Date.now(),
+          name,
+          ingredients: ingEl ? ingEl.value.trim() : '',
+          tag: tagEl ? tagEl.value : 'ساوردو & بروتين'
+        });
+        if (nameEl) nameEl.value = '';
+        if (ingEl) ingEl.value = '';
+        saveState();
+        if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+        renderSourdoughPantry();
+        showToast(`📖 تم حفظ وصفة "${name}" في دفتر الساوردو والبروتين!`);
+      };
+      if ($('#addSpRecipeBtn')) $('#addSpRecipeBtn').addEventListener('click', addSpRecipe);
+      ['#spRecipeNameInput', '#spRecipeIngredientsInput'].forEach((sel) => {
+        const el = $(sel);
+        if (el) {
+          el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              addSpRecipe();
+            }
+          });
+        }
+      });
+
+      // Pantry: Add New Category
+      const addPantryCategory = (e) => {
+        const inp = $('#newPantryCatInput');
+        const name = inp ? inp.value.trim() : '';
+        if (!name) return;
+        const { pantry } = ensureSourdoughPantryState();
+        pantry.categories.push({ id: `cat-${Date.now()}`, name, items: [] });
+        inp.value = '';
+        saveState();
+        if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+        renderSourdoughPantry();
+        showToast(`🧂 تمت إضافة تصنيف "${name}" لمخزون مطبخكِ!`);
+      };
+      if ($('#addPantryCatBtn')) $('#addPantryCatBtn').addEventListener('click', addPantryCategory);
+      if ($('#newPantryCatInput')) {
+        $('#newPantryCatInput').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            addPantryCategory();
+          }
+        });
+      }
+
+      // Pantry: Smart Copy Available Items + Sourdough Discard for Notebook
+      if ($('#copyPantryPromptBtn')) {
+        $('#copyPantryPromptBtn').addEventListener('click', async (e) => {
+          const { sd, pantry } = ensureSourdoughPantryState();
+          const discardGrams = Math.max(0, Number(sd.discardGrams) || 0);
+          const lines = ['المكونات المتوفرة حالياً في مطبخي:'];
+          let totalAvailable = 0;
+
+          (pantry.categories || []).forEach((cat) => {
+            const avail = (cat.items || []).filter((it) => it.status === 'available').map((it) => it.name);
+            if (avail.length) {
+              totalAvailable += avail.length;
+              lines.push(`• ${cat.name}: ${avail.join('، ')}`);
+            }
+          });
+
+          if (totalAvailable === 0) {
+            lines.push('• (لا توجد مكونات محددة كـ متوفر 🟢 بعد)');
+          }
+
+          lines.push(`• فائض خميرة الساوردو المتاح (Discard): ${discardGrams} جم`);
+          lines.push('');
+          lines.push('اقترح لي وصفة من هذه المكونات المتوفرة في مطبخي وتناسب جدولي وذوقي');
+
+          const finalText = lines.join('\n');
+          const copied = await copyTextToClipboard(finalText);
+          if (copied) {
+            burstSparkles(e.clientX, e.clientY);
+            showToast('📋 تم نسخ المكونات المتوفرة وفائض الساوردو! الصقيها الآن في النوت بوك ✨');
+          } else {
+            showToast('⚠️ تعذّر النسخ التلقائي — جرّبي السماح بالنسخ في المتصفح.');
+          }
+        });
+      }
+
+      // Scoped Delegated Events inside Sourdough & Pantry Card (dynamic items, recipes, categories)
+      const addPantryItemToCat = (catId) => {
+        const inp = spCard.querySelector(`[data-pantry-add-input="${catId}"]`);
+        if (!inp) return;
+        const val = inp.value.trim();
+        if (!val) return;
+        const { pantry } = ensureSourdoughPantryState();
+        const cat = pantry.categories.find((c) => c.id === catId);
+        if (!cat) return;
+        cat.items = cat.items || [];
+        cat.items.unshift({ id: `it-${Date.now()}-${Math.floor(Math.random() * 1000)}`, name: val, status: 'available' });
+        inp.value = '';
+        saveState();
+        renderSourdoughPantry();
+      };
+
+      spCard.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && e.target && e.target.dataset && e.target.dataset.pantryAddInput) {
+          e.preventDefault();
+          addPantryItemToCat(e.target.dataset.pantryAddInput);
+        }
+      });
+
+      spCard.addEventListener('click', (e) => {
+        const btn = e.target.closest(
+          '[data-del-protein-log], [data-grocery-sp-recipe], [data-del-sp-recipe], [data-pantry-add-btn], [data-rename-pantry-cat], [data-del-pantry-cat], [data-pantry-status], [data-edit-pantry-item], [data-del-pantry-item]'
+        );
+        if (!btn) return;
+        const { sd, pantry } = ensureSourdoughPantryState();
+
+        if (btn.dataset.delProteinLog) {
+          const key = todayISO();
+          sd.proteinLogsByDay[key] = (sd.proteinLogsByDay[key] || []).filter(
+            (l) => String(l.id) !== btn.dataset.delProteinLog
+          );
+          saveState();
+          renderSourdoughPantry();
+        } else if (btn.dataset.grocerySpRecipe) {
+          const rec = (sd.recipes || []).find((r) => String(r.id) === btn.dataset.grocerySpRecipe);
+          if (rec) {
+            const parts = (rec.ingredients || '')
+              .split(/[،,\n]+/)
+              .map((s) => s.trim())
+              .filter(Boolean);
+            let added = 0;
+            if (parts.length) {
+              parts.forEach((p) => {
+                if (addGroceryUnique(p, true)) added++;
+              });
+            } else if (addGroceryUnique(`مكونات: ${rec.name}`, true)) {
+              added = 1;
+            }
+            saveState();
+            renderKitchen();
+            burstSparkles(e.clientX, e.clientY);
+            showToast(
+              added > 0
+                ? `🛒 تمت إضافة ${added} مكوّن من وصفة "${rec.name}" إلى قائمة المقاضي!`
+                : `✓ مكونات وصفة "${rec.name}" موجودة بالفعل في قائمة المقاضي`
+            );
+          }
+        } else if (btn.dataset.delSpRecipe) {
+          sd.recipes = (sd.recipes || []).filter((r) => String(r.id) !== btn.dataset.delSpRecipe);
+          saveState();
+          renderSourdoughPantry();
+        } else if (btn.dataset.pantryAddBtn) {
+          addPantryItemToCat(btn.dataset.pantryAddBtn);
+        } else if (btn.dataset.renamePantryCat) {
+          const cat = pantry.categories.find((c) => c.id === btn.dataset.renamePantryCat);
+          if (cat) {
+            const nextName = window.prompt('عدّلي اسم التصنيف:', cat.name);
+            if (nextName && nextName.trim()) {
+              cat.name = nextName.trim();
+              saveState();
+              renderSourdoughPantry();
+              showToast('✏️ تم تحديث اسم التصنيف!');
+            }
+          }
+        } else if (btn.dataset.delPantryCat) {
+          const cat = pantry.categories.find((c) => c.id === btn.dataset.delPantryCat);
+          if (cat) {
+            const ok = !cat.items || !cat.items.length || window.confirm(`حذف تصنيف "${cat.name}" وجميع منتجاته؟`);
+            if (ok) {
+              pantry.categories = pantry.categories.filter((c) => c.id !== cat.id);
+              saveState();
+              renderSourdoughPantry();
+              showToast(`🗑️ تم حذف التصنيف "${cat.name}"`);
+            }
+          }
+        } else if (btn.dataset.pantryStatus) {
+          const [catId, itemId, nextStatus] = btn.dataset.pantryStatus.split('|');
+          const cat = pantry.categories.find((c) => c.id === catId);
+          const item = cat && (cat.items || []).find((i) => i.id === itemId);
+          if (item) {
+            item.status = nextStatus;
+            if (nextStatus === 'out') {
+              const added = addGroceryUnique(item.name, true);
+              saveState();
+              renderKitchen();
+              showToast(
+                added
+                  ? `🔴 تم تعيين "${item.name}" كـ نفد وإضافته تلقائياً لقائمة المقاضي 🛒`
+                  : `🔴 تم تعيين "${item.name}" كـ نفد (موجود بالفعل في قائمة المقاضي 🛒)`
+              );
+            } else {
+              saveState();
+              renderSourdoughPantry();
+            }
+          }
+        } else if (btn.dataset.editPantryItem) {
+          const [catId, itemId] = btn.dataset.editPantryItem.split('|');
+          const cat = pantry.categories.find((c) => c.id === catId);
+          const item = cat && (cat.items || []).find((i) => i.id === itemId);
+          if (item) {
+            const nextName = window.prompt('عدّلي اسم المنتج:', item.name);
+            if (nextName && nextName.trim()) {
+              item.name = nextName.trim();
+              saveState();
+              renderSourdoughPantry();
+            }
+          }
+        } else if (btn.dataset.delPantryItem) {
+          const [catId, itemId] = btn.dataset.delPantryItem.split('|');
+          const cat = pantry.categories.find((c) => c.id === catId);
+          if (cat) {
+            cat.items = (cat.items || []).filter((i) => i.id !== itemId);
+            saveState();
+            renderSourdoughPantry();
+          }
+        }
+      });
+    }
+
+    // Pour-Over Coffee & Tea Corner + Mood & Sweet Pairing
+    $$('[data-brew-method]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        App.state.coffeeTea.method = btn.dataset.brewMethod;
+        App.state.coffeeTea.currentDrinkLabel = `قهوة مقطرة ${App.state.coffeeTea.method} (${App.state.coffeeTea.grams}g)`;
+        saveState();
+        renderCoffee();
+      });
+    });
+    $$('[data-brew-ratio]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        App.state.coffeeTea.ratio = Number(btn.dataset.brewRatio);
+        saveState();
+        renderCoffee();
+      });
+    });
+    if ($('#coffeeGramsInput')) {
+      $('#coffeeGramsInput').addEventListener('input', (e) => {
+        App.state.coffeeTea.grams = Math.max(5, Number(e.target.value) || 15);
+        App.state.coffeeTea.currentDrinkLabel = `قهوة مقطرة ${App.state.coffeeTea.method} (${App.state.coffeeTea.grams}g)`;
+        saveState();
+        renderCoffee();
+      });
+    }
+    if ($('#startPourTimerBtn')) {
+      $('#startPourTimerBtn').addEventListener('click', () => {
+        if (pourTimerInterval) return;
+        updatePourStageUI();
+        showToast('☕ بدأ مؤقت الصبّات — ابدئي بالترطيب (Bloom) بهدوء!');
+        pourTimerInterval = setInterval(() => {
+          pourSecondsElapsed++;
+          updatePourStageUI();
+          if (pourSecondsElapsed === 45) showToast('💧 انتهى الترطيب — ابدئي الصبة الأولى الآن!');
+          if (pourSecondsElapsed === 90) showToast('☕ ابدئي الصبة الثانية الآن!');
+          if (pourSecondsElapsed >= 150) {
+            clearInterval(pourTimerInterval);
+            pourTimerInterval = null;
+            burstSparkles();
+            showToast('☕✨ اكتمل التقطير — بالعافية قهوتكِ!');
+          }
+        }, 1000);
+      });
+    }
+    if ($('#pausePourTimerBtn')) {
+      $('#pausePourTimerBtn').addEventListener('click', () => {
+        if (pourTimerInterval) {
+          clearInterval(pourTimerInterval);
+          pourTimerInterval = null;
+          showToast('⏸️ تم إيقاف مؤقت التقطير مؤقتاً');
+        }
+      });
+    }
+    if ($('#resetPourTimerBtn')) {
+      $('#resetPourTimerBtn').addEventListener('click', () => {
+        if (pourTimerInterval) {
+          clearInterval(pourTimerInterval);
+          pourTimerInterval = null;
+        }
+        pourSecondsElapsed = 0;
+        updatePourStageUI();
+      });
+    }
+
+    // Mood & Sweet Pairing Triggers + Cozy Break Modal Controls
+    if ($('#startMoodSweetBtn')) $('#startMoodSweetBtn').addEventListener('click', startMoodSweetSession);
+    if ($('#openMoodSweetFromKitchenBtn')) $('#openMoodSweetFromKitchenBtn').addEventListener('click', startMoodSweetSession);
+    if ($('#pauseCozyBreakBtn')) {
+      $('#pauseCozyBreakBtn').addEventListener('click', () => {
+        cozyBreakPaused = !cozyBreakPaused;
+        $('#pauseCozyBreakBtn').textContent = cozyBreakPaused ? '▶️ متابعة الاستراحة' : '⏸️ إيقاف مؤقت';
+      });
+    }
+    if ($('#finishCozyBreakBtn')) {
+      $('#finishCozyBreakBtn').addEventListener('click', () => {
+        if (cozyBreakInterval) {
+          clearInterval(cozyBreakInterval);
+          cozyBreakInterval = null;
+        }
+        closeModal('cozyBreakModal');
+        burstSparkles();
+        showToast('🐼✨ أحسنتِ بالاعتناء بنفسكِ ومزاجكِ اليوم!');
+      });
+    }
+
+    // Coffee & Tea Recipes Notebook
+    const updateRecipeStarsUI = () => {
+      $$('#recipeStarPicker .star-btn').forEach((b) => {
+        b.classList.toggle('active', Number(b.dataset.rstar) <= selectedRecipeRating);
+      });
+    };
+    $$('#recipeStarPicker .star-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedRecipeRating = Number(btn.dataset.rstar);
+        updateRecipeStarsUI();
+      });
+    });
+    if ($('#addCoffeeRecipeBtn')) {
+      $('#addCoffeeRecipeBtn').addEventListener('click', (e) => {
+        const name = $('#recipeNameInput').value.trim();
+        if (!name) return showToast('أدخلي اسم البن أو الشاي أولاً ☕');
+        App.state.coffeeTea.recipes = App.state.coffeeTea.recipes || [];
+        App.state.coffeeTea.recipes.unshift({
+          id: Date.now(),
+          name,
+          type: $('#recipeTypeSelect').value,
+          temp: $('#recipeTempInput').value.trim(),
+          notes: $('#recipeNotesInput').value.trim(),
+          rating: selectedRecipeRating
+        });
+        $('#recipeNameInput').value = '';
+        $('#recipeTempInput').value = '';
+        $('#recipeNotesInput').value = '';
+        saveState();
+        burstSparkles(e.clientX, e.clientY);
+        renderCoffee();
+        showToast('☕🍵 تم حفظ الوصفة في دفتركِ!');
+      });
+    }
+    if ($('#whatToDrinkBtn')) {
+      $('#whatToDrinkBtn').addEventListener('click', (e) => {
+        const recipes = (App.state.coffeeTea && App.state.coffeeTea.recipes) || [];
+        const box = $('#whatToDrinkResult');
+        box.classList.remove('hidden');
+        if (!recipes.length) {
+          box.innerHTML = '🎲 دفتركِ فارغ حالياً — أضيفي وصفاتكِ المفضلة من الشاي والقهوة أولاً ☕🍵';
+          return;
+        }
+        const pick = recipes[Math.floor(Math.random() * recipes.length)];
+        App.state.coffeeTea.currentDrinkLabel = `${pick.name} (${pick.type})`;
+        saveState();
+        renderCoffee();
+        box.innerHTML = `
+          <div class="flex-between">
+            <div>
+              <div class="text-muted">🎲 اقتراح مشروب اليوم لكِ:</div>
+              <strong style="font-size:1.08rem;">☕ ${escapeHtml(pick.name)}</strong>
+              <span class="badge badge-peach" style="margin-right:6px;">${escapeHtml(pick.type)}</span>
+              ${pick.temp ? `<span class="badge badge-sky">🌡️ ${escapeHtml(pick.temp)}°C</span>` : ''}
+              ${pick.notes ? `<div class="text-muted mt-8">✨ ${escapeHtml(pick.notes)}</div>` : ''}
+            </div>
+            <span class="stars-display">${'★'.repeat(pick.rating || 5)}</span>
+          </div>`;
+        burstSparkles(e.clientX, e.clientY);
+      });
+    }
+
+    // Picky Eater: Veggies, Fruits & Grains Mini Challenge
+    const addPickyProduceItem = (e) => {
+      const inp = $('#pickyProduceInput');
+      const val = inp ? inp.value.trim() : '';
+      if (!val) return showToast('أدخلي اسم الخضار أو الفاكهة أو الحبوب أولاً 🥦🍎🌾');
+      App.state.kitchen.pickyEater = App.state.kitchen.pickyEater || {
+        disliked: [],
+        addicted: [],
+        challenge: [],
+        produceChallenge: [],
+        bonusPointsEarned: 0
+      };
+      if (!Array.isArray(App.state.kitchen.pickyEater.produceChallenge)) {
+        App.state.kitchen.pickyEater.produceChallenge = [];
+      }
+      const kind = ($('#pickyProduceKindSelect') && $('#pickyProduceKindSelect').value) || '🥦 خضار';
+      App.state.kitchen.pickyEater.produceChallenge.unshift({
+        id: Date.now(),
+        name: val,
+        kind,
+        tried: false,
+        triedCount: 0,
+        lastTriedAt: ''
+      });
+      inp.value = '';
+      saveState();
+      if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      renderKitchen();
+      showToast(`🌱 تمت إضافة "${val}" إلى تحدي الخضار والفواكه والحبوب!`);
+    };
+    if ($('#addPickyProduceBtn')) $('#addPickyProduceBtn').addEventListener('click', addPickyProduceItem);
+    if ($('#pickyProduceInput')) {
+      $('#pickyProduceInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') addPickyProduceItem(e);
+      });
+    }
+
+
+    // Delegated Clicks for Kitchen, Water, Groceries, Picky Eater & Coffee/Tea
+    document.addEventListener('click', (e) => {
+      if (e.target && e.target.id === 'savePresetsBtn') {
+        const inputs = ('[data-preset-edit-idx]');
+        inputs.forEach((inp) => {
+          const idx = Number(inp.dataset.presetEditIdx);
+          const val = Math.max(50, Math.min(5000, Number(inp.value) || 250));
+          if (App.state.kitchen.waterPresets && App.state.kitchen.waterPresets[idx]) {
+            App.state.kitchen.waterPresets[idx].ml = val;
+          }
+        });
+        saveState();
+        if (#editPresetsPanel) #editPresetsPanel.classList.add('hidden');
+        if (App.renderOverview) App.renderOverview();
+        renderKitchen();
+        showToast('💧 تم حفظ سعات الأزرار السريعة بنجاح!');
+        return;
+      }
+
+      const t = e.target.closest('[data-add-water-ml], [data-toggle-grocery], [data-del-grocery], [data-del-fav], [data-del-picky], [data-grocery-picky], [data-try-challenge], [data-try-produce], [data-del-produce], [data-pair-recipe], [data-grocery-recipe], [data-del-recipe]');
+      if (!t) return;
+
+      if (t.dataset.addWaterMl) {
+        addWaterAmount(Number(t.dataset.addWaterMl), e);
+      } else if (t.dataset.toggleGrocery) {
+        const g = App.state.kitchen.groceries.find((x) => String(x.id) === t.dataset.toggleGrocery);
+        if (g) {
+          g.done = !g.done;
+          saveState();
+          renderKitchen();
+        }
+      } else if (t.dataset.delGrocery) {
+        const removed = App.state.kitchen.groceries.find((x) => String(x.id) === t.dataset.delGrocery);
+        if (!removed) return;
+        const idx = App.state.kitchen.groceries.indexOf(removed);
+        App.state.kitchen.groceries = App.state.kitchen.groceries.filter((x) => String(x.id) !== t.dataset.delGrocery);
+        saveState();
+        renderKitchen();
+        showToast(\🗑️ تم حذف "\" من المقاضي\, {
+          onUndo: () => {
+            App.state.kitchen.groceries.splice(idx, 0, removed);
+            saveState();
+            renderKitchen();
+            showToast('↩️ تمت استعادة الغرض إلى قائمة المقاضي ✨');
+          }
+        });
+      } else if (t.dataset.delFav !== undefined) {
+        const idx = Number(t.dataset.delFav);
+        const removed = App.state.kitchen.favDishes[idx];
+        App.state.kitchen.favDishes.splice(idx, 1);
+        saveState();
+        renderKitchen();
+        if (removed) {
+          showToast(\🗑️ تم حذف "\"\, {
+            onUndo: () => {
+              App.state.kitchen.favDishes.splice(idx, 0, removed);
+              saveState();
+              renderKitchen();
+            }
+          });
+        }
+      } else if (t.dataset.delPicky) {
+        const [key, idOrIdx] = t.dataset.delPicky.split(':');
+        const pe = App.state.kitchen.pickyEater;
+        if (pe && Array.isArray(pe[key])) {
+          if (key === 'challenge') {
+            pe.challenge = pe.challenge.filter((c) => String(c.id) !== idOrIdx);
+          } else {
+            pe[key].splice(Number(idOrIdx), 1);
+          }
+          saveState();
+          renderKitchen();
+        }
+      } else if (t.dataset.groceryPicky) {
+        addToGroceries(t.dataset.groceryPicky, 'mine');
+      } else if (t.dataset.tryChallenge) {
+        const pe = App.state.kitchen.pickyEater;
+        const item = pe && (pe.challenge || []).find((c) => String(c.id) === t.dataset.tryChallenge);
+        if (item) {
+          item.tried = true;
+          item.triedCount = (item.triedCount || 0) + 1;
+          pe.bonusPointsEarned = (pe.bonusPointsEarned || 0) + 10;
+          App.state.weeklyPoints = Math.min(100, App.state.weeklyPoints + 10);
+          App.state.wins.push({
+            id: Date.now(),
+            text: \تحدي الأكل اللطيف: جرّبت "\" اليوم وحصلت على +10 نقاط مكافأة! 🎉\,
+            date: todayISO()
+          });
+          saveState();
+          burstSparkles(e.clientX, e.clientY);
+          if (App.renderOverview) App.renderOverview();
+          if (App.renderPlanner) App.renderPlanner();
+          renderKitchen();
+          showToast(\🎉 برافو! جربتِ "\" وحصلتِ على +10 نقاط مكافأة إضافية!\);
+        }
+      } else if (t.dataset.tryProduce) {
+        const pe = App.state.kitchen && App.state.kitchen.pickyEater;
+        const item = pe && (pe.produceChallenge || []).find((x) => String(x.id) === t.dataset.tryProduce);
+        if (item) {
+          item.tried = true;
+          item.triedCount = (item.triedCount || 0) + 1;
+          item.lastTriedAt = todayISO();
+          pe.bonusPointsEarned = (pe.bonusPointsEarned || 0) + 10;
+          App.state.weeklyPoints = Math.min(100, (App.state.weeklyPoints || 0) + 10);
+          saveState();
+          burstSparkles(e.clientX, e.clientY);
+          renderAll();
+          showToast(\🥦🎉 رائع! جربتِ "\" بنجاح (+10 نقاط مكافأة)!\);
+        }
+      } else if (t.dataset.delProduce) {
+        const pe = App.state.kitchen && App.state.kitchen.pickyEater;
+        if (pe && Array.isArray(pe.produceChallenge)) {
+          pe.produceChallenge = pe.produceChallenge.filter((x) => String(x.id) !== t.dataset.delProduce);
+          saveState();
+          renderKitchen();
+        }
+      } else if (t.dataset.pairRecipe) {
+        const r = (App.state.coffeeTea.recipes || []).find((x) => String(x.id) === t.dataset.pairRecipe);
+        if (r) {
+          App.state.coffeeTea.currentDrinkLabel = \\ (\)\;
+          saveState();
+          renderCoffee();
+          showToast(\☕ تم اختيار "\" لجلسة المزاج والحلى!\);
+        }
+      } else if (t.dataset.groceryRecipe) {
+        const r = (App.state.coffeeTea.recipes || []).find((x) => String(x.id) === t.dataset.groceryRecipe);
+        if (r) addToGroceries(\\\\, 'mine');
+      } else if (t.dataset.delRecipe) {
+        const list = App.state.coffeeTea.recipes || [];
+        const removed = list.find((x) => String(x.id) === t.dataset.delRecipe);
+        if (!removed) return;
+        const idx = list.indexOf(removed);
+        App.state.coffeeTea.recipes = list.filter((x) => String(x.id) !== t.dataset.delRecipe);
+        saveState();
+        renderCoffee();
+        showToast(\🗑️ تم حذف الوصفة "\"\, {
+          onUndo: () => {
+            App.state.coffeeTea.recipes.splice(idx, 0, removed);
+            saveState();
+            renderCoffee();
+          }
+        });
+      }
+    });
+  };
+
+  App.renderKitchen = renderKitchen;
+  App.renderSourdoughPantry = renderSourdoughPantry;
+  App.renderCoffee = renderCoffee;
+
+  App.registerRenderer(renderKitchen);
+  App.registerRenderer(renderCoffee);
+  App.registerBinder(bindKitchenCoffeeEvents);
+})();

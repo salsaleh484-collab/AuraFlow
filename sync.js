@@ -10,7 +10,7 @@ window.AuraSync = (() => {
   const STORAGE_KEY = 'auraflow_state_v2';
   const META_KEY = 'auraflow_sync_meta_v2';
   const CLOUD_CFG_KEY = 'auraflow_cloud_config_v1';
-  const SCHEMA_VERSION = 4;
+  const SCHEMA_VERSION = 5;
 
   const getOrCreateDeviceId = () => {
     try {
@@ -63,7 +63,20 @@ window.AuraSync = (() => {
     if (!parsed || typeof parsed !== 'object') return base;
     const merged = { ...base, ...parsed };
 
-    ['finance', 'kitchen', 'health', 'fitness', 'wardrobe', 'coffeeTea', 'homeNature', 'spiritual', 'artStudio'].forEach((k) => {
+    [
+      'finance',
+      'kitchen',
+      'health',
+      'fitness',
+      'wardrobe',
+      'coffeeTea',
+      'homeNature',
+      'spiritual',
+      'artStudio',
+      'profile',
+      'supabaseConfig',
+      'overviewWidgets'
+    ].forEach((k) => {
       if (base[k] && parsed[k] && typeof parsed[k] === 'object') {
         merged[k] = { ...base[k], ...parsed[k] };
       }
@@ -169,15 +182,56 @@ window.AuraSync = (() => {
       }
     }
 
-    // Ensure Cat Pre-Arrival Prep Mode fields stay intact
-    if (typeof merged.catArrived !== 'boolean') {
-      merged.catArrived = Boolean(base.catArrived);
+    // Ensure Cat Pre-Arrival Prep Mode fields stay intact (catArrived & catPrepMode in sync)
+    if (typeof parsed.catPrepMode === 'boolean' && typeof parsed.catArrived !== 'boolean') {
+      merged.catArrived = !parsed.catPrepMode;
+      merged.catPrepMode = parsed.catPrepMode;
+    } else {
+      if (typeof merged.catArrived !== 'boolean') {
+        merged.catArrived = Boolean(base.catArrived);
+      }
+      merged.catPrepMode = !merged.catArrived;
     }
     if (typeof merged.catExpectedDate !== 'string') {
       merged.catExpectedDate = base.catExpectedDate || '';
     }
     if (!Array.isArray(merged.catPrepChecklist) || !merged.catPrepChecklist.length) {
       merged.catPrepChecklist = base.catPrepChecklist || [];
+    }
+
+    // Ensure Profile (Biometrics), Atmosphere, Supabase Config, Overview Widgets & Backup Date stay intact
+    if (!merged.profile || typeof merged.profile !== 'object') {
+      merged.profile = base.profile || { birthDate: '', heightCm: 0, targetWeight: 0 };
+    } else {
+      merged.profile = {
+        birthDate: typeof merged.profile.birthDate === 'string' ? merged.profile.birthDate : '',
+        heightCm: Number(merged.profile.heightCm) || 0,
+        targetWeight: Number(merged.profile.targetWeight) || 0
+      };
+    }
+
+    const validAtmospheres = ['auto', 'frost', 'spring', 'warm'];
+    if (!validAtmospheres.includes(merged.atmosphere)) {
+      merged.atmosphere = base.atmosphere || 'auto';
+    }
+
+    if (!merged.supabaseConfig || typeof merged.supabaseConfig !== 'object') {
+      merged.supabaseConfig = base.supabaseConfig || { url: '', anonKey: '' };
+    } else {
+      merged.supabaseConfig = {
+        url: typeof merged.supabaseConfig.url === 'string' ? merged.supabaseConfig.url : '',
+        anonKey: typeof merged.supabaseConfig.anonKey === 'string' ? merged.supabaseConfig.anonKey : ''
+      };
+    }
+
+    if (!merged.overviewWidgets || typeof merged.overviewWidgets !== 'object') {
+      merged.overviewWidgets = { ...(base.overviewWidgets || {}) };
+    } else {
+      merged.overviewWidgets = { ...(base.overviewWidgets || {}), ...merged.overviewWidgets };
+    }
+
+    if (typeof merged.lastBackupDate !== 'string') {
+      merged.lastBackupDate = base.lastBackupDate || '';
     }
 
     // Ensure Spiritual Prayers Tracker stays intact

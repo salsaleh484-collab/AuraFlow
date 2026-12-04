@@ -3172,3 +3172,347 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   v12 Upgrades: Mobile Bottom Nav, Quick Search, Undo Toast, Weekly Backup,
+   Overview Widgets, Biometrics, Frost Atmosphere & Global Occasion Moods
+   ========================================================================== */
+
+/* 6-Column Al-Ahsa Prayer Times Grid (Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha) */
+.prayer-times-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+@media (max-width: 1120px) {
+  .prayer-times-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .prayer-times-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Overview Widget Customization */
+.overview-widget-hidden {
+  display: none !important;
+}
+
+/* Gentle Weekly Backup Reminder Banner */
+.weekly-backup-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+  border-color: var(--gold);
+  background: linear-gradient(135deg, var(--gold-soft) 0%, var(--glass-bg) 100%);
+}
+
+/* Golden Birthday Greeting Card */
+.birthday-greeting-card {
+  border-color: var(--gold) !important;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, var(--glass-bg) 60%, rgba(232, 154, 135, 0.16) 100%);
+  box-shadow: 0 12px 32px rgba(212, 175, 55, 0.22);
+}
+
+/* Smart Compact Spiritual Strip in Overview */
+.overview-spiritual-strip {
+  padding: 12px 18px;
+  border-color: var(--gold);
+  background: linear-gradient(135deg, var(--gold-soft) 0%, var(--glass-bg-soft) 100%);
+}
+
+/* Undo Toast Layout */
+.toast-with-undo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: auto;
+}
+
+.toast-undo-btn {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+/* Quick Search Modal (Ctrl+K) */
+.quick-search-box {
+  max-width: 580px;
+}
+
+.quick-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-left: 2px;
+}
+
+.quick-search-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-soft);
+  color: var(--text-primary);
+  text-align: right;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.quick-search-item:hover {
+  transform: translateY(-1px);
+  border-color: var(--gold);
+  background: var(--glass-bg);
+}
+
+.quick-search-item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.quick-search-item-main strong {
+  font-size: 0.92rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Mobile Bottom Navigation Bar (< 768px) & "More" Drawer Sheet
+   ========================================================================== */
+.mobile-bottom-nav {
+  display: none;
+}
+
+.mobile-more-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 1250;
+  background: rgba(15, 30, 46, 0.42);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.mobile-more-sheet.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-more-panel {
+  width: 100%;
+  max-width: 520px;
+  padding: 18px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+  border-radius: 24px 24px 0 0;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 -10px 36px rgba(15, 30, 46, 0.22);
+  transform: translateY(24px);
+  transition: transform 0.24s ease;
+}
+
+.mobile-more-sheet.open .mobile-more-panel {
+  transform: translateY(0);
+}
+
+.mobile-more-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mobile-more-grid .btn {
+  justify-content: flex-start;
+  padding: 11px 12px;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 767px) {
+  .nav-tabs {
+    display: none;
+  }
+
+  .app-shell {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .fab-idea {
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 1200;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    padding: 6px;
+    border-radius: 22px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow: 0 10px 30px rgba(15, 30, 46, 0.18);
+  }
+
+  .mobile-nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 6px 4px;
+    border: none;
+    border-radius: 16px;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease;
+  }
+
+  .mobile-nav-icon {
+    font-size: 1.15rem;
+    line-height: 1.1;
+  }
+
+  .mobile-nav-btn.active {
+    background: var(--gold-soft);
+    color: var(--text-primary);
+    box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.4);
+  }
+}
+
+/* ==========================================================================
+   Interactive Atmosphere & Seasons (Frost Snowfall, Spring, Warm)
+   ========================================================================== */
+.frost-snow-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.snow-flake {
+  position: absolute;
+  top: -8%;
+  color: rgba(215, 238, 255, 0.85);
+  text-shadow: 0 0 8px rgba(168, 214, 255, 0.7);
+  pointer-events: none;
+  user-select: none;
+  animation-name: auraflowSnowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes auraflowSnowFall {
+  0% {
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(18px, 50vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(-12px, 108vh, 0) rotate(360deg);
+  }
+}
+
+html[data-atmosphere="frost"] .glass-card.featured {
+  position: relative;
+  border-color: rgba(168, 216, 248, 0.78) !important;
+  box-shadow:
+    0 12px 32px rgba(110, 176, 224, 0.16),
+    inset 0 0 18px rgba(220, 242, 255, 0.22);
+}
+
+html[data-atmosphere="frost"] .glass-card.featured::before,
+html[data-atmosphere="frost"] .glass-card.featured::after {
+  content: '❄';
+  position: absolute;
+  font-size: 0.9rem;
+  color: rgba(155, 210, 248, 0.72);
+  pointer-events: none;
+  text-shadow: 0 0 8px rgba(190, 232, 255, 0.75);
+}
+
+html[data-atmosphere="frost"] .glass-card.featured::before {
+  top: 8px;
+  left: 10px;
+}
+
+html[data-atmosphere="frost"] .glass-card.featured::after {
+  bottom: 8px;
+  right: 10px;
+}
+
+html[data-atmosphere="spring"] .orb-1 {
+  background: radial-gradient(circle, rgba(168, 230, 207, 0.55), transparent 70%);
+}
+
+html[data-atmosphere="warm"] .orb-2 {
+  background: radial-gradient(circle, rgba(247, 201, 126, 0.52), transparent 70%);
+}
+
+/* ==========================================================================
+   Global Religious Occasion Moods (Mourning Priority & Joy Glow)
+   Note: Never apply filter to html/body so position:fixed stays anchored!
+   ========================================================================== */
+html[data-occasion-mood="mourning"] .app-shell,
+html[data-occasion-mood="mourning"] .ambient-orbs {
+  filter: grayscale(88%) contrast(1.04);
+  transition: filter 0.45s ease;
+}
+
+html[data-occasion-mood="mourning"] .frost-snow-layer,
+html[data-occasion-mood="mourning"] .birthday-greeting-card {
+  display: none !important;
+}
+
+html[data-occasion-mood="joy"] .glass-card.featured {
+  position: relative;
+  border-color: rgba(212, 175, 55, 0.88) !important;
+  box-shadow:
+    0 12px 34px rgba(212, 175, 55, 0.22),
+    inset 0 0 20px rgba(246, 216, 120, 0.16);
+}
+
+html[data-occasion-mood="joy"] .glass-card.featured::before {
+  content: '✦';
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  font-size: 0.92rem;
+  color: rgba(212, 175, 55, 0.85);
+  pointer-events: none;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
+}

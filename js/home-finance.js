@@ -6,7 +6,7 @@
   'use strict';
 
   const App = window.AuraApp;
-  const { $, , escapeHtml, todayISO, daysUntil, saveState, showToast, burstSparkles, openModal, closeModal, defaultState, addToGroceries } = App;
+  const { $, $$, escapeHtml, todayISO, daysUntil, saveState, showToast, burstSparkles, openModal, closeModal, defaultState, addToGroceries } = App;
   const renderAll = () => App.renderAll();
   const renderHome = () => {
     const catArrived = Boolean(App.state.catArrived);
@@ -609,7 +609,7 @@
         App.state.catInventory = App.state.catInventory.filter((i) => String(i.id) !== t.dataset.delCatinv);
         saveState();
         renderHome();
-        showToast(\🗑️ تم حذف "\"\, {
+        showToast(`🗑️ تم حذف "${removed.name}"`, {
           onUndo: () => {
             App.state.catInventory.splice(idx, 0, removed);
             saveState();
@@ -618,9 +618,9 @@
         });
       } else if (t.dataset.spendDay) {
         editingSpendDay = t.dataset.spendDay;
-        #spendModalTitle.textContent = \تسجيل صرف يوم \\;
+        if ($('#spendModalTitle')) $('#spendModalTitle').textContent = `تسجيل صرف يوم ${editingSpendDay}`;
         const existing = App.state.finance.spendingByDay[editingSpendDay];
-        #spendDayAmountInput.value = existing !== undefined ? existing : '';
+        if ($('#spendDayAmountInput')) $('#spendDayAmountInput').value = existing !== undefined ? existing : '';
         openModal('spendModal');
       } else if (t.dataset.delImpulse) {
         const removed = App.state.finance.impulseBox.find((i) => String(i.id) === t.dataset.delImpulse);
@@ -629,7 +629,7 @@
         App.state.finance.impulseBox = App.state.finance.impulseBox.filter((i) => String(i.id) !== t.dataset.delImpulse);
         saveState();
         renderFinance();
-        showToast(\🗑️ تم حذف "\"\, {
+        showToast(`🗑️ تم حذف "${removed.name}"`, {
           onUndo: () => {
             App.state.finance.impulseBox.splice(idx, 0, removed);
             saveState();
@@ -644,7 +644,7 @@
           item.paidMonths[mIdx] = !item.paidMonths[mIdx];
           const allPaid = item.paidMonths.every(Boolean);
           if (item.paidMonths[mIdx]) burstSparkles(e.clientX, e.clientY);
-          if (allPaid) showToast(\🎉 مبروك! "\" جاهز للشراء كاش بدون ديون!\);
+          if (allPaid) showToast(`🎉 مبروك! "${item.name}" جاهز للشراء كاش بدون ديون!`);
           saveState();
           renderFinance();
         }
@@ -656,7 +656,7 @@
         App.state.finance.reverseTamara = list.filter((x) => String(x.id) !== t.dataset.delTamara);
         saveState();
         renderFinance();
-        showToast(\🗑️ تم حذف "\"\, {
+        showToast(`🗑️ تم حذف "${removed.name}"`, {
           onUndo: () => {
             App.state.finance.reverseTamara.splice(idx, 0, removed);
             saveState();
@@ -670,7 +670,7 @@
           burstSparkles(e.clientX, e.clientY);
           saveState();
           renderHome();
-          showToast(\💧 تم تسجيل تغيير ماء "\" اليوم!\);
+          showToast(`💧 تم تسجيل تغيير ماء "${p.name}" اليوم!`);
         }
       } else if (t.dataset.fertPlant) {
         const p = (App.state.homeNature.plants || []).find((x) => String(x.id) === t.dataset.fertPlant);
@@ -679,11 +679,11 @@
           burstSparkles(e.clientX, e.clientY);
           saveState();
           renderHome();
-          showToast(\🌱 تم تسجيل تسميد "\" اليوم!\);
+          showToast(`🌱 تم تسجيل تسميد "${p.name}" اليوم!`);
         }
       } else if (t.dataset.groceryPlant) {
         const p = (App.state.homeNature.plants || []).find((x) => String(x.id) === t.dataset.groceryPlant);
-        if (p) addToGroceries(\سماد / مستلزمات \\, 'mine');
+        if (p) addToGroceries(`سماد / مستلزمات ${p.name}`, 'mine');
       } else if (t.dataset.delPlant) {
         const list = App.state.homeNature.plants || [];
         const removed = list.find((x) => String(x.id) === t.dataset.delPlant);
@@ -692,7 +692,7 @@
         App.state.homeNature.plants = list.filter((x) => String(x.id) !== t.dataset.delPlant);
         saveState();
         renderHome();
-        showToast(\🗑️ تم حذف النبتة "\"\, {
+        showToast(`🗑️ تم حذف النبتة "${removed.name}"`, {
           onUndo: () => {
             App.state.homeNature.plants.splice(idx, 0, removed);
             saveState();
@@ -714,7 +714,7 @@
           burstSparkles(e.clientX, e.clientY);
           saveState();
           renderHome();
-          showToast(\💧 تم تسجيل تغيير جزء من ماء حوض "\"!\);
+          showToast(`💧 تم تسجيل تغيير جزء من ماء حوض "${f.name}"!`);
         }
       } else if (t.dataset.filterFish) {
         const f = (App.state.homeNature.fish || []).find((x) => String(x.id) === t.dataset.filterFish);
@@ -723,11 +723,11 @@
           burstSparkles(e.clientX, e.clientY);
           saveState();
           renderHome();
-          showToast(\🧽 تم تسجيل تنظيف فلتر "\"!\);
+          showToast(`🧽 تم تسجيل تنظيف فلتر "${f.name}"!`);
         }
       } else if (t.dataset.groceryFish) {
         const f = (App.state.homeNature.fish || []).find((x) => String(x.id) === t.dataset.groceryFish);
-        if (f) addToGroceries(\أكل ومستلزمات \\, 'mine');
+        if (f) addToGroceries(`أكل ومستلزمات ${f.name}`, 'mine');
       } else if (t.dataset.delFish) {
         const list = App.state.homeNature.fish || [];
         const removed = list.find((x) => String(x.id) === t.dataset.delFish);
@@ -736,7 +736,7 @@
         App.state.homeNature.fish = list.filter((x) => String(x.id) !== t.dataset.delFish);
         saveState();
         renderHome();
-        showToast(\🗑️ تم حذف "\"\, {
+        showToast(`🗑️ تم حذف "${removed.name}"`, {
           onUndo: () => {
             App.state.homeNature.fish.splice(idx, 0, removed);
             saveState();

@@ -7,7 +7,7 @@
   'use strict';
 
   const App = window.AuraApp;
-  const { $, , escapeHtml, todayISO, daysUntil, saveState, showToast, burstSparkles, openModal, closeModal, defaultState, addToGroceries } = App;
+  const { $, $$, escapeHtml, todayISO, daysUntil, saveState, showToast, burstSparkles, openModal, closeModal, defaultState, addToGroceries } = App;
   const renderAll = () => App.renderAll();
   const renderHealth = () => {
     const h = App.state.health;
@@ -1602,7 +1602,7 @@
 
       if (t.dataset.moodDay) {
         editingMoodDay = t.dataset.moodDay;
-        #moodModalTitle.textContent = \مزاج يوم \\;
+        if ($('#moodModalTitle')) $('#moodModalTitle').textContent = `مزاج يوم ${editingMoodDay}`;
         openModal('moodModal');
       } else if (t.dataset.toggleSupp) {
         const s = App.state.health.supplements.find((x) => String(x.id) === t.dataset.toggleSupp);
@@ -1619,7 +1619,7 @@
         App.state.health.supplements = App.state.health.supplements.filter((x) => String(x.id) !== t.dataset.delSupp);
         saveState();
         renderHealth();
-        showToast(\🗑️ تم حذف المكمل "\"\, {
+        showToast(`🗑️ تم حذف المكمل "${removed.name}"`, {
           onUndo: () => {
             App.state.health.supplements.splice(idx, 0, removed);
             saveState();
@@ -1631,7 +1631,7 @@
         if (r) {
           r.lastRenewed = todayISO();
           burstSparkles(e.clientX, e.clientY);
-          if (confirm(\تم إعادة ضبط عداد "\" 🔄\nهل ترغبين بإضافته لقائمة المشتريات الذكية للمرة القادمة؟\)) {
+          if (confirm(`تم إعادة ضبط عداد "${r.name}" 🔄\nهل ترغبين بإضافته لقائمة المشتريات الذكية للمرة القادمة؟`)) {
             App.state.kitchen.groceries.unshift({ id: Date.now(), text: r.name, owner: 'mine', done: false });
           }
           saveState();
@@ -1666,7 +1666,7 @@
         App.state.fitness.appointments = App.state.fitness.appointments.filter((x) => String(x.id) !== t.dataset.delAppt);
         saveState();
         renderAll();
-        showToast(\🗑️ تم حذف الموعد "\"\, {
+        showToast(`🗑️ تم حذف الموعد "${removed.title}"`, {
           onUndo: () => {
             App.state.fitness.appointments.splice(idx, 0, removed);
             saveState();
@@ -1688,11 +1688,11 @@
           saveState();
           burstSparkles(e.clientX, e.clientY);
           if (App.renderPlanner) App.renderPlanner();
-          showToast(\⚡ تم نقل "\" إلى مهام اليوم في المخطط اليومي!\);
+          showToast(`⚡ تم نقل "${item.title}" إلى مهام اليوم في المخطط اليومي!`);
         }
       } else if (t.dataset.groceryInsp) {
         const item = (App.state.inspirations || []).find((x) => String(x.id) === t.dataset.groceryInsp);
-        if (item) addToGroceries(\مستلزمات: \\, 'mine');
+        if (item) addToGroceries(`مستلزمات: ${item.title}`, 'mine');
       } else if (t.dataset.delInsp) {
         const list = App.state.inspirations || [];
         const removed = list.find((x) => String(x.id) === t.dataset.delInsp);
@@ -1701,7 +1701,7 @@
         App.state.inspirations = list.filter((x) => String(x.id) !== t.dataset.delInsp);
         saveState();
         renderVault();
-        showToast(\🗑️ تم حذف "\"\, {
+        showToast(`🗑️ تم حذف "${removed.title}"`, {
           onUndo: () => {
             App.state.inspirations.splice(idx, 0, removed);
             saveState();
@@ -1723,7 +1723,7 @@
         App.state.spots = list.filter((x) => String(x.id) !== t.dataset.delSpot);
         saveState();
         renderVault();
-        showToast(\🗑️ تم حذف المكان "\"\, {
+        showToast(`🗑️ تم حذف المكان "${removed.name}"`, {
           onUndo: () => {
             App.state.spots.splice(idx, 0, removed);
             saveState();
@@ -1770,7 +1770,7 @@
           saveState();
           if (App.renderOverview) App.renderOverview();
           renderWardrobe();
-          showToast(item.purchased ? \✅ تم شراء / تجديد "\" بنجاح!\ : \↺ أُعيد "\" إلى قائمة الانتظار\);
+          showToast(item.purchased ? `✅ تم شراء / تجديد "${item.name}" بنجاح!` : `↺ أُعيد "${item.name}" إلى قائمة الانتظار`);
         }
       } else if (t.dataset.delShoprenew) {
         if (App.state.wardrobe && Array.isArray(App.state.wardrobe.shoppingRenewals)) {

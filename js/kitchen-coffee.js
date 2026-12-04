@@ -6,7 +6,7 @@
   'use strict';
 
   const App = window.AuraApp;
-  const { $, , escapeHtml, todayISO, formatTimer, saveState, showToast, burstSparkles, openModal, closeModal, defaultState, addToGroceries, addGroceryUnique } = App;
+  const { $, $$, escapeHtml, todayISO, formatTimer, saveState, showToast, burstSparkles, openModal, closeModal, defaultState, addToGroceries, addGroceryUnique } = App;
   const renderAll = () => App.renderAll();
   const renderKitchen = () => {
     const k = App.state.kitchen;
@@ -1539,7 +1539,7 @@
     // Delegated Clicks for Kitchen, Water, Groceries, Picky Eater & Coffee/Tea
     document.addEventListener('click', (e) => {
       if (e.target && e.target.id === 'savePresetsBtn') {
-        const inputs = ('[data-preset-edit-idx]');
+        const inputs = $$('[data-preset-edit-idx]');
         inputs.forEach((inp) => {
           const idx = Number(inp.dataset.presetEditIdx);
           const val = Math.max(50, Math.min(5000, Number(inp.value) || 250));
@@ -1548,7 +1548,7 @@
           }
         });
         saveState();
-        if (#editPresetsPanel) #editPresetsPanel.classList.add('hidden');
+        if ($('#editPresetsPanel')) $('#editPresetsPanel').classList.add('hidden');
         if (App.renderOverview) App.renderOverview();
         renderKitchen();
         showToast('💧 تم حفظ سعات الأزرار السريعة بنجاح!');
@@ -1574,7 +1574,7 @@
         App.state.kitchen.groceries = App.state.kitchen.groceries.filter((x) => String(x.id) !== t.dataset.delGrocery);
         saveState();
         renderKitchen();
-        showToast(\🗑️ تم حذف "\" من المقاضي\, {
+        showToast(`🗑️ تم حذف "${removed.text}" من المقاضي`, {
           onUndo: () => {
             App.state.kitchen.groceries.splice(idx, 0, removed);
             saveState();
@@ -1589,7 +1589,7 @@
         saveState();
         renderKitchen();
         if (removed) {
-          showToast(\🗑️ تم حذف "\"\, {
+          showToast(`🗑️ تم حذف "${removed}"`, {
             onUndo: () => {
               App.state.kitchen.favDishes.splice(idx, 0, removed);
               saveState();
@@ -1621,7 +1621,7 @@
           App.state.weeklyPoints = Math.min(100, App.state.weeklyPoints + 10);
           App.state.wins.push({
             id: Date.now(),
-            text: \تحدي الأكل اللطيف: جرّبت "\" اليوم وحصلت على +10 نقاط مكافأة! 🎉\,
+            text: `تحدي الأكل اللطيف: جرّبت "${item.name}" اليوم وحصلت على +10 نقاط مكافأة! 🎉`,
             date: todayISO()
           });
           saveState();
@@ -1629,7 +1629,7 @@
           if (App.renderOverview) App.renderOverview();
           if (App.renderPlanner) App.renderPlanner();
           renderKitchen();
-          showToast(\🎉 برافو! جربتِ "\" وحصلتِ على +10 نقاط مكافأة إضافية!\);
+          showToast(`🎉 برافو! جربتِ "${item.name}" وحصلتِ على +10 نقاط مكافأة إضافية!`);
         }
       } else if (t.dataset.tryProduce) {
         const pe = App.state.kitchen && App.state.kitchen.pickyEater;
@@ -1643,7 +1643,7 @@
           saveState();
           burstSparkles(e.clientX, e.clientY);
           renderAll();
-          showToast(\🥦🎉 رائع! جربتِ "\" بنجاح (+10 نقاط مكافأة)!\);
+          showToast(`🥦🎉 رائع! جربتِ "${item.name}" بنجاح (+10 نقاط مكافأة)!`);
         }
       } else if (t.dataset.delProduce) {
         const pe = App.state.kitchen && App.state.kitchen.pickyEater;
@@ -1655,14 +1655,14 @@
       } else if (t.dataset.pairRecipe) {
         const r = (App.state.coffeeTea.recipes || []).find((x) => String(x.id) === t.dataset.pairRecipe);
         if (r) {
-          App.state.coffeeTea.currentDrinkLabel = \\ (\)\;
+          App.state.coffeeTea.currentDrinkLabel = `${r.name} (${r.type})`;
           saveState();
           renderCoffee();
-          showToast(\☕ تم اختيار "\" لجلسة المزاج والحلى!\);
+          showToast(`☕ تم اختيار "${r.name}" لجلسة المزاج والحلى!`);
         }
       } else if (t.dataset.groceryRecipe) {
         const r = (App.state.coffeeTea.recipes || []).find((x) => String(x.id) === t.dataset.groceryRecipe);
-        if (r) addToGroceries(\\\\, 'mine');
+        if (r) addToGroceries(`${r.name}${r.notes ? ' (' + r.notes + ')' : ''}`, 'mine');
       } else if (t.dataset.delRecipe) {
         const list = App.state.coffeeTea.recipes || [];
         const removed = list.find((x) => String(x.id) === t.dataset.delRecipe);
@@ -1671,7 +1671,7 @@
         App.state.coffeeTea.recipes = list.filter((x) => String(x.id) !== t.dataset.delRecipe);
         saveState();
         renderCoffee();
-        showToast(\🗑️ تم حذف الوصفة "\"\, {
+        showToast(`🗑️ تم حذف الوصفة "${removed.name}"`, {
           onUndo: () => {
             App.state.coffeeTea.recipes.splice(idx, 0, removed);
             saveState();

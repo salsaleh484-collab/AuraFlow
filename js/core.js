@@ -1336,12 +1336,21 @@ window.AuraApp = (() => {
 
   App.init = () => {
     // Greeting Date
-    const dateFmt = new Intl.DateTimeFormat('ar-SA', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
-    if ($('#todayGreeting')) {
-      $('#todayGreeting').textContent = `${dateFmt} — مساحتك اللطيفة للتوازن والإنجاز بهدوء ✨`;
+    try {
+      const dateFmt = new Intl.DateTimeFormat('ar-SA', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
+      if ($('#todayGreeting')) {
+        $('#todayGreeting').textContent = `${dateFmt} — مساحتك اللطيفة للتوازن والإنجاز بهدوء ✨`;
+      }
+    } catch (err) {
+      console.warn('Greeting date error:', err);
     }
 
-    bindCoreEvents();
+    try {
+      bindCoreEvents();
+    } catch (err) {
+      console.warn('Core binder error:', err);
+    }
+
     App.binders.forEach((fn) => {
       try {
         fn();
@@ -1350,16 +1359,41 @@ window.AuraApp = (() => {
       }
     });
 
-    renderAll();
+    try {
+      renderAll();
+    } catch (err) {
+      console.warn('Initial renderAll error:', err);
+    }
 
-    if (App.fetchHealthFromSupabase) App.fetchHealthFromSupabase(false);
-    if (App.fetchAhsaPrayerTimes) App.fetchAhsaPrayerTimes(false);
-    fetchAhsaWeather(false);
+    // External API fetches wrapped safely so UI never blocks or crashes offline
+    try {
+      if (App.fetchHealthFromSupabase) {
+        Promise.resolve(App.fetchHealthFromSupabase(false)).catch((err) => console.warn('Supabase sync failed:', err));
+      }
+    } catch (err) {
+      console.warn('Supabase init error:', err);
+    }
+
+    try {
+      if (App.fetchAhsaPrayerTimes) {
+        Promise.resolve(App.fetchAhsaPrayerTimes(false)).catch((err) => console.warn('Aladhan prayer fetch failed:', err));
+      }
+    } catch (err) {
+      console.warn('Prayer times init error:', err);
+    }
+
+    try {
+      Promise.resolve(fetchAhsaWeather(false)).catch((err) => console.warn('Open-Meteo weather fetch failed:', err));
+    } catch (err) {
+      console.warn('Weather init error:', err);
+    }
   };
 
-  document.addEventListener('DOMContentLoaded', () => {
-    App.init();
-  });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => App.init());
+  } else {
+    setTimeout(() => App.init(), 0);
+  }
 
   return App;
 })();

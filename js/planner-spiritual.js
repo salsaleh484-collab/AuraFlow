@@ -6,7 +6,7 @@
   'use strict';
 
   const App = window.AuraApp;
-  const { $, , escapeHtml, todayISO, daysUntil, formatTimer, saveState, showToast, burstSparkles, openModal, closeModal, defaultState, addGroceryUnique } = App;
+  const { $, $$, escapeHtml, todayISO, daysUntil, formatTimer, saveState, showToast, burstSparkles, openModal, closeModal, defaultState, addGroceryUnique } = App;
   const renderAll = () => App.renderAll();
   // =========================================================================
   // Date Night & Me-Time Deck
@@ -1669,7 +1669,7 @@
           if (c.done >= c.total) {
             App.state.certificates.unshift({ id: Date.now(), name: c.name, platform: c.platform, completedDate: todayISO() });
             App.state.courses.splice(idx, 1);
-            showToast(\🎓 مبروك! انتقلت "\" تلقائياً إلى خزنة الشهادات المهنية!\);
+            showToast(`🎓 مبروك! انتقلت "${c.name}" تلقائياً إلى خزنة الشهادات المهنية!`);
           }
           saveState();
           renderCareer();
@@ -1681,7 +1681,7 @@
         App.state.courses = App.state.courses.filter((c) => String(c.id) !== t.dataset.delCourse);
         saveState();
         renderCareer();
-        showToast(\🗑️ تم حذف الدورة "\"\, {
+        showToast(`🗑️ تم حذف الدورة "${removed.name}"`, {
           onUndo: () => {
             App.state.courses.splice(idx, 0, removed);
             saveState();
@@ -1696,7 +1696,7 @@
         App.state.ideas = App.state.ideas.filter((x) => String(x.id) !== t.dataset.delIdea);
         saveState();
         renderOverview();
-        showToast(\🗑️ تم حذف الفكرة "\"\, {
+        showToast(`🗑️ تم حذف الفكرة "${removed.text}"`, {
           onUndo: () => {
             App.state.ideas.splice(idx, 0, removed);
             saveState();
@@ -1722,7 +1722,7 @@
         App.state.dailyMovedTasks = list.filter((x) => String(x.id) !== t.dataset.delMoved);
         saveState();
         renderPlanner();
-        showToast(\🗑️ تم حذف المهمة "\"\, {
+        showToast(`🗑️ تم حذف المهمة "${removed.title}"`, {
           onUndo: () => {
             App.state.dailyMovedTasks.splice(idx, 0, removed);
             saveState();
@@ -1735,12 +1735,12 @@
         if (extra) openSpiritualReader(extra.title, extra.source, extra.fullText);
       } else if (t.dataset.openSmartTask) {
         const sec = t.dataset.openSmartTask;
-        if (#smartTaskSectionSelect) #smartTaskSectionSelect.value = sec;
-        if (#smartTaskTitleInput) #smartTaskTitleInput.value = '';
-        if (#smartTaskRecurrenceSelect) #smartTaskRecurrenceSelect.value = 'once';
+        if ($('#smartTaskSectionSelect')) $('#smartTaskSectionSelect').value = sec;
+        if ($('#smartTaskTitleInput')) $('#smartTaskTitleInput').value = '';
+        if ($('#smartTaskRecurrenceSelect')) $('#smartTaskRecurrenceSelect').value = 'once';
         updateSmartAutoPreviewUI();
         openModal('smartTaskModal');
-        setTimeout(() => { if (#smartTaskTitleInput) #smartTaskTitleInput.focus(); }, 60);
+        setTimeout(() => { if ($('#smartTaskTitleInput')) $('#smartTaskTitleInput').focus(); }, 60);
       } else if (t.dataset.toggleSt) {
         ensureSpiritualState();
         const task = (App.state.smartTasks || []).find((x) => String(x.id) === t.dataset.toggleSt);
@@ -1765,7 +1765,7 @@
         App.state.smartTasks = list.filter((x) => String(x.id) !== t.dataset.delSt);
         saveState();
         renderSmartTasks();
-        showToast(\🗑️ تم حذف المهمة "\"\, {
+        showToast(`🗑️ تم حذف المهمة "${removed.title}"`, {
           onUndo: () => {
             App.state.smartTasks.splice(idx, 0, removed);
             saveState();
@@ -1786,7 +1786,7 @@
         showToast('🤍 تم تحديث أيام تواجد زوجك للجدولة الذكية');
       } else if (t.dataset.stFilter) {
         currentSmartTaskFilter = t.dataset.stFilter;
-        ('#smartTasksFilterBar [data-st-filter]').forEach((b) =>
+        $$('#smartTasksFilterBar [data-st-filter]').forEach((b) =>
           b.classList.toggle('active-state', b.dataset.stFilter === currentSmartTaskFilter)
         );
         renderSmartTasks();

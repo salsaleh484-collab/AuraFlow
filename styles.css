@@ -2996,3 +2996,179 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
 .text-mint {
   color: var(--accent-mint);
 }
+
+/* ==========================================================================
+   QUICK ACTION BAR, HEALTH SUMMARY, DYNAMIC COMPLETED & EVENING SUMMARY
+   ========================================================================== */
+.quick-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+}
+
+.quick-action-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+
+.quick-action-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.health-sync-emblem,
+.evening-emblem {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, var(--accent-sky-soft) 0%, var(--accent-mint-soft) 100%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular);
+}
+
+.evening-emblem {
+  background: linear-gradient(135deg, var(--accent-plum-soft) 0%, var(--gold-soft) 100%);
+}
+
+.health-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.health-stat-tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+}
+
+.health-stat-icon {
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.health-stat-val {
+  font-size: 1.08rem;
+  color: var(--text-primary);
+}
+
+.evening-summary-card {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, var(--accent-plum-soft) 0%, var(--glass-bg) 55%, var(--gold-soft) 100%);
+}
+
+.evening-stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.overview-completed-wrap {
+  background: var(--glass-bg-soft);
+  border: 1px dashed var(--accent-mint);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+}
+
+.overview-completed-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.overview-card-completed {
+  opacity: 0.86;
+  border-color: var(--accent-mint) !important;
+}
+
+/* ==========================================================================
+   AL-AHSA PRAYER TIMES & 5 DAILY PRAYERS TRACKER
+   ========================================================================== */
+.prayer-times-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.prayer-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  transition: transform var(--trans-fast), border-color var(--trans-fast);
+}
+
+.prayer-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--glass-border-strong);
+}
+
+.prayer-tile.is-next {
+  border-color: var(--gold);
+  box-shadow: 0 0 18px -6px rgba(212, 175, 55, 0.35);
+}
+
+.prayer-tile.done {
+  border-color: var(--accent-mint);
+  background: linear-gradient(135deg, var(--accent-mint-soft) 0%, var(--glass-bg-soft) 100%);
+}
+
+.prayer-name {
+  font-weight: 800;
+  font-size: 0.94rem;
+}
+
+.prayer-time-val {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--gold);
+  text-align: center;
+  padding: 4px 0;
+}
+
+.prayer-taqib-box {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, var(--gold-soft) 0%, var(--glass-bg-soft) 100%);
+}
+
+.prayer-taqib-text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  line-height: 1.85;
+  color: var(--text-primary);
+}
+
+.cat-prep-date-bar {
+  border-color: var(--accent-peach);
+  background: linear-gradient(135deg, var(--accent-peach-soft) 0%, var(--glass-bg-soft) 100%);
+}
+
+@media (max-width: 980px) {
+  .prayer-times-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .health-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .prayer-times-grid {
+    grid-template-columns: 1fr;
+  }
+}

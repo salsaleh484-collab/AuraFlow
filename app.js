@@ -76,7 +76,17 @@
     courses: [],
     certificates: [],
 
-    // Home & 6-Month Kitten (clean unchecked checklists)
+    // Home & 6-Month Kitten (Pre-Arrival Prep Mode + Daily Care)
+    catArrived: false,
+    catExpectedDate: '',
+    catPrepChecklist: [
+      { id: 'cp1', text: 'اختيار وتجهيز الليتر بوكس والرمل المناسب 🪣', done: false },
+      { id: 'cp2', text: 'تجهيز أكل القطط المناسب لعمر 6 شهور (جاف ورطب) 🍗', done: false },
+      { id: 'cp3', text: 'صحون الماء والطعام (ستانلس أو سيراميك) 🥣', done: false },
+      { id: 'cp4', text: 'حقيبة النقل الآمنة (Carrier) لزيارات البيطري 👜', done: false },
+      { id: 'cp5', text: 'أدوات التمشيط وقص الأظافر والعناية بالقطة 🪮', done: false },
+      { id: 'cp6', text: 'سرير مريح وألعاب وخدّاشة لطيفة للقطة 🧶', done: false }
+    ],
     dailyCatHome: [
       { id: 'litter', text: 'تنظيف الليتر بوكس بحذر وقفازات (أو تسليمها لزوجي عند تواجده)', done: false },
       { id: 'catfood', text: 'تجديد ماء وأكل قطتي الصغيرة بما يناسب مرحلة نموها (6 شهور)', done: false },
@@ -227,6 +237,8 @@
       ],
       sleepHours: 0,
       dailySteps: 0,
+      healthHistory: [],
+      weeklyChartMetric: 'steps',
       inbody: [],
       appointments: []
     },
@@ -253,12 +265,13 @@
     // My Spots & Reviews (clean)
     spots: [],
 
-    // Triple Calendar (Ja'fari offset) & Daily Spiritual Tasbih Counter
+    // Triple Calendar (Ja'fari offset), Daily Spiritual Tasbih & 5 Daily Prayers
     spiritual: {
       jafariOffset: 0,
       tasbihDate: '',
       tasbihCount: 0,
-      readerFontRem: 1.18
+      readerFontRem: 1.18,
+      prayersDoneByDay: {}
     },
 
     // Smart Task Recurrence & Husband Presence Days (0=Sun..6=Sat; Fri & Sat default)
@@ -539,18 +552,138 @@
     const firstPreset = (state.kitchen.waterPresets && state.kitchen.waterPresets[0]) || { icon: '🥛', ml: 250 };
     if ($('#quickAddWaterBtn')) $('#quickAddWaterBtn').textContent = `+ ${firstPreset.ml} مل ${firstPreset.icon}`;
 
-    // Cat daily summary
-    $('#overviewCatSummary').innerHTML = state.dailyCatHome
-      .map(
-        (item) => `
+    // Cat overview: Pre-Arrival Prep Mode vs Daily Care Mode
+    const catArrived = Boolean(state.catArrived);
+    if (!Array.isArray(state.catPrepChecklist)) {
+      state.catPrepChecklist = defaultState().catPrepChecklist;
+    }
+    if ($('#overviewCatCardTitle')) {
+      $('#overviewCatCardTitle').textContent = catArrived ? 'قطتي الصغيرة (6 شهور) 🐱' : 'بانتظار استلام قطتي 🐱';
+    }
+    if ($('#overviewCatCardSub')) {
+      $('#overviewCatCardSub').textContent = catArrived ? 'العناية اليومية والمنزل' : 'وضع التجهيز والاستعداد';
+    }
+    if ($('#overviewToggleCatModeBtn')) {
+      $('#overviewToggleCatModeBtn').textContent = catArrived
+        ? '🐱 قطتي وصلت (تبديل للتجهيز)'
+        : '⏳ بانتظار استلام قطتي (تفعيل الوصول)';
+    }
+    const ovCatCd = $('#overviewCatCountdownBadge');
+    if (ovCatCd) {
+      if (!catArrived && state.catExpectedDate) {
+        const remDays = daysUntil(state.catExpectedDate);
+        ovCatCd.classList.remove('hidden');
+        ovCatCd.textContent =
+          remDays > 0
+            ? `باقي ${remDays} يوم على وصول قطتي 🐱`
+            : remDays === 0
+              ? '🎉 اليوم يوم وصول قطتي!'
+              : '🐱 حان وقت استقبال قطتي!';
+      } else {
+        ovCatCd.classList.add('hidden');
+      }
+    }
+
+    if (catArrived) {
+      $('#overviewCatSummary').innerHTML = state.dailyCatHome
+        .map(
+          (item) => `
       <div class="check-item ${item.done ? 'checked' : ''}">
         <div class="check-left" data-toggle-cat="${item.id}">
           <span class="custom-check">${item.done ? '✓' : ''}</span>
           <span class="check-text" style="font-size:0.84rem;">${escapeHtml(item.text)}</span>
         </div>
       </div>`
-      )
-      .join('');
+        )
+        .join('');
+    } else {
+      $('#overviewCatSummary').innerHTML = state.catPrepChecklist
+        .slice(0, 5)
+        .map(
+          (item) => `
+      <div class="check-item ${item.done ? 'checked' : ''}">
+        <div class="check-left" data-toggle-catprep="${item.id}">
+          <span class="custom-check">${item.done ? '✓' : ''}</span>
+          <span class="check-text" style="font-size:0.84rem;">${escapeHtml(item.text)}</span>
+        </div>
+      </div>`
+        )
+        .join('');
+    }
+
+    // Automatic Health Summary Card (iPhone & Supabase)
+    const stepsVal = Number(state.fitness.dailySteps) || 0;
+    const sleepVal = Number(state.fitness.sleepHours) || 0;
+    if ($('#overviewHealthStepsVal')) {
+      $('#overviewHealthStepsVal').textContent = `${stepsVal.toLocaleString('ar-SA')} خطوة`;
+    }
+    if ($('#overviewHealthWaterVal')) {
+      $('#overviewHealthWaterVal').textContent = wMl >= 1000 ? `${(wMl / 1000).toFixed(2)} لتر` : `${wMl} مل`;
+    }
+    if ($('#overviewHealthSleepVal')) {
+      $('#overviewHealthSleepVal').textContent = `${sleepVal} ساعة`;
+    }
+
+    // Smart Evening Summary Card (auto-visible after 6:00 PM)
+    const eveningCard = $('#eveningSummaryCard');
+    const eveningStats = $('#eveningSummaryStats');
+    if (eveningCard && eveningStats) {
+      const hour = new Date().getHours();
+      const showEvening = hour >= 18;
+      eveningCard.classList.toggle('hidden', !showEvening);
+      if (showEvening) {
+        const tasbihToday = (state.spiritual && state.spiritual.tasbihCount) || 0;
+        eveningStats.innerHTML = `
+          <span class="badge badge-sky">👟 الخطوات: ${stepsVal.toLocaleString('ar-SA')}</span>
+          <span class="badge badge-mint">💧 الماء: ${wMl >= 1000 ? (wMl / 1000).toFixed(2) + ' لتر' : wMl + ' مل'}</span>
+          <span class="badge badge-gold">🎯 الأهداف: ${doneCount} / ${visibleGoals.length}</span>
+          <span class="badge badge-plum">📿 التسبيحات: ${tasbihToday}</span>
+        `;
+      }
+    }
+
+    // Dynamic Overview: move completed daily cards to bottom "منجزات اليوم" section
+    const activeGrid = $('#overviewActiveGrid');
+    const completedSection = $('#overviewCompletedSection');
+    const completedGrid = $('#overviewCompletedGrid');
+    if (activeGrid && completedSection && completedGrid) {
+      const goalsDone = visibleGoals.length > 0 && doneCount === visibleGoals.length;
+      const waterDone = wMl >= wGoal;
+      const catList = catArrived ? state.dailyCatHome : state.catPrepChecklist;
+      const catDone = Array.isArray(catList) && catList.length > 0 && catList.every((x) => x.done);
+
+      const dynamicMap = [
+        { el: $('#overviewGoalsCard'), badge: $('#overviewGoalsDoneBadge'), done: goalsDone },
+        { el: $('#overviewWaterCard'), badge: $('#overviewWaterDoneBadge'), done: waterDone },
+        { el: $('#overviewCatCard'), badge: $('#overviewCatDoneBadge'), done: catDone }
+      ];
+
+      const anchorCard = activeGrid.querySelector('.focus-secondary') || null;
+      let completedCount = 0;
+
+      dynamicMap.forEach(({ el, badge, done }) => {
+        if (!el) return;
+        if (badge) badge.classList.toggle('hidden', !done);
+        el.classList.toggle('overview-card-completed', done);
+        if (done) {
+          completedCount++;
+          if (el.parentElement !== completedGrid) {
+            completedGrid.appendChild(el);
+          }
+        } else if (el.parentElement !== activeGrid) {
+          if (anchorCard && anchorCard.parentElement === activeGrid) {
+            activeGrid.insertBefore(el, anchorCard);
+          } else {
+            activeGrid.appendChild(el);
+          }
+        }
+      });
+
+      completedSection.classList.toggle('hidden', completedCount === 0);
+      if ($('#overviewCompletedCountText')) {
+        $('#overviewCompletedCountText').textContent = `${completedCount} بطاقات مكتملة اليوم ✨`;
+      }
+    }
 
     // Dual wallet snapshot
     $('#overviewSavingsVal').textContent = `${state.finance.savingsBalance.toLocaleString('ar-SA')} ر.س`;
@@ -920,6 +1053,60 @@
   };
 
   const renderHome = () => {
+    const catArrived = Boolean(state.catArrived);
+    if (!Array.isArray(state.catPrepChecklist)) {
+      state.catPrepChecklist = defaultState().catPrepChecklist;
+    }
+
+    if ($('#homeCatCardTitle')) {
+      $('#homeCatCardTitle').textContent = catArrived
+        ? 'القائمة اليومية الثابتة لقطتي والبيت 🐱'
+        : 'بانتظار استلام قطتي (وضع التجهيز) 🐱';
+    }
+    if ($('#homeCatCardSub')) {
+      $('#homeCatCardSub').textContent = catArrived
+        ? 'قطتي بعمر 6 شهور — عناية آمنة ومستمرة'
+        : 'جهّزي مستلزمات قطتكِ بهدوء قبل وصولها بالسلامة ✨';
+    }
+    if ($('#catModeWaitingBtn')) $('#catModeWaitingBtn').classList.toggle('active', !catArrived);
+    if ($('#catModeArrivedBtn')) $('#catModeArrivedBtn').classList.toggle('active', catArrived);
+    if ($('#homeCatPrepPanel')) $('#homeCatPrepPanel').classList.toggle('hidden', catArrived);
+    if ($('#homeCatDailyPanel')) $('#homeCatDailyPanel').classList.toggle('hidden', !catArrived);
+
+    if ($('#catExpectedDateInput')) {
+      $('#catExpectedDateInput').value = state.catExpectedDate || '';
+    }
+    if ($('#catCountdownBadge')) {
+      if (state.catExpectedDate) {
+        const remDays = daysUntil(state.catExpectedDate);
+        $('#catCountdownBadge').textContent =
+          remDays > 0
+            ? `باقي ${remDays} يوم على وصول قطتي 🐱`
+            : remDays === 0
+              ? '🎉 اليوم يوم وصول قطتي بالسلامة!'
+              : `مضى ${Math.abs(remDays)} يوم على الموعد — يمكنكِ تفعيل "وصلت بالسلامة" 🐱`;
+      } else {
+        $('#catCountdownBadge').textContent = 'حدّدي موعد الاستلام للعد التنازلي 🐱';
+      }
+    }
+
+    if ($('#catPrepChecklistEl')) {
+      $('#catPrepChecklistEl').innerHTML = state.catPrepChecklist.length
+        ? state.catPrepChecklist
+            .map(
+              (item) => `
+      <div class="check-item ${item.done ? 'checked' : ''}">
+        <div class="check-left" data-toggle-catprep="${item.id}">
+          <span class="custom-check">${item.done ? '✓' : ''}</span>
+          <span class="check-text">${escapeHtml(item.text)}</span>
+        </div>
+        <button type="button" class="btn btn-sm" data-del-catprep="${item.id}" title="حذف">✕</button>
+      </div>`
+            )
+            .join('')
+        : '<p class="text-muted">لا توجد عناصر تجهيز بعد — أضيفي ما تحتاجينه لاستقبال قطتكِ 🐱</p>';
+    }
+
     $('#dailyCatHomeList').innerHTML = state.dailyCatHome
       .map(
         (item) => `
@@ -2317,6 +2504,95 @@
       </svg>`;
   };
 
+  const renderWeeklyHealthChart = () => {
+    const box = $('#weeklyHealthSvgBox');
+    if (!box) return;
+
+    const metric = (state.fitness && state.fitness.weeklyChartMetric) || 'steps';
+    $$('#weeklyHealthMetricBtns [data-health-metric]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.healthMetric === metric);
+    });
+
+    const metricConfig = {
+      steps: { label: 'الخطوات', unit: 'خطوة', color: '#D4AF37', gradId: 'whGradSteps' },
+      water_ml: { label: 'شرب الماء', unit: 'مل', color: '#6599C9', gradId: 'whGradWater' },
+      sleep_hours: { label: 'ساعات النوم', unit: 'ساعة', color: '#9A77B5', gradId: 'whGradSleep' }
+    };
+    const cfg = metricConfig[metric] || metricConfig.steps;
+
+    const history = Array.isArray(state.fitness.healthHistory) ? state.fitness.healthHistory : [];
+    if (!history.length) {
+      if ($('#weeklyHealthAvgLabel')) {
+        $('#weeklyHealthAvgLabel').textContent = 'اضغطي "🔄 تحديث" لجلب بيانات آخر 7 أيام من Supabase';
+      }
+      if ($('#weeklyHealthBestBadge')) $('#weeklyHealthBestBadge').textContent = '--';
+      box.innerHTML =
+        '<p class="text-muted" style="text-align:center; padding:24px 10px;">لا توجد بيانات تاريخية من السحابة بعد — سيتم عرض الرسم البياني تلقائياً بمجرد مزامنة جدول daily_health 📊</p>';
+      return;
+    }
+
+    const vals = history.map((row) => Math.max(0, Number(row[metric]) || 0));
+    const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+    const maxVal = Math.max(...vals, 1);
+    const fmtVal = (v) => (metric === 'sleep_hours' ? v.toFixed(1) : Math.round(v).toLocaleString('en-US'));
+
+    if ($('#weeklyHealthAvgLabel')) {
+      $('#weeklyHealthAvgLabel').textContent = `متوسط ${cfg.label} (آخر ${history.length} أيام): ${fmtVal(avg)} ${cfg.unit}`;
+    }
+    if ($('#weeklyHealthBestBadge')) {
+      $('#weeklyHealthBestBadge').textContent = `🏆 أعلى يوم: ${fmtVal(maxVal)} ${cfg.unit}`;
+    }
+
+    const W = 560;
+    const H = 190;
+    const padX = 34;
+    const padTop = 30;
+    const padBottom = 30;
+    const plotW = W - padX * 2;
+    const plotH = H - padTop - padBottom;
+    const n = history.length;
+
+    const pts = history.map((row, idx) => {
+      const v = Math.max(0, Number(row[metric]) || 0);
+      const x = n === 1 ? W / 2 : padX + (idx / (n - 1)) * plotW;
+      const y = padTop + plotH - (v / maxVal) * plotH;
+      const shortDate = String(row.date || '').slice(5); // MM-DD
+      return { x, y, v, shortDate };
+    });
+
+    const barW = Math.min(34, Math.max(16, Math.floor(plotW / Math.max(n * 2, 1))));
+    const polyPoints = pts.map((p) => `${p.x},${p.y}`).join(' ');
+    const areaPoints = `${pts[0].x},${padTop + plotH} ${polyPoints} ${pts[pts.length - 1].x},${padTop + plotH}`;
+
+    box.innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:195px; overflow:visible;" aria-label="رسم بياني أسبوعي لصحتي">
+        <defs>
+          <linearGradient id="${cfg.gradId}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${cfg.color}" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="${cfg.color}" stop-opacity="0.03" />
+          </linearGradient>
+        </defs>
+        <line x1="${padX}" y1="${padTop + plotH}" x2="${W - padX}" y2="${padTop + plotH}" stroke="currentColor" stroke-opacity="0.16" stroke-width="1" />
+        ${n > 1 ? `<polygon points="${areaPoints}" fill="url(#${cfg.gradId})" />` : ''}
+        ${pts
+          .map(
+            (p) =>
+              `<rect x="${p.x - barW / 2}" y="${p.y}" width="${barW}" height="${Math.max(2, padTop + plotH - p.y)}" rx="7" fill="${cfg.color}" fill-opacity="0.22" />`
+          )
+          .join('')}
+        ${n > 1 ? `<polyline points="${polyPoints}" fill="none" stroke="${cfg.color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+        ${pts
+          .map(
+            (p) => `
+          <circle cx="${p.x}" cy="${p.y}" r="5" fill="#FDFBF7" stroke="${cfg.color}" stroke-width="2.6" />
+          <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">${fmtVal(p.v)}</text>
+          <text x="${p.x}" y="${H - 8}" text-anchor="middle" fill="currentColor" opacity="0.7" font-size="10.5">${p.shortDate}</text>
+        `
+          )
+          .join('')}
+      </svg>`;
+  };
+
   const renderFitness = () => {
     const f = state.fitness;
     $('#workoutsList').innerHTML = f.workouts
@@ -2334,6 +2610,7 @@
     $('#sleepHoursInput').value = f.sleepHours;
     $('#dailyStepsInput').value = f.dailySteps;
     renderInbodyChart();
+    renderWeeklyHealthChart();
 
     // Appointments
     const sorted = [...f.appointments].sort((a, b) => a.date.localeCompare(b.date));
@@ -2952,6 +3229,7 @@
     applyTheme();
     applyModes();
     renderSpiritualAndDates();
+    renderPrayerTimes();
     renderSmartTasks();
     renderOverview();
     renderPlanner();
@@ -5433,28 +5711,206 @@
       });
     }
 
-    // ---- Supabase Daily Health Sync Button ----
+    // ---- Supabase Daily Health Sync Buttons ----
     if ($('#syncHealthSupabaseBtn')) {
-      $('#syncHealthSupabaseBtn').addEventListener('click', () => {
-        fetchHealthFromSupabase(true);
+      $('#syncHealthSupabaseBtn').addEventListener('click', () => fetchHealthFromSupabase(true));
+    }
+    if ($('#qaSyncHealthBtn')) {
+      $('#qaSyncHealthBtn').addEventListener('click', () => fetchHealthFromSupabase(true));
+    }
+    if ($('#overviewSyncHealthBtn')) {
+      $('#overviewSyncHealthBtn').addEventListener('click', () => fetchHealthFromSupabase(true));
+    }
+    if ($('#refreshWeeklyChartBtn')) {
+      $('#refreshWeeklyChartBtn').addEventListener('click', () => fetchHealthFromSupabase(true));
+    }
+
+    // ---- Weekly 7-Day Health Chart Metric Toggle ----
+    if ($('#weeklyHealthMetricBtns')) {
+      $('#weeklyHealthMetricBtns').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-health-metric]');
+        if (!btn) return;
+        state.fitness.weeklyChartMetric = btn.dataset.healthMetric;
+        saveState();
+        renderWeeklyHealthChart();
+      });
+    }
+
+    // ---- Quick Action Bar (Overview) ----
+    if ($('#qaAddWaterBtn')) {
+      $('#qaAddWaterBtn').addEventListener('click', (e) => {
+        state.kitchen.waterMl = (Number(state.kitchen.waterMl) || 0) + 250;
+        saveState();
+        renderAll();
+        burstSparkles(e.clientX, e.clientY);
+        showToast(`💧 +250 مل ماء! مجموعكِ اليوم: ${state.kitchen.waterMl} مل`);
+      });
+    }
+    if ($('#qaQuickIdeaBtn')) {
+      $('#qaQuickIdeaBtn').addEventListener('click', () => openModal('ideaModal'));
+    }
+    if ($('#qaRandomStepBtn')) {
+      $('#qaRandomStepBtn').addEventListener('click', () => {
+        if ($('#randomStepBtn')) $('#randomStepBtn').click();
+      });
+    }
+
+    // ---- Dynamic Completed Section Toggle ----
+    if ($('#toggleCompletedSectionBtn')) {
+      $('#toggleCompletedSectionBtn').addEventListener('click', () => {
+        const grid = $('#overviewCompletedGrid');
+        if (grid) grid.classList.toggle('hidden');
+      });
+    }
+
+    // ---- Smart Evening Summary -> Save to Win Jar ----
+    if ($('#saveEveningSummaryBtn')) {
+      $('#saveEveningSummaryBtn').addEventListener('click', (e) => {
+        const visibleGoals = state.coreGoals.filter((g) => !(state.weekMode === 'husband' && g.workOnly));
+        const doneCount = visibleGoals.filter((g) => g.done).length;
+        const steps = Number(state.fitness.dailySteps) || 0;
+        const wMl = Number(state.kitchen.waterMl) || 0;
+        const tasbih = (state.spiritual && state.spiritual.tasbihCount) || 0;
+        const summaryText = `خلاصة يوم ${todayISO()}: ${doneCount}/${visibleGoals.length} أهداف • ${steps} خطوة • ${wMl} مل ماء • ${tasbih} تسبيحة 🌆✨`;
+        state.wins.push({ id: Date.now(), text: summaryText });
+        saveState();
+        renderPlanner();
+        burstSparkles(e.clientX, e.clientY);
+        showToast('✨ تم حفظ خلاصة يومكِ في خزنة الامتنان (Win Jar) بنجاح!');
+      });
+    }
+
+    // ---- Cat Pre-Arrival Prep Mode Events (Home & Overview) ----
+    const setCatArrivedMode = (arrived, ev) => {
+      state.catArrived = Boolean(arrived);
+      saveState();
+      renderHome();
+      renderOverview();
+      if (arrived && ev && ev.clientX) burstSparkles(ev.clientX, ev.clientY);
+      showToast(
+        arrived
+          ? '🎉 مبروك! تم تفعيل وضع العناية اليومية بقطتكِ الصغيرة 🐱✨'
+          : '⏳ تم تفعيل وضع التجهيز والاستعداد لاستلام قطتكِ 🐱'
+      );
+    };
+
+    if ($('#catModeWaitingBtn')) {
+      $('#catModeWaitingBtn').addEventListener('click', (e) => setCatArrivedMode(false, e));
+    }
+    if ($('#catModeArrivedBtn')) {
+      $('#catModeArrivedBtn').addEventListener('click', (e) => setCatArrivedMode(true, e));
+    }
+    if ($('#overviewToggleCatModeBtn')) {
+      $('#overviewToggleCatModeBtn').addEventListener('click', (e) => setCatArrivedMode(!state.catArrived, e));
+    }
+    if ($('#catExpectedDateInput')) {
+      $('#catExpectedDateInput').addEventListener('change', (e) => {
+        state.catExpectedDate = e.target.value || '';
+        saveState();
+        renderHome();
+        renderOverview();
+        if (state.catExpectedDate) {
+          showToast('📅 تم حفظ موعد استلام قطتكِ المتوقع وتحديث العدّ التنازلي 🐱');
+        }
+      });
+    }
+    if ($('#addCatPrepBtn')) {
+      $('#addCatPrepBtn').addEventListener('click', () => {
+        const txt = ($('#newCatPrepInput') && $('#newCatPrepInput').value.trim()) || '';
+        if (!txt) return;
+        if (!Array.isArray(state.catPrepChecklist)) state.catPrepChecklist = [];
+        state.catPrepChecklist.push({ id: 'cp-' + Date.now(), text: txt, done: false });
+        if ($('#newCatPrepInput')) $('#newCatPrepInput').value = '';
+        saveState();
+        renderHome();
+        renderOverview();
+        showToast(`🐱 تمت إضافة "${txt}" إلى قائمة تجهيز القطة`);
+      });
+    }
+
+    // Delegated toggle & delete for Cat Prep Checklist (works in both Overview & Home)
+    document.addEventListener('click', (e) => {
+      const togglePrep = e.target.closest('[data-toggle-catprep]');
+      if (togglePrep) {
+        if (!Array.isArray(state.catPrepChecklist)) return;
+        const item = state.catPrepChecklist.find((x) => x.id === togglePrep.dataset.toggleCatprep);
+        if (!item) return;
+        item.done = !item.done;
+        if (item.done) burstSparkles(e.clientX, e.clientY);
+        saveState();
+        renderHome();
+        renderOverview();
+        return;
+      }
+      const delPrep = e.target.closest('[data-del-catprep]');
+      if (delPrep) {
+        if (!Array.isArray(state.catPrepChecklist)) return;
+        state.catPrepChecklist = state.catPrepChecklist.filter((x) => x.id !== delPrep.dataset.delCatprep);
+        saveState();
+        renderHome();
+        renderOverview();
+      }
+    });
+
+    // ---- Al-Ahsa Prayer Times & 5 Daily Prayers Events ----
+    if ($('#refreshPrayerTimesBtn')) {
+      $('#refreshPrayerTimesBtn').addEventListener('click', () => fetchAhsaPrayerTimes(true));
+    }
+    if ($('#closePrayerTaqibBtn')) {
+      $('#closePrayerTaqibBtn').addEventListener('click', () => {
+        if ($('#prayerTaqibBox')) $('#prayerTaqibBox').classList.add('hidden');
+      });
+    }
+    if ($('#prayerTimesGrid')) {
+      $('#prayerTimesGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-toggle-prayer]');
+        if (!btn) return;
+        const pKey = btn.dataset.togglePrayer;
+        const prayerObj = PRAYER_LIST.find((p) => p.key === pKey);
+        if (!prayerObj) return;
+
+        if (!state.spiritual) state.spiritual = defaultState().spiritual;
+        if (!state.spiritual.prayersDoneByDay || typeof state.spiritual.prayersDoneByDay !== 'object') {
+          state.spiritual.prayersDoneByDay = {};
+        }
+        const today = todayISO();
+        if (!state.spiritual.prayersDoneByDay[today]) state.spiritual.prayersDoneByDay[today] = {};
+        const nextVal = !state.spiritual.prayersDoneByDay[today][pKey];
+        state.spiritual.prayersDoneByDay[today][pKey] = nextVal;
+
+        saveState();
+        renderPrayerTimes();
+
+        // Always display the short post-prayer Ta'qib when clicked
+        if ($('#prayerTaqibBox') && $('#prayerTaqibTitle') && $('#prayerTaqibText')) {
+          $('#prayerTaqibTitle').textContent = `📿 تعقيب صلاة ${prayerObj.name} القصير`;
+          $('#prayerTaqibText').textContent = prayerObj.taqib;
+          $('#prayerTaqibBox').classList.remove('hidden');
+        }
+
+        if (nextVal) {
+          burstSparkles(e.clientX, e.clientY);
+          showToast(`🤲 تقبّل الله صلاة ${prayerObj.name} — ظهر تعقيب الصلاة القصير أسفل البطاقة ✨`);
+        }
       });
     }
   };
 
   // =========================================================================
-  // Supabase Daily Health Sync (Steps, Sleep Hours & Water Intake)
+  // Supabase Daily Health Sync (7-Day History + Today's Steps, Sleep & Water)
   // =========================================================================
   const SUPABASE_HEALTH_URL = 'https://znpkpounwlsitjhrwfgm.supabase.co/rest/v1/daily_health';
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_vmJdcvWGrl8hGdD-tkdRQA_vZHqIYCN';
 
   const fetchHealthFromSupabase = async (manual = false) => {
-    const syncBtn = $('#syncHealthSupabaseBtn');
-    if (manual && syncBtn) {
-      syncBtn.disabled = true;
-      syncBtn.textContent = '⏳ جاري المزامنة...';
+    const syncBtns = [$('#syncHealthSupabaseBtn'), $('#qaSyncHealthBtn'), $('#overviewSyncHealthBtn'), $('#refreshWeeklyChartBtn')].filter(Boolean);
+    if (manual) {
+      syncBtns.forEach((b) => {
+        b.disabled = true;
+      });
     }
     try {
-      const url = `${SUPABASE_HEALTH_URL}?date=eq.${encodeURIComponent(todayISO())}&select=steps,sleep_hours,water_ml`;
+      const url = `${SUPABASE_HEALTH_URL}?select=date,steps,sleep_hours,water_ml&order=date.desc&limit=7`;
       const res = await fetch(url, {
         method: 'GET',
         cache: 'no-store',
@@ -5470,38 +5926,53 @@
 
       const rows = await res.json();
       if (Array.isArray(rows) && rows.length > 0) {
-        const row = rows[0] || {};
-        const steps = Number(row.steps);
-        const sleepHours = Number(row.sleep_hours);
-        const waterMl = Number(row.water_ml);
-        let updated = false;
+        // Store chronological (oldest -> newest) 7-day history
+        state.fitness.healthHistory = [...rows]
+          .filter((r) => r && r.date)
+          .sort((a, b) => String(a.date).localeCompare(String(b.date)))
+          .map((r) => ({
+            date: String(r.date),
+            steps: Number(r.steps) || 0,
+            sleep_hours: Number(r.sleep_hours) || 0,
+            water_ml: Number(r.water_ml) || 0
+          }));
 
-        if (!Number.isNaN(steps) && steps > 0) {
-          state.fitness.dailySteps = steps;
-          updated = true;
-        }
-        if (!Number.isNaN(sleepHours) && sleepHours > 0) {
-          state.fitness.sleepHours = sleepHours;
-          updated = true;
-        }
-        if (!Number.isNaN(waterMl) && waterMl > 0) {
-          state.kitchen.waterMl = waterMl;
-          updated = true;
-        }
+        const todayRow = rows.find((r) => r && String(r.date) === todayISO());
+        let updatedToday = false;
 
-        if (updated) {
-          saveState();
-          renderAll();
-          if (manual) {
-            showToast(
-              `✅ تمت مزامنة صحتكِ — الخطوات: ${state.fitness.dailySteps} 👟 | النوم: ${state.fitness.sleepHours} س 🌙 | الماء: ${state.kitchen.waterMl} مل 💧`
-            );
+        if (todayRow) {
+          const steps = Number(todayRow.steps);
+          const sleepHours = Number(todayRow.sleep_hours);
+          const waterMl = Number(todayRow.water_ml);
+
+          if (!Number.isNaN(steps) && steps > 0) {
+            state.fitness.dailySteps = steps;
+            updatedToday = true;
           }
-        } else if (manual) {
-          showToast('ℹ️ تم الاتصال بنجاح، لكن أرقام اليوم ما زالت صفراً في السحابة.');
+          if (!Number.isNaN(sleepHours) && sleepHours > 0) {
+            state.fitness.sleepHours = sleepHours;
+            updatedToday = true;
+          }
+          if (!Number.isNaN(waterMl) && waterMl > 0) {
+            state.kitchen.waterMl = waterMl;
+            updatedToday = true;
+          }
+        }
+
+        saveState();
+        renderAll();
+
+        if (manual) {
+          if (updatedToday) {
+            showToast(
+              `✅ تمت مزامنة صحتكِ (آخر ${state.fitness.healthHistory.length} أيام) — الخطوات: ${state.fitness.dailySteps} 👟 | النوم: ${state.fitness.sleepHours} س 🌙 | الماء: ${state.kitchen.waterMl} مل 💧`
+            );
+          } else {
+            showToast(`✅ تم تحديث الرسم البياني لآخر ${state.fitness.healthHistory.length} أيام (لا توجد أرقام لليوم بعد).`);
+          }
         }
       } else if (manual) {
-        showToast('ℹ️ لا توجد بيانات مسجّلة لليوم في السحابة بعد.');
+        showToast('ℹ️ لا توجد بيانات مسجّلة في السحابة بعد.');
       }
     } catch (err) {
       console.warn('Supabase health sync error:', err);
@@ -5509,10 +5980,206 @@
         showToast('⚠️ تعذّر الاتصال بسحابة الصحة حالياً — تأكدي من الاتصال بالإنترنت وحاولي مجدداً.');
       }
     } finally {
-      if (manual && syncBtn) {
-        syncBtn.disabled = false;
-        syncBtn.textContent = '🔄 مزامنة صحتي';
+      if (manual) {
+        syncBtns.forEach((b) => {
+          b.disabled = false;
+        });
       }
+    }
+  };
+
+  // =========================================================================
+  // Al-Ahsa Prayer Times (Ja'fari Method 0) & 5 Daily Prayers Tracker
+  // =========================================================================
+  const PRAYER_CACHE_KEY = 'auraflow_prayers_ahsa_v1';
+  const ALADHAN_AHSA_URL = 'https://api.aladhan.com/v1/timingsByCity?city=Al-Ahsa&country=Saudi%20Arabia&method=0';
+
+  const PRAYER_LIST = [
+    {
+      key: 'fajr',
+      apiKey: 'Fajr',
+      name: 'الفجر',
+      icon: '🌅',
+      taqib: 'تسبيح الزهراء (ع): 34 الله أكبر، 33 الحمد لله، 33 سبحان الله • ثم: «اللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَاهْدِنِي لِمَا اخْتُلِفَ فِيهِ مِنَ الْحَقِّ بِإِذْنِكَ إِنَّكَ تَهْدِي مَنْ تَشاءُ إِلى صِراطٍ مُسْتَقِيمٍ».'
+    },
+    {
+      key: 'dhuhr',
+      apiKey: 'Dhuhr',
+      name: 'الظهر',
+      icon: '☀️',
+      taqib: 'تسبيح الزهراء (ع) • ثم: «لا إِلهَ إِلاَّ اللَّهُ الْعَظِيمُ الْحَلِيمُ، لا إِلهَ إِلاَّ اللَّهُ رَبُّ الْعَرْشِ الْكَرِيمُ، الْحَمْدُ لِلَّهِ رَبِّ الْعالَمِينَ، اللّهُمَّ إِنِّي أَسْأَلُكَ مُوجِباتِ رَحْمَتِكَ وَعَزائِمَ مَغْفِرَتِكَ».'
+    },
+    {
+      key: 'asr',
+      apiKey: 'Asr',
+      name: 'العصر',
+      icon: '🌤️',
+      taqib: 'تسبيح الزهراء (ع) • ثم: «أَسْتَغْفِرُ اللَّهَ الَّذِي لا إِلهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ الرَّحْمنُ الرَّحِيمُ ذُو الْجَلالِ وَالإِكْرامِ، وَأَسْأَلُهُ أَنْ يَتُوبَ عَلَيَّ تَوْبَةَ عَبْدٍ ذَلِيلٍ خاضِعٍ فَقِيرٍ».'
+    },
+    {
+      key: 'maghrib',
+      apiKey: 'Maghrib',
+      name: 'المغرب',
+      icon: '🌇',
+      taqib: 'تسبيح الزهراء (ع) • ثم: «إِنَّ اللَّهَ وَمَلائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيماً — اللّهُمَّ صَلِّ عَلى مُحَمَّدٍ النَّبِيِّ وَعَلى ذُرِّيَّتِهِ وَعَلى أَهْلِ بَيْتِهِ».'
+    },
+    {
+      key: 'isha',
+      apiKey: 'Isha',
+      name: 'العشاء',
+      icon: '🌙',
+      taqib: 'تسبيح الزهراء (ع) • ثم: «اللّهُمَّ إِنَّهُ لَيْسَ لِي عِلْمٌ بِمَوْضِعِ رِزْقِي وَإِنَّما أَطْلُبُهُ بِخَطَراتٍ تَخْطُرُ عَلى قَلْبِي... فَصَلِّ عَلى مُحَمَّدٍ وَآلِهِ وَاجْعَلْ رِزْقِي واسِعاً ومَطْلَبَهُ سَهْلاً».'
+    }
+  ];
+
+  let cachedAhsaTimings = null;
+  let prayerCountdownTimer = null;
+
+  const cleanTimeStr = (t) => String(t || '').replace(/\s*\(.*?\)\s*/g, '').trim();
+
+  const formatArabic12h = (hhmm) => {
+    const clean = cleanTimeStr(hhmm);
+    const [hStr, mStr] = clean.split(':');
+    const h = parseInt(hStr, 10);
+    const m = parseInt(mStr, 10);
+    if (Number.isNaN(h) || Number.isNaN(m)) return '--:--';
+    const period = h >= 12 ? 'م' : 'ص';
+    const h12 = h % 12 === 0 ? 12 : h % 12;
+    return `${h12}:${String(m).padStart(2, '0')} ${period}`;
+  };
+
+  const getNextPrayerInfo = (timings) => {
+    if (!timings) return null;
+    const now = new Date();
+    const candidates = PRAYER_LIST.map((p) => {
+      const clean = cleanTimeStr(timings[p.apiKey]);
+      const [h, m] = clean.split(':').map((x) => parseInt(x, 10));
+      if (Number.isNaN(h) || Number.isNaN(m)) return null;
+      const dt = new Date(now);
+      dt.setHours(h, m, 0, 0);
+      return { ...p, dt };
+    }).filter(Boolean);
+
+    let next = candidates.find((c) => c.dt > now);
+    if (!next && candidates.length) {
+      // Next is tomorrow's Fajr
+      const tomorrowFajr = new Date(candidates[0].dt.getTime() + 86400000);
+      next = { ...candidates[0], dt: tomorrowFajr };
+    }
+    if (!next) return null;
+
+    const diffSec = Math.max(0, Math.floor((next.dt - now) / 1000));
+    const hrs = Math.floor(diffSec / 3600);
+    const mins = Math.floor((diffSec % 3600) / 60);
+    const secs = diffSec % 60;
+    return {
+      key: next.key,
+      name: next.name,
+      countdown: `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`
+    };
+  };
+
+  const updatePrayerCountdownUI = () => {
+    const el = $('#nextPrayerCountdown');
+    if (!el) return;
+    const info = getNextPrayerInfo(cachedAhsaTimings);
+    if (!info) {
+      el.textContent = '⏳ مواقيت الأحساء غير متوفرة حالياً';
+      return;
+    }
+    el.textContent = `⏳ الصلاة القادمة: ${info.name} خلال ${info.countdown}`;
+  };
+
+  const renderPrayerTimes = () => {
+    const grid = $('#prayerTimesGrid');
+    if (!grid) return;
+    if (!state.spiritual) state.spiritual = defaultState().spiritual;
+    if (!state.spiritual.prayersDoneByDay || typeof state.spiritual.prayersDoneByDay !== 'object') {
+      state.spiritual.prayersDoneByDay = {};
+    }
+    const today = todayISO();
+    const doneMap = state.spiritual.prayersDoneByDay[today] || {};
+    const doneCount = PRAYER_LIST.filter((p) => Boolean(doneMap[p.key])).length;
+
+    if ($('#prayersDoneBadge')) {
+      $('#prayersDoneBadge').textContent = `${doneCount} / 5 فرائض`;
+    }
+
+    const nextInfo = getNextPrayerInfo(cachedAhsaTimings);
+
+    grid.innerHTML = PRAYER_LIST.map((p) => {
+      const rawTime = cachedAhsaTimings ? cleanTimeStr(cachedAhsaTimings[p.apiKey]) : '';
+      const timeDisplay = rawTime ? formatArabic12h(rawTime) : '--:--';
+      const isDone = Boolean(doneMap[p.key]);
+      const isNext = nextInfo && nextInfo.key === p.key;
+
+      return `
+      <div class="prayer-tile glass-card-inner ${isDone ? 'done' : ''} ${isNext ? 'is-next' : ''}">
+        <div class="flex-between mb-4">
+          <span class="prayer-name">${p.icon} ${p.name}</span>
+          ${isNext ? '<span class="badge badge-gold">القادمة</span>' : ''}
+        </div>
+        <div class="prayer-time-val">${timeDisplay}</div>
+        <button type="button" class="btn btn-sm ${isDone ? 'btn-mint' : 'btn-gold'}" style="width:100%;" data-toggle-prayer="${p.key}">
+          ${isDone ? '✓ تمّت الصلاة' : 'تسجيل الصلاة 🤲'}
+        </button>
+      </div>`;
+    }).join('');
+
+    updatePrayerCountdownUI();
+    if (prayerCountdownTimer) clearInterval(prayerCountdownTimer);
+    if (cachedAhsaTimings) {
+      prayerCountdownTimer = setInterval(updatePrayerCountdownUI, 1000);
+    }
+  };
+
+  const fetchAhsaPrayerTimes = async (force = false) => {
+    const today = todayISO();
+    let stored = null;
+    try {
+      stored = JSON.parse(localStorage.getItem(PRAYER_CACHE_KEY) || 'null');
+    } catch {
+      stored = null;
+    }
+
+    if (!force && stored && stored.date === today && stored.timings) {
+      cachedAhsaTimings = stored.timings;
+      renderPrayerTimes();
+      return;
+    }
+
+    try {
+      const res = await fetch(ALADHAN_AHSA_URL, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      const timings = json && json.data && json.data.timings;
+      if (timings) {
+        cachedAhsaTimings = {
+          Fajr: cleanTimeStr(timings.Fajr),
+          Dhuhr: cleanTimeStr(timings.Dhuhr),
+          Asr: cleanTimeStr(timings.Asr),
+          Maghrib: cleanTimeStr(timings.Maghrib),
+          Isha: cleanTimeStr(timings.Isha)
+        };
+        try {
+          localStorage.setItem(PRAYER_CACHE_KEY, JSON.stringify({ date: today, timings: cachedAhsaTimings }));
+        } catch {}
+        renderPrayerTimes();
+        if (force) showToast('🕌 تم تحديث مواقيت الصلاة لمدينة الأحساء بنجاح ✨');
+        return;
+      }
+    } catch (err) {
+      console.warn('Aladhan prayer times fetch error:', err);
+    }
+
+    // Fallback to last cached timings if offline
+    if (stored && stored.timings) {
+      cachedAhsaTimings = stored.timings;
+      renderPrayerTimes();
+      if (force) showToast('ℹ️ تم عرض آخر مواقيت محفوظة لمدينة الأحساء (وضع عدم الاتصال).');
+    } else {
+      renderPrayerTimes();
+      if (force) showToast('⚠️ تعذّر جلب مواقيت الصلاة حالياً — تحققي من الاتصال بالإنترنت.');
     }
   };
 
@@ -5547,4 +6214,5 @@
   bindEvents();
   renderAll();
   fetchHealthFromSupabase(false);
+  fetchAhsaPrayerTimes(false);
 })();

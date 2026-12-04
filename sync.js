@@ -169,6 +169,32 @@ window.AuraSync = (() => {
       }
     }
 
+    // Ensure Cat Pre-Arrival Prep Mode fields stay intact
+    if (typeof merged.catArrived !== 'boolean') {
+      merged.catArrived = Boolean(base.catArrived);
+    }
+    if (typeof merged.catExpectedDate !== 'string') {
+      merged.catExpectedDate = base.catExpectedDate || '';
+    }
+    if (!Array.isArray(merged.catPrepChecklist) || !merged.catPrepChecklist.length) {
+      merged.catPrepChecklist = base.catPrepChecklist || [];
+    }
+
+    // Ensure Spiritual Prayers Tracker stays intact
+    if (merged.spiritual && (!merged.spiritual.prayersDoneByDay || typeof merged.spiritual.prayersDoneByDay !== 'object')) {
+      merged.spiritual.prayersDoneByDay = {};
+    }
+
+    // Ensure Fitness 7-Day Health History stays intact
+    if (merged.fitness) {
+      if (!Array.isArray(merged.fitness.healthHistory)) {
+        merged.fitness.healthHistory = [];
+      }
+      if (!merged.fitness.weeklyChartMetric) {
+        merged.fitness.weeklyChartMetric = 'steps';
+      }
+    }
+
     // Ensure Therapeutic Skincare & Body Protocol structure stays intact
     if (base.health && base.health.skincareProtocol) {
       const parsedSp = (parsed.health && parsed.health.skincareProtocol) || {};

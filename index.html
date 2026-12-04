@@ -218,6 +218,7 @@
     <!-- ==================== NAVIGATION TABS ==================== -->
     <nav class="nav-tabs" id="mainNav" aria-label="أقسام التطبيق">
       <button type="button" class="nav-tab active" data-tab="overview">✨ لوحتي</button>
+      <button type="button" class="nav-tab" data-tab="spiritual">🕌 الجانب الديني</button>
       <button type="button" class="nav-tab" data-tab="planner">🗓️ المخطط اليومي</button>
       <button type="button" class="nav-tab work-only" data-tab="career">🎓 المسار وSTEP</button>
       <button type="button" class="nav-tab" data-tab="home">🐱 البيت والطبيعة</button>
@@ -232,92 +233,79 @@
 
     <!-- ==================== TAB 0: BENTO OVERVIEW ==================== -->
     <section class="section-view active" id="tab-overview">
-      <div class="bento-grid">
-        <!-- Spiritual Daily Card: النفحات اليومية والأدعية والمناسبات الدينية (مرتبطة بالتقويم الجعفري) -->
-        <article class="glass-card featured span-12 spiritual-card" id="spiritualDailyCard" data-occasion="normal">
-          <div class="card-head spiritual-card-head">
+      <div class="bento-grid" id="overviewActiveGrid">
+        <!-- Quick Action Bar (1-Second Actions) -->
+        <article class="glass-card span-12 quick-action-bar" id="quickActionBar">
+          <div class="quick-action-title">
+            <span>⚡</span>
+            <strong>إجراءات سريعة في ثانية</strong>
+          </div>
+          <div class="quick-action-btns">
+            <button type="button" class="btn btn-sm btn-sky" id="qaAddWaterBtn">+ 250 مل ماء 💧</button>
+            <button type="button" class="btn btn-sm btn-mint" id="qaSyncHealthBtn">🔄 مزامنة صحتي</button>
+            <button type="button" class="btn btn-sm btn-gold" id="qaQuickIdeaBtn">💡 فكرة سريعة</button>
+            <button type="button" class="btn btn-sm btn-plum" id="qaRandomStepBtn">🎲 خطوة 10 دقائق</button>
+          </div>
+        </article>
+
+        <!-- Automatic Health Summary Card (iPhone & Supabase) -->
+        <article class="glass-card featured span-12 overview-health-card" id="overviewHealthSummaryCard">
+          <div class="card-head">
             <div class="card-title-wrap">
-              <div class="spiritual-emblem" id="spiritualEmblem">🕌</div>
+              <div class="health-sync-emblem">⌚</div>
               <div>
-                <h2 class="card-title">نفحات اليوم، الأدعية، والمناسبات الدينية 🕌📿</h2>
-                <p class="card-sub" id="spiritualDateSub">مرتبطة بالتقويم الهجري الجعفري ومفاتيح الجنان</p>
+                <h2 class="card-title">ملخص صحتي التلقائي (من الآيفون و Supabase)</h2>
+                <p class="card-sub">تحديث تلقائي للخطوات، الماء، وساعات النوم في مكان واحد</p>
               </div>
             </div>
             <div class="flex-gap">
-              <span class="badge spiritual-occasion-pill hidden" id="spiritualOccasionBadge"></span>
+              <button type="button" class="btn btn-sm btn-mint" id="overviewSyncHealthBtn">🔄 مزامنة الآن</button>
+              <button type="button" class="btn btn-sm" data-goto="fitness">اللياقة ←</button>
             </div>
           </div>
 
-          <!-- Dynamic Religious Occasion Banner (Joy / Mourning / Special) -->
-          <div class="spiritual-occasion-banner hidden" id="spiritualOccasionBanner">
-            <div class="occasion-banner-icon" id="occasionBannerIcon">✨</div>
-            <div class="occasion-banner-body">
-              <strong id="occasionBannerTitle"></strong>
-              <p id="occasionBannerMsg"></p>
-            </div>
-          </div>
-
-          <!-- 4 Bento Sub-tiles: Dua, Tasbih Counter, Ziyarah, Extra Deeds -->
-          <div class="spiritual-bento-grid">
-            <!-- 1. Daily Dua -->
-            <div class="glass-card-inner spiritual-tile">
-              <div class="spiritual-tile-head">
-                <span class="spiritual-tile-tag">📖 دعاء اليوم</span>
-                <span class="text-muted" id="dailyDuaSource">مفاتيح الجنان</span>
-              </div>
-              <h3 class="spiritual-tile-title" id="dailyDuaTitle">دعاء اليوم</h3>
-              <p class="spiritual-excerpt" id="dailyDuaExcerpt">...</p>
-              <button type="button" class="btn btn-sm btn-gold spiritual-read-btn" id="openDailyDuaBtn">
-                📖 قراءة الدعاء كاملاً بهدوء
-              </button>
-            </div>
-
-            <!-- 2. Daily Dhikr & Interactive Tasbih Counter -->
-            <div class="glass-card-inner spiritual-tile spiritual-tasbih-tile">
-              <div class="spiritual-tile-head">
-                <span class="spiritual-tile-tag">📿 التسبيحة والذكر اليومي</span>
-                <span class="badge badge-mint" id="tasbihCountBadge">0 / 100</span>
-              </div>
-              <div class="tasbih-dhikr-text" id="dailyDhikrText">...</div>
-              <p class="text-muted" style="font-size:0.78rem;" id="dailyDhikrVirtue"></p>
-              <div class="progress-track mt-8 mb-8">
-                <div class="progress-fill" id="tasbihProgressBar" style="width:0%"></div>
-              </div>
-              <div class="tasbih-actions">
-                <button type="button" class="btn btn-primary tasbih-tap-btn" id="tasbihTapBtn">
-                  <span>📿 تسبيح</span>
-                  <strong id="tasbihTapCount">0</strong>
-                </button>
-                <button type="button" class="btn btn-sm" id="tasbihPlus10Btn" title="إضافة 10">+10</button>
-                <button type="button" class="btn btn-sm" id="tasbihResetBtn" title="تصفير العداد">↺</button>
+          <div class="health-summary-grid">
+            <div class="glass-card-inner health-stat-tile">
+              <span class="health-stat-icon">👟</span>
+              <div>
+                <div class="text-muted">الخطوات اليومية</div>
+                <strong class="health-stat-val" id="overviewHealthStepsVal">0 خطوة</strong>
               </div>
             </div>
-
-            <!-- 3. Daily Ziyarah -->
-            <div class="glass-card-inner spiritual-tile">
-              <div class="spiritual-tile-head">
-                <span class="spiritual-tile-tag">🕌 زيارة اليوم</span>
-                <span class="text-muted" id="dailyZiyarahDay"></span>
+            <div class="glass-card-inner health-stat-tile">
+              <span class="health-stat-icon">💧</span>
+              <div>
+                <div class="text-muted">شرب الماء</div>
+                <strong class="health-stat-val" id="overviewHealthWaterVal">0 مل</strong>
               </div>
-              <h3 class="spiritual-tile-title" id="dailyZiyarahTitle">زيارة اليوم</h3>
-              <p class="spiritual-excerpt" id="dailyZiyarahExcerpt">...</p>
-              <button type="button" class="btn btn-sm btn-mint spiritual-read-btn" id="openDailyZiyarahBtn">
-                🕌 قراءة الزيارة كاملة
-              </button>
             </div>
-
-            <!-- 4. Extra Deeds & Timed Supplications -->
-            <div class="glass-card-inner spiritual-tile">
-              <div class="spiritual-tile-head">
-                <span class="spiritual-tile-tag">🌿 أعمال ومستحبات إضافية</span>
+            <div class="glass-card-inner health-stat-tile">
+              <span class="health-stat-icon">🌙</span>
+              <div>
+                <div class="text-muted">ساعات النوم</div>
+                <strong class="health-stat-val" id="overviewHealthSleepVal">0 ساعة</strong>
               </div>
-              <div class="extra-deeds-list" id="extraDeedsList"></div>
             </div>
           </div>
         </article>
 
+        <!-- Smart Evening Summary Card (Auto-shown after 6:00 PM) -->
+        <article class="glass-card featured span-12 evening-summary-card hidden" id="eveningSummaryCard">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="evening-emblem">🌆</div>
+              <div>
+                <h2 class="card-title">خلاصة اليوم الذكية ✨</h2>
+                <p class="card-sub">حصيلة يومكِ الهادئة — احفظيها في خزنة الامتنان بضغطة واحدة</p>
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-gold" id="saveEveningSummaryBtn">✨ حفظ في خزنة الامتنان</button>
+          </div>
+          <div class="evening-stats-row" id="eveningSummaryStats"></div>
+        </article>
+
         <!-- Weekly Progress & Weekend Reward Card -->
-        <article class="glass-card featured span-5">
+        <article class="glass-card featured span-5" id="overviewGoalsCard" data-dynamic-card="goals">
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="companion-avatar">
@@ -328,7 +316,10 @@
                 <p class="card-sub">الوصول إلى 70% يفتح قسيمة المكافأة 🎁</p>
               </div>
             </div>
-            <span class="badge" id="streakBadge">🔥 سلسلة 1 يوم</span>
+            <div class="flex-gap">
+              <span class="badge badge-mint hidden" id="overviewGoalsDoneBadge">✅ مكتمل</span>
+              <span class="badge" id="streakBadge">🔥 سلسلة 1 يوم</span>
+            </div>
           </div>
 
           <div class="flex-between">
@@ -361,13 +352,16 @@
         </article>
 
         <!-- Quick Glass Water Tracker Widget -->
-        <article class="glass-card span-3">
+        <article class="glass-card span-3" id="overviewWaterCard" data-dynamic-card="water">
           <div class="card-head">
             <div>
               <h2 class="card-title">💧 أمواج الماء</h2>
               <p class="card-sub" id="overviewWaterGoalSub">الهدف: 2.5 لتر</p>
             </div>
-            <strong class="text-gold" id="overviewWaterText">0 مل</strong>
+            <div class="flex-gap">
+              <span class="badge badge-mint hidden" id="overviewWaterDoneBadge">✅ اكتمل الهدف</span>
+              <strong class="text-gold" id="overviewWaterText">0 مل</strong>
+            </div>
           </div>
           <div class="water-vessel" style="height:125px;">
             <div class="water-level" id="overviewWaterLevel"></div>
@@ -382,19 +376,26 @@
           </div>
         </article>
 
-        <!-- Kitten Quick Status & Reminders -->
-        <article class="glass-card span-4">
+        <!-- Kitten Quick Status & Pre-Arrival Prep Mode -->
+        <article class="glass-card span-4" id="overviewCatCard" data-dynamic-card="cat">
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="companion-avatar">
                 <svg width="38" height="38"><use href="#svg-kitten"></use></svg>
               </div>
               <div>
-                <h2 class="card-title">قطتي الصغيرة (6 شهور) 🐱</h2>
-                <p class="card-sub">العناية اليومية والمنزل</p>
+                <h2 class="card-title" id="overviewCatCardTitle">بانتظار استلام قطتي 🐱</h2>
+                <p class="card-sub" id="overviewCatCardSub">وضع التجهيز والاستعداد</p>
               </div>
             </div>
-            <button type="button" class="btn btn-sm" data-goto="home">التفاصيل ←</button>
+            <div class="flex-gap">
+              <span class="badge badge-mint hidden" id="overviewCatDoneBadge">✅ مكتمل</span>
+              <button type="button" class="btn btn-sm" data-goto="home">التفاصيل ←</button>
+            </div>
+          </div>
+          <div class="flex-between mb-8" style="gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-peach" id="overviewToggleCatModeBtn">⏳ بانتظار استلام قطتي</button>
+            <span class="badge badge-gold hidden" id="overviewCatCountdownBadge"></span>
           </div>
           <div id="overviewCatSummary" class="check-list"></div>
         </article>
@@ -501,6 +502,135 @@
           <div class="flex-between">
             <button type="button" class="btn btn-sm btn-gold" data-goto="wardrobe">+ إضافة موعد شراء / تجديد</button>
             <span class="badge badge-plum" id="overviewWardrobeSummary">0 موعد شراء • 0 للجرد</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Dynamic Completed Today Section (Auto-populated when daily cards complete) -->
+      <div class="overview-completed-wrap hidden mt-16" id="overviewCompletedSection">
+        <div class="overview-completed-head">
+          <div class="flex-gap">
+            <span class="badge badge-mint">✅ منجزات اليوم (مكتملة بهدوء)</span>
+            <span class="text-muted" id="overviewCompletedCountText">0 بطاقات مكتملة</span>
+          </div>
+          <button type="button" class="btn btn-sm" id="toggleCompletedSectionBtn">إظهار / إخفاء التفاصيل</button>
+        </div>
+        <div class="bento-grid mt-12" id="overviewCompletedGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 0.5: SPIRITUAL & AL-AHSA PRAYER TIMES ==================== -->
+    <section class="section-view" id="tab-spiritual">
+      <div class="bento-grid">
+        <!-- Al-Ahsa Prayer Times (Ja'fari) & 5 Daily Prayers Tracker -->
+        <article class="glass-card featured span-12 prayer-times-card" id="prayerTimesCard">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="spiritual-emblem">🕋</div>
+              <div>
+                <h2 class="card-title">مواقيت الصلاة لمدينة الأحساء ومتتبع الفرائض 🕌</h2>
+                <p class="card-sub" id="prayerTimesSub">حسب توقيت الأحساء (المذهب الجعفري — Method 0) مع حفظ محلي للعمل بدون إنترنت</p>
+              </div>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-gold" id="nextPrayerCountdown">⏳ جاري حساب الصلاة القادمة...</span>
+              <span class="badge badge-mint" id="prayersDoneBadge">0 / 5 فرائض</span>
+              <button type="button" class="btn btn-sm btn-sky" id="refreshPrayerTimesBtn" title="تحديث مواقيت الصلاة">🔄 تحديث المواقيت</button>
+            </div>
+          </div>
+
+          <div class="prayer-times-grid" id="prayerTimesGrid"></div>
+
+          <!-- Short Post-Prayer Ta'qib Box -->
+          <div class="glass-card-inner prayer-taqib-box mt-12 hidden" id="prayerTaqibBox">
+            <div class="flex-between mb-4">
+              <strong class="text-gold" id="prayerTaqibTitle">📿 تعقيب الصلاة</strong>
+              <button type="button" class="btn btn-sm" id="closePrayerTaqibBtn">✕</button>
+            </div>
+            <p class="prayer-taqib-text" id="prayerTaqibText"></p>
+          </div>
+        </article>
+
+        <!-- Spiritual Daily Card: النفحات اليومية والأدعية والمناسبات الدينية (مرتبطة بالتقويم الجعفري) -->
+        <article class="glass-card featured span-12 spiritual-card" id="spiritualDailyCard" data-occasion="normal">
+          <div class="card-head spiritual-card-head">
+            <div class="card-title-wrap">
+              <div class="spiritual-emblem" id="spiritualEmblem">🕌</div>
+              <div>
+                <h2 class="card-title">نفحات اليوم، الأدعية، والمناسبات الدينية 🕌📿</h2>
+                <p class="card-sub" id="spiritualDateSub">مرتبطة بالتقويم الهجري الجعفري ومفاتيح الجنان</p>
+              </div>
+            </div>
+            <div class="flex-gap">
+              <span class="badge spiritual-occasion-pill hidden" id="spiritualOccasionBadge"></span>
+            </div>
+          </div>
+
+          <!-- Dynamic Religious Occasion Banner (Joy / Mourning / Special) -->
+          <div class="spiritual-occasion-banner hidden" id="spiritualOccasionBanner">
+            <div class="occasion-banner-icon" id="occasionBannerIcon">✨</div>
+            <div class="occasion-banner-body">
+              <strong id="occasionBannerTitle"></strong>
+              <p id="occasionBannerMsg"></p>
+            </div>
+          </div>
+
+          <!-- 4 Bento Sub-tiles: Dua, Tasbih Counter, Ziyarah, Extra Deeds -->
+          <div class="spiritual-bento-grid">
+            <!-- 1. Daily Dua -->
+            <div class="glass-card-inner spiritual-tile">
+              <div class="spiritual-tile-head">
+                <span class="spiritual-tile-tag">📖 دعاء اليوم</span>
+                <span class="text-muted" id="dailyDuaSource">مفاتيح الجنان</span>
+              </div>
+              <h3 class="spiritual-tile-title" id="dailyDuaTitle">دعاء اليوم</h3>
+              <p class="spiritual-excerpt" id="dailyDuaExcerpt">...</p>
+              <button type="button" class="btn btn-sm btn-gold spiritual-read-btn" id="openDailyDuaBtn">
+                📖 قراءة الدعاء كاملاً بهدوء
+              </button>
+            </div>
+
+            <!-- 2. Daily Dhikr & Interactive Tasbih Counter -->
+            <div class="glass-card-inner spiritual-tile spiritual-tasbih-tile">
+              <div class="spiritual-tile-head">
+                <span class="spiritual-tile-tag">📿 التسبيحة والذكر اليومي</span>
+                <span class="badge badge-mint" id="tasbihCountBadge">0 / 100</span>
+              </div>
+              <div class="tasbih-dhikr-text" id="dailyDhikrText">...</div>
+              <p class="text-muted" style="font-size:0.78rem;" id="dailyDhikrVirtue"></p>
+              <div class="progress-track mt-8 mb-8">
+                <div class="progress-fill" id="tasbihProgressBar" style="width:0%"></div>
+              </div>
+              <div class="tasbih-actions">
+                <button type="button" class="btn btn-primary tasbih-tap-btn" id="tasbihTapBtn">
+                  <span>📿 تسبيح</span>
+                  <strong id="tasbihTapCount">0</strong>
+                </button>
+                <button type="button" class="btn btn-sm" id="tasbihPlus10Btn" title="إضافة 10">+10</button>
+                <button type="button" class="btn btn-sm" id="tasbihResetBtn" title="تصفير العداد">↺</button>
+              </div>
+            </div>
+
+            <!-- 3. Daily Ziyarah -->
+            <div class="glass-card-inner spiritual-tile">
+              <div class="spiritual-tile-head">
+                <span class="spiritual-tile-tag">🕌 زيارة اليوم</span>
+                <span class="text-muted" id="dailyZiyarahDay"></span>
+              </div>
+              <h3 class="spiritual-tile-title" id="dailyZiyarahTitle">زيارة اليوم</h3>
+              <p class="spiritual-excerpt" id="dailyZiyarahExcerpt">...</p>
+              <button type="button" class="btn btn-sm btn-mint spiritual-read-btn" id="openDailyZiyarahBtn">
+                🕌 قراءة الزيارة كاملة
+              </button>
+            </div>
+
+            <!-- 4. Extra Deeds & Timed Supplications -->
+            <div class="glass-card-inner spiritual-tile">
+              <div class="spiritual-tile-head">
+                <span class="spiritual-tile-tag">🌿 أعمال ومستحبات إضافية</span>
+              </div>
+              <div class="extra-deeds-list" id="extraDeedsList"></div>
+            </div>
           </div>
         </article>
       </div>
@@ -804,25 +934,58 @@
     <!-- ==================== TAB 3: HOME CLEANING & 6-MONTH KITTEN ==================== -->
     <section class="section-view" id="tab-home">
       <div class="bento-grid">
-        <!-- Daily Fixed Kitten & Home Checklist -->
-        <article class="glass-card featured span-6">
+        <!-- Daily Fixed Kitten & Home Checklist / Pre-Arrival Prep Mode -->
+        <article class="glass-card featured span-6" id="homeCatCard">
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="companion-avatar lg">
                 <svg width="54" height="54"><use href="#svg-kitten"></use></svg>
               </div>
               <div>
-                <h2 class="card-title">القائمة اليومية الثابتة لقطتي والبيت 🐱</h2>
-                <p class="card-sub">قطتي بعمر 6 شهور — عناية آمنة ومستمرة</p>
+                <h2 class="card-title" id="homeCatCardTitle">بانتظار استلام قطتي 🐱</h2>
+                <p class="card-sub" id="homeCatCardSub">وضع التجهيز والاستعداد قبل وصولها بالسلامة</p>
               </div>
             </div>
           </div>
 
-          <div class="glass-card-inner mb-12 husband-only" style="border-color: var(--accent-peach);">
-            🤍 <strong>تذكير تواجد زوجك:</strong> اليوم دور زوجك في تنظيف الليتر بوكس لحمايتكِ وراحتكِ!
+          <!-- Toggle between Pre-Arrival Prep Mode & Daily Care Mode -->
+          <div class="segmented-control mb-12" style="width:100%;" role="group" aria-label="حالة استلام القطة">
+            <button type="button" class="seg-btn active" style="flex:1;justify-content:center;" id="catModeWaitingBtn" data-cat-arrived="false">
+              ⏳ بانتظار استلام قطتي (وضع التجهيز)
+            </button>
+            <button type="button" class="seg-btn" style="flex:1;justify-content:center;" id="catModeArrivedBtn" data-cat-arrived="true">
+              🐱 قطتي وصلت بالسلامة (العناية اليومية)
+            </button>
           </div>
 
-          <div id="dailyCatHomeList" class="check-list"></div>
+          <!-- Pre-Arrival Prep Panel -->
+          <div id="homeCatPrepPanel">
+            <div class="glass-card-inner mb-12 cat-prep-date-bar">
+              <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+                <div>
+                  <label class="text-muted" for="catExpectedDateInput" style="display:block; margin-bottom:4px;">📅 موعد الاستلام المتوقع:</label>
+                  <input type="date" id="catExpectedDateInput" style="width:auto;" />
+                </div>
+                <span class="badge badge-gold" id="catCountdownBadge">حدّدي موعد الاستلام للعد التنازلي 🐱</span>
+              </div>
+            </div>
+
+            <div class="form-row mb-8">
+              <input type="text" id="newCatPrepInput" placeholder="أضيفي تجهيزاً جديداً للقطة (مثلاً: شجرة خدش، فرشة نوم)..." />
+              <button type="button" class="btn btn-sm btn-peach" style="flex:0 0 auto;" id="addCatPrepBtn">+ إضافة</button>
+            </div>
+
+            <div id="catPrepChecklistEl" class="check-list"></div>
+          </div>
+
+          <!-- Daily Care Panel (shown when catArrived === true) -->
+          <div id="homeCatDailyPanel" class="hidden">
+            <div class="glass-card-inner mb-12 husband-only" style="border-color: var(--accent-peach);">
+              🤍 <strong>تذكير تواجد زوجك:</strong> اليوم دور زوجك في تنظيف الليتر بوكس لحمايتكِ وراحتكِ!
+            </div>
+
+            <div id="dailyCatHomeList" class="check-list"></div>
+          </div>
         </article>
 
         <!-- Kitten 6-Month Inventory & Health Tracker -->
@@ -1917,6 +2080,31 @@
             <input type="number" step="1" id="ibBmr" placeholder="الأيض BMR" />
           </div>
           <button type="button" class="btn btn-primary btn-sm" id="addInbodyBtn">+ تسجيل قياس InBody جديد</button>
+        </article>
+
+        <!-- Weekly 7-Day Health Trends SVG Chart (Supabase) -->
+        <article class="glass-card featured span-12 weekly-health-chart-card" id="weeklyHealthChartCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">📊 تطور صحتي خلال آخر 7 أيام (Supabase)</h2>
+              <p class="card-sub">متابعة تطور الخطوات، شرب الماء، وساعات النوم برسوم بيانية واضحة</p>
+            </div>
+            <div class="flex-gap">
+              <div class="segmented-control" id="weeklyHealthMetricBtns" role="group" aria-label="اختيار مؤشر الرسم البياني">
+                <button type="button" class="seg-btn active" data-health-metric="steps">👟 الخطوات</button>
+                <button type="button" class="seg-btn" data-health-metric="water_ml">💧 شرب الماء</button>
+                <button type="button" class="seg-btn" data-health-metric="sleep_hours">🌙 ساعات النوم</button>
+              </div>
+              <button type="button" class="btn btn-sm btn-mint" id="refreshWeeklyChartBtn">🔄 تحديث</button>
+            </div>
+          </div>
+
+          <div class="flex-between mb-8" id="weeklyHealthSummaryBar" style="flex-wrap:wrap; gap:8px;">
+            <span class="text-muted" id="weeklyHealthAvgLabel">جاري تحميل بيانات آخر 7 أيام...</span>
+            <span class="badge badge-gold" id="weeklyHealthBestBadge">--</span>
+          </div>
+
+          <div class="chart-box" id="weeklyHealthSvgBox"></div>
         </article>
 
         <!-- 3-Color Appointments, Events & Guest Hosting Prep -->

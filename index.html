@@ -1018,6 +1018,73 @@
     <!-- ==================== TAB 2: CAREER, STEP & DOROOB ==================== -->
     <section class="section-view" id="tab-career">
       <div class="bento-grid">
+        <!-- Career Path & Future Job Preparation -->
+        <article class="glass-card featured span-6 rest-deferrable" id="careerPathCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">💼 تحديد المسار المهني والتجهيز للوظيفة المستقبلية</h2>
+              <p class="card-sub">حدّدي تخصصكِ المستهدف وابني مهاراته بخطوات هادئة ومستمرة</p>
+            </div>
+            <span class="badge badge-gold" id="careerSkillsBadge">0 / 0 مهارة</span>
+          </div>
+
+          <div class="glass-card-inner mb-12">
+            <label class="text-muted" for="careerTargetRoleInput">🎯 التخصص / المسار الوظيفي المستهدف</label>
+            <div class="form-row mt-8">
+              <input type="text" id="careerTargetRoleInput" placeholder="مثلاً: إدارة مشاريع، تسويق رقمي، تصميم جرافيك، موارد بشرية..." />
+              <button type="button" class="btn btn-gold btn-sm" style="flex:0 0 auto;" id="saveCareerTargetRoleBtn">💾 حفظ المسار</button>
+            </div>
+            <div class="flex-between mt-8" style="flex-wrap:wrap; gap:8px;">
+              <span class="text-muted" id="careerSavedRoleHint" style="font-size:0.82rem;">لم يتم تحديد المسار المستهدف بعد</span>
+              <span class="badge badge-mint" id="careerLearningBadge">🐼 خطوات التعلم: 0</span>
+            </div>
+          </div>
+
+          <div class="flex-between mb-12" style="flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn btn-mint btn-sm" id="careerLearnStepBtn">🐼 خطوة تعلم 15 دقيقة اليوم</button>
+            <span class="text-muted" id="careerLearnTodayStatus" style="font-size:0.8rem;">15 دقيقة فقط تصنع فرقاً كبيراً ✨</span>
+          </div>
+
+          <div class="form-row mb-12">
+            <input type="text" id="careerSkillInput" placeholder="أضيفي مهارة أو متطلب وظيفي (مثلاً: Excel متقدم، تحديث السيرة الذاتية...)" />
+            <button type="button" class="btn btn-primary btn-sm" style="flex:0 0 auto;" id="addCareerSkillBtn">+ إضافة مهارة</button>
+          </div>
+
+          <div id="careerSkillsList" class="check-list"></div>
+        </article>
+
+        <!-- Mom's Store Assistance Schedule -->
+        <article class="glass-card featured span-6 rest-deferrable" id="momStoreCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🛍️ جدول مساعدة أمي في متجرها</h2>
+              <p class="card-sub">ساعات ومهام واضحة ومنفصلة بدون أن تطغى على وقتكِ الشخصي أو رياضتكِ 🌿</p>
+            </div>
+            <span class="badge badge-peach" id="momStoreCountBadge">0 / 0 منجز</span>
+          </div>
+
+          <div class="glass-card-inner mb-12 mom-store-boundary-note">
+            <span>🛡️ <strong>حدود متوازنة:</strong> حدّدي الأيام أو الساعات المخصصة للمتجر هنا فقط لتبقى واضحة ومحترمة لوقتكِ الخاص ورياضتكِ.</span>
+          </div>
+
+          <div class="form-row mb-8">
+            <input type="text" id="momStoreTaskInput" placeholder="المهمة المطلوبة (مثلاً: تصوير منتجات، ترتيب، رد على العملاء...)" />
+          </div>
+          <div class="form-row mb-12">
+            <input type="text" id="momStoreTimeInput" placeholder="اليوم / الساعات (مثلاً: الإثنين 4-5 م)" />
+            <select id="momStoreCatSelect" style="flex:0.65 1 130px;">
+              <option value="تصوير 📸">📸 تصوير</option>
+              <option value="ترتيب 📦">📦 ترتيب</option>
+              <option value="رد على العملاء 💬">💬 رد على العملاء</option>
+              <option value="تنسيق وطلبات 🎀">🎀 تنسيق وطلبات</option>
+              <option value="مهمة أخرى ✨">✨ أخرى</option>
+            </select>
+            <button type="button" class="btn btn-gold btn-sm" style="flex:0 0 auto;" id="addMomStoreTaskBtn">+ إضافة</button>
+          </div>
+
+          <div id="momStoreTasksList" class="check-list"></div>
+        </article>
+
         <!-- STEP Readiness Gauge & Mock Scores -->
         <article class="glass-card featured span-6 rest-deferrable">
           <div class="card-head">
@@ -1207,6 +1274,76 @@
           </div>
 
           <div id="cleaningScheduleBody"></div>
+        </article>
+
+        <!-- Husband Corner & Touches of Care -->
+        <article class="glass-card featured span-12 husband-corner-card" id="husbandCornerCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🤍 ركن زوجي ولمسات الاهتمام</h2>
+              <p class="card-sub">مرجع دائم لتفضيلاته، لمسات اهتمام أسبوعية لطيفة، وتذكيرات مناسباتكم الخاصة ✨</p>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-peach" id="husbandTouchesBadge">0 / 0 لمسة</span>
+              <button type="button" class="btn btn-sm" id="resetHusbandTouchesBtn" title="تصفير لمسات الأسبوع">↺ أسبوع جديد</button>
+            </div>
+          </div>
+
+          <div class="husband-corner-grid">
+            <!-- Quick Preferences (Permanent Reference) -->
+            <div class="glass-card-inner">
+              <div class="flex-between mb-8">
+                <strong>☕ تفضيلات سريعة (مرجع دائم)</strong>
+                <button type="button" class="btn btn-sm btn-gold" id="saveHusbandPrefsBtn">💾 حفظ التفضيلات</button>
+              </div>
+              <div class="husband-prefs-grid">
+                <div>
+                  <label class="text-muted" for="husbandPrefDrink">☕ مشروبه المفضل</label>
+                  <input type="text" id="husbandPrefDrink" placeholder="مثلاً: كورتادو، شاي كرك، قهوة سوداء..." />
+                </div>
+                <div>
+                  <label class="text-muted" for="husbandPrefFood">🍽️ أكلته المفضلة</label>
+                  <input type="text" id="husbandPrefFood" placeholder="مثلاً: كبسة، باستا، مشاوي، حلى معين..." />
+                </div>
+                <div>
+                  <label class="text-muted" for="husbandPrefSizes">👔 مقاساته (ملابس / أحذية / عطر)</label>
+                  <input type="text" id="husbandPrefSizes" placeholder="مثلاً: تيشيرت L، حذاء 43، عطره المفضل..." />
+                </div>
+                <div>
+                  <label class="text-muted" for="husbandPrefLoves">🤍 أشياء تسعده</label>
+                  <input type="text" id="husbandPrefLoves" placeholder="مثلاً: سهرة هادئة، رسالة لطيفة، هدايا عملية..." />
+                </div>
+              </div>
+            </div>
+
+            <!-- Weekly Touches of Care -->
+            <div class="glass-card-inner">
+              <div class="flex-between mb-8">
+                <strong>🌷 لمسة اهتمام أسبوعية</strong>
+                <span class="text-muted" style="font-size:0.78rem;">قابلة للإضافة والتعديل والتحديث</span>
+              </div>
+              <div class="form-row mb-12">
+                <input type="text" id="husbandTouchInput" placeholder="أضيفي لمسة لطيفة (مثلاً: تحضير قهوته، عشاء مميز، رسالة تقدير...)" />
+                <button type="button" class="btn btn-primary btn-sm" style="flex:0 0 auto;" id="addHusbandTouchBtn">+ إضافة</button>
+              </div>
+              <div id="husbandTouchesList" class="check-list"></div>
+            </div>
+          </div>
+
+          <!-- Special Occasions Reminders -->
+          <div class="glass-card-inner mt-12">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+              <strong>🎉 تذكيرات مناسباتنا الخاصة</strong>
+              <span class="badge badge-gold" id="husbandOccasionsCountBadge">0 مناسبة</span>
+            </div>
+            <div class="form-row mb-12">
+              <input type="text" id="husbandOccTitleInput" placeholder="اسم المناسبة (مثلاً: ذكرى زواجنا، يوم ميلاده، مفاجأة...)" />
+              <input type="date" id="husbandOccDateInput" style="flex:0.55 1 140px;" />
+              <input type="text" id="husbandOccNoteInput" placeholder="فكرة هدية أو ملاحظة (اختياري)" />
+              <button type="button" class="btn btn-gold btn-sm" style="flex:0 0 auto;" id="addHusbandOccBtn">+ تذكير</button>
+            </div>
+            <div id="husbandOccasionsList" class="check-list"></div>
+          </div>
         </article>
 
         <!-- 7 Rooms Distributed Strictly Sun-Wed -->
@@ -2205,6 +2342,42 @@
           </div>
 
           <div id="supplementsList" class="check-list"></div>
+        </article>
+
+        <!-- Pregnancy Preparation & Medical Follow-up Plan -->
+        <article class="glass-card featured span-12 pregnancy-prep-card" id="pregnancyPrepCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🌸 خطتي للاستعداد للحمل والفحوصات</h2>
+              <p class="card-sub">متابعة هادئة ومرتبة للخطوات الطبية والفحوصات وتوصيات الطبيبة ✨</p>
+            </div>
+            <span class="badge badge-mint" id="pregnancyPrepBadge">0 / 4 خطوات</span>
+          </div>
+
+          <div class="pregnancy-prep-grid">
+            <!-- Medical Checklist -->
+            <div class="glass-card-inner">
+              <div class="flex-between mb-8">
+                <strong>🩺 قائمة متابعة الفحوصات والخطوات الطبية</strong>
+                <span class="text-muted" style="font-size:0.78rem;">اضغطي للتحديد أو ✏️ للتعديل</span>
+              </div>
+              <div class="form-row mb-12">
+                <input type="text" id="pregPrepItemInput" placeholder="أضيفي فحصاً أو خطوة طبية جديدة..." />
+                <button type="button" class="btn btn-primary btn-sm" style="flex:0 0 auto;" id="addPregPrepItemBtn">+ إضافة</button>
+              </div>
+              <div id="pregPrepChecklist" class="check-list"></div>
+            </div>
+
+            <!-- Medical Notes -->
+            <div class="glass-card-inner">
+              <div class="flex-between mb-8">
+                <strong>📝 ملاحظات طبية (نتائج التحاليل وتوصيات الطبيبة)</strong>
+                <button type="button" class="btn btn-sm btn-gold" id="savePregPrepNotesBtn">💾 حفظ الملاحظات</button>
+              </div>
+              <textarea id="pregPrepNotesInput" rows="7" placeholder="دوّني هنا نتائج التحاليل، أسماء الأدوية والجرعات، موعد أشعة الصبغة، وتوصيات الطبيبة..."></textarea>
+              <div class="text-muted mt-8" id="pregPrepNotesSavedAt" style="font-size:0.78rem;">تُحفظ تلقائياً مع بياناتكِ بأمان 🔒</div>
+            </div>
+          </div>
         </article>
 
         <!-- Smart Recurring Self-Care Tasks -->

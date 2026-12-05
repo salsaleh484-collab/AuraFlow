@@ -349,6 +349,104 @@
             .join('')
         : '<div class="glass-card-inner text-muted" style="text-align:center; padding:18px;">🐠 ركن الأسماك جاهز للتفعيل مستقبلاً — اضغطي <strong>"+ إضافة سمكة / حوض 🐠"</strong> عند اقتنائها لتتبع الإطعام وتغيير الماء وتنظيف الفلتر.</div>';
     }
+
+    renderHusbandCorner();
+  };
+
+  // =========================================================================
+  // Husband Corner & Weekly Touches of Care
+  // =========================================================================
+  const ensureHusbandCornerState = () => {
+    const def = defaultState().husbandCorner;
+    if (!App.state.husbandCorner || typeof App.state.husbandCorner !== 'object') {
+      App.state.husbandCorner = def;
+    }
+    const hc = App.state.husbandCorner;
+    if (!hc.preferences || typeof hc.preferences !== 'object') {
+      hc.preferences = { ...def.preferences };
+    }
+    if (!Array.isArray(hc.weeklyTouches)) {
+      hc.weeklyTouches = def.weeklyTouches;
+    }
+    if (!Array.isArray(hc.occasions)) {
+      hc.occasions = [];
+    }
+    return hc;
+  };
+
+  const renderHusbandCorner = () => {
+    if (!$('#husbandCornerCard')) return;
+    const hc = ensureHusbandCornerState();
+    const prefs = hc.preferences;
+
+    const setIfIdle = (sel, val) => {
+      const el = $(sel);
+      if (el && document.activeElement !== el) el.value = val || '';
+    };
+    setIfIdle('#husbandPrefDrink', prefs.drink);
+    setIfIdle('#husbandPrefFood', prefs.food);
+    setIfIdle('#husbandPrefSizes', prefs.sizes);
+    setIfIdle('#husbandPrefLoves', prefs.loves);
+
+    const touches = hc.weeklyTouches;
+    const doneCount = touches.filter((t) => t.done).length;
+    if ($('#husbandTouchesBadge')) {
+      $('#husbandTouchesBadge').textContent = `${doneCount} / ${touches.length} لمسة`;
+    }
+
+    if ($('#husbandTouchesList')) {
+      $('#husbandTouchesList').innerHTML = touches.length
+        ? touches
+            .map(
+              (t) => `
+          <div class="check-item ${t.done ? 'checked' : ''}">
+            <div class="check-left" data-toggle-htouch="${t.id}">
+              <span class="custom-check">${t.done ? '✓' : ''}</span>
+              <span>${escapeHtml(t.text)}</span>
+            </div>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-sm" data-edit-htouch="${t.id}" title="تعديل">✏️</button>
+              <button type="button" class="btn btn-sm" data-del-htouch="${t.id}" title="حذف">✕</button>
+            </div>
+          </div>`
+            )
+            .join('')
+        : '<p class="text-muted">أضيفي لمسات الاهتمام الأسبوعية اللطيفة هنا 🤍</p>';
+    }
+
+    const occs = hc.occasions.slice().sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
+    if ($('#husbandOccasionsCountBadge')) {
+      $('#husbandOccasionsCountBadge').textContent = `${occs.length} مناسبة`;
+    }
+    if ($('#husbandOccasionsList')) {
+      $('#husbandOccasionsList').innerHTML = occs.length
+        ? occs
+            .map((o) => {
+              let badgeHtml = '';
+              if (o.date) {
+                const rem = daysUntil(o.date);
+                if (rem === 0) badgeHtml = '<span class="badge badge-gold">🎉 اليوم!</span>';
+                else if (rem > 0) badgeHtml = `<span class="badge badge-mint">متبقي ${rem} يوم</span>`;
+                else badgeHtml = `<span class="badge badge-peach">مضى ${Math.abs(rem)} يوم</span>`;
+              }
+              return `
+          <div class="check-item">
+            <div>
+              <strong>🎉 ${escapeHtml(o.title)}</strong>
+              <div class="text-muted" style="font-size:0.8rem;">
+                ${o.date ? `📅 ${escapeHtml(o.date)}` : 'بدون تاريخ محدد'}
+                ${o.note ? ` • 💭 ${escapeHtml(o.note)}` : ''}
+              </div>
+            </div>
+            <div class="flex-gap">
+              ${badgeHtml}
+              <button type="button" class="btn btn-sm" data-del-hocc="${o.id}" title="حذف المناسبة">✕</button>
+            </div>
+          </div>`;
+            })
+            .join('')
+        : '<p class="text-muted">لا توجد مناسبات مسجلة بعد — أضيفي ذكرى زواجكم أو مناسباتكم الجميلة 🎉</p>';
+    }
   };
 
   const getSpendBracketClass = (val) => {
@@ -1063,6 +1161,136 @@
             App.state.homeNature.fish.splice(idx, 0, removed);
             saveState();
             renderHome();
+          }
+        });
+      }
+    });
+
+    // Husband Corner & Touches of Care Events
+    const saveHusbandPrefs = (silent = false) => {
+      const hc = ensureHusbandCornerState();
+      hc.preferences = {
+        drink: ($('#husbandPrefDrink') && $('#husbandPrefDrink').value.trim()) || '',
+        food: ($('#husbandPrefFood') && $('#husbandPrefFood').value.trim()) || '',
+        sizes: ($('#husbandPrefSizes') && $('#husbandPrefSizes').value.trim()) || '',
+        loves: ($('#husbandPrefLoves') && $('#husbandPrefLoves').value.trim()) || ''
+      };
+      saveState();
+      if (!silent) showToast('🤍 تم حفظ تفضيلات زوجكِ كمرجع دائم!');
+    };
+    if ($('#saveHusbandPrefsBtn')) {
+      $('#saveHusbandPrefsBtn').addEventListener('click', () => saveHusbandPrefs(false));
+    }
+    ['#husbandPrefDrink', '#husbandPrefFood', '#husbandPrefSizes', '#husbandPrefLoves'].forEach((sel) => {
+      const el = $(sel);
+      if (el) el.addEventListener('blur', () => saveHusbandPrefs(true));
+    });
+
+    const addHusbandTouch = () => {
+      const hc = ensureHusbandCornerState();
+      const text = ($('#husbandTouchInput') && $('#husbandTouchInput').value.trim()) || '';
+      if (!text) return showToast('اكتبي لمسة الاهتمام أولاً 🤍');
+      hc.weeklyTouches.push({ id: `ht-${Date.now()}`, text, done: false });
+      $('#husbandTouchInput').value = '';
+      saveState();
+      renderHusbandCorner();
+      showToast('🌷 تمت إضافة لمسة اهتمام جديدة!');
+    };
+    if ($('#addHusbandTouchBtn')) $('#addHusbandTouchBtn').addEventListener('click', addHusbandTouch);
+    if ($('#husbandTouchInput')) {
+      $('#husbandTouchInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addHusbandTouch();
+        }
+      });
+    }
+
+    if ($('#resetHusbandTouchesBtn')) {
+      $('#resetHusbandTouchesBtn').addEventListener('click', () => {
+        const hc = ensureHusbandCornerState();
+        hc.weeklyTouches.forEach((t) => (t.done = false));
+        saveState();
+        renderHusbandCorner();
+        showToast('↺ تم تصفير لمسات الاهتمام لأسبوع جديد لطيف 🤍');
+      });
+    }
+
+    const addHusbandOccasion = () => {
+      const hc = ensureHusbandCornerState();
+      const title = ($('#husbandOccTitleInput') && $('#husbandOccTitleInput').value.trim()) || '';
+      const date = ($('#husbandOccDateInput') && $('#husbandOccDateInput').value) || '';
+      const note = ($('#husbandOccNoteInput') && $('#husbandOccNoteInput').value.trim()) || '';
+      if (!title) return showToast('اكتبي اسم المناسبة أولاً 🎉');
+      hc.occasions.push({ id: `hocc-${Date.now()}`, title, date, note });
+      $('#husbandOccTitleInput').value = '';
+      if ($('#husbandOccDateInput')) $('#husbandOccDateInput').value = '';
+      if ($('#husbandOccNoteInput')) $('#husbandOccNoteInput').value = '';
+      saveState();
+      renderHusbandCorner();
+      showToast('🎉 تمت إضافة تذكير المناسبة الخاصة!');
+    };
+    if ($('#addHusbandOccBtn')) $('#addHusbandOccBtn').addEventListener('click', addHusbandOccasion);
+
+    document.addEventListener('click', (e) => {
+      const toggleTouch = e.target.closest('[data-toggle-htouch]');
+      if (toggleTouch) {
+        const hc = ensureHusbandCornerState();
+        const item = hc.weeklyTouches.find((x) => String(x.id) === String(toggleTouch.dataset.toggleHtouch));
+        if (item) {
+          item.done = !item.done;
+          if (item.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHusbandCorner();
+        }
+        return;
+      }
+      const editTouch = e.target.closest('[data-edit-htouch]');
+      if (editTouch) {
+        const hc = ensureHusbandCornerState();
+        const item = hc.weeklyTouches.find((x) => String(x.id) === String(editTouch.dataset.editHtouch));
+        if (!item) return;
+        const updated = window.prompt('تعديل لمسة الاهتمام:', item.text);
+        if (updated && updated.trim()) {
+          item.text = updated.trim();
+          saveState();
+          renderHusbandCorner();
+          showToast('✏️ تم تحديث لمسة الاهتمام');
+        }
+        return;
+      }
+      const delTouch = e.target.closest('[data-del-htouch]');
+      if (delTouch) {
+        const hc = ensureHusbandCornerState();
+        const idx = hc.weeklyTouches.findIndex((x) => String(x.id) === String(delTouch.dataset.delHtouch));
+        if (idx === -1) return;
+        const removed = hc.weeklyTouches[idx];
+        hc.weeklyTouches.splice(idx, 1);
+        saveState();
+        renderHusbandCorner();
+        showToast(`🗑️ تم حذف "${removed.text}"`, {
+          onUndo: () => {
+            hc.weeklyTouches.splice(idx, 0, removed);
+            saveState();
+            renderHusbandCorner();
+          }
+        });
+        return;
+      }
+      const delOcc = e.target.closest('[data-del-hocc]');
+      if (delOcc) {
+        const hc = ensureHusbandCornerState();
+        const idx = hc.occasions.findIndex((x) => String(x.id) === String(delOcc.dataset.delHocc));
+        if (idx === -1) return;
+        const removed = hc.occasions[idx];
+        hc.occasions.splice(idx, 1);
+        saveState();
+        renderHusbandCorner();
+        showToast(`🗑️ تم حذف المناسبة "${removed.title}"`, {
+          onUndo: () => {
+            hc.occasions.splice(idx, 0, removed);
+            saveState();
+            renderHusbandCorner();
           }
         });
       }

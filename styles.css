@@ -4440,3 +4440,120 @@ html[data-occasion-mood="joy"] .glass-card.featured::before {
 .medical-reminder-item {
   border-right: 3px solid var(--gold);
 }
+
+/* ==========================================================================
+   Career Path, Mom's Store, Husband Corner, Pregnancy Prep & Smart Card Folding
+   ========================================================================== */
+.mom-store-boundary-note {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  border-right: 4px solid var(--accent-peach);
+  background: var(--accent-peach-soft);
+  padding: 10px 14px;
+}
+
+.husband-corner-grid,
+.pregnancy-prep-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.husband-prefs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.husband-prefs-grid label {
+  display: block;
+  font-size: 0.78rem;
+  margin-bottom: 4px;
+}
+
+.husband-corner-card {
+  border-color: rgba(232, 154, 135, 0.42);
+}
+
+.pregnancy-prep-card {
+  border-color: rgba(90, 168, 151, 0.42);
+}
+
+.pregnancy-prep-card textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 138px;
+  line-height: 1.65;
+}
+
+/* Smart Card Folding & Compact Live Summary Strip */
+.card-fold-btn {
+  white-space: nowrap;
+  border-color: var(--glass-border-strong);
+  background: var(--glass-bg-soft);
+  font-weight: 600;
+  transition: transform var(--trans-fast), background var(--trans-fast), border-color var(--trans-fast);
+}
+
+.card-fold-btn:hover {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  transform: translateY(-1px);
+}
+
+.card-collapsed-summary {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 14px;
+  margin-top: 2px;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-card.is-collapsed > :not(.card-head):not(.card-collapsed-summary) {
+  display: none !important;
+}
+
+.glass-card.is-collapsed > .card-head {
+  margin-bottom: 10px;
+}
+
+.glass-card.is-collapsed > .card-collapsed-summary {
+  display: flex;
+}
+
+.fold-summary-main {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.fold-summary-text {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.fold-quick-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+@media (max-width: 820px) {
+  .husband-corner-grid,
+  .pregnancy-prep-grid,
+  .husband-prefs-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -746,6 +746,88 @@
           )
           .join('')
       : '<span class="text-muted">ستظهر شهاداتك المكتملة هنا تلقائياً عند الوصول إلى 100%.</span>';
+
+    // Career Path & Future Job Prep
+    if (!App.state.careerPath || typeof App.state.careerPath !== 'object') {
+      App.state.careerPath = defaultState().careerPath;
+    }
+    const cp = App.state.careerPath;
+    if (!Array.isArray(cp.skills)) cp.skills = [];
+    const roleInput = $('#careerTargetRoleInput');
+    if (roleInput && document.activeElement !== roleInput) {
+      roleInput.value = cp.targetRole || '';
+    }
+    if ($('#careerSavedRoleHint')) {
+      $('#careerSavedRoleHint').innerHTML = cp.targetRole
+        ? `🎯 المسار المحفوظ: <strong class="text-gold">${escapeHtml(cp.targetRole)}</strong>`
+        : 'لم يتم تحديد المسار المستهدف بعد';
+    }
+    const doneSkills = cp.skills.filter((s) => s.done).length;
+    if ($('#careerSkillsBadge')) {
+      $('#careerSkillsBadge').textContent = `${doneSkills} / ${cp.skills.length} مهارة`;
+    }
+    const learnCount = Number(cp.learningStepsCount) || 0;
+    if ($('#careerLearningBadge')) {
+      $('#careerLearningBadge').textContent = `🐼 خطوات التعلم: ${learnCount}`;
+    }
+    const learnedToday = cp.lastLearningDate === todayISO();
+    if ($('#careerLearnTodayStatus')) {
+      $('#careerLearnTodayStatus').textContent = learnedToday
+        ? '✓ أنجزتِ خطوة التعلم 15 دقيقة اليوم — فخورة بكِ! ✨'
+        : '15 دقيقة فقط تصنع فرقاً كبيراً ✨';
+    }
+    if ($('#careerLearnStepBtn')) {
+      $('#careerLearnStepBtn').classList.toggle('btn-gold', learnedToday);
+      $('#careerLearnStepBtn').classList.toggle('btn-mint', !learnedToday);
+    }
+    if ($('#careerSkillsList')) {
+      $('#careerSkillsList').innerHTML = cp.skills.length
+        ? cp.skills
+            .map(
+              (sk) => `
+          <div class="check-item ${sk.done ? 'checked' : ''}">
+            <div class="check-left" data-toggle-career-skill="${sk.id}">
+              <span class="custom-check">${sk.done ? '✓' : ''}</span>
+              <span>${escapeHtml(sk.text)}</span>
+            </div>
+            <button type="button" class="btn btn-sm" data-del-career-skill="${sk.id}" title="حذف المهارة">✕</button>
+          </div>`
+            )
+            .join('')
+        : '<p class="text-muted">أضيفي أهم مهارات أو متطلبات وظيفتكِ المستقبلية لمتابعتها خطوة بخطوة 💼</p>';
+    }
+
+    // Mom's Store Assistance Schedule
+    if (!Array.isArray(App.state.momStoreTasks)) {
+      App.state.momStoreTasks = [];
+    }
+    const mTasks = App.state.momStoreTasks;
+    const mDone = mTasks.filter((t) => t.done).length;
+    if ($('#momStoreCountBadge')) {
+      $('#momStoreCountBadge').textContent = `${mDone} / ${mTasks.length} منجز`;
+    }
+    if ($('#momStoreTasksList')) {
+      $('#momStoreTasksList').innerHTML = mTasks.length
+        ? mTasks
+            .map(
+              (mt) => `
+          <div class="check-item ${mt.done ? 'checked' : ''}">
+            <div class="check-left" data-toggle-mom-task="${mt.id}" style="align-items:flex-start;">
+              <span class="custom-check" style="margin-top:2px;">${mt.done ? '✓' : ''}</span>
+              <div>
+                <div style="font-weight:600;">${escapeHtml(mt.text)}</div>
+                <div class="cleaning-task-meta">
+                  ${mt.category ? `<span class="cleaning-meta-pill">${escapeHtml(mt.category)}</span>` : ''}
+                  ${mt.dayOrTime ? `<span class="cleaning-meta-pill">🗓️ ${escapeHtml(mt.dayOrTime)}</span>` : ''}
+                </div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm" data-del-mom-task="${mt.id}" title="حذف المهمة">✕</button>
+          </div>`
+            )
+            .join('')
+        : '<p class="text-muted">أضيفي أيام أو ساعات مساعدة متجر أمي والمهام المطلوبة لتبقى منظمة ومنفصلة 🛍️</p>';
+    }
   };
 
 
@@ -1475,6 +1557,166 @@
       $('#courseNameInput').value = '';
       saveState();
       renderCareer();
+    });
+
+    // Career Path & Future Job Prep Events
+    const saveCareerRole = () => {
+      if (!App.state.careerPath || typeof App.state.careerPath !== 'object') {
+        App.state.careerPath = defaultState().careerPath;
+      }
+      const val = ($('#careerTargetRoleInput') && $('#careerTargetRoleInput').value.trim()) || '';
+      App.state.careerPath.targetRole = val;
+      saveState();
+      renderCareer();
+      showToast(val ? `💼 تم حفظ المسار الوظيفي المستهدف: "${val}"` : 'تم مسح المسار الوظيفي');
+    };
+    if ($('#saveCareerTargetRoleBtn')) {
+      $('#saveCareerTargetRoleBtn').addEventListener('click', saveCareerRole);
+    }
+    if ($('#careerTargetRoleInput')) {
+      $('#careerTargetRoleInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          saveCareerRole();
+        }
+      });
+    }
+
+    const addCareerSkill = () => {
+      if (!App.state.careerPath || typeof App.state.careerPath !== 'object') {
+        App.state.careerPath = defaultState().careerPath;
+      }
+      if (!Array.isArray(App.state.careerPath.skills)) App.state.careerPath.skills = [];
+      const text = ($('#careerSkillInput') && $('#careerSkillInput').value.trim()) || '';
+      if (!text) return showToast('اكتبي اسم المهارة أو المتطلب الوظيفي أولاً');
+      App.state.careerPath.skills.push({ id: `cs-${Date.now()}`, text, done: false });
+      $('#careerSkillInput').value = '';
+      saveState();
+      renderCareer();
+      showToast('💼 تمت إضافة المهارة إلى خطة المسار المهني!');
+    };
+    if ($('#addCareerSkillBtn')) {
+      $('#addCareerSkillBtn').addEventListener('click', addCareerSkill);
+    }
+    if ($('#careerSkillInput')) {
+      $('#careerSkillInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addCareerSkill();
+        }
+      });
+    }
+
+    if ($('#careerLearnStepBtn')) {
+      $('#careerLearnStepBtn').addEventListener('click', (e) => {
+        if (!App.state.careerPath || typeof App.state.careerPath !== 'object') {
+          App.state.careerPath = defaultState().careerPath;
+        }
+        App.state.careerPath.learningStepsCount = (Number(App.state.careerPath.learningStepsCount) || 0) + 1;
+        App.state.careerPath.lastLearningDate = todayISO();
+        App.state.weeklyPoints = Math.min(100, (Number(App.state.weeklyPoints) || 0) + 5);
+        saveState();
+        burstSparkles(e.clientX, e.clientY);
+        renderAll();
+        showToast('🐼 رائع! تم تسجيل خطوة تعلم 15 دقيقة اليوم (+5% لنقاط الأسبوع) ✨');
+      });
+    }
+
+    // Mom's Store Assistance Events
+    const addMomStoreTask = () => {
+      if (!Array.isArray(App.state.momStoreTasks)) App.state.momStoreTasks = [];
+      const text = ($('#momStoreTaskInput') && $('#momStoreTaskInput').value.trim()) || '';
+      if (!text) return showToast('اكتبي المهمة المطلوبة لمتجر أمي أولاً');
+      const dayOrTime = ($('#momStoreTimeInput') && $('#momStoreTimeInput').value.trim()) || '';
+      const category = ($('#momStoreCatSelect') && $('#momStoreCatSelect').value) || 'تصوير 📸';
+      App.state.momStoreTasks.push({
+        id: `mom-${Date.now()}`,
+        text,
+        dayOrTime,
+        category,
+        done: false
+      });
+      $('#momStoreTaskInput').value = '';
+      if ($('#momStoreTimeInput')) $('#momStoreTimeInput').value = '';
+      saveState();
+      renderCareer();
+      showToast('🛍️ تمت إضافة مهمة مساعدة متجر أمي بوضوح!');
+    };
+    if ($('#addMomStoreTaskBtn')) {
+      $('#addMomStoreTaskBtn').addEventListener('click', addMomStoreTask);
+    }
+    if ($('#momStoreTaskInput')) {
+      $('#momStoreTaskInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addMomStoreTask();
+        }
+      });
+    }
+
+    // Delegated clicks for Career Path skills & Mom's Store tasks
+    document.addEventListener('click', (e) => {
+      const toggleSkillEl = e.target.closest('[data-toggle-career-skill]');
+      if (toggleSkillEl) {
+        const id = toggleSkillEl.dataset.toggleCareerSkill;
+        const sk = (App.state.careerPath && App.state.careerPath.skills || []).find((x) => String(x.id) === String(id));
+        if (sk) {
+          sk.done = !sk.done;
+          if (sk.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderCareer();
+        }
+        return;
+      }
+      const delSkillEl = e.target.closest('[data-del-career-skill]');
+      if (delSkillEl) {
+        const id = delSkillEl.dataset.delCareerSkill;
+        const list = (App.state.careerPath && App.state.careerPath.skills) || [];
+        const idx = list.findIndex((x) => String(x.id) === String(id));
+        if (idx === -1) return;
+        const removed = list[idx];
+        App.state.careerPath.skills.splice(idx, 1);
+        saveState();
+        renderCareer();
+        showToast(`🗑️ تم حذف المهارة "${removed.text}"`, {
+          onUndo: () => {
+            App.state.careerPath.skills.splice(idx, 0, removed);
+            saveState();
+            renderCareer();
+          }
+        });
+        return;
+      }
+      const toggleMomEl = e.target.closest('[data-toggle-mom-task]');
+      if (toggleMomEl) {
+        const id = toggleMomEl.dataset.toggleMomTask;
+        const mt = (App.state.momStoreTasks || []).find((x) => String(x.id) === String(id));
+        if (mt) {
+          mt.done = !mt.done;
+          if (mt.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderCareer();
+        }
+        return;
+      }
+      const delMomEl = e.target.closest('[data-del-mom-task]');
+      if (delMomEl) {
+        const id = delMomEl.dataset.delMomTask;
+        const list = App.state.momStoreTasks || [];
+        const idx = list.findIndex((x) => String(x.id) === String(id));
+        if (idx === -1) return;
+        const removed = list[idx];
+        App.state.momStoreTasks.splice(idx, 1);
+        saveState();
+        renderCareer();
+        showToast(`🗑️ تم حذف المهمة "${removed.text}"`, {
+          onUndo: () => {
+            App.state.momStoreTasks.splice(idx, 0, removed);
+            saveState();
+            renderCareer();
+          }
+        });
+      }
     });
 
     // Ja'fari Hijri Manual Sighting Adjustment (-1 / +1 day)

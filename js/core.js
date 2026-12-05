@@ -485,7 +485,50 @@ window.AuraApp = (() => {
 
     // Smart Task Recurrence & Husband Presence Days (0=Sun..6=Sat; Fri & Sat default)
     husbandDays: [5, 6],
-    smartTasks: []
+    smartTasks: [],
+
+    // Career Path & Job Preparation
+    careerPath: {
+      targetRole: '',
+      skills: [],
+      learningStepsCount: 0,
+      lastLearningDate: ''
+    },
+
+    // Mom's Store Assistance Schedule (kept separate from personal/workout time)
+    momStoreTasks: [],
+
+    // Husband Corner & Weekly Touches of Care
+    husbandCorner: {
+      preferences: {
+        drink: '',
+        food: '',
+        sizes: '',
+        loves: ''
+      },
+      weeklyTouches: [
+        { id: 'ht-1', text: 'تحضير قهوته أو مشروبه المفضل ☕', done: false },
+        { id: 'ht-2', text: 'عشاء مميز أو طبق يحبه 🍽️', done: false },
+        { id: 'ht-3', text: 'رسالة تقدير لطيفة تسعد قلبه 💌', done: false },
+        { id: 'ht-4', text: 'سهرة هادئة معاً بدون جوالات 🌙', done: false }
+      ],
+      occasions: []
+    },
+
+    // Pregnancy Preparation & Medical Follow-up
+    pregnancyPrep: {
+      checklist: [
+        { id: 'pp-1', text: '💊 البدء بحمض الفوليك يومياً (فور استلام الوصفة)', done: false },
+        { id: 'pp-2', text: '🏥 زيارة مستشفى الولادة (ثاني أو ثالث أو رابع يوم من الدورة) للتحليل وحجز أشعة الصبغة للرحم', done: false },
+        { id: 'pp-3', text: '🩺 تذكير يوم أشعة الصبغة: أخذ 4 حبات المضاد الحيوي الموصوف', done: false },
+        { id: 'pp-4', text: '🦷 مراجعة طبيب الأسنان وإتمام الفحص', done: false }
+      ],
+      medicalNotes: '',
+      notesUpdatedAt: ''
+    },
+
+    // Smart Collapsible Cards State
+    collapsedCards: {}
   });
 
   // Load & save via Cloud-Ready AuraSync layer
@@ -533,6 +576,9 @@ window.AuraApp = (() => {
       } catch (e) {
         console.warn('LocalStorage save failed:', e);
       }
+    }
+    if (typeof App.scheduleCollapsedSummaryRefresh === 'function') {
+      App.scheduleCollapsedSummaryRefresh();
     }
   };
   App.saveState = saveState;
@@ -1158,6 +1204,294 @@ window.AuraApp = (() => {
   App.triggerGoogleAI = triggerGoogleAI;
 
   // =========================================================================
+  // Smart Card Folding with Live Summary Strips (`state.collapsedCards`)
+  // =========================================================================
+  const COLLAPSIBLE_CARD_IDS = [
+    'dailyRoutineCard',
+    'dualAptCleaningCard',
+    'artStudioCard',
+    'skincareProtocolCard',
+    'inbodyCard',
+    'jafariFiqhCard',
+    'sourdoughPantryCard',
+    'smartTasksPlannerCard'
+  ];
+
+  const ensureCollapsedCardsState = () => {
+    if (!App.state.collapsedCards || typeof App.state.collapsedCards !== 'object' || Array.isArray(App.state.collapsedCards)) {
+      App.state.collapsedCards = {};
+    }
+    return App.state.collapsedCards;
+  };
+
+  const buildCollapsedSummaryHtml = (cardId) => {
+    const today = todayISO();
+
+    if (cardId === 'dailyRoutineCard') {
+      const dr = App.state.dailyRoutine || { mode: 'normal', phases: [] };
+      const phases = Array.isArray(dr.phases) ? dr.phases : [];
+      let total = 0;
+      let done = 0;
+      let nextItem = null;
+      phases.forEach((ph) => {
+        (ph.tasks || []).forEach((t) => {
+          total += 1;
+          if (t.done) done += 1;
+          else if (!nextItem) nextItem = { phaseId: ph.id, phaseTitle: dr.mode === 'fasting' && ph.fastingTitle ? ph.fastingTitle : ph.title, task: t };
+        });
+      });
+      const modePill = dr.mode === 'fasting' ? '🌙 صيام' : '☀️ عادي';
+      if (nextItem) {
+        const txt = dr.mode === 'fasting' && nextItem.task.fastingHint ? nextItem.task.fastingHint : nextItem.task.text;
+        return `
+          <div class="fold-summary-main">
+            <span class="badge badge-mint">${done} / ${total} منجز</span>
+            <span class="badge badge-sky">${modePill}</span>
+            <span class="fold-summary-text"><strong>القادمة:</strong> ${escapeHtml(txt)}</span>
+          </div>
+          <button type="button" class="btn btn-sm btn-mint fold-quick-btn" data-fold-quick="routine-done" data-phase-id="${escapeHtml(nextItem.phaseId)}" data-task-id="${escapeHtml(nextItem.task.id)}">✓ إتمام سريع</button>`;
+      }
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-mint">${done} / ${total} منجز</span>
+          <span class="badge badge-sky">${modePill}</span>
+          <span class="fold-summary-text">🎉 أنجزتِ جميع مهام روتينكِ اليومي بنجاح!</span>
+        </div>`;
+    }
+
+    if (cardId === 'dualAptCleaningCard') {
+      const h = App.state.home || {};
+      const isMoving = h.cleaningMode !== 'regular';
+      const groups = isMoving
+        ? [
+            ...(Array.isArray(h.movingPhases) ? h.movingPhases.map((p) => ({ key: `phase:${p.id}`, tasks: p.tasks || [] })) : []),
+            { key: 'packing', tasks: Array.isArray(h.movingPacking) ? h.movingPacking : [] }
+          ]
+        : [
+            { key: 'reg:daily', tasks: (h.regularSchedule && h.regularSchedule.daily) || [] },
+            { key: 'reg:weekly', tasks: (h.regularSchedule && h.regularSchedule.weekly) || [] },
+            { key: 'reg:periodic', tasks: (h.regularSchedule && h.regularSchedule.periodic) || [] }
+          ];
+      let total = 0;
+      let done = 0;
+      let nextClean = null;
+      groups.forEach((g) => {
+        g.tasks.forEach((t) => {
+          total += 1;
+          if (t.done) done += 1;
+          else if (!nextClean) nextClean = { groupKey: g.key, task: t };
+        });
+      });
+      const modeLabel = isMoving ? '📦 وضع الانتقال' : '🏡 الوضع الدائم';
+      if (nextClean) {
+        return `
+          <div class="fold-summary-main">
+            <span class="badge badge-gold">${modeLabel}</span>
+            <span class="badge badge-mint">${done} / ${total} منجز</span>
+            <span class="fold-summary-text"><strong>التالية:</strong> ${escapeHtml(nextClean.task.text)}</span>
+          </div>
+          <button type="button" class="btn btn-sm btn-mint fold-quick-btn" data-fold-quick="cleaning-done" data-group-key="${escapeHtml(nextClean.groupKey)}" data-task-id="${escapeHtml(nextClean.task.id)}">✓ إتمام سريع</button>`;
+      }
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-gold">${modeLabel}</span>
+          <span class="badge badge-mint">${done} / ${total} منجز</span>
+          <span class="fold-summary-text">✨ جميع مهام التنظيف في هذا الوضع منجزة!</span>
+        </div>`;
+    }
+
+    if (cardId === 'artStudioCard') {
+      const art = App.state.artStudio || { warmupsDone: 0, projects: [] };
+      const projects = Array.isArray(art.projects) ? art.projects : [];
+      const activeProj = projects.find((p) => p.status !== 'done') || projects[0];
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-plum">✏️ إحماءات: ${Number(art.warmupsDone) || 0}</span>
+          <span class="badge badge-mint">🖼️ مشاريعي: ${projects.length}</span>
+          <span class="fold-summary-text">${activeProj ? `<strong>المشروع الحالي:</strong> ${escapeHtml(activeProj.title || activeProj.name || 'مشروع فني')}` : 'استعيدي شغفكِ بخطوة إحماء 5 دقائق بدون ضغط 🎨'}</span>
+        </div>
+        <button type="button" class="btn btn-sm btn-gold fold-quick-btn" data-fold-quick="art-warmup">✏️ +1 إحماء 5 دقائق</button>`;
+    }
+
+    if (cardId === 'skincareProtocolCard') {
+      const sp = (App.state.health && App.state.health.skincareProtocol) || { plans: [], products: [] };
+      const products = Array.isArray(sp.products) ? sp.products : [];
+      const targets = { morning: 7, evening: 7, both: 7, twice_weekly: 2, thrice_weekly: 3, weekly: 1 };
+      const now = new Date();
+      const startOfWeek = new Date(now);
+      startOfWeek.setDate(now.getDate() - now.getDay());
+      const weekSet = new Set();
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(startOfWeek);
+        d.setDate(startOfWeek.getDate() + i);
+        weekSet.add(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`);
+      }
+      let doneWeek = 0;
+      let targetWeek = 0;
+      let todayApplied = 0;
+      products.forEach((p) => {
+        const tgt = targets[p.timing] || 7;
+        const dates = Array.isArray(p.appliedDates) ? p.appliedDates : [];
+        doneWeek += Math.min(dates.filter((d) => weekSet.has(d)).length, tgt);
+        targetWeek += tgt;
+        if (dates.includes(today)) todayApplied += 1;
+      });
+      const pct = targetWeek > 0 ? Math.min(100, Math.round((doneWeek / targetWeek) * 100)) : 0;
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-mint">✨ التزام الأسبوع: ${pct}%</span>
+          <span class="badge badge-sky">🧴 ${products.length} منتج</span>
+          <span class="fold-summary-text">تطبيقات اليوم: <strong>${todayApplied}</strong> • خطط العناية النشطة: <strong>${(sp.plans || []).length}</strong></span>
+        </div>`;
+    }
+
+    if (cardId === 'inbodyCard') {
+      const list = (App.state.fitness && Array.isArray(App.state.fitness.inbody) ? App.state.fitness.inbody : [])
+        .slice()
+        .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+      const latest = list[list.length - 1];
+      if (!latest) {
+        return `
+          <div class="fold-summary-main">
+            <span class="badge badge-sky">📈 لا توجد قياسات بعد</span>
+            <span class="fold-summary-text">افتحي البطاقة لتسجيل أول قياس InBody</span>
+          </div>`;
+      }
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-gold">⚖️ آخر وزن: ${latest.weight ?? '—'} كجم</span>
+          ${latest.pbf != null ? `<span class="badge badge-peach">دهون: ${latest.pbf}%</span>` : ''}
+          ${latest.smm != null ? `<span class="badge badge-mint">عضلات: ${latest.smm} كجم</span>` : ''}
+          <span class="fold-summary-text">${latest.specialistNote ? `🩺 <strong>تعليق الأخصائية:</strong> ${escapeHtml(latest.specialistNote)}` : `📅 تاريخ القياس: ${escapeHtml(latest.date || '—')}`}</span>
+        </div>`;
+    }
+
+    if (cardId === 'jafariFiqhCard') {
+      const sp = App.state.spiritual || {};
+      const active = sp.fiqhFilterEnabled !== false;
+      return `
+        <div class="fold-summary-main">
+          <span class="badge ${active ? 'badge-mint' : 'badge-peach'}">${active ? '✅ مفعّل تلقائياً في الأكل و Gemini' : '⏸️ الفلتر متوقف مؤقتاً'}</span>
+          <span class="fold-summary-text">⚖️ ضوابط المحرمات والمكروهات وفق الفقه الجعفري محفوظة كمرجع دائم</span>
+        </div>`;
+    }
+
+    if (cardId === 'sourdoughPantryCard') {
+      const sd = (App.state.kitchen && App.state.kitchen.sourdough) || {};
+      const pantryCats = (App.state.kitchen && App.state.kitchen.pantry && App.state.kitchen.pantry.categories) || [];
+      const pantryCount = pantryCats.reduce((sum, c) => sum + ((c.items && c.items.length) || 0), 0);
+      const locLabel = sd.location === 'counter' ? '🌡️ على الرخامة' : '❄️ في الثلاجة';
+      let statusBadge = '<span class="badge badge-gold">بانتظار أول تغذية</span>';
+      if (sd.lastFedAt) {
+        const lastDate = new Date(sd.lastFedAt);
+        const hrsInterval = sd.location === 'fridge' ? 7 * 24 : Number(sd.counterIntervalHours || 12);
+        const diffMs = lastDate.getTime() + hrsInterval * 3600 * 1000 - Date.now();
+        if (diffMs <= 0) {
+          statusBadge = '<span class="badge badge-rose">🌾 حان وقت التغذية الآن!</span>';
+        } else {
+          const totalHrs = Math.ceil(diffMs / (3600 * 1000));
+          const days = Math.floor(totalHrs / 24);
+          const hrs = totalHrs % 24;
+          const remain = days > 0 ? `${days} يوم${hrs > 0 ? ` و ${hrs} س` : ''}` : `${totalHrs} ساعة`;
+          statusBadge = `<span class="badge ${totalHrs <= 3 ? 'badge-gold' : 'badge-mint'}">${totalHrs <= 3 ? '⏰ قريباً' : '✓ نشطة'} (${remain})</span>`;
+        }
+      }
+      const discard = Number(sd.discardGrams) || 0;
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-sky">${locLabel}</span>
+          ${statusBadge}
+          <span class="badge badge-peach">🫙 الفائض: ${discard} غرام</span>
+          <span class="fold-summary-text">🧂 مخزون المطبخ: <strong>${pantryCount}</strong> صنف</span>
+        </div>
+        <button type="button" class="btn btn-sm btn-mint fold-quick-btn" data-fold-quick="sourdough-feed">🌾 تمت التغذية</button>`;
+    }
+
+    if (cardId === 'smartTasksPlannerCard') {
+      const tasks = Array.isArray(App.state.smartTasks) ? App.state.smartTasks : [];
+      const dueTasks = tasks.filter((t) => !t.done && (!t.nextDue || t.nextDue <= today));
+      const nextTask = dueTasks[0];
+      if (nextTask) {
+        return `
+          <div class="fold-summary-main">
+            <span class="badge badge-peach">📅 مستحقة اليوم: ${dueTasks.length}</span>
+            <span class="badge badge-sky">📋 الكل: ${tasks.length}</span>
+            <span class="fold-summary-text"><strong>التالية:</strong> ${escapeHtml(nextTask.title || '')}</span>
+          </div>
+          <button type="button" class="btn btn-sm btn-mint fold-quick-btn" data-fold-quick="smarttask-done" data-task-id="${escapeHtml(nextTask.id)}">✓ إتمام سريع</button>`;
+      }
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-mint">📅 مستحقة اليوم: 0</span>
+          <span class="badge badge-sky">📋 الكل: ${tasks.length}</span>
+          <span class="fold-summary-text">✨ لا توجد مهام ذكية متأخرة لليوم!</span>
+        </div>`;
+    }
+
+    return '';
+  };
+
+  const renderCollapsedCards = () => {
+    const map = ensureCollapsedCardsState();
+    COLLAPSIBLE_CARD_IDS.forEach((cardId) => {
+      const card = document.getElementById(cardId);
+      if (!card) return;
+      const head = card.querySelector(':scope > .card-head');
+      if (!head) return;
+
+      // Ensure fold toggle button exists in .card-head
+      let btn = head.querySelector(`.card-fold-btn[data-fold-card="${cardId}"]`);
+      if (!btn) {
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-sm card-fold-btn';
+        btn.dataset.foldCard = cardId;
+        const actionsWrap = head.querySelector(':scope > .flex-gap');
+        if (actionsWrap) {
+          actionsWrap.appendChild(btn);
+        } else {
+          head.appendChild(btn);
+        }
+      }
+
+      // Ensure live summary strip exists directly after .card-head
+      let summaryBar = card.querySelector(':scope > .card-collapsed-summary');
+      if (!summaryBar) {
+        summaryBar = document.createElement('div');
+        summaryBar.className = 'card-collapsed-summary';
+        summaryBar.dataset.foldSummaryFor = cardId;
+        head.insertAdjacentElement('afterend', summaryBar);
+      }
+
+      const isCollapsed = Boolean(map[cardId]);
+      card.classList.toggle('is-collapsed', isCollapsed);
+      btn.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+      btn.textContent = isCollapsed ? '🔽 عرض التفاصيل' : '🔼 طيّ';
+
+      if (isCollapsed) {
+        summaryBar.innerHTML = buildCollapsedSummaryHtml(cardId);
+      }
+    });
+  };
+  App.renderCollapsedCards = renderCollapsedCards;
+
+  let _foldRefreshQueued = false;
+  App.scheduleCollapsedSummaryRefresh = () => {
+    if (_foldRefreshQueued) return;
+    _foldRefreshQueued = true;
+    const run = () => {
+      _foldRefreshQueued = false;
+      try {
+        renderCollapsedCards();
+      } catch (err) {
+        console.warn('Collapsed summary refresh error:', err);
+      }
+    };
+    if (typeof window.requestAnimationFrame === 'function') window.requestAnimationFrame(run);
+    else setTimeout(run, 0);
+  };
+
+  // =========================================================================
   // Module Registration & Lifecycle
   // =========================================================================
   App.registerRenderer = (fn) => {
@@ -1180,6 +1514,7 @@ window.AuraApp = (() => {
     applyAtmosphere();
     applyOverviewWidgets();
     renderBackupReminder();
+    renderCollapsedCards();
   };
   App.renderAll = renderAll;
 
@@ -1187,6 +1522,84 @@ window.AuraApp = (() => {
   // Core Event Bindings
   // =========================================================================
   const bindCoreEvents = () => {
+    // Smart Card Folding & Quick Actions from Live Collapsed Summaries
+    document.addEventListener('click', (e) => {
+      const foldBtn = e.target.closest('[data-fold-card]');
+      if (foldBtn) {
+        const cardId = foldBtn.dataset.foldCard;
+        const map = ensureCollapsedCardsState();
+        map[cardId] = !map[cardId];
+        saveState();
+        renderCollapsedCards();
+        return;
+      }
+
+      const quickBtn = e.target.closest('[data-fold-quick]');
+      if (!quickBtn) return;
+      const action = quickBtn.dataset.foldQuick;
+
+      if (action === 'routine-done') {
+        const phaseId = quickBtn.dataset.phaseId;
+        const taskId = quickBtn.dataset.taskId;
+        const ph = (App.state.dailyRoutine && App.state.dailyRoutine.phases || []).find((p) => p.id === phaseId);
+        const task = ph && (ph.tasks || []).find((t) => String(t.id) === String(taskId));
+        if (task) {
+          task.done = true;
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderAll();
+          showToast(`✓ تم إتمام "${task.text}" سريعاً ✨`);
+        }
+      } else if (action === 'cleaning-done') {
+        const groupKey = quickBtn.dataset.groupKey || '';
+        const taskId = quickBtn.dataset.taskId;
+        const h = App.state.home || {};
+        let arr = null;
+        if (groupKey === 'packing') arr = h.movingPacking;
+        else if (groupKey.startsWith('phase:')) {
+          const ph = (h.movingPhases || []).find((p) => p.id === groupKey.slice(6));
+          arr = ph ? ph.tasks : null;
+        } else if (groupKey.startsWith('reg:')) {
+          arr = h.regularSchedule ? h.regularSchedule[groupKey.slice(4)] : null;
+        }
+        const task = Array.isArray(arr) ? arr.find((t) => String(t.id) === String(taskId)) : null;
+        if (task) {
+          task.done = true;
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderAll();
+          showToast(`✨ تم إتمام مهمة التنظيف "${task.text}"!`);
+        }
+      } else if (action === 'art-warmup') {
+        if (!App.state.artStudio) App.state.artStudio = defaultState().artStudio;
+        App.state.artStudio.warmupsDone = (Number(App.state.artStudio.warmupsDone) || 0) + 1;
+        App.state.weeklyPoints = Math.min(100, (Number(App.state.weeklyPoints) || 0) + 5);
+        burstSparkles(e.clientX, e.clientY);
+        saveState();
+        renderAll();
+        showToast('🎨 رائع! تم تسجيل إحماء إبداعي جديد (+5%) ✨');
+      } else if (action === 'sourdough-feed') {
+        if (App.state.kitchen && App.state.kitchen.sourdough) {
+          App.state.kitchen.sourdough.lastFedAt = new Date().toISOString();
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderAll();
+          showToast('🌾 تم تسجيل تغذية خميرة الساوردو الآن!');
+        }
+      } else if (action === 'smarttask-done') {
+        const taskId = quickBtn.dataset.taskId;
+        const task = (App.state.smartTasks || []).find((t) => String(t.id) === String(taskId));
+        if (task) {
+          task.done = true;
+          task.lastDone = todayISO();
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderAll();
+          showToast(`✓ تم إتمام "${task.title}" سريعاً ✨`);
+        }
+      }
+    });
+
     // Dual Theme Switcher
     if ($('#themeToggleBtn')) {
       $('#themeToggleBtn').addEventListener('click', () => {

@@ -77,7 +77,11 @@ window.AuraSync = (() => {
       'artStudio',
       'profile',
       'supabaseConfig',
-      'overviewWidgets'
+      'overviewWidgets',
+      'careerPath',
+      'husbandCorner',
+      'pregnancyPrep',
+      'collapsedCards'
     ].forEach((k) => {
       if (base[k] && parsed[k] && typeof parsed[k] === 'object') {
         merged[k] = { ...base[k], ...parsed[k] };
@@ -375,6 +379,63 @@ window.AuraSync = (() => {
       if (!Array.isArray(merged.dailyRoutine.medicalReminders) || !merged.dailyRoutine.medicalReminders.length) {
         merged.dailyRoutine.medicalReminders = base.dailyRoutine.medicalReminders;
       }
+    }
+
+    // Ensure Career Path & Job Prep (`careerPath`) stays intact
+    if (base.careerPath) {
+      const parsedCp = (parsed.careerPath && typeof parsed.careerPath === 'object') ? parsed.careerPath : {};
+      merged.careerPath = { ...base.careerPath, ...parsedCp };
+      if (typeof merged.careerPath.targetRole !== 'string') merged.careerPath.targetRole = '';
+      if (!Array.isArray(merged.careerPath.skills)) merged.careerPath.skills = [];
+      if (typeof merged.careerPath.learningStepsCount !== 'number') merged.careerPath.learningStepsCount = 0;
+      if (typeof merged.careerPath.lastLearningDate !== 'string') merged.careerPath.lastLearningDate = '';
+    }
+
+    // Ensure Mom's Store Assistance Tasks (`momStoreTasks`) stays intact
+    if (!Array.isArray(merged.momStoreTasks)) {
+      merged.momStoreTasks = Array.isArray(base.momStoreTasks) ? base.momStoreTasks : [];
+    }
+
+    // Ensure Husband Corner (`husbandCorner`) stays intact
+    if (base.husbandCorner) {
+      const parsedHc = (parsed.husbandCorner && typeof parsed.husbandCorner === 'object') ? parsed.husbandCorner : {};
+      merged.husbandCorner = { ...base.husbandCorner, ...parsedHc };
+      const parsedPrefs = (parsedHc.preferences && typeof parsedHc.preferences === 'object') ? parsedHc.preferences : {};
+      merged.husbandCorner.preferences = {
+        ...base.husbandCorner.preferences,
+        ...parsedPrefs
+      };
+      ['drink', 'food', 'sizes', 'loves'].forEach((pk) => {
+        if (typeof merged.husbandCorner.preferences[pk] !== 'string') {
+          merged.husbandCorner.preferences[pk] = '';
+        }
+      });
+      if (!Array.isArray(merged.husbandCorner.weeklyTouches)) {
+        merged.husbandCorner.weeklyTouches = base.husbandCorner.weeklyTouches;
+      }
+      if (!Array.isArray(merged.husbandCorner.occasions)) {
+        merged.husbandCorner.occasions = [];
+      }
+    }
+
+    // Ensure Pregnancy Preparation (`pregnancyPrep`) stays intact
+    if (base.pregnancyPrep) {
+      const parsedPp = (parsed.pregnancyPrep && typeof parsed.pregnancyPrep === 'object') ? parsed.pregnancyPrep : {};
+      merged.pregnancyPrep = { ...base.pregnancyPrep, ...parsedPp };
+      if (!Array.isArray(merged.pregnancyPrep.checklist) || !merged.pregnancyPrep.checklist.length) {
+        merged.pregnancyPrep.checklist = base.pregnancyPrep.checklist;
+      }
+      if (typeof merged.pregnancyPrep.medicalNotes !== 'string') {
+        merged.pregnancyPrep.medicalNotes = '';
+      }
+      if (typeof merged.pregnancyPrep.notesUpdatedAt !== 'string') {
+        merged.pregnancyPrep.notesUpdatedAt = '';
+      }
+    }
+
+    // Ensure Smart Collapsible Cards State (`collapsedCards`) stays intact
+    if (!merged.collapsedCards || typeof merged.collapsedCards !== 'object' || Array.isArray(merged.collapsedCards)) {
+      merged.collapsedCards = { ...(base.collapsedCards || {}) };
     }
 
     return merged;

@@ -104,6 +104,59 @@
       .join('');
 
     renderSkincareProtocol();
+    renderPregnancyPrep();
+  };
+
+  // =========================================================================
+  // Pregnancy Preparation & Medical Follow-up Plan
+  // =========================================================================
+  const ensurePregnancyPrepState = () => {
+    const def = defaultState().pregnancyPrep;
+    if (!App.state.pregnancyPrep || typeof App.state.pregnancyPrep !== 'object') {
+      App.state.pregnancyPrep = def;
+    }
+    const pp = App.state.pregnancyPrep;
+    if (!Array.isArray(pp.checklist)) pp.checklist = def.checklist;
+    if (typeof pp.medicalNotes !== 'string') pp.medicalNotes = '';
+    if (typeof pp.notesUpdatedAt !== 'string') pp.notesUpdatedAt = '';
+    return pp;
+  };
+
+  const renderPregnancyPrep = () => {
+    if (!$('#pregnancyPrepCard')) return;
+    const pp = ensurePregnancyPrepState();
+    const done = pp.checklist.filter((x) => x.done).length;
+    if ($('#pregnancyPrepBadge')) {
+      $('#pregnancyPrepBadge').textContent = `${done} / ${pp.checklist.length} خطوات`;
+    }
+    if ($('#pregPrepChecklist')) {
+      $('#pregPrepChecklist').innerHTML = pp.checklist.length
+        ? pp.checklist
+            .map(
+              (item) => `
+          <div class="check-item ${item.done ? 'checked' : ''}">
+            <div class="check-left" data-toggle-preg-item="${item.id}" style="align-items:flex-start;">
+              <span class="custom-check" style="margin-top:2px;">${item.done ? '✓' : ''}</span>
+              <span style="line-height:1.45;">${escapeHtml(item.text)}</span>
+            </div>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-sm" data-edit-preg-item="${item.id}" title="تعديل">✏️</button>
+              <button type="button" class="btn btn-sm" data-del-preg-item="${item.id}" title="حذف">✕</button>
+            </div>
+          </div>`
+            )
+            .join('')
+        : '<p class="text-muted">أضيفي خطوات الاستعداد والفحوصات الطبية لمتابعتها بوضوح 🌸</p>';
+    }
+    const notesEl = $('#pregPrepNotesInput');
+    if (notesEl && document.activeElement !== notesEl) {
+      notesEl.value = pp.medicalNotes || '';
+    }
+    if ($('#pregPrepNotesSavedAt')) {
+      $('#pregPrepNotesSavedAt').textContent = pp.notesUpdatedAt
+        ? `آخر حفظ: ${pp.notesUpdatedAt} 🔒`
+        : 'تُحفظ تلقائياً مع بياناتكِ بأمان 🔒';
+    }
   };
 
   // =========================================================================
@@ -2321,6 +2374,86 @@
           if (App.renderOverview) App.renderOverview();
           renderWardrobe();
         }
+      }
+    });
+
+    // Pregnancy Preparation & Medical Follow-up Events
+    const addPregPrepItem = () => {
+      const pp = ensurePregnancyPrepState();
+      const text = ($('#pregPrepItemInput') && $('#pregPrepItemInput').value.trim()) || '';
+      if (!text) return showToast('اكتبي الفحص أو الخطوة الطبية أولاً 🌸');
+      pp.checklist.push({ id: `pp-${Date.now()}`, text, done: false });
+      $('#pregPrepItemInput').value = '';
+      saveState();
+      renderPregnancyPrep();
+      showToast('🌸 تمت إضافة الخطوة الطبية إلى خطة الاستعداد للحمل');
+    };
+    if ($('#addPregPrepItemBtn')) $('#addPregPrepItemBtn').addEventListener('click', addPregPrepItem);
+    if ($('#pregPrepItemInput')) {
+      $('#pregPrepItemInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addPregPrepItem();
+        }
+      });
+    }
+
+    const savePregNotes = (silent = false) => {
+      const pp = ensurePregnancyPrepState();
+      pp.medicalNotes = ($('#pregPrepNotesInput') && $('#pregPrepNotesInput').value) || '';
+      pp.notesUpdatedAt = todayISO();
+      saveState();
+      if ($('#pregPrepNotesSavedAt')) {
+        $('#pregPrepNotesSavedAt').textContent = `آخر حفظ: ${pp.notesUpdatedAt} 🔒`;
+      }
+      if (!silent) showToast('📝 تم حفظ الملاحظات الطبية وتوصيات الطبيبة');
+    };
+    if ($('#savePregPrepNotesBtn')) $('#savePregPrepNotesBtn').addEventListener('click', () => savePregNotes(false));
+    if ($('#pregPrepNotesInput')) $('#pregPrepNotesInput').addEventListener('blur', () => savePregNotes(true));
+
+    document.addEventListener('click', (e) => {
+      const togglePreg = e.target.closest('[data-toggle-preg-item]');
+      if (togglePreg) {
+        const pp = ensurePregnancyPrepState();
+        const item = pp.checklist.find((x) => String(x.id) === String(togglePreg.dataset.togglePregItem));
+        if (item) {
+          item.done = !item.done;
+          if (item.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderPregnancyPrep();
+        }
+        return;
+      }
+      const editPreg = e.target.closest('[data-edit-preg-item]');
+      if (editPreg) {
+        const pp = ensurePregnancyPrepState();
+        const item = pp.checklist.find((x) => String(x.id) === String(editPreg.dataset.editPregItem));
+        if (!item) return;
+        const updated = window.prompt('تعديل الخطوة الطبية:', item.text);
+        if (updated && updated.trim()) {
+          item.text = updated.trim();
+          saveState();
+          renderPregnancyPrep();
+          showToast('✏️ تم تعديل الخطوة الطبية');
+        }
+        return;
+      }
+      const delPreg = e.target.closest('[data-del-preg-item]');
+      if (delPreg) {
+        const pp = ensurePregnancyPrepState();
+        const idx = pp.checklist.findIndex((x) => String(x.id) === String(delPreg.dataset.delPregItem));
+        if (idx === -1) return;
+        const removed = pp.checklist[idx];
+        pp.checklist.splice(idx, 1);
+        saveState();
+        renderPregnancyPrep();
+        showToast(`🗑️ تم حذف "${removed.text}"`, {
+          onUndo: () => {
+            pp.checklist.splice(idx, 0, removed);
+            saveState();
+            renderPregnancyPrep();
+          }
+        });
       }
     });
   };

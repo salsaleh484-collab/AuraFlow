@@ -1,4 +1,4 @@
-const CACHE_NAME = 'auraflow-cache-v24';
+const CACHE_NAME = 'auraflow-cache-v27';
 const STATIC_ASSETS = [
   './',
   './index.html',

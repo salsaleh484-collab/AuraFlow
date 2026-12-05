@@ -266,7 +266,187 @@
     }
   };
 
+  // =========================================================================
+  // Flexible Daily Routine, Supplements, 2-Min Anti-Procrastination & Medical Reminders
+  // =========================================================================
+  let routineTimerInterval = null;
+  let routineTimerTaskId = null;
+  let routineTimerSeconds = 0;
+
+  const ensureDailyRoutineState = () => {
+    const defDr = defaultState().dailyRoutine;
+    if (!App.state.dailyRoutine || typeof App.state.dailyRoutine !== 'object') {
+      App.state.dailyRoutine = defDr;
+    }
+    const dr = App.state.dailyRoutine;
+    if (dr.mode !== 'normal' && dr.mode !== 'fasting') dr.mode = 'normal';
+    if (typeof dr.ironDay !== 'boolean') dr.ironDay = false;
+    if (!Array.isArray(dr.phases) || !dr.phases.length) dr.phases = defDr.phases;
+    if (!Array.isArray(dr.medicalReminders) || !dr.medicalReminders.length) {
+      dr.medicalReminders = defDr.medicalReminders;
+    }
+
+    const todayStr = todayISO();
+    if (dr.lastDate && dr.lastDate !== todayStr) {
+      dr.phases.forEach((ph) => {
+        (ph.tasks || []).forEach((t) => { t.done = false; });
+      });
+      dr.lastDate = todayStr;
+      saveState();
+    } else if (!dr.lastDate) {
+      dr.lastDate = todayStr;
+    }
+    return dr;
+  };
+
+  const startRoutineTwoMinTimer = (phaseId, taskId) => {
+    if (routineTimerInterval && routineTimerTaskId === taskId) {
+      clearInterval(routineTimerInterval);
+      routineTimerInterval = null;
+      routineTimerTaskId = null;
+      routineTimerSeconds = 0;
+      renderDailyRoutine();
+      showToast('⏸️ تم إيقاف مؤقت الدقيقتين');
+      return;
+    }
+
+    if (routineTimerInterval) clearInterval(routineTimerInterval);
+    routineTimerTaskId = taskId;
+    routineTimerSeconds = 2 * 60;
+
+    routineTimerInterval = setInterval(() => {
+      routineTimerSeconds--;
+      const pill = document.querySelector(`[data-rtimer-for="${taskId}"]`);
+      if (pill) pill.textContent = formatTimer(Math.max(0, routineTimerSeconds));
+
+      if (routineTimerSeconds <= 0) {
+        clearInterval(routineTimerInterval);
+        routineTimerInterval = null;
+        routineTimerTaskId = null;
+
+        const dr = ensureDailyRoutineState();
+        const ph = dr.phases.find((p) => p.id === phaseId);
+        const task = ph && (ph.tasks || []).find((t) => t.id === taskId);
+        if (task && !task.done) {
+          task.done = true;
+          App.state.weeklyPoints = Math.min(100, (App.state.weeklyPoints || 0) + 3);
+          saveState();
+        }
+        burstSparkles();
+        showToast('🐼✨ رائع! أنهيتِ نسخة الدقيقتين وتم احتساب المهمة!');
+        renderAll();
+      }
+    }, 1000);
+
+    renderDailyRoutine();
+    showToast('🐼 بدأ مؤقت 2 دقيقة فقط — البداية الصغيرة تكسر التأجيل! ✨');
+  };
+
+  const renderDailyRoutine = () => {
+    const grid = $('#dailyRoutinePhasesGrid');
+    if (!grid) return;
+    const dr = ensureDailyRoutineState();
+    const isFasting = dr.mode === 'fasting';
+
+    if ($('#routineModeNormalBtn')) $('#routineModeNormalBtn').classList.toggle('active', !isFasting);
+    if ($('#routineModeFastingBtn')) $('#routineModeFastingBtn').classList.toggle('active', isFasting);
+    if ($('#routineFastingBanner')) $('#routineFastingBanner').classList.toggle('hidden', !isFasting);
+
+    const ironBtn = $('#routineIronDayToggle');
+    if (ironBtn) {
+      ironBtn.textContent = dr.ironDay ? '🩸 يوم حديد: نعم' : '🩸 يوم حديد: لا';
+      ironBtn.classList.toggle('active-state', dr.ironDay);
+      ironBtn.classList.toggle('btn-peach', dr.ironDay);
+    }
+
+    let total = 0;
+    let done = 0;
+
+    grid.innerHTML = dr.phases
+      .map((ph) => {
+        const tasks = Array.isArray(ph.tasks) ? ph.tasks : [];
+        const phDone = tasks.filter((t) => t.done).length;
+        total += tasks.length;
+        done += phDone;
+        const heading = isFasting && ph.fastingTitle ? ph.fastingTitle : ph.title;
+        return `
+          <div class="routine-phase-box">
+            <div class="flex-between">
+              <strong style="font-size:0.95rem;">${escapeHtml(heading)}</strong>
+              <span class="badge ${phDone === tasks.length && tasks.length > 0 ? 'badge-mint' : 'badge-sky'}">${phDone}/${tasks.length}</span>
+            </div>
+            <div class="check-list">
+              ${tasks
+                .map((t) => {
+                  const isRunning = routineTimerInterval && routineTimerTaskId === t.id;
+                  const ironHighlight = Boolean(t.isIronRule && dr.ironDay);
+                  return `
+                    <div class="routine-task-row ${t.done ? 'checked' : ''} ${ironHighlight ? 'iron-highlight' : ''}">
+                      <div class="routine-task-content" data-toggle-rtask="${ph.id}|${t.id}">
+                        <span class="custom-check" style="margin-top:2px;">${t.done ? '✓' : ''}</span>
+                        <div>
+                          <div class="routine-task-title">${escapeHtml(t.text)}</div>
+                          ${
+                            ironHighlight
+                              ? '<div class="mt-4"><span class="badge badge-peach">🩸 اليوم يوم حديد: حبة الحديد على الريق وتأجيل قهوة مايكرو والفطور ساعتين</span></div>'
+                              : ''
+                          }
+                          ${
+                            isFasting && t.fastingHint
+                              ? `<div class="routine-fasting-hint">🌙 ${escapeHtml(t.fastingHint)}</div>`
+                              : ''
+                          }
+                        </div>
+                      </div>
+                      <div class="routine-lazy-wrap">
+                        ${
+                          isRunning
+                            ? `<span class="timer-pill" data-rtimer-for="${t.id}">${formatTimer(Math.max(0, routineTimerSeconds))}</span>`
+                            : ''
+                        }
+                        <button type="button" class="btn btn-sm btn-mint btn-lazy-2m" data-lazy-rtask="${ph.id}|${t.id}" title="ابدئي نسخة دقيقتين فقط لتفادي التأجيل">
+                          ${isRunning ? '⏹️ إيقاف' : '🐼 نسخة 2 دقيقة'}
+                        </button>
+                      </div>
+                    </div>`;
+                })
+                .join('')}
+            </div>
+          </div>`;
+      })
+      .join('');
+
+    if ($('#routineProgressBadge')) {
+      $('#routineProgressBadge').textContent = `${done} / ${total} منجز`;
+    }
+
+    const medList = $('#medicalRemindersList');
+    if (medList) {
+      const meds = dr.medicalReminders || [];
+      const pendingMeds = meds.filter((m) => !m.done).length;
+      if ($('#medicalRemindersCountBadge')) {
+        $('#medicalRemindersCountBadge').textContent = pendingMeds > 0 ? `${pendingMeds} قيد المتابعة` : '✓ تم إنجاز الكل';
+      }
+      medList.innerHTML = meds
+        .map(
+          (m) => `
+          <div class="check-item medical-reminder-item ${m.done ? 'checked' : ''}">
+            <div class="check-left" data-toggle-med="${m.id}" style="align-items:flex-start;">
+              <span class="custom-check" style="margin-top:2px;">${m.done ? '✓' : ''}</span>
+              <div>
+                <div class="check-text" style="font-weight:700;">${escapeHtml(m.icon || '🩺')} ${escapeHtml(m.text)}</div>
+                ${m.note ? `<div class="text-muted" style="font-size:0.78rem; margin-top:2px;">${escapeHtml(m.note)}</div>` : ''}
+              </div>
+            </div>
+            <span class="badge ${m.done ? 'badge-mint' : 'badge-gold'}">${m.done ? 'تم ✓' : 'ثابت 📌'}</span>
+          </div>`
+        )
+        .join('');
+    }
+  };
+
   const renderPlanner = () => {
+    renderDailyRoutine();
     const grid = $('#coreGoalsGrid');
     grid.innerHTML = App.state.coreGoals
       .map((g) => {
@@ -593,7 +773,13 @@
 
   const ensureSpiritualState = () => {
     if (!App.state.spiritual || typeof App.state.spiritual !== 'object') {
-      App.state.spiritual = { jafariOffset: 0, tasbihDate: '', tasbihCount: 0, readerFontRem: 1.18 };
+      App.state.spiritual = { jafariOffset: -1, jafariDefaultMigrated: true, tasbihDate: '', tasbihCount: 0, readerFontRem: 1.18 };
+    }
+    if (!App.state.spiritual.jafariDefaultMigrated) {
+      if (App.state.spiritual.jafariOffset === 0 || App.state.spiritual.jafariOffset === undefined || App.state.spiritual.jafariOffset === null) {
+        App.state.spiritual.jafariOffset = -1;
+      }
+      App.state.spiritual.jafariDefaultMigrated = true;
     }
     const today = todayISO();
     if (App.state.spiritual.tasbihDate !== today) {
@@ -622,7 +808,8 @@
     ensureSpiritualState();
 
     const now = new Date();
-    const offset = parseInt(App.state.spiritual.jafariOffset, 10) || 0;
+    const rawOffset = parseInt(App.state.spiritual.jafariOffset, 10);
+    const offset = Number.isNaN(rawOffset) ? -1 : rawOffset;
     const bundle = window.AuraSpiritual.getDailyBundle(now, offset);
     currentSpiritualBundle = bundle;
 
@@ -668,17 +855,54 @@
       }
     }
 
-    // Update Overview Smart Compact Spiritual Strip (Occasion)
-    const ovOccEl = $('#overviewOccasionText');
-    if (ovOccEl) {
-      if (occ.type && occ.type !== 'normal' && occ.title) {
-        const icon = occ.type === 'mourning' ? '🏴' : occ.type === 'joy' ? '🎊' : '🌿';
-        ovOccEl.textContent = `${icon} ${occ.title}`;
-        ovOccEl.classList.remove('hidden');
-      } else {
-        ovOccEl.textContent = `🌙 ${bundle.jafari.formatted}`;
-        ovOccEl.classList.remove('hidden');
+    // Update Daily Religious Occasion Card directly under the Calendar
+    const headerOccCard = $('#headerOccasionCard');
+    if (headerOccCard) {
+      const hIconEl = $('#headerOccasionIcon');
+      const hTitleEl = $('#headerOccasionTitle');
+      const hToneEl = $('#headerOccasionToneBadge');
+      const hMsgEl = $('#headerOccasionMsg');
+
+      const deedsArr = Array.isArray(occ.deeds) ? occ.deeds : [];
+      const hasFastingDeed = Boolean(occ.isWhiteDay) || deedsArr.some((d) => String(d).includes('صيام'));
+
+      let toneKey = 'normal';
+      let toneLabel = '🕌 يوم عادي';
+      let iconText = '🕌';
+      let titleText = 'لا توجد مناسبة دينية خاصة اليوم';
+      let msgText = '';
+
+      if (occ.type === 'joy') {
+        toneKey = 'joy';
+        toneLabel = hasFastingDeed ? '🎊 فرح • 🌿 مستحب الصيام' : '🎊 فرح';
+        iconText = '🎊';
+        titleText = occ.title || 'مناسبة سعيدة';
+        msgText = occ.message || '';
+      } else if (occ.type === 'mourning') {
+        toneKey = 'mourning';
+        toneLabel = occ.isWhiteDay ? '🏴 عزاء • 🌿 مستحب الصيام' : '🏴 عزاء';
+        iconText = '🏴';
+        titleText = occ.title || 'ذكرى عزاء ومواساة';
+        msgText = occ.message || '';
+      } else if (hasFastingDeed) {
+        toneKey = 'fasting';
+        toneLabel = '🌿 مستحب الصيام';
+        iconText = '🌕';
+        titleText = occ.title || `الأيام البيض (${bundle.jafari.day} ${bundle.jafari.monthName})`;
+        msgText = occ.message || 'يُستحب صيام هذا اليوم والإكثار من الذكر والصدقة 🌿';
+      } else if (occ.type === 'special' && occ.title) {
+        toneKey = 'special';
+        toneLabel = '🌿 يوم مبارك';
+        iconText = '🌿';
+        titleText = occ.title;
+        msgText = occ.message || '';
       }
+
+      headerOccCard.setAttribute('data-occasion-tone', toneKey);
+      if (hIconEl) hIconEl.textContent = iconText;
+      if (hTitleEl) hTitleEl.textContent = titleText;
+      if (hToneEl) hToneEl.textContent = toneLabel;
+      if (hMsgEl) hMsgEl.textContent = msgText;
     }
 
     if (App.applyAtmosphere) App.applyAtmosphere();
@@ -1256,8 +1480,11 @@
     // Ja'fari Hijri Manual Sighting Adjustment (-1 / +1 day)
     const adjustJafari = (delta) => {
       ensureSpiritualState();
-      const next = Math.max(-3, Math.min(3, (parseInt(App.state.spiritual.jafariOffset, 10) || 0) + delta));
+      const rawCurrent = parseInt(App.state.spiritual.jafariOffset, 10);
+      const current = Number.isNaN(rawCurrent) ? -1 : rawCurrent;
+      const next = Math.max(-3, Math.min(3, current + delta));
       App.state.spiritual.jafariOffset = next;
+      App.state.spiritual.jafariDefaultMigrated = true;
       saveState();
       renderSpiritualAndDates();
       showToast(`🌙 تم ضبط التاريخ الهجري الشرعي (${next > 0 ? '+' : ''}${next} يوم)`);
@@ -1643,6 +1870,98 @@
         }
       });
     }
+
+    // ---- Flexible Daily Routine, Supplements & Medical Reminders Events ----
+    if ($('#routineIronDayToggle')) {
+      $('#routineIronDayToggle').addEventListener('click', () => {
+        const dr = ensureDailyRoutineState();
+        dr.ironDay = !dr.ironDay;
+        saveState();
+        renderDailyRoutine();
+        showToast(
+          dr.ironDay
+            ? '🩸 تم تفعيل يوم الحديد: حبة الحديد على الريق وتأجيل قهوة مايكرو والفطور ساعتين'
+            : '☕ يوم عادي: قهوة مايكرو ثم الفطور بعد 30 دقيقة'
+        );
+      });
+    }
+
+    if ($('#resetDailyRoutineBtn')) {
+      $('#resetDailyRoutineBtn').addEventListener('click', () => {
+        const dr = ensureDailyRoutineState();
+        dr.phases.forEach((ph) => {
+          (ph.tasks || []).forEach((t) => { t.done = false; });
+        });
+        dr.lastDate = todayISO();
+        if (routineTimerInterval) {
+          clearInterval(routineTimerInterval);
+          routineTimerInterval = null;
+          routineTimerTaskId = null;
+        }
+        saveState();
+        renderDailyRoutine();
+        showToast('↺ تم تصفير مهام الروتين لبداية يوم جديد بهدوء ✨');
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const rModeBtn = e.target.closest('[data-routine-mode]');
+      if (rModeBtn) {
+        const dr = ensureDailyRoutineState();
+        const nextMode = rModeBtn.dataset.routineMode;
+        if (nextMode === 'normal' || nextMode === 'fasting') {
+          dr.mode = nextMode;
+          saveState();
+          renderDailyRoutine();
+          showToast(
+            nextMode === 'fasting'
+              ? '🌙 تم التبديل إلى روتين أيام الصيام وتكييف أوقات المكملات'
+              : '☀️ تم التبديل إلى روتين الأيام العادية'
+          );
+        }
+        return;
+      }
+
+      const toggleRTask = e.target.closest('[data-toggle-rtask]');
+      if (toggleRTask) {
+        const [phaseId, taskId] = toggleRTask.dataset.toggleRtask.split('|');
+        const dr = ensureDailyRoutineState();
+        const ph = dr.phases.find((p) => p.id === phaseId);
+        const task = ph && (ph.tasks || []).find((t) => t.id === taskId);
+        if (task) {
+          task.done = !task.done;
+          if (task.done) {
+            App.state.weeklyPoints = Math.min(100, (App.state.weeklyPoints || 0) + 2);
+            burstSparkles(e.clientX, e.clientY);
+          } else {
+            App.state.weeklyPoints = Math.max(0, (App.state.weeklyPoints || 0) - 2);
+          }
+          saveState();
+          renderOverview();
+          renderDailyRoutine();
+        }
+        return;
+      }
+
+      const lazyBtn = e.target.closest('[data-lazy-rtask]');
+      if (lazyBtn) {
+        const [phaseId, taskId] = lazyBtn.dataset.lazyRtask.split('|');
+        startRoutineTwoMinTimer(phaseId, taskId);
+        return;
+      }
+
+      const medBtn = e.target.closest('[data-toggle-med]');
+      if (medBtn) {
+        const dr = ensureDailyRoutineState();
+        const med = (dr.medicalReminders || []).find((m) => m.id === medBtn.dataset.toggleMed);
+        if (med) {
+          med.done = !med.done;
+          if (med.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderDailyRoutine();
+        }
+      }
+    });
 
     // Delegated Clicks for Planner, Career, Ideas, Smart Tasks & Spiritual
     document.addEventListener('click', (e) => {

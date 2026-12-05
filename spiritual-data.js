@@ -155,8 +155,9 @@ window.AuraSpiritual = (() => {
     };
   };
 
-  const getJafariDateInfo = (date = new Date(), offsetDays = 0) => {
-    const safeOffset = Math.max(-3, Math.min(3, parseInt(offsetDays, 10) || 0));
+  const getJafariDateInfo = (date = new Date(), offsetDays = -1) => {
+    const parsedOffset = parseInt(offsetDays, 10);
+    const safeOffset = Math.max(-3, Math.min(3, Number.isNaN(parsedOffset) ? -1 : parsedOffset));
     const shifted = new Date(date.getTime() + safeOffset * 86400000);
     const parts = extractHijriParts(shifted);
     return {
@@ -719,7 +720,7 @@ window.AuraSpiritual = (() => {
     return list;
   };
 
-  const getDailyBundle = (date = new Date(), jafariOffset = 0) => {
+  const getDailyBundle = (date = new Date(), jafariOffset = -1) => {
     const gregorian = getGregorianDateInfo(date);
     const ummAlQura = getUmmAlQuraDateInfo(date);
     const jafari = getJafariDateInfo(date, jafariOffset);
@@ -737,6 +738,63 @@ window.AuraSpiritual = (() => {
     };
   };
 
+  // =========================================================================
+  // Ja'fari Fiqh Dietary & Daily Guidelines (Auto-integrated with Food & Gemini)
+  // =========================================================================
+  const JAFARI_FIQH_GEMINI_RULE =
+    'الالتزام التام بأحكام الفقه الجعفري في الطعام: يُسمح من البحريات بالأسماك ذات الفلس والروبيان فقط، ويُمنع الحبار والسلطعون والمحار والطحال والكلى والجيلاتين غير النباتي والفانيليا الكحولية';
+
+  const JAFARI_HARAM_RULES = [
+    {
+      reason: 'مأكولات بحرية غير ذات فلس (محرمة فقهياً)',
+      patterns: [
+        'حبار', 'كاليماري', 'كالماري', 'أخطبوط', 'اخطبوط', 'سلطعون', 'قبقب',
+        'كراب', 'استاكوزا', 'إستاكوزا', 'لوبستر', 'محار', 'أويستر', 'اويستر',
+        'بلح البحر', 'صدف', 'سمك الجري', 'ثعبان البحر', 'انقليس', 'قرش',
+        'squid', 'calamari', 'octopus', 'crab', 'lobster', 'oyster', 'clam', 'mussel', 'catfish', 'eel'
+      ],
+      exactTokens: ['جري', 'الجري']
+    },
+    {
+      reason: 'أجزاء محرمة من الذبيحة (وفق الفقه الجعفري)',
+      patterns: ['طحال', 'كلاوي', 'مثانة', 'مثانه', 'نخاع', 'غدد', 'spleen', 'kidney', 'kidneys'],
+      exactTokens: ['دم', 'الدم', 'كلى', 'الكلى', 'كلية', 'الكلية']
+    },
+    {
+      reason: 'لحوم غير مذكاة شرعاً أو لحم الأرنب',
+      patterns: ['أرنب', 'ارنب', 'أرانب', 'ارانب', 'خنزير', 'بيكون', 'غير مذك', 'غير حلال', 'rabbit', 'pork', 'bacon'],
+      exactTokens: ['هام']
+    },
+    {
+      reason: 'مواد كحولية أو جيلاتين حيواني غير مذكى',
+      patterns: [
+        'كحول', 'فانيليا سائلة', 'فانيليا كحولية', 'مستخلص فانيليا', 'خلاصة فانيليا',
+        'جيلاتين حيواني', 'جيلاتين غير نباتي', 'جيلاتين غير مذك', 'نبيذ', 'خمر',
+        'alcohol', 'wine', 'vanilla extract'
+      ],
+      exactTokens: []
+    }
+  ];
+
+  const isFiqhHaramFood = (foodName) => {
+    const raw = String(foodName || '').trim().toLowerCase();
+    if (!raw) return { isHaram: false, reason: '' };
+    const tokens = raw
+      .replace(/[^\u0600-\u06FFa-z0-9\s]/g, ' ')
+      .split(/\s+/)
+      .filter(Boolean);
+
+    for (const rule of JAFARI_HARAM_RULES) {
+      if (rule.patterns.some((p) => raw.includes(p))) {
+        return { isHaram: true, reason: rule.reason };
+      }
+      if (rule.exactTokens.some((tok) => tokens.includes(tok))) {
+        return { isHaram: true, reason: rule.reason };
+      }
+    }
+    return { isHaram: false, reason: '' };
+  };
+
   return {
     ARABIC_WEEKDAYS,
     HIJRI_MONTHS,
@@ -744,6 +802,8 @@ window.AuraSpiritual = (() => {
     getUmmAlQuraDateInfo,
     getJafariDateInfo,
     getDailyBundle,
-    EXTRA_TEXTS
+    EXTRA_TEXTS,
+    JAFARI_FIQH_GEMINI_RULE,
+    isFiqhHaramFood
   };
 })();

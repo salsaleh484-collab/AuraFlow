@@ -64,6 +64,8 @@ window.AuraSync = (() => {
     const merged = { ...base, ...parsed };
 
     [
+      'home',
+      'dailyRoutine',
       'finance',
       'kitchen',
       'health',
@@ -87,6 +89,28 @@ window.AuraSync = (() => {
     }
     if (!Array.isArray(merged.husbandDays)) {
       merged.husbandDays = base.husbandDays || [5, 6];
+    }
+
+    // One-time migration: set default Ja'fari Hijri offset to -1 day from Umm al-Qura & preserve Fiqh settings
+    if (merged.spiritual && typeof merged.spiritual === 'object') {
+      if (!parsed.spiritual || !parsed.spiritual.jafariDefaultMigrated) {
+        if (merged.spiritual.jafariOffset === 0 || merged.spiritual.jafariOffset === undefined || merged.spiritual.jafariOffset === null) {
+          merged.spiritual.jafariOffset = -1;
+        }
+        merged.spiritual.jafariDefaultMigrated = true;
+      }
+      if (typeof merged.spiritual.fiqhFilterEnabled !== 'boolean') {
+        merged.spiritual.fiqhFilterEnabled = true;
+      }
+      if (typeof merged.spiritual.fiqhGeminiRuleEnabled !== 'boolean') {
+        merged.spiritual.fiqhGeminiRuleEnabled = true;
+      }
+      if (!merged.spiritual.prayersDoneByDay || typeof merged.spiritual.prayersDoneByDay !== 'object') {
+        merged.spiritual.prayersDoneByDay = {};
+      }
+    }
+    if (typeof merged.lastBackupDate !== 'string') {
+      merged.lastBackupDate = '';
     }
 
     // Migrate legacy waterCups -> waterMl if importing an older backup
@@ -296,6 +320,60 @@ window.AuraSync = (() => {
         selfGoal.title = baseSelfGoal.title;
         selfGoal.normalDesc = baseSelfGoal.normalDesc;
         selfGoal.lazyDesc = baseSelfGoal.lazyDesc;
+      }
+    }
+
+    // Ensure Dual-Apartment Cleaning & Moving Organization System (`home`) stays intact
+    if (base.home) {
+      const parsedHome = (parsed.home && typeof parsed.home === 'object') ? parsed.home : {};
+      merged.home = { ...base.home, ...parsedHome };
+      if (merged.home.cleaningMode !== 'moving' && merged.home.cleaningMode !== 'regular') {
+        merged.home.cleaningMode = base.home.cleaningMode || 'moving';
+      }
+      if (!Array.isArray(merged.home.movingPhases) || !merged.home.movingPhases.length) {
+        merged.home.movingPhases = base.home.movingPhases;
+      } else {
+        merged.home.movingPhases = merged.home.movingPhases.map((ph, idx) => ({
+          ...(base.home.movingPhases[idx] || {}),
+          ...ph,
+          tasks: Array.isArray(ph.tasks) ? ph.tasks : ((base.home.movingPhases[idx] && base.home.movingPhases[idx].tasks) || [])
+        }));
+      }
+      if (!Array.isArray(merged.home.movingPacking) || !merged.home.movingPacking.length) {
+        merged.home.movingPacking = base.home.movingPacking;
+      }
+      const parsedReg = (parsedHome.regularSchedule && typeof parsedHome.regularSchedule === 'object') ? parsedHome.regularSchedule : {};
+      merged.home.regularSchedule = {
+        daily: Array.isArray(parsedReg.daily) && parsedReg.daily.length ? parsedReg.daily : base.home.regularSchedule.daily,
+        weekly: Array.isArray(parsedReg.weekly) && parsedReg.weekly.length ? parsedReg.weekly : base.home.regularSchedule.weekly,
+        periodic: Array.isArray(parsedReg.periodic) && parsedReg.periodic.length ? parsedReg.periodic : base.home.regularSchedule.periodic
+      };
+    }
+
+    // Ensure Flexible Daily Routine, Supplements & Medical Reminders (`dailyRoutine`) stay intact
+    if (base.dailyRoutine) {
+      const parsedDr = (parsed.dailyRoutine && typeof parsed.dailyRoutine === 'object') ? parsed.dailyRoutine : {};
+      merged.dailyRoutine = { ...base.dailyRoutine, ...parsedDr };
+      if (merged.dailyRoutine.mode !== 'normal' && merged.dailyRoutine.mode !== 'fasting') {
+        merged.dailyRoutine.mode = base.dailyRoutine.mode || 'normal';
+      }
+      if (typeof merged.dailyRoutine.ironDay !== 'boolean') {
+        merged.dailyRoutine.ironDay = Boolean(base.dailyRoutine.ironDay);
+      }
+      if (typeof merged.dailyRoutine.lastDate !== 'string') {
+        merged.dailyRoutine.lastDate = base.dailyRoutine.lastDate || '';
+      }
+      if (!Array.isArray(merged.dailyRoutine.phases) || !merged.dailyRoutine.phases.length) {
+        merged.dailyRoutine.phases = base.dailyRoutine.phases;
+      } else {
+        merged.dailyRoutine.phases = merged.dailyRoutine.phases.map((ph, idx) => ({
+          ...(base.dailyRoutine.phases[idx] || {}),
+          ...ph,
+          tasks: Array.isArray(ph.tasks) ? ph.tasks : ((base.dailyRoutine.phases[idx] && base.dailyRoutine.phases[idx].tasks) || [])
+        }));
+      }
+      if (!Array.isArray(merged.dailyRoutine.medicalReminders) || !merged.dailyRoutine.medicalReminders.length) {
+        merged.dailyRoutine.medicalReminders = base.dailyRoutine.medicalReminders;
       }
     }
 

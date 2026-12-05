@@ -133,45 +133,60 @@
               ⬆️ استيراد JSON
               <input type="file" id="importJsonInput" accept="application/json" style="display:none" />
             </label>
-            <button type="button" class="btn btn-sm" id="openSyncModalBtn" title="الإعدادات والمزامنة السحابية وتصفير البيانات">
+            <button type="button" class="btn btn-sm settings-btn-wrap" id="openSyncModalBtn" title="الإعدادات والمزامنة السحابية وتصفير البيانات">
               <span class="sync-dot" id="syncStatusDot"></span>
               <span>⚙️ الإعدادات والمزامنة</span>
+              <span class="backup-alert-dot hidden" id="backupAlertDot" title="مرّت 7 أيام على آخر نسخة احتياطية — يُنصح بحفظ نسخة JSON"></span>
             </button>
           </div>
           <button type="button" class="btn btn-sm btn-mint hidden" id="installPwaBtn">📲 تثبيت التطبيق</button>
         </div>
       </div>
 
-      <!-- Triple Date System: Gregorian + Umm al-Qura + Ja'fari -->
-      <div class="triple-date-strip" id="tripleDateStrip" aria-label="نظام التواريخ الثلاثي">
-        <div class="date-pill date-pill-greg">
+      <!-- Unified Date Strip: Gregorian + Umm al-Qura + Ja'fari -->
+      <div class="triple-date-strip" id="tripleDateStrip" aria-label="شريط التاريخ الموحد">
+        <div class="date-pill date-pill-greg" title="الميلادي (للحسابات وInBody)">
           <div class="date-pill-head">
             <span class="date-pill-icon">📅</span>
-            <span class="date-pill-label">الميلادي (للحسابات وInBody)</span>
+            <span class="date-pill-label">الميلادي</span>
           </div>
           <strong class="date-pill-val" id="headerGregDate">--</strong>
         </div>
 
-        <div class="date-pill date-pill-umalqura">
+        <div class="date-pill date-pill-umalqura" title="هجري أم القرى (المواعيد، المستشفى، وSTEP)">
           <div class="date-pill-head">
             <span class="date-pill-icon">🇸🇦</span>
-            <span class="date-pill-label">هجري أم القرى (المواعيد، المستشفى، وSTEP)</span>
+            <span class="date-pill-label">هجري أم القرى</span>
           </div>
           <strong class="date-pill-val" id="headerUmmAlQuraDate">--</strong>
         </div>
 
-        <div class="date-pill date-pill-jafari">
+        <div class="date-pill date-pill-jafari" title="هجري شرعي جعفري (المناسبات والأيام البيض)">
           <div class="date-pill-head">
             <span class="date-pill-icon">🌙</span>
-            <span class="date-pill-label">هجري شرعي جعفري (المناسبات والأيام البيض)</span>
+            <span class="date-pill-label">هجري شرعي جعفري</span>
           </div>
           <div class="date-pill-jafari-row">
             <strong class="date-pill-val" id="headerJafariDate">--</strong>
             <div class="jafari-adjust-group" role="group" aria-label="تعديل بداية الشهر الهجري الشرعي">
               <button type="button" class="btn-mini-adj" id="jafariMinusBtn" title="تأخير يوم واحد (-1 يوم)">−1 يوم</button>
-              <span class="jafari-offset-badge" id="jafariOffsetBadge" title="مقدار التعديل اليدوي">0</span>
+              <span class="jafari-offset-badge" id="jafariOffsetBadge" title="إزاحة التاريخ الهجري الشرعي عن أم القرى">-1</span>
               <button type="button" class="btn-mini-adj" id="jafariPlusBtn" title="تقديم يوم واحد (+1 يوم)">+1 يوم</button>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Religious Occasion Card (Directly under the Calendar) -->
+      <div class="header-occasion-card" id="headerOccasionCard" data-occasion-tone="normal" aria-live="polite">
+        <div class="header-occasion-main">
+          <span class="header-occasion-icon" id="headerOccasionIcon">🕌</span>
+          <div class="header-occasion-text">
+            <div class="header-occasion-title-row">
+              <strong class="header-occasion-title" id="headerOccasionTitle">لا توجد مناسبة دينية خاصة اليوم</strong>
+              <span class="header-occasion-tone-badge" id="headerOccasionToneBadge">🕌 يوم عادي</span>
+            </div>
+            <p class="header-occasion-msg" id="headerOccasionMsg">يوم هادئ ومبارك — يمكنكِ متابعة دعاء وذكر اليوم من قسم الروحانيات</p>
           </div>
         </div>
       </div>
@@ -243,21 +258,6 @@
 
     <!-- ==================== TAB 0: BENTO OVERVIEW ==================== -->
     <section class="section-view active" id="tab-overview">
-      <!-- Gentle Weekly Backup Reminder Banner -->
-      <div class="glass-card weekly-backup-banner hidden mb-12" id="weeklyBackupBanner">
-        <div class="flex-gap">
-          <span style="font-size:1.35rem;">💾</span>
-          <div>
-            <strong>تذكير لطيف بالنسخ الاحتياطي الأسبوعي</strong>
-            <div class="text-muted" id="weeklyBackupReasonText" style="font-size:0.84rem;">احفظي نسخة احتياطية JSON لبياناتكِ بأمان في ثانية ✨</div>
-          </div>
-        </div>
-        <div class="flex-gap">
-          <button type="button" class="btn btn-sm btn-gold" id="quickBackupNowBtn">⬇️ حفظ نسخة الآن</button>
-          <button type="button" class="btn btn-sm" id="dismissBackupBannerBtn" title="تذكير لاحقاً">لاحقاً</button>
-        </div>
-      </div>
-
       <!-- Golden Birthday Greeting Card (Auto-shown on birthday if not mourning) -->
       <article class="glass-card featured birthday-greeting-card hidden mb-12" id="overviewBirthdayCard">
         <div class="flex-between" style="flex-wrap:wrap; gap:10px;">
@@ -279,12 +279,11 @@
       </div>
 
       <div class="bento-grid" id="overviewActiveGrid">
-        <!-- Smart Compact Spiritual Strip (Next Prayer + Religious Occasion) -->
+        <!-- Smart Compact Spiritual Strip (Next Prayer) -->
         <article class="glass-card span-12 overview-spiritual-strip" id="overviewSpiritualStrip" data-overview-widget="spiritualStrip">
           <div class="flex-between" style="flex-wrap:wrap; gap:10px;">
             <div class="flex-gap" style="flex-wrap:wrap;">
               <strong id="overviewNextPrayerText">🕌 جاري حساب الصلاة القادمة...</strong>
-              <span class="badge badge-gold" id="overviewOccasionText">🌙 التقويم الجعفري</span>
             </div>
             <button type="button" class="btn btn-sm btn-mint" data-goto="spiritual">🕌 الروحانيات والصلاة ←</button>
           </div>
@@ -702,12 +701,121 @@
             </div>
           </div>
         </article>
+
+        <!-- Ja'fari Fiqh Guidelines Card: ضوابط الحلال والمكروهات (وفق الفقه الجعفري) -->
+        <article class="glass-card featured span-12 fiqh-card" id="jafariFiqhCard">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="spiritual-emblem">⚖️</div>
+              <div>
+                <h2 class="card-title">⚖️ ضوابط الحلال والمكروهات (وفق الفقه الجعفري)</h2>
+                <p class="card-sub">مرجع واضح للمحرمات والمكروهات في المأكل والمشرب والحياة اليومية — مربوط تلقائياً بقوائم الأكل و Gemini</p>
+              </div>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-mint" id="fiqhAutoFilterBadge">✅ مفعّل تلقائياً في الأكل و Gemini</span>
+            </div>
+          </div>
+
+          <div class="fiqh-grid">
+            <!-- 🚫 المحرمات في المأكل والمشرب -->
+            <div class="glass-card-inner fiqh-section fiqh-haram">
+              <div class="fiqh-section-head">
+                <span class="fiqh-section-icon">🚫</span>
+                <h3 class="fiqh-section-title">المحرمات في المأكل والمشرب</h3>
+              </div>
+              <ul class="fiqh-list">
+                <li>
+                  <strong>المأكولات البحرية غير ذات الفلس:</strong>
+                  يُسمح فقط بالروبيان والأسماك ذات الفلس (مثل: السلمون، التونة، الكنعد، الهامور)، ويُحرم <strong>الحبار/الكاليماري، الأخطبوط، السلطعون/القبقب، المحار، وسمك الجري</strong>.
+                </li>
+                <li>
+                  <strong>أجزاء الذبيحة المحرمة:</strong>
+                  الدم، الطحال، الكلى، المثانة، النخاع، والغدد.
+                </li>
+                <li>
+                  <strong>اللحوم غير المذكاة شرعاً ولحم الأرنب:</strong>
+                  تُحرم اللحوم غير المذكاة وفق الضوابط الشرعية، وكذلك لحم الأرنب.
+                </li>
+                <li>
+                  <strong>المشروبات الكحولية ومستخلصات الفانيليا والجيلاتين:</strong>
+                  المشروبات الكحولية، مستخلصات الفانيليا السائلة المحتوية على كحول، والجيلاتين الحيواني غير المذكى.
+                </li>
+              </ul>
+            </div>
+
+            <!-- ⚠️ المكروهات في الأكل والحياة اليومية -->
+            <div class="glass-card-inner fiqh-section fiqh-makruh">
+              <div class="fiqh-section-head">
+                <span class="fiqh-section-icon">⚠️</span>
+                <h3 class="fiqh-section-title">المكروهات في الأكل والحياة اليومية</h3>
+              </div>
+              <ul class="fiqh-list">
+                <li>
+                  <strong>في الأكل:</strong>
+                  الأكل على الشبع، النفخ في الطعام أو الشراب الساخن، أكل الطعام شديد السخونة، والجمع بين البيض والسمك أو اللبن والسمك.
+                </li>
+                <li>
+                  <strong>في الحياة اليومية (أيام القمر في العقرب وأيام النحس):</strong>
+                  يُكره السفر أو إقامة المناسبات السعيدة في أيام القمر في العقرب أو أيام النحس — <em>مع التذكير اللطيف بدفع الصدقة لدفع النحس والبركة 🌿</em>.
+                </li>
+                <li>
+                  <strong>قص الأظافر:</strong>
+                  يُكره قص الأظافر ليلاً أو في غير الأيام المستحبة (يُستحب قصها يومي <strong>الخميس والجمعة</strong>).
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
     <!-- ==================== TAB 1: DAILY & WEEKLY PLANNER ==================== -->
     <section class="section-view" id="tab-planner">
       <div class="bento-grid">
+        <!-- Flexible Daily Routine, Supplements & Medical Reminders -->
+        <article class="glass-card featured span-12 daily-routine-card" id="dailyRoutineCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🌸 روتيني اليومي المرن والمكملات</h2>
+              <p class="card-sub">روتين متكامل يتكيّف مع أيامكِ العادية وأيام الصيام، مع زر "🐼 نسخة 2 دقيقة" لتفادي التأجيل</p>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-mint" id="routineProgressBadge">0 / 0 منجز</span>
+              <button type="button" class="btn btn-sm" id="routineIronDayToggle" title="تبديل يوم الحديد في الصباح">🩸 يوم حديد: لا</button>
+              <button type="button" class="btn btn-sm" id="resetDailyRoutineBtn" title="تصفير مهام اليوم">↺ يوم جديد</button>
+            </div>
+          </div>
+
+          <div class="segmented-control mb-12" style="width:100%;" role="group" aria-label="وضع الروتين اليومي">
+            <button type="button" class="seg-btn active" style="flex:1;justify-content:center;" id="routineModeNormalBtn" data-routine-mode="normal">
+              ☀️ الأيام العادية
+            </button>
+            <button type="button" class="seg-btn" style="flex:1;justify-content:center;" id="routineModeFastingBtn" data-routine-mode="fasting">
+              🌙 أيام الصيام
+            </button>
+          </div>
+
+          <div id="routineFastingBanner" class="glass-card-inner mb-12 routine-fasting-banner hidden">
+            <strong>🌙 وضع أيام الصيام مُفعّل:</strong>
+            <span>تتكيّف أوقات الماء والحديد مع السحور، و«أناناس بيرفكت» قبل وجبة الإفطار بـ 30 دقيقة، وفيتامين د بعد الإفطار، والكولاجين قبل النوم.</span>
+          </div>
+
+          <div class="routine-phases-grid" id="dailyRoutinePhasesGrid"></div>
+
+          <!-- Pinned Medical Reminders -->
+          <div class="glass-card-inner mt-16 medical-reminders-panel" id="medicalRemindersPanel">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong>🩺 تذكيرات طبية ثابتة</strong>
+                <div class="text-muted" style="font-size:0.8rem;">تبقى ظاهرة وثابتة حتى يتم إنجازها — لا تتأثر بتصفير الروتين اليومي</div>
+              </div>
+              <span class="badge badge-peach" id="medicalRemindersCountBadge">3 تذكيرات</span>
+            </div>
+            <div id="medicalRemindersList" class="check-list"></div>
+          </div>
+        </article>
+
         <!-- 4 Core Goal Cards (2-Tier Anti-Laziness) -->
         <article class="glass-card featured span-8">
           <div class="card-head">
@@ -1074,6 +1182,31 @@
           </div>
 
           <div id="catInventoryList" class="check-list"></div>
+        </article>
+
+        <!-- Dual-Apartment Cleaning & Moving Organization Card -->
+        <article class="glass-card featured span-12 dual-cleaning-card" id="dualAptCleaningCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">✨ جدول التنظيف وتنظيم الشقتين</h2>
+              <p class="card-sub">تنقّلي بمرونة بين خطة تجهيز الشقة الجديدة وفرز الشنط، وبين الجدول الدائم بعد الاستقرار</p>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-gold" id="cleaningModeProgressBadge">0 / 0 منجز</span>
+              <button type="button" class="btn btn-sm btn-primary" id="openAddCleaningTaskBtn">+ إضافة مهمة 🧹</button>
+            </div>
+          </div>
+
+          <div class="segmented-control mb-12" style="width:100%;" role="group" aria-label="وضع جدول التنظيف">
+            <button type="button" class="seg-btn active" style="flex:1;justify-content:center;" id="cleaningModeMovingBtn" data-cleaning-mode="moving">
+              📦 وضع الانتقال وتجهيز الشقة الجديدة
+            </button>
+            <button type="button" class="seg-btn" style="flex:1;justify-content:center;" id="cleaningModeRegularBtn" data-cleaning-mode="regular">
+              🏡 الوضع الدائم
+            </button>
+          </div>
+
+          <div id="cleaningScheduleBody"></div>
         </article>
 
         <!-- 7 Rooms Distributed Strictly Sun-Wed -->
@@ -3146,6 +3279,43 @@
       <div class="flex-between">
         <button type="button" class="btn btn-sm" id="resetOverviewWidgetsBtn">إظهار الكل ✨</button>
         <button type="button" class="btn btn-primary btn-sm" data-close-modal="overviewCustomizeModal">تم الحفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cleaning Task Add / Edit Modal -->
+  <div class="modal-backdrop" id="cleaningTaskModal">
+    <div class="modal-box">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title" id="cleaningTaskModalTitle">🧹 إضافة / تعديل مهمة تنظيف</h3>
+          <p class="card-sub">عدّلي نص المهمة أو المدة أو التكرار بحرية في أي وقت</p>
+        </div>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="cleaningTaskModal">✕</button>
+      </div>
+      <div class="form-col" style="display:flex; flex-direction:column; gap:10px;">
+        <div>
+          <label class="text-muted" for="cleaningTaskGroupSelect" style="display:block; margin-bottom:4px;">📂 القسم / المرحلة:</label>
+          <select id="cleaningTaskGroupSelect" style="width:100%;"></select>
+        </div>
+        <div>
+          <label class="text-muted" for="cleaningTaskTextInput" style="display:block; margin-bottom:4px;">📝 اسم المهمة:</label>
+          <input type="text" id="cleaningTaskTextInput" placeholder="مثلاً: تنظيف الشباك أو غسل فلتر مكنسة تيفال..." style="width:100%;" />
+        </div>
+        <div class="form-row">
+          <div style="flex:1;">
+            <label class="text-muted" for="cleaningTaskDurationInput" style="display:block; margin-bottom:4px;">⏱️ المدة:</label>
+            <input type="text" id="cleaningTaskDurationInput" placeholder="مثلاً: 20 دقيقة" style="width:100%;" />
+          </div>
+          <div style="flex:1;">
+            <label class="text-muted" for="cleaningTaskFreqInput" style="display:block; margin-bottom:4px;">🔄 التكرار:</label>
+            <input type="text" id="cleaningTaskFreqInput" placeholder="مثلاً: يومي / أسبوعي • السبت / شهري" style="width:100%;" />
+          </div>
+        </div>
+        <div class="flex-between mt-8">
+          <button type="button" class="btn btn-sm" data-close-modal="cleaningTaskModal">إلغاء</button>
+          <button type="button" class="btn btn-primary btn-sm" id="saveCleaningTaskBtn">💾 حفظ المهمة</button>
+        </div>
       </div>
     </div>
   </div>

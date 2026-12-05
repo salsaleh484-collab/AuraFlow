@@ -135,6 +135,142 @@ window.AuraApp = (() => {
       { day: 'الثلاثاء', dayIndex: 2, tasks: [{ id: 'r5', text: 'تنظيف المطبخ', done: false }] },
       { day: 'الأربعاء', dayIndex: 3, tasks: [{ id: 'r6', text: 'صالة الجلوس', done: false }, { id: 'r7', text: 'مجلس الضيوف', done: false }] }
     ],
+
+    // Dual-Apartment Cleaning & Moving Organization System
+    home: {
+      cleaningMode: 'moving', // 'moving' | 'regular'
+      movingPhases: [
+        {
+          id: 'phase-1',
+          title: 'المرحلة 1 (الآن - الشقة فارغة والمكيفات راكبة)',
+          subtitle: 'التأسيس والتنظيف العميق قبل دخول أي أثاث',
+          tasks: [
+            { id: 'mv1-1', text: 'تنظيف النوافذ والزجاج', duration: '45 دقيقة', frequency: 'مرة واحدة', done: false },
+            { id: 'mv1-2', text: 'مسح الجدران والأبواب ومفاتيح الكهرباء', duration: '40 دقيقة', frequency: 'مرة واحدة', done: false },
+            { id: 'mv1-3', text: 'تعقيم دورات المياه', duration: '35 دقيقة', frequency: 'مرة واحدة', done: false },
+            { id: 'mv1-4', text: 'جلي الأرضيات', duration: '60 دقيقة', frequency: 'مرة واحدة', done: false }
+          ]
+        },
+        {
+          id: 'phase-2',
+          title: 'المرحلة 2 (بعد تركيب المطبخ)',
+          subtitle: 'إزالة غبار التركيب وتجهيز الدواليب للاستخدام',
+          tasks: [
+            { id: 'mv2-1', text: 'شفط نشارة الخشب', duration: '25 دقيقة', frequency: 'مرة واحدة', done: false },
+            { id: 'mv2-2', text: 'مسح وتعقيم الدواليب من الداخل وفرشها', duration: '45 دقيقة', frequency: 'مرة واحدة', done: false },
+            { id: 'mv2-3', text: 'تنظيف الرخام والحوض', duration: '20 دقيقة', frequency: 'مرة واحدة', done: false }
+          ]
+        },
+        {
+          id: 'phase-3',
+          title: 'المرحلة 3 (بعد تركيب غرفة النوم وقبل السكن بيوم)',
+          subtitle: 'اللمسات الأخيرة لاستقبال السكن الجديد بهدوء',
+          tasks: [
+            { id: 'mv3-1', text: 'مسح الأثاث من غبار التركيب', duration: '30 دقيقة', frequency: 'مرة واحدة', done: false },
+            { id: 'mv3-2', text: 'مسح الأرضية وتعطيرها', duration: '25 دقيقة', frequency: 'مرة واحدة', done: false },
+            { id: 'mv3-3', text: 'فرش السرير', duration: '15 دقيقة', frequency: 'مرة واحدة', done: false },
+            { id: 'mv3-4', text: 'تجهيز زاوية القطة', duration: '20 دقيقة', frequency: 'مرة واحدة', done: false }
+          ]
+        }
+      ],
+      movingPacking: [
+        { id: 'pk-1', text: 'تجهيز سلة الأساسيات لأسبوعين في الصالة', duration: '30 دقيقة', frequency: 'مرة واحدة', done: false },
+        { id: 'pk-2', text: 'فرز شنطة ملابس واحدة يومياً (30 دقيقة فقط)', duration: '30 دقيقة', frequency: 'يومي', done: false },
+        { id: 'pk-3', text: 'إبقاء أدوات المطبخ الأساسية وأدوات الرياضة خارج الكراتين حتى يوم النقل', duration: '15 دقيقة', frequency: 'قاعدة ثابتة', done: false }
+      ],
+      regularSchedule: {
+        daily: [
+          { id: 'reg-d1', text: 'ترتيب السرير', duration: '5 دقائق', frequency: 'يومي', done: false },
+          { id: 'reg-d2', text: 'غسل المواعين', duration: '15 دقيقة', frequency: 'يومي', done: false },
+          { id: 'reg-d3', text: 'لملمة 5 دقائق', duration: '5 دقائق', frequency: 'يومي', done: false },
+          { id: 'reg-d4', text: 'تفريغ وعاء غبار مكنسة تيفال (Tefal) وتنظيف فرشاتها', duration: '5 دقائق', frequency: 'يومي', done: false }
+        ],
+        weekly: [
+          { id: 'reg-w1', text: 'مسح الغبار (الأحد)', duration: '20 دقيقة', frequency: 'أسبوعي • الأحد', done: false },
+          { id: 'reg-w2', text: 'تعقيم دورات المياه (الإثنين)', duration: '25 دقيقة', frequency: 'أسبوعي • الإثنين', done: false },
+          { id: 'reg-w3', text: 'مسح الأرضيات (الثلاثاء)', duration: '25 دقيقة', frequency: 'أسبوعي • الثلاثاء', done: false },
+          { id: 'reg-w4', text: 'جرد الثلاجة وتحضير السلطة مسبقاً (الأربعاء)', duration: '30 دقيقة', frequency: 'أسبوعي • الأربعاء', done: false },
+          { id: 'reg-w5', text: 'الغسيل والملاءات (الخميس)', duration: '30 دقيقة', frequency: 'أسبوعي • الخميس', done: false },
+          { id: 'reg-w6', text: 'يوم راحة الجمعة 🌿', duration: 'راحة كاملة', frequency: 'أسبوعي • الجمعة', done: false, isRestDay: true },
+          { id: 'reg-w7', text: 'تنظيف الميكروويف بالبخار وغسل فلتر وقطع مكنسة تيفال (السبت)', duration: '25 دقيقة', frequency: 'أسبوعي • السبت', done: false }
+        ],
+        periodic: [
+          { id: 'reg-p1', text: 'تنظيف الكنب والمراتب بماكينة غسيل المفروشات (ماكينة الماء)', duration: '60 دقيقة', frequency: 'ربع سنوي', done: false },
+          { id: 'reg-p2', text: 'تنظيف عميق للفرن', duration: '40 دقيقة', frequency: 'شهري', done: false },
+          { id: 'reg-p3', text: 'تنظيف فلاتر المكيفات والشفاط', duration: '30 دقيقة', frequency: 'شهري', done: false }
+        ]
+      }
+    },
+
+    // Flexible Daily Routine, Supplements & Pinned Medical Reminders
+    dailyRoutine: {
+      mode: 'normal', // 'normal' | 'fasting'
+      ironDay: false,
+      lastDate: '',
+      phases: [
+        {
+          id: 'morning',
+          title: '🌅 الصباح',
+          fastingTitle: '🌙 السحور / بداية اليوم (صيام)',
+          tasks: [
+            { id: 'dr-m1', text: 'كوب ماء', fastingHint: 'كوب ماء كافٍ في السحور قبل الإمساك', done: false },
+            { id: 'dr-m2', text: 'تفريش الأسنان 🪥', fastingHint: 'تفريش الأسنان بعد السحور أو بلطف صباحاً', done: false },
+            { id: 'dr-m3', text: 'مشي 5 دقائق حول الشقة', fastingHint: 'مشي خفيف 5 دقائق حول الشقة لتنشيط الدورة الدموية', done: false },
+            { id: 'dr-m4', text: 'صلاة الفجر', fastingHint: 'صلاة الفجر في وقتها', done: false },
+            {
+              id: 'dr-m5',
+              text: 'أيام الحديد: حبة الحديد على الريق وتأجيل قهوة مايكرو والفطور ساعتين / الأيام العادية: قهوة مايكرو ثم الفطور بعد 30 دقيقة',
+              fastingHint: 'في الصيام: حبة الحديد قبل السحور أو بعد الإفطار بساعتين مع فصلها عن القهوة بساعتين',
+              isIronRule: true,
+              done: false
+            },
+            { id: 'dr-m6', text: 'فرز شنطة ملابس واحدة', fastingHint: 'فرز شنطة ملابس واحدة (30 دقيقة فقط بهدوء)', done: false }
+          ]
+        },
+        {
+          id: 'noon',
+          title: '☀️ الظهر',
+          fastingTitle: '☀️ الظهر / الإفطار (صيام)',
+          tasks: [
+            { id: 'dr-n1', text: 'صلاة الظهرين (الظهر والعصر جمعاً)', fastingHint: 'صلاة الظهرين (الظهر والعصر جمعاً)', done: false },
+            { id: 'dr-n2', text: 'أناناس بيرفكت قبل الغداء بـ 30 دقيقة', fastingHint: 'أناناس بيرفكت عند الإفطار قبل الوجبة الرئيسية بـ 30 دقيقة', done: false },
+            { id: 'dr-n3', text: 'حبة فيتامين د بعد الغداء', fastingHint: 'حبة فيتامين د بعد وجبة الإفطار الرئيسية', done: false },
+            { id: 'dr-n4', text: 'مشي 10 دقائق حول الشقة', fastingHint: 'مشي 10 دقائق حول الشقة (قبل الإفطار أو بعده بساعة)', done: false }
+          ]
+        },
+        {
+          id: 'evening',
+          title: '🌇 العصر / المساء',
+          fastingTitle: '🌇 المساء (بعد الإفطار)',
+          tasks: [
+            { id: 'dr-e1', text: 'تمرين Planfit (نهاراً عند نزول الزوج أو قبل العشاء)', fastingHint: 'تمرين Planfit بعد الإفطار بساعتين أو قبل الإفطار بجهد خفيف', done: false },
+            { id: 'dr-e2', text: '5 دقائق تمارين الوجه والرقبة وإطالة الظهر', fastingHint: '5 دقائق تمارين الوجه والرقبة وإطالة الظهر', done: false },
+            { id: 'dr-e3', text: 'صلاة العشاءين (المغرب والعشاء جمعاً)', fastingHint: 'صلاة العشاءين (المغرب والعشاء جمعاً)', done: false }
+          ]
+        },
+        {
+          id: 'bedtime',
+          title: '🌙 قبل النوم',
+          fastingTitle: '🌙 قبل النوم (صيام)',
+          tasks: [
+            { id: 'dr-b1', text: 'الكولاجين', fastingHint: 'الكولاجين قبل النوم مع كوب ماء', done: false },
+            {
+              id: 'dr-b2',
+              text: 'روتين العناية (ترطيب علامات التمدد وآثار الجروح/الحروق والمناطق الداكنة + تدليك فروة الرأس دقيقتين + مرطب الأظافر)',
+              fastingHint: 'روتين العناية الكامل قبل النوم (الترطيب + تدليك فروة الرأس + مرطب الأظافر)',
+              done: false
+            },
+            { id: 'dr-b3', text: 'تفريش الأسنان المسائي', fastingHint: 'تفريش الأسنان المسائي قبل النوم', done: false },
+            { id: 'dr-b4', text: 'مضاد الهيستامين عند اللزوم', fastingHint: 'مضاد الهيستامين عند اللزوم قبل النوم', done: false }
+          ]
+        }
+      ],
+      medicalReminders: [
+        { id: 'med-1', icon: '🦷', text: 'حجز موعد طبيب الأسنان', note: 'تذكير طبي ثابت', done: false },
+        { id: 'med-2', icon: '🏥', text: 'التوجه لمستشفى الولادة (يوم 2 أو 3 أو 4 من الدورة) لتحليل وحجز أشعة الصبغة', note: 'مرتبط ببداية الدورة الشهرية', done: false },
+        { id: 'med-3', icon: '💊', text: 'تذكير أخذ 4 حبات مضاد حيوي يوم فحص الصبغة', note: 'تنبيه هام يوم الأشعة', done: false }
+      ]
+    },
     catInventory: [],
 
     // Plants (Bamboo enabled) & Fish (future-ready)
@@ -335,13 +471,16 @@ window.AuraApp = (() => {
     // My Spots & Reviews
     spots: [],
 
-    // Triple Calendar (Ja'fari offset), Daily Spiritual Tasbih & 5 Daily Prayers
+    // Triple Calendar (Ja'fari offset defaults to -1 day from Umm al-Qura), Daily Spiritual Tasbih, 5 Daily Prayers & Fiqh
     spiritual: {
-      jafariOffset: 0,
+      jafariOffset: -1,
+      jafariDefaultMigrated: true,
       tasbihDate: '',
       tasbihCount: 0,
       readerFontRem: 1.18,
-      prayersDoneByDay: {}
+      prayersDoneByDay: {},
+      fiqhFilterEnabled: true,
+      fiqhGeminiRuleEnabled: true
     },
 
     // Smart Task Recurrence & Husband Presence Days (0=Sun..6=Sat; Fri & Sat default)
@@ -358,8 +497,7 @@ window.AuraApp = (() => {
     todayISO,
     renderers: [],
     binders: [],
-    ahsaTempC: null,
-    backupReminderDismissed: false
+    ahsaTempC: null
   };
 
   const $ = (sel) => document.querySelector(sel);
@@ -687,18 +825,15 @@ window.AuraApp = (() => {
   App.addGroceryUnique = addGroceryUnique;
 
   // =========================================================================
-  // Weekly Backup Reminder & JSON Export
+  // Weekly Backup Reminder Dot (on Settings Button) & JSON Export
   // =========================================================================
   const renderBackupReminder = () => {
-    const banner = $('#weeklyBackupBanner');
-    if (!banner) return;
-    if (App.backupReminderDismissed) {
-      banner.classList.add('hidden');
-      return;
-    }
+    const dot = $('#backupAlertDot');
+    const settingsBtn = $('#openSyncModalBtn');
+    if (!dot) return;
     const last = App.state.lastBackupDate;
     let shouldShow = false;
-    let daysText = 'لم تقومي بتصدير نسخة احتياطية بعد';
+    let reason = 'لم تقومي بتصدير نسخة احتياطية بعد — يُنصح بحفظ نسخة JSON';
     if (!last) {
       shouldShow = true;
     } else {
@@ -706,12 +841,18 @@ window.AuraApp = (() => {
       const diffDays = Math.floor(diffMs / (1000 * 3600 * 24));
       if (Number.isNaN(diffDays) || diffDays >= 7) {
         shouldShow = true;
-        daysText = `مرّ ${Math.max(7, diffDays)} يوماً على آخر نسخة احتياطية`;
+        reason = `مرّ ${Math.max(7, diffDays)} يوماً على آخر نسخة احتياطية — يُنصح بحفظ نسخة JSON`;
       }
     }
-    banner.classList.toggle('hidden', !shouldShow);
-    if ($('#weeklyBackupReasonText')) {
-      $('#weeklyBackupReasonText').textContent = `${daysText} — احفظي بياناتكِ بأمان في ثانية بضغطة واحدة 💾✨`;
+    dot.classList.toggle('hidden', !shouldShow);
+    dot.setAttribute('title', reason);
+    if (settingsBtn) {
+      settingsBtn.setAttribute(
+        'title',
+        shouldShow
+          ? `الإعدادات والمزامنة السحابية • ${reason}`
+          : 'الإعدادات والمزامنة السحابية وتصفير البيانات'
+      );
     }
   };
   App.renderBackupReminder = renderBackupReminder;
@@ -1127,17 +1268,6 @@ window.AuraApp = (() => {
       });
     }
 
-    // Weekly Backup Reminder Actions
-    if ($('#quickBackupNowBtn')) {
-      $('#quickBackupNowBtn').addEventListener('click', triggerExportJson);
-    }
-    if ($('#dismissBackupBannerBtn')) {
-      $('#dismissBackupBannerBtn').addEventListener('click', () => {
-        App.backupReminderDismissed = true;
-        renderBackupReminder();
-      });
-    }
-
     // Mobile Bottom Navigation & More Sheet
     $$('#mobileBottomNav [data-mobile-tab]').forEach((btn) => {
       btn.addEventListener('click', () => switchTab(btn.dataset.mobileTab));
@@ -1273,20 +1403,30 @@ window.AuraApp = (() => {
     // Google AI Mode / Gemini Smart Buttons
     const buildMealsGeminiPrompt = () => {
       const pe = App.state.kitchen.pickyEater || {};
+      const isHaramItem = (itemName) =>
+        window.AuraSpiritual && typeof window.AuraSpiritual.isFiqhHaramFood === 'function'
+          ? window.AuraSpiritual.isFiqhHaramFood(itemName).isHaram
+          : false;
+      const fiqhRule =
+        (window.AuraSpiritual && window.AuraSpiritual.JAFARI_FIQH_GEMINI_RULE) ||
+        'الالتزام التام بأحكام الفقه الجعفري في الطعام: يُسمح من البحريات بالأسماك ذات الفلس والروبيان فقط، ويُمنع الحبار والسلطعون والمحار والطحال والكلى والجيلاتين غير النباتي والفانيليا الكحولية';
+
       const dislikedStr = (pe.disliked || []).join('، ') || 'لا يوجد';
       const sensitiveStr = (pe.sensitive || []).join('، ') || 'لا يوجد';
       const conditionalStr =
         (pe.conditional || [])
+          .filter((c) => !isHaramItem(typeof c === 'string' ? c : c.name))
           .map((c) => (typeof c === 'string' ? c : c.condition ? `${c.name} (${c.condition})` : c.name))
           .join('، ') || 'لا يوجد';
-      const neutralStr = (pe.neutral || []).join('، ') || 'لا يوجد';
-      const lovedStr = (pe.loved || []).join('، ') || 'لا يوجد';
+      const neutralStr = (pe.neutral || []).filter((x) => !isHaramItem(x)).join('، ') || 'لا يوجد';
+      const lovedStr = (pe.loved || []).filter((x) => !isHaramItem(x)).join('، ') || 'لا يوجد';
       const unknownStr = (pe.unknown || []).join('، ');
-      const addictedStr = (pe.addicted || []).join('، ') || 'لا يوجد';
+      const addictedStr = (pe.addicted || []).filter((x) => !isHaramItem(x)).join('، ') || 'لا يوجد';
+      const safeFavDishes = (App.state.kitchen.favDishes || []).filter((x) => !isHaramItem(x));
       const unknownExclusionLine = unknownStr
         ? `\nأكلات لم أجربها بعد (استبعدها من اقتراحات الوجبات الأساسية): ${unknownStr}`
         : '';
-      return `اقترح لي 5 أطباق عالمية صحية ولذيذة بالصور والخطوات المختصرة بناءً على جدولي وبصمتي الغذائية:\nجدولي: ${App.state.kitchen.myMeals}\nجدول زوجي: ${App.state.kitchen.husbandMeals}\nأكلات تتعبني / أتحسس منها (ممنوعة صحياً — يجب استبعادها تماماً): ${sensitiveStr}\nأكلات ممنوعة / أكرهها (تجنبها تماماً): ${dislikedStr}${unknownExclusionLine}\nأكلات مقبولة بشروط (التزم بالطريقة المحددة): ${conditionalStr}\nأكلات عادية ومقبولة (خيارات إضافية متاحة لتنويع جدول الوجبات): ${neutralStr}\nأكلات أحبها (خيارات أساسية مفضلة لبناء جدول وجباتي): ${lovedStr}\nأكلات أدمن عليها: ${addictedStr}\nأطباقنا المفضلة: ${App.state.kitchen.favDishes.join('، ')}`;
+      return `اقترح لي 5 أطباق عالمية صحية ولذيذة بالصور والخطوات المختصرة بناءً على جدولي وبصمتي الغذائية:\n⚖️ شرط فقهي إلزامي: ${fiqhRule}.\nجدولي: ${App.state.kitchen.myMeals}\nجدول زوجي: ${App.state.kitchen.husbandMeals}\nأكلات تتعبني / أتحسس منها (ممنوعة صحياً — يجب استبعادها تماماً): ${sensitiveStr}\nأكلات ممنوعة / أكرهها (تجنبها تماماً): ${dislikedStr}${unknownExclusionLine}\nأكلات مقبولة بشروط (التزم بالطريقة المحددة): ${conditionalStr}\nأكلات عادية ومقبولة (خيارات إضافية متاحة لتنويع جدول الوجبات): ${neutralStr}\nأكلات أحبها (خيارات أساسية مفضلة لبناء جدول وجباتي): ${lovedStr}\nأكلات أدمن عليها: ${addictedStr}\nأطباقنا المفضلة: ${safeFavDishes.join('، ') || 'لا يوجد'}`;
     };
 
     if ($('#aiSuggestDishesBtn')) {

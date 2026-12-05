@@ -29,10 +29,11 @@
     },
     {
       id: 'protein',
-      label: '🍗 اللحوم والبروتين',
+      label: '🍗 اللحوم والبروتين والبحريات',
       items: [
-        'الكبدة', 'السمك (سلمون/تونة)', 'الروبيان', 'لحم الغنم', 'اللحم المفروم',
-        'صدور الدجاج', 'البيض المسلوق', 'البيض المقلي', 'التوفو'
+        'الكبدة', 'السمك (سلمون/تونة/كنعد/هامور)', 'الروبيان', 'لحم الغنم', 'اللحم المفروم',
+        'صدور الدجاج', 'البيض المسلوق', 'البيض المقلي', 'التوفو',
+        'الحبار / الكاليماري', 'الأخطبوط', 'السلطعون (القبقب)', 'المحار', 'الطحال / الكلى', 'لحم الأرنب'
       ]
     },
     {
@@ -61,6 +62,10 @@
   let quickSorterActiveCat = 'all';
 
   const normalizeFoodKey = (str) => String(str || '').trim().toLowerCase().replace(/^ال/, '');
+  const checkFiqhHaram = (foodName) =>
+    window.AuraSpiritual && typeof window.AuraSpiritual.isFiqhHaramFood === 'function'
+      ? window.AuraSpiritual.isFiqhHaramFood(foodName)
+      : { isHaram: false, reason: '' };
   const splitMultiItems = (raw) =>
     String(raw || '')
       .split(/[,،]+/)
@@ -122,6 +127,14 @@
   const addUniqueToPickyList = (pe, listKey, name, extra = {}) => {
     const clean = String(name || '').trim();
     if (!clean) return false;
+    const positiveLists = ['conditional', 'neutral', 'loved', 'addicted', 'challenge'];
+    if (positiveLists.includes(listKey)) {
+      const fiqhCheck = checkFiqhHaram(clean);
+      if (fiqhCheck.isHaram) {
+        showToast(`⚖️ تنبيه فقهي: "${clean}" محرم فقهياً (${fiqhCheck.reason}) — تم استبعاده من اقتراحات الأطباق.`);
+        return false;
+      }
+    }
     const norm = normalizeFoodKey(clean);
     if (listKey === 'disliked' || listKey === 'sensitive' || listKey === 'neutral' || listKey === 'loved' || listKey === 'unknown' || listKey === 'addicted') {
       if (pe[listKey].some((x) => normalizeFoodKey(x) === norm)) return false;
@@ -223,8 +236,22 @@
           <div class="picky-sorter-group-title">${cat.label}</div>
           <div class="picky-sorter-group-grid">
             ${cat.remaining
-              .map(
-                (food) => `
+              .map((food) => {
+                const fiqh = checkFiqhHaram(food);
+                if (fiqh.isHaram) {
+                  return `
+              <div class="picky-sorter-row picky-sorter-row-haram">
+                <div class="flex-gap" style="flex-wrap:wrap; gap:6px;">
+                  <span class="picky-sorter-food-name">${escapeHtml(food)}</span>
+                  <span class="fiqh-haram-badge" title="${escapeHtml(fiqh.reason)}">⚖️ محرم فقهياً</span>
+                  <span class="picky-sorter-haram-note">مستبعد تلقائياً من اقتراحات الأطباق</span>
+                </div>
+                <div class="picky-sorter-actions">
+                  <button type="button" class="picky-mini-btn mini-rose" data-sort-food="disliked" data-food-name="${escapeHtml(food)}" title="نقل للممنوعات وإخفاؤه من الفرز">🚫 تأكيد الاستبعاد</button>
+                </div>
+              </div>`;
+                }
+                return `
               <div class="picky-sorter-row">
                 <span class="picky-sorter-food-name">${escapeHtml(food)}</span>
                 <div class="picky-sorter-actions">
@@ -237,8 +264,8 @@
                   <button type="button" class="picky-mini-btn mini-gold" data-sort-food="challenge" data-food-name="${escapeHtml(food)}" title="إضافة للتحدي">✨ للتحدي</button>
                   <button type="button" class="picky-mini-btn mini-plum" data-sort-food="unknown" data-food-name="${escapeHtml(food)}" title="لم أجربها / ما أدري">❓ ما أدري</button>
                 </div>
-              </div>`
-              )
+              </div>`;
+              })
               .join('')}
           </div>
         </div>`

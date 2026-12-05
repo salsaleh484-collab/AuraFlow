@@ -8,7 +8,180 @@
   const App = window.AuraApp;
   const { $, $$, escapeHtml, todayISO, daysUntil, saveState, showToast, burstSparkles, openModal, closeModal, defaultState, addToGroceries } = App;
   const renderAll = () => App.renderAll();
+  const ensureHomeCleaningState = () => {
+    const defHome = defaultState().home;
+    if (!App.state.home || typeof App.state.home !== 'object') {
+      App.state.home = defHome;
+    }
+    const h = App.state.home;
+    if (h.cleaningMode !== 'moving' && h.cleaningMode !== 'regular') {
+      h.cleaningMode = 'moving';
+    }
+    if (!Array.isArray(h.movingPhases) || !h.movingPhases.length) {
+      h.movingPhases = defHome.movingPhases;
+    }
+    if (!Array.isArray(h.movingPacking)) {
+      h.movingPacking = defHome.movingPacking;
+    }
+    if (!h.regularSchedule || typeof h.regularSchedule !== 'object') {
+      h.regularSchedule = defHome.regularSchedule;
+    }
+    ['daily', 'weekly', 'periodic'].forEach((k) => {
+      if (!Array.isArray(h.regularSchedule[k])) h.regularSchedule[k] = defHome.regularSchedule[k];
+    });
+    return h;
+  };
+
+  const getCleaningGroupArray = (groupKey) => {
+    const h = ensureHomeCleaningState();
+    if (groupKey === 'packing') return h.movingPacking;
+    if (groupKey.startsWith('phase:')) {
+      const pid = groupKey.slice(6);
+      const ph = h.movingPhases.find((p) => p.id === pid);
+      return ph ? ph.tasks : null;
+    }
+    if (groupKey.startsWith('reg:')) {
+      const rk = groupKey.slice(4);
+      return h.regularSchedule[rk] || null;
+    }
+    return null;
+  };
+
+  const getCleaningGroupOptions = (mode) => {
+    const h = ensureHomeCleaningState();
+    if (mode === 'moving') {
+      return [
+        ...h.movingPhases.map((ph) => ({ value: `phase:${ph.id}`, label: `📦 ${ph.title}` })),
+        { value: 'packing', label: '🧳 خطة فرز الشنط وتفريغ الشقة الحالية' }
+      ];
+    }
+    return [
+      { value: 'reg:daily', label: '☀️ مهام يومية' },
+      { value: 'reg:weekly', label: '📅 مهام أسبوعية' },
+      { value: 'reg:periodic', label: '🔄 مهام دورية (شهري / ربع سنوي)' }
+    ];
+  };
+
+  const renderCleaningTaskRow = (task, groupKey) => `
+    <div class="cleaning-task-item ${task.done ? 'checked' : ''} ${task.isRestDay ? 'rest-day-item' : ''}">
+      <div class="check-left" data-toggle-ctask="${groupKey}|${task.id}" style="align-items:flex-start;">
+        <span class="custom-check" style="margin-top:2px;">${task.done ? '✓' : ''}</span>
+        <div>
+          <div class="cleaning-task-text" style="font-size:0.86rem; font-weight:600; line-height:1.45;">${escapeHtml(task.text)}</div>
+          <div class="cleaning-task-meta">
+            ${task.duration ? `<span class="cleaning-meta-pill">⏱️ ${escapeHtml(task.duration)}</span>` : ''}
+            ${task.frequency ? `<span class="cleaning-meta-pill">🔄 ${escapeHtml(task.frequency)}</span>` : ''}
+          </div>
+        </div>
+      </div>
+      <div class="cleaning-task-actions">
+        <button type="button" class="btn btn-sm" data-edit-ctask="${groupKey}|${task.id}" title="تعديل المهمة والمدة والتكرار">✏️</button>
+        <button type="button" class="btn btn-sm" data-del-ctask="${groupKey}|${task.id}" title="حذف المهمة">✕</button>
+      </div>
+    </div>`;
+
+  const renderDualCleaningCard = () => {
+    const body = $('#cleaningScheduleBody');
+    if (!body) return;
+    const h = ensureHomeCleaningState();
+    const isMoving = h.cleaningMode === 'moving';
+
+    if ($('#cleaningModeMovingBtn')) $('#cleaningModeMovingBtn').classList.toggle('active', isMoving);
+    if ($('#cleaningModeRegularBtn')) $('#cleaningModeRegularBtn').classList.toggle('active', !isMoving);
+
+    let totalTasks = 0;
+    let doneTasks = 0;
+
+    if (isMoving) {
+      const phaseCardsHtml = h.movingPhases
+        .map((ph) => {
+          const tasks = Array.isArray(ph.tasks) ? ph.tasks : [];
+          const pDone = tasks.filter((t) => t.done).length;
+          totalTasks += tasks.length;
+          doneTasks += pDone;
+          return `
+            <div class="cleaning-phase-card">
+              <div class="cleaning-phase-head">
+                <div>
+                  <strong style="font-size:0.93rem;">🏗️ ${escapeHtml(ph.title)}</strong>
+                  ${ph.subtitle ? `<div class="text-muted" style="font-size:0.78rem; margin-top:2px;">${escapeHtml(ph.subtitle)}</div>` : ''}
+                </div>
+                <div class="flex-gap" style="flex-shrink:0;">
+                  <span class="badge ${pDone === tasks.length && tasks.length > 0 ? 'badge-mint' : 'badge-sky'}">${pDone}/${tasks.length}</span>
+                  <button type="button" class="btn btn-sm" data-add-ctask="phase:${ph.id}" title="إضافة مهمة لهذه المرحلة">+</button>
+                </div>
+              </div>
+              <div class="check-list">
+                ${tasks.length ? tasks.map((t) => renderCleaningTaskRow(t, `phase:${ph.id}`)).join('') : '<p class="text-muted">لا توجد مهام في هذه المرحلة.</p>'}
+              </div>
+            </div>`;
+        })
+        .join('');
+
+      const packTasks = h.movingPacking || [];
+      const packDone = packTasks.filter((t) => t.done).length;
+      totalTasks += packTasks.length;
+      doneTasks += packDone;
+
+      const packingHtml = `
+        <div class="cleaning-phase-card packing-highlight mt-12">
+          <div class="cleaning-phase-head">
+            <div>
+              <strong style="font-size:0.95rem;">🧳 خطة فرز الشنط وتفريغ الشقة الحالية</strong>
+              <div class="text-muted" style="font-size:0.8rem; margin-top:2px;">تنظيم هادئ وتدريجي بدون إرهاق حتى يوم النقل ✨</div>
+            </div>
+            <div class="flex-gap" style="flex-shrink:0;">
+              <span class="badge badge-gold">${packDone}/${packTasks.length}</span>
+              <button type="button" class="btn btn-sm btn-gold" data-add-ctask="packing">+ مهمة فرز</button>
+            </div>
+          </div>
+          <div class="check-list">
+            ${packTasks.length ? packTasks.map((t) => renderCleaningTaskRow(t, 'packing')).join('') : '<p class="text-muted">لا توجد مهام فرز حالياً.</p>'}
+          </div>
+        </div>`;
+
+      body.innerHTML = `<div class="cleaning-groups-grid">${phaseCardsHtml}</div>${packingHtml}`;
+    } else {
+      const groups = [
+        { key: 'reg:daily', title: '☀️ التنظيف اليومي', sub: 'لمسات يومية خفيفة تحافظ على هدوء الشقة', tasks: h.regularSchedule.daily || [], badge: 'badge-mint' },
+        { key: 'reg:weekly', title: '📅 الجدول الأسبوعي', sub: 'مهمة رئيسية واحدة يومياً + راحة كاملة يوم الجمعة 🌿', tasks: h.regularSchedule.weekly || [], badge: 'badge-sky' },
+        { key: 'reg:periodic', title: '🔄 التنظيف الدوري (شهري / ربع سنوي)', sub: 'تنظيف عميق للمفروشات والأجهزة على فترات متباعدة', tasks: h.regularSchedule.periodic || [], badge: 'badge-plum' }
+      ];
+
+      const regularHtml = groups
+        .map((g) => {
+          const gDone = g.tasks.filter((t) => t.done).length;
+          totalTasks += g.tasks.length;
+          doneTasks += gDone;
+          return `
+            <div class="cleaning-phase-card">
+              <div class="cleaning-phase-head">
+                <div>
+                  <strong style="font-size:0.94rem;">${g.title}</strong>
+                  <div class="text-muted" style="font-size:0.78rem; margin-top:2px;">${g.sub}</div>
+                </div>
+                <div class="flex-gap" style="flex-shrink:0;">
+                  <span class="badge ${g.badge}">${gDone}/${g.tasks.length}</span>
+                  <button type="button" class="btn btn-sm" data-add-ctask="${g.key}" title="إضافة مهمة">+</button>
+                </div>
+              </div>
+              <div class="check-list">
+                ${g.tasks.length ? g.tasks.map((t) => renderCleaningTaskRow(t, g.key)).join('') : '<p class="text-muted">لا توجد مهام بعد — اضغطي + لإضافة مهمة.</p>'}
+              </div>
+            </div>`;
+        })
+        .join('');
+
+      body.innerHTML = `<div class="cleaning-groups-grid">${regularHtml}</div>`;
+    }
+
+    if ($('#cleaningModeProgressBadge')) {
+      $('#cleaningModeProgressBadge').textContent = `${doneTasks} / ${totalTasks} منجز`;
+    }
+  };
+
   const renderHome = () => {
+    renderDualCleaningCard();
     const catArrived = Boolean(App.state.catArrived);
     if (!Array.isArray(App.state.catPrepChecklist)) {
       App.state.catPrepChecklist = defaultState().catPrepChecklist;
@@ -491,6 +664,155 @@
         showToast(`🐠 تمت إضافة "${name}" لركن أسماككِ!`);
       });
     }
+
+    // ---- Dual-Apartment Cleaning & Moving Schedule Events ----
+    let editingCleaningCtx = null; // { groupKey, taskId } or null for add
+
+    const openCleaningModal = (defaultGroupKey = null, taskId = null) => {
+      const h = ensureHomeCleaningState();
+      const sel = $('#cleaningTaskGroupSelect');
+      if (!sel) return;
+      const options = getCleaningGroupOptions(h.cleaningMode);
+      sel.innerHTML = options.map((o) => `<option value="${escapeHtml(o.value)}">${escapeHtml(o.label)}</option>`).join('');
+
+      if (defaultGroupKey && taskId) {
+        editingCleaningCtx = { groupKey: defaultGroupKey, taskId };
+        const arr = getCleaningGroupArray(defaultGroupKey) || [];
+        const existing = arr.find((t) => String(t.id) === String(taskId));
+        if (!existing) return;
+        sel.value = defaultGroupKey;
+        if ($('#cleaningTaskModalTitle')) $('#cleaningTaskModalTitle').textContent = '✏️ تعديل مهمة التنظيف';
+        if ($('#cleaningTaskTextInput')) $('#cleaningTaskTextInput').value = existing.text || '';
+        if ($('#cleaningTaskDurationInput')) $('#cleaningTaskDurationInput').value = existing.duration || '';
+        if ($('#cleaningTaskFreqInput')) $('#cleaningTaskFreqInput').value = existing.frequency || '';
+      } else {
+        editingCleaningCtx = null;
+        if (defaultGroupKey && options.some((o) => o.value === defaultGroupKey)) {
+          sel.value = defaultGroupKey;
+        }
+        if ($('#cleaningTaskModalTitle')) $('#cleaningTaskModalTitle').textContent = '🧹 إضافة مهمة تنظيف جديدة';
+        if ($('#cleaningTaskTextInput')) $('#cleaningTaskTextInput').value = '';
+        if ($('#cleaningTaskDurationInput')) $('#cleaningTaskDurationInput').value = '20 دقيقة';
+        if ($('#cleaningTaskFreqInput')) {
+          $('#cleaningTaskFreqInput').value = h.cleaningMode === 'moving' ? 'مرة واحدة' : 'أسبوعي';
+        }
+      }
+      openModal('cleaningTaskModal');
+      setTimeout(() => { if ($('#cleaningTaskTextInput')) $('#cleaningTaskTextInput').focus(); }, 60);
+    };
+
+    if ($('#openAddCleaningTaskBtn')) {
+      $('#openAddCleaningTaskBtn').addEventListener('click', () => openCleaningModal(null, null));
+    }
+
+    if ($('#saveCleaningTaskBtn')) {
+      $('#saveCleaningTaskBtn').addEventListener('click', (e) => {
+        const targetGroup = $('#cleaningTaskGroupSelect') ? $('#cleaningTaskGroupSelect').value : '';
+        const text = ($('#cleaningTaskTextInput') && $('#cleaningTaskTextInput').value.trim()) || '';
+        const duration = ($('#cleaningTaskDurationInput') && $('#cleaningTaskDurationInput').value.trim()) || '';
+        const frequency = ($('#cleaningTaskFreqInput') && $('#cleaningTaskFreqInput').value.trim()) || '';
+
+        if (!text) return showToast('أدخلي نص المهمة أولاً 🧹');
+        const destArr = getCleaningGroupArray(targetGroup);
+        if (!destArr) return;
+
+        if (editingCleaningCtx) {
+          const srcArr = getCleaningGroupArray(editingCleaningCtx.groupKey);
+          const idx = srcArr ? srcArr.findIndex((t) => String(t.id) === String(editingCleaningCtx.taskId)) : -1;
+          if (idx > -1) {
+            const updated = { ...srcArr[idx], text, duration, frequency };
+            if (editingCleaningCtx.groupKey === targetGroup) {
+              srcArr[idx] = updated;
+            } else {
+              srcArr.splice(idx, 1);
+              destArr.push(updated);
+            }
+            showToast('✅ تم تحديث المهمة والمدة والتكرار!');
+          }
+        } else {
+          destArr.push({
+            id: 'ct-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+            text,
+            duration,
+            frequency,
+            done: false
+          });
+          burstSparkles(e.clientX, e.clientY);
+          showToast(`🧹 تمت إضافة "${text}" إلى جدول التنظيف!`);
+        }
+
+        editingCleaningCtx = null;
+        saveState();
+        closeModal('cleaningTaskModal');
+        renderDualCleaningCard();
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const modeBtn = e.target.closest('[data-cleaning-mode]');
+      if (modeBtn) {
+        const h = ensureHomeCleaningState();
+        const nextMode = modeBtn.dataset.cleaningMode;
+        if (nextMode === 'moving' || nextMode === 'regular') {
+          h.cleaningMode = nextMode;
+          saveState();
+          renderDualCleaningCard();
+          showToast(
+            nextMode === 'moving'
+              ? '📦 تم التبديل إلى وضع الانتقال وتجهيز الشقة الجديدة'
+              : '🏡 تم التبديل إلى الوضع الدائم للشقة'
+          );
+        }
+        return;
+      }
+
+      const addBtn = e.target.closest('[data-add-ctask]');
+      if (addBtn) {
+        openCleaningModal(addBtn.dataset.addCtask, null);
+        return;
+      }
+
+      const editBtn = e.target.closest('[data-edit-ctask]');
+      if (editBtn) {
+        const [groupKey, taskId] = editBtn.dataset.editCtask.split('|');
+        openCleaningModal(groupKey, taskId);
+        return;
+      }
+
+      const toggleTask = e.target.closest('[data-toggle-ctask]');
+      if (toggleTask) {
+        const [groupKey, taskId] = toggleTask.dataset.toggleCtask.split('|');
+        const arr = getCleaningGroupArray(groupKey);
+        const task = arr && arr.find((t) => String(t.id) === String(taskId));
+        if (task) {
+          task.done = !task.done;
+          if (task.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderDualCleaningCard();
+        }
+        return;
+      }
+
+      const delBtn = e.target.closest('[data-del-ctask]');
+      if (delBtn) {
+        const [groupKey, taskId] = delBtn.dataset.delCtask.split('|');
+        const arr = getCleaningGroupArray(groupKey);
+        if (!arr) return;
+        const idx = arr.findIndex((t) => String(t.id) === String(taskId));
+        if (idx === -1) return;
+        const [removed] = arr.splice(idx, 1);
+        saveState();
+        renderDualCleaningCard();
+        showToast(`🗑️ تم حذف "${removed.text}"`, {
+          onUndo: () => {
+            arr.splice(idx, 0, removed);
+            saveState();
+            renderDualCleaningCard();
+            showToast('↩️ تمت استعادة مهمة التنظيف ✨');
+          }
+        });
+      }
+    });
 
     // ---- Cat Pre-Arrival Prep Mode Events (Home & Overview) ----
     const setCatArrivedMode = (arrived, ev) => {

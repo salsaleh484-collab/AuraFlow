@@ -26,6 +26,7 @@ window.AuraApp = (() => {
     weekMode: 'achievement', // 'achievement' | 'husband'
     energy: 'medium', // 'low' | 'medium' | 'high'
     restDay: false,
+    familyVisitMode: false,
     focusMode: false,
     streak: 0,
     weeklyPoints: 0, // out of 100 (70% unlocks weekend voucher)
@@ -180,26 +181,38 @@ window.AuraApp = (() => {
       ],
       regularSchedule: {
         daily: [
-          { id: 'reg-d1', text: 'ترتيب السرير', duration: '5 دقائق', frequency: 'يومي', done: false },
-          { id: 'reg-d2', text: 'غسل المواعين', duration: '15 دقيقة', frequency: 'يومي', done: false },
-          { id: 'reg-d3', text: 'لملمة 5 دقائق', duration: '5 دقائق', frequency: 'يومي', done: false },
-          { id: 'reg-d4', text: 'تفريغ وعاء غبار مكنسة تيفال (Tefal) وتنظيف فرشاتها', duration: '5 دقائق', frequency: 'يومي', done: false }
+          { id: 'reg-d1', text: 'غسيل المواعين فور الانتهاء وعدم تركها في الحوض + مسح طاولات الطعام ورخام المطبخ ✨', duration: '10 دقائق', frequency: 'يومي', done: false },
+          { id: 'reg-d2', text: 'تفريغ وعاء غبار مكنسة تيفال (Tefal) وإزالة الشعر العالق من الفرشاة الدوارة.', duration: '3 دقائق', frequency: 'يومي', done: false },
+          { id: 'reg-d3', text: 'ترتيب السرير ولملمة 5 دقائق', duration: '5 دقائق', frequency: 'يومي', done: false }
         ],
         weekly: [
-          { id: 'reg-w1', text: 'مسح الغبار (الأحد)', duration: '20 دقيقة', frequency: 'أسبوعي • الأحد', done: false },
-          { id: 'reg-w2', text: 'تعقيم دورات المياه (الإثنين)', duration: '25 دقيقة', frequency: 'أسبوعي • الإثنين', done: false },
-          { id: 'reg-w3', text: 'مسح الأرضيات (الثلاثاء)', duration: '25 دقيقة', frequency: 'أسبوعي • الثلاثاء', done: false },
-          { id: 'reg-w4', text: 'جرد الثلاجة وتحضير السلطة مسبقاً (الأربعاء)', duration: '30 دقيقة', frequency: 'أسبوعي • الأربعاء', done: false },
-          { id: 'reg-w5', text: 'الغسيل والملاءات (الخميس)', duration: '30 دقيقة', frequency: 'أسبوعي • الخميس', done: false },
-          { id: 'reg-w6', text: 'يوم راحة الجمعة 🌿', duration: 'راحة كاملة', frequency: 'أسبوعي • الجمعة', done: false, isRestDay: true },
-          { id: 'reg-w7', text: 'تنظيف الميكروويف بالبخار وغسل فلتر وقطع مكنسة تيفال (السبت)', duration: '25 دقيقة', frequency: 'أسبوعي • السبت', done: false }
+          { id: 'reg-w1', text: 'مسح الغبار عن الطاولات والأرفف والشاشات والتحف بقطعة مايكروفايبر.', duration: '20 دقيقة', frequency: 'أسبوعي • الأحد', done: false },
+          { id: 'reg-w2', text: 'تنظيف وتعقيم دورات المياه والمغاسل والمرايا.', duration: '25 دقيقة', frequency: 'أسبوعي • الإثنين', done: false },
+          { id: 'reg-w3', text: 'كنس ومسح الأرضيات في كامل الشقة.', duration: '25 دقيقة', frequency: 'أسبوعي • الثلاثاء', done: false },
+          { id: 'reg-w4', text: 'مسح مفاتيح الكهرباء والأفياش ومقابض الأبواب + جرد الثلاجة وتحضير السلطة مسبقاً.', duration: '20 دقيقة', frequency: 'أسبوعي • الأربعاء', done: false },
+          { id: 'reg-w5', text: 'غسيل الملابس وتغيير ملاءات السرير والمناشف.', duration: '30 دقيقة', frequency: 'أسبوعي • الخميس', done: false },
+          { id: 'reg-w6', text: 'يوم راحة إجبارية من التنظيف الثقيل 🌿', duration: 'راحة كاملة', frequency: 'أسبوعي • الجمعة', done: false, isRestDay: true },
+          { id: 'reg-w7', text: 'تنظيف الميكروويف من الداخل والخارج بقطعة قماش مبللة بالماء الدافئ والليمون وتجفيفه ✨ + غسل فلتر ووعاء مكنسة تيفال بالماء الفاتر وتركهما يجفان 24 ساعة.', duration: '15 دقيقة', frequency: 'أسبوعي • السبت', done: false }
         ],
         periodic: [
-          { id: 'reg-p1', text: 'تنظيف الكنب والمراتب بماكينة غسيل المفروشات (ماكينة الماء)', duration: '60 دقيقة', frequency: 'ربع سنوي', done: false },
+          { id: 'reg-p1', text: 'غسيل الكنب والمراتب بماكينة غسيل المفروشات (ماكينة الماء) مع تهوية الغرفة للتجفيف التام.', duration: '60 دقيقة', frequency: 'دوري', done: false },
           { id: 'reg-p2', text: 'تنظيف عميق للفرن', duration: '40 دقيقة', frequency: 'شهري', done: false },
           { id: 'reg-p3', text: 'تنظيف فلاتر المكيفات والشفاط', duration: '30 دقيقة', frequency: 'شهري', done: false }
         ]
-      }
+      },
+      cleaningSupplies: [
+        { id: 'csup-1', name: 'مطهر ومعقم أرضيات', status: 'available' },
+        { id: 'csup-2', name: 'ملمع زجاج ومرايا', status: 'available' },
+        { id: 'csup-3', name: 'بخاخ متعدد الاستخدامات للأسطح والرخام', status: 'available' },
+        { id: 'csup-4', name: 'صابون مواعين + إسفنجات ومناشف مايكروفايبر', status: 'available' },
+        { id: 'csup-5', name: 'مذيب دهون للفرن', status: 'available' },
+        { id: 'csup-6', name: 'شامبو تنظيف المفروشات (لماكينة الماء)', status: 'available' },
+        { id: 'csup-7', name: 'معقم دورات المياه', status: 'available' },
+        { id: 'csup-8', name: 'صابون غسيل ملابس + منعم أقمشة', status: 'available' },
+        { id: 'csup-9', name: 'أكياس قمامة', status: 'available' },
+        { id: 'csup-10', name: 'قفازات تنظيف 🧤', status: 'available' },
+        { id: 'csup-11', name: 'رول مناديل مطبخ', status: 'available' }
+      ]
     },
 
     // Flexible Daily Routine, Supplements & Pinned Medical Reminders
@@ -213,18 +226,21 @@ window.AuraApp = (() => {
           title: '🌅 الصباح',
           fastingTitle: '🌙 السحور / بداية اليوم (صيام)',
           tasks: [
-            { id: 'dr-m1', text: 'كوب ماء', fastingHint: 'كوب ماء كافٍ في السحور قبل الإمساك', done: false },
-            { id: 'dr-m2', text: 'تفريش الأسنان 🪥', fastingHint: 'تفريش الأسنان بعد السحور أو بلطف صباحاً', done: false },
-            { id: 'dr-m3', text: 'مشي 5 دقائق حول الشقة', fastingHint: 'مشي خفيف 5 دقائق حول الشقة لتنشيط الدورة الدموية', done: false },
-            { id: 'dr-m4', text: 'صلاة الفجر', fastingHint: 'صلاة الفجر في وقتها', done: false },
+            { id: 'dr-m4', text: 'صلاة الفجر', time: '05:00 ص', priority: 'essential', fastingHint: 'صلاة الفجر في وقتها', done: false },
+            { id: 'dr-m1', text: 'كوب ماء كبير على الريق', time: '07:30 ص', priority: 'essential', fastingHint: 'كوب ماء كافٍ في السحور قبل الإمساك', done: false },
+            { id: 'dr-m2', text: 'تفريش الأسنان الصباحي 🪥', time: '07:40 ص', priority: 'essential', fastingHint: 'تفريش الأسنان بعد السحور أو بلطف صباحاً', done: false },
             {
               id: 'dr-m5',
               text: 'أيام الحديد: حبة الحديد على الريق وتأجيل قهوة مايكرو والفطور ساعتين / الأيام العادية: قهوة مايكرو ثم الفطور بعد 30 دقيقة',
+              time: '08:00 ص',
+              priority: 'essential',
               fastingHint: 'في الصيام: حبة الحديد قبل السحور أو بعد الإفطار بساعتين مع فصلها عن القهوة بساعتين',
               isIronRule: true,
               done: false
             },
-            { id: 'dr-m6', text: 'فرز شنطة ملابس واحدة', fastingHint: 'فرز شنطة ملابس واحدة (30 دقيقة فقط بهدوء)', done: false }
+            { id: 'dr-m7', text: 'إخراج البروتين من الفريزر لتجهيز الغداء/العشاء (للشوي في الفرن أو المقلاة) 🍗', time: '09:00 ص', priority: 'essential', fastingHint: 'إخراج البروتين من الفريزر قبل وقت كافٍ من تجهيز الإفطار', familyVisitHide: true, done: false },
+            { id: 'dr-m3', text: 'مشي 5 دقائق حول الشقة', time: '09:30 ص', priority: 'flexible', fastingHint: 'مشي خفيف 5 دقائق حول الشقة لتنشيط الدورة الدموية', done: false },
+            { id: 'dr-m6', text: 'فرز شنطة ملابس واحدة', time: '10:30 ص', priority: 'flexible', fastingHint: 'فرز شنطة ملابس واحدة (30 دقيقة فقط بهدوء)', familyVisitHide: true, done: false }
           ]
         },
         {
@@ -232,10 +248,10 @@ window.AuraApp = (() => {
           title: '☀️ الظهر',
           fastingTitle: '☀️ الظهر / الإفطار (صيام)',
           tasks: [
-            { id: 'dr-n1', text: 'صلاة الظهرين (الظهر والعصر جمعاً)', fastingHint: 'صلاة الظهرين (الظهر والعصر جمعاً)', done: false },
-            { id: 'dr-n2', text: 'أناناس بيرفكت قبل الغداء بـ 30 دقيقة', fastingHint: 'أناناس بيرفكت عند الإفطار قبل الوجبة الرئيسية بـ 30 دقيقة', done: false },
-            { id: 'dr-n3', text: 'حبة فيتامين د بعد الغداء', fastingHint: 'حبة فيتامين د بعد وجبة الإفطار الرئيسية', done: false },
-            { id: 'dr-n4', text: 'مشي 10 دقائق حول الشقة', fastingHint: 'مشي 10 دقائق حول الشقة (قبل الإفطار أو بعده بساعة)', done: false }
+            { id: 'dr-n1', text: 'صلاة الظهرين (الظهر والعصر جمعاً)', time: '12:15 م', priority: 'essential', fastingHint: 'صلاة الظهرين (الظهر والعصر جمعاً)', done: false },
+            { id: 'dr-n2', text: 'أناناس بيرفكت قبل الغداء بـ 30 دقيقة', time: '01:00 م', priority: 'essential', fastingHint: 'أناناس بيرفكت عند الإفطار قبل الوجبة الرئيسية بـ 30 دقيقة', done: false },
+            { id: 'dr-n3', text: 'حبة فيتامين د بعد الغداء + حمض الفوليك', time: '02:00 م', priority: 'essential', fastingHint: 'حبة فيتامين د وحمض الفوليك بعد وجبة الإفطار الرئيسية', done: false },
+            { id: 'dr-n4', text: 'مشي 10 دقائق حول الشقة', time: '03:00 م', priority: 'flexible', fastingHint: 'مشي 10 دقائق حول الشقة (قبل الإفطار أو بعده بساعة)', done: false }
           ]
         },
         {
@@ -243,9 +259,10 @@ window.AuraApp = (() => {
           title: '🌇 العصر / المساء',
           fastingTitle: '🌇 المساء (بعد الإفطار)',
           tasks: [
-            { id: 'dr-e1', text: 'تمرين Planfit (نهاراً عند نزول الزوج أو قبل العشاء)', fastingHint: 'تمرين Planfit بعد الإفطار بساعتين أو قبل الإفطار بجهد خفيف', done: false },
-            { id: 'dr-e2', text: '5 دقائق تمارين الوجه والرقبة وإطالة الظهر', fastingHint: '5 دقائق تمارين الوجه والرقبة وإطالة الظهر', done: false },
-            { id: 'dr-e3', text: 'صلاة العشاءين (المغرب والعشاء جمعاً)', fastingHint: 'صلاة العشاءين (المغرب والعشاء جمعاً)', done: false }
+            { id: 'dr-e4', text: 'شاي فيدا أو عصير كيرفي حسب الخطة 🍵', time: '04:30 م', priority: 'flexible', fastingHint: 'شاي فيدا بعد وجبة الإفطار بساعة لتخفيف الانتفاخ', done: false },
+            { id: 'dr-e1', text: 'تمرين Planfit (نهاراً عند نزول الزوج أو قبل العشاء)', time: '05:00 م', priority: 'flexible', fastingHint: 'تمرين Planfit بعد الإفطار بساعتين أو قبل الإفطار بجهد خفيف', done: false },
+            { id: 'dr-e2', text: '5 دقائق تمارين الوجه والرقبة وإطالة الظهر', time: '05:45 م', priority: 'flexible', fastingHint: '5 دقائق تمارين الوجه والرقبة وإطالة الظهر', done: false },
+            { id: 'dr-e3', text: 'صلاة العشاءين (المغرب والعشاء جمعاً)', time: '06:15 م', priority: 'essential', fastingHint: 'صلاة العشاءين (المغرب والعشاء جمعاً)', done: false }
           ]
         },
         {
@@ -253,19 +270,23 @@ window.AuraApp = (() => {
           title: '🌙 قبل النوم',
           fastingTitle: '🌙 قبل النوم (صيام)',
           tasks: [
-            { id: 'dr-b1', text: 'الكولاجين', fastingHint: 'الكولاجين قبل النوم مع كوب ماء', done: false },
+            { id: 'dr-b1', text: 'الكولاجين قبل النوم يومياً ✨', time: '10:00 م', priority: 'essential', fastingHint: 'الكولاجين قبل النوم مع كوب ماء', done: false },
             {
               id: 'dr-b2',
               text: 'روتين العناية (ترطيب علامات التمدد وآثار الجروح/الحروق والمناطق الداكنة + تدليك فروة الرأس دقيقتين + مرطب الأظافر)',
+              time: '10:15 م',
+              priority: 'flexible',
               fastingHint: 'روتين العناية الكامل قبل النوم (الترطيب + تدليك فروة الرأس + مرطب الأظافر)',
               done: false
             },
-            { id: 'dr-b3', text: 'تفريش الأسنان المسائي', fastingHint: 'تفريش الأسنان المسائي قبل النوم', done: false },
-            { id: 'dr-b4', text: 'مضاد الهيستامين عند اللزوم', fastingHint: 'مضاد الهيستامين عند اللزوم قبل النوم', done: false }
+            { id: 'dr-b3', text: 'تفريش الأسنان المسائي 🪥', time: '10:45 م', priority: 'essential', fastingHint: 'تفريش الأسنان المسائي قبل النوم', done: false },
+            { id: 'dr-b4', text: 'مضاد الهيستامين عند اللزوم', time: '11:00 م', priority: 'flexible', fastingHint: 'مضاد الهيستامين عند اللزوم قبل النوم', done: false },
+            { id: 'dr-b5', text: '🔌🔒 جولة الأمان قبل النوم (3 دقائق): التأكد من إطفاء الكهرباء والأجهزة غير الضرورية، إغلاق الغاز، ضبط المكيفات، والتأكد من قفل باب الشقة.', time: '11:15 م', priority: 'essential', fastingHint: '🔌🔒 جولة الأمان قبل النوم (3 دقائق): إطفاء الكهرباء والأجهزة غير الضرورية، إغلاق الغاز، ضبط المكيفات، وقفل باب الشقة.', done: false }
           ]
         }
       ],
       medicalReminders: [
+        { id: 'med-4', icon: '💊', text: 'البدء بحمض الفوليك يومياً (الاستعداد للحمل)', note: 'يومياً بانتظام بعد استلام الوصفة', done: false },
         { id: 'med-1', icon: '🦷', text: 'حجز موعد طبيب الأسنان', note: 'تذكير طبي ثابت', done: false },
         { id: 'med-2', icon: '🏥', text: 'التوجه لمستشفى الولادة (يوم 2 أو 3 أو 4 من الدورة) لتحليل وحجز أشعة الصبغة', note: 'مرتبط ببداية الدورة الشهرية', done: false },
         { id: 'med-3', icon: '💊', text: 'تذكير أخذ 4 حبات مضاد حيوي يوم فحص الصبغة', note: 'تنبيه هام يوم الأشعة', done: false }
@@ -326,7 +347,7 @@ window.AuraApp = (() => {
       groceries: [],
       pickyCollapsed: true,
       pickyEater: {
-        disliked: [],
+        disliked: ['الكبدة', 'الشبنت', 'البازلاء'],
         sensitive: [],
         conditional: [],
         neutral: [],
@@ -336,6 +357,46 @@ window.AuraApp = (() => {
         challenge: [],
         produceChallenge: [],
         bonusPointsEarned: 0
+      },
+      prepStorageGuide: {
+        sections: [
+          {
+            id: 'ps-veggies',
+            title: '🥗 حفظ وتجهيز الخضار والسلطة (يدوم 5 أيام)',
+            tips: [
+              'غسل وتجفيف الخيار والجزر والفلفل وتقطيعها بعلبة زجاجية مبطنة بمنديل ورقي',
+              'لف الورقيات المجففة بورق مطبخ داخل كيس محكم الإغلاق',
+              'حفظ الثوم والزنجبيل المفروم ببرطمان زجاجي مع زيت زيتون'
+            ]
+          },
+          {
+            id: 'ps-protein',
+            title: '🍗 تجهيز البروتين (من الفريزر للفرن أو المقلاة)',
+            tips: [
+              'تتبيل صدور الدجاج وتقسيمها لحصص فردية في الفريزر لتكون جاهزة للشوي في الفرن أو المقلاة خلال 15 دقيقة + غرف السلطة المقطعة مسبقاً 🥗',
+              'تعصيج نصف كمية اللحم المفروم وتقسيمه بعلب صغيرة بالفريزر'
+            ]
+          },
+          {
+            id: 'ps-carbs',
+            title: '🍞 حفظ النشويات والساوردو',
+            tips: [
+              'تقطيع الساوردو شرائح وحفظه بالفريزر للمحمصة أو الفرن مباشرة',
+              'طبخ الأرز أو الكينوا لـ 3 أيام وحفظها بعلب زجاجية محكمة'
+            ]
+          }
+        ],
+        quickSavers: [
+          'ساندويتش ساوردو محمص + لبنة أو جبن قريش + خيار مقطع 🥪',
+          'تتبيل صدور الدجاج وتقسيمها لحصص فردية في الفريزر لتكون جاهزة للشوي في الفرن أو المقلاة خلال 15 دقيقة + غرف السلطة المقطعة مسبقاً 🥗',
+          'بيض أومليت سريع + شريحة ساوردو محمصة 🍳🍞'
+        ],
+        customTips: [],
+        freezerStock: [
+          { id: 'frz-1', name: 'صدور دجاج متبلة ومبططة (150-200 جم)', qty: '4 حصص', date: todayISO() },
+          { id: 'frz-2', name: 'شرائح خبز ساوردو مقطعة', qty: '10 شرائح', date: todayISO() },
+          { id: 'frz-3', name: 'لحم مفروم معصج جاهز بعلب صغيرة', qty: '2 علبة', date: todayISO() }
+        ]
       },
       sourdough: {
         activeSubtab: 'bakery', // 'bakery' | 'pantry'
@@ -379,13 +440,71 @@ window.AuraApp = (() => {
       recipes: []
     },
 
-    // Feminine Health, Supplements, Therapeutic Skincare & Renewals
+    // Feminine Health, Supplements, Specialist Stock, Therapeutic Skincare & Renewals
     health: {
       lastPeriodDate: '',
       cycleLength: 28,
       moodsByDay: {},
       supplements: [],
       renewals: [],
+      specialistStock: [
+        {
+          id: 'ss-collagen',
+          name: 'كولاجين',
+          qty: '6 كراتين - 1 مفتوح والبقية مغلقة',
+          status: 'abundant', // 'abundant' | 'available' | 'half' | 'low' | 'out'
+          timing: 'قبل النوم يومياً',
+          routinePhase: 'bedtime'
+        },
+        {
+          id: 'ss-curvy-coffee',
+          name: 'قهوة كيرفي',
+          qty: 'كرتونان مغلقان - 40 مغلف',
+          status: 'abundant',
+          timing: 'حسب الخطة الأسبوعية',
+          routinePhase: 'morning'
+        },
+        {
+          id: 'ss-vida-tea',
+          name: 'شاي فيدا',
+          qty: 'كرتونان - 1 مغلق + 1 مفتوح',
+          status: 'available',
+          timing: 'بعد الوجبات / العصر',
+          routinePhase: 'evening'
+        },
+        {
+          id: 'ss-curvy-juice',
+          name: 'عصير كيرفي نكهات',
+          qty: '33 مغلف متبقي',
+          status: 'available',
+          timing: 'قبل الوجبات / سناك',
+          routinePhase: 'evening'
+        },
+        {
+          id: 'ss-pineapple',
+          name: 'أناناس بيرفكت',
+          qty: 'كرتونان مفتوحان - تفقدي العدد',
+          status: 'low',
+          timing: 'قبل الغداء بـ 30 دقيقة',
+          routinePhase: 'noon'
+        },
+        {
+          id: 'ss-micro-coffee',
+          name: 'قهوة مايكرو',
+          qty: '14 مغلف متبقي',
+          status: 'available',
+          timing: 'قبل الفطور بنصف ساعة (يُفصل عن الحديد ساعتين)',
+          routinePhase: 'morning'
+        },
+        {
+          id: 'ss-manicure-shot',
+          name: 'ماني كيور شوت',
+          qty: '7 شوت متبقية من 14',
+          status: 'half',
+          timing: 'يومياً حسب الخطة',
+          routinePhase: 'noon'
+        }
+      ],
       skincareProtocol: {
         activePlanFilter: 'all',
         plans: [
@@ -393,7 +512,62 @@ window.AuraApp = (() => {
           { id: 'plan-stretch', title: 'علاج علامات التمدد وترطيب الجسم العميق 🧴', goal: 'تعزيز مرونة الجلد وترطيبه بعمق يومياً' },
           { id: 'plan-facehands', title: 'العناية بالبشرة واليدين 🌸', goal: 'نضارة البشرة ونعومة اليدين وحماية حاجز الجلد' }
         ],
-        products: []
+        products: [
+          {
+            id: 'sp-cleanser-spf',
+            name: 'غسول لطيف + واقي شمس يومي ☀️',
+            type: 'كريم 🧴',
+            planId: 'plan-facehands',
+            ingredient: 'gentle',
+            timing: 'morning',
+            appliedDates: []
+          },
+          {
+            id: 'sp-brightening-serum',
+            name: 'سيروم تفتيح للمناطق الداكنة والتصبغات ✨',
+            type: 'سيروم 💧',
+            planId: 'plan-spots',
+            ingredient: 'niacinamide',
+            timing: 'evening',
+            appliedDates: []
+          },
+          {
+            id: 'sp-body-stretch',
+            name: 'ترطيب الجسم العميق وعلامات التمدد 🧴',
+            type: 'مرطب / لوشن 🫧',
+            planId: 'plan-stretch',
+            ingredient: 'gentle',
+            timing: 'both',
+            appliedDates: []
+          },
+          {
+            id: 'sp-silicone-gel',
+            name: 'جل سيليكون لآثار الجروح والحروق 🩹',
+            type: 'كريم 🧴',
+            planId: 'plan-stretch',
+            ingredient: 'gentle',
+            timing: 'both',
+            appliedDates: []
+          },
+          {
+            id: 'sp-scalp-nails',
+            name: 'تدليك فروة الرأس دقيقتين + مرطب الأظافر 💅',
+            type: 'زيت 🌿',
+            planId: 'plan-facehands',
+            ingredient: 'gentle',
+            timing: 'evening',
+            appliedDates: []
+          },
+          {
+            id: 'sp-body-scrub',
+            name: 'مقشر الجسم اللطيف (مرتين أسبوعياً) ✨',
+            type: 'مقشر ✨',
+            planId: 'plan-stretch',
+            ingredient: 'exfoliant',
+            timing: 'twice_weekly',
+            appliedDates: []
+          }
+        ]
       }
     },
 
@@ -408,12 +582,13 @@ window.AuraApp = (() => {
     // Fitness, InBody & Appointments
     fitness: {
       workouts: [
-        { id: 'w1', name: 'خطة Planfit اليومية (Shaping Plan — الشد ونحت الجسم) 💪', done: false },
-        { id: 'w2', name: 'تعديل القوام: الحوض والأكتاف ورفع الصدر (Glute Bridge & Wall Angels) 🦵', done: false },
-        { id: 'w3', name: 'التدرج في البوش أب والبلانك (نسخة الجدار / الركبتين) ✨', done: false },
-        { id: 'w4', name: 'روتين شد الوجه والرقبة وتخفيف اللقلوق (5 دقائق يومياً) 🌸', done: false },
-        { id: 'w5', name: 'إطالة الكتف والظهر بالمنشفة (تحدي الوصول للظهر) 🧘‍♀️', done: false },
-        { id: 'w6', name: 'نسخة الكسل: مشي هادئ 15 دقيقة + تنفس عميق 🐼', done: false }
+        { id: 'w1', name: 'تمارين Planfit (Shaping Plan 30-40 دقيقة بأوزان خفيفة 15-20 تكراراً) 💪', done: false },
+        { id: 'w-hip', name: 'تصحيح الحوض (Glute Bridge 3×15 + Dead Bug 3×12 + إطالة الورك 30 ثانية) 🦵', done: false },
+        { id: 'w-shoulders', name: 'تعديل الأكتاف والصدر (Wall Angels 3×12 + Y-T-W 3×10 + إطالة الصدر عند الباب) ✨', done: false },
+        { id: 'w-pushplank', name: 'التدرج في البوش أب والبلانك (جدار/ركبتين) 🏋️‍♀️', done: false },
+        { id: 'w4', name: 'روتين شد الوجه والرقبة (5 دقائق) 🌸', done: false },
+        { id: 'w5', name: 'تحدي الوصول للظهر بالمنشفة 🧘‍♀️', done: false },
+        { id: 'w6', name: 'نسخة الكسل (15 دقيقة مشي) 🐼', done: false }
       ],
       backReachLevel: 'start', // 'start' | 'fingertips' | 'full_palm'
       sleepHours: 0,
@@ -489,28 +664,42 @@ window.AuraApp = (() => {
 
     // Career Path & Job Preparation
     careerPath: {
-      targetRole: '',
-      skills: [],
+      targetRole: '📊 محللة بيانات (Data Analyst) + تطوير اللغات',
+      skills: [
+        { id: 'cs-excel', text: 'إتقان Excel و Google Sheets (Pivot Tables & Formulas) 📊', done: false },
+        { id: 'cs-sql', text: 'أساسيات SQL واستعلامات قواعد البيانات 🗄️', done: false },
+        { id: 'cs-bi', text: 'بناء لوحات بيانات تفاعلية (Power BI) 📈', done: false },
+        { id: 'cs-python', text: 'تحليل البيانات بـ Python (Pandas & Visualization) 🐍', done: false },
+        { id: 'cs-step', text: 'تطوير اللغة الإنجليزية واجتياز اختبار STEP بدرجة عالية 📘', done: false },
+        { id: 'cs-lang', text: 'ممارسة اللغات 20 دقيقة يومياً وتطوير مهارات العرض المهني 🌍', done: false }
+      ],
       learningStepsCount: 0,
       lastLearningDate: ''
     },
 
     // Mom's Store Assistance Schedule (kept separate from personal/workout time)
-    momStoreTasks: [],
+    momStoreTasks: [
+      { id: 'mom-1', text: 'تأسيس المتجر الإلكتروني وترتيب الأقسام والواجهة 🛍️', category: 'تأسيس المتجر', dayOrTime: 'الأحد / الثلاثاء', done: false },
+      { id: 'mom-2', text: 'حصر المنتجات وتسعيرها وجرد الكميات المتوفرة 📦', category: 'حصر وتسعير', dayOrTime: 'الإثنين', done: false },
+      { id: 'mom-3', text: 'تصوير المنتجات بإضاءة طبيعية جميلة وزوايا واضحة 📸', category: 'تصوير', dayOrTime: 'نهاراً (ساعة واحدة)', done: false },
+      { id: 'mom-4', text: 'الرفع على المتجر وكتابة وصف جذاب لكل منتج ✍️', category: 'رفع ومحتوى', dayOrTime: 'الأربعاء', done: false },
+      { id: 'mom-5', text: 'تجهيز التغليف وخيارات الشحن والتوصيل 🎀', category: 'تغليف وشحن', dayOrTime: 'مرن', done: false }
+    ],
 
     // Husband Corner & Weekly Touches of Care
     husbandCorner: {
       preferences: {
-        drink: '',
-        food: '',
-        sizes: '',
-        loves: ''
+        drink: 'قهوة مقطرة / شاي دافئ حسب مزاجه ☕',
+        food: 'أطباق منزلية متوازنة (دجاج بالأعشاب، رز بسمتي، سلطات طازجة) 🍽️',
+        sizes: 'سجّلي المقاسات المفضلة هنا للتسوق السريع 👔',
+        loves: 'الهدوء في الويكند، التقدير بالكلمات اللطيفة، والاهتمام بالتفاصيل 🤍'
       },
       weeklyTouches: [
         { id: 'ht-1', text: 'تحضير قهوته أو مشروبه المفضل ☕', done: false },
         { id: 'ht-2', text: 'عشاء مميز أو طبق يحبه 🍽️', done: false },
         { id: 'ht-3', text: 'رسالة تقدير لطيفة تسعد قلبه 💌', done: false },
-        { id: 'ht-4', text: 'سهرة هادئة معاً بدون جوالات 🌙', done: false }
+        { id: 'ht-4', text: 'سهرة هادئة معاً بدون جوالات 🌙', done: false },
+        { id: 'ht-5', text: 'تجهيز وجبات الغداء والسلطات له بحب (السبت) 🥗', done: false }
       ],
       occasions: []
     },
@@ -526,6 +715,9 @@ window.AuraApp = (() => {
       medicalNotes: '',
       notesUpdatedAt: ''
     },
+
+    // End-of-Day Reflection Reviews
+    endOfDayReviews: [],
 
     // Smart Collapsible Cards State
     collapsedCards: {}
@@ -789,8 +981,10 @@ window.AuraApp = (() => {
   const applyModes = () => {
     const isHusband = App.state.weekMode === 'husband';
     const isFocus = Boolean(App.state.focusMode);
+    const isFamilyVisit = Boolean(App.state.familyVisitMode);
     document.body.classList.toggle('husband-mode', isHusband);
     document.body.classList.toggle('rest-day-mode', App.state.restDay);
+    document.body.classList.toggle('family-visit-mode', isFamilyVisit);
     document.body.classList.toggle('focus-mode', isFocus);
 
     if ($('#modeAchievementBtn')) $('#modeAchievementBtn').classList.toggle('active', !isHusband);
@@ -799,6 +993,9 @@ window.AuraApp = (() => {
 
     if ($('#restDayBtn')) $('#restDayBtn').classList.toggle('active-state', App.state.restDay);
     if ($('#restDayBanner')) $('#restDayBanner').classList.toggle('visible', App.state.restDay);
+
+    if ($('#familyVisitBtn')) $('#familyVisitBtn').classList.toggle('active-state', isFamilyVisit);
+    if ($('#familyVisitBanner')) $('#familyVisitBanner').classList.toggle('visible', isFamilyVisit);
 
     if ($('#focusModeBtn')) $('#focusModeBtn').classList.toggle('active-state', isFocus);
     if ($('#focusModeBanner')) $('#focusModeBanner').classList.toggle('visible', isFocus);
@@ -817,6 +1014,28 @@ window.AuraApp = (() => {
       $('#dessertModeLabel').textContent = isHusband
         ? '🍰 الويكند: حلى مفتوح وممتع بدون أي تأنيب!'
         : '🌿 أيام الأسبوع: بديل حلى صحي ولذيذ';
+    }
+
+    // Auto-show 5-Minute Savers Banner when energy === 'low'
+    const lowBanner = $('#lowEnergySaversBanner');
+    if (lowBanner) {
+      const isLow = App.state.energy === 'low';
+      lowBanner.classList.toggle('visible', isLow);
+      if (isLow) {
+        const chipsEl = $('#lowEnergySaversChips');
+        const savers =
+          (App.state.kitchen &&
+            App.state.kitchen.prepStorageGuide &&
+            Array.isArray(App.state.kitchen.prepStorageGuide.quickSavers) &&
+            App.state.kitchen.prepStorageGuide.quickSavers) || [
+            'ساندويتش ساوردو محمص + لبنة أو جبن قريش + خيار مقطع 🥪',
+            'تتبيل صدور الدجاج وتقسيمها لحصص فردية في الفريزر لتكون جاهزة للشوي في الفرن أو المقلاة خلال 15 دقيقة + غرف السلطة المقطعة مسبقاً 🥗',
+            'بيض أومليت سريع + شريحة ساوردو محمصة 🍳🍞'
+          ];
+        if (chipsEl) {
+          chipsEl.innerHTML = savers.map((s) => `<span class="saver-chip">⚡ ${escapeHtml(s)}</span>`).join('');
+        }
+      }
     }
   };
   App.applyModes = applyModes;
@@ -1127,8 +1346,70 @@ window.AuraApp = (() => {
   App.openQuickSearch = openQuickSearch;
 
   // =========================================================================
-  // Built-in Live Timers (Core Goals + Random 10-Min Step)
+  // Floating Live Timer & Fullscreen Focus Timer + Built-in Timers
   // =========================================================================
+  let floatingTimerInterval = null;
+  let floatingTimerState = {
+    active: false,
+    paused: false,
+    label: '',
+    seconds: 0,
+    onComplete: null
+  };
+
+  const updateFloatingTimerUI = () => {
+    const pill = $('#floatingLiveTimerBar');
+    const overlay = $('#fullscreenTimerOverlay');
+    const clockStr = formatTimer(Math.max(0, floatingTimerState.seconds));
+    if (!floatingTimerState.active) {
+      if (pill) pill.classList.add('hidden');
+      if (overlay) overlay.classList.add('hidden');
+      return;
+    }
+    if (pill) pill.classList.remove('hidden');
+    if ($('#floatingTimerLabel')) $('#floatingTimerLabel').textContent = floatingTimerState.label || 'مؤقت التركيز';
+    if ($('#floatingTimerClock')) $('#floatingTimerClock').textContent = clockStr;
+    if ($('#floatingTimerPauseBtn')) $('#floatingTimerPauseBtn').textContent = floatingTimerState.paused ? '▶️' : '⏸️';
+    if ($('#fullscreenTimerTitle')) $('#fullscreenTimerTitle').textContent = floatingTimerState.label || 'مؤقت التركيز';
+    if ($('#fullscreenTimerClock')) $('#fullscreenTimerClock').textContent = clockStr;
+    if ($('#fullscreenTimerPauseBtn')) {
+      $('#fullscreenTimerPauseBtn').textContent = floatingTimerState.paused ? '▶️ استئناف' : '⏸️ إيقاف مؤقت';
+    }
+  };
+
+  const stopFloatingTimer = () => {
+    if (floatingTimerInterval) clearInterval(floatingTimerInterval);
+    floatingTimerInterval = null;
+    floatingTimerState = { active: false, paused: false, label: '', seconds: 0, onComplete: null };
+    updateFloatingTimerUI();
+  };
+  App.stopFloatingTimer = stopFloatingTimer;
+
+  const startFloatingTimer = (label, seconds, onComplete = null) => {
+    if (floatingTimerInterval) clearInterval(floatingTimerInterval);
+    floatingTimerState = {
+      active: true,
+      paused: false,
+      label: label || 'مؤقت التركيز',
+      seconds: Math.max(1, Number(seconds) || 300),
+      onComplete
+    };
+    updateFloatingTimerUI();
+    floatingTimerInterval = setInterval(() => {
+      if (floatingTimerState.paused) return;
+      floatingTimerState.seconds -= 1;
+      updateFloatingTimerUI();
+      if (floatingTimerState.seconds <= 0) {
+        const cb = floatingTimerState.onComplete;
+        stopFloatingTimer();
+        burstSparkles();
+        if (typeof cb === 'function') cb();
+        else showToast(`✨ أحسنتِ! انتهى مؤقت "${label}" بنجاح!`);
+      }
+    }, 1000);
+  };
+  App.startFloatingTimer = startFloatingTimer;
+
   let activeGoalTimer = null;
   App.activeGoalTimer = null;
   App.activeGoalId = null;
@@ -1138,32 +1419,197 @@ window.AuraApp = (() => {
     if (activeGoalTimer) clearInterval(activeGoalTimer);
     App.activeGoalId = goalId;
     App.activeGoalSeconds = minutes * 60;
+    const gObj = App.state.coreGoals.find((x) => x.id === goalId);
+
+    startFloatingTimer(gObj ? gObj.title : 'هدف يومي', minutes * 60, () => {
+      const g = App.state.coreGoals.find((x) => x.id === goalId);
+      if (g && !g.done) {
+        g.done = true;
+        App.state.weeklyPoints = Math.min(100, App.state.weeklyPoints + 8);
+        saveState();
+      }
+      showToast('✨ أحسنتِ! انتهى المؤقت وتم احتساب إنجازكِ!');
+      renderAll();
+    });
 
     activeGoalTimer = setInterval(() => {
-      App.activeGoalSeconds--;
-      const el = document.querySelector(`[data-timer-for="${goalId}"]`);
-      if (el) el.textContent = formatTimer(Math.max(0, App.activeGoalSeconds));
-
-      if (App.activeGoalSeconds <= 0) {
+      if (!floatingTimerState.active) {
         clearInterval(activeGoalTimer);
         activeGoalTimer = null;
         App.activeGoalTimer = null;
-        const g = App.state.coreGoals.find((x) => x.id === goalId);
-        if (g && !g.done) {
-          g.done = true;
-          App.state.weeklyPoints = Math.min(100, App.state.weeklyPoints + 8);
-          saveState();
-        }
-        burstSparkles();
-        showToast('✨ أحسنتِ! انتهى المؤقت وتم احتساب إنجازكِ!');
-        renderAll();
+        return;
       }
+      App.activeGoalSeconds = floatingTimerState.seconds;
+      const el = document.querySelector(`[data-timer-for="${goalId}"]`);
+      if (el) el.textContent = formatTimer(Math.max(0, App.activeGoalSeconds));
     }, 1000);
     App.activeGoalTimer = activeGoalTimer;
     if (App.renderPlanner) App.renderPlanner();
     showToast(`⏱️ بدأ مؤقت ${minutes} دقيقة — خطوة رائعة!`);
   };
   App.startGoalTimer = startGoalTimer;
+
+  // =========================================================================
+  // Top Bar: Next Step Now (⚡ الخطوة القادمة الآن) + Time Parser
+  // =========================================================================
+  const parseArabicTimeToMinutes = (timeStr) => {
+    if (!timeStr || typeof timeStr !== 'string') return null;
+    const cleaned = timeStr
+      .trim()
+      .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
+    const m = cleaned.match(/(\d{1,2})\s*:\s*(\d{2})\s*(ص|م|am|pm)?/i);
+    if (!m) return null;
+    let h = parseInt(m[1], 10);
+    const min = parseInt(m[2], 10);
+    const meridiem = (m[3] || '').toLowerCase();
+    if (Number.isNaN(h) || Number.isNaN(min) || h > 23 || min > 59) return null;
+    if (meridiem === 'م' || meridiem === 'pm') {
+      if (h < 12) h += 12;
+    } else if (meridiem === 'ص' || meridiem === 'am') {
+      if (h === 12) h = 0;
+    }
+    return h * 60 + min;
+  };
+  App.parseArabicTimeToMinutes = parseArabicTimeToMinutes;
+
+  let currentNextStepRef = null;
+
+  const renderNextStepNow = () => {
+    const bar = $('#nextStepNowBar');
+    if (!bar) return;
+    const dr = App.state.dailyRoutine || { mode: 'normal', phases: [] };
+    const isFasting = dr.mode === 'fasting';
+    const now = new Date();
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+
+    const isFamilyVisit = Boolean(App.state.familyVisitMode);
+    const candidates = [];
+    (dr.phases || []).forEach((ph) => {
+      const phTitle = isFasting && ph.fastingTitle ? ph.fastingTitle : ph.title;
+      (ph.tasks || []).forEach((t, idx) => {
+        if (t.done) return;
+        if (isFamilyVisit && (t.familyVisitHide || t.id === 'dr-m6' || t.id === 'dr-m7')) return;
+        const mins = parseArabicTimeToMinutes(t.time);
+        candidates.push({
+          phaseId: ph.id,
+          phaseTitle: phTitle,
+          task: t,
+          mins,
+          orderIdx: idx
+        });
+      });
+    });
+
+    const titleEl = $('#nextStepNowTitle');
+    const metaEl = $('#nextStepNowMeta');
+    const doneBtn = $('#nextStepDoneBtn');
+    const timerBtn = $('#nextStepTimerBtn');
+
+    if (!candidates.length) {
+      currentNextStepRef = null;
+      if (titleEl) titleEl.textContent = '🎉 أحسنتِ! أنجزتِ جميع خطوات روتينكِ اليومي بنجاح ✨';
+      if (metaEl) metaEl.innerHTML = '<span class="badge badge-mint">يوم مكتمل 100%</span>';
+      if (doneBtn) doneBtn.classList.add('hidden');
+      if (timerBtn) timerBtn.classList.add('hidden');
+      return;
+    }
+
+    // Pick closest due/upcoming timed task (within -90 min past to future), else earliest pending essential, else first pending
+    const timed = candidates.filter((c) => c.mins !== null);
+    let chosen = null;
+    if (timed.length) {
+      const upcomingOrRecent = timed
+        .map((c) => ({ ...c, diff: c.mins - nowMin }))
+        .filter((c) => c.diff >= -90)
+        .sort((a, b) => a.diff - b.diff);
+      if (upcomingOrRecent.length) {
+        chosen = upcomingOrRecent[0];
+      } else {
+        // All timed tasks are earlier than 90m ago -> pick the earliest overdue essential or earliest overdue
+        chosen =
+          timed.find((c) => c.task.priority === 'essential') ||
+          timed.sort((a, b) => a.mins - b.mins)[0];
+      }
+    } else {
+      chosen = candidates.find((c) => c.task.priority === 'essential') || candidates[0];
+    }
+
+    currentNextStepRef = chosen;
+    const t = chosen.task;
+    const displayText = isFasting && t.fastingHint ? t.fastingHint : t.text;
+    const isEssential = t.priority === 'essential';
+
+    if (titleEl) titleEl.textContent = displayText;
+    if (metaEl) {
+      metaEl.innerHTML = `
+        <span class="badge badge-sky">${escapeHtml(chosen.phaseTitle)}</span>
+        ${t.time ? `<span class="badge badge-gold">🕒 ${escapeHtml(t.time)}</span>` : ''}
+        <span class="badge ${isEssential ? 'badge-peach' : 'badge-mint'}">${isEssential ? '⭐ أساسي لا يُؤجّل' : '🌿 مرن حسب الطاقة'}</span>
+      `;
+    }
+    if (doneBtn) doneBtn.classList.remove('hidden');
+    if (timerBtn) timerBtn.classList.remove('hidden');
+  };
+  App.renderNextStepNow = renderNextStepNow;
+
+  // =========================================================================
+  // End-of-Day Reflection Review Modal (`state.endOfDayReviews`)
+  // =========================================================================
+  let selectedEodRating = 4;
+
+  const renderEodReviewModal = () => {
+    const strip = $('#eodTodaySummaryStrip');
+    const histEl = $('#eodHistoryList');
+    const dr = App.state.dailyRoutine || { phases: [] };
+    let rDone = 0;
+    let rTotal = 0;
+    (dr.phases || []).forEach((ph) => {
+      (ph.tasks || []).forEach((t) => {
+        rTotal += 1;
+        if (t.done) rDone += 1;
+      });
+    });
+    const waterMl = (App.state.kitchen && App.state.kitchen.waterMl) || 0;
+    const wDone = ((App.state.fitness && App.state.fitness.workouts) || []).filter((w) => w.done).length;
+
+    if (strip) {
+      strip.innerHTML = `
+        <div class="flex-gap" style="justify-content:space-between; flex-wrap:wrap;">
+          <span class="badge badge-mint">🌸 الروتين: ${rDone}/${rTotal}</span>
+          <span class="badge badge-sky">💧 الماء: ${waterMl} مل</span>
+          <span class="badge badge-gold">💪 التمارين: ${wDone}</span>
+        </div>`;
+    }
+
+    $$('.eod-rate-btn').forEach((b) => {
+      b.classList.toggle('active-state', Number(b.dataset.eodRating) === selectedEodRating);
+    });
+
+    const reviews = Array.isArray(App.state.endOfDayReviews) ? App.state.endOfDayReviews : [];
+    const todayRec = reviews.find((r) => r.date === todayISO());
+    if (todayRec) {
+      if ($('#eodWinInput') && !$('#eodWinInput').value) $('#eodWinInput').value = todayRec.win || '';
+      if ($('#eodTomorrowInput') && !$('#eodTomorrowInput').value) $('#eodTomorrowInput').value = todayRec.tomorrowFocus || '';
+    }
+
+    if (histEl) {
+      histEl.innerHTML = reviews.length
+        ? reviews
+            .slice(0, 5)
+            .map(
+              (r) => `
+            <div class="check-item">
+              <div>
+                <strong>📅 ${escapeHtml(r.date)} — ${'⭐'.repeat(Math.max(1, Math.min(5, Number(r.rating) || 4)))}</strong>
+                ${r.win ? `<div class="text-muted" style="font-size:0.8rem;">🏆 ${escapeHtml(r.win)}</div>` : ''}
+                ${r.tomorrowFocus ? `<div class="text-muted" style="font-size:0.78rem;">🌅 أولوية الغد: ${escapeHtml(r.tomorrowFocus)}</div>` : ''}
+              </div>
+            </div>`
+            )
+            .join('')
+        : '<p class="text-muted" style="font-size:0.82rem;">لم تسجلي تقييمات سابقة بعد — ابدئي بتقييم لطيف لليوم 🌙</p>';
+    }
+  };
 
   const RANDOM_STEPS = [
     'اشربي كوب ماء بارد + تمدد خفيف للكتفين (10 دقائق) 💧',
@@ -1209,12 +1655,18 @@ window.AuraApp = (() => {
   const COLLAPSIBLE_CARD_IDS = [
     'dailyRoutineCard',
     'dualAptCleaningCard',
+    'cleaningSuppliesCard',
     'artStudioCard',
     'skincareProtocolCard',
     'inbodyCard',
     'jafariFiqhCard',
     'sourdoughPantryCard',
-    'smartTasksPlannerCard'
+    'smartTasksPlannerCard',
+    'healthSpecialistStockCard',
+    'kitchenSpecialistStockCard',
+    'prepStorageGuideCard',
+    'pregnancyPrepCard',
+    'husbandCornerCard'
   ];
 
   const ensureCollapsedCardsState = () => {
@@ -1230,11 +1682,13 @@ window.AuraApp = (() => {
     if (cardId === 'dailyRoutineCard') {
       const dr = App.state.dailyRoutine || { mode: 'normal', phases: [] };
       const phases = Array.isArray(dr.phases) ? dr.phases : [];
+      const isFamilyVisit = Boolean(App.state.familyVisitMode);
       let total = 0;
       let done = 0;
       let nextItem = null;
       phases.forEach((ph) => {
         (ph.tasks || []).forEach((t) => {
+          if (isFamilyVisit && (t.familyVisitHide || t.id === 'dr-m6' || t.id === 'dr-m7')) return;
           total += 1;
           if (t.done) done += 1;
           else if (!nextItem) nextItem = { phaseId: ph.id, phaseTitle: dr.mode === 'fasting' && ph.fastingTitle ? ph.fastingTitle : ph.title, task: t };
@@ -1297,6 +1751,20 @@ window.AuraApp = (() => {
           <span class="badge badge-gold">${modeLabel}</span>
           <span class="badge badge-mint">${done} / ${total} منجز</span>
           <span class="fold-summary-text">✨ جميع مهام التنظيف في هذا الوضع منجزة!</span>
+        </div>`;
+    }
+
+    if (cardId === 'cleaningSuppliesCard') {
+      const supplies = (App.state.home && Array.isArray(App.state.home.cleaningSupplies) ? App.state.home.cleaningSupplies : []);
+      const avail = supplies.filter((x) => x.status === 'available').length;
+      const low = supplies.filter((x) => x.status === 'low').length;
+      const out = supplies.filter((x) => x.status === 'out').length;
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-mint">🟢 متوفر: ${avail}</span>
+          ${low > 0 ? `<span class="badge badge-gold">🟡 قارب: ${low}</span>` : ''}
+          ${out > 0 ? `<span class="badge badge-rose">🔴 نفد: ${out}</span>` : ''}
+          <span class="fold-summary-text">🧴 إجمالي أدوات ومنظفات الشقة: <strong>${supplies.length}</strong> أصناف</span>
         </div>`;
     }
 
@@ -1428,6 +1896,52 @@ window.AuraApp = (() => {
         </div>`;
     }
 
+    if (cardId === 'healthSpecialistStockCard' || cardId === 'kitchenSpecialistStockCard') {
+      const items = (App.state.health && Array.isArray(App.state.health.specialistStock) ? App.state.health.specialistStock : []);
+      const lowCount = items.filter((i) => i.status === 'low' || i.status === 'out' || i.status === 'half').length;
+      const abundantCount = items.filter((i) => i.status === 'abundant' || i.status === 'available').length;
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-mint">🟢 متوفر: ${abundantCount}</span>
+          <span class="badge ${lowCount > 0 ? 'badge-peach' : 'badge-sky'}">🟡 متابعة/قارب: ${lowCount}</span>
+          <span class="fold-summary-text">🌿 إجمالي منتجات الأخصائية: <strong>${items.length}</strong> منتجات جاهزة للإدراج في الروتين</span>
+        </div>`;
+    }
+
+    if (cardId === 'prepStorageGuideCard') {
+      const guide = (App.state.kitchen && App.state.kitchen.prepStorageGuide) || {};
+      const frz = Array.isArray(guide.freezerStock) ? guide.freezerStock : [];
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-sky">❄️ بالفريزر: ${frz.length} أصناف</span>
+          <span class="badge badge-peach">⚡ منقذات 5 دقائق جاهزة</span>
+          <span class="fold-summary-text">${frz[0] ? `<strong>أحدث صنف مفرز:</strong> ${escapeHtml(frz[0].name)} (${escapeHtml(frz[0].qty || '')})` : 'افتحي الدليل لتسجيل أصناف الفريزر وحفظ الخضار والبروتين'}</span>
+        </div>`;
+    }
+
+    if (cardId === 'pregnancyPrepCard') {
+      const pp = App.state.pregnancyPrep || { checklist: [] };
+      const list = Array.isArray(pp.checklist) ? pp.checklist : [];
+      const done = list.filter((x) => x.done).length;
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-mint">${done} / ${list.length} خطوات</span>
+          <span class="fold-summary-text">🤰 خطة الاستعداد للحمل وحمض الفوليك وأشعة الصبغة</span>
+        </div>`;
+    }
+
+    if (cardId === 'husbandCornerCard') {
+      const hc = App.state.husbandCorner || { weeklyTouches: [], occasions: [] };
+      const touches = Array.isArray(hc.weeklyTouches) ? hc.weeklyTouches : [];
+      const done = touches.filter((t) => t.done).length;
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-peach">🤍 لمسات الأسبوع: ${done} / ${touches.length}</span>
+          <span class="badge badge-gold">🎉 مناسبات: ${(hc.occasions || []).length}</span>
+          <span class="fold-summary-text">تفضيلات زوجي ولمسات الاهتمام الأسبوعية</span>
+        </div>`;
+    }
+
     return '';
   };
 
@@ -1514,6 +2028,7 @@ window.AuraApp = (() => {
     applyAtmosphere();
     applyOverviewWidgets();
     renderBackupReminder();
+    renderNextStepNow();
     renderCollapsedCards();
   };
   App.renderAll = renderAll;
@@ -1599,6 +2114,104 @@ window.AuraApp = (() => {
         }
       }
     });
+
+    // Next Step Now Bar Actions
+    if ($('#nextStepDoneBtn')) {
+      $('#nextStepDoneBtn').addEventListener('click', (e) => {
+        if (!currentNextStepRef) return;
+        const ph = ((App.state.dailyRoutine && App.state.dailyRoutine.phases) || []).find(
+          (p) => p.id === currentNextStepRef.phaseId
+        );
+        const task = ph && (ph.tasks || []).find((t) => String(t.id) === String(currentNextStepRef.task.id));
+        if (task) {
+          task.done = true;
+          App.state.weeklyPoints = Math.min(100, (Number(App.state.weeklyPoints) || 0) + 3);
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderAll();
+          showToast(`⚡✓ أحسنتِ! تم إنجاز "${task.text}" الآن!`);
+        }
+      });
+    }
+    if ($('#nextStepTimerBtn')) {
+      $('#nextStepTimerBtn').addEventListener('click', () => {
+        if (!currentNextStepRef) return;
+        const taskRef = currentNextStepRef;
+        startFloatingTimer(taskRef.task.text, 5 * 60, () => {
+          showToast(`✨ انتهى مؤقت الـ 5 دقائق لـ "${taskRef.task.text}"!`);
+        });
+        showToast('⏱️ بدأ مؤقت التركيز 5 دقائق للخطوة القادمة!');
+      });
+    }
+
+    // Floating & Fullscreen Live Timer Controls
+    if ($('#floatingTimerExpandBtn')) {
+      $('#floatingTimerExpandBtn').addEventListener('click', () => {
+        if ($('#fullscreenTimerOverlay')) $('#fullscreenTimerOverlay').classList.remove('hidden');
+      });
+    }
+    if ($('#fullscreenTimerCloseBtn')) {
+      $('#fullscreenTimerCloseBtn').addEventListener('click', () => {
+        if ($('#fullscreenTimerOverlay')) $('#fullscreenTimerOverlay').classList.add('hidden');
+      });
+    }
+    const toggleFloatingPause = () => {
+      if (!floatingTimerState.active) return;
+      floatingTimerState.paused = !floatingTimerState.paused;
+      updateFloatingTimerUI();
+    };
+    if ($('#floatingTimerPauseBtn')) $('#floatingTimerPauseBtn').addEventListener('click', toggleFloatingPause);
+    if ($('#fullscreenTimerPauseBtn')) $('#fullscreenTimerPauseBtn').addEventListener('click', toggleFloatingPause);
+    if ($('#floatingTimerStopBtn')) $('#floatingTimerStopBtn').addEventListener('click', stopFloatingTimer);
+    if ($('#fullscreenTimerDoneBtn')) {
+      $('#fullscreenTimerDoneBtn').addEventListener('click', () => {
+        const cb = floatingTimerState.onComplete;
+        const lbl = floatingTimerState.label;
+        stopFloatingTimer();
+        burstSparkles();
+        if (typeof cb === 'function') cb();
+        else showToast(`🎉 رائعة! تم إنجاز "${lbl}"!`);
+      });
+    }
+
+    // End-of-Day Reflection Modal
+    if ($('#openEodReviewBtn')) {
+      $('#openEodReviewBtn').addEventListener('click', () => {
+        renderEodReviewModal();
+        openModal('eodReviewModal');
+      });
+    }
+    if ($('#eodRatingBtns')) {
+      $('#eodRatingBtns').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-eod-rating]');
+        if (!btn) return;
+        selectedEodRating = Number(btn.dataset.eodRating) || 4;
+        $$('.eod-rate-btn').forEach((b) => {
+          b.classList.toggle('active-state', Number(b.dataset.eodRating) === selectedEodRating);
+        });
+      });
+    }
+    if ($('#saveEodReviewBtn')) {
+      $('#saveEodReviewBtn').addEventListener('click', () => {
+        const win = ($('#eodWinInput') && $('#eodWinInput').value.trim()) || '';
+        const tomorrowFocus = ($('#eodTomorrowInput') && $('#eodTomorrowInput').value.trim()) || '';
+        if (!Array.isArray(App.state.endOfDayReviews)) App.state.endOfDayReviews = [];
+        const today = todayISO();
+        const existingIdx = App.state.endOfDayReviews.findIndex((r) => r.date === today);
+        const rec = { date: today, rating: selectedEodRating, win, tomorrowFocus };
+        if (existingIdx >= 0) App.state.endOfDayReviews[existingIdx] = rec;
+        else App.state.endOfDayReviews.unshift(rec);
+        if (win) {
+          App.state.wins = App.state.wins || [];
+          App.state.wins.unshift({ id: Date.now(), text: `🌙 ${win}`, date: today });
+        }
+        saveState();
+        renderAll();
+        renderEodReviewModal();
+        burstSparkles();
+        showToast('🌙✨ تم حفظ تقييم يومكِ بكل لطف — ليلة هادئة ومريحة!');
+      });
+    }
 
     // Dual Theme Switcher
     if ($('#themeToggleBtn')) {
@@ -1722,6 +2335,10 @@ window.AuraApp = (() => {
         App.state.energy = btn.dataset.energy;
         saveState();
         applyModes();
+        if (App.renderKitchen) App.renderKitchen();
+        if (App.state.energy === 'low') {
+          showToast('🔋 طاقتكِ منخفضة اليوم — أظهرنا لكِ منقذات الـ 5 دقائق في الأعلى والمطبخ ✨');
+        }
       });
     });
 
@@ -1734,6 +2351,20 @@ window.AuraApp = (() => {
     };
     if ($('#restDayBtn')) $('#restDayBtn').addEventListener('click', toggleRest);
     if ($('#endRestDayBtn')) $('#endRestDayBtn').addEventListener('click', toggleRest);
+
+    // Family Visit Mode (🏡 زيارة بيت أهلي)
+    const toggleFamilyVisit = () => {
+      App.state.familyVisitMode = !App.state.familyVisitMode;
+      saveState();
+      renderAll();
+      showToast(
+        App.state.familyVisitMode
+          ? '🏡🤍 وضع زيارة بيت أهلي مفعّل — استمتعي بوقتكِ مع أهلكِ!'
+          : '✨ تم إنهاء وضع زيارة بيت أهلي وإعادة عرض مهام الشقة.'
+      );
+    };
+    if ($('#familyVisitBtn')) $('#familyVisitBtn').addEventListener('click', toggleFamilyVisit);
+    if ($('#endFamilyVisitBtn')) $('#endFamilyVisitBtn').addEventListener('click', toggleFamilyVisit);
 
     // Focus Mode
     const toggleFocusMode = () => {
@@ -1771,15 +2402,18 @@ window.AuraApp = (() => {
     if ($('#startRandomTimerBtn')) {
       $('#startRandomTimerBtn').addEventListener('click', () => {
         if (randomTimerInterval) clearInterval(randomTimerInterval);
+        const stepLabel = ($('#randomStepText') && $('#randomStepText').textContent) || 'خطوة 10 دقائق';
+        startFloatingTimer(stepLabel, randomSeconds, () => {
+          showToast('🎉 رائعة! أنجزتِ خطوة الـ 10 دقائق!');
+        });
         showToast('⏱️ انطلقنا! 10 دقائق فقط وتنتهي الخطوة!');
         randomTimerInterval = setInterval(() => {
-          randomSeconds--;
-          if ($('#randomTimerDisplay')) $('#randomTimerDisplay').textContent = formatTimer(Math.max(0, randomSeconds));
-          if (randomSeconds <= 0) {
+          if (!floatingTimerState.active) {
             clearInterval(randomTimerInterval);
-            burstSparkles();
-            showToast('🎉 رائعة! أنجزتِ خطوة الـ 10 دقائق!');
+            return;
           }
+          randomSeconds = floatingTimerState.seconds;
+          if ($('#randomTimerDisplay')) $('#randomTimerDisplay').textContent = formatTimer(Math.max(0, randomSeconds));
         }, 1000);
       });
     }

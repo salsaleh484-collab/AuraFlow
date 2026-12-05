@@ -9,8 +9,240 @@
   const App = window.AuraApp;
   const { $, $$, escapeHtml, todayISO, daysUntil, saveState, showToast, burstSparkles, openModal, closeModal, defaultState, addToGroceries } = App;
   const renderAll = () => App.renderAll();
+  const SPECIALIST_STATUS_META = {
+    abundant: { label: '🟢 متوفر بكثرة', badgeClass: 'badge-mint' },
+    available: { label: '🟢 متوفر', badgeClass: 'badge-mint' },
+    half: { label: '🟡 نصف الكمية', badgeClass: 'badge-gold' },
+    low: { label: '🟡 قارب على النفاد', badgeClass: 'badge-peach' },
+    out: { label: '🔴 نفد', badgeClass: 'badge-rose' }
+  };
+
+  const ensureSpecialistStock = () => {
+    if (!App.state.health) App.state.health = defaultState().health;
+    if (!Array.isArray(App.state.health.specialistStock) || !App.state.health.specialistStock.length) {
+      App.state.health.specialistStock = defaultState().health.specialistStock.map((x) => ({ ...x }));
+    }
+    return App.state.health.specialistStock;
+  };
+
+  const renderSpecialistStock = () => {
+    const roots = $$('[data-specialist-stock-root]');
+    if (!roots.length) return;
+    const stock = ensureSpecialistStock();
+    $$('[data-specialist-count-badge]').forEach((b) => {
+      b.textContent = `${stock.length} منتجات`;
+    });
+
+    const html = `
+      <div class="specialist-stock-grid">
+        ${stock
+          .map((item) => {
+            const st = item.status || 'available';
+            const meta = SPECIALIST_STATUS_META[st] || SPECIALIST_STATUS_META.available;
+            return `
+            <div class="specialist-item-card status-${escapeHtml(st)}">
+              <div class="flex-between" style="align-items:flex-start; gap:8px;">
+                <div>
+                  <strong style="font-size:0.95rem;">🌿 ${escapeHtml(item.name)}</strong>
+                  <div class="text-muted" style="font-size:0.78rem; margin-top:2px;">⏰ ${escapeHtml(item.timing || 'حسب الخطة')}</div>
+                </div>
+                <div class="flex-gap">
+                  <select class="specialist-status-select" data-ss-status="${item.id}" aria-label="حالة المنتج">
+                    <option value="abundant" ${st === 'abundant' ? 'selected' : ''}>🟢 متوفر بكثرة</option>
+                    <option value="available" ${st === 'available' ? 'selected' : ''}>🟢 متوفر</option>
+                    <option value="half" ${st === 'half' ? 'selected' : ''}>🟡 نصف الكمية</option>
+                    <option value="low" ${st === 'low' ? 'selected' : ''}>🟡 قارب على النفاد</option>
+                    <option value="out" ${st === 'out' ? 'selected' : ''}>🔴 نفد</option>
+                  </select>
+                  <button type="button" class="btn btn-sm" data-ss-del="${item.id}" title="حذف المنتج">✕</button>
+                </div>
+              </div>
+              <div>
+                <label class="text-muted" style="font-size:0.75rem; display:block; margin-bottom:3px;">📦 الكمية المتبقية / الملاحظة:</label>
+                <input type="text" class="specialist-qty-input" data-ss-qty="${item.id}" value="${escapeHtml(item.qty || '')}" placeholder="مثلاً: 14 مغلف متبقي..." />
+              </div>
+              <div class="flex-between" style="gap:6px; margin-top:auto;">
+                <span class="badge ${meta.badgeClass}">${meta.label}</span>
+                <button type="button" class="btn btn-sm btn-sky" data-ss-routine="${item.id}">🔄 إدراج / استبدال في روتيني اليومي</button>
+              </div>
+            </div>`;
+          })
+          .join('')}
+      </div>
+      <div class="glass-card-inner">
+        <div class="mb-8"><strong>➕ إضافة منتج جديد لمستودع الرشاقة السعيدة</strong></div>
+        <div class="form-row">
+          <input type="text" data-ss-new-name placeholder="اسم المنتج (مثلاً: ألياف، شاي أخضر...)" style="flex:1.1 1 160px;" />
+          <input type="text" data-ss-new-qty placeholder="الكمية (مثلاً: كرتون واحد - 20 مغلف)" style="flex:1.1 1 160px;" />
+          <input type="text" data-ss-new-timing placeholder="التوقيت (مثلاً: قبل العشاء بنصف ساعة)" style="flex:1 1 150px;" />
+          <select data-ss-new-status style="flex:0.7 1 130px;">
+            <option value="abundant">🟢 متوفر بكثرة</option>
+            <option value="available" selected>🟢 متوفر</option>
+            <option value="half">🟡 نصف الكمية</option>
+            <option value="low">🟡 قارب على النفاد</option>
+            <option value="out">🔴 نفد</option>
+          </select>
+          <button type="button" class="btn btn-sm btn-mint" data-ss-add-btn style="flex:0 0 auto;">+ إضافة للمستودع</button>
+        </div>
+      </div>`;
+
+    roots.forEach((root) => {
+      root.innerHTML = html;
+    });
+  };
+
+  let activeReplaceProdId = null;
+  let lastVisitSummaryText = '';
+
+  const populateRoutineReplaceTargets = (phaseId) => {
+    const sel = $('#routineReplaceTargetSelect');
+    if (!sel) return;
+    const dr = App.state.dailyRoutine || { phases: [] };
+    const ph = (dr.phases || []).find((p) => p.id === phaseId) || (dr.phases || [])[0];
+    const tasks = (ph && ph.tasks) || [];
+    sel.innerHTML =
+      '<option value="__add__">➕ إضافة كمهمة جديدة في هذه المرحلة</option>' +
+      tasks.map((t) => `<option value="${escapeHtml(t.id)}">🔄 استبدال مكان: ${escapeHtml(t.text)}</option>`).join('');
+  };
+
+  const openRoutineReplaceModal = (prodId) => {
+    const stock = ensureSpecialistStock();
+    const prod = stock.find((x) => String(x.id) === String(prodId));
+    if (!prod) return;
+    activeReplaceProdId = prod.id;
+    if ($('#routineReplaceProdLabel')) {
+      $('#routineReplaceProdLabel').textContent = `المنتج: ${prod.name} (${prod.timing || 'حسب الخطة'})`;
+    }
+    const phaseSel = $('#routineReplacePhaseSelect');
+    const defaultPhase = prod.routinePhase || 'morning';
+    if (phaseSel) phaseSel.value = defaultPhase;
+    if ($('#routineReplaceTimeInput')) $('#routineReplaceTimeInput').value = '';
+    populateRoutineReplaceTargets(defaultPhase);
+    openModal('routineReplaceModal');
+  };
+
+  const openVisitSummaryModal = (mode = 'stock') => {
+    const stock = ensureSpecialistStock();
+    const abundant = stock.filter((x) => x.status === 'abundant' || x.status === 'available');
+    const needsAttention = stock.filter((x) => x.status === 'low' || x.status === 'out' || x.status === 'half');
+
+    const titleEl = $('#visitSummaryModalTitle');
+    const subEl = $('#visitSummaryModalSub');
+    const bodyEl = $('#visitSummaryModalBody');
+    if (!bodyEl) return;
+
+    if (mode === 'stock') {
+      if (titleEl) titleEl.textContent = '📋 ملخص المخزون لزيارة الأخصائية';
+      if (subEl) subEl.textContent = 'المتوفر بكثرة مقابل المنتجات التي قاربت على النفاد لتنسيق خطتكِ بذكاء';
+      bodyEl.innerHTML = `
+        <div class="visit-summary-grid">
+          <div class="visit-summary-box">
+            <h4>🟢 المتوفر والمتوفر بكثرة (${abundant.length})</h4>
+            <ul class="prep-guide-list">
+              ${
+                abundant.length
+                  ? abundant.map((i) => `<li><strong>${escapeHtml(i.name)}</strong>: ${escapeHtml(i.qty)} (${escapeHtml(i.timing)})</li>`).join('')
+                  : '<li>لا يوجد منتجات متوفرة حالياً</li>'
+              }
+            </ul>
+          </div>
+          <div class="visit-summary-box">
+            <h4>🟡🔴 الناقص / نصف الكمية / قارب على النفاد (${needsAttention.length})</h4>
+            <ul class="prep-guide-list">
+              ${
+                needsAttention.length
+                  ? needsAttention
+                      .map((i) => {
+                        const m = SPECIALIST_STATUS_META[i.status] || SPECIALIST_STATUS_META.low;
+                        return `<li><strong>${escapeHtml(i.name)}</strong> [${m.label}]: ${escapeHtml(i.qty)}</li>`;
+                      })
+                      .join('')
+                  : '<li>✨ كل المنتجات متوفرة بشكل ممتاز!</li>'
+              }
+            </ul>
+          </div>
+        </div>`;
+
+      lastVisitSummaryText =
+        `📋 ملخص مستودع الرشاقة السعيدة لزيارة الأخصائية (${todayISO()}):\n\n` +
+        `🟢 المتوفر:\n` +
+        (abundant.map((i) => `- ${i.name}: ${i.qty} (${i.timing})`).join('\n') || '- لا يوجد') +
+        `\n\n🟡🔴 الناقص / قارب على النفاد:\n` +
+        (needsAttention.map((i) => `- ${i.name}: ${i.qty}`).join('\n') || '- لا يوجد');
+    } else {
+      if (titleEl) titleEl.textContent = '🩺 وضع ملخص الزيارة الشامل للأخصائية';
+      if (subEl) subEl.textContent = 'يجمع آخر قياس InBody + التزام الماء + التمارين والخطوات + مخزون منتجات الرشاقة السعيدة';
+
+      const inbodyList = ((App.state.fitness && App.state.fitness.inbody) || [])
+        .slice()
+        .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+      const latestIb = inbodyList[inbodyList.length - 1];
+      const waterMl = (App.state.kitchen && App.state.kitchen.waterMl) || 0;
+      const waterGoal = (App.state.kitchen && App.state.kitchen.waterGoalMl) || 2500;
+      const waterPct = Math.min(100, Math.round((waterMl / Math.max(200, waterGoal)) * 100));
+      const workouts = (App.state.fitness && App.state.fitness.workouts) || [];
+      const wDone = workouts.filter((w) => w.done).length;
+      const steps = (App.state.fitness && App.state.fitness.dailySteps) || 0;
+      const sleep = (App.state.fitness && App.state.fitness.sleepHours) || 0;
+      const targetW = (App.state.profile && App.state.profile.targetWeight) || 55.4;
+
+      bodyEl.innerHTML = `
+        <div class="visit-summary-grid">
+          <div class="visit-summary-box">
+            <h4>⚖️ آخر قياس InBody (${latestIb ? escapeHtml(latestIb.date) : 'غير مسجل'})</h4>
+            ${
+              latestIb
+                ? `<ul class="prep-guide-list">
+                    <li>الوزن: <strong>${latestIb.weight} كجم</strong> (الهدف: ${targetW} كجم)</li>
+                    <li>الكتلة العضلية (SMM): <strong>${latestIb.smm ?? '—'} كجم</strong></li>
+                    <li>كتلة الدهون: <strong>${latestIb.fatMass ?? '—'} كجم</strong> (${latestIb.pbf ?? '—'}%)</li>
+                    <li>BMI: <strong>${latestIb.bmi ?? '—'}</strong> • الدهون الحشوية VFL: <strong>${latestIb.vfl ?? '—'}</strong></li>
+                    <li>محيط الخصر: <strong>${latestIb.waistCm ?? '—'} سم</strong> • النتيجة: <strong>${latestIb.totalScore ?? '—'}</strong></li>
+                    ${latestIb.specialistNote ? `<li>🩺 تعليق الأخصائية: <em>${escapeHtml(latestIb.specialistNote)}</em></li>` : ''}
+                  </ul>`
+                : '<p class="text-muted">لا يوجد قياس مسجل بعد</p>'
+            }
+          </div>
+          <div class="visit-summary-box">
+            <h4>💧 الالتزام بالماء والرياضة</h4>
+            <ul class="prep-guide-list">
+              <li>الماء اليوم: <strong>${waterMl} / ${waterGoal} مل (${waterPct}%)</strong></li>
+              <li>تمارين اليوم المنجزة: <strong>${wDone} / ${workouts.length}</strong></li>
+              <li>الخطوات اليومية: <strong>${steps.toLocaleString('ar-SA')} خطوة</strong></li>
+              <li>ساعات النوم: <strong>${sleep} ساعة</strong></li>
+            </ul>
+          </div>
+          <div class="visit-summary-box">
+            <h4>🟢 المتوفر من المنتجات (${abundant.length})</h4>
+            <ul class="prep-guide-list">
+              ${abundant.map((i) => `<li><strong>${escapeHtml(i.name)}</strong>: ${escapeHtml(i.qty)}</li>`).join('') || '<li>لا يوجد</li>'}
+            </ul>
+          </div>
+          <div class="visit-summary-box">
+            <h4>🟡🔴 قارب على النفاد / نصف الكمية (${needsAttention.length})</h4>
+            <ul class="prep-guide-list">
+              ${needsAttention.map((i) => `<li><strong>${escapeHtml(i.name)}</strong>: ${escapeHtml(i.qty)}</li>`).join('') || '<li>كل المنتجات متوفرة</li>'}
+            </ul>
+          </div>
+        </div>`;
+
+      lastVisitSummaryText =
+        `🩺 ملخص زيارة الأخصائية (${todayISO()}):\n` +
+        (latestIb
+          ? `⚖️ InBody (${latestIb.date}): الوزن ${latestIb.weight} كجم | العضلات ${latestIb.smm} | الدهون ${latestIb.fatMass} كجم (${latestIb.pbf}%) | BMI ${latestIb.bmi} | VFL ${latestIb.vfl}\n`
+          : '') +
+        `💧 الماء اليوم: ${waterMl}/${waterGoal} مل (${waterPct}%)\n` +
+        `💪 التمارين: ${wDone}/${workouts.length} | الخطوات: ${steps} | النوم: ${sleep} س\n` +
+        `🟢 المتوفر: ${abundant.map((i) => `${i.name} (${i.qty})`).join('، ') || 'لا يوجد'}\n` +
+        `🟡🔴 قارب/ناقص: ${needsAttention.map((i) => `${i.name} (${i.qty})`).join('، ') || 'لا يوجد'}`;
+    }
+
+    openModal('visitSummaryModal');
+  };
+
   const renderHealth = () => {
     const h = App.state.health;
+    renderSpecialistStock();
     $('#lastPeriodDate').value = h.lastPeriodDate || '';
     $('#cycleLengthInput').value = h.cycleLength || 28;
 
@@ -2455,8 +2687,162 @@
           }
         });
       }
+
+      // Specialist Products Warehouse & Visit Summary Mode Actions
+      const openSummaryBtn = e.target.closest('[data-open-specialist-summary]');
+      if (openSummaryBtn) {
+        openVisitSummaryModal(openSummaryBtn.dataset.openSpecialistSummary || 'stock');
+        return;
+      }
+
+      const ssRoutineBtn = e.target.closest('[data-ss-routine]');
+      if (ssRoutineBtn) {
+        openRoutineReplaceModal(ssRoutineBtn.dataset.ssRoutine);
+        return;
+      }
+
+      const ssDelBtn = e.target.closest('[data-ss-del]');
+      if (ssDelBtn) {
+        const stock = ensureSpecialistStock();
+        const idx = stock.findIndex((x) => String(x.id) === String(ssDelBtn.dataset.ssDel));
+        if (idx >= 0) {
+          const [removed] = stock.splice(idx, 1);
+          saveState();
+          renderSpecialistStock();
+          showToast(`🗑️ تم حذف "${removed.name}" من المستودع`, {
+            onUndo: () => {
+              stock.splice(idx, 0, removed);
+              saveState();
+              renderSpecialistStock();
+            }
+          });
+        }
+        return;
+      }
+
+      const ssAddBtn = e.target.closest('[data-ss-add-btn]');
+      if (ssAddBtn) {
+        const container = ssAddBtn.closest('.specialist-stock-container');
+        if (!container) return;
+        const name = (container.querySelector('[data-ss-new-name]') && container.querySelector('[data-ss-new-name]').value.trim()) || '';
+        const qty = (container.querySelector('[data-ss-new-qty]') && container.querySelector('[data-ss-new-qty]').value.trim()) || 'متوفر';
+        const timing = (container.querySelector('[data-ss-new-timing]') && container.querySelector('[data-ss-new-timing]').value.trim()) || 'حسب الخطة';
+        const status = (container.querySelector('[data-ss-new-status]') && container.querySelector('[data-ss-new-status]').value) || 'available';
+        if (!name) return;
+        const stock = ensureSpecialistStock();
+        stock.push({
+          id: `ss-${Date.now()}`,
+          name,
+          qty,
+          timing,
+          status,
+          routinePhase: 'noon'
+        });
+        saveState();
+        renderSpecialistStock();
+        showToast(`🌿 تمت إضافة "${name}" إلى مستودع الرشاقة السعيدة!`);
+      }
     });
+
+    // Specialist Stock Status & Quantity Changes (Synced across Health & Kitchen)
+    document.addEventListener('change', (e) => {
+      const statusSel = e.target.closest('[data-ss-status]');
+      if (statusSel) {
+        const stock = ensureSpecialistStock();
+        const item = stock.find((x) => String(x.id) === String(statusSel.dataset.ssStatus));
+        if (item) {
+          item.status = statusSel.value;
+          saveState();
+          renderSpecialistStock();
+          const m = SPECIALIST_STATUS_META[item.status] || SPECIALIST_STATUS_META.available;
+          showToast(`🌿 تم تحديث حالة "${item.name}" إلى: ${m.label}`);
+        }
+        return;
+      }
+
+      const qtyInp = e.target.closest('[data-ss-qty]');
+      if (qtyInp) {
+        const stock = ensureSpecialistStock();
+        const item = stock.find((x) => String(x.id) === String(qtyInp.dataset.ssQty));
+        if (item) {
+          item.qty = qtyInp.value.trim();
+          saveState();
+          renderSpecialistStock();
+          showToast(`📦 تم حفظ كمية "${item.name}"!`);
+        }
+      }
+    });
+
+    // Fitness Full Visit Summary Mode Button
+    if ($('#openVisitSummaryBtn')) {
+      $('#openVisitSummaryBtn').addEventListener('click', () => openVisitSummaryModal('full'));
+    }
+
+    // Copy Visit Summary Button
+    if ($('#copyVisitSummaryBtn')) {
+      $('#copyVisitSummaryBtn').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(lastVisitSummaryText);
+          showToast('📋 تم نسخ ملخص الزيارة إلى الحافظة بنجاح!');
+        } catch {
+          showToast('📋 يمكنكِ تحديد النص ونسخه مباشرة');
+        }
+      });
+    }
+
+    // Routine Replace Modal Phase Change & Confirm
+    if ($('#routineReplacePhaseSelect')) {
+      $('#routineReplacePhaseSelect').addEventListener('change', (e) => {
+        populateRoutineReplaceTargets(e.target.value);
+      });
+    }
+
+    if ($('#confirmRoutineReplaceBtn')) {
+      $('#confirmRoutineReplaceBtn').addEventListener('click', () => {
+        const stock = ensureSpecialistStock();
+        const prod = stock.find((x) => String(x.id) === String(activeReplaceProdId));
+        if (!prod) return;
+        const phaseId = ($('#routineReplacePhaseSelect') && $('#routineReplacePhaseSelect').value) || 'morning';
+        const targetId = ($('#routineReplaceTargetSelect') && $('#routineReplaceTargetSelect').value) || '__add__';
+        const time = ($('#routineReplaceTimeInput') && $('#routineReplaceTimeInput').value.trim()) || '';
+
+        const dr = App.state.dailyRoutine;
+        if (!dr || !Array.isArray(dr.phases)) return;
+        const ph = dr.phases.find((p) => p.id === phaseId) || dr.phases[0];
+        if (!ph) return;
+        ph.tasks = ph.tasks || [];
+
+        const newText = `${prod.name} — ${prod.timing || 'حسب الخطة'} 🌿`;
+        if (targetId === '__add__') {
+          ph.tasks.push({
+            id: `dr-ss-${Date.now()}`,
+            text: newText,
+            time,
+            priority: 'essential',
+            fastingHint: newText,
+            done: false
+          });
+          showToast(`✨ تم إدراج "${prod.name}" في روتينكِ اليومي!`);
+        } else {
+          const existing = ph.tasks.find((t) => String(t.id) === String(targetId));
+          if (existing) {
+            existing.text = newText;
+            if (time) existing.time = time;
+            existing.priority = 'essential';
+            existing.fastingHint = newText;
+            existing.done = false;
+            showToast(`🔄 تم استبدال المهمة بـ "${prod.name}" في روتينكِ اليومي!`);
+          }
+        }
+        prod.routinePhase = phaseId;
+        saveState();
+        closeModal('routineReplaceModal');
+        renderAll();
+      });
+    }
   };
+
+  App.renderSpecialistStock = renderSpecialistStock;
 
   App.renderHealth = renderHealth;
   App.renderSkincareProtocol = renderSkincareProtocol;

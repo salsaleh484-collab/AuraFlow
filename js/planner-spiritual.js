@@ -314,6 +314,31 @@
     routineTimerTaskId = taskId;
     routineTimerSeconds = 2 * 60;
 
+    const drForLabel = ensureDailyRoutineState();
+    const phForLabel = drForLabel.phases.find((p) => p.id === phaseId);
+    const taskForLabel = phForLabel && (phForLabel.tasks || []).find((t) => t.id === taskId);
+    if (App.startFloatingTimer) {
+      App.startFloatingTimer(
+        (taskForLabel && taskForLabel.text) || 'نسخة 2 دقيقة',
+        2 * 60,
+        () => {
+          if (routineTimerInterval) clearInterval(routineTimerInterval);
+          routineTimerInterval = null;
+          routineTimerTaskId = null;
+          const dr = ensureDailyRoutineState();
+          const ph = dr.phases.find((p) => p.id === phaseId);
+          const task = ph && (ph.tasks || []).find((t) => t.id === taskId);
+          if (task && !task.done) {
+            task.done = true;
+            App.state.weeklyPoints = Math.min(100, (App.state.weeklyPoints || 0) + 3);
+            saveState();
+          }
+          showToast('🐼✨ رائع! أنهيتِ نسخة الدقيقتين وتم احتساب المهمة!');
+          renderAll();
+        }
+      );
+    }
+
     routineTimerInterval = setInterval(() => {
       routineTimerSeconds--;
       const pill = document.querySelector(`[data-rtimer-for="${taskId}"]`);
@@ -361,10 +386,14 @@
 
     let total = 0;
     let done = 0;
+    const isFamilyVisit = Boolean(App.state.familyVisitMode);
 
     grid.innerHTML = dr.phases
       .map((ph) => {
-        const tasks = Array.isArray(ph.tasks) ? ph.tasks : [];
+        const rawTasks = Array.isArray(ph.tasks) ? ph.tasks : [];
+        const tasks = isFamilyVisit
+          ? rawTasks.filter((t) => !(t.familyVisitHide || t.id === 'dr-m6' || t.id === 'dr-m7'))
+          : rawTasks;
         const phDone = tasks.filter((t) => t.done).length;
         total += tasks.length;
         done += phDone;
@@ -375,17 +404,28 @@
               <strong style="font-size:0.95rem;">${escapeHtml(heading)}</strong>
               <span class="badge ${phDone === tasks.length && tasks.length > 0 ? 'badge-mint' : 'badge-sky'}">${phDone}/${tasks.length}</span>
             </div>
-            <div class="check-list">
+            <div class="check-list" data-routine-phase-list="${ph.id}">
               ${tasks
-                .map((t) => {
+                .map((t, idx) => {
                   const isRunning = routineTimerInterval && routineTimerTaskId === t.id;
                   const ironHighlight = Boolean(t.isIronRule && dr.ironDay);
+                  const isEssential = t.priority === 'essential';
+                  const timeStr = (t.time || '').trim();
                   return `
-                    <div class="routine-task-row ${t.done ? 'checked' : ''} ${ironHighlight ? 'iron-highlight' : ''}">
+                    <div class="routine-task-row draggable-row ${t.done ? 'checked' : ''} ${ironHighlight ? 'iron-highlight' : ''}" draggable="true" data-drag-phase="${ph.id}" data-drag-idx="${idx}">
+                      <span class="drag-handle" title="اسحبي لإعادة الترتيب">↕️</span>
                       <div class="routine-task-content" data-toggle-rtask="${ph.id}|${t.id}">
                         <span class="custom-check" style="margin-top:2px;">${t.done ? '✓' : ''}</span>
                         <div>
                           <div class="routine-task-title">${escapeHtml(t.text)}</div>
+                          <div class="routine-task-meta-row">
+                            <button type="button" class="routine-time-btn ${timeStr ? 'has-time' : ''}" data-edit-rtime="${ph.id}|${t.id}" title="تعديل أو تحديد ساعة المهمة (اختياري)">
+                              🕒 ${timeStr ? escapeHtml(timeStr) : '+ ساعة'}
+                            </button>
+                            <button type="button" class="routine-priority-btn ${isEssential ? 'is-essential' : 'is-flexible'}" data-toggle-rprio="${ph.id}|${t.id}" title="اضغطي للتبديل بين أساسي لا يُؤجّل ومرن حسب الطاقة">
+                              ${isEssential ? '⭐ أساسي لا يُؤجّل' : '🌿 مرن حسب الطاقة'}
+                            </button>
+                          </div>
                           ${
                             ironHighlight
                               ? '<div class="mt-4"><span class="badge badge-peach">🩸 اليوم يوم حديد: حبة الحديد على الريق وتأجيل قهوة مايكرو والفطور ساعتين</span></div>'
@@ -407,6 +447,7 @@
                         <button type="button" class="btn btn-sm btn-mint btn-lazy-2m" data-lazy-rtask="${ph.id}|${t.id}" title="ابدئي نسخة دقيقتين فقط لتفادي التأجيل">
                           ${isRunning ? '⏹️ إيقاف' : '🐼 نسخة 2 دقيقة'}
                         </button>
+                        <button type="button" class="btn btn-sm" data-del-rtask="${ph.id}|${t.id}" title="حذف المهمة">✕</button>
                       </div>
                     </div>`;
                 })
@@ -2164,6 +2205,69 @@
         return;
       }
 
+      const editTimeBtn = e.target.closest('[data-edit-rtime]');
+      if (editTimeBtn) {
+        e.stopPropagation();
+        const [phaseId, taskId] = editTimeBtn.dataset.editRtime.split('|');
+        const dr = ensureDailyRoutineState();
+        const ph = dr.phases.find((p) => p.id === phaseId);
+        const task = ph && (ph.tasks || []).find((t) => t.id === taskId);
+        if (task) {
+          const val = prompt('🕒 حدّدي ساعة المهمة (مثلاً: 12:30 م أو 08:00 ص — اتركيه فارغاً للإلغاء):', task.time || '');
+          if (val !== null) {
+            task.time = val.trim();
+            saveState();
+            renderDailyRoutine();
+            if (App.renderNextStepNow) App.renderNextStepNow();
+            showToast(task.time ? `🕒 تم تحديد الساعة: ${task.time}` : 'تم إزالة الساعة من المهمة');
+          }
+        }
+        return;
+      }
+
+      const prioBtn = e.target.closest('[data-toggle-rprio]');
+      if (prioBtn) {
+        e.stopPropagation();
+        const [phaseId, taskId] = prioBtn.dataset.toggleRprio.split('|');
+        const dr = ensureDailyRoutineState();
+        const ph = dr.phases.find((p) => p.id === phaseId);
+        const task = ph && (ph.tasks || []).find((t) => t.id === taskId);
+        if (task) {
+          task.priority = task.priority === 'essential' ? 'flexible' : 'essential';
+          saveState();
+          renderDailyRoutine();
+          if (App.renderNextStepNow) App.renderNextStepNow();
+          showToast(task.priority === 'essential' ? '⭐ تم التعيين كـ أساسي لا يُؤجّل' : '🌿 تم التعيين كـ مرن حسب الطاقة');
+        }
+        return;
+      }
+
+      const delRTaskBtn = e.target.closest('[data-del-rtask]');
+      if (delRTaskBtn) {
+        e.stopPropagation();
+        const [phaseId, taskId] = delRTaskBtn.dataset.delRtask.split('|');
+        const dr = ensureDailyRoutineState();
+        const ph = dr.phases.find((p) => p.id === phaseId);
+        if (ph && Array.isArray(ph.tasks)) {
+          const idx = ph.tasks.findIndex((t) => t.id === taskId);
+          if (idx >= 0) {
+            const [removed] = ph.tasks.splice(idx, 1);
+            saveState();
+            renderDailyRoutine();
+            if (App.renderNextStepNow) App.renderNextStepNow();
+            showToast(`🗑️ تم حذف "${removed.text}"`, {
+              onUndo: () => {
+                ph.tasks.splice(idx, 0, removed);
+                saveState();
+                renderDailyRoutine();
+                if (App.renderNextStepNow) App.renderNextStepNow();
+              }
+            });
+          }
+        }
+        return;
+      }
+
       const toggleRTask = e.target.closest('[data-toggle-rtask]');
       if (toggleRTask) {
         const [phaseId, taskId] = toggleRTask.dataset.toggleRtask.split('|');
@@ -2181,6 +2285,7 @@
           saveState();
           renderOverview();
           renderDailyRoutine();
+          if (App.renderNextStepNow) App.renderNextStepNow();
         }
         return;
       }
@@ -2204,6 +2309,97 @@
         }
       }
     });
+
+    // Add New Routine Task (with Optional Time & Priority)
+    if ($('#addRoutineTaskBtn')) {
+      $('#addRoutineTaskBtn').addEventListener('click', () => {
+        const phaseId = ($('#newRoutinePhaseSelect') && $('#newRoutinePhaseSelect').value) || 'morning';
+        const text = ($('#newRoutineTextInput') && $('#newRoutineTextInput').value.trim()) || '';
+        const time = ($('#newRoutineTimeInput') && $('#newRoutineTimeInput').value.trim()) || '';
+        const priority = ($('#newRoutinePrioritySelect') && $('#newRoutinePrioritySelect').value) || 'flexible';
+        if (!text) return;
+        const dr = ensureDailyRoutineState();
+        const ph = dr.phases.find((p) => p.id === phaseId) || dr.phases[0];
+        if (ph) {
+          ph.tasks = ph.tasks || [];
+          ph.tasks.push({
+            id: `dr-custom-${Date.now()}`,
+            text,
+            time,
+            priority,
+            fastingHint: text,
+            done: false
+          });
+          if ($('#newRoutineTextInput')) $('#newRoutineTextInput').value = '';
+          if ($('#newRoutineTimeInput')) $('#newRoutineTimeInput').value = '';
+          saveState();
+          renderDailyRoutine();
+          if (App.renderNextStepNow) App.renderNextStepNow();
+          showToast(`✨ تمت إضافة "${text}" إلى روتينكِ اليومي!`);
+        }
+      });
+    }
+
+    // Drag-and-Drop Reordering for Daily Routine Tasks
+    let dragState = null;
+    const routineGridEl = $('#dailyRoutinePhasesGrid');
+    if (routineGridEl) {
+      routineGridEl.addEventListener('dragstart', (e) => {
+        const row = e.target.closest('.draggable-row');
+        if (!row) return;
+        dragState = {
+          phaseId: row.dataset.dragPhase,
+          idx: Number(row.dataset.dragIdx)
+        };
+        row.classList.add('dragging');
+        if (e.dataTransfer) {
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', `${dragState.phaseId}:${dragState.idx}`);
+        }
+      });
+
+      routineGridEl.addEventListener('dragover', (e) => {
+        const row = e.target.closest('.draggable-row');
+        if (!row || !dragState) return;
+        e.preventDefault();
+        routineGridEl.querySelectorAll('.drag-over').forEach((el) => el.classList.remove('drag-over'));
+        row.classList.add('drag-over');
+      });
+
+      routineGridEl.addEventListener('dragleave', (e) => {
+        const row = e.target.closest('.draggable-row');
+        if (row) row.classList.remove('drag-over');
+      });
+
+      routineGridEl.addEventListener('drop', (e) => {
+        const targetRow = e.target.closest('.draggable-row');
+        if (!targetRow || !dragState) return;
+        e.preventDefault();
+        const targetPhaseId = targetRow.dataset.dragPhase;
+        const targetIdx = Number(targetRow.dataset.dragIdx);
+        const dr = ensureDailyRoutineState();
+        const fromPh = dr.phases.find((p) => p.id === dragState.phaseId);
+        const toPh = dr.phases.find((p) => p.id === targetPhaseId);
+        if (fromPh && toPh && Array.isArray(fromPh.tasks) && Array.isArray(toPh.tasks)) {
+          const [moved] = fromPh.tasks.splice(dragState.idx, 1);
+          if (moved) {
+            toPh.tasks.splice(targetIdx, 0, moved);
+            saveState();
+            renderDailyRoutine();
+            if (App.renderNextStepNow) App.renderNextStepNow();
+            showToast('↕️ تم حفظ الترتيب الجديد للمهمة!');
+          }
+        }
+        dragState = null;
+      });
+
+      routineGridEl.addEventListener('dragend', () => {
+        dragState = null;
+        routineGridEl.querySelectorAll('.dragging, .drag-over').forEach((el) => {
+          el.classList.remove('dragging', 'drag-over');
+        });
+      });
+    }
 
     // Delegated Clicks for Planner, Career, Ideas, Smart Tasks & Spiritual
     document.addEventListener('click', (e) => {

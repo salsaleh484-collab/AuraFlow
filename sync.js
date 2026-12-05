@@ -10,7 +10,7 @@ window.AuraSync = (() => {
   const STORAGE_KEY = 'auraflow_state_v2';
   const META_KEY = 'auraflow_sync_meta_v2';
   const CLOUD_CFG_KEY = 'auraflow_cloud_config_v1';
-  const SCHEMA_VERSION = 5;
+  const SCHEMA_VERSION = 6;
 
   const getOrCreateDeviceId = () => {
     try {
@@ -87,6 +87,10 @@ window.AuraSync = (() => {
         merged[k] = { ...base[k], ...parsed[k] };
       }
     });
+
+    if (typeof merged.familyVisitMode !== 'boolean') {
+      merged.familyVisitMode = Boolean(base.familyVisitMode);
+    }
 
     if (!Array.isArray(merged.smartTasks)) {
       merged.smartTasks = base.smartTasks || [];
@@ -283,17 +287,27 @@ window.AuraSync = (() => {
       if (!validReachLevels.includes(merged.fitness.backReachLevel)) {
         merged.fitness.backReachLevel = 'start';
       }
-      // Upgrade legacy default workouts to Planfit 6-Week Shaping Plan + Face/Neck routine
+      // Upgrade workouts with Planfit Shaping Plan + Posture Correction + Pushup/Plank + Face/Neck routine (non-destructive)
+      const baseWorkouts = (base.fitness && base.fitness.workouts) || [];
       if (
         !Array.isArray(merged.fitness.workouts) ||
         !merged.fitness.workouts.length ||
         merged.fitness.workouts.some((w) => w && w.name === 'Yoga للمرونة والاسترخاء 🧘‍♀️')
       ) {
-        merged.fitness.workouts = (base.fitness && base.fitness.workouts) || [];
+        merged.fitness.workouts = baseWorkouts.map((bw) => ({ ...bw }));
+      } else if (!parsed.v36DataMigrated) {
+        const legacyDefaultIds = new Set(['w1', 'w-hip', 'w-birddog', 'w-ytw', 'w-doorway', 'w-shoulders', 'w-pushplank', 'w4', 'w5', 'w6']);
+        const doneById = new Map(merged.fitness.workouts.map((w) => [w && w.id, Boolean(w && w.done)]));
+        const customWorkouts = merged.fitness.workouts.filter((w) => w && !legacyDefaultIds.has(w.id));
+        merged.fitness.workouts = [
+          ...baseWorkouts.map((bw) => ({ ...bw, done: doneById.get(bw.id) || false })),
+          ...customWorkouts
+        ];
       }
-      // Preserve detailed InBody records & specialistNote; seed 2026-08-01 baseline if empty
+      // Preserve detailed InBody records & specialistNote; ensure 2026-08-01 baseline exists without removing manual records
+      const baseInbody = (base.fitness && base.fitness.inbody) || [];
       if (!Array.isArray(merged.fitness.inbody) || !merged.fitness.inbody.length) {
-        merged.fitness.inbody = (base.fitness && base.fitness.inbody) || [];
+        merged.fitness.inbody = baseInbody;
       } else {
         merged.fitness.inbody = merged.fitness.inbody.map((rec, idx) => ({
           ...rec,
@@ -301,18 +315,91 @@ window.AuraSync = (() => {
           specialistNote: typeof rec.specialistNote === 'string' ? rec.specialistNote : '',
           segmental: rec.segmental && typeof rec.segmental === 'object' ? { ...rec.segmental } : undefined
         }));
+        if (!parsed.v34DataSeeded && baseInbody.length) {
+          const hasBaseline = merged.fitness.inbody.some(
+            (r) => r && (r.id === 'ib-baseline-2026-08-01' || r.date === '2026-08-01')
+          );
+          if (!hasBaseline) {
+            merged.fitness.inbody.unshift({ ...baseInbody[0] });
+          }
+        }
       }
     }
 
-    // Ensure Therapeutic Skincare & Body Protocol structure stays intact
+    // Ensure Happy Fitness Specialist Stock (`health.specialistStock`) stays intact
+    if (merged.health && base.health) {
+      if (!Array.isArray(merged.health.specialistStock) || !merged.health.specialistStock.length) {
+        merged.health.specialistStock = (base.health.specialistStock || []).map((x) => ({ ...x }));
+      }
+    }
+
+    // Ensure Therapeutic Skincare & Body Protocol structure stays intact (seed default products non-destructively)
     if (base.health && base.health.skincareProtocol) {
       const parsedSp = (parsed.health && parsed.health.skincareProtocol) || {};
       merged.health.skincareProtocol = { ...base.health.skincareProtocol, ...parsedSp };
       if (!Array.isArray(merged.health.skincareProtocol.plans) || !merged.health.skincareProtocol.plans.length) {
         merged.health.skincareProtocol.plans = base.health.skincareProtocol.plans;
       }
-      if (!Array.isArray(merged.health.skincareProtocol.products)) {
-        merged.health.skincareProtocol.products = base.health.skincareProtocol.products || [];
+      if (!Array.isArray(merged.health.skincareProtocol.products) || !merged.health.skincareProtocol.products.length) {
+        merged.health.skincareProtocol.products = (base.health.skincareProtocol.products || []).map((p) => ({ ...p }));
+      } else if (!parsed.v34DataSeeded) {
+        const existingSpIds = new Set(merged.health.skincareProtocol.products.map((p) => p && p.id));
+        (base.health.skincareProtocol.products || []).forEach((bp) => {
+          if (!existingSpIds.has(bp.id)) {
+            merged.health.skincareProtocol.products.push({ ...bp, appliedDates: [] });
+          }
+        });
+      }
+    }
+
+    // Ensure Kitchen Prep & Storage Guide + Freezer Stock (`kitchen.prepStorageGuide`) & Disliked Foods
+    if (merged.kitchen && base.kitchen) {
+      if (base.kitchen.prepStorageGuide) {
+        const parsedGuide = (parsed.kitchen && parsed.kitchen.prepStorageGuide) || {};
+        merged.kitchen.prepStorageGuide = {
+          ...base.kitchen.prepStorageGuide,
+          ...parsedGuide,
+          sections:
+            Array.isArray(parsedGuide.sections) && parsedGuide.sections.length
+              ? parsedGuide.sections
+              : base.kitchen.prepStorageGuide.sections,
+          quickSavers:
+            Array.isArray(parsedGuide.quickSavers) && parsedGuide.quickSavers.length
+              ? parsedGuide.quickSavers
+              : base.kitchen.prepStorageGuide.quickSavers,
+          customTips: Array.isArray(parsedGuide.customTips) ? parsedGuide.customTips : [],
+          freezerStock:
+            Array.isArray(parsedGuide.freezerStock) && parsedGuide.freezerStock.length
+              ? parsedGuide.freezerStock
+              : (base.kitchen.prepStorageGuide.freezerStock || []).map((f) => ({ ...f }))
+        };
+
+        // v36 migration: replace any air-fryer mentions with oven/pan method cleanly
+        if (!parsed.v36DataMigrated) {
+          const baseSectionsMap = new Map((base.kitchen.prepStorageGuide.sections || []).map((s) => [s.id, s]));
+          merged.kitchen.prepStorageGuide.sections = (merged.kitchen.prepStorageGuide.sections || []).map((sec) => {
+            const baseSec = baseSectionsMap.get(sec.id);
+            const hasAirFryer =
+              String(sec.title || '').includes('القلاية') ||
+              (Array.isArray(sec.tips) && sec.tips.some((t) => String(t || '').includes('القلاية')));
+            if (baseSec && (hasAirFryer || sec.id === 'ps-protein' || sec.id === 'ps-carbs')) {
+              return { ...baseSec, tips: [...baseSec.tips] };
+            }
+            return sec;
+          });
+          merged.kitchen.prepStorageGuide.quickSavers = (merged.kitchen.prepStorageGuide.quickSavers || []).map((qs) =>
+            String(qs || '').includes('القلاية')
+              ? 'تتبيل صدور الدجاج وتقسيمها لحصص فردية في الفريزر لتكون جاهزة للشوي في الفرن أو المقلاة خلال 15 دقيقة + غرف السلطة المقطعة مسبقاً 🥗'
+              : qs
+          );
+        }
+      }
+      if (!parsed.v34DataSeeded && merged.kitchen.pickyEater && Array.isArray(merged.kitchen.pickyEater.disliked)) {
+        ['الكبدة', 'الشبنت', 'البازلاء'].forEach((item) => {
+          if (!merged.kitchen.pickyEater.disliked.includes(item)) {
+            merged.kitchen.pickyEater.disliked.push(item);
+          }
+        });
       }
     }
 
@@ -352,6 +439,44 @@ window.AuraSync = (() => {
         weekly: Array.isArray(parsedReg.weekly) && parsedReg.weekly.length ? parsedReg.weekly : base.home.regularSchedule.weekly,
         periodic: Array.isArray(parsedReg.periodic) && parsedReg.periodic.length ? parsedReg.periodic : base.home.regularSchedule.periodic
       };
+
+      // v36 migration: upgrade default regularSchedule texts (including warm-water & lemon microwave) while keeping done flags & custom tasks
+      if (!parsed.v36DataMigrated) {
+        const upgradeRegGroup = (currentList, baseList, legacyIds) => {
+          const doneMap = new Map((currentList || []).map((t) => [t && t.id, Boolean(t && t.done)]));
+          const customItems = (currentList || []).filter((t) => t && !legacyIds.has(t.id));
+          return [
+            ...(baseList || []).map((bt) => ({ ...bt, done: doneMap.get(bt.id) || false })),
+            ...customItems
+          ];
+        };
+        merged.home.regularSchedule.daily = upgradeRegGroup(
+          merged.home.regularSchedule.daily,
+          base.home.regularSchedule.daily,
+          new Set(['reg-d1', 'reg-d2', 'reg-d3', 'reg-d4'])
+        );
+        merged.home.regularSchedule.weekly = upgradeRegGroup(
+          merged.home.regularSchedule.weekly,
+          base.home.regularSchedule.weekly,
+          new Set(['reg-w1', 'reg-w2', 'reg-w3', 'reg-w4', 'reg-w5', 'reg-w6', 'reg-w7'])
+        );
+        merged.home.regularSchedule.periodic = upgradeRegGroup(
+          merged.home.regularSchedule.periodic,
+          base.home.regularSchedule.periodic,
+          new Set(['reg-p1', 'reg-p2', 'reg-p3'])
+        );
+      }
+
+      // Ensure Apartment Cleaning Supplies Inventory (`home.cleaningSupplies`) stays intact
+      if (!Array.isArray(merged.home.cleaningSupplies) || (!merged.home.cleaningSupplies.length && !parsed.v36DataMigrated)) {
+        merged.home.cleaningSupplies = (base.home.cleaningSupplies || []).map((x) => ({ ...x }));
+      } else {
+        merged.home.cleaningSupplies = merged.home.cleaningSupplies.map((x, idx) => ({
+          id: (x && x.id) || `csup-${idx + 1}`,
+          name: String((x && x.name) || '').trim(),
+          status: x && (x.status === 'low' || x.status === 'out') ? x.status : 'available'
+        })).filter((x) => x.name);
+      }
     }
 
     // Ensure Flexible Daily Routine, Supplements & Medical Reminders (`dailyRoutine`) stay intact
@@ -370,30 +495,103 @@ window.AuraSync = (() => {
       if (!Array.isArray(merged.dailyRoutine.phases) || !merged.dailyRoutine.phases.length) {
         merged.dailyRoutine.phases = base.dailyRoutine.phases;
       } else {
-        merged.dailyRoutine.phases = merged.dailyRoutine.phases.map((ph, idx) => ({
-          ...(base.dailyRoutine.phases[idx] || {}),
-          ...ph,
-          tasks: Array.isArray(ph.tasks) ? ph.tasks : ((base.dailyRoutine.phases[idx] && base.dailyRoutine.phases[idx].tasks) || [])
-        }));
+        merged.dailyRoutine.phases = merged.dailyRoutine.phases.map((ph, idx) => {
+          const basePh = base.dailyRoutine.phases.find((bp) => bp.id === ph.id) || base.dailyRoutine.phases[idx] || {};
+          const baseTasks = Array.isArray(basePh.tasks) ? basePh.tasks : [];
+          const baseTaskMap = new Map(baseTasks.map((bt) => [bt.id, bt]));
+          let tasks = Array.isArray(ph.tasks)
+            ? ph.tasks.map((t) => {
+                const bt = baseTaskMap.get(t.id);
+                return {
+                  ...t,
+                  time: typeof t.time === 'string' ? t.time : (bt && bt.time) || '',
+                  priority:
+                    t.priority === 'essential' || t.priority === 'flexible'
+                      ? t.priority
+                      : (bt && bt.priority) || 'flexible',
+                  familyVisitHide: typeof t.familyVisitHide === 'boolean' ? t.familyVisitHide : Boolean(bt && bt.familyVisitHide)
+                };
+              })
+            : baseTasks.map((bt) => ({ ...bt }));
+
+          if (!parsed.v36DataMigrated) {
+            const existingIds = new Set(tasks.map((t) => t && t.id));
+            // Replace any air-fryer mention in dailyRoutine tasks and sync dr-m7 / dr-m6 metadata
+            tasks = tasks.map((t) => {
+              const bt = baseTaskMap.get(t.id);
+              const nextTask = { ...t };
+              if (String(nextTask.text || '').includes('القلاية')) {
+                nextTask.text = (bt && bt.text) || 'تتبيل صدور الدجاج وتقسيمها لحصص فردية في الفريزر لتكون جاهزة للشوي في الفرن أو المقلاة خلال 15 دقيقة + غرف السلطة المقطعة مسبقاً 🥗';
+              }
+              if (bt && (t.id === 'dr-m6' || t.id === 'dr-m7')) {
+                nextTask.familyVisitHide = true;
+                if (t.id === 'dr-m7' && t.text === 'إخراج البروتين من الفريزر لتجهيز الغداء/العشاء 🍗') {
+                  nextTask.text = bt.text;
+                }
+              }
+              return nextTask;
+            });
+            baseTasks.forEach((bt) => {
+              if (!existingIds.has(bt.id)) {
+                tasks.push({ ...bt });
+              }
+            });
+          }
+
+          return {
+            ...basePh,
+            ...ph,
+            tasks
+          };
+        });
       }
       if (!Array.isArray(merged.dailyRoutine.medicalReminders) || !merged.dailyRoutine.medicalReminders.length) {
         merged.dailyRoutine.medicalReminders = base.dailyRoutine.medicalReminders;
+      } else if (!parsed.v34DataSeeded) {
+        const existingMedIds = new Set(merged.dailyRoutine.medicalReminders.map((m) => m && m.id));
+        (base.dailyRoutine.medicalReminders || []).forEach((bm) => {
+          if (!existingMedIds.has(bm.id)) {
+            merged.dailyRoutine.medicalReminders.unshift({ ...bm });
+          }
+        });
       }
     }
 
-    // Ensure Career Path & Job Prep (`careerPath`) stays intact
+    // Ensure Career Path & Job Prep (`careerPath`) stays intact (seed defaults if empty)
     if (base.careerPath) {
       const parsedCp = (parsed.careerPath && typeof parsed.careerPath === 'object') ? parsed.careerPath : {};
       merged.careerPath = { ...base.careerPath, ...parsedCp };
-      if (typeof merged.careerPath.targetRole !== 'string') merged.careerPath.targetRole = '';
-      if (!Array.isArray(merged.careerPath.skills)) merged.careerPath.skills = [];
+      if (!merged.careerPath.targetRole || typeof merged.careerPath.targetRole !== 'string') {
+        merged.careerPath.targetRole = base.careerPath.targetRole || '';
+      }
+      if (!Array.isArray(merged.careerPath.skills) || (!merged.careerPath.skills.length && !parsed.v34DataSeeded)) {
+        merged.careerPath.skills = (base.careerPath.skills || []).map((s) => ({ ...s }));
+      } else if (!parsed.v36DataMigrated) {
+        const baseSkillMap = new Map((base.careerPath.skills || []).map((s) => [s.id, s]));
+        merged.careerPath.skills = merged.careerPath.skills.map((s) => {
+          const bs = baseSkillMap.get(s.id);
+          if (bs && (s.id === 'cs-lang' || s.id === 'cs-bi')) {
+            return { ...s, text: bs.text };
+          }
+          return s;
+        });
+      }
       if (typeof merged.careerPath.learningStepsCount !== 'number') merged.careerPath.learningStepsCount = 0;
       if (typeof merged.careerPath.lastLearningDate !== 'string') merged.careerPath.lastLearningDate = '';
     }
 
-    // Ensure Mom's Store Assistance Tasks (`momStoreTasks`) stays intact
-    if (!Array.isArray(merged.momStoreTasks)) {
-      merged.momStoreTasks = Array.isArray(base.momStoreTasks) ? base.momStoreTasks : [];
+    // Ensure Mom's Store Assistance Tasks (`momStoreTasks`) stays intact (seed defaults if empty)
+    if (!Array.isArray(merged.momStoreTasks) || (!merged.momStoreTasks.length && !parsed.v34DataSeeded)) {
+      merged.momStoreTasks = Array.isArray(base.momStoreTasks) ? base.momStoreTasks.map((m) => ({ ...m })) : [];
+    } else if (!parsed.v36DataMigrated) {
+      const baseMomMap = new Map((base.momStoreTasks || []).map((m) => [m.id, m]));
+      merged.momStoreTasks = merged.momStoreTasks.map((m) => {
+        const bm = baseMomMap.get(m.id);
+        if (bm && (m.id === 'mom-2' || m.id === 'mom-4' || m.id === 'mom-5')) {
+          return { ...m, text: bm.text, category: bm.category };
+        }
+        return m;
+      });
     }
 
     // Ensure Husband Corner (`husbandCorner`) stays intact
@@ -406,11 +604,11 @@ window.AuraSync = (() => {
         ...parsedPrefs
       };
       ['drink', 'food', 'sizes', 'loves'].forEach((pk) => {
-        if (typeof merged.husbandCorner.preferences[pk] !== 'string') {
-          merged.husbandCorner.preferences[pk] = '';
+        if (typeof merged.husbandCorner.preferences[pk] !== 'string' || (!merged.husbandCorner.preferences[pk].trim() && !parsed.v34DataSeeded)) {
+          merged.husbandCorner.preferences[pk] = (base.husbandCorner.preferences && base.husbandCorner.preferences[pk]) || '';
         }
       });
-      if (!Array.isArray(merged.husbandCorner.weeklyTouches)) {
+      if (!Array.isArray(merged.husbandCorner.weeklyTouches) || !merged.husbandCorner.weeklyTouches.length) {
         merged.husbandCorner.weeklyTouches = base.husbandCorner.weeklyTouches;
       }
       if (!Array.isArray(merged.husbandCorner.occasions)) {
@@ -433,11 +631,18 @@ window.AuraSync = (() => {
       }
     }
 
+    // Ensure End-of-Day Reviews array stays intact
+    if (!Array.isArray(merged.endOfDayReviews)) {
+      merged.endOfDayReviews = [];
+    }
+
     // Ensure Smart Collapsible Cards State (`collapsedCards`) stays intact
     if (!merged.collapsedCards || typeof merged.collapsedCards !== 'object' || Array.isArray(merged.collapsedCards)) {
       merged.collapsedCards = { ...(base.collapsedCards || {}) };
     }
 
+    merged.v34DataSeeded = true;
+    merged.v36DataMigrated = true;
     return merged;
   };
 

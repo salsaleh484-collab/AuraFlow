@@ -29,7 +29,58 @@
     ['daily', 'weekly', 'periodic'].forEach((k) => {
       if (!Array.isArray(h.regularSchedule[k])) h.regularSchedule[k] = defHome.regularSchedule[k];
     });
+    if (!Array.isArray(h.cleaningSupplies)) {
+      h.cleaningSupplies = (defHome.cleaningSupplies || []).map((x) => ({ ...x }));
+    }
     return h;
+  };
+
+  const CLEANING_SUPPLY_STATUS_META = {
+    available: { label: '🟢 متوفر', badgeClass: 'badge-mint' },
+    low: { label: '🟡 قارب', badgeClass: 'badge-gold' },
+    out: { label: '🔴 نفد', badgeClass: 'badge-rose' }
+  };
+
+  const renderCleaningSupplies = () => {
+    const listEl = $('#cleaningSuppliesList');
+    if (!listEl) return;
+    const h = ensureHomeCleaningState();
+    const supplies = h.cleaningSupplies || [];
+
+    const outCount = supplies.filter((x) => x.status === 'out').length;
+    const lowCount = supplies.filter((x) => x.status === 'low').length;
+    if ($('#cleaningSuppliesCountBadge')) {
+      $('#cleaningSuppliesCountBadge').textContent =
+        outCount > 0
+          ? `${supplies.length} أصناف • 🔴 ${outCount} نفد`
+          : lowCount > 0
+            ? `${supplies.length} أصناف • 🟡 ${lowCount} قارب`
+            : `${supplies.length} أصناف • 🟢 مكتمل`;
+    }
+
+    listEl.innerHTML = supplies.length
+      ? supplies
+          .map((item) => {
+            const st = item.status === 'low' || item.status === 'out' ? item.status : 'available';
+            const meta = CLEANING_SUPPLY_STATUS_META[st] || CLEANING_SUPPLY_STATUS_META.available;
+            return `
+              <div class="cleaning-supply-item status-${escapeHtml(st)}">
+                <div class="flex-between" style="align-items:flex-start; gap:8px;">
+                  <strong style="font-size:0.9rem; line-height:1.45;">🫧 ${escapeHtml(item.name)}</strong>
+                  <button type="button" class="btn btn-sm" data-csup-del="${escapeHtml(item.id)}" title="حذف الصنف">✕</button>
+                </div>
+                <div class="flex-between" style="gap:8px; margin-top:auto;">
+                  <span class="badge ${meta.badgeClass}">${meta.label}</span>
+                  <select class="cleaning-supply-status-select" data-csup-status="${escapeHtml(item.id)}" aria-label="حالة ${escapeHtml(item.name)}">
+                    <option value="available" ${st === 'available' ? 'selected' : ''}>🟢 متوفر</option>
+                    <option value="low" ${st === 'low' ? 'selected' : ''}>🟡 قارب</option>
+                    <option value="out" ${st === 'out' ? 'selected' : ''}>🔴 نفد</option>
+                  </select>
+                </div>
+              </div>`;
+          })
+          .join('')
+      : '<p class="text-muted">لا توجد منظفات أو أدوات مسجلة بعد — أضيفي أول صنف من الأسفل 🧴</p>';
   };
 
   const getCleaningGroupArray = (groupKey) => {
@@ -182,6 +233,7 @@
 
   const renderHome = () => {
     renderDualCleaningCard();
+    renderCleaningSupplies();
     const catArrived = Boolean(App.state.catArrived);
     if (!Array.isArray(App.state.catPrepChecklist)) {
       App.state.catPrepChecklist = defaultState().catPrepChecklist;
@@ -1293,8 +1345,88 @@
             renderHusbandCorner();
           }
         });
+        return;
+      }
+
+      const delSupply = e.target.closest('[data-csup-del]');
+      if (delSupply) {
+        const h = ensureHomeCleaningState();
+        const idx = h.cleaningSupplies.findIndex((x) => String(x.id) === String(delSupply.dataset.csupDel));
+        if (idx === -1) return;
+        const removed = h.cleaningSupplies[idx];
+        h.cleaningSupplies.splice(idx, 1);
+        saveState();
+        renderCleaningSupplies();
+        showToast(`🗑️ تم حذف "${removed.name}" من مخزون المنظفات`, {
+          onUndo: () => {
+            h.cleaningSupplies.splice(idx, 0, removed);
+            saveState();
+            renderCleaningSupplies();
+          }
+        });
       }
     });
+
+    // Apartment Cleaning Supplies Inventory: Status Change (auto-add to groceries on 'out') & Add New
+    document.addEventListener('change', (e) => {
+      const sel = e.target.closest('[data-csup-status]');
+      if (!sel) return;
+      const h = ensureHomeCleaningState();
+      const item = h.cleaningSupplies.find((x) => String(x.id) === String(sel.dataset.csupStatus));
+      if (!item) return;
+      const nextStatus = sel.value === 'low' || sel.value === 'out' ? sel.value : 'available';
+      const prevStatus = item.status;
+      item.status = nextStatus;
+      if (nextStatus === 'out' && prevStatus !== 'out') {
+        const added = App.addGroceryUnique ? App.addGroceryUnique(`🧴 ${item.name}`, true) : false;
+        if (App.renderKitchen) App.renderKitchen();
+        showToast(
+          added
+            ? `🔴 نفد "${item.name}" — تمت إضافته تلقائياً لقائمة المقاضي الذكية 🛒`
+            : `🔴 تم تحديث حالة "${item.name}" إلى نفد (موجود مسبقاً في المقاضي 🛒)`
+        );
+      } else if (nextStatus === 'low') {
+        showToast(`🟡 "${item.name}" قارب على النفاد`);
+      } else {
+        showToast(`🟢 "${item.name}" متوفر`);
+      }
+      saveState();
+      renderCleaningSupplies();
+    });
+
+    const addCleaningSupply = (e) => {
+      const nameEl = $('#newCleaningSupplyNameInput');
+      const statusEl = $('#newCleaningSupplyStatusSelect');
+      const name = nameEl ? nameEl.value.trim() : '';
+      if (!name) return showToast('أدخلي اسم المنظف أو الأداة أولاً 🧴');
+      const status = statusEl && (statusEl.value === 'low' || statusEl.value === 'out') ? statusEl.value : 'available';
+      const h = ensureHomeCleaningState();
+      h.cleaningSupplies.push({
+        id: 'csup-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        name,
+        status
+      });
+      if (nameEl) nameEl.value = '';
+      if (status === 'out') {
+        if (App.addGroceryUnique) App.addGroceryUnique(`🧴 ${name}`, true);
+        if (App.renderKitchen) App.renderKitchen();
+        showToast(`🧴 تمت إضافة "${name}" للمخزون + إضافته تلقائياً للمقاضي 🛒`);
+      } else {
+        showToast(`🧴🫧 تمت إضافة "${name}" إلى مخزون أدوات ومنظفات الشقة!`);
+      }
+      if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      saveState();
+      renderCleaningSupplies();
+    };
+    if ($('#addCleaningSupplyBtn')) $('#addCleaningSupplyBtn').addEventListener('click', addCleaningSupply);
+    if ($('#newCleaningSupplyNameInput')) {
+      $('#newCleaningSupplyNameInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addCleaningSupply(e);
+        }
+      });
+    }
   };
 
   App.renderHome = renderHome;

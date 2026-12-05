@@ -272,8 +272,112 @@
       )
       .join('');
   };
+  const ensurePrepStorageGuide = () => {
+    if (!App.state.kitchen) App.state.kitchen = defaultState().kitchen;
+    if (!App.state.kitchen.prepStorageGuide || typeof App.state.kitchen.prepStorageGuide !== 'object') {
+      App.state.kitchen.prepStorageGuide = defaultState().kitchen.prepStorageGuide;
+    }
+    const g = App.state.kitchen.prepStorageGuide;
+    if (!Array.isArray(g.sections) || !g.sections.length) {
+      g.sections = defaultState().kitchen.prepStorageGuide.sections;
+    }
+    if (!Array.isArray(g.quickSavers) || !g.quickSavers.length) {
+      g.quickSavers = defaultState().kitchen.prepStorageGuide.quickSavers;
+    }
+    if (!Array.isArray(g.customTips)) g.customTips = [];
+    if (!Array.isArray(g.freezerStock)) g.freezerStock = [];
+    return g;
+  };
+
+  const renderPrepStorageGuide = () => {
+    if (!$('#prepStorageGuideCard')) return;
+    const g = ensurePrepStorageGuide();
+
+    const sectionsGrid = $('#prepGuideSectionsGrid');
+    if (sectionsGrid) {
+      sectionsGrid.innerHTML = g.sections
+        .map(
+          (sec) => `
+        <div class="prep-guide-section">
+          <h3>${escapeHtml(sec.title)}</h3>
+          <ul class="prep-guide-list">
+            ${(sec.tips || []).map((tip) => `<li>${escapeHtml(tip)}</li>`).join('')}
+          </ul>
+        </div>`
+        )
+        .join('');
+    }
+
+    const isLowEnergy = App.state.energy === 'low';
+    if ($('#prepQuickSaversBox')) {
+      $('#prepQuickSaversBox').classList.toggle('energy-low-active', isLowEnergy);
+    }
+    if ($('#quickSaversEnergyTag')) {
+      $('#quickSaversEnergyTag').textContent = isLowEnergy ? '🔋 مقترح الآن لطاقتكِ المنخفضة!' : 'جاهزة للطوارئ';
+    }
+    if ($('#prepQuickSaversList')) {
+      $('#prepQuickSaversList').innerHTML = g.quickSavers
+        .map(
+          (s) => `
+        <div class="check-item">
+          <span>⚡ ${escapeHtml(s)}</span>
+          <button type="button" class="btn btn-sm btn-gold" data-prep-grocery-text="${escapeHtml(s)}" title="إضافة مكوناته للمقاضي">🛒 للمقاضي</button>
+        </div>`
+        )
+        .join('');
+    }
+
+    if ($('#prepCustomTipsList')) {
+      $('#prepCustomTipsList').innerHTML = g.customTips.length
+        ? g.customTips
+            .map(
+              (tip) => `
+          <div class="check-item">
+            <span>💡 ${escapeHtml(tip.text)}</span>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-sm btn-gold" data-prep-grocery-text="${escapeHtml(tip.text)}" title="أضف للمقاضي">🛒</button>
+              <button type="button" class="btn btn-sm" data-del-prep-tip="${tip.id}" title="حذف">✕</button>
+            </div>
+          </div>`
+            )
+            .join('')
+        : '<p class="text-muted" style="font-size:0.8rem;">أضيفي أي نصيحة حفظ خاصة بكِ أو غرض تريدين تحويله للمقاضي ✨</p>';
+    }
+
+    if ($('#freezerItemDateInput') && !$('#freezerItemDateInput').value) {
+      $('#freezerItemDateInput').value = todayISO();
+    }
+    if ($('#freezerStockCountBadge')) {
+      $('#freezerStockCountBadge').textContent = `❄️ ${g.freezerStock.length} أصناف بالفريزر`;
+    }
+    if ($('#freezerStockList')) {
+      $('#freezerStockList').innerHTML = g.freezerStock.length
+        ? g.freezerStock
+            .map(
+              (item) => `
+          <div class="check-item">
+            <div>
+              <strong>❄️ ${escapeHtml(item.name)}</strong>
+              <div class="text-muted" style="font-size:0.8rem;">
+                الكمية: <strong>${escapeHtml(item.qty || 'غير محددة')}</strong>
+                ${item.date ? ` • 📅 تاريخ التفريز: ${escapeHtml(item.date)}` : ''}
+              </div>
+            </div>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-sm btn-sky" data-edit-freezer-qty="${item.id}" title="تعديل الكمية المتبقية">✏️ الكمية</button>
+              <button type="button" class="btn btn-sm btn-gold" data-prep-grocery-text="${escapeHtml(item.name)}" title="إضافة للمقاضي">🛒</button>
+              <button type="button" class="btn btn-sm" data-del-freezer-item="${item.id}" title="حذف">✕</button>
+            </div>
+          </div>`
+            )
+            .join('')
+        : '<p class="text-muted" style="font-size:0.82rem;">سجّلي أصناف الفريزر وتاريخ تفريزها لسهولة التخطيط بدون أكل جاهز ❄️</p>';
+    }
+  };
+
   const renderKitchen = () => {
     const k = App.state.kitchen;
+    renderPrepStorageGuide();
     $$('[data-mealprep]').forEach((b) => b.classList.toggle('active', b.dataset.mealprep === k.mealPrepMode));
     $('#myMealsText').value = k.myMeals || '';
     $('#husbandMealsText').value = k.husbandMeals || '';
@@ -2421,6 +2525,98 @@
             renderCoffee();
           }
         });
+      }
+    });
+
+    // Prep & Storage Guide + Mini Freezer Stock Bindings
+    if ($('#addPrepTipBtn')) {
+      $('#addPrepTipBtn').addEventListener('click', () => {
+        const inp = $('#newPrepTipInput');
+        const text = inp ? inp.value.trim() : '';
+        if (!text) return;
+        const g = ensurePrepStorageGuide();
+        g.customTips.unshift({ id: `pt-${Date.now()}`, text });
+        inp.value = '';
+        saveState();
+        renderPrepStorageGuide();
+        showToast('💡 تم حفظ نصيحة الحفظ بنجاح!');
+      });
+    }
+
+    if ($('#addPrepToGroceryBtn')) {
+      $('#addPrepToGroceryBtn').addEventListener('click', () => {
+        const inp = $('#newPrepTipInput');
+        const text = inp ? inp.value.trim() : '';
+        if (!text) return;
+        addToGroceries(text, 'mine');
+        inp.value = '';
+      });
+    }
+
+    if ($('#addFreezerItemBtn')) {
+      $('#addFreezerItemBtn').addEventListener('click', () => {
+        const name = ($('#freezerItemNameInput') && $('#freezerItemNameInput').value.trim()) || '';
+        const qty = ($('#freezerItemQtyInput') && $('#freezerItemQtyInput').value.trim()) || '1 حصة';
+        const date = ($('#freezerItemDateInput') && $('#freezerItemDateInput').value) || todayISO();
+        if (!name) return;
+        const g = ensurePrepStorageGuide();
+        g.freezerStock.unshift({ id: `frz-${Date.now()}`, name, qty, date });
+        if ($('#freezerItemNameInput')) $('#freezerItemNameInput').value = '';
+        if ($('#freezerItemQtyInput')) $('#freezerItemQtyInput').value = '';
+        saveState();
+        renderPrepStorageGuide();
+        showToast(`❄️ تم تسجيل "${name}" في سجل الفريزر!`);
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const grocBtn = e.target.closest('[data-prep-grocery-text]');
+      if (grocBtn) {
+        addToGroceries(grocBtn.dataset.prepGroceryText, 'mine');
+        return;
+      }
+
+      const delTipBtn = e.target.closest('[data-del-prep-tip]');
+      if (delTipBtn) {
+        const g = ensurePrepStorageGuide();
+        g.customTips = g.customTips.filter((x) => String(x.id) !== delTipBtn.dataset.delPrepTip);
+        saveState();
+        renderPrepStorageGuide();
+        return;
+      }
+
+      const editFrzBtn = e.target.closest('[data-edit-freezer-qty]');
+      if (editFrzBtn) {
+        const g = ensurePrepStorageGuide();
+        const item = g.freezerStock.find((x) => String(x.id) === editFrzBtn.dataset.editFreezerQty);
+        if (item) {
+          const nextQty = prompt(`✏️ عدّلي الكمية المتبقية لـ "${item.name}":`, item.qty || '');
+          if (nextQty !== null) {
+            item.qty = nextQty.trim() || 'نفد';
+            saveState();
+            renderPrepStorageGuide();
+            showToast(`❄️ تم تحديث كمية "${item.name}"!`);
+          }
+        }
+        return;
+      }
+
+      const delFrzBtn = e.target.closest('[data-del-freezer-item]');
+      if (delFrzBtn) {
+        const g = ensurePrepStorageGuide();
+        const idx = g.freezerStock.findIndex((x) => String(x.id) === delFrzBtn.dataset.delFreezerItem);
+        if (idx >= 0) {
+          const [removed] = g.freezerStock.splice(idx, 1);
+          saveState();
+          renderPrepStorageGuide();
+          showToast(`🗑️ تم حذف "${removed.name}" من الفريزر`, {
+            onUndo: () => {
+              g.freezerStock.splice(idx, 0, removed);
+              saveState();
+              renderPrepStorageGuide();
+            }
+          });
+        }
       }
     });
   };

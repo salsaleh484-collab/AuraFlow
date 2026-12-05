@@ -4557,3 +4557,445 @@ html[data-occasion-mood="joy"] .glass-card.featured::before {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   v34: Next Step Now Bar, Low-Energy Savers, Specialist Warehouse,
+   Prep & Freezer Guide, Timed/Prioritized Routine, Floating/Fullscreen Timer,
+   Drag-and-Drop Reordering & Visit Summary Mode
+   ========================================================================== */
+
+/* Next Step Now Top Bar */
+.next-step-now-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  border-color: rgba(212, 175, 55, 0.42);
+  background: linear-gradient(135deg, var(--glass-bg-strong), rgba(212, 175, 55, 0.08));
+}
+
+.next-step-now-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.next-step-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(232, 154, 135, 0.22));
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  color: var(--text-primary);
+}
+
+.next-step-text-wrap {
+  min-width: 0;
+  flex: 1;
+}
+
+.next-step-text-wrap strong {
+  display: block;
+  font-size: 0.94rem;
+  line-height: 1.4;
+}
+
+.next-step-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 0.76rem;
+}
+
+.next-step-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Low-Energy 5-Minute Savers Banner */
+.low-energy-savers-banner {
+  border-color: rgba(114, 196, 168, 0.48);
+  background: linear-gradient(135deg, rgba(114, 196, 168, 0.14), rgba(240, 178, 138, 0.12));
+}
+
+.low-energy-savers-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.low-energy-savers-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.saver-chip {
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+}
+
+/* Timed & Prioritized Routine Tasks + Drag-and-Drop */
+.routine-task-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+}
+
+.routine-time-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  border: 1px dashed var(--glass-border);
+  background: var(--glass-bg-soft);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s ease;
+}
+
+.routine-time-btn:hover {
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.routine-time-btn.has-time {
+  border-style: solid;
+  border-color: rgba(115, 178, 224, 0.45);
+  background: rgba(115, 178, 224, 0.12);
+  color: var(--text-primary);
+}
+
+.routine-priority-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease;
+}
+
+.routine-priority-btn:hover {
+  transform: translateY(-1px);
+}
+
+.routine-priority-btn.is-essential {
+  background: rgba(212, 175, 55, 0.18);
+  border-color: rgba(212, 175, 55, 0.48);
+  color: var(--text-primary);
+}
+
+.routine-priority-btn.is-flexible {
+  background: rgba(114, 196, 168, 0.16);
+  border-color: rgba(114, 196, 168, 0.4);
+  color: var(--text-secondary);
+}
+
+.drag-handle {
+  cursor: grab;
+  opacity: 0.55;
+  font-size: 0.9rem;
+  padding: 2px 4px;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.drag-handle:hover {
+  opacity: 1;
+}
+
+.draggable-row.dragging {
+  opacity: 0.45;
+  transform: scale(0.985);
+}
+
+.draggable-row.drag-over {
+  outline: 2px dashed var(--gold);
+  outline-offset: 2px;
+}
+
+/* Specialist Products Warehouse */
+.specialist-stock-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.specialist-item-card {
+  padding: 13px 14px;
+  border-radius: 18px;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.specialist-item-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(212, 175, 55, 0.35);
+}
+
+.specialist-item-card.status-low,
+.specialist-item-card.status-half {
+  border-color: rgba(236, 181, 79, 0.5);
+}
+
+.specialist-item-card.status-out {
+  border-color: rgba(226, 114, 114, 0.55);
+  background: rgba(226, 114, 114, 0.06);
+}
+
+.specialist-status-select {
+  width: auto !important;
+  padding: 4px 8px !important;
+  font-size: 0.78rem !important;
+  border-radius: 999px !important;
+}
+
+.specialist-qty-input {
+  padding: 6px 10px !important;
+  font-size: 0.82rem !important;
+}
+
+/* Prep & Fast Storage Guide */
+.prep-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.prep-guide-section {
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+}
+
+.prep-guide-section h3 {
+  font-size: 0.94rem;
+  margin: 0 0 8px 0;
+}
+
+.prep-guide-list {
+  margin: 0;
+  padding-inline-start: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.quick-savers-box.energy-low-active {
+  border-color: rgba(114, 196, 168, 0.65);
+  box-shadow: 0 0 0 2px rgba(114, 196, 168, 0.18);
+}
+
+/* Floating Live Timer Pill & Fullscreen Focus Timer */
+.floating-timer-pill {
+  position: fixed;
+  bottom: 22px;
+  left: 22px;
+  z-index: 940;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--glass-bg-strong);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.floating-timer-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+}
+
+.floating-timer-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent-mint);
+  box-shadow: 0 0 10px var(--accent-mint);
+  animation: pulseDot 1.6s infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.55; }
+}
+
+.floating-timer-clock {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: var(--gold);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--glass-bg-soft);
+}
+
+.floating-timer-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.fullscreen-timer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(10, 18, 28, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.fullscreen-timer-overlay.hidden,
+.floating-timer-pill.hidden {
+  display: none !important;
+}
+
+.fullscreen-timer-card {
+  width: min(520px, 100%);
+  text-align: center;
+  padding: 36px 26px !important;
+}
+
+.fullscreen-timer-clock {
+  font-size: clamp(3.2rem, 10vw, 5.2rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold);
+  margin: 14px 0 18px;
+  letter-spacing: 0.04em;
+}
+
+/* Visit Summary Modal Layout */
+.visit-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.visit-summary-box {
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+}
+
+.visit-summary-box h4 {
+  margin: 0 0 8px 0;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .floating-timer-pill {
+    bottom: 78px;
+    left: 12px;
+    right: 12px;
+    justify-content: space-between;
+  }
+}
+
+/* ==========================================================================
+   Family Visit Mode (🏡🤍) & Apartment Cleaning Supplies Inventory (🧴🫧)
+   ========================================================================== */
+body.family-visit-mode .family-visit-hide {
+  display: none !important;
+}
+
+.mode-banner.family-visit-banner {
+  background: linear-gradient(135deg, rgba(248, 215, 224, 0.72), rgba(252, 226, 210, 0.76));
+  border: 1px solid rgba(232, 154, 135, 0.55);
+  box-shadow: 0 8px 24px rgba(232, 154, 135, 0.16);
+}
+
+[data-theme="victorian"] .mode-banner.family-visit-banner {
+  background: linear-gradient(135deg, rgba(138, 72, 92, 0.42), rgba(146, 92, 76, 0.38));
+  border: 1px solid rgba(236, 174, 162, 0.45);
+}
+
+.cleaning-supplies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 10px;
+}
+
+.cleaning-supply-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.cleaning-supply-item:hover {
+  transform: translateY(-2px);
+}
+
+.cleaning-supply-item.status-available {
+  border-color: rgba(107, 184, 156, 0.42);
+}
+
+.cleaning-supply-item.status-low {
+  border-color: rgba(212, 175, 55, 0.52);
+}
+
+.cleaning-supply-item.status-out {
+  border-color: rgba(224, 114, 128, 0.55);
+  background: rgba(240, 146, 158, 0.09);
+}
+
+.cleaning-supply-status-select {
+  width: auto !important;
+  min-width: 112px;
+  padding: 5px 10px !important;
+  font-size: 0.8rem !important;
+  border-radius: var(--radius-pill) !important;
+}

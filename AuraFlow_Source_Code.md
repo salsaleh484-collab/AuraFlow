@@ -1,31 +1,35 @@
 # الكود المصدري الكامل لمشروع AuraFlow
 
-يحتوي هذا الملف المرجعي على جميع الأكواد المصدرية الحالية لمشروع **AuraFlow** بشكل كامل ومنظم ومفهرس لتسهيل التتبع والمراجعة والتعديلات المستقبلية.
+يحتوي هذا الملف المرجعي الموحّد على **الكود المصدري الكامل والمحدّث** لجميع ملفات مشروع **AuraFlow** بصيغته الحية الحالية بعد جميع التعديلات والتقسيمات (بما في ذلك مجلد `js/` وتحديثات التقويم الجعفري وضوابط الفقه الجعفري و`auraflow-cache-v27`) دون أي اختصار أو حذف.
 
-- **عدد ملفات الكود المضمّنة:** 7 ملفات
-- **إجمالي عدد الأسطر:** 12010 سطر
-- **الحجم الإجمالي للأكواد:** 537.1 كيلوبايت
-- **ملاحظة:** الملفات الرسومية الثنائية (`icon-192.png`، `icon-512.png`) وملفات إعدادات Git (`.gitattributes`) غير مضمّنة كنص برمجي.
+- **عدد ملفات الكود المضمّنة:** 11 ملفاً
+- **إجمالي عدد الأسطر:** 18780 سطر
+- **الحجم الإجمالي للأكواد:** 829.9 كيلوبايت
+- **ملاحظة:** الملفات الرسومية الثنائية (`icon-192.png`، `icon-512.png`) وملف إعدادات Git (`.gitattributes`) غير مضمّنة كنص برمجي.
 
 ## فهرس المحتويات
 
-| # | اسم الملف | الوصف | عدد الأسطر | الحجم |
+| # | اسم الملف ومساره | الوصف | عدد الأسطر | الحجم |
 |---:|---|---|---:|---:|
-| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق | 2463 | 136.79 KB |
-| 2 | [`styles.css`](#2-stylescss) | ملف التنسيقات والتصميم العام | 2999 | 70.28 KB |
-| 3 | [`app.js`](#3-appjs) | منطق التطبيق الرئيسي والوظائف البرمجية | 5468 | 241.67 KB |
-| 4 | [`spiritual-data.js`](#4-spiritual-datajs) | بيانات المحتوى الروحاني والأذكار | 698 | 75.49 KB |
-| 5 | [`sync.js`](#5-syncjs) | منطق المزامنة والنسخ الاحتياطي | 306 | 10.92 KB |
-| 6 | [`sw.js`](#6-swjs) | ملف Service Worker لدعم العمل دون اتصال (PWA) | 49 | 1.18 KB |
-| 7 | [`manifest.json`](#7-manifestjson) | إعدادات تطبيق الويب التقدمي (PWA Manifest) | 27 | 0.76 KB |
+| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق (لوحتي، الروحانيات، المخطط، البيت، المالية، المطبخ، الصحة، اللياقة، الخزنة) | 3375 | 192.44 KB |
+| 2 | [`styles.css`](#2-stylescss) | تنسيقات نظام الزجاج السائل، المظهران (النهاري باستيل والفيكتوري)، بطاقات المناسبات والفقه، والتجاوب مع الجوال | 4442 | 103.97 KB |
+| 3 | [`js/core.js`](#3-jscorejs) | النواة الأساسية للتطبيق، الحالة الافتراضية، التنقل، الطقس، الأجواء، نقطة تنبيه النسخ الاحتياطي، وربط Gemini | 1593 | 68.66 KB |
+| 4 | [`js/planner-spiritual.js`](#4-jsplanner-spiritualjs) | المخطط اليومي والأسبوعي، المسار وSTEP، مواقيت صلاة الأحساء، التقويم الهجري الجعفري (-1 يوم)، وبطاقة المناسبات | 2132 | 94.89 KB |
+| 5 | [`js/home-finance.js`](#5-jshome-financejs) | إدارة البيت، العناية بالقطة والطبيعة، والمستشار المالي والمحفظة المزدوجة | 1078 | 48.44 KB |
+| 6 | [`js/kitchen-coffee.js`](#6-jskitchen-coffeejs) | المطبخ، جداول الوجبات، بصمتي في الأكل ومعالج الفرز السريع بفلترة الفقه الجعفري، الساوردو، والشاي والقهوة | 2435 | 113.03 KB |
+| 7 | [`js/health-lifestyle.js`](#7-jshealth-lifestylejs) | الصحة والمكملات، اللياقة والمواعيد، الملابس والمكياج، الإلهام والأماكن، والمزامنة الصحية | 2343 | 106.59 KB |
+| 8 | [`spiritual-data.js`](#8-spiritual-datajs) | بيانات التقويم الهجري الثلاثي، الأدعية والزيارات والأذكار، المناسبات الدينية، وضوابط الفقه الجعفري في الطعام | 809 | 80.01 KB |
+| 9 | [`sync.js`](#9-syncjs) | طبقة التخزين المحلي والمزامنة السحابية والترحيل الآمن للإعدادات وتصدير/استيراد JSON | 490 | 19.65 KB |
+| 10 | [`sw.js`](#10-swjs) | ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v27) | 57 | 1.46 KB |
+| 11 | [`manifest.json`](#11-manifestjson) | إعدادات تطبيق الويب التقدمي (PWA Manifest) والأيقونات | 26 | 0.76 KB |
 
 ---
 
 ## 1. index.html
 
 - **المسار:** `index.html`
-- **الوصف:** الهيكل الرئيسي وواجهات التطبيق
-- **عدد الأسطر:** 2463 سطر | **الحجم:** 136.79 KB
+- **الوصف:** الهيكل الرئيسي وواجهات التطبيق (لوحتي، الروحانيات، المخطط، البيت، المالية، المطبخ، الصحة، اللياقة، الخزنة)
+- **عدد الأسطر:** 3375 سطر | **الحجم:** 192.44 KB
 
 ```html
 <!DOCTYPE html>
@@ -130,6 +134,16 @@
         </div>
 
         <div class="header-actions">
+          <!-- Quick Search (Ctrl+K) -->
+          <button type="button" class="btn btn-sm btn-gold" id="openQuickSearchBtn" title="بحث فوري في الأفكار والوصفات والمهام والأماكن (Ctrl+K)">
+            🔍 بحث
+          </button>
+
+          <!-- Interactive Atmosphere & Al-Ahsa Weather Switcher -->
+          <button type="button" class="btn btn-sm btn-sky" id="atmosphereToggleBtn" title="تبديل الأجواء والفصول (تلقائي حسب طقس الأحساء / صقيع / ربيع / دفء)">
+            🌤️ تلقائي (الأحساء)
+          </button>
+
           <!-- Focus Mode Toggle -->
           <button type="button" class="btn btn-sm btn-sky" id="focusModeBtn" title="إخفاء المهام المكتملة والأقسام الثانوية لتقليل التشتت">
             🎯 وضع التركيز
@@ -153,45 +167,60 @@
               ⬆️ استيراد JSON
               <input type="file" id="importJsonInput" accept="application/json" style="display:none" />
             </label>
-            <button type="button" class="btn btn-sm" id="openSyncModalBtn" title="الإعدادات والمزامنة السحابية وتصفير البيانات">
+            <button type="button" class="btn btn-sm settings-btn-wrap" id="openSyncModalBtn" title="الإعدادات والمزامنة السحابية وتصفير البيانات">
               <span class="sync-dot" id="syncStatusDot"></span>
               <span>⚙️ الإعدادات والمزامنة</span>
+              <span class="backup-alert-dot hidden" id="backupAlertDot" title="مرّت 7 أيام على آخر نسخة احتياطية — يُنصح بحفظ نسخة JSON"></span>
             </button>
           </div>
           <button type="button" class="btn btn-sm btn-mint hidden" id="installPwaBtn">📲 تثبيت التطبيق</button>
         </div>
       </div>
 
-      <!-- Triple Date System: Gregorian + Umm al-Qura + Ja'fari -->
-      <div class="triple-date-strip" id="tripleDateStrip" aria-label="نظام التواريخ الثلاثي">
-        <div class="date-pill date-pill-greg">
+      <!-- Unified Date Strip: Gregorian + Umm al-Qura + Ja'fari -->
+      <div class="triple-date-strip" id="tripleDateStrip" aria-label="شريط التاريخ الموحد">
+        <div class="date-pill date-pill-greg" title="الميلادي (للحسابات وInBody)">
           <div class="date-pill-head">
             <span class="date-pill-icon">📅</span>
-            <span class="date-pill-label">الميلادي (للحسابات وInBody)</span>
+            <span class="date-pill-label">الميلادي</span>
           </div>
           <strong class="date-pill-val" id="headerGregDate">--</strong>
         </div>
 
-        <div class="date-pill date-pill-umalqura">
+        <div class="date-pill date-pill-umalqura" title="هجري أم القرى (المواعيد، المستشفى، وSTEP)">
           <div class="date-pill-head">
             <span class="date-pill-icon">🇸🇦</span>
-            <span class="date-pill-label">هجري أم القرى (المواعيد، المستشفى، وSTEP)</span>
+            <span class="date-pill-label">هجري أم القرى</span>
           </div>
           <strong class="date-pill-val" id="headerUmmAlQuraDate">--</strong>
         </div>
 
-        <div class="date-pill date-pill-jafari">
+        <div class="date-pill date-pill-jafari" title="هجري شرعي جعفري (المناسبات والأيام البيض)">
           <div class="date-pill-head">
             <span class="date-pill-icon">🌙</span>
-            <span class="date-pill-label">هجري شرعي جعفري (المناسبات والأيام البيض)</span>
+            <span class="date-pill-label">هجري شرعي جعفري</span>
           </div>
           <div class="date-pill-jafari-row">
             <strong class="date-pill-val" id="headerJafariDate">--</strong>
             <div class="jafari-adjust-group" role="group" aria-label="تعديل بداية الشهر الهجري الشرعي">
               <button type="button" class="btn-mini-adj" id="jafariMinusBtn" title="تأخير يوم واحد (-1 يوم)">−1 يوم</button>
-              <span class="jafari-offset-badge" id="jafariOffsetBadge" title="مقدار التعديل اليدوي">0</span>
+              <span class="jafari-offset-badge" id="jafariOffsetBadge" title="إزاحة التاريخ الهجري الشرعي عن أم القرى">-1</span>
               <button type="button" class="btn-mini-adj" id="jafariPlusBtn" title="تقديم يوم واحد (+1 يوم)">+1 يوم</button>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Religious Occasion Card (Directly under the Calendar) -->
+      <div class="header-occasion-card" id="headerOccasionCard" data-occasion-tone="normal" aria-live="polite">
+        <div class="header-occasion-main">
+          <span class="header-occasion-icon" id="headerOccasionIcon">🕌</span>
+          <div class="header-occasion-text">
+            <div class="header-occasion-title-row">
+              <strong class="header-occasion-title" id="headerOccasionTitle">لا توجد مناسبة دينية خاصة اليوم</strong>
+              <span class="header-occasion-tone-badge" id="headerOccasionToneBadge">🕌 يوم عادي</span>
+            </div>
+            <p class="header-occasion-msg" id="headerOccasionMsg">يوم هادئ ومبارك — يمكنكِ متابعة دعاء وذكر اليوم من قسم الروحانيات</p>
           </div>
         </div>
       </div>
@@ -248,6 +277,7 @@
     <!-- ==================== NAVIGATION TABS ==================== -->
     <nav class="nav-tabs" id="mainNav" aria-label="أقسام التطبيق">
       <button type="button" class="nav-tab active" data-tab="overview">✨ لوحتي</button>
+      <button type="button" class="nav-tab" data-tab="spiritual">🕌 الروحانيات والصلاة</button>
       <button type="button" class="nav-tab" data-tab="planner">🗓️ المخطط اليومي</button>
       <button type="button" class="nav-tab work-only" data-tab="career">🎓 المسار وSTEP</button>
       <button type="button" class="nav-tab" data-tab="home">🐱 البيت والطبيعة</button>
@@ -262,7 +292,367 @@
 
     <!-- ==================== TAB 0: BENTO OVERVIEW ==================== -->
     <section class="section-view active" id="tab-overview">
+      <!-- Golden Birthday Greeting Card (Auto-shown on birthday if not mourning) -->
+      <article class="glass-card featured birthday-greeting-card hidden mb-12" id="overviewBirthdayCard">
+        <div class="flex-between" style="flex-wrap:wrap; gap:10px;">
+          <div class="flex-gap">
+            <span style="font-size:2rem;">🎂✨</span>
+            <div>
+              <h2 class="card-title" style="color: var(--accent-gold);">يوم ميلاد سعيد يا جميلة! 💛🎉</h2>
+              <p class="card-sub" id="overviewBirthdayMsg">كل عام وأنتِ بألف خير وصحة وسعادة وسلام ✨</p>
+            </div>
+          </div>
+          <span class="badge badge-gold">🎊 وضع الاحتفال مفعّل</span>
+        </div>
+      </article>
+
+      <!-- Overview Customize Bar -->
+      <div class="flex-between mb-12" style="flex-wrap:wrap; gap:8px;">
+        <span class="text-muted" style="font-size:0.86rem;">✨ نظرة شاملة وهادئة على يومكِ</span>
+        <button type="button" class="btn btn-sm" id="openOverviewCustomizeBtn">⚙️ تخصيص لوحتي</button>
+      </div>
+
+      <div class="bento-grid" id="overviewActiveGrid">
+        <!-- Smart Compact Spiritual Strip (Next Prayer) -->
+        <article class="glass-card span-12 overview-spiritual-strip" id="overviewSpiritualStrip" data-overview-widget="spiritualStrip">
+          <div class="flex-between" style="flex-wrap:wrap; gap:10px;">
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <strong id="overviewNextPrayerText">🕌 جاري حساب الصلاة القادمة...</strong>
+            </div>
+            <button type="button" class="btn btn-sm btn-mint" data-goto="spiritual">🕌 الروحانيات والصلاة ←</button>
+          </div>
+        </article>
+
+        <!-- Quick Action Bar (1-Second Actions) -->
+        <article class="glass-card span-12 quick-action-bar" id="quickActionBar" data-overview-widget="quickAction">
+          <div class="quick-action-title">
+            <span>⚡</span>
+            <strong>إجراءات سريعة في ثانية</strong>
+          </div>
+          <div class="quick-action-btns">
+            <button type="button" class="btn btn-sm btn-sky" id="qaAddWaterBtn">+ 250 مل ماء 💧</button>
+            <button type="button" class="btn btn-sm btn-mint" id="qaSyncHealthBtn">🔄 مزامنة صحتي</button>
+            <button type="button" class="btn btn-sm btn-gold" id="qaQuickIdeaBtn">💡 فكرة سريعة</button>
+            <button type="button" class="btn btn-sm btn-plum" id="qaRandomStepBtn">🎲 خطوة 10 دقائق</button>
+          </div>
+        </article>
+
+        <!-- Automatic Health Summary Card (iPhone & Supabase) -->
+        <article class="glass-card featured span-12 overview-health-card" id="overviewHealthSummaryCard" data-overview-widget="healthSummary">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="health-sync-emblem">⌚</div>
+              <div>
+                <h2 class="card-title">ملخص صحتي التلقائي (من الآيفون و Supabase)</h2>
+                <p class="card-sub">تحديث تلقائي للخطوات، الماء، وساعات النوم في مكان واحد</p>
+              </div>
+            </div>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-sm btn-mint" id="overviewSyncHealthBtn">🔄 مزامنة الآن</button>
+              <button type="button" class="btn btn-sm" data-goto="fitness">اللياقة ←</button>
+            </div>
+          </div>
+
+          <div class="health-summary-grid">
+            <div class="glass-card-inner health-stat-tile">
+              <span class="health-stat-icon">👟</span>
+              <div>
+                <div class="text-muted">الخطوات اليومية</div>
+                <strong class="health-stat-val" id="overviewHealthStepsVal">0 خطوة</strong>
+              </div>
+            </div>
+            <div class="glass-card-inner health-stat-tile">
+              <span class="health-stat-icon">💧</span>
+              <div>
+                <div class="text-muted">شرب الماء</div>
+                <strong class="health-stat-val" id="overviewHealthWaterVal">0 مل</strong>
+              </div>
+            </div>
+            <div class="glass-card-inner health-stat-tile">
+              <span class="health-stat-icon">🌙</span>
+              <div>
+                <div class="text-muted">ساعات النوم</div>
+                <strong class="health-stat-val" id="overviewHealthSleepVal">0 ساعة</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Weekly 7-Day Health Chart in Overview -->
+          <div class="mt-12">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+              <span class="text-muted" style="font-size:0.84rem;">📊 الرسم البياني الأسبوعي (آخر 7 أيام)</span>
+              <div class="segmented-control" id="overviewWeeklyHealthMetricBtns" role="group" aria-label="مؤشر الرسم الأسبوعي في لوحتي">
+                <button type="button" class="seg-btn active" data-health-metric="steps">👟 خطوات</button>
+                <button type="button" class="seg-btn" data-health-metric="water_ml">💧 ماء</button>
+                <button type="button" class="seg-btn" data-health-metric="sleep_hours">🌙 نوم</button>
+              </div>
+            </div>
+            <div class="chart-box" id="overviewWeeklyHealthSvgBox"></div>
+          </div>
+        </article>
+
+        <!-- Smart Evening Summary Card (Auto-shown after 6:00 PM) -->
+        <article class="glass-card featured span-12 evening-summary-card hidden" id="eveningSummaryCard">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="evening-emblem">🌆</div>
+              <div>
+                <h2 class="card-title">خلاصة اليوم الذكية ✨</h2>
+                <p class="card-sub">حصيلة يومكِ الهادئة — احفظيها في خزنة الامتنان بضغطة واحدة</p>
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-gold" id="saveEveningSummaryBtn">✨ حفظ في خزنة الامتنان</button>
+          </div>
+          <div class="evening-stats-row" id="eveningSummaryStats"></div>
+        </article>
+
+        <!-- Weekly Progress & Weekend Reward Card -->
+        <article class="glass-card featured span-5" id="overviewGoalsCard" data-dynamic-card="goals" data-overview-widget="goals">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="companion-avatar">
+                <svg width="38" height="38"><use href="#svg-panda"></use></svg>
+              </div>
+              <div>
+                <h2 class="card-title">تقدّم الأسبوع ومكافأة الويكند</h2>
+                <p class="card-sub">الوصول إلى 70% يفتح قسيمة المكافأة 🎁</p>
+              </div>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-mint hidden" id="overviewGoalsDoneBadge">✅ مكتمل</span>
+              <span class="badge" id="streakBadge">🔥 سلسلة 1 يوم</span>
+            </div>
+          </div>
+
+          <div class="flex-between">
+            <div class="ring-wrap">
+              <svg class="ring-svg" width="96" height="96" viewBox="0 0 96 96">
+                <circle class="ring-bg" cx="48" cy="48" r="39"></circle>
+                <circle class="ring-fg" id="overviewWeekRing" cx="48" cy="48" r="39" stroke-dasharray="245" stroke-dashoffset="245"></circle>
+              </svg>
+              <div class="ring-label" id="overviewWeekPct">0%</div>
+            </div>
+
+            <div style="flex:1; min-width: 170px;">
+              <div class="flex-between mb-8">
+                <span class="text-muted">إنجاز اليوم</span>
+                <strong id="overviewTodayCount">0 / 4 أهداف</strong>
+              </div>
+              <div class="progress-track mb-12">
+                <div class="progress-fill" id="overviewWeekBar" style="width:0%"></div>
+              </div>
+              <div id="weekendVoucherBox" class="glass-card-inner text-muted" style="font-size:0.82rem;">
+                🎁 تابعي بخطوات صغيرة للوصول إلى 70% وفتح قسيمة مكافأة نهاية الأسبوع!
+              </div>
+            </div>
+          </div>
+
+          <div class="flex-between mt-12">
+            <button type="button" class="btn btn-sm btn-gold" id="freshStartOverviewBtn">✨ بداية جديدة من هذه اللحظة</button>
+            <button type="button" class="btn btn-sm" data-goto="planner">فتح المخطط ←</button>
+          </div>
+        </article>
+
+        <!-- Quick Glass Water Tracker Widget -->
+        <article class="glass-card span-3" id="overviewWaterCard" data-dynamic-card="water" data-overview-widget="water">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">💧 أمواج الماء</h2>
+              <p class="card-sub" id="overviewWaterGoalSub">الهدف: 2.5 لتر</p>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-mint hidden" id="overviewWaterDoneBadge">✅ اكتمل الهدف</span>
+              <strong class="text-gold" id="overviewWaterText">0 مل</strong>
+            </div>
+          </div>
+          <div class="water-vessel" style="height:125px;">
+            <div class="water-level" id="overviewWaterLevel"></div>
+            <div class="water-overlay-info">
+              <strong style="font-size:1.25rem;" id="overviewWaterPct">0%</strong>
+              <span class="text-muted" style="font-size:0.76rem;">انتعاش البحر الزجاجي 🌊</span>
+            </div>
+          </div>
+          <div class="flex-between mt-12">
+            <button type="button" class="btn btn-sm btn-sky" id="quickAddWaterBtn">+ 250 مل 🥛</button>
+            <button type="button" class="btn btn-sm" id="quickResetWaterBtn">تصفير</button>
+          </div>
+        </article>
+
+        <!-- Kitten Quick Status & Pre-Arrival Prep Mode -->
+        <article class="glass-card span-4" id="overviewCatCard" data-dynamic-card="cat" data-overview-widget="cat">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="companion-avatar">
+                <svg width="38" height="38"><use href="#svg-kitten"></use></svg>
+              </div>
+              <div>
+                <h2 class="card-title" id="overviewCatCardTitle">بانتظار استلام قطتي 🐱</h2>
+                <p class="card-sub" id="overviewCatCardSub">وضع التجهيز والاستعداد</p>
+              </div>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-mint hidden" id="overviewCatDoneBadge">✅ مكتمل</span>
+              <button type="button" class="btn btn-sm" data-goto="home">التفاصيل ←</button>
+            </div>
+          </div>
+          <div class="flex-between mb-8" style="gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-peach" id="overviewToggleCatModeBtn">⏳ بانتظار استلام قطتي</button>
+            <span class="badge badge-gold hidden" id="overviewCatCountdownBadge"></span>
+          </div>
+          <div id="overviewCatSummary" class="check-list"></div>
+        </article>
+
+        <!-- Dual Wallet Quick Snapshot -->
+        <article class="glass-card span-4 focus-secondary" data-overview-widget="finance">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">💰 المحفظة المزدوجة (SAR)</h2>
+              <p class="card-sub">ملخص مالي سريع بدون قلق</p>
+            </div>
+            <button type="button" class="btn btn-sm" data-goto="finance">المالية ←</button>
+          </div>
+          <div class="form-row">
+            <div class="glass-card-inner">
+              <div class="text-muted">برطمان الادخار</div>
+              <strong class="text-gold" id="overviewSavingsVal">0 ر.س</strong>
+            </div>
+            <div class="glass-card-inner">
+              <div class="text-muted">صندوق الدلع</div>
+              <strong id="overviewTreatVal">0 ر.س</strong>
+            </div>
+            <div class="glass-card-inner">
+              <div class="text-muted">مصروف البيت</div>
+              <strong id="overviewHomeWalletVal">0 ر.س</strong>
+            </div>
+            <div class="glass-card-inner">
+              <div class="text-muted">أيام عدم الصرف</div>
+              <strong id="overviewNoSpendVal">0 يوم</strong>
+            </div>
+          </div>
+        </article>
+
+        <!-- Date Night & Me-Time + Win Jar Snapshot -->
+        <article class="glass-card span-4 focus-secondary" data-overview-widget="cards">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🃏 بطاقة اليوم وخزنة الامتنان</h2>
+              <p class="card-sub">رفع المعنويات والترفيه اللطيف</p>
+            </div>
+          </div>
+          <div class="glass-card-inner mb-8" id="overviewCardDrawBox">
+            اسحبي بطاقة لطيفة لوقتكِ وحدكِ أو مع زوجكِ ✨
+          </div>
+          <div class="flex-gap">
+            <button type="button" class="btn btn-sm btn-peach" id="quickDrawSoloBtn">🃏 وقتي وحدي</button>
+            <button type="button" class="btn btn-sm btn-plum" id="quickDrawCoupleBtn">🤍 مع زوجي</button>
+            <button type="button" class="btn btn-sm btn-gold" id="quickRandomWinBtn">✨ اسحبي انتصاراً</button>
+          </div>
+        </article>
+
+        <!-- Upcoming Appointments & STEP Snapshot -->
+        <article class="glass-card span-4" data-overview-widget="upcoming">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">📅 المواعيد القادمة وSTEP</h2>
+              <p class="card-sub">عدّ تنازلي واضح</p>
+            </div>
+            <button type="button" class="btn btn-sm" data-goto="fitness">الكل ←</button>
+          </div>
+          <div id="overviewUpcomingList" class="check-list"></div>
+        </article>
+
+        <!-- 9. SMART GOOGLE AI MODE INTEGRATION BAR -->
+        <article class="glass-card featured span-12 ai-bar focus-secondary" data-overview-widget="aiBar">
+          <div class="card-title-wrap">
+            <span style="font-size:1.55rem;">✨🤖</span>
+            <div>
+              <h2 class="card-title">الربط الذكي مع Google AI Mode</h2>
+              <p class="card-sub">ينسخ بياناتك الحالية تلقائياً ويفتح Google AI Mode بضغطة واحدة</p>
+            </div>
+          </div>
+          <div class="flex-gap">
+            <button type="button" class="btn btn-peach" id="aiSuggestDishesBtn">🍽️ اقتراح أطباق عالمية بالصور من جدولي</button>
+            <button type="button" class="btn btn-mint" id="aiMergeGroceriesBtn">🛒 دمج قائمة مشترياتي ومشتريات زوجي</button>
+            <button type="button" class="btn btn-gold" id="aiWeeklyReportBtn">📊 نسخ تقرير الأسبوع الشامل لتحليله</button>
+          </div>
+        </article>
+
+        <!-- Recent Quick Ideas Preview -->
+        <article class="glass-card span-7 focus-secondary" data-overview-widget="ideas">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">💡 أفكاري السريعة المحفوظة</h2>
+              <p class="card-sub">مصنّفة (متجر / بيت / صحة / دراسة / مانهوا)</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-gold" id="openIdeaModalFromCard">+ فكرة جديدة</button>
+          </div>
+          <div id="ideasListPreview" class="flex-gap"></div>
+        </article>
+
+        <!-- Wardrobe & Makeup Shopping/Renewal Quick Snapshot -->
+        <article class="glass-card span-5 focus-secondary" data-overview-widget="wardrobe">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🛍️💄 مواعيد الملابس والمكياج</h2>
+              <p class="card-sub">متابعة مواعيد الشراء والتجديد بدون تشتت</p>
+            </div>
+            <button type="button" class="btn btn-sm" data-goto="wardrobe">التفاصيل ←</button>
+          </div>
+          <div class="glass-card-inner mb-8" id="overviewShopRenewBox">
+            لا توجد مواعيد شراء أو تجديد قريبة بعد — أضيفي أول عنصر من قسم الملابس والمكياج 🛍️
+          </div>
+          <div class="flex-between">
+            <button type="button" class="btn btn-sm btn-gold" data-goto="wardrobe">+ إضافة موعد شراء / تجديد</button>
+            <span class="badge badge-plum" id="overviewWardrobeSummary">0 موعد شراء • 0 للجرد</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Dynamic Completed Today Section (Auto-populated when daily cards complete) -->
+      <div class="overview-completed-wrap hidden mt-16" id="overviewCompletedSection">
+        <div class="overview-completed-head">
+          <div class="flex-gap">
+            <span class="badge badge-mint">✅ منجزات اليوم (مكتملة بهدوء)</span>
+            <span class="text-muted" id="overviewCompletedCountText">0 بطاقات مكتملة</span>
+          </div>
+          <button type="button" class="btn btn-sm" id="toggleCompletedSectionBtn">إظهار / إخفاء التفاصيل</button>
+        </div>
+        <div class="bento-grid mt-12" id="overviewCompletedGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 0.5: SPIRITUAL & AL-AHSA PRAYER TIMES ==================== -->
+    <section class="section-view" id="tab-spiritual">
       <div class="bento-grid">
+        <!-- Al-Ahsa Prayer Times (Ja'fari) & 5 Daily Prayers Tracker -->
+        <article class="glass-card featured span-12 prayer-times-card" id="prayerTimesCard">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="spiritual-emblem">🕋</div>
+              <div>
+                <h2 class="card-title">مواقيت الصلاة لمدينة الأحساء ومتتبع الفرائض 🕌</h2>
+                <p class="card-sub" id="prayerTimesSub">حسب توقيت الأحساء (المذهب الجعفري — Method 0) مع حفظ محلي للعمل بدون إنترنت</p>
+              </div>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-gold" id="nextPrayerCountdown">⏳ جاري حساب الصلاة القادمة...</span>
+              <span class="badge badge-mint" id="prayersDoneBadge">0 / 5 فرائض</span>
+              <button type="button" class="btn btn-sm btn-sky" id="refreshPrayerTimesBtn" title="تحديث مواقيت الصلاة">🔄 تحديث المواقيت</button>
+            </div>
+          </div>
+
+          <div class="prayer-times-grid" id="prayerTimesGrid"></div>
+
+          <!-- Short Post-Prayer Ta'qib Box -->
+          <div class="glass-card-inner prayer-taqib-box mt-12 hidden" id="prayerTaqibBox">
+            <div class="flex-between mb-4">
+              <strong class="text-gold" id="prayerTaqibTitle">📿 تعقيب الصلاة</strong>
+              <button type="button" class="btn btn-sm" id="closePrayerTaqibBtn">✕</button>
+            </div>
+            <p class="prayer-taqib-text" id="prayerTaqibText"></p>
+          </div>
+        </article>
+
         <!-- Spiritual Daily Card: النفحات اليومية والأدعية والمناسبات الدينية (مرتبطة بالتقويم الجعفري) -->
         <article class="glass-card featured span-12 spiritual-card" id="spiritualDailyCard" data-occasion="normal">
           <div class="card-head spiritual-card-head">
@@ -346,191 +736,69 @@
           </div>
         </article>
 
-        <!-- Weekly Progress & Weekend Reward Card -->
-        <article class="glass-card featured span-5">
+        <!-- Ja'fari Fiqh Guidelines Card: ضوابط الحلال والمكروهات (وفق الفقه الجعفري) -->
+        <article class="glass-card featured span-12 fiqh-card" id="jafariFiqhCard">
           <div class="card-head">
             <div class="card-title-wrap">
-              <div class="companion-avatar">
-                <svg width="38" height="38"><use href="#svg-panda"></use></svg>
-              </div>
+              <div class="spiritual-emblem">⚖️</div>
               <div>
-                <h2 class="card-title">تقدّم الأسبوع ومكافأة الويكند</h2>
-                <p class="card-sub">الوصول إلى 70% يفتح قسيمة المكافأة 🎁</p>
+                <h2 class="card-title">⚖️ ضوابط الحلال والمكروهات (وفق الفقه الجعفري)</h2>
+                <p class="card-sub">مرجع واضح للمحرمات والمكروهات في المأكل والمشرب والحياة اليومية — مربوط تلقائياً بقوائم الأكل و Gemini</p>
               </div>
             </div>
-            <span class="badge" id="streakBadge">🔥 سلسلة 1 يوم</span>
+            <div class="flex-gap">
+              <span class="badge badge-mint" id="fiqhAutoFilterBadge">✅ مفعّل تلقائياً في الأكل و Gemini</span>
+            </div>
           </div>
 
-          <div class="flex-between">
-            <div class="ring-wrap">
-              <svg class="ring-svg" width="96" height="96" viewBox="0 0 96 96">
-                <circle class="ring-bg" cx="48" cy="48" r="39"></circle>
-                <circle class="ring-fg" id="overviewWeekRing" cx="48" cy="48" r="39" stroke-dasharray="245" stroke-dashoffset="245"></circle>
-              </svg>
-              <div class="ring-label" id="overviewWeekPct">0%</div>
-            </div>
-
-            <div style="flex:1; min-width: 170px;">
-              <div class="flex-between mb-8">
-                <span class="text-muted">إنجاز اليوم</span>
-                <strong id="overviewTodayCount">0 / 4 أهداف</strong>
+          <div class="fiqh-grid">
+            <!-- 🚫 المحرمات في المأكل والمشرب -->
+            <div class="glass-card-inner fiqh-section fiqh-haram">
+              <div class="fiqh-section-head">
+                <span class="fiqh-section-icon">🚫</span>
+                <h3 class="fiqh-section-title">المحرمات في المأكل والمشرب</h3>
               </div>
-              <div class="progress-track mb-12">
-                <div class="progress-fill" id="overviewWeekBar" style="width:0%"></div>
+              <ul class="fiqh-list">
+                <li>
+                  <strong>المأكولات البحرية غير ذات الفلس:</strong>
+                  يُسمح فقط بالروبيان والأسماك ذات الفلس (مثل: السلمون، التونة، الكنعد، الهامور)، ويُحرم <strong>الحبار/الكاليماري، الأخطبوط، السلطعون/القبقب، المحار، وسمك الجري</strong>.
+                </li>
+                <li>
+                  <strong>أجزاء الذبيحة المحرمة:</strong>
+                  الدم، الطحال، الكلى، المثانة، النخاع، والغدد.
+                </li>
+                <li>
+                  <strong>اللحوم غير المذكاة شرعاً ولحم الأرنب:</strong>
+                  تُحرم اللحوم غير المذكاة وفق الضوابط الشرعية، وكذلك لحم الأرنب.
+                </li>
+                <li>
+                  <strong>المشروبات الكحولية ومستخلصات الفانيليا والجيلاتين:</strong>
+                  المشروبات الكحولية، مستخلصات الفانيليا السائلة المحتوية على كحول، والجيلاتين الحيواني غير المذكى.
+                </li>
+              </ul>
+            </div>
+
+            <!-- ⚠️ المكروهات في الأكل والحياة اليومية -->
+            <div class="glass-card-inner fiqh-section fiqh-makruh">
+              <div class="fiqh-section-head">
+                <span class="fiqh-section-icon">⚠️</span>
+                <h3 class="fiqh-section-title">المكروهات في الأكل والحياة اليومية</h3>
               </div>
-              <div id="weekendVoucherBox" class="glass-card-inner text-muted" style="font-size:0.82rem;">
-                🎁 تابعي بخطوات صغيرة للوصول إلى 70% وفتح قسيمة مكافأة نهاية الأسبوع!
-              </div>
+              <ul class="fiqh-list">
+                <li>
+                  <strong>في الأكل:</strong>
+                  الأكل على الشبع، النفخ في الطعام أو الشراب الساخن، أكل الطعام شديد السخونة، والجمع بين البيض والسمك أو اللبن والسمك.
+                </li>
+                <li>
+                  <strong>في الحياة اليومية (أيام القمر في العقرب وأيام النحس):</strong>
+                  يُكره السفر أو إقامة المناسبات السعيدة في أيام القمر في العقرب أو أيام النحس — <em>مع التذكير اللطيف بدفع الصدقة لدفع النحس والبركة 🌿</em>.
+                </li>
+                <li>
+                  <strong>قص الأظافر:</strong>
+                  يُكره قص الأظافر ليلاً أو في غير الأيام المستحبة (يُستحب قصها يومي <strong>الخميس والجمعة</strong>).
+                </li>
+              </ul>
             </div>
-          </div>
-
-          <div class="flex-between mt-12">
-            <button type="button" class="btn btn-sm btn-gold" id="freshStartOverviewBtn">✨ بداية جديدة من هذه اللحظة</button>
-            <button type="button" class="btn btn-sm" data-goto="planner">فتح المخطط ←</button>
-          </div>
-        </article>
-
-        <!-- Quick Glass Water Tracker Widget -->
-        <article class="glass-card span-3">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">💧 أمواج الماء</h2>
-              <p class="card-sub" id="overviewWaterGoalSub">الهدف: 2.5 لتر</p>
-            </div>
-            <strong class="text-gold" id="overviewWaterText">0 مل</strong>
-          </div>
-          <div class="water-vessel" style="height:125px;">
-            <div class="water-level" id="overviewWaterLevel"></div>
-            <div class="water-overlay-info">
-              <strong style="font-size:1.25rem;" id="overviewWaterPct">0%</strong>
-              <span class="text-muted" style="font-size:0.76rem;">انتعاش البحر الزجاجي 🌊</span>
-            </div>
-          </div>
-          <div class="flex-between mt-12">
-            <button type="button" class="btn btn-sm btn-sky" id="quickAddWaterBtn">+ 250 مل 🥛</button>
-            <button type="button" class="btn btn-sm" id="quickResetWaterBtn">تصفير</button>
-          </div>
-        </article>
-
-        <!-- Kitten Quick Status & Reminders -->
-        <article class="glass-card span-4">
-          <div class="card-head">
-            <div class="card-title-wrap">
-              <div class="companion-avatar">
-                <svg width="38" height="38"><use href="#svg-kitten"></use></svg>
-              </div>
-              <div>
-                <h2 class="card-title">قطتي الصغيرة (6 شهور) 🐱</h2>
-                <p class="card-sub">العناية اليومية والمنزل</p>
-              </div>
-            </div>
-            <button type="button" class="btn btn-sm" data-goto="home">التفاصيل ←</button>
-          </div>
-          <div id="overviewCatSummary" class="check-list"></div>
-        </article>
-
-        <!-- Dual Wallet Quick Snapshot -->
-        <article class="glass-card span-4 focus-secondary">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">💰 المحفظة المزدوجة (SAR)</h2>
-              <p class="card-sub">ملخص مالي سريع بدون قلق</p>
-            </div>
-            <button type="button" class="btn btn-sm" data-goto="finance">المالية ←</button>
-          </div>
-          <div class="form-row">
-            <div class="glass-card-inner">
-              <div class="text-muted">برطمان الادخار</div>
-              <strong class="text-gold" id="overviewSavingsVal">0 ر.س</strong>
-            </div>
-            <div class="glass-card-inner">
-              <div class="text-muted">صندوق الدلع</div>
-              <strong id="overviewTreatVal">0 ر.س</strong>
-            </div>
-            <div class="glass-card-inner">
-              <div class="text-muted">مصروف البيت</div>
-              <strong id="overviewHomeWalletVal">0 ر.س</strong>
-            </div>
-            <div class="glass-card-inner">
-              <div class="text-muted">أيام عدم الصرف</div>
-              <strong id="overviewNoSpendVal">0 يوم</strong>
-            </div>
-          </div>
-        </article>
-
-        <!-- Date Night & Me-Time + Win Jar Snapshot -->
-        <article class="glass-card span-4 focus-secondary">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">🃏 بطاقة اليوم وخزنة الامتنان</h2>
-              <p class="card-sub">رفع المعنويات والترفيه اللطيف</p>
-            </div>
-          </div>
-          <div class="glass-card-inner mb-8" id="overviewCardDrawBox">
-            اسحبي بطاقة لطيفة لوقتكِ وحدكِ أو مع زوجكِ ✨
-          </div>
-          <div class="flex-gap">
-            <button type="button" class="btn btn-sm btn-peach" id="quickDrawSoloBtn">🃏 وقتي وحدي</button>
-            <button type="button" class="btn btn-sm btn-plum" id="quickDrawCoupleBtn">🤍 مع زوجي</button>
-            <button type="button" class="btn btn-sm btn-gold" id="quickRandomWinBtn">✨ اسحبي انتصاراً</button>
-          </div>
-        </article>
-
-        <!-- Upcoming Appointments & STEP Snapshot -->
-        <article class="glass-card span-4">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">📅 المواعيد القادمة وSTEP</h2>
-              <p class="card-sub">عدّ تنازلي واضح</p>
-            </div>
-            <button type="button" class="btn btn-sm" data-goto="fitness">الكل ←</button>
-          </div>
-          <div id="overviewUpcomingList" class="check-list"></div>
-        </article>
-
-        <!-- 9. SMART GOOGLE AI MODE INTEGRATION BAR -->
-        <article class="glass-card featured span-12 ai-bar focus-secondary">
-          <div class="card-title-wrap">
-            <span style="font-size:1.55rem;">✨🤖</span>
-            <div>
-              <h2 class="card-title">الربط الذكي مع Google AI Mode</h2>
-              <p class="card-sub">ينسخ بياناتك الحالية تلقائياً ويفتح Google AI Mode بضغطة واحدة</p>
-            </div>
-          </div>
-          <div class="flex-gap">
-            <button type="button" class="btn btn-peach" id="aiSuggestDishesBtn">🍽️ اقتراح أطباق عالمية بالصور من جدولي</button>
-            <button type="button" class="btn btn-mint" id="aiMergeGroceriesBtn">🛒 دمج قائمة مشترياتي ومشتريات زوجي</button>
-            <button type="button" class="btn btn-gold" id="aiWeeklyReportBtn">📊 نسخ تقرير الأسبوع الشامل لتحليله</button>
-          </div>
-        </article>
-
-        <!-- Recent Quick Ideas Preview -->
-        <article class="glass-card span-7 focus-secondary">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">💡 أفكاري السريعة المحفوظة</h2>
-              <p class="card-sub">مصنّفة (متجر / بيت / صحة / دراسة / مانهوا)</p>
-            </div>
-            <button type="button" class="btn btn-sm btn-gold" id="openIdeaModalFromCard">+ فكرة جديدة</button>
-          </div>
-          <div id="ideasListPreview" class="flex-gap"></div>
-        </article>
-
-        <!-- Wardrobe & Makeup Shopping/Renewal Quick Snapshot -->
-        <article class="glass-card span-5 focus-secondary">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">🛍️💄 مواعيد الملابس والمكياج</h2>
-              <p class="card-sub">متابعة مواعيد الشراء والتجديد بدون تشتت</p>
-            </div>
-            <button type="button" class="btn btn-sm" data-goto="wardrobe">التفاصيل ←</button>
-          </div>
-          <div class="glass-card-inner mb-8" id="overviewShopRenewBox">
-            لا توجد مواعيد شراء أو تجديد قريبة بعد — أضيفي أول عنصر من قسم الملابس والمكياج 🛍️
-          </div>
-          <div class="flex-between">
-            <button type="button" class="btn btn-sm btn-gold" data-goto="wardrobe">+ إضافة موعد شراء / تجديد</button>
-            <span class="badge badge-plum" id="overviewWardrobeSummary">0 موعد شراء • 0 للجرد</span>
           </div>
         </article>
       </div>
@@ -539,6 +807,49 @@
     <!-- ==================== TAB 1: DAILY & WEEKLY PLANNER ==================== -->
     <section class="section-view" id="tab-planner">
       <div class="bento-grid">
+        <!-- Flexible Daily Routine, Supplements & Medical Reminders -->
+        <article class="glass-card featured span-12 daily-routine-card" id="dailyRoutineCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🌸 روتيني اليومي المرن والمكملات</h2>
+              <p class="card-sub">روتين متكامل يتكيّف مع أيامكِ العادية وأيام الصيام، مع زر "🐼 نسخة 2 دقيقة" لتفادي التأجيل</p>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-mint" id="routineProgressBadge">0 / 0 منجز</span>
+              <button type="button" class="btn btn-sm" id="routineIronDayToggle" title="تبديل يوم الحديد في الصباح">🩸 يوم حديد: لا</button>
+              <button type="button" class="btn btn-sm" id="resetDailyRoutineBtn" title="تصفير مهام اليوم">↺ يوم جديد</button>
+            </div>
+          </div>
+
+          <div class="segmented-control mb-12" style="width:100%;" role="group" aria-label="وضع الروتين اليومي">
+            <button type="button" class="seg-btn active" style="flex:1;justify-content:center;" id="routineModeNormalBtn" data-routine-mode="normal">
+              ☀️ الأيام العادية
+            </button>
+            <button type="button" class="seg-btn" style="flex:1;justify-content:center;" id="routineModeFastingBtn" data-routine-mode="fasting">
+              🌙 أيام الصيام
+            </button>
+          </div>
+
+          <div id="routineFastingBanner" class="glass-card-inner mb-12 routine-fasting-banner hidden">
+            <strong>🌙 وضع أيام الصيام مُفعّل:</strong>
+            <span>تتكيّف أوقات الماء والحديد مع السحور، و«أناناس بيرفكت» قبل وجبة الإفطار بـ 30 دقيقة، وفيتامين د بعد الإفطار، والكولاجين قبل النوم.</span>
+          </div>
+
+          <div class="routine-phases-grid" id="dailyRoutinePhasesGrid"></div>
+
+          <!-- Pinned Medical Reminders -->
+          <div class="glass-card-inner mt-16 medical-reminders-panel" id="medicalRemindersPanel">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong>🩺 تذكيرات طبية ثابتة</strong>
+                <div class="text-muted" style="font-size:0.8rem;">تبقى ظاهرة وثابتة حتى يتم إنجازها — لا تتأثر بتصفير الروتين اليومي</div>
+              </div>
+              <span class="badge badge-peach" id="medicalRemindersCountBadge">3 تذكيرات</span>
+            </div>
+            <div id="medicalRemindersList" class="check-list"></div>
+          </div>
+        </article>
+
         <!-- 4 Core Goal Cards (2-Tier Anti-Laziness) -->
         <article class="glass-card featured span-8">
           <div class="card-head">
@@ -834,25 +1145,58 @@
     <!-- ==================== TAB 3: HOME CLEANING & 6-MONTH KITTEN ==================== -->
     <section class="section-view" id="tab-home">
       <div class="bento-grid">
-        <!-- Daily Fixed Kitten & Home Checklist -->
-        <article class="glass-card featured span-6">
+        <!-- Daily Fixed Kitten & Home Checklist / Pre-Arrival Prep Mode -->
+        <article class="glass-card featured span-6" id="homeCatCard">
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="companion-avatar lg">
                 <svg width="54" height="54"><use href="#svg-kitten"></use></svg>
               </div>
               <div>
-                <h2 class="card-title">القائمة اليومية الثابتة لقطتي والبيت 🐱</h2>
-                <p class="card-sub">قطتي بعمر 6 شهور — عناية آمنة ومستمرة</p>
+                <h2 class="card-title" id="homeCatCardTitle">بانتظار استلام قطتي 🐱</h2>
+                <p class="card-sub" id="homeCatCardSub">وضع التجهيز والاستعداد قبل وصولها بالسلامة</p>
               </div>
             </div>
           </div>
 
-          <div class="glass-card-inner mb-12 husband-only" style="border-color: var(--accent-peach);">
-            🤍 <strong>تذكير تواجد زوجك:</strong> اليوم دور زوجك في تنظيف الليتر بوكس لحمايتكِ وراحتكِ!
+          <!-- Toggle between Pre-Arrival Prep Mode & Daily Care Mode -->
+          <div class="segmented-control mb-12" style="width:100%;" role="group" aria-label="حالة استلام القطة">
+            <button type="button" class="seg-btn active" style="flex:1;justify-content:center;" id="catModeWaitingBtn" data-cat-arrived="false">
+              🛍️ وضع التجهيز قبل الاستلام
+            </button>
+            <button type="button" class="seg-btn" style="flex:1;justify-content:center;" id="catModeArrivedBtn" data-cat-arrived="true">
+              🐱 وضع العناية اليومية
+            </button>
           </div>
 
-          <div id="dailyCatHomeList" class="check-list"></div>
+          <!-- Pre-Arrival Prep Panel -->
+          <div id="homeCatPrepPanel">
+            <div class="glass-card-inner mb-12 cat-prep-date-bar">
+              <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+                <div>
+                  <label class="text-muted" for="catExpectedDateInput" style="display:block; margin-bottom:4px;">📅 موعد الاستلام المتوقع:</label>
+                  <input type="date" id="catExpectedDateInput" style="width:auto;" />
+                </div>
+                <span class="badge badge-gold" id="catCountdownBadge">حدّدي موعد الاستلام للعد التنازلي 🐱</span>
+              </div>
+            </div>
+
+            <div class="form-row mb-8">
+              <input type="text" id="newCatPrepInput" placeholder="أضيفي تجهيزاً جديداً للقطة (مثلاً: شجرة خدش، فرشة نوم)..." />
+              <button type="button" class="btn btn-sm btn-peach" style="flex:0 0 auto;" id="addCatPrepBtn">+ إضافة</button>
+            </div>
+
+            <div id="catPrepChecklistEl" class="check-list"></div>
+          </div>
+
+          <!-- Daily Care Panel (shown when catArrived === true) -->
+          <div id="homeCatDailyPanel" class="hidden">
+            <div class="glass-card-inner mb-12 husband-only" style="border-color: var(--accent-peach);">
+              🤍 <strong>تذكير تواجد زوجك:</strong> اليوم دور زوجك في تنظيف الليتر بوكس لحمايتكِ وراحتكِ!
+            </div>
+
+            <div id="dailyCatHomeList" class="check-list"></div>
+          </div>
         </article>
 
         <!-- Kitten 6-Month Inventory & Health Tracker -->
@@ -872,6 +1216,31 @@
           </div>
 
           <div id="catInventoryList" class="check-list"></div>
+        </article>
+
+        <!-- Dual-Apartment Cleaning & Moving Organization Card -->
+        <article class="glass-card featured span-12 dual-cleaning-card" id="dualAptCleaningCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">✨ جدول التنظيف وتنظيم الشقتين</h2>
+              <p class="card-sub">تنقّلي بمرونة بين خطة تجهيز الشقة الجديدة وفرز الشنط، وبين الجدول الدائم بعد الاستقرار</p>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-gold" id="cleaningModeProgressBadge">0 / 0 منجز</span>
+              <button type="button" class="btn btn-sm btn-primary" id="openAddCleaningTaskBtn">+ إضافة مهمة 🧹</button>
+            </div>
+          </div>
+
+          <div class="segmented-control mb-12" style="width:100%;" role="group" aria-label="وضع جدول التنظيف">
+            <button type="button" class="seg-btn active" style="flex:1;justify-content:center;" id="cleaningModeMovingBtn" data-cleaning-mode="moving">
+              📦 وضع الانتقال وتجهيز الشقة الجديدة
+            </button>
+            <button type="button" class="seg-btn" style="flex:1;justify-content:center;" id="cleaningModeRegularBtn" data-cleaning-mode="regular">
+              🏡 الوضع الدائم
+            </button>
+          </div>
+
+          <div id="cleaningScheduleBody"></div>
         </article>
 
         <!-- 7 Rooms Distributed Strictly Sun-Wed -->
@@ -1119,9 +1488,12 @@
               <textarea id="husbandMealsText" rows="3" placeholder="مثال: صدور دجاج بالأعشاب + سلطة كينوا، رز بسمتي..."></textarea>
             </div>
           </div>
-          <div class="flex-between">
+          <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
             <span class="text-muted" id="mealsLastUpdated">آخر تحديث: اليوم</span>
-            <button type="button" class="btn btn-sm btn-gold" id="saveMealsBtn">حفظ الجداول</button>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-sm btn-mint" id="sendPlanToGeminiBtn">✨ إرسال الجدول وبصمتي إلى Gemini</button>
+              <button type="button" class="btn btn-sm btn-gold" id="saveMealsBtn">حفظ الجداول</button>
+            </div>
           </div>
         </article>
 
@@ -1243,76 +1615,177 @@
           <div id="favDishesList" class="flex-gap"></div>
         </article>
 
-        <!-- Picky Eater Profile Panel (3 Editable Quick Lists) -->
-        <article class="glass-card featured span-12">
-          <div class="card-head">
+        <!-- Picky Eater Profile Panel (Collapsible • 4 Editable Lists • Quick Food Sorter) -->
+        <article class="glass-card featured span-12" id="pickyEaterCard">
+          <div class="card-head picky-card-head">
             <div>
               <h2 class="card-title">🍽️ بصمتي في الأكل (Picky Eater)</h2>
-              <p class="card-sub">3 قوائم سريعة قابلة للتعديل — تجنّبي الممنوعات، اختاري سريعاً أيام الكسل، واحصلي على نقاط مكافأة عند تجربة تحدٍ لطيف ✨</p>
+              <p class="card-sub">5 قوائم ذكية قابلة للترقية والنقل ومعالج فرز سريع — تجنّبي الممنوعات، حدّدي شروطكِ والعادي والمفضل، واحصلي على نقاط مكافأة ✨</p>
             </div>
-            <span class="badge badge-mint" id="pickyBonusBadge">🌟 تحديات منجزة: 0</span>
-          </div>
-
-          <div class="picky-grid">
-            <!-- List 1: Disliked / Forbidden -->
-            <div class="picky-box picky-disliked">
-              <div class="flex-between mb-8">
-                <strong>🚫 أكلات ممنوعة / أكرهها</strong>
-                <span class="text-muted">لتجنبها تماماً</span>
-              </div>
-              <div class="form-row mb-8">
-                <input type="text" id="pickyDislikedInput" placeholder="مثلاً: كزبرة، باذنجان..." />
-                <button type="button" class="btn btn-sm" style="flex:0 0 auto;" data-add-picky="disliked">+ إضافة</button>
-              </div>
-              <div id="pickyDislikedList" class="flex-gap"></div>
-            </div>
-
-            <!-- List 2: Addicted / Cravings -->
-            <div class="picky-box picky-addicted">
-              <div class="flex-between mb-8">
-                <strong>❤️ أكلات أدمن عليها</strong>
-                <span class="text-muted">للاختيار السريع أيام الكسل</span>
-              </div>
-              <div class="form-row mb-8">
-                <input type="text" id="pickyAddictedInput" placeholder="مثلاً: باستا بالجبن، بطاطس..." />
-                <button type="button" class="btn btn-sm btn-peach" style="flex:0 0 auto;" data-add-picky="addicted">+ إضافة</button>
-              </div>
-              <div id="pickyAddictedList" class="flex-gap"></div>
-            </div>
-
-            <!-- List 3: Gentle Challenge with Grocery + Bonus Points -->
-            <div class="picky-box picky-challenge">
-              <div class="flex-between mb-8">
-                <strong>✨ قائمة التحدي اللطيف</strong>
-                <span class="badge badge-mint">+10 نقاط مكافأة 🎁</span>
-              </div>
-              <div class="form-row mb-8">
-                <input type="text" id="pickyChallengeInput" placeholder="أكلة أود التشجع لتجربتها..." />
-                <button type="button" class="btn btn-sm btn-gold" style="flex:0 0 auto;" data-add-picky="challenge">+ إضافة</button>
-              </div>
-              <div id="pickyChallengeList" class="check-list"></div>
+            <div class="flex-gap picky-head-actions">
+              <span class="badge badge-mint" id="pickyBonusBadge">🌟 تحديات منجزة: 0</span>
+              <button type="button" class="btn btn-sm btn-gold picky-collapse-btn" id="togglePickyCollapseBtn" aria-expanded="false" aria-controls="pickyCardBody">
+                🔽 عرض
+              </button>
             </div>
           </div>
 
-          <!-- List 4: Veggies, Fruits & Grains Mini Challenge -->
-          <div class="picky-box picky-produce mt-12">
-            <div class="flex-between mb-8">
-              <div>
-                <strong>🥦🍎🌾 تحدي الخضار، الفواكه، والحبوب</strong>
-                <span class="text-muted" style="margin-right:8px; font-size:0.8rem;">أضيفي عنصراً جديداً كل فترة واضغطي «جربته بنجاح!» عند تجربته</span>
+          <!-- Compact Summary Strip (Shown when collapsed) -->
+          <div class="picky-collapsed-summary" id="pickyCollapsedSummary" aria-live="polite"></div>
+
+          <!-- Collapsible Card Body -->
+          <div class="picky-card-body hidden" id="pickyCardBody">
+            <!-- Quick Food Sorter Bar -->
+            <div class="picky-sorter-bar mb-12">
+              <div class="flex-gap">
+                <button type="button" class="btn btn-sm btn-gold" id="toggleQuickSorterBtn">
+                  📋 فرز سريع من القائمة الجاهزة
+                </button>
+                <span class="badge badge-sky" id="pickySorterRemainingBadge">72 صنف جاهز للفرز</span>
               </div>
-              <span class="badge badge-mint" id="pickyProduceCountBadge">0 مجرّب بنجاح</span>
+              <span class="text-muted" style="font-size:0.8rem;">💡 يمكنكِ إضافة عدة أصناف دفعة واحدة بفصلها بفاصلة (، أو ,)</span>
             </div>
-            <div class="form-row mb-8">
-              <input type="text" id="pickyProduceInput" placeholder="مثلاً: بروكلي، كيوي، شوفان، كينوا، أفوكادو..." />
-              <select id="pickyProduceKindSelect" style="flex:0.55 1 130px;">
-                <option value="🥦 خضار">🥦 خضار</option>
-                <option value="🍎 فواكه">🍎 فواكه</option>
-                <option value="🌾 حبوب">🌾 حبوب</option>
-              </select>
-              <button type="button" class="btn btn-sm btn-mint" style="flex:0 0 auto;" id="addPickyProduceBtn">+ إضافة للتحدي</button>
+
+            <!-- Interactive Quick Food Sorter Panel -->
+            <div class="picky-sorter-panel hidden mb-12" id="pickyQuickSorterPanel">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+                <div>
+                  <strong>📋 معالج الفرز السريع التفاعلي (Quick Food Sorter)</strong>
+                  <p class="text-muted" style="font-size:0.8rem; margin-top:2px;">صنّفي أشهر الأطعمة بضغطة واحدة — وتختفي الأصناف المصنّفة تلقائياً ✨</p>
+                </div>
+                <button type="button" class="btn btn-sm" id="closeQuickSorterBtn">✕ إغلاق الفرز</button>
+              </div>
+              <div class="picky-sorter-cats mb-12" id="pickySorterCats"></div>
+              <div class="picky-sorter-items" id="pickySorterItems"></div>
             </div>
-            <div id="pickyProduceList" class="check-list"></div>
+
+            <div class="picky-grid">
+              <!-- List 1: Disliked / Forbidden -->
+              <div class="picky-box picky-disliked">
+                <div class="flex-between mb-8">
+                  <strong>🚫 أكلات ممنوعة / أكرهها</strong>
+                  <span class="text-muted">لتجنبها تماماً</span>
+                </div>
+                <div class="form-row mb-8">
+                  <input type="text" id="pickyDislikedInput" placeholder="مثلاً: كزبرة، باذنجان، بامية..." />
+                  <button type="button" class="btn btn-sm" style="flex:0 0 auto;" data-add-picky="disliked">+ إضافة</button>
+                </div>
+                <div id="pickyDislikedList" class="picky-smart-list"></div>
+              </div>
+
+              <!-- List 2: Sensitive / Digestive Discomfort or Allergy -->
+              <div class="picky-box picky-sensitive">
+                <div class="flex-between mb-8">
+                  <strong>😣 تتعبني / أتحسس منها</strong>
+                  <span class="text-muted">تسبب حساسية أو ثقلاً — تُستبعد صحياً</span>
+                </div>
+                <div class="form-row mb-8">
+                  <input type="text" id="pickySensitiveInput" placeholder="مثلاً: حليب، بصل نيء، بقوليات..." />
+                  <button type="button" class="btn btn-sm btn-peach" style="flex:0 0 auto;" data-add-picky="sensitive">+ إضافة</button>
+                </div>
+                <div id="pickySensitiveList" class="picky-smart-list"></div>
+              </div>
+
+              <!-- List 2: Conditional / Accepted with Conditions -->
+              <div class="picky-box picky-conditional">
+                <div class="flex-between mb-8">
+                  <strong>🟡 مقبولة بشروط / بطريقة معينة</strong>
+                  <span class="text-muted">مثلاً: الكوسا محشي أو مبشورة</span>
+                </div>
+                <div class="form-row mb-8">
+                  <input type="text" id="pickyConditionalInput" placeholder="الصنف (مثلاً: كوسة، جزر...)" />
+                  <input type="text" id="pickyConditionalNoteInput" placeholder="الشرط (مثلاً: مبشور، مطبوخ...)" style="flex:0.85 1 130px;" />
+                  <button type="button" class="btn btn-sm btn-gold" style="flex:0 0 auto;" data-add-picky="conditional">+ إضافة</button>
+                </div>
+                <div id="pickyConditionalList" class="check-list"></div>
+              </div>
+
+              <!-- List 3: Neutral / Normal Acceptable Foods -->
+              <div class="picky-box picky-neutral">
+                <div class="flex-between mb-8">
+                  <strong>🟢 عادي / آكلها</strong>
+                  <span class="text-muted">مقبولة بشكل طبيعي لتنويع الوجبات</span>
+                </div>
+                <div class="form-row mb-8">
+                  <input type="text" id="pickyNeutralInput" placeholder="مثلاً: خيار، أرز، تفاح، صدور دجاج..." />
+                  <button type="button" class="btn btn-sm btn-mint" style="flex:0 0 auto;" data-add-picky="neutral">+ إضافة</button>
+                </div>
+                <div id="pickyNeutralList" class="picky-smart-list"></div>
+              </div>
+
+              <!-- List: Loved / Favorite Everyday Foods -->
+              <div class="picky-box picky-loved">
+                <div class="flex-between mb-8">
+                  <strong>😍 أحبها</strong>
+                  <span class="text-muted">خيارات أساسية مفضلة لجدول وجباتي</span>
+                </div>
+                <div class="form-row mb-8">
+                  <input type="text" id="pickyLovedInput" placeholder="مثلاً: سلمون، أفوكادو، فراولة، دجاج..." />
+                  <button type="button" class="btn btn-sm btn-peach" style="flex:0 0 auto;" data-add-picky="loved">+ إضافة</button>
+                </div>
+                <div id="pickyLovedList" class="picky-smart-list"></div>
+              </div>
+
+              <!-- List 4: Addicted / Cravings -->
+              <div class="picky-box picky-addicted">
+                <div class="flex-between mb-8">
+                  <strong>❤️ أكلات أدمن عليها</strong>
+                  <span class="text-muted">للاختيار السريع أيام الكسل</span>
+                </div>
+                <div class="form-row mb-8">
+                  <input type="text" id="pickyAddictedInput" placeholder="مثلاً: باستا بالجبن، بطاطس..." />
+                  <button type="button" class="btn btn-sm btn-peach" style="flex:0 0 auto;" data-add-picky="addicted">+ إضافة</button>
+                </div>
+                <div id="pickyAddictedList" class="flex-gap"></div>
+              </div>
+
+              <!-- List 5: Gentle Challenge with Grocery + Bonus Points -->
+              <div class="picky-box picky-challenge">
+                <div class="flex-between mb-8">
+                  <strong>✨ قائمة التحدي اللطيف</strong>
+                  <span class="badge badge-mint">+10 نقاط مكافأة 🎁</span>
+                </div>
+                <div class="form-row mb-8">
+                  <input type="text" id="pickyChallengeInput" placeholder="أكلة أود التشجع لتجربتها..." />
+                  <button type="button" class="btn btn-sm btn-gold" style="flex:0 0 auto;" data-add-picky="challenge">+ إضافة</button>
+                </div>
+                <div id="pickyChallengeList" class="check-list"></div>
+              </div>
+
+              <!-- List 6: Unknown / Haven't Tried Yet -->
+              <div class="picky-box picky-unknown">
+                <div class="flex-between mb-8">
+                  <strong>❓ ما أدري / لم أجربها</strong>
+                  <span class="text-muted">للتصنيف لاحقاً بعد تذوقها</span>
+                </div>
+                <div class="form-row mb-8">
+                  <input type="text" id="pickyUnknownInput" placeholder="مثلاً: توفو، بابايا، كينوا، فريك..." />
+                  <button type="button" class="btn btn-sm btn-plum" style="flex:0 0 auto;" data-add-picky="unknown">+ إضافة</button>
+                </div>
+                <div id="pickyUnknownList" class="picky-smart-list"></div>
+              </div>
+            </div>
+
+            <!-- List 5: Veggies, Fruits & Grains Mini Challenge -->
+            <div class="picky-box picky-produce mt-12">
+              <div class="flex-between mb-8">
+                <div>
+                  <strong>🥦🍎🌾 تحدي الخضار، الفواكه، والحبوب</strong>
+                  <span class="text-muted" style="margin-right:8px; font-size:0.8rem;">أضيفي عنصراً جديداً كل فترة واضغطي «جربته بنجاح!» أو انقليه حسب تجربتكِ</span>
+                </div>
+                <span class="badge badge-mint" id="pickyProduceCountBadge">0 مجرّب بنجاح</span>
+              </div>
+              <div class="form-row mb-8">
+                <input type="text" id="pickyProduceInput" placeholder="مثلاً: بروكلي، كيوي، شوفان، كينوا، أفوكادو..." />
+                <select id="pickyProduceKindSelect" style="flex:0.55 1 130px;">
+                  <option value="🥦 خضار">🥦 خضار</option>
+                  <option value="🍎 فواكه">🍎 فواكه</option>
+                  <option value="🌾 حبوب">🌾 حبوب</option>
+                </select>
+                <button type="button" class="btn btn-sm btn-mint" style="flex:0 0 auto;" id="addPickyProduceBtn">+ إضافة للتحدي</button>
+              </div>
+              <div id="pickyProduceList" class="check-list"></div>
+            </div>
           </div>
         </article>
 
@@ -1886,17 +2359,116 @@
     <!-- ==================== TAB 7: FITNESS, INBODY & APPOINTMENTS ==================== -->
     <section class="section-view" id="tab-fitness">
       <div class="bento-grid">
-        <!-- Planfit-Compatible Workouts + Sleep & Steps -->
+        <!-- Personal Biometrics & BMI Card (state.profile) -->
+        <article class="glass-card featured span-12 biometrics-card" id="biometricsCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🧬 بياناتي الحيوية الثابتة والقياسات (العمر، الطول، والهدف)</h2>
+              <p class="card-sub">حساب تلقائي لمؤشر كتلة الجسم BMI من الطول الثابت وآخر قياس InBody مع تتبع الوزن المتبقي للهدف</p>
+            </div>
+            <span class="badge badge-mint" id="bioBmiCategoryBadge">جاهز للحساب ✨</span>
+          </div>
+
+          <div class="bio-stats-grid mb-12">
+            <div class="glass-card-inner health-stat-tile">
+              <span class="health-stat-icon">📏</span>
+              <div>
+                <div class="text-muted">الطول الثابت</div>
+                <strong class="health-stat-val" id="bioHeightVal">153 سم</strong>
+              </div>
+            </div>
+            <div class="glass-card-inner health-stat-tile">
+              <span class="health-stat-icon">🎂</span>
+              <div>
+                <div class="text-muted">العمر</div>
+                <strong class="health-stat-val" id="bioAgeVal">26 سنة</strong>
+              </div>
+            </div>
+            <div class="glass-card-inner health-stat-tile">
+              <span class="health-stat-icon">⚖️</span>
+              <div>
+                <div class="text-muted">آخر وزن (InBody)</div>
+                <strong class="health-stat-val" id="bioLatestWeightVal">83.4 كجم</strong>
+              </div>
+            </div>
+            <div class="glass-card-inner health-stat-tile">
+              <span class="health-stat-icon">🎯</span>
+              <div>
+                <div class="text-muted">الوزن المستهدف</div>
+                <strong class="health-stat-val text-gold" id="bioTargetWeightVal">55.4 كجم</strong>
+              </div>
+            </div>
+            <div class="glass-card-inner health-stat-tile">
+              <span class="health-stat-icon">📊</span>
+              <div>
+                <div class="text-muted">مؤشر كتلة الجسم (BMI)</div>
+                <strong class="health-stat-val" id="bioBmiVal">35.6</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card-inner mb-12">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+              <strong>🎯 التقدّم نحو الوزن المستهدف (55.4 كجم)</strong>
+              <span class="badge badge-gold" id="bioRemainingWeightBadge">متبقي -- كجم</span>
+            </div>
+            <div class="progress-track mb-8">
+              <div class="progress-fill" id="bioTargetProgressBar" style="width:0%"></div>
+            </div>
+            <p class="text-muted" id="bioTargetProgressText" style="font-size:0.84rem;">جاري حساب التقدم نحو هدفكِ 🌿</p>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label class="text-muted" for="profileHeightInput">الطول (سم) 📏</label>
+              <input type="number" id="profileHeightInput" class="mt-4" min="100" max="230" step="0.5" value="153" placeholder="153" />
+            </div>
+            <div>
+              <label class="text-muted" for="profileTargetWeightInput">الوزن المستهدف (كجم) 🎯</label>
+              <input type="number" id="profileTargetWeightInput" class="mt-4" min="30" max="180" step="0.1" value="55.4" placeholder="55.4" />
+            </div>
+            <div>
+              <label class="text-muted" for="profileAgeInput">العمر (سنة) 🎂</label>
+              <input type="number" id="profileAgeInput" class="mt-4" min="12" max="100" step="1" value="26" placeholder="26" />
+            </div>
+            <div>
+              <label class="text-muted" for="profileBirthDateInput">تاريخ الميلاد (اختياري للحساب التلقائي)</label>
+              <input type="date" id="profileBirthDateInput" class="mt-4" />
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+              <button type="button" class="btn btn-primary" id="saveBiometricsBtn" style="width:100%;">💾 حفظ بياناتي الحيوية</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Planfit Shaping Plan (6 Weeks) + Face/Neck Routine + Back Reach Challenge -->
         <article class="glass-card featured span-5">
           <div class="card-head">
             <div>
-              <h2 class="card-title">🧘‍♀️ التمارين (متوافق مع Planfit)</h2>
-              <p class="card-sub">مرونة، قوة لطيفة للاستعداد للحمل، ومشي</p>
+              <h2 class="card-title">💪 التمارين (خطة Planfit وشد الوجه)</h2>
+              <p class="card-sub">Shaping Plan (6 أسابيع) • القوام • روتين الوجه والرقبة</p>
             </div>
             <a href="https://planfit.ai/" target="_blank" rel="noopener" class="btn btn-sm btn-sky">فتح Planfit ↗</a>
           </div>
 
           <div id="workoutsList" class="check-list mb-12"></div>
+
+          <!-- Back Reach Flexibility Challenge Meter -->
+          <div class="glass-card-inner back-reach-box mb-12" id="backReachMeter">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+              <strong>🧘‍♀️ تحدي مرونة الوصول للظهر</strong>
+              <span class="badge badge-mint" id="backReachBadge">بداية التمرين 🌱</span>
+            </div>
+            <div class="progress-track mb-8">
+              <div class="progress-fill" id="backReachProgressBar" style="width:33%"></div>
+            </div>
+            <div class="back-reach-steps" role="group" aria-label="مستوى تحدي مرونة الوصول للظهر">
+              <button type="button" class="back-reach-btn active" data-back-reach="start">🌱 بداية التمرين</button>
+              <button type="button" class="back-reach-btn" data-back-reach="fingertips">🤏 لمس أطراف الأصابع</button>
+              <button type="button" class="back-reach-btn" data-back-reach="full_palm">🙌 راحة اليد كاملة</button>
+            </div>
+            <p class="text-muted mt-8" id="backReachStatusText" style="font-size:0.78rem;">استمري على إطالة المنشفة بلطف — كل يوم خطوة أقرب للمرونة الكاملة ✨</p>
+          </div>
 
           <div class="glass-card-inner">
             <div class="flex-between mb-8">
@@ -1904,6 +2476,7 @@
                 <svg width="26" height="26"><use href="#svg-panda"></use></svg>
                 <strong>النوم والخطوات اليومية</strong>
               </div>
+              <button type="button" class="btn btn-sm btn-mint" id="syncHealthSupabaseBtn" title="جلب الخطوات وساعات النوم اليومية من Supabase">🔄 مزامنة صحتي</button>
             </div>
             <div class="form-row">
               <div>
@@ -1918,34 +2491,234 @@
           </div>
         </article>
 
-        <!-- InBody Log & Interactive Line Chart -->
-        <article class="glass-card span-7">
+        <!-- InBody Log, Smart Parser, Comparison & Interactive Line Chart -->
+        <article class="glass-card span-7" id="inbodyCard">
           <div class="card-head">
             <div>
-              <h2 class="card-title">📈 سجل قياسات الـ InBody</h2>
-              <p class="card-sub">Weight • SMM • Fat Mass • PBF • VFL • BMR</p>
+              <h2 class="card-title">📈 سجل قياسات الـ InBody التفصيلي</h2>
+              <p class="card-sub">قراءة ذكية للنص • جميع مؤشرات الورقة • تعليق الأخصائية ومقارنة التطور</p>
             </div>
-            <select id="inbodyMetricSelect" style="width:auto; padding:5px 10px;">
-              <option value="weight">الوزن (Weight)</option>
-              <option value="smm">كتلة العضلات (SMM)</option>
-              <option value="fatMass">كتلة الدهون (Fat Mass)</option>
+            <select id="inbodyMetricSelect" style="width:auto; max-width:210px; padding:5px 10px;">
+              <option value="weight">الوزن (Weight kg)</option>
+              <option value="smm">كتلة العضلات (SMM kg)</option>
+              <option value="fatMass">كتلة الدهون (Fat Mass kg)</option>
               <option value="pbf">نسبة الدهون (PBF %)</option>
+              <option value="bmi">مؤشر كتلة الجسم (BMI)</option>
               <option value="vfl">الدهون الحشوية (VFL)</option>
-              <option value="bmr">معدل الأيض (BMR)</option>
+              <option value="vfa">مساحة الدهون الحشوية (VFA cm²)</option>
+              <option value="whr">نسبة الخصر للورك (WHR)</option>
+              <option value="bmr">معدل الأيض (BMR kcal)</option>
+              <option value="tdee">إجمالي الصرف اليومي (TDEE)</option>
+              <option value="bodyWater">ماء الجسم الكلي (Body Water)</option>
+              <option value="protein">البروتين (Protein kg)</option>
+              <option value="minerals">المعادن (Minerals kg)</option>
+              <option value="ecwRatio">نسبة الماء الخارجي (ECW)</option>
+              <option value="bioAge">العمر البيولوجي (Bio Age)</option>
+              <option value="totalScore">نتيجة الفحص (Total Score)</option>
+              <option value="waistCm">محيط البطن (سم)</option>
+              <option value="thighCm">محيط الفخذ (سم)</option>
+              <option value="calfCm">محيط الساق (سم)</option>
+              <option value="smi">مؤشر العضلات (SMI)</option>
+              <option value="ffmi">مؤشر الكتلة الصافية (FFMI)</option>
             </select>
           </div>
 
           <div class="chart-box mb-12" id="inbodyChartBox"></div>
 
-          <div class="form-row mb-8">
-            <input type="number" step="0.1" id="ibWeight" placeholder="الوزن kg" />
-            <input type="number" step="0.1" id="ibSmm" placeholder="العضلات SMM" />
-            <input type="number" step="0.1" id="ibFat" placeholder="الدهون Fat" />
-            <input type="number" step="0.1" id="ibPbf" placeholder="نسبة PBF%" />
-            <input type="number" step="1" id="ibVfl" placeholder="الحشوية VFL" />
-            <input type="number" step="1" id="ibBmr" placeholder="الأيض BMR" />
+          <!-- Automatic Comparison Summary (Latest 2 Records) -->
+          <div class="inbody-comparison-box mb-12" id="inbodyComparisonBox"></div>
+
+          <!-- Smart InBody Text Parser -->
+          <div class="inbody-entry-form glass-card-inner mb-12">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+              <strong id="inbodyFormHeading">📝 تسجيل قياس InBody جديد</strong>
+              <button type="button" class="btn btn-sm btn-gold" id="toggleInbodyParserBtn">✨ قراءة ذكية (لصق نص الفحص)</button>
+            </div>
+
+            <div class="inbody-parser-panel hidden mb-12" id="inbodyParserPanel">
+              <label class="text-muted" for="inbodyRawTextInput" style="display:block; margin-bottom:6px;">
+                الصقي النص المستخرج من ورقة أو صورة InBody وسيتم التعرف على الأرقام وتعبئة الخانات تلقائياً:
+              </label>
+              <textarea id="inbodyRawTextInput" rows="4" placeholder="مثال: Weight: 83.4 kg, SMM: 23.2, Fat Mass: 41.9, PBF: 50.2%, BMI: 35.6, VFL: 16, BMR: 1267, Body Water: 30.5, Protein: 8.1, Minerals: 2.9, ECW: 0.386, Total Score: 54..."></textarea>
+              <div class="flex-gap mt-8">
+                <button type="button" class="btn btn-sm btn-primary" id="parseInbodyTextBtn">تعبئة الخانات تلقائياً ⚡</button>
+                <button type="button" class="btn btn-sm" id="clearInbodyParserBtn">مسح النص</button>
+              </div>
+            </div>
+
+            <!-- Primary Row (Always Visible) -->
+            <div class="inbody-inputs-grid mb-8">
+              <div>
+                <label class="text-muted" for="ibDate">تاريخ الفحص 📅</label>
+                <input type="date" id="ibDate" class="mt-4" />
+              </div>
+              <div>
+                <label class="text-muted" for="ibWeight">الوزن (kg) ⚖️</label>
+                <input type="number" step="0.1" id="ibWeight" class="mt-4" placeholder="مثلاً: 83.4" />
+              </div>
+              <div>
+                <label class="text-muted" for="ibSmm">العضلات SMM (kg)</label>
+                <input type="number" step="0.1" id="ibSmm" class="mt-4" placeholder="23.2" />
+              </div>
+              <div>
+                <label class="text-muted" for="ibFat">الدهون Fat Mass</label>
+                <input type="number" step="0.1" id="ibFat" class="mt-4" placeholder="41.9" />
+              </div>
+              <div>
+                <label class="text-muted" for="ibPbf">نسبة الدهون PBF%</label>
+                <input type="number" step="0.1" id="ibPbf" class="mt-4" placeholder="50.2" />
+              </div>
+              <div>
+                <label class="text-muted" for="ibVfl">الحشوية VFL</label>
+                <input type="number" step="1" id="ibVfl" class="mt-4" placeholder="16" />
+              </div>
+              <div>
+                <label class="text-muted" for="ibBmr">الأيض BMR</label>
+                <input type="number" step="1" id="ibBmr" class="mt-4" placeholder="1267" />
+              </div>
+              <div>
+                <label class="text-muted" for="ibBmi">BMI (تلقائي)</label>
+                <input type="number" step="0.1" id="ibBmi" class="mt-4" placeholder="يُحسب تلقائياً" />
+              </div>
+            </div>
+
+            <!-- Specialist Note Field -->
+            <div class="mb-8">
+              <label class="text-muted" for="ibSpecialistNote" style="display:block; margin-bottom:4px; font-weight:700;">
+                🩺 تعليق وتوصيات الأخصائية يوم الوزن
+              </label>
+              <textarea id="ibSpecialistNote" rows="2" placeholder="سجّلي ملاحظات الأخصائية حول النزول، تعديل النظام الغذائي أو الرياضي..."></textarea>
+            </div>
+
+            <!-- Collapsible Full Details Section -->
+            <div class="mb-12">
+              <button type="button" class="btn btn-sm" id="toggleInbodyDetailsBtn" aria-expanded="false" aria-controls="inbodyDetailsFormSection">
+                تفاصيل الفحص الكاملة 🔽
+              </button>
+              <div class="inbody-details-collapse hidden mt-8" id="inbodyDetailsFormSection">
+                <div class="inbody-sub-label">💧 التركيبة الحيوية والأيض</div>
+                <div class="inbody-inputs-grid mb-8">
+                  <div>
+                    <label class="text-muted" for="ibBodyWater">ماء الجسم (L)</label>
+                    <input type="number" step="0.1" id="ibBodyWater" class="mt-4" placeholder="30.5" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibProtein">البروتين (kg)</label>
+                    <input type="number" step="0.1" id="ibProtein" class="mt-4" placeholder="8.1" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibMinerals">المعادن (kg)</label>
+                    <input type="number" step="0.01" id="ibMinerals" class="mt-4" placeholder="2.9" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibEcwRatio">نسبة ECW</label>
+                    <input type="number" step="0.001" id="ibEcwRatio" class="mt-4" placeholder="0.386" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibTdee">الصرف اليومي TDEE</label>
+                    <input type="number" step="1" id="ibTdee" class="mt-4" placeholder="1951" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibBioAge">العمر البيولوجي</label>
+                    <input type="number" step="1" id="ibBioAge" class="mt-4" placeholder="31" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibTotalScore">نتيجة الفحص (/100)</label>
+                    <input type="number" step="1" id="ibTotalScore" class="mt-4" placeholder="54" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibVfa">مساحة VFA (cm²)</label>
+                    <input type="number" step="0.1" id="ibVfa" class="mt-4" placeholder="255" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibWhr">الخصر للورك WHR</label>
+                    <input type="number" step="0.01" id="ibWhr" class="mt-4" placeholder="1.04" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibSmi">مؤشر SMI</label>
+                    <input type="number" step="0.01" id="ibSmi" class="mt-4" placeholder="6.90" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibFfmi">مؤشر FFMI</label>
+                    <input type="number" step="0.01" id="ibFfmi" class="mt-4" placeholder="17.75" />
+                  </div>
+                </div>
+
+                <div class="inbody-sub-label">📐 المقاسات بالمتر (سم)</div>
+                <div class="inbody-inputs-grid mb-8">
+                  <div>
+                    <label class="text-muted" for="ibWaistCm">محيط البطن (سم)</label>
+                    <input type="number" step="0.1" id="ibWaistCm" class="mt-4" placeholder="105.2" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibThighCm">محيط الفخذ (سم)</label>
+                    <input type="number" step="0.1" id="ibThighCm" class="mt-4" placeholder="مثلاً: 58" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibCalfCm">محيط الساق (سم)</label>
+                    <input type="number" step="0.1" id="ibCalfCm" class="mt-4" placeholder="مثلاً: 36" />
+                  </div>
+                </div>
+
+                <div class="inbody-sub-label">🦾 توزيع العضلات والدهون للأطراف الخمسة (Segmental)</div>
+                <div class="inbody-inputs-grid">
+                  <div>
+                    <label class="text-muted" for="ibSegRightArm">الذراع اليمنى</label>
+                    <input type="text" id="ibSegRightArm" class="mt-4" placeholder="مثلاً: عضل 2.1 / دهون 3.2" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibSegLeftArm">الذراع اليسرى</label>
+                    <input type="text" id="ibSegLeftArm" class="mt-4" placeholder="مثلاً: عضل 2.0 / دهون 3.2" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibSegTrunk">الجذع (Trunk)</label>
+                    <input type="text" id="ibSegTrunk" class="mt-4" placeholder="مثلاً: عضل 19.5 / دهون 20.4" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibSegRightLeg">الساق اليمنى</label>
+                    <input type="text" id="ibSegRightLeg" class="mt-4" placeholder="مثلاً: عضل 6.5 / دهون 6.8" />
+                  </div>
+                  <div>
+                    <label class="text-muted" for="ibSegLeftLeg">الساق اليسرى</label>
+                    <input type="text" id="ibSegLeftLeg" class="mt-4" placeholder="مثلاً: عضل 6.4 / دهون 6.7" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex-gap">
+              <button type="button" class="btn btn-primary btn-sm" id="addInbodyBtn">+ تسجيل قياس InBody جديد</button>
+              <button type="button" class="btn btn-sm hidden" id="cancelEditInbodyBtn">إلغاء التعديل</button>
+            </div>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" id="addInbodyBtn">+ تسجيل قياس InBody جديد</button>
+
+          <!-- Saved InBody Records History -->
+          <div id="inbodyRecordsList" class="inbody-records-list"></div>
+        </article>
+
+        <!-- Weekly 7-Day Health Trends SVG Chart (Supabase) -->
+        <article class="glass-card featured span-12 weekly-health-chart-card" id="weeklyHealthChartCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">📊 تطور صحتي خلال آخر 7 أيام (Supabase)</h2>
+              <p class="card-sub">متابعة تطور الخطوات، شرب الماء، وساعات النوم برسوم بيانية واضحة</p>
+            </div>
+            <div class="flex-gap">
+              <div class="segmented-control" id="weeklyHealthMetricBtns" role="group" aria-label="اختيار مؤشر الرسم البياني">
+                <button type="button" class="seg-btn active" data-health-metric="steps">👟 الخطوات</button>
+                <button type="button" class="seg-btn" data-health-metric="water_ml">💧 شرب الماء</button>
+                <button type="button" class="seg-btn" data-health-metric="sleep_hours">🌙 ساعات النوم</button>
+              </div>
+              <button type="button" class="btn btn-sm btn-mint" id="refreshWeeklyChartBtn">🔄 تحديث</button>
+            </div>
+          </div>
+
+          <div class="flex-between mb-8" id="weeklyHealthSummaryBar" style="flex-wrap:wrap; gap:8px;">
+            <span class="text-muted" id="weeklyHealthAvgLabel">جاري تحميل بيانات آخر 7 أيام...</span>
+            <span class="badge badge-gold" id="weeklyHealthBestBadge">--</span>
+          </div>
+
+          <div class="chart-box" id="weeklyHealthSvgBox"></div>
         </article>
 
         <!-- 3-Color Appointments, Events & Guest Hosting Prep -->
@@ -2335,6 +3108,18 @@
         بنية البيانات في AuraFlow مهيأة تلقائياً بمعرّف جهاز وطوابع زمنية وإصدار مخطط (Schema v4) لتدعم الربط السحابي مع <strong>Firebase Firestore</strong> مستقبلاً لاستخدامه على الجوال والكمبيوتر معاً بدون فقدان أي بيانات.
       </p>
       <div class="check-list mb-12">
+        <strong style="font-size:0.9rem;">⌚ ربط صحة الآيفون السحابي (Supabase `daily_health`)</strong>
+        <input type="text" id="supabaseUrlInput" placeholder="Supabase Project URL (مثلاً: https://xxxx.supabase.co)" dir="ltr" />
+        <input type="text" id="supabaseAnonKeyInput" placeholder="Supabase Anon / Publishable Key" dir="ltr" />
+
+        <strong style="font-size:0.9rem; margin-top:6px;">🧬 بياناتي الحيوية والشخصية</strong>
+        <div class="form-row">
+          <input type="date" id="syncProfileBirthDateInput" title="تاريخ الميلاد" />
+          <input type="number" id="syncProfileHeightInput" min="100" max="230" step="0.5" placeholder="الطول (سم)" />
+          <input type="number" id="syncProfileTargetWeightInput" min="30" max="180" step="0.1" placeholder="الوزن المستهدف (كجم)" />
+        </div>
+
+        <strong style="font-size:0.9rem; margin-top:6px;">☁️ إعدادات Firebase (اختياري)</strong>
         <input type="text" id="firebaseProjectIdInput" placeholder="Firebase Project ID (اختياري للربط المستقبلي)" dir="ltr" />
         <input type="text" id="firebaseApiKeyInput" placeholder="Firebase API Key (اختياري)" dir="ltr" />
       </div>
@@ -2485,9 +3270,141 @@
     </div>
   </div>
 
+  <!-- Quick Search Modal (Ctrl+K) -->
+  <div class="modal-backdrop" id="quickSearchModal">
+    <div class="modal-box quick-search-box">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title">🔍 البحث الشامل السريع</h3>
+          <p class="card-sub">ابحثي في الأفكار السريعة، الوصفات، المهام (بما فيها متجر الشموع)، والأماكن المحفوظة</p>
+        </div>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="quickSearchModal">✕</button>
+      </div>
+      <input type="search" id="quickSearchInput" placeholder="اكتبي كلمة للبحث الفوري (مثلاً: شموع، ساوردو، قهوة، موعد...)" class="mb-12" autocomplete="off" />
+      <div id="quickSearchResults" class="quick-search-results"></div>
+    </div>
+  </div>
+
+  <!-- Full InBody Report Modal -->
+  <div class="modal-backdrop" id="inbodyReportModal">
+    <div class="modal-box inbody-report-modal-box">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title" id="inbodyReportModalTitle">📄 تقرير فحص InBody الكامل</h3>
+          <p class="card-sub" id="inbodyReportModalSub">تفاصيل التركيبة الحيوية، المقاسات، وتوصيات الأخصائية</p>
+        </div>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="inbodyReportModal">✕</button>
+      </div>
+      <div id="inbodyReportModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Overview Customize Modal -->
+  <div class="modal-backdrop" id="overviewCustomizeModal">
+    <div class="modal-box">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title">⚙️ تخصيص بطاقات لوحتي</h3>
+          <p class="card-sub">أظهري أو أخفي البطاقات حسب أولوية يومكِ بهدوء</p>
+        </div>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="overviewCustomizeModal">✕</button>
+      </div>
+      <div id="overviewCustomizeList" class="check-list mb-12"></div>
+      <div class="flex-between">
+        <button type="button" class="btn btn-sm" id="resetOverviewWidgetsBtn">إظهار الكل ✨</button>
+        <button type="button" class="btn btn-primary btn-sm" data-close-modal="overviewCustomizeModal">تم الحفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cleaning Task Add / Edit Modal -->
+  <div class="modal-backdrop" id="cleaningTaskModal">
+    <div class="modal-box">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title" id="cleaningTaskModalTitle">🧹 إضافة / تعديل مهمة تنظيف</h3>
+          <p class="card-sub">عدّلي نص المهمة أو المدة أو التكرار بحرية في أي وقت</p>
+        </div>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="cleaningTaskModal">✕</button>
+      </div>
+      <div class="form-col" style="display:flex; flex-direction:column; gap:10px;">
+        <div>
+          <label class="text-muted" for="cleaningTaskGroupSelect" style="display:block; margin-bottom:4px;">📂 القسم / المرحلة:</label>
+          <select id="cleaningTaskGroupSelect" style="width:100%;"></select>
+        </div>
+        <div>
+          <label class="text-muted" for="cleaningTaskTextInput" style="display:block; margin-bottom:4px;">📝 اسم المهمة:</label>
+          <input type="text" id="cleaningTaskTextInput" placeholder="مثلاً: تنظيف الشباك أو غسل فلتر مكنسة تيفال..." style="width:100%;" />
+        </div>
+        <div class="form-row">
+          <div style="flex:1;">
+            <label class="text-muted" for="cleaningTaskDurationInput" style="display:block; margin-bottom:4px;">⏱️ المدة:</label>
+            <input type="text" id="cleaningTaskDurationInput" placeholder="مثلاً: 20 دقيقة" style="width:100%;" />
+          </div>
+          <div style="flex:1;">
+            <label class="text-muted" for="cleaningTaskFreqInput" style="display:block; margin-bottom:4px;">🔄 التكرار:</label>
+            <input type="text" id="cleaningTaskFreqInput" placeholder="مثلاً: يومي / أسبوعي • السبت / شهري" style="width:100%;" />
+          </div>
+        </div>
+        <div class="flex-between mt-8">
+          <button type="button" class="btn btn-sm" data-close-modal="cleaningTaskModal">إلغاء</button>
+          <button type="button" class="btn btn-primary btn-sm" id="saveCleaningTaskBtn">💾 حفظ المهمة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar (< 768px) -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="التنقل السريع للجوال">
+    <button type="button" class="mobile-nav-btn active" data-mobile-tab="overview">
+      <span class="mobile-nav-icon">✨</span>
+      <span>لوحتي</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-mobile-tab="planner">
+      <span class="mobile-nav-icon">🗓️</span>
+      <span>المخطط</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-mobile-tab="kitchen">
+      <span class="mobile-nav-icon">🍽️</span>
+      <span>المطبخ</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-mobile-tab="health">
+      <span class="mobile-nav-icon">🌸</span>
+      <span>الصحة</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" id="mobileMoreBtn">
+      <span class="mobile-nav-icon">☰</span>
+      <span>المزيد</span>
+    </button>
+  </nav>
+
+  <!-- Mobile "More" Drawer Sheet -->
+  <div class="mobile-more-sheet" id="mobileMoreSheet" aria-label="بقية أقسام التطبيق">
+    <div class="mobile-more-panel">
+      <div class="flex-between mb-12">
+        <strong>✨ بقية أقسام AuraFlow</strong>
+        <button type="button" class="btn btn-icon btn-sm" id="closeMobileMoreBtn">✕</button>
+      </div>
+      <div class="mobile-more-grid">
+        <button type="button" class="btn" data-more-tab="spiritual">🕌 الروحانيات والصلاة</button>
+        <button type="button" class="btn work-only" data-more-tab="career">🎓 المسار وSTEP</button>
+        <button type="button" class="btn" data-more-tab="home">🐱 البيت والطبيعة</button>
+        <button type="button" class="btn" data-more-tab="finance">💰 المستشار المالي</button>
+        <button type="button" class="btn" data-more-tab="coffee">☕ الشاي والقهوة</button>
+        <button type="button" class="btn" data-more-tab="fitness">🧘‍♀️ اللياقة والمواعيد</button>
+        <button type="button" class="btn" data-more-tab="wardrobe">🛍️💄 الملابس والمكياج</button>
+        <button type="button" class="btn" data-more-tab="vault">✨📍 الإلهام والأماكن</button>
+      </div>
+    </div>
+  </div>
+
   <script src="./sync.js"></script>
   <script src="./spiritual-data.js"></script>
-  <script src="./app.js"></script>
+  <script src="./js/core.js"></script>
+  <script src="./js/planner-spiritual.js"></script>
+  <script src="./js/home-finance.js"></script>
+  <script src="./js/kitchen-coffee.js"></script>
+  <script src="./js/health-lifestyle.js"></script>
 </body>
 </html>
 ```
@@ -2497,8 +3414,8 @@
 ## 2. styles.css
 
 - **المسار:** `styles.css`
-- **الوصف:** ملف التنسيقات والتصميم العام
-- **عدد الأسطر:** 2999 سطر | **الحجم:** 70.28 KB
+- **الوصف:** تنسيقات نظام الزجاج السائل، المظهران (النهاري باستيل والفيكتوري)، بطاقات المناسبات والفقه، والتجاوب مع الجوال
+- **عدد الأسطر:** 4442 سطر | **الحجم:** 103.97 KB
 
 ```css
 /* ==========================================================================
@@ -3601,22 +4518,22 @@ input:focus, select:focus, textarea:focus {
    ========================================================================== */
 .fab-idea {
   position: fixed;
-  bottom: 24px;
-  left: 24px;
-  z-index: 60;
+  bottom: 20px;
+  left: 20px;
+  z-index: 950;
   border: 1.5px solid var(--gold);
   background: linear-gradient(135deg, var(--gold) 0%, #B4892B 100%);
   color: #FFFDF8;
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 0.9rem;
-  padding: 12px 18px;
+  font-size: 0.86rem;
+  padding: 10px 16px;
   border-radius: var(--radius-pill);
-  box-shadow: 0 12px 30px rgba(200, 159, 60, 0.42);
+  box-shadow: 0 10px 26px rgba(200, 159, 60, 0.38);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   transition: transform var(--trans-fast), box-shadow var(--trans-fast);
 }
 
@@ -3866,12 +4783,175 @@ body.husband-mode .husband-only {
 }
 
 /* ==========================================================================
-   Picky Eater Profile (4-List Bento Sub-Grid) & Wardrobe Planner
+   Picky Eater Profile (4-List Bento Sub-Grid, Collapsible & Quick Sorter)
    ========================================================================== */
 .picky-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+}
+
+.picky-card-head {
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.picky-head-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.picky-collapse-btn {
+  min-width: 92px;
+  font-weight: 700;
+}
+
+.picky-collapsed-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular);
+}
+
+.picky-summary-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+}
+
+.picky-summary-pill.pill-disliked    { border-color: rgba(217, 119, 138, 0.45); }
+.picky-summary-pill.pill-sensitive   { border-color: rgba(224, 114, 72, 0.55); }
+.picky-summary-pill.pill-conditional { border-color: rgba(224, 165, 38, 0.55); }
+.picky-summary-pill.pill-neutral     { border-color: rgba(90, 168, 151, 0.55); }
+.picky-summary-pill.pill-loved       { border-color: rgba(235, 118, 138, 0.55); }
+.picky-summary-pill.pill-unknown     { border-color: rgba(154, 119, 181, 0.55); }
+.picky-summary-pill.pill-addicted    { border-color: rgba(232, 154, 135, 0.5); }
+.picky-summary-pill.pill-challenge   { border-color: rgba(212, 175, 55, 0.5); }
+.picky-summary-pill.pill-produce     { border-color: rgba(90, 168, 151, 0.5); }
+
+.picky-sorter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+}
+
+.picky-sorter-panel {
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--gold-soft) 0%, var(--glass-bg-soft) 100%);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: var(--glass-specular);
+}
+
+.picky-sorter-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.picky-sorter-cat-pill {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-strong);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--trans-fast), background var(--trans-fast), border-color var(--trans-fast), color var(--trans-fast);
+}
+
+.picky-sorter-cat-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--glass-border-strong);
+}
+
+.picky-sorter-cat-pill.active {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  border-color: var(--gold);
+  font-weight: 700;
+}
+
+[data-theme="victorian"] .picky-sorter-cat-pill.active {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.28) 0%, rgba(24, 42, 58, 0.88) 100%);
+  color: var(--text-primary);
+}
+
+.picky-sorter-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding-left: 4px;
+}
+
+.picky-sorter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.picky-sorter-group-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--gold);
+  padding: 2px 4px;
+}
+
+.picky-sorter-group-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 8px;
+}
+
+.picky-sorter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 11px;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  transition: transform var(--trans-fast), border-color var(--trans-fast);
+}
+
+.picky-sorter-row:hover {
+  border-color: var(--glass-border-strong);
+}
+
+.picky-sorter-food-name {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.picky-sorter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
 }
 
 .picky-box {
@@ -3886,10 +4966,136 @@ body.husband-mode .husband-only {
   gap: 6px;
 }
 
-.picky-disliked  { border-right-color: var(--accent-rose); }
-.picky-addicted  { border-right-color: var(--accent-peach); }
-.picky-challenge { border-right-color: var(--gold); }
-.picky-safe      { border-right-color: var(--accent-sky); }
+.picky-disliked    { border-right-color: var(--accent-rose); }
+.picky-sensitive {
+  border-right-color: #E07248;
+  border-color: rgba(224, 114, 72, 0.48);
+  border-right-width: 4px;
+  background: linear-gradient(135deg, rgba(224, 114, 72, 0.14) 0%, var(--glass-bg-soft) 100%);
+}
+.picky-loved {
+  border-right-color: #EB768A;
+  border-color: rgba(235, 118, 138, 0.48);
+  border-right-width: 4px;
+  background: linear-gradient(135deg, rgba(235, 118, 138, 0.14) 0%, var(--accent-peach-soft) 50%, var(--glass-bg-soft) 100%);
+}
+.picky-conditional {
+  border-right-color: #E0A526;
+  border-color: rgba(224, 165, 38, 0.48);
+  border-right-width: 4px;
+  background: linear-gradient(135deg, rgba(224, 165, 38, 0.12) 0%, var(--glass-bg-soft) 100%);
+}
+.picky-neutral {
+  border-right-color: var(--accent-mint);
+  border-color: rgba(90, 168, 151, 0.46);
+  border-right-width: 4px;
+  background: linear-gradient(135deg, var(--accent-mint-soft) 0%, var(--glass-bg-soft) 100%);
+}
+.picky-unknown {
+  border-right-color: var(--accent-plum);
+  border-color: rgba(154, 119, 181, 0.46);
+  border-right-width: 4px;
+  background: linear-gradient(135deg, var(--accent-plum-soft) 0%, var(--accent-sky-soft) 45%, var(--glass-bg-soft) 100%);
+}
+.picky-addicted    { border-right-color: var(--accent-peach); }
+.picky-challenge   { border-right-color: var(--gold); }
+.picky-safe        { border-right-color: var(--accent-sky); }
+
+.picky-smart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.picky-smart-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 11px;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  transition: border-color var(--trans-fast), transform var(--trans-fast);
+}
+
+.picky-smart-row:hover {
+  border-color: var(--glass-border-strong);
+}
+
+.picky-cond-note {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: rgba(224, 165, 38, 0.16);
+  border: 1px solid rgba(224, 165, 38, 0.42);
+  color: var(--text-primary);
+}
+
+.picky-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-soft);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--trans-fast), background var(--trans-fast), border-color var(--trans-fast);
+}
+
+.picky-mini-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--glass-border-strong);
+}
+
+.picky-mini-btn.mini-rose {
+  background: var(--accent-rose-soft);
+  border-color: rgba(217, 119, 138, 0.45);
+}
+
+.picky-mini-btn.mini-amber {
+  background: rgba(224, 165, 38, 0.18);
+  border-color: rgba(224, 165, 38, 0.5);
+}
+
+.picky-mini-btn.mini-peach {
+  background: var(--accent-peach-soft);
+  border-color: rgba(232, 154, 135, 0.5);
+}
+
+.picky-mini-btn.mini-gold {
+  background: var(--gold-soft);
+  border-color: rgba(212, 175, 55, 0.5);
+}
+
+.picky-mini-btn.mini-mint {
+  background: var(--accent-mint-soft);
+  border-color: rgba(90, 168, 151, 0.48);
+}
+
+.picky-mini-btn.mini-plum {
+  background: var(--accent-plum-soft);
+  border-color: rgba(154, 119, 181, 0.5);
+}
+
+.picky-mini-btn.mini-coral {
+  background: rgba(235, 118, 138, 0.18);
+  border-color: rgba(235, 118, 138, 0.52);
+}
+
+.picky-mini-btn.mini-orange {
+  background: rgba(224, 114, 72, 0.18);
+  border-color: rgba(224, 114, 72, 0.52);
+}
 
 .picky-chip {
   display: inline-flex;
@@ -4869,6 +6075,228 @@ body.focus-mode .focus-secondary {
   text-align: center;
 }
 
+/* Daily Religious Occasion Card (Directly below the Calendar) */
+.header-occasion-card {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  transition: background var(--trans-med), border-color var(--trans-med), box-shadow var(--trans-med);
+}
+
+.header-occasion-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-occasion-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+
+.header-occasion-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.header-occasion-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.header-occasion-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.header-occasion-tone-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--pill-bg);
+  color: var(--text-secondary);
+  border: 1px solid var(--glass-border);
+  white-space: nowrap;
+}
+
+.header-occasion-msg {
+  margin: 3px 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* Tone: Joy (فرح) */
+.header-occasion-card[data-occasion-tone="joy"] {
+  border-color: var(--gold);
+  border-right: 3px solid var(--gold);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.16) 0%, var(--glass-bg-soft) 100%);
+}
+
+.header-occasion-card[data-occasion-tone="joy"] .header-occasion-tone-badge {
+  background: var(--gold-soft);
+  color: var(--gold);
+  border-color: rgba(200, 159, 60, 0.45);
+}
+
+/* Tone: Mourning (عزاء) */
+.header-occasion-card[data-occasion-tone="mourning"] {
+  border-color: rgba(120, 134, 156, 0.45);
+  border-right: 3px solid #6F7F96;
+  background: linear-gradient(135deg, rgba(84, 96, 118, 0.14) 0%, var(--glass-bg-soft) 100%);
+}
+
+[data-theme="victorian"] .header-occasion-card[data-occasion-tone="mourning"] {
+  background: linear-gradient(135deg, rgba(40, 50, 68, 0.42) 0%, var(--glass-bg-soft) 100%);
+}
+
+.header-occasion-card[data-occasion-tone="mourning"] .header-occasion-tone-badge {
+  background: rgba(111, 127, 150, 0.18);
+  color: var(--text-primary);
+  border-color: rgba(111, 127, 150, 0.4);
+}
+
+/* Tone: Fasting / White Days (مستحب الصيام) */
+.header-occasion-card[data-occasion-tone="fasting"] {
+  border-color: rgba(107, 184, 156, 0.55);
+  border-right: 3px solid var(--accent-mint);
+  background: linear-gradient(135deg, rgba(107, 184, 156, 0.16) 0%, var(--glass-bg-soft) 100%);
+}
+
+.header-occasion-card[data-occasion-tone="fasting"] .header-occasion-tone-badge {
+  background: rgba(107, 184, 156, 0.2);
+  color: var(--accent-mint);
+  border-color: rgba(107, 184, 156, 0.45);
+}
+
+/* Tone: Special (يوم مبارك) */
+.header-occasion-card[data-occasion-tone="special"] {
+  border-color: rgba(107, 182, 232, 0.45);
+  border-right: 3px solid var(--accent-sky);
+  background: linear-gradient(135deg, rgba(107, 182, 232, 0.13) 0%, var(--glass-bg-soft) 100%);
+}
+
+.header-occasion-card[data-occasion-tone="special"] .header-occasion-tone-badge {
+  background: rgba(107, 182, 232, 0.18);
+  color: var(--accent-sky);
+  border-color: rgba(107, 182, 232, 0.4);
+}
+
+/* Tone: Normal (يوم عادي) */
+.header-occasion-card[data-occasion-tone="normal"] {
+  padding: 8px 14px;
+}
+
+.header-occasion-card[data-occasion-tone="normal"] .header-occasion-msg {
+  display: none;
+}
+
+/* ==========================================================================
+   JA'FARI FIQH GUIDELINES CARD & DIETARY BADGE
+   ========================================================================== */
+.fiqh-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.fiqh-section {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fiqh-haram {
+  border-right: 3px solid #D96B6B;
+  background: linear-gradient(135deg, rgba(217, 107, 107, 0.1) 0%, var(--glass-bg-soft) 100%);
+}
+
+.fiqh-makruh {
+  border-right: 3px solid var(--gold);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.11) 0%, var(--glass-bg-soft) 100%);
+}
+
+.fiqh-section-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fiqh-section-icon {
+  font-size: 1.2rem;
+}
+
+.fiqh-section-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.fiqh-list {
+  margin: 0;
+  padding: 0 18px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.fiqh-list li strong {
+  color: var(--text-primary);
+}
+
+.fiqh-haram-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: rgba(217, 107, 107, 0.18);
+  color: #C44747;
+  border: 1px solid rgba(217, 107, 107, 0.45);
+  white-space: nowrap;
+}
+
+[data-theme="victorian"] .fiqh-haram-badge {
+  background: rgba(217, 107, 107, 0.22);
+  color: #F6A5A5;
+  border-color: rgba(246, 165, 165, 0.4);
+}
+
+.picky-sorter-row-haram {
+  border-color: rgba(217, 107, 107, 0.42) !important;
+  background: linear-gradient(135deg, rgba(217, 107, 107, 0.08) 0%, var(--glass-bg-soft) 100%) !important;
+}
+
+.picky-sorter-haram-note {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 820px) {
+  .fiqh-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ==========================================================================
    SPIRITUAL DAILY CARD & 3 RELIGIOUS OCCASION VISUAL STATES
    ========================================================================== */
@@ -5499,26 +6927,963 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
 .text-mint {
   color: var(--accent-mint);
 }
+
+/* ==========================================================================
+   QUICK ACTION BAR, HEALTH SUMMARY, DYNAMIC COMPLETED & EVENING SUMMARY
+   ========================================================================== */
+.quick-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+}
+
+.quick-action-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+
+.quick-action-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.health-sync-emblem,
+.evening-emblem {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, var(--accent-sky-soft) 0%, var(--accent-mint-soft) 100%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular);
+}
+
+.evening-emblem {
+  background: linear-gradient(135deg, var(--accent-plum-soft) 0%, var(--gold-soft) 100%);
+}
+
+.health-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.health-stat-tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+}
+
+.health-stat-icon {
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.health-stat-val {
+  font-size: 1.08rem;
+  color: var(--text-primary);
+}
+
+.evening-summary-card {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, var(--accent-plum-soft) 0%, var(--glass-bg) 55%, var(--gold-soft) 100%);
+}
+
+.evening-stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.overview-completed-wrap {
+  background: var(--glass-bg-soft);
+  border: 1px dashed var(--accent-mint);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+}
+
+.overview-completed-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.overview-card-completed {
+  opacity: 0.86;
+  border-color: var(--accent-mint) !important;
+}
+
+/* ==========================================================================
+   AL-AHSA PRAYER TIMES & 5 DAILY PRAYERS TRACKER
+   ========================================================================== */
+.prayer-times-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.prayer-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  transition: transform var(--trans-fast), border-color var(--trans-fast);
+}
+
+.prayer-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--glass-border-strong);
+}
+
+.prayer-tile.is-next {
+  border-color: var(--gold);
+  box-shadow: 0 0 18px -6px rgba(212, 175, 55, 0.35);
+}
+
+.prayer-tile.done {
+  border-color: var(--accent-mint);
+  background: linear-gradient(135deg, var(--accent-mint-soft) 0%, var(--glass-bg-soft) 100%);
+}
+
+.prayer-name {
+  font-weight: 800;
+  font-size: 0.94rem;
+}
+
+.prayer-time-val {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--gold);
+  text-align: center;
+  padding: 4px 0;
+}
+
+.prayer-taqib-box {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, var(--gold-soft) 0%, var(--glass-bg-soft) 100%);
+}
+
+.prayer-taqib-text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  line-height: 1.85;
+  color: var(--text-primary);
+}
+
+.cat-prep-date-bar {
+  border-color: var(--accent-peach);
+  background: linear-gradient(135deg, var(--accent-peach-soft) 0%, var(--glass-bg-soft) 100%);
+}
+
+@media (max-width: 980px) {
+  .prayer-times-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .health-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .prayer-times-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   v12 Upgrades: Mobile Bottom Nav, Quick Search, Undo Toast, Weekly Backup,
+   Overview Widgets, Biometrics, Frost Atmosphere & Global Occasion Moods
+   ========================================================================== */
+
+/* 6-Column Al-Ahsa Prayer Times Grid (Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha) */
+.prayer-times-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+@media (max-width: 1120px) {
+  .prayer-times-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .prayer-times-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Overview Widget Customization */
+.overview-widget-hidden {
+  display: none !important;
+}
+
+/* Compact Backup Notification Dot on Settings Button (shown after 7 days) */
+.settings-btn-wrap {
+  position: relative;
+  overflow: visible;
+}
+
+.backup-alert-dot {
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #F5A623 0%, #E05A47 100%);
+  border: 2px solid var(--glass-bg);
+  box-shadow: 0 0 0 2px rgba(245, 166, 35, 0.35), 0 0 10px rgba(224, 90, 71, 0.55);
+  animation: backupDotPulse 2.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes backupDotPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.18); opacity: 0.85; }
+}
+
+/* Golden Birthday Greeting Card */
+.birthday-greeting-card {
+  border-color: var(--gold) !important;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, var(--glass-bg) 60%, rgba(232, 154, 135, 0.16) 100%);
+  box-shadow: 0 12px 32px rgba(212, 175, 55, 0.22);
+}
+
+/* Smart Compact Spiritual Strip in Overview */
+.overview-spiritual-strip {
+  padding: 12px 18px;
+  border-color: var(--gold);
+  background: linear-gradient(135deg, var(--gold-soft) 0%, var(--glass-bg-soft) 100%);
+  position: relative;
+  z-index: 2;
+}
+
+.app-shell {
+  padding-bottom: 85px;
+}
+
+/* Undo Toast Layout */
+.toast-with-undo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: auto;
+}
+
+.toast-undo-btn {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+/* Quick Search Modal (Ctrl+K) */
+.quick-search-box {
+  max-width: 580px;
+}
+
+.quick-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-left: 2px;
+}
+
+.quick-search-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-soft);
+  color: var(--text-primary);
+  text-align: right;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.quick-search-item:hover {
+  transform: translateY(-1px);
+  border-color: var(--gold);
+  background: var(--glass-bg);
+}
+
+.quick-search-item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.quick-search-item-main strong {
+  font-size: 0.92rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Mobile Bottom Navigation Bar (< 768px) & "More" Drawer Sheet
+   ========================================================================== */
+.mobile-bottom-nav {
+  display: none;
+}
+
+.mobile-more-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 1250;
+  background: rgba(15, 30, 46, 0.42);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.mobile-more-sheet.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-more-panel {
+  width: 100%;
+  max-width: 520px;
+  padding: 18px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+  border-radius: 24px 24px 0 0;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 -10px 36px rgba(15, 30, 46, 0.22);
+  transform: translateY(24px);
+  transition: transform 0.24s ease;
+}
+
+.mobile-more-sheet.open .mobile-more-panel {
+  transform: translateY(0);
+}
+
+.mobile-more-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mobile-more-grid .btn {
+  justify-content: flex-start;
+  padding: 11px 12px;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 767px) {
+  .nav-tabs {
+    display: none;
+  }
+
+  .app-shell {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .fab-idea {
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    left: 14px;
+    padding: 9px 14px;
+    font-size: 0.82rem;
+  }
+
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 1200;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    padding: 6px;
+    border-radius: 22px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow: 0 10px 30px rgba(15, 30, 46, 0.18);
+  }
+
+  .mobile-nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 6px 4px;
+    border: none;
+    border-radius: 16px;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease;
+  }
+
+  .mobile-nav-icon {
+    font-size: 1.15rem;
+    line-height: 1.1;
+  }
+
+  .mobile-nav-btn.active {
+    background: var(--gold-soft);
+    color: var(--text-primary);
+    box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.4);
+  }
+}
+
+/* ==========================================================================
+   Interactive Atmosphere & Seasons (Frost Snowfall, Spring, Warm)
+   ========================================================================== */
+.frost-snow-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.snow-flake {
+  position: absolute;
+  top: -8%;
+  color: rgba(215, 238, 255, 0.85);
+  text-shadow: 0 0 8px rgba(168, 214, 255, 0.7);
+  pointer-events: none;
+  user-select: none;
+  animation-name: auraflowSnowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes auraflowSnowFall {
+  0% {
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(18px, 50vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(-12px, 108vh, 0) rotate(360deg);
+  }
+}
+
+html[data-atmosphere="frost"] .glass-card.featured {
+  position: relative;
+  border-color: rgba(168, 216, 248, 0.78) !important;
+  box-shadow:
+    0 12px 32px rgba(110, 176, 224, 0.16),
+    inset 0 0 18px rgba(220, 242, 255, 0.22);
+}
+
+html[data-atmosphere="frost"] .glass-card.featured::before,
+html[data-atmosphere="frost"] .glass-card.featured::after {
+  content: '❄';
+  position: absolute;
+  font-size: 0.9rem;
+  color: rgba(155, 210, 248, 0.72);
+  pointer-events: none;
+  text-shadow: 0 0 8px rgba(190, 232, 255, 0.75);
+}
+
+html[data-atmosphere="frost"] .glass-card.featured::before {
+  top: 8px;
+  left: 10px;
+}
+
+html[data-atmosphere="frost"] .glass-card.featured::after {
+  bottom: 8px;
+  right: 10px;
+}
+
+html[data-atmosphere="spring"] .orb-1 {
+  background: radial-gradient(circle, rgba(168, 230, 207, 0.55), transparent 70%);
+}
+
+html[data-atmosphere="warm"] .orb-2 {
+  background: radial-gradient(circle, rgba(247, 201, 126, 0.52), transparent 70%);
+}
+
+/* ==========================================================================
+   Global Religious Occasion Moods (Mourning Priority & Joy Glow)
+   Note: Never apply filter to html/body so position:fixed stays anchored!
+   ========================================================================== */
+html[data-occasion-mood="mourning"] .app-shell,
+html[data-occasion-mood="mourning"] .ambient-orbs {
+  filter: grayscale(88%) contrast(1.04);
+  transition: filter 0.45s ease;
+}
+
+html[data-occasion-mood="mourning"] .frost-snow-layer,
+html[data-occasion-mood="mourning"] .birthday-greeting-card {
+  display: none !important;
+}
+
+html[data-occasion-mood="joy"] .glass-card.featured {
+  position: relative;
+  border-color: rgba(212, 175, 55, 0.88) !important;
+  box-shadow:
+    0 12px 34px rgba(212, 175, 55, 0.22),
+    inset 0 0 20px rgba(246, 216, 120, 0.16);
+}
+
+html[data-occasion-mood="joy"] .glass-card.featured::before {
+  content: '✦';
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  font-size: 0.92rem;
+  color: rgba(212, 175, 55, 0.85);
+  pointer-events: none;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
+}
+
+
+/* ==========================================================================
+   Fitness, Planfit Back Reach Meter & Detailed InBody Suite
+   ========================================================================== */
+.bio-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.back-reach-box {
+  background: linear-gradient(135deg, var(--accent-mint-soft) 0%, var(--glass-bg-soft) 100%);
+  border: 1px solid rgba(90, 168, 151, 0.38);
+}
+
+.back-reach-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.back-reach-btn {
+  padding: 7px 6px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-strong);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: transform var(--trans-fast), background var(--trans-fast), border-color var(--trans-fast), color var(--trans-fast);
+}
+
+.back-reach-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--glass-border-strong);
+}
+
+.back-reach-btn.active {
+  background: linear-gradient(135deg, var(--accent-mint-soft) 0%, var(--gold-soft) 100%);
+  border-color: var(--accent-mint);
+  color: var(--text-primary);
+  box-shadow: var(--glass-specular);
+}
+
+.inbody-comparison-box {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--gold-soft) 0%, var(--glass-bg-soft) 100%);
+  border: 1px solid var(--glass-border-strong);
+}
+
+.inbody-comp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.inbody-comp-tile {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.inbody-comp-tile.good {
+  border-color: rgba(90, 168, 151, 0.55);
+  background: linear-gradient(135deg, var(--accent-mint-soft) 0%, var(--glass-bg-strong) 100%);
+}
+
+.inbody-comp-tile.warn {
+  border-color: rgba(232, 154, 135, 0.55);
+  background: linear-gradient(135deg, var(--accent-peach-soft) 0%, var(--glass-bg-strong) 100%);
+}
+
+.inbody-parser-panel {
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--gold-soft) 0%, var(--glass-bg-strong) 100%);
+  border: 1px dashed var(--glass-border-strong);
+}
+
+.inbody-inputs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 8px;
+}
+
+.inbody-inputs-grid label {
+  display: block;
+  font-size: 0.76rem;
+}
+
+.inbody-details-collapse {
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+}
+
+.inbody-sub-label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--gold);
+  margin: 4px 0 8px;
+}
+
+.inbody-records-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.inbody-record-card {
+  padding: 12px 14px;
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  border-right: 4px solid var(--gold);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color var(--trans-fast), transform var(--trans-fast);
+}
+
+.inbody-record-card:hover {
+  border-color: var(--glass-border-strong);
+}
+
+.inbody-metrics-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.inbody-metric-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+}
+
+.inbody-specialist-card {
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--accent-sky-soft) 0%, var(--glass-bg-strong) 100%);
+  border: 1px solid rgba(101, 153, 201, 0.45);
+  border-right: 3px solid var(--accent-sky);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.inbody-report-modal-box {
+  max-width: 720px;
+  width: 94%;
+  max-height: 86vh;
+  overflow-y: auto;
+}
+
+.inbody-report-section-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--gold);
+  margin: 12px 0 8px;
+}
+
+.inbody-report-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+}
+
+.inbody-report-tile {
+  padding: 9px 11px;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+@media (max-width: 600px) {
+  .back-reach-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Dual-Apartment Cleaning & Moving Organization + Flexible Daily Routine
+   Liquid Glass Extensions (v25)
+   ========================================================================== */
+
+.cleaning-groups-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.cleaning-phase-card {
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cleaning-phase-card.packing-highlight {
+  border-right: 4px solid var(--gold);
+  background: linear-gradient(135deg, var(--glass-bg-strong) 0%, var(--glass-bg-soft) 100%);
+}
+
+.cleaning-phase-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cleaning-task-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  transition: border-color var(--trans-fast), transform var(--trans-fast), opacity var(--trans-fast);
+}
+
+.cleaning-task-item:hover {
+  border-color: var(--glass-border-strong);
+}
+
+.cleaning-task-item.checked {
+  opacity: 0.72;
+}
+
+.cleaning-task-item.checked .cleaning-task-text {
+  text-decoration: line-through;
+}
+
+.cleaning-task-item.rest-day-item {
+  border-right: 3px solid var(--accent-mint);
+  background: linear-gradient(135deg, var(--accent-mint-soft, rgba(136, 198, 174, 0.14)) 0%, var(--glass-bg-strong) 100%);
+}
+
+.cleaning-task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.cleaning-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+}
+
+.cleaning-task-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+/* Flexible Daily Routine & Supplements Card */
+.routine-fasting-banner {
+  border-right: 4px solid var(--accent-plum, var(--gold));
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.routine-phases-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 820px) {
+  .routine-phases-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.routine-phase-box {
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.routine-task-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  transition: border-color var(--trans-fast), opacity var(--trans-fast);
+}
+
+.routine-task-row.checked {
+  opacity: 0.7;
+}
+
+.routine-task-row.checked .routine-task-title {
+  text-decoration: line-through;
+}
+
+.routine-task-row.iron-highlight {
+  border-right: 3px solid var(--accent-peach);
+}
+
+.routine-task-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1;
+  cursor: pointer;
+}
+
+.routine-task-title {
+  font-size: 0.87rem;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.routine-fasting-hint {
+  margin-top: 4px;
+  font-size: 0.76rem;
+  color: var(--gold);
+  line-height: 1.45;
+}
+
+.routine-lazy-wrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.btn-lazy-2m {
+  white-space: nowrap;
+  font-size: 0.74rem;
+  padding: 4px 9px;
+}
+
+.medical-reminders-panel {
+  border-right: 4px solid var(--accent-peach);
+}
+
+.medical-reminder-item {
+  border-right: 3px solid var(--gold);
+}
 ```
 
 ---
 
-## 3. app.js
+## 3. js/core.js
 
-- **المسار:** `app.js`
-- **الوصف:** منطق التطبيق الرئيسي والوظائف البرمجية
-- **عدد الأسطر:** 5468 سطر | **الحجم:** 241.67 KB
+- **المسار:** `js/core.js`
+- **الوصف:** النواة الأساسية للتطبيق، الحالة الافتراضية، التنقل، الطقس، الأجواء، نقطة تنبيه النسخ الاحتياطي، وربط Gemini
+- **عدد الأسطر:** 1593 سطر | **الحجم:** 68.66 KB
 
 ```javascript
 /* ==========================================================================
-   AuraFlow — Interactive Personal Dashboard Logic
-   LocalStorage Persistence • JSON Backup • Dual Themes • Charts • PWA
+   AuraFlow — Core Module (js/core.js)
+   State Management • Navigation • Undo Toast • Modals • Quick Search (Ctrl+K)
+   Mobile Bottom Nav • Weekly Backup Reminder • Atmosphere & Al-Ahsa Weather
    ========================================================================== */
 
-(() => {
+window.AuraApp = (() => {
   'use strict';
 
   const STORAGE_KEY = 'auraflow_state_v2';
+  const WEATHER_CACHE_KEY = 'auraflow_ahsa_weather_v1';
+  const OPEN_METEO_AHSA_URL =
+    'https://api.open-meteo.com/v1/forecast?latitude=25.3833&longitude=49.5833&current_weather=true';
 
   const todayISO = () => {
     const d = new Date();
@@ -5530,14 +7895,46 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
 
   const defaultState = () => ({
     theme: 'pastel', // 'pastel' | 'victorian'
+    atmosphere: 'auto', // 'auto' | 'frost' | 'spring' | 'warm'
     weekMode: 'achievement', // 'achievement' | 'husband'
     energy: 'medium', // 'low' | 'medium' | 'high'
     restDay: false,
     focusMode: false,
     streak: 0,
     weeklyPoints: 0, // out of 100 (70% unlocks weekend voucher)
+    lastBackupDate: '',
 
-    // 4 Core Goals (2-tier: Normal 15/20m vs Lazy 2m) — clean unchecked template
+    // Personal Biometrics & Profile
+    profile: {
+      birthDate: '',
+      age: 26,
+      heightCm: 153,
+      targetWeight: 55.4
+    },
+
+    // Configurable Supabase Health Sync
+    supabaseConfig: {
+      url: '',
+      anonKey: ''
+    },
+
+    // Dynamic Overview Widget Visibility
+    overviewWidgets: {
+      spiritualStrip: true,
+      quickAction: true,
+      healthSummary: true,
+      goals: true,
+      water: true,
+      cat: true,
+      finance: true,
+      cards: true,
+      upcoming: true,
+      aiBar: true,
+      ideas: true,
+      wardrobe: true
+    },
+
+    // 4 Core Goals (2-tier: Normal 15/20m vs Lazy 2m) — Candle Store preserved
     coreGoals: [
       {
         id: 'candles',
@@ -5577,18 +7974,29 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
       }
     ],
 
-    // Quick Ideas (clean)
+    // Quick Ideas
     ideas: [],
 
-    // Win Jar (clean)
+    // Win Jar
     wins: [],
 
-    // Career: STEP & Doroob (clean)
+    // Career: STEP & Doroob
     stepScores: [],
     courses: [],
     certificates: [],
 
-    // Home & 6-Month Kitten (clean unchecked checklists)
+    // Home & 6-Month Kitten (Pre-Arrival Prep Mode + Daily Care)
+    catArrived: false,
+    catPrepMode: true,
+    catExpectedDate: '',
+    catPrepChecklist: [
+      { id: 'cp1', text: 'اختيار وتجهيز الليتر بوكس والرمل المناسب 🪣', done: false },
+      { id: 'cp2', text: 'تجهيز أكل القطط المناسب لعمر 6 شهور (جاف ورطب) 🍗', done: false },
+      { id: 'cp3', text: 'صحون الماء والطعام (ستانلس أو سيراميك) 🥣', done: false },
+      { id: 'cp4', text: 'حقيبة النقل الآمنة (Carrier) لزيارات البيطري 👜', done: false },
+      { id: 'cp5', text: 'أدوات التمشيط وقص الأظافر والعناية بالقطة 🪮', done: false },
+      { id: 'cp6', text: 'سرير مريح وألعاب وخدّاشة لطيفة للقطة 🧶', done: false }
+    ],
     dailyCatHome: [
       { id: 'litter', text: 'تنظيف الليتر بوكس بحذر وقفازات (أو تسليمها لزوجي عند تواجده)', done: false },
       { id: 'catfood', text: 'تجديد ماء وأكل قطتي الصغيرة بما يناسب مرحلة نموها (6 شهور)', done: false },
@@ -5600,6 +8008,142 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
       { day: 'الثلاثاء', dayIndex: 2, tasks: [{ id: 'r5', text: 'تنظيف المطبخ', done: false }] },
       { day: 'الأربعاء', dayIndex: 3, tasks: [{ id: 'r6', text: 'صالة الجلوس', done: false }, { id: 'r7', text: 'مجلس الضيوف', done: false }] }
     ],
+
+    // Dual-Apartment Cleaning & Moving Organization System
+    home: {
+      cleaningMode: 'moving', // 'moving' | 'regular'
+      movingPhases: [
+        {
+          id: 'phase-1',
+          title: 'المرحلة 1 (الآن - الشقة فارغة والمكيفات راكبة)',
+          subtitle: 'التأسيس والتنظيف العميق قبل دخول أي أثاث',
+          tasks: [
+            { id: 'mv1-1', text: 'تنظيف النوافذ والزجاج', duration: '45 دقيقة', frequency: 'مرة واحدة', done: false },
+            { id: 'mv1-2', text: 'مسح الجدران والأبواب ومفاتيح الكهرباء', duration: '40 دقيقة', frequency: 'مرة واحدة', done: false },
+            { id: 'mv1-3', text: 'تعقيم دورات المياه', duration: '35 دقيقة', frequency: 'مرة واحدة', done: false },
+            { id: 'mv1-4', text: 'جلي الأرضيات', duration: '60 دقيقة', frequency: 'مرة واحدة', done: false }
+          ]
+        },
+        {
+          id: 'phase-2',
+          title: 'المرحلة 2 (بعد تركيب المطبخ)',
+          subtitle: 'إزالة غبار التركيب وتجهيز الدواليب للاستخدام',
+          tasks: [
+            { id: 'mv2-1', text: 'شفط نشارة الخشب', duration: '25 دقيقة', frequency: 'مرة واحدة', done: false },
+            { id: 'mv2-2', text: 'مسح وتعقيم الدواليب من الداخل وفرشها', duration: '45 دقيقة', frequency: 'مرة واحدة', done: false },
+            { id: 'mv2-3', text: 'تنظيف الرخام والحوض', duration: '20 دقيقة', frequency: 'مرة واحدة', done: false }
+          ]
+        },
+        {
+          id: 'phase-3',
+          title: 'المرحلة 3 (بعد تركيب غرفة النوم وقبل السكن بيوم)',
+          subtitle: 'اللمسات الأخيرة لاستقبال السكن الجديد بهدوء',
+          tasks: [
+            { id: 'mv3-1', text: 'مسح الأثاث من غبار التركيب', duration: '30 دقيقة', frequency: 'مرة واحدة', done: false },
+            { id: 'mv3-2', text: 'مسح الأرضية وتعطيرها', duration: '25 دقيقة', frequency: 'مرة واحدة', done: false },
+            { id: 'mv3-3', text: 'فرش السرير', duration: '15 دقيقة', frequency: 'مرة واحدة', done: false },
+            { id: 'mv3-4', text: 'تجهيز زاوية القطة', duration: '20 دقيقة', frequency: 'مرة واحدة', done: false }
+          ]
+        }
+      ],
+      movingPacking: [
+        { id: 'pk-1', text: 'تجهيز سلة الأساسيات لأسبوعين في الصالة', duration: '30 دقيقة', frequency: 'مرة واحدة', done: false },
+        { id: 'pk-2', text: 'فرز شنطة ملابس واحدة يومياً (30 دقيقة فقط)', duration: '30 دقيقة', frequency: 'يومي', done: false },
+        { id: 'pk-3', text: 'إبقاء أدوات المطبخ الأساسية وأدوات الرياضة خارج الكراتين حتى يوم النقل', duration: '15 دقيقة', frequency: 'قاعدة ثابتة', done: false }
+      ],
+      regularSchedule: {
+        daily: [
+          { id: 'reg-d1', text: 'ترتيب السرير', duration: '5 دقائق', frequency: 'يومي', done: false },
+          { id: 'reg-d2', text: 'غسل المواعين', duration: '15 دقيقة', frequency: 'يومي', done: false },
+          { id: 'reg-d3', text: 'لملمة 5 دقائق', duration: '5 دقائق', frequency: 'يومي', done: false },
+          { id: 'reg-d4', text: 'تفريغ وعاء غبار مكنسة تيفال (Tefal) وتنظيف فرشاتها', duration: '5 دقائق', frequency: 'يومي', done: false }
+        ],
+        weekly: [
+          { id: 'reg-w1', text: 'مسح الغبار (الأحد)', duration: '20 دقيقة', frequency: 'أسبوعي • الأحد', done: false },
+          { id: 'reg-w2', text: 'تعقيم دورات المياه (الإثنين)', duration: '25 دقيقة', frequency: 'أسبوعي • الإثنين', done: false },
+          { id: 'reg-w3', text: 'مسح الأرضيات (الثلاثاء)', duration: '25 دقيقة', frequency: 'أسبوعي • الثلاثاء', done: false },
+          { id: 'reg-w4', text: 'جرد الثلاجة وتحضير السلطة مسبقاً (الأربعاء)', duration: '30 دقيقة', frequency: 'أسبوعي • الأربعاء', done: false },
+          { id: 'reg-w5', text: 'الغسيل والملاءات (الخميس)', duration: '30 دقيقة', frequency: 'أسبوعي • الخميس', done: false },
+          { id: 'reg-w6', text: 'يوم راحة الجمعة 🌿', duration: 'راحة كاملة', frequency: 'أسبوعي • الجمعة', done: false, isRestDay: true },
+          { id: 'reg-w7', text: 'تنظيف الميكروويف بالبخار وغسل فلتر وقطع مكنسة تيفال (السبت)', duration: '25 دقيقة', frequency: 'أسبوعي • السبت', done: false }
+        ],
+        periodic: [
+          { id: 'reg-p1', text: 'تنظيف الكنب والمراتب بماكينة غسيل المفروشات (ماكينة الماء)', duration: '60 دقيقة', frequency: 'ربع سنوي', done: false },
+          { id: 'reg-p2', text: 'تنظيف عميق للفرن', duration: '40 دقيقة', frequency: 'شهري', done: false },
+          { id: 'reg-p3', text: 'تنظيف فلاتر المكيفات والشفاط', duration: '30 دقيقة', frequency: 'شهري', done: false }
+        ]
+      }
+    },
+
+    // Flexible Daily Routine, Supplements & Pinned Medical Reminders
+    dailyRoutine: {
+      mode: 'normal', // 'normal' | 'fasting'
+      ironDay: false,
+      lastDate: '',
+      phases: [
+        {
+          id: 'morning',
+          title: '🌅 الصباح',
+          fastingTitle: '🌙 السحور / بداية اليوم (صيام)',
+          tasks: [
+            { id: 'dr-m1', text: 'كوب ماء', fastingHint: 'كوب ماء كافٍ في السحور قبل الإمساك', done: false },
+            { id: 'dr-m2', text: 'تفريش الأسنان 🪥', fastingHint: 'تفريش الأسنان بعد السحور أو بلطف صباحاً', done: false },
+            { id: 'dr-m3', text: 'مشي 5 دقائق حول الشقة', fastingHint: 'مشي خفيف 5 دقائق حول الشقة لتنشيط الدورة الدموية', done: false },
+            { id: 'dr-m4', text: 'صلاة الفجر', fastingHint: 'صلاة الفجر في وقتها', done: false },
+            {
+              id: 'dr-m5',
+              text: 'أيام الحديد: حبة الحديد على الريق وتأجيل قهوة مايكرو والفطور ساعتين / الأيام العادية: قهوة مايكرو ثم الفطور بعد 30 دقيقة',
+              fastingHint: 'في الصيام: حبة الحديد قبل السحور أو بعد الإفطار بساعتين مع فصلها عن القهوة بساعتين',
+              isIronRule: true,
+              done: false
+            },
+            { id: 'dr-m6', text: 'فرز شنطة ملابس واحدة', fastingHint: 'فرز شنطة ملابس واحدة (30 دقيقة فقط بهدوء)', done: false }
+          ]
+        },
+        {
+          id: 'noon',
+          title: '☀️ الظهر',
+          fastingTitle: '☀️ الظهر / الإفطار (صيام)',
+          tasks: [
+            { id: 'dr-n1', text: 'صلاة الظهرين (الظهر والعصر جمعاً)', fastingHint: 'صلاة الظهرين (الظهر والعصر جمعاً)', done: false },
+            { id: 'dr-n2', text: 'أناناس بيرفكت قبل الغداء بـ 30 دقيقة', fastingHint: 'أناناس بيرفكت عند الإفطار قبل الوجبة الرئيسية بـ 30 دقيقة', done: false },
+            { id: 'dr-n3', text: 'حبة فيتامين د بعد الغداء', fastingHint: 'حبة فيتامين د بعد وجبة الإفطار الرئيسية', done: false },
+            { id: 'dr-n4', text: 'مشي 10 دقائق حول الشقة', fastingHint: 'مشي 10 دقائق حول الشقة (قبل الإفطار أو بعده بساعة)', done: false }
+          ]
+        },
+        {
+          id: 'evening',
+          title: '🌇 العصر / المساء',
+          fastingTitle: '🌇 المساء (بعد الإفطار)',
+          tasks: [
+            { id: 'dr-e1', text: 'تمرين Planfit (نهاراً عند نزول الزوج أو قبل العشاء)', fastingHint: 'تمرين Planfit بعد الإفطار بساعتين أو قبل الإفطار بجهد خفيف', done: false },
+            { id: 'dr-e2', text: '5 دقائق تمارين الوجه والرقبة وإطالة الظهر', fastingHint: '5 دقائق تمارين الوجه والرقبة وإطالة الظهر', done: false },
+            { id: 'dr-e3', text: 'صلاة العشاءين (المغرب والعشاء جمعاً)', fastingHint: 'صلاة العشاءين (المغرب والعشاء جمعاً)', done: false }
+          ]
+        },
+        {
+          id: 'bedtime',
+          title: '🌙 قبل النوم',
+          fastingTitle: '🌙 قبل النوم (صيام)',
+          tasks: [
+            { id: 'dr-b1', text: 'الكولاجين', fastingHint: 'الكولاجين قبل النوم مع كوب ماء', done: false },
+            {
+              id: 'dr-b2',
+              text: 'روتين العناية (ترطيب علامات التمدد وآثار الجروح/الحروق والمناطق الداكنة + تدليك فروة الرأس دقيقتين + مرطب الأظافر)',
+              fastingHint: 'روتين العناية الكامل قبل النوم (الترطيب + تدليك فروة الرأس + مرطب الأظافر)',
+              done: false
+            },
+            { id: 'dr-b3', text: 'تفريش الأسنان المسائي', fastingHint: 'تفريش الأسنان المسائي قبل النوم', done: false },
+            { id: 'dr-b4', text: 'مضاد الهيستامين عند اللزوم', fastingHint: 'مضاد الهيستامين عند اللزوم قبل النوم', done: false }
+          ]
+        }
+      ],
+      medicalReminders: [
+        { id: 'med-1', icon: '🦷', text: 'حجز موعد طبيب الأسنان', note: 'تذكير طبي ثابت', done: false },
+        { id: 'med-2', icon: '🏥', text: 'التوجه لمستشفى الولادة (يوم 2 أو 3 أو 4 من الدورة) لتحليل وحجز أشعة الصبغة', note: 'مرتبط ببداية الدورة الشهرية', done: false },
+        { id: 'med-3', icon: '💊', text: 'تذكير أخذ 4 حبات مضاد حيوي يوم فحص الصبغة', note: 'تنبيه هام يوم الأشعة', done: false }
+      ]
+    },
     catInventory: [],
 
     // Plants (Bamboo enabled) & Fish (future-ready)
@@ -5616,7 +8160,7 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
       fish: []
     },
 
-    // Finance: Dual Wallet (SAR) & Reverse Tamara (4-Month Pre-Saving) — clean
+    // Finance: Dual Wallet (SAR) & Reverse Tamara (4-Month Pre-Saving)
     finance: {
       pctEssentials: 50,
       pctSavings: 30,
@@ -5632,7 +8176,7 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
       reverseTamara: []
     },
 
-    // Kitchen, Dessert, Smart Hydration & Groceries (clean)
+    // Kitchen, Dessert, Smart Hydration & Groceries
     kitchen: {
       mealPrepMode: 'full', // 'full' | 'split'
       myMeals: '',
@@ -5653,8 +8197,14 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
       ],
       favDishes: [],
       groceries: [],
+      pickyCollapsed: true,
       pickyEater: {
         disliked: [],
+        sensitive: [],
+        conditional: [],
+        neutral: [],
+        loved: [],
+        unknown: [],
         addicted: [],
         challenge: [],
         produceChallenge: [],
@@ -5664,7 +8214,7 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
         activeSubtab: 'bakery', // 'bakery' | 'pantry'
         location: 'fridge', // 'fridge' | 'counter'
         counterIntervalHours: 12, // 12 | 24
-        lastFedAt: '', // ISO string
+        lastFedAt: '',
         feedingRatio: '1:1:1',
         discardGrams: 0,
         dough: {
@@ -5680,8 +8230,8 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
           remainingSec: 45 * 60,
           endAt: null
         },
-        proteinLogsByDay: {}, // { 'YYYY-MM-DD': [{ id, type, label, time }] }
-        recipes: [] // [{ id, name, ingredients, notes }]
+        proteinLogsByDay: {},
+        recipes: []
       },
       pantry: {
         categories: [
@@ -5702,7 +8252,7 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
       recipes: []
     },
 
-    // Feminine Health, Supplements, Therapeutic Skincare & Renewals (clean)
+    // Feminine Health, Supplements, Therapeutic Skincare & Renewals
     health: {
       lastPeriodDate: '',
       cycleLength: 28,
@@ -5728,18 +8278,47 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
       projects: []
     },
 
-    // Fitness, InBody & Appointments (clean)
+    // Fitness, InBody & Appointments
     fitness: {
       workouts: [
-        { id: 'w1', name: 'Yoga للمرونة والاسترخاء 🧘‍♀️', done: false },
-        { id: 'w2', name: 'Lower Body (متوافق مع Planfit)', done: false },
-        { id: 'w3', name: 'تمارين لطيفة للاستعداد للحمل 🌸', done: false },
-        { id: 'w4', name: 'مشي هادئ 30 دقيقة 🚶‍♀️', done: false },
-        { id: 'w5', name: 'يوم راحة (Off Day) 🐼', done: false }
+        { id: 'w1', name: 'خطة Planfit اليومية (Shaping Plan — الشد ونحت الجسم) 💪', done: false },
+        { id: 'w2', name: 'تعديل القوام: الحوض والأكتاف ورفع الصدر (Glute Bridge & Wall Angels) 🦵', done: false },
+        { id: 'w3', name: 'التدرج في البوش أب والبلانك (نسخة الجدار / الركبتين) ✨', done: false },
+        { id: 'w4', name: 'روتين شد الوجه والرقبة وتخفيف اللقلوق (5 دقائق يومياً) 🌸', done: false },
+        { id: 'w5', name: 'إطالة الكتف والظهر بالمنشفة (تحدي الوصول للظهر) 🧘‍♀️', done: false },
+        { id: 'w6', name: 'نسخة الكسل: مشي هادئ 15 دقيقة + تنفس عميق 🐼', done: false }
       ],
+      backReachLevel: 'start', // 'start' | 'fingertips' | 'full_palm'
       sleepHours: 0,
       dailySteps: 0,
-      inbody: [],
+      healthHistory: [],
+      weeklyChartMetric: 'steps',
+      inbody: [
+        {
+          id: 'ib-baseline-2026-08-01',
+          date: '2026-08-01',
+          weight: 83.4,
+          smm: 23.2,
+          fatMass: 41.9,
+          pbf: 50.2,
+          bmi: 35.6,
+          vfl: 16,
+          vfa: 255,
+          whr: 1.04,
+          waistCm: 105.2,
+          bodyWater: 30.5,
+          protein: 8.1,
+          minerals: 2.9,
+          ecwRatio: 0.386,
+          bmr: 1267,
+          tdee: 1951,
+          bioAge: 31,
+          totalScore: 54,
+          smi: 6.9,
+          ffmi: 17.75,
+          specialistNote: 'بداية خطة النحت والشد — التركيز على البروتين وشرب الماء'
+        }
+      ],
       appointments: []
     },
 
@@ -5756,21 +8335,25 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
       ]
     },
 
-    // Tasks moved from Inspiration Vault to Today's Schedule (clean)
+    // Tasks moved from Inspiration Vault to Today's Schedule
     dailyMovedTasks: [],
 
-    // Inspiration Vault (clean)
+    // Inspiration Vault
     inspirations: [],
 
-    // My Spots & Reviews (clean)
+    // My Spots & Reviews
     spots: [],
 
-    // Triple Calendar (Ja'fari offset) & Daily Spiritual Tasbih Counter
+    // Triple Calendar (Ja'fari offset defaults to -1 day from Umm al-Qura), Daily Spiritual Tasbih, 5 Daily Prayers & Fiqh
     spiritual: {
-      jafariOffset: 0,
+      jafariOffset: -1,
+      jafariDefaultMigrated: true,
       tasbihDate: '',
       tasbihCount: 0,
-      readerFontRem: 1.18
+      readerFontRem: 1.18,
+      prayersDoneByDay: {},
+      fiqhFilterEnabled: true,
+      fiqhGeminiRuleEnabled: true
     },
 
     // Smart Task Recurrence & Husband Presence Days (0=Sun..6=Sat; Fri & Sat default)
@@ -5779,38 +8362,103 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
   });
 
   // Load & save via Cloud-Ready AuraSync layer
-  let state = window.AuraSync ? window.AuraSync.loadLocal(defaultState) : defaultState();
+  const initialState = window.AuraSync ? window.AuraSync.loadLocal(defaultState) : defaultState();
+
+  const App = {
+    state: initialState,
+    defaultState,
+    todayISO,
+    renderers: [],
+    binders: [],
+    ahsaTempC: null
+  };
+
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+  App.$ = $;
+  App.$$ = $$;
+
+  const escapeHtml = (str) =>
+    String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  App.escapeHtml = escapeHtml;
+
+  const daysUntil = (isoDate) => {
+    const now = new Date();
+    now.setHours(0, 0, 0, 0);
+    const target = new Date(isoDate + 'T00:00:00');
+    return Math.round((target - now) / (1000 * 3600 * 24));
+  };
+  App.daysUntil = daysUntil;
+
+  const formatTimer = (sec) => {
+    const m = String(Math.floor(sec / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    return `${m}:${s}`;
+  };
+  App.formatTimer = formatTimer;
 
   const saveState = () => {
     if (window.AuraSync) {
-      window.AuraSync.saveLocal(state);
+      window.AuraSync.saveLocal(App.state);
     } else {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(App.state));
       } catch (e) {
         console.warn('LocalStorage save failed:', e);
       }
     }
   };
+  App.saveState = saveState;
 
   // =========================================================================
-  // Helpers: Toast, Sparkles, Modals, Formatting
+  // Toast (with 4-second Undo Action Support) & Sparkles & Modals
   // =========================================================================
-  const $ = (sel) => document.querySelector(sel);
-  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
-
-  const showToast = (msg) => {
+  const showToast = (msg, options = null) => {
     const stack = $('#toastStack');
+    if (!stack) return;
     const el = document.createElement('div');
     el.className = 'toast';
-    el.textContent = msg;
-    stack.appendChild(el);
-    setTimeout(() => {
+
+    const hasUndo = options && typeof options.onUndo === 'function';
+    const duration = (options && options.duration) || (hasUndo ? 4000 : 3100);
+
+    const textSpan = document.createElement('span');
+    textSpan.textContent = msg;
+    el.appendChild(textSpan);
+
+    let undone = false;
+    let dismissTimer = null;
+
+    const removeToast = () => {
       el.style.opacity = '0';
       el.style.transform = 'translateY(-8px)';
       setTimeout(() => el.remove(), 260);
-    }, 3100);
+    };
+
+    if (hasUndo) {
+      el.classList.add('toast-with-undo');
+      const undoBtn = document.createElement('button');
+      undoBtn.type = 'button';
+      undoBtn.className = 'btn btn-sm btn-gold toast-undo-btn';
+      undoBtn.textContent = options.undoLabel || 'تراجع ↩️';
+      undoBtn.addEventListener('click', () => {
+        if (undone) return;
+        undone = true;
+        if (dismissTimer) clearTimeout(dismissTimer);
+        try {
+          options.onUndo();
+        } catch (err) {
+          console.warn('Undo callback error:', err);
+        }
+        removeToast();
+      });
+      el.appendChild(undoBtn);
+    }
+
+    stack.appendChild(el);
+    dismissTimer = setTimeout(removeToast, duration);
   };
+  App.showToast = showToast;
 
   const burstSparkles = (x, y) => {
     // Respect mourning occasions: automatically calm down celebratory star/sparkle effects
@@ -5833,6 +8481,7 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
       setTimeout(() => p.remove(), 980);
     }
   };
+  App.burstSparkles = burstSparkles;
 
   const openModal = (id) => {
     const m = document.getElementById(id);
@@ -5842,109 +8491,494 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
     const m = document.getElementById(id);
     if (m) m.classList.remove('open');
   };
+  App.openModal = openModal;
+  App.closeModal = closeModal;
 
-  const escapeHtml = (str) =>
-    String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-  const daysUntil = (isoDate) => {
-    const now = new Date();
-    now.setHours(0, 0, 0, 0);
-    const target = new Date(isoDate + 'T00:00:00');
-    return Math.round((target - now) / (1000 * 3600 * 24));
+  // =========================================================================
+  // Theme, Atmosphere (Al-Ahsa Weather + Frost Snow), Modes & Navigation
+  // =========================================================================
+  const ATMOSPHERE_META = {
+    auto: { icon: '🌤️', label: 'تلقائي (الأحساء)' },
+    frost: { icon: '❄️', label: 'صقيع شتوي' },
+    spring: { icon: '🌸', label: 'ربيع ناعم' },
+    warm: { icon: '☀️', label: 'دفء ذهبي' }
   };
 
-  // =========================================================================
-  // Theme, Weekly Mode, Energy, Rest Day & Navigation
-  // =========================================================================
+  const resolveEffectiveAtmosphere = () => {
+    const pref = App.state.atmosphere || 'auto';
+    if (pref !== 'auto') return pref;
+    const month = new Date().getMonth(); // 0=Jan, 1=Feb, 11=Dec
+    const isWinterMonth = month === 11 || month === 0 || month === 1;
+    if ((typeof App.ahsaTempC === 'number' && App.ahsaTempC <= 16) || isWinterMonth) {
+      return 'frost';
+    }
+    if (month >= 2 && month <= 4) return 'spring';
+    return 'warm';
+  };
+
+  const renderSnowParticles = (enable) => {
+    const orbs = $('.ambient-orbs');
+    if (!orbs) return;
+    let layer = orbs.querySelector('.frost-snow-layer');
+    if (!enable) {
+      if (layer) layer.remove();
+      return;
+    }
+    if (layer) return; // already rendered
+    layer = document.createElement('div');
+    layer.className = 'frost-snow-layer';
+    layer.setAttribute('aria-hidden', 'true');
+    const glyphs = ['❄', '❅', '·', '✦'];
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 24; i++) {
+      const flake = document.createElement('span');
+      flake.className = 'snow-flake';
+      flake.textContent = glyphs[i % glyphs.length];
+      flake.style.left = `${(i * 4.3 + (i % 5) * 3.1) % 98}%`;
+      flake.style.fontSize = `${0.55 + (i % 4) * 0.24}rem`;
+      flake.style.opacity = `${0.26 + (i % 4) * 0.14}`;
+      flake.style.animationDuration = `${9 + (i % 7) * 2.2}s`;
+      flake.style.animationDelay = `-${(i * 1.3) % 12}s`;
+      frag.appendChild(flake);
+    }
+    layer.appendChild(frag);
+    orbs.appendChild(layer);
+  };
+
+  const applyAtmosphere = () => {
+    const pref = App.state.atmosphere || 'auto';
+    const isMourning = document.documentElement.getAttribute('data-occasion-mood') === 'mourning';
+    const effective = resolveEffectiveAtmosphere();
+
+    document.documentElement.setAttribute('data-atmosphere', isMourning ? 'calm' : effective);
+
+    const btn = $('#atmosphereToggleBtn');
+    if (btn) {
+      const meta = ATMOSPHERE_META[pref] || ATMOSPHERE_META.auto;
+      const tempSuffix =
+        pref === 'auto' && typeof App.ahsaTempC === 'number' ? ` (${Math.round(App.ahsaTempC)}°C)` : '';
+      btn.textContent = `${meta.icon} ${meta.label}${tempSuffix}`;
+    }
+
+    renderSnowParticles(!isMourning && effective === 'frost');
+  };
+  App.applyAtmosphere = applyAtmosphere;
+
+  const fetchAhsaWeather = async (force = false) => {
+    let cached = null;
+    try {
+      cached = JSON.parse(localStorage.getItem(WEATHER_CACHE_KEY) || 'null');
+    } catch {
+      cached = null;
+    }
+
+    const oneHourMs = 60 * 60 * 1000;
+    if (!force && cached && typeof cached.temp === 'number' && Date.now() - (cached.ts || 0) < oneHourMs) {
+      App.ahsaTempC = cached.temp;
+      applyAtmosphere();
+      return;
+    }
+
+    try {
+      const res = await fetch(OPEN_METEO_AHSA_URL, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      const temp = json && json.current_weather && Number(json.current_weather.temperature);
+      if (typeof temp === 'number' && !Number.isNaN(temp)) {
+        App.ahsaTempC = temp;
+        try {
+          localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify({ temp, ts: Date.now() }));
+        } catch {}
+        applyAtmosphere();
+        return;
+      }
+    } catch (err) {
+      console.warn('Open-Meteo Al-Ahsa weather fetch error:', err);
+    }
+
+    if (cached && typeof cached.temp === 'number') {
+      App.ahsaTempC = cached.temp;
+    }
+    applyAtmosphere();
+  };
+  App.fetchAhsaWeather = fetchAhsaWeather;
+
   const applyTheme = () => {
-    document.documentElement.setAttribute('data-theme', state.theme);
-    const isVic = state.theme === 'victorian';
-    $('#themeToggleIcon').textContent = isVic ? '🌙' : '☀️';
-    $('#themeToggleLabel').textContent = isVic ? 'ليلي فيكتوري' : 'نهاري باستيل';
+    document.documentElement.setAttribute('data-theme', App.state.theme);
+    const isVic = App.state.theme === 'victorian';
+    if ($('#themeToggleIcon')) $('#themeToggleIcon').textContent = isVic ? '🌙' : '☀️';
+    if ($('#themeToggleLabel')) $('#themeToggleLabel').textContent = isVic ? 'ليلي فيكتوري' : 'نهاري باستيل';
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) metaTheme.setAttribute('content', isVic ? '#0F1E2E' : '#FDFBF7');
   };
+  App.applyTheme = applyTheme;
 
   const applyModes = () => {
-    const isHusband = state.weekMode === 'husband';
-    const isFocus = Boolean(state.focusMode);
+    const isHusband = App.state.weekMode === 'husband';
+    const isFocus = Boolean(App.state.focusMode);
     document.body.classList.toggle('husband-mode', isHusband);
-    document.body.classList.toggle('rest-day-mode', state.restDay);
+    document.body.classList.toggle('rest-day-mode', App.state.restDay);
     document.body.classList.toggle('focus-mode', isFocus);
 
-    $('#modeAchievementBtn').classList.toggle('active', !isHusband);
-    $('#modeHusbandBtn').classList.toggle('active', isHusband);
-    $('#husbandModeBanner').classList.toggle('visible', isHusband);
+    if ($('#modeAchievementBtn')) $('#modeAchievementBtn').classList.toggle('active', !isHusband);
+    if ($('#modeHusbandBtn')) $('#modeHusbandBtn').classList.toggle('active', isHusband);
+    if ($('#husbandModeBanner')) $('#husbandModeBanner').classList.toggle('visible', isHusband);
 
-    $('#restDayBtn').classList.toggle('active-state', state.restDay);
-    $('#restDayBanner').classList.toggle('visible', state.restDay);
+    if ($('#restDayBtn')) $('#restDayBtn').classList.toggle('active-state', App.state.restDay);
+    if ($('#restDayBanner')) $('#restDayBanner').classList.toggle('visible', App.state.restDay);
 
     if ($('#focusModeBtn')) $('#focusModeBtn').classList.toggle('active-state', isFocus);
     if ($('#focusModeBanner')) $('#focusModeBanner').classList.toggle('visible', isFocus);
 
     $$('.energy-btn').forEach((btn) => {
-      btn.classList.toggle('active-state', btn.dataset.energy === state.energy);
+      btn.classList.toggle('active-state', btn.dataset.energy === App.state.energy);
     });
 
     // If current tab is hidden in husband mode, jump to overview
-    if (isHusband && $('#tab-career').classList.contains('active')) {
+    if (isHusband && $('#tab-career') && $('#tab-career').classList.contains('active')) {
       switchTab('overview');
     }
 
     // Update dessert allowance mode text
-    $('#dessertModeLabel').textContent = isHusband
-      ? '🍰 الويكند: حلى مفتوح وممتع بدون أي تأنيب!'
-      : '🌿 أيام الأسبوع: بديل حلى صحي ولذيذ';
+    if ($('#dessertModeLabel')) {
+      $('#dessertModeLabel').textContent = isHusband
+        ? '🍰 الويكند: حلى مفتوح وممتع بدون أي تأنيب!'
+        : '🌿 أيام الأسبوع: بديل حلى صحي ولذيذ';
+    }
   };
+  App.applyModes = applyModes;
 
-  const addToGroceries = (text, owner = 'mine') => {
-    const clean = String(text || '').trim();
-    if (!clean) return;
-    state.kitchen.groceries = state.kitchen.groceries || [];
-    state.kitchen.groceries.unshift({ id: Date.now() + Math.random(), text: clean, owner, done: false });
-    saveState();
-    renderKitchen();
-    showToast(`🛒 تمت إضافة "${clean}" إلى قائمة المقاضي الذكية!`);
-  };
+  const PRIMARY_MOBILE_TABS = new Set(['overview', 'planner', 'kitchen', 'health']);
 
   const switchTab = (tabName) => {
     $$('.nav-tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === tabName));
     $$('.section-view').forEach((s) => s.classList.toggle('active', s.id === `tab-${tabName}`));
+
+    // Sync Mobile Bottom Nav active state
+    $$('#mobileBottomNav [data-mobile-tab]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.mobileTab === tabName);
+    });
+    const moreBtn = $('#mobileMoreBtn');
+    if (moreBtn) {
+      moreBtn.classList.toggle('active', !PRIMARY_MOBILE_TABS.has(tabName));
+    }
+    const moreSheet = $('#mobileMoreSheet');
+    if (moreSheet) moreSheet.classList.remove('open');
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+  App.switchTab = switchTab;
+
+  // =========================================================================
+  // Shared Grocery Helpers
+  // =========================================================================
+  const addToGroceries = (text, owner = 'mine') => {
+    const clean = String(text || '').trim();
+    if (!clean) return;
+    App.state.kitchen.groceries = App.state.kitchen.groceries || [];
+    App.state.kitchen.groceries.unshift({ id: Date.now() + Math.random(), text: clean, owner, done: false });
+    saveState();
+    if (App.renderKitchen) App.renderKitchen();
+    showToast(`🛒 تمت إضافة "${clean}" إلى قائمة المقاضي الذكية!`);
+  };
+  App.addToGroceries = addToGroceries;
+
+  const addGroceryUnique = (itemText, silent = false) => {
+    const clean = String(itemText || '').trim();
+    if (!clean) return false;
+    App.state.kitchen.groceries = App.state.kitchen.groceries || [];
+    const exists = App.state.kitchen.groceries.some(
+      (g) => !g.done && String(g.text || '').trim().toLowerCase() === clean.toLowerCase()
+    );
+    if (exists) return false;
+    App.state.kitchen.groceries.unshift({ id: Date.now() + Math.random(), text: clean, owner: 'mine', done: false });
+    if (!silent) showToast(`🛒 تمت إضافة "${clean}" إلى قائمة المقاضي!`);
+    return true;
+  };
+  App.addGroceryUnique = addGroceryUnique;
+
+  // =========================================================================
+  // Weekly Backup Reminder Dot (on Settings Button) & JSON Export
+  // =========================================================================
+  const renderBackupReminder = () => {
+    const dot = $('#backupAlertDot');
+    const settingsBtn = $('#openSyncModalBtn');
+    if (!dot) return;
+    const last = App.state.lastBackupDate;
+    let shouldShow = false;
+    let reason = 'لم تقومي بتصدير نسخة احتياطية بعد — يُنصح بحفظ نسخة JSON';
+    if (!last) {
+      shouldShow = true;
+    } else {
+      const diffMs = Date.now() - new Date(last).getTime();
+      const diffDays = Math.floor(diffMs / (1000 * 3600 * 24));
+      if (Number.isNaN(diffDays) || diffDays >= 7) {
+        shouldShow = true;
+        reason = `مرّ ${Math.max(7, diffDays)} يوماً على آخر نسخة احتياطية — يُنصح بحفظ نسخة JSON`;
+      }
+    }
+    dot.classList.toggle('hidden', !shouldShow);
+    dot.setAttribute('title', reason);
+    if (settingsBtn) {
+      settingsBtn.setAttribute(
+        'title',
+        shouldShow
+          ? `الإعدادات والمزامنة السحابية • ${reason}`
+          : 'الإعدادات والمزامنة السحابية وتصفير البيانات'
+      );
+    }
+  };
+  App.renderBackupReminder = renderBackupReminder;
+
+  const triggerExportJson = () => {
+    App.state.lastBackupDate = new Date().toISOString();
+    saveState();
+    const jsonStr = window.AuraSync ? window.AuraSync.exportBackupJSON(App.state) : JSON.stringify(App.state, null, 2);
+    const blob = new Blob([jsonStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `AuraFlow-Backup-${todayISO()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    renderBackupReminder();
+    showToast('⬇️ تم تصدير النسخة الاحتياطية JSON وتحديث تاريخ آخر حفظ! 💾✨');
+  };
+  App.triggerExportJson = triggerExportJson;
+
+  // =========================================================================
+  // Dynamic Overview Customization (Show / Hide Widgets)
+  // =========================================================================
+  const OVERVIEW_WIDGET_META = [
+    { key: 'spiritualStrip', label: '🕌 شريط الصلاة القادمة والمناسبة الدينية' },
+    { key: 'quickAction', label: '⚡ شريط الإجراءات السريعة' },
+    { key: 'healthSummary', label: '⌚ ملخص صحتي التلقائي والرسم الأسبوعي' },
+    { key: 'goals', label: '🎯 تقدّم الأسبوع ومكافأة الويكند' },
+    { key: 'water', label: '💧 أمواج الماء' },
+    { key: 'cat', label: '🐱 بطاقة قطتي (تجهيز / عناية)' },
+    { key: 'finance', label: '💰 المحفظة المزدوجة (SAR)' },
+    { key: 'cards', label: '🃏 بطاقة اليوم وخزنة الامتنان' },
+    { key: 'upcoming', label: '📅 المواعيد القادمة وSTEP' },
+    { key: 'aiBar', label: '✨🤖 شريط Google AI Mode' },
+    { key: 'ideas', label: '💡 أفكاري السريعة المحفوظة' },
+    { key: 'wardrobe', label: '🛍️💄 مواعيد الملابس والمكياج' }
+  ];
+
+  const applyOverviewWidgets = () => {
+    const widgets = App.state.overviewWidgets || defaultState().overviewWidgets;
+    $$('#tab-overview [data-overview-widget]').forEach((el) => {
+      const key = el.dataset.overviewWidget;
+      const visible = widgets[key] !== false;
+      el.classList.toggle('overview-widget-hidden', !visible);
+    });
+  };
+  App.applyOverviewWidgets = applyOverviewWidgets;
+
+  const renderOverviewCustomizeModal = () => {
+    const list = $('#overviewCustomizeList');
+    if (!list) return;
+    if (!App.state.overviewWidgets || typeof App.state.overviewWidgets !== 'object') {
+      App.state.overviewWidgets = { ...defaultState().overviewWidgets };
+    }
+    list.innerHTML = OVERVIEW_WIDGET_META.map((w) => {
+      const isOn = App.state.overviewWidgets[w.key] !== false;
+      return `
+        <div class="check-item ${isOn ? 'checked' : ''}" data-toggle-ov-widget="${w.key}" style="cursor:pointer;">
+          <div class="check-left">
+            <span class="custom-check">${isOn ? '✓' : ''}</span>
+            <span class="check-text" style="text-decoration:none;">${w.label}</span>
+          </div>
+          <span class="badge ${isOn ? 'badge-mint' : ''}">${isOn ? 'ظاهر' : 'مخفي'}</span>
+        </div>`;
+    }).join('');
+  };
+
+  // =========================================================================
+  // Global Quick Search (Ctrl+K / Top Bar Search Button)
+  // =========================================================================
+  const buildSearchIndex = () => {
+    const s = App.state;
+    const results = [];
+
+    // 1. Quick Ideas
+    (s.ideas || []).forEach((idea) => {
+      results.push({
+        type: 'فكرة سريعة 💡',
+        title: idea.text,
+        sub: `التصنيف: ${idea.category || 'عام'}`,
+        tab: 'overview',
+        searchText: `${idea.text} ${idea.category || ''}`.toLowerCase()
+      });
+    });
+
+    // 2. Core Goals (including Candle Store)
+    (s.coreGoals || []).forEach((g) => {
+      results.push({
+        type: 'هدف يومي 🎯',
+        title: g.title,
+        sub: g.normalDesc || '',
+        tab: 'planner',
+        searchText: `${g.title} ${g.normalDesc || ''} ${g.lazyDesc || ''}`.toLowerCase()
+      });
+    });
+
+    // 3. Smart Tasks & Daily Moved Tasks
+    (s.smartTasks || []).forEach((t) => {
+      results.push({
+        type: 'مهمة متكررة 🔄',
+        title: t.title,
+        sub: `القسم: ${t.section || 'عام'}`,
+        tab: t.section === 'cleaning' ? 'home' : t.section === 'care' ? 'health' : t.section === 'study' ? 'career' : 'planner',
+        searchText: `${t.title} ${t.section || ''}`.toLowerCase()
+      });
+    });
+    (s.dailyMovedTasks || []).forEach((t) => {
+      results.push({
+        type: 'مهمة اليوم ⚡',
+        title: t.title,
+        sub: t.category || 'المخطط اليومي',
+        tab: 'planner',
+        searchText: `${t.title} ${t.category || ''}`.toLowerCase()
+      });
+    });
+
+    // 4. Cat & Home Tasks
+    (s.catPrepChecklist || []).forEach((c) => {
+      results.push({
+        type: 'تجهيز القطة 🐱',
+        title: c.text,
+        sub: 'البيت والطبيعة',
+        tab: 'home',
+        searchText: `${c.text} قطة تجهيز`.toLowerCase()
+      });
+    });
+
+    // 5. Recipes (Favorite Dishes, Sourdough Recipes, Coffee & Tea Recipes)
+    ((s.kitchen && s.kitchen.favDishes) || []).forEach((dish) => {
+      results.push({
+        type: 'طبق مفضل 🍽️',
+        title: dish,
+        sub: 'المطبخ والماء',
+        tab: 'kitchen',
+        searchText: `${dish} مطبخ وصفة`.toLowerCase()
+      });
+    });
+    ((s.kitchen && s.kitchen.sourdough && s.kitchen.sourdough.recipes) || []).forEach((r) => {
+      results.push({
+        type: 'وصفة ساوردو / بروتين 🍞',
+        title: r.name,
+        sub: r.ingredients || r.notes || 'المطبخ',
+        tab: 'kitchen',
+        searchText: `${r.name} ${r.ingredients || ''} ${r.notes || ''}`.toLowerCase()
+      });
+    });
+    ((s.coffeeTea && s.coffeeTea.recipes) || []).forEach((r) => {
+      results.push({
+        type: 'وصفة قهوة / شاي ☕',
+        title: r.name,
+        sub: `${r.type || ''} ${r.notes || ''}`.trim(),
+        tab: 'coffee',
+        searchText: `${r.name} ${r.type || ''} ${r.notes || ''}`.toLowerCase()
+      });
+    });
+
+    // 6. Saved Places & Inspirations
+    (s.spots || []).forEach((sp) => {
+      results.push({
+        type: 'مكان محفوظ 📍',
+        title: sp.name,
+        sub: `${sp.type || ''} ${sp.favOrder ? '• ' + sp.favOrder : ''}`.trim(),
+        tab: 'vault',
+        searchText: `${sp.name} ${sp.type || ''} ${sp.favOrder || ''} ${sp.notes || ''}`.toLowerCase()
+      });
+    });
+    (s.inspirations || []).forEach((insp) => {
+      results.push({
+        type: 'إلهام محفوظ ✨',
+        title: insp.title,
+        sub: insp.category || 'خزنة الإلهام',
+        tab: 'vault',
+        searchText: `${insp.title} ${insp.category || ''}`.toLowerCase()
+      });
+    });
+
+    // 7. Appointments
+    ((s.fitness && s.fitness.appointments) || []).forEach((a) => {
+      results.push({
+        type: 'موعد 📅',
+        title: a.title,
+        sub: a.date || '',
+        tab: 'fitness',
+        searchText: `${a.title} ${a.date || ''}`.toLowerCase()
+      });
+    });
+
+    return results;
+  };
+
+  const renderQuickSearchResults = (query = '') => {
+    const box = $('#quickSearchResults');
+    if (!box) return;
+    const q = String(query || '').trim().toLowerCase();
+    const index = buildSearchIndex();
+    const matches = q ? index.filter((item) => item.searchText.includes(q)).slice(0, 20) : index.slice(0, 10);
+
+    if (!matches.length) {
+      box.innerHTML = `<div class="glass-card-inner text-muted" style="text-align:center; padding:18px;">لا توجد نتائج مطابقة لـ "${escapeHtml(query)}" 🔍</div>`;
+      return;
+    }
+
+    box.innerHTML = matches
+      .map(
+        (m) => `
+      <button type="button" class="quick-search-item" data-qs-tab="${m.tab}">
+        <div class="quick-search-item-main">
+          <strong>${escapeHtml(m.title)}</strong>
+          ${m.sub ? `<span class="text-muted" style="font-size:0.8rem;">${escapeHtml(m.sub)}</span>` : ''}
+        </div>
+        <span class="badge badge-gold">${m.type}</span>
+      </button>`
+      )
+      .join('');
+  };
+
+  const openQuickSearch = () => {
+    openModal('quickSearchModal');
+    const inp = $('#quickSearchInput');
+    if (inp) {
+      inp.value = '';
+      renderQuickSearchResults('');
+      setTimeout(() => inp.focus(), 60);
+    }
+  };
+  App.openQuickSearch = openQuickSearch;
 
   // =========================================================================
   // Built-in Live Timers (Core Goals + Random 10-Min Step)
   // =========================================================================
   let activeGoalTimer = null;
-  let activeGoalId = null;
-  let activeGoalSeconds = 0;
-
-  const formatTimer = (sec) => {
-    const m = String(Math.floor(sec / 60)).padStart(2, '0');
-    const s = String(sec % 60).padStart(2, '0');
-    return `${m}:${s}`;
-  };
+  App.activeGoalTimer = null;
+  App.activeGoalId = null;
+  App.activeGoalSeconds = 0;
 
   const startGoalTimer = (goalId, minutes) => {
     if (activeGoalTimer) clearInterval(activeGoalTimer);
-    activeGoalId = goalId;
-    activeGoalSeconds = minutes * 60;
-    renderPlanner();
-    showToast(`⏱️ بدأ مؤقت ${minutes} دقيقة — خطوة رائعة!`);
+    App.activeGoalId = goalId;
+    App.activeGoalSeconds = minutes * 60;
 
     activeGoalTimer = setInterval(() => {
-      activeGoalSeconds--;
+      App.activeGoalSeconds--;
       const el = document.querySelector(`[data-timer-for="${goalId}"]`);
-      if (el) el.textContent = formatTimer(Math.max(0, activeGoalSeconds));
+      if (el) el.textContent = formatTimer(Math.max(0, App.activeGoalSeconds));
 
-      if (activeGoalSeconds <= 0) {
+      if (App.activeGoalSeconds <= 0) {
         clearInterval(activeGoalTimer);
         activeGoalTimer = null;
-        const g = state.coreGoals.find((x) => x.id === goalId);
+        App.activeGoalTimer = null;
+        const g = App.state.coreGoals.find((x) => x.id === goalId);
         if (g && !g.done) {
           g.done = true;
-          state.weeklyPoints = Math.min(100, state.weeklyPoints + 8);
+          App.state.weeklyPoints = Math.min(100, App.state.weeklyPoints + 8);
           saveState();
         }
         burstSparkles();
@@ -5952,8 +8986,505 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
         renderAll();
       }
     }, 1000);
+    App.activeGoalTimer = activeGoalTimer;
+    if (App.renderPlanner) App.renderPlanner();
+    showToast(`⏱️ بدأ مؤقت ${minutes} دقيقة — خطوة رائعة!`);
+  };
+  App.startGoalTimer = startGoalTimer;
+
+  const RANDOM_STEPS = [
+    'اشربي كوب ماء بارد + تمدد خفيف للكتفين (10 دقائق) 💧',
+    'تدوين 3 أفكار روائح أو أسماء منتجات لمتجر الشموع 🕯️',
+    'مراجعة 10 كلمات إنجليزية جديدة لاختبار STEP 📘',
+    'ترتيب زاوية واحدة فقط من الغرفة أو التسريحة ✨',
+    'تحديث ماء وأكل قطتي الصغيرة وتفقد مخزونها 🐱',
+    'الاستماع لنصف درس من دورة دروب أثناء الجلوس باسترخاء 🎓',
+    'تسجيل مصروف اليوم في التقويم المالي ومراجعة برطمان الادخار 💰',
+    'العناية بالبشرة + قراءة فصل مانهوا مريح 🌸'
+  ];
+
+  let randomTimerInterval = null;
+  let randomSeconds = 600;
+
+  const rollRandomStep = () => {
+    const pick = RANDOM_STEPS[Math.floor(Math.random() * RANDOM_STEPS.length)];
+    if ($('#randomStepText')) $('#randomStepText').textContent = pick;
+    if (randomTimerInterval) clearInterval(randomTimerInterval);
+    randomSeconds = 600;
+    if ($('#randomTimerDisplay')) $('#randomTimerDisplay').textContent = '10:00';
+  };
+  App.rollRandomStep = rollRandomStep;
+
+  // =========================================================================
+  // Google AI Mode Smart Integration (Copy + Open)
+  // =========================================================================
+  const triggerGoogleAI = async (promptText, label) => {
+    try {
+      await navigator.clipboard.writeText(promptText);
+      showToast(`✅ تم نسخ "${label}" وفتح Google AI Mode!`);
+    } catch {
+      showToast(`✨ جاري فتح Google AI Mode — ${label}`);
+    }
+    const url = `https://www.google.com/search?udm=50&q=${encodeURIComponent(promptText)}`;
+    window.open(url, '_blank', 'noopener');
+  };
+  App.triggerGoogleAI = triggerGoogleAI;
+
+  // =========================================================================
+  // Module Registration & Lifecycle
+  // =========================================================================
+  App.registerRenderer = (fn) => {
+    if (typeof fn === 'function') App.renderers.push(fn);
+  };
+  App.registerBinder = (fn) => {
+    if (typeof fn === 'function') App.binders.push(fn);
   };
 
+  const renderAll = () => {
+    applyTheme();
+    applyModes();
+    App.renderers.forEach((fn) => {
+      try {
+        fn();
+      } catch (err) {
+        console.warn('Renderer error:', err);
+      }
+    });
+    applyAtmosphere();
+    applyOverviewWidgets();
+    renderBackupReminder();
+  };
+  App.renderAll = renderAll;
+
+  // =========================================================================
+  // Core Event Bindings
+  // =========================================================================
+  const bindCoreEvents = () => {
+    // Dual Theme Switcher
+    if ($('#themeToggleBtn')) {
+      $('#themeToggleBtn').addEventListener('click', () => {
+        App.state.theme = App.state.theme === 'pastel' ? 'victorian' : 'pastel';
+        saveState();
+        applyTheme();
+        showToast(App.state.theme === 'victorian' ? '🌙 تم تفعيل الوضع الليلي الفيكتوري' : '☀️ تم تفعيل الوضع النهاري الباستيل');
+      });
+    }
+
+    // Atmosphere Switcher (auto -> frost -> spring -> warm)
+    if ($('#atmosphereToggleBtn')) {
+      $('#atmosphereToggleBtn').addEventListener('click', () => {
+        const order = ['auto', 'frost', 'spring', 'warm'];
+        const cur = App.state.atmosphere || 'auto';
+        const next = order[(order.indexOf(cur) + 1) % order.length];
+        App.state.atmosphere = next;
+        saveState();
+        applyAtmosphere();
+        if (next === 'auto') fetchAhsaWeather(false);
+        const meta = ATMOSPHERE_META[next];
+        showToast(`${meta.icon} تم تبديل الأجواء إلى: ${meta.label}`);
+      });
+    }
+
+    // Quick Search (Button + Ctrl+K / Cmd+K)
+    if ($('#openQuickSearchBtn')) {
+      $('#openQuickSearchBtn').addEventListener('click', openQuickSearch);
+    }
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openQuickSearch();
+      } else if (e.key === 'Escape') {
+        $$('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
+        if ($('#mobileMoreSheet')) $('#mobileMoreSheet').classList.remove('open');
+      }
+    });
+    if ($('#quickSearchInput')) {
+      $('#quickSearchInput').addEventListener('input', (e) => {
+        renderQuickSearchResults(e.target.value);
+      });
+    }
+    if ($('#quickSearchResults')) {
+      $('#quickSearchResults').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-qs-tab]');
+        if (!btn) return;
+        closeModal('quickSearchModal');
+        switchTab(btn.dataset.qsTab);
+      });
+    }
+
+    // Overview Customize Modal
+    if ($('#openOverviewCustomizeBtn')) {
+      $('#openOverviewCustomizeBtn').addEventListener('click', () => {
+        renderOverviewCustomizeModal();
+        openModal('overviewCustomizeModal');
+      });
+    }
+    if ($('#overviewCustomizeList')) {
+      $('#overviewCustomizeList').addEventListener('click', (e) => {
+        const row = e.target.closest('[data-toggle-ov-widget]');
+        if (!row) return;
+        const key = row.dataset.toggleOvWidget;
+        if (!App.state.overviewWidgets) App.state.overviewWidgets = { ...defaultState().overviewWidgets };
+        App.state.overviewWidgets[key] = App.state.overviewWidgets[key] === false;
+        saveState();
+        applyOverviewWidgets();
+        renderOverviewCustomizeModal();
+      });
+    }
+    if ($('#resetOverviewWidgetsBtn')) {
+      $('#resetOverviewWidgetsBtn').addEventListener('click', () => {
+        App.state.overviewWidgets = { ...defaultState().overviewWidgets };
+        saveState();
+        applyOverviewWidgets();
+        renderOverviewCustomizeModal();
+        showToast('✨ تم إظهار جميع بطاقات لوحتي');
+      });
+    }
+
+    // Mobile Bottom Navigation & More Sheet
+    $$('#mobileBottomNav [data-mobile-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.mobileTab));
+    });
+    if ($('#mobileMoreBtn')) {
+      $('#mobileMoreBtn').addEventListener('click', () => {
+        if ($('#mobileMoreSheet')) $('#mobileMoreSheet').classList.toggle('open');
+      });
+    }
+    if ($('#closeMobileMoreBtn')) {
+      $('#closeMobileMoreBtn').addEventListener('click', () => {
+        if ($('#mobileMoreSheet')) $('#mobileMoreSheet').classList.remove('open');
+      });
+    }
+    if ($('#mobileMoreSheet')) {
+      $('#mobileMoreSheet').addEventListener('click', (e) => {
+        if (e.target === $('#mobileMoreSheet')) {
+          $('#mobileMoreSheet').classList.remove('open');
+          return;
+        }
+        const item = e.target.closest('[data-more-tab]');
+        if (item) switchTab(item.dataset.moreTab);
+      });
+    }
+
+    // Weekly Mode Switcher
+    $$('[data-weekmode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        App.state.weekMode = btn.dataset.weekmode;
+        saveState();
+        renderAll();
+        showToast(App.state.weekMode === 'husband' ? '🤍 وضع تواجد زوجي / الويكند مفعّل' : '✨ وضع الإنجاز (الأحد - الخميس) مفعّل');
+      });
+    });
+
+    // Energy Buttons
+    $$('.energy-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        App.state.energy = btn.dataset.energy;
+        saveState();
+        applyModes();
+      });
+    });
+
+    // Mandatory Rest Day
+    const toggleRest = () => {
+      App.state.restDay = !App.state.restDay;
+      saveState();
+      applyModes();
+      if (App.state.restDay) showToast('🐼🌿 يوم راحة إجبارية — استرخي تماماً بدون أي تأنيب!');
+    };
+    if ($('#restDayBtn')) $('#restDayBtn').addEventListener('click', toggleRest);
+    if ($('#endRestDayBtn')) $('#endRestDayBtn').addEventListener('click', toggleRest);
+
+    // Focus Mode
+    const toggleFocusMode = () => {
+      App.state.focusMode = !App.state.focusMode;
+      saveState();
+      applyModes();
+      showToast(App.state.focusMode ? '🎯 تم تفعيل وضع التركيز — المهام المتبقية لليوم فقط!' : '✨ تم إغلاق وضع التركيز وعرض كل الأقسام.');
+    };
+    if ($('#focusModeBtn')) $('#focusModeBtn').addEventListener('click', toggleFocusMode);
+    if ($('#exitFocusModeBtn')) $('#exitFocusModeBtn').addEventListener('click', toggleFocusMode);
+
+    // Tabs Navigation & Quick Jumps
+    $$('.nav-tab').forEach((tab) => tab.addEventListener('click', () => switchTab(tab.dataset.tab)));
+    $$('[data-goto]').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.goto)));
+
+    // Fresh Start Without Resetting Streak
+    const handleFreshStart = (e) => {
+      App.state.coreGoals.forEach((g) => (g.done = false));
+      saveState();
+      burstSparkles(e.clientX, e.clientY);
+      renderAll();
+      showToast(`✨ بداية جديدة من هذه اللحظة! سلسلتك (${App.state.streak} أيام) محفوظة بالكامل.`);
+    };
+    if ($('#freshStartBtn')) $('#freshStartBtn').addEventListener('click', handleFreshStart);
+    if ($('#freshStartOverviewBtn')) $('#freshStartOverviewBtn').addEventListener('click', handleFreshStart);
+
+    // Random 10-Min Step Modal
+    if ($('#randomStepBtn')) {
+      $('#randomStepBtn').addEventListener('click', () => {
+        rollRandomStep();
+        openModal('randomStepModal');
+      });
+    }
+    if ($('#rerollStepBtn')) $('#rerollStepBtn').addEventListener('click', rollRandomStep);
+    if ($('#startRandomTimerBtn')) {
+      $('#startRandomTimerBtn').addEventListener('click', () => {
+        if (randomTimerInterval) clearInterval(randomTimerInterval);
+        showToast('⏱️ انطلقنا! 10 دقائق فقط وتنتهي الخطوة!');
+        randomTimerInterval = setInterval(() => {
+          randomSeconds--;
+          if ($('#randomTimerDisplay')) $('#randomTimerDisplay').textContent = formatTimer(Math.max(0, randomSeconds));
+          if (randomSeconds <= 0) {
+            clearInterval(randomTimerInterval);
+            burstSparkles();
+            showToast('🎉 رائعة! أنجزتِ خطوة الـ 10 دقائق!');
+          }
+        }, 1000);
+      });
+    }
+
+    // Quick Idea FAB & Modal
+    const openIdea = () => {
+      if ($('#ideaTextInput')) $('#ideaTextInput').value = '';
+      openModal('ideaModal');
+    };
+    App.openIdeaModal = openIdea;
+    if ($('#fabQuickIdea')) $('#fabQuickIdea').addEventListener('click', openIdea);
+    if ($('#openIdeaModalFromCard')) $('#openIdeaModalFromCard').addEventListener('click', openIdea);
+    if ($('#saveIdeaBtn')) {
+      $('#saveIdeaBtn').addEventListener('click', () => {
+        const text = $('#ideaTextInput').value.trim();
+        if (!text) return;
+        App.state.ideas.unshift({ id: Date.now(), category: $('#ideaCategorySelect').value, text });
+        saveState();
+        closeModal('ideaModal');
+        if (App.renderOverview) App.renderOverview();
+        burstSparkles();
+        showToast('💡 تم حفظ فكرتكِ بنجاح!');
+      });
+    }
+
+    // Close modals
+    $$('[data-close-modal]').forEach((btn) => btn.addEventListener('click', () => closeModal(btn.dataset.closeModal)));
+    $$('.modal-backdrop').forEach((bg) => {
+      bg.addEventListener('click', (e) => {
+        if (e.target === bg) bg.classList.remove('open');
+      });
+    });
+
+    // Google AI Mode / Gemini Smart Buttons
+    const buildMealsGeminiPrompt = () => {
+      const pe = App.state.kitchen.pickyEater || {};
+      const isHaramItem = (itemName) =>
+        window.AuraSpiritual && typeof window.AuraSpiritual.isFiqhHaramFood === 'function'
+          ? window.AuraSpiritual.isFiqhHaramFood(itemName).isHaram
+          : false;
+      const fiqhRule =
+        (window.AuraSpiritual && window.AuraSpiritual.JAFARI_FIQH_GEMINI_RULE) ||
+        'الالتزام التام بأحكام الفقه الجعفري في الطعام: يُسمح من البحريات بالأسماك ذات الفلس والروبيان فقط، ويُمنع الحبار والسلطعون والمحار والطحال والكلى والجيلاتين غير النباتي والفانيليا الكحولية';
+
+      const dislikedStr = (pe.disliked || []).join('، ') || 'لا يوجد';
+      const sensitiveStr = (pe.sensitive || []).join('، ') || 'لا يوجد';
+      const conditionalStr =
+        (pe.conditional || [])
+          .filter((c) => !isHaramItem(typeof c === 'string' ? c : c.name))
+          .map((c) => (typeof c === 'string' ? c : c.condition ? `${c.name} (${c.condition})` : c.name))
+          .join('، ') || 'لا يوجد';
+      const neutralStr = (pe.neutral || []).filter((x) => !isHaramItem(x)).join('، ') || 'لا يوجد';
+      const lovedStr = (pe.loved || []).filter((x) => !isHaramItem(x)).join('، ') || 'لا يوجد';
+      const unknownStr = (pe.unknown || []).join('، ');
+      const addictedStr = (pe.addicted || []).filter((x) => !isHaramItem(x)).join('، ') || 'لا يوجد';
+      const safeFavDishes = (App.state.kitchen.favDishes || []).filter((x) => !isHaramItem(x));
+      const unknownExclusionLine = unknownStr
+        ? `\nأكلات لم أجربها بعد (استبعدها من اقتراحات الوجبات الأساسية): ${unknownStr}`
+        : '';
+      return `اقترح لي 5 أطباق عالمية صحية ولذيذة بالصور والخطوات المختصرة بناءً على جدولي وبصمتي الغذائية:\n⚖️ شرط فقهي إلزامي: ${fiqhRule}.\nجدولي: ${App.state.kitchen.myMeals}\nجدول زوجي: ${App.state.kitchen.husbandMeals}\nأكلات تتعبني / أتحسس منها (ممنوعة صحياً — يجب استبعادها تماماً): ${sensitiveStr}\nأكلات ممنوعة / أكرهها (تجنبها تماماً): ${dislikedStr}${unknownExclusionLine}\nأكلات مقبولة بشروط (التزم بالطريقة المحددة): ${conditionalStr}\nأكلات عادية ومقبولة (خيارات إضافية متاحة لتنويع جدول الوجبات): ${neutralStr}\nأكلات أحبها (خيارات أساسية مفضلة لبناء جدول وجباتي): ${lovedStr}\nأكلات أدمن عليها: ${addictedStr}\nأطباقنا المفضلة: ${safeFavDishes.join('، ') || 'لا يوجد'}`;
+    };
+
+    if ($('#aiSuggestDishesBtn')) {
+      $('#aiSuggestDishesBtn').addEventListener('click', () => {
+        triggerGoogleAI(buildMealsGeminiPrompt(), 'اقتراح أطباق عالمية');
+      });
+    }
+
+    if ($('#sendPlanToGeminiBtn')) {
+      $('#sendPlanToGeminiBtn').addEventListener('click', () => {
+        triggerGoogleAI(buildMealsGeminiPrompt(), 'إرسال خطة الوجبات وبصمتي إلى Gemini');
+      });
+    }
+
+    if ($('#aiMergeGroceriesBtn')) {
+      $('#aiMergeGroceriesBtn').addEventListener('click', () => {
+        const mine = App.state.kitchen.groceries.filter((g) => !g.done && g.owner === 'mine').map((g) => g.text);
+        const his = App.state.kitchen.groceries.filter((g) => !g.done && g.owner === 'husband').map((g) => g.text);
+        const prompt = `ادمج لي قائمة مشترياتي ومشتريات زوجي ورتبها حسب أقسام السوبرماركت بدون تكرار:\nمشترياتي: ${mine.join('، ') || 'لا يوجد'}\nمشتريات زوجي: ${his.join('، ') || 'لا يوجد'}`;
+        triggerGoogleAI(prompt, 'دمج قائمة المشتريات');
+      });
+    }
+
+    if ($('#aiWeeklyReportBtn')) {
+      $('#aiWeeklyReportBtn').addEventListener('click', () => {
+        const latestStep = App.state.stepScores[App.state.stepScores.length - 1];
+        const latestIb = App.state.fitness.inbody[App.state.fitness.inbody.length - 1];
+        const prompt = `حلّل تقريري الأسبوعي في تطبيق AuraFlow واعطني نصائح لطيفة وعملية للأسبوع القادم:\n- التقدم الأسبوعي: ${App.state.weeklyPoints}% (السلسلة: ${App.state.streak} أيام)\n- الماء اليوم: ${App.state.kitchen.waterMl || 0} مل من هدف ${App.state.kitchen.waterGoalMl || 2500} مل\n- آخر درجة STEP: ${latestStep ? `استماع ${latestStep.listening}، قراءة ${latestStep.reading}، قواعد ${latestStep.grammar}` : 'غير مسجلة'}\n- الادخار الحالي: ${App.state.finance.savingsBalance} ر.س من هدف ${App.state.finance.savingsGoal} ر.س\n- آخر قياس InBody: ${latestIb ? `الوزن ${latestIb.weight}kg، العضلات ${latestIb.smm}، الدهون ${latestIb.pbf}%` : 'غير مسجل'}\n- ساعات النوم: ${App.state.fitness.sleepHours} ساعة، الخطوات: ${App.state.fitness.dailySteps}`;
+        triggerGoogleAI(prompt, 'تقرير الأسبوع الشامل');
+      });
+    }
+
+    // JSON Export / Import Backup
+    if ($('#exportJsonBtn')) $('#exportJsonBtn').addEventListener('click', triggerExportJson);
+    if ($('#modalExportJsonBtn')) $('#modalExportJsonBtn').addEventListener('click', triggerExportJson);
+
+    if ($('#importJsonInput')) {
+      $('#importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            App.state = window.AuraSync
+              ? window.AuraSync.importBackupJSON(reader.result, defaultState)
+              : Object.assign(defaultState(), JSON.parse(reader.result));
+            saveState();
+            renderAll();
+            showToast('⬆️ تم استيراد النسخة الاحتياطية بنجاح!');
+          } catch {
+            showToast('⚠️ ملف JSON غير صالح');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+    }
+
+    // Full Reset All Data Button in Settings
+    if ($('#resetAllDataBtn')) {
+      $('#resetAllDataBtn').addEventListener('click', () => {
+        if (
+          !confirm(
+            'هل أنتِ متأكدة من تصفير جميع البيانات؟ 🗑️\nسيتم مسح كل السجلات المحفوظة والبدء بصفحة نظيفة تماماً.\n(يمكنكِ تصدير نسخة احتياطية JSON أولاً للاحتفاظ بها)'
+          )
+        ) {
+          return;
+        }
+        App.state = window.AuraSync ? window.AuraSync.resetAllData(defaultState) : defaultState();
+        if (!window.AuraSync) saveState();
+        closeModal('syncModal');
+        renderAll();
+        showToast('🗑️ تم تصفير جميع البيانات بنجاح — التطبيق نظيف وجاهز لكِ الآن ✨');
+      });
+    }
+
+    // PWA Registration & Install Prompt
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if ($('#installPwaBtn')) $('#installPwaBtn').classList.remove('hidden');
+    });
+
+    if ($('#installPwaBtn')) {
+      $('#installPwaBtn').addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        $('#installPwaBtn').classList.add('hidden');
+      });
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  };
+
+  App.init = () => {
+    // Greeting Date
+    try {
+      const dateFmt = new Intl.DateTimeFormat('ar-SA', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
+      if ($('#todayGreeting')) {
+        $('#todayGreeting').textContent = `${dateFmt} — مساحتك اللطيفة للتوازن والإنجاز بهدوء ✨`;
+      }
+    } catch (err) {
+      console.warn('Greeting date error:', err);
+    }
+
+    try {
+      bindCoreEvents();
+    } catch (err) {
+      console.warn('Core binder error:', err);
+    }
+
+    App.binders.forEach((fn) => {
+      try {
+        fn();
+      } catch (err) {
+        console.warn('Binder error:', err);
+      }
+    });
+
+    try {
+      renderAll();
+    } catch (err) {
+      console.warn('Initial renderAll error:', err);
+    }
+
+    // External API fetches wrapped safely so UI never blocks or crashes offline
+    try {
+      if (App.fetchHealthFromSupabase) {
+        Promise.resolve(App.fetchHealthFromSupabase(false)).catch((err) => console.warn('Supabase sync failed:', err));
+      }
+    } catch (err) {
+      console.warn('Supabase init error:', err);
+    }
+
+    try {
+      if (App.fetchAhsaPrayerTimes) {
+        Promise.resolve(App.fetchAhsaPrayerTimes(false)).catch((err) => console.warn('Aladhan prayer fetch failed:', err));
+      }
+    } catch (err) {
+      console.warn('Prayer times init error:', err);
+    }
+
+    try {
+      Promise.resolve(fetchAhsaWeather(false)).catch((err) => console.warn('Open-Meteo weather fetch failed:', err));
+    } catch (err) {
+      console.warn('Weather init error:', err);
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => App.init());
+  } else {
+    setTimeout(() => App.init(), 0);
+  }
+
+  return App;
+})();
+```
+
+---
+
+## 4. js/planner-spiritual.js
+
+- **المسار:** `js/planner-spiritual.js`
+- **الوصف:** المخطط اليومي والأسبوعي، المسار وSTEP، مواقيت صلاة الأحساء، التقويم الهجري الجعفري (-1 يوم)، وبطاقة المناسبات
+- **عدد الأسطر:** 2132 سطر | **الحجم:** 94.89 KB
+
+```javascript
+/* ==========================================================================
+   AuraFlow — Planner, Overview, Art Studio, Career & Spiritual (js/planner-spiritual.js)
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  const App = window.AuraApp;
+  const { $, $$, escapeHtml, todayISO, daysUntil, formatTimer, saveState, showToast, burstSparkles, openModal, closeModal, defaultState, addGroceryUnique } = App;
+  const renderAll = () => App.renderAll();
   // =========================================================================
   // Date Night & Me-Time Deck
   // =========================================================================
@@ -5983,54 +9514,17 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
     burstSparkles();
   };
 
-  // =========================================================================
-  // Random 10-Min Step Picker
-  // =========================================================================
-  let randomTimerInterval = null;
-  let randomSeconds = 600;
 
-  const getCandidateSteps = () => {
-    const pool = [];
-    state.coreGoals.forEach((g) => {
-      if (!g.done && !(state.weekMode === 'husband' && g.workOnly)) {
-        pool.push(`${g.title}: ${g.normalDesc}`);
-      }
-    });
-    state.dailyCatHome.forEach((c) => {
-      if (!c.done) pool.push(`البيت وقطتي: ${c.text}`);
-    });
-    (state.dailyMovedTasks || []).forEach((t) => {
-      if (!t.done) pool.push(`من خزنة الإلهام: ${t.title}`);
-    });
-    if (pool.length === 0) {
-      pool.push('اشربي كوب ماء + رتّبي ركناً صغيراً حولك لمدة 10 دقائق ✨');
-      pool.push('اكتبي إنجازاً صغيراً في خزنة الامتنان وتنفّسي بعمق 🐼');
-    }
-    return pool;
-  };
-
-  const rollRandomStep = () => {
-    const pool = getCandidateSteps();
-    const pick = pool[Math.floor(Math.random() * pool.length)];
-    $('#randomStepText').textContent = pick;
-    if (randomTimerInterval) clearInterval(randomTimerInterval);
-    randomSeconds = 600;
-    $('#randomTimerDisplay').textContent = '10:00';
-  };
-
-  // =========================================================================
-  // RENDER FUNCTIONS
-  // =========================================================================
   const renderOverview = () => {
     // Weekly ring & progress
-    const pct = Math.min(100, Math.max(0, state.weeklyPoints));
+    const pct = Math.min(100, Math.max(0, App.state.weeklyPoints));
     const dashOffset = 245 - (245 * pct) / 100;
     $('#overviewWeekRing').style.strokeDashoffset = dashOffset;
     $('#overviewWeekPct').textContent = `${pct}%`;
     $('#overviewWeekBar').style.width = `${pct}%`;
-    $('#streakBadge').textContent = `🔥 سلسلة ${state.streak} أيام`;
+    $('#streakBadge').textContent = `🔥 سلسلة ${App.state.streak} أيام`;
 
-    const visibleGoals = state.coreGoals.filter((g) => !(state.weekMode === 'husband' && g.workOnly));
+    const visibleGoals = App.state.coreGoals.filter((g) => !(App.state.weekMode === 'husband' && g.workOnly));
     const doneCount = visibleGoals.filter((g) => g.done).length;
     $('#overviewTodayCount').textContent = `${doneCount} / ${visibleGoals.length} أهداف`;
 
@@ -6040,35 +9534,155 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
       : `🎁 متبقي <strong>${70 - pct}%</strong> فقط للوصول إلى 70% وفتح قسيمة مكافأة نهاية الأسبوع!`;
 
     // Water overview (Smart Hydration ml / L)
-    const wMl = Number(state.kitchen.waterMl) || 0;
-    const wGoal = Math.max(200, Number(state.kitchen.waterGoalMl) || 2500);
+    const wMl = Number(App.state.kitchen.waterMl) || 0;
+    const wGoal = Math.max(200, Number(App.state.kitchen.waterGoalMl) || 2500);
     const wPct = Math.min(100, Math.round((wMl / wGoal) * 100));
     const goalText = wGoal >= 1000 ? `${(wGoal / 1000).toFixed(2).replace(/\.00$/, '')} لتر` : `${wGoal} مل`;
     if ($('#overviewWaterGoalSub')) $('#overviewWaterGoalSub').textContent = `الهدف: ${goalText}`;
     $('#overviewWaterText').textContent = wMl >= 1000 ? `${(wMl / 1000).toFixed(2)} لتر` : `${wMl} مل`;
     $('#overviewWaterPct').textContent = `${wPct}%`;
     $('#overviewWaterLevel').style.height = `${wPct}%`;
-    const firstPreset = (state.kitchen.waterPresets && state.kitchen.waterPresets[0]) || { icon: '🥛', ml: 250 };
+    const firstPreset = (App.state.kitchen.waterPresets && App.state.kitchen.waterPresets[0]) || { icon: '🥛', ml: 250 };
     if ($('#quickAddWaterBtn')) $('#quickAddWaterBtn').textContent = `+ ${firstPreset.ml} مل ${firstPreset.icon}`;
 
-    // Cat daily summary
-    $('#overviewCatSummary').innerHTML = state.dailyCatHome
-      .map(
-        (item) => `
+    // Cat overview: Pre-Arrival Prep Mode vs Daily Care Mode
+    const catArrived = Boolean(App.state.catArrived);
+    if (!Array.isArray(App.state.catPrepChecklist)) {
+      App.state.catPrepChecklist = defaultState().catPrepChecklist;
+    }
+    if ($('#overviewCatCardTitle')) {
+      $('#overviewCatCardTitle').textContent = catArrived ? 'قطتي الصغيرة (6 شهور) 🐱' : 'بانتظار استلام قطتي 🐱';
+    }
+    if ($('#overviewCatCardSub')) {
+      $('#overviewCatCardSub').textContent = catArrived ? 'العناية اليومية والمنزل' : 'وضع التجهيز والاستعداد';
+    }
+    if ($('#overviewToggleCatModeBtn')) {
+      $('#overviewToggleCatModeBtn').textContent = catArrived
+        ? '🐱 قطتي وصلت (تبديل للتجهيز)'
+        : '⏳ بانتظار استلام قطتي (تفعيل الوصول)';
+    }
+    const ovCatCd = $('#overviewCatCountdownBadge');
+    if (ovCatCd) {
+      if (!catArrived && App.state.catExpectedDate) {
+        const remDays = daysUntil(App.state.catExpectedDate);
+        ovCatCd.classList.remove('hidden');
+        ovCatCd.textContent =
+          remDays > 0
+            ? `باقي ${remDays} يوم على وصول قطتي 🐱`
+            : remDays === 0
+              ? '🎉 اليوم يوم وصول قطتي!'
+              : '🐱 حان وقت استقبال قطتي!';
+      } else {
+        ovCatCd.classList.add('hidden');
+      }
+    }
+
+    if (catArrived) {
+      $('#overviewCatSummary').innerHTML = App.state.dailyCatHome
+        .map(
+          (item) => `
       <div class="check-item ${item.done ? 'checked' : ''}">
         <div class="check-left" data-toggle-cat="${item.id}">
           <span class="custom-check">${item.done ? '✓' : ''}</span>
           <span class="check-text" style="font-size:0.84rem;">${escapeHtml(item.text)}</span>
         </div>
       </div>`
-      )
-      .join('');
+        )
+        .join('');
+    } else {
+      $('#overviewCatSummary').innerHTML = App.state.catPrepChecklist
+        .slice(0, 5)
+        .map(
+          (item) => `
+      <div class="check-item ${item.done ? 'checked' : ''}">
+        <div class="check-left" data-toggle-catprep="${item.id}">
+          <span class="custom-check">${item.done ? '✓' : ''}</span>
+          <span class="check-text" style="font-size:0.84rem;">${escapeHtml(item.text)}</span>
+        </div>
+      </div>`
+        )
+        .join('');
+    }
+
+    // Automatic Health Summary Card (iPhone & Supabase)
+    const stepsVal = Number(App.state.fitness.dailySteps) || 0;
+    const sleepVal = Number(App.state.fitness.sleepHours) || 0;
+    if ($('#overviewHealthStepsVal')) {
+      $('#overviewHealthStepsVal').textContent = `${stepsVal.toLocaleString('ar-SA')} خطوة`;
+    }
+    if ($('#overviewHealthWaterVal')) {
+      $('#overviewHealthWaterVal').textContent = wMl >= 1000 ? `${(wMl / 1000).toFixed(2)} لتر` : `${wMl} مل`;
+    }
+    if ($('#overviewHealthSleepVal')) {
+      $('#overviewHealthSleepVal').textContent = `${sleepVal} ساعة`;
+    }
+
+    // Smart Evening Summary Card (auto-visible after 6:00 PM)
+    const eveningCard = $('#eveningSummaryCard');
+    const eveningStats = $('#eveningSummaryStats');
+    if (eveningCard && eveningStats) {
+      const hour = new Date().getHours();
+      const showEvening = hour >= 18;
+      eveningCard.classList.toggle('hidden', !showEvening);
+      if (showEvening) {
+        const tasbihToday = (App.state.spiritual && App.state.spiritual.tasbihCount) || 0;
+        eveningStats.innerHTML = `
+          <span class="badge badge-sky">👟 الخطوات: ${stepsVal.toLocaleString('ar-SA')}</span>
+          <span class="badge badge-mint">💧 الماء: ${wMl >= 1000 ? (wMl / 1000).toFixed(2) + ' لتر' : wMl + ' مل'}</span>
+          <span class="badge badge-gold">🎯 الأهداف: ${doneCount} / ${visibleGoals.length}</span>
+          <span class="badge badge-plum">📿 التسبيحات: ${tasbihToday}</span>
+        `;
+      }
+    }
+
+    // Dynamic Overview: move completed daily cards to bottom "منجزات اليوم" section
+    const activeGrid = $('#overviewActiveGrid');
+    const completedSection = $('#overviewCompletedSection');
+    const completedGrid = $('#overviewCompletedGrid');
+    if (activeGrid && completedSection && completedGrid) {
+      const goalsDone = visibleGoals.length > 0 && doneCount === visibleGoals.length;
+      const waterDone = wMl >= wGoal;
+      const catList = catArrived ? App.state.dailyCatHome : App.state.catPrepChecklist;
+      const catDone = Array.isArray(catList) && catList.length > 0 && catList.every((x) => x.done);
+
+      const dynamicMap = [
+        { el: $('#overviewGoalsCard'), badge: $('#overviewGoalsDoneBadge'), done: goalsDone },
+        { el: $('#overviewWaterCard'), badge: $('#overviewWaterDoneBadge'), done: waterDone },
+        { el: $('#overviewCatCard'), badge: $('#overviewCatDoneBadge'), done: catDone }
+      ];
+
+      const anchorCard = activeGrid.querySelector('.focus-secondary') || null;
+      let completedCount = 0;
+
+      dynamicMap.forEach(({ el, badge, done }) => {
+        if (!el) return;
+        if (badge) badge.classList.toggle('hidden', !done);
+        el.classList.toggle('overview-card-completed', done);
+        if (done) {
+          completedCount++;
+          if (el.parentElement !== completedGrid) {
+            completedGrid.appendChild(el);
+          }
+        } else if (el.parentElement !== activeGrid) {
+          if (anchorCard && anchorCard.parentElement === activeGrid) {
+            activeGrid.insertBefore(el, anchorCard);
+          } else {
+            activeGrid.appendChild(el);
+          }
+        }
+      });
+
+      completedSection.classList.toggle('hidden', completedCount === 0);
+      if ($('#overviewCompletedCountText')) {
+        $('#overviewCompletedCountText').textContent = `${completedCount} بطاقات مكتملة اليوم ✨`;
+      }
+    }
 
     // Dual wallet snapshot
-    $('#overviewSavingsVal').textContent = `${state.finance.savingsBalance.toLocaleString('ar-SA')} ر.س`;
-    $('#overviewTreatVal').textContent = `${state.finance.treatBalance.toLocaleString('ar-SA')} ر.س`;
-    $('#overviewHomeWalletVal').textContent = `${state.finance.homeWalletBalance.toLocaleString('ar-SA')} ر.س`;
-    const noSpendDays = Object.values(state.finance.spendingByDay).filter((v) => Number(v) === 0).length;
+    $('#overviewSavingsVal').textContent = `${App.state.finance.savingsBalance.toLocaleString('ar-SA')} ر.س`;
+    $('#overviewTreatVal').textContent = `${App.state.finance.treatBalance.toLocaleString('ar-SA')} ر.س`;
+    $('#overviewHomeWalletVal').textContent = `${App.state.finance.homeWalletBalance.toLocaleString('ar-SA')} ر.س`;
+    const noSpendDays = Object.values(App.state.finance.spendingByDay).filter((v) => Number(v) === 0).length;
     $('#overviewNoSpendVal').textContent = `${noSpendDays} يوم`;
 
     // Upcoming appointments
@@ -6087,8 +9701,8 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
       : '<p class="text-muted">لا توجد مواعيد قريبة حالياً.</p>';
 
     // Ideas preview
-    $('#ideasListPreview').innerHTML = state.ideas.length
-      ? state.ideas
+    $('#ideasListPreview').innerHTML = App.state.ideas.length
+      ? App.state.ideas
           .map(
             (idea) => `
         <span class="badge" style="padding:7px 12px; gap:8px;">
@@ -6102,9 +9716,9 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
     // Wardrobe & Makeup Shopping/Renewal summary
     const wardBadge = $('#overviewWardrobeSummary');
     const shopRenewBox = $('#overviewShopRenewBox');
-    if (state.wardrobe) {
-      const renewals = (state.wardrobe.shoppingRenewals || []).filter((r) => !r.purchased);
-      const pendingAudit = (state.wardrobe.closetAudit || []).filter((x) => !x.done).length;
+    if (App.state.wardrobe) {
+      const renewals = (App.state.wardrobe.shoppingRenewals || []).filter((r) => !r.purchased);
+      const pendingAudit = (App.state.wardrobe.closetAudit || []).filter((x) => !x.done).length;
       if (wardBadge) {
         wardBadge.textContent = `${renewals.length} موعد شراء • ${pendingAudit} للجرد`;
       }
@@ -6129,11 +9743,191 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
     }
   };
 
+  // =========================================================================
+  // Flexible Daily Routine, Supplements, 2-Min Anti-Procrastination & Medical Reminders
+  // =========================================================================
+  let routineTimerInterval = null;
+  let routineTimerTaskId = null;
+  let routineTimerSeconds = 0;
+
+  const ensureDailyRoutineState = () => {
+    const defDr = defaultState().dailyRoutine;
+    if (!App.state.dailyRoutine || typeof App.state.dailyRoutine !== 'object') {
+      App.state.dailyRoutine = defDr;
+    }
+    const dr = App.state.dailyRoutine;
+    if (dr.mode !== 'normal' && dr.mode !== 'fasting') dr.mode = 'normal';
+    if (typeof dr.ironDay !== 'boolean') dr.ironDay = false;
+    if (!Array.isArray(dr.phases) || !dr.phases.length) dr.phases = defDr.phases;
+    if (!Array.isArray(dr.medicalReminders) || !dr.medicalReminders.length) {
+      dr.medicalReminders = defDr.medicalReminders;
+    }
+
+    const todayStr = todayISO();
+    if (dr.lastDate && dr.lastDate !== todayStr) {
+      dr.phases.forEach((ph) => {
+        (ph.tasks || []).forEach((t) => { t.done = false; });
+      });
+      dr.lastDate = todayStr;
+      saveState();
+    } else if (!dr.lastDate) {
+      dr.lastDate = todayStr;
+    }
+    return dr;
+  };
+
+  const startRoutineTwoMinTimer = (phaseId, taskId) => {
+    if (routineTimerInterval && routineTimerTaskId === taskId) {
+      clearInterval(routineTimerInterval);
+      routineTimerInterval = null;
+      routineTimerTaskId = null;
+      routineTimerSeconds = 0;
+      renderDailyRoutine();
+      showToast('⏸️ تم إيقاف مؤقت الدقيقتين');
+      return;
+    }
+
+    if (routineTimerInterval) clearInterval(routineTimerInterval);
+    routineTimerTaskId = taskId;
+    routineTimerSeconds = 2 * 60;
+
+    routineTimerInterval = setInterval(() => {
+      routineTimerSeconds--;
+      const pill = document.querySelector(`[data-rtimer-for="${taskId}"]`);
+      if (pill) pill.textContent = formatTimer(Math.max(0, routineTimerSeconds));
+
+      if (routineTimerSeconds <= 0) {
+        clearInterval(routineTimerInterval);
+        routineTimerInterval = null;
+        routineTimerTaskId = null;
+
+        const dr = ensureDailyRoutineState();
+        const ph = dr.phases.find((p) => p.id === phaseId);
+        const task = ph && (ph.tasks || []).find((t) => t.id === taskId);
+        if (task && !task.done) {
+          task.done = true;
+          App.state.weeklyPoints = Math.min(100, (App.state.weeklyPoints || 0) + 3);
+          saveState();
+        }
+        burstSparkles();
+        showToast('🐼✨ رائع! أنهيتِ نسخة الدقيقتين وتم احتساب المهمة!');
+        renderAll();
+      }
+    }, 1000);
+
+    renderDailyRoutine();
+    showToast('🐼 بدأ مؤقت 2 دقيقة فقط — البداية الصغيرة تكسر التأجيل! ✨');
+  };
+
+  const renderDailyRoutine = () => {
+    const grid = $('#dailyRoutinePhasesGrid');
+    if (!grid) return;
+    const dr = ensureDailyRoutineState();
+    const isFasting = dr.mode === 'fasting';
+
+    if ($('#routineModeNormalBtn')) $('#routineModeNormalBtn').classList.toggle('active', !isFasting);
+    if ($('#routineModeFastingBtn')) $('#routineModeFastingBtn').classList.toggle('active', isFasting);
+    if ($('#routineFastingBanner')) $('#routineFastingBanner').classList.toggle('hidden', !isFasting);
+
+    const ironBtn = $('#routineIronDayToggle');
+    if (ironBtn) {
+      ironBtn.textContent = dr.ironDay ? '🩸 يوم حديد: نعم' : '🩸 يوم حديد: لا';
+      ironBtn.classList.toggle('active-state', dr.ironDay);
+      ironBtn.classList.toggle('btn-peach', dr.ironDay);
+    }
+
+    let total = 0;
+    let done = 0;
+
+    grid.innerHTML = dr.phases
+      .map((ph) => {
+        const tasks = Array.isArray(ph.tasks) ? ph.tasks : [];
+        const phDone = tasks.filter((t) => t.done).length;
+        total += tasks.length;
+        done += phDone;
+        const heading = isFasting && ph.fastingTitle ? ph.fastingTitle : ph.title;
+        return `
+          <div class="routine-phase-box">
+            <div class="flex-between">
+              <strong style="font-size:0.95rem;">${escapeHtml(heading)}</strong>
+              <span class="badge ${phDone === tasks.length && tasks.length > 0 ? 'badge-mint' : 'badge-sky'}">${phDone}/${tasks.length}</span>
+            </div>
+            <div class="check-list">
+              ${tasks
+                .map((t) => {
+                  const isRunning = routineTimerInterval && routineTimerTaskId === t.id;
+                  const ironHighlight = Boolean(t.isIronRule && dr.ironDay);
+                  return `
+                    <div class="routine-task-row ${t.done ? 'checked' : ''} ${ironHighlight ? 'iron-highlight' : ''}">
+                      <div class="routine-task-content" data-toggle-rtask="${ph.id}|${t.id}">
+                        <span class="custom-check" style="margin-top:2px;">${t.done ? '✓' : ''}</span>
+                        <div>
+                          <div class="routine-task-title">${escapeHtml(t.text)}</div>
+                          ${
+                            ironHighlight
+                              ? '<div class="mt-4"><span class="badge badge-peach">🩸 اليوم يوم حديد: حبة الحديد على الريق وتأجيل قهوة مايكرو والفطور ساعتين</span></div>'
+                              : ''
+                          }
+                          ${
+                            isFasting && t.fastingHint
+                              ? `<div class="routine-fasting-hint">🌙 ${escapeHtml(t.fastingHint)}</div>`
+                              : ''
+                          }
+                        </div>
+                      </div>
+                      <div class="routine-lazy-wrap">
+                        ${
+                          isRunning
+                            ? `<span class="timer-pill" data-rtimer-for="${t.id}">${formatTimer(Math.max(0, routineTimerSeconds))}</span>`
+                            : ''
+                        }
+                        <button type="button" class="btn btn-sm btn-mint btn-lazy-2m" data-lazy-rtask="${ph.id}|${t.id}" title="ابدئي نسخة دقيقتين فقط لتفادي التأجيل">
+                          ${isRunning ? '⏹️ إيقاف' : '🐼 نسخة 2 دقيقة'}
+                        </button>
+                      </div>
+                    </div>`;
+                })
+                .join('')}
+            </div>
+          </div>`;
+      })
+      .join('');
+
+    if ($('#routineProgressBadge')) {
+      $('#routineProgressBadge').textContent = `${done} / ${total} منجز`;
+    }
+
+    const medList = $('#medicalRemindersList');
+    if (medList) {
+      const meds = dr.medicalReminders || [];
+      const pendingMeds = meds.filter((m) => !m.done).length;
+      if ($('#medicalRemindersCountBadge')) {
+        $('#medicalRemindersCountBadge').textContent = pendingMeds > 0 ? `${pendingMeds} قيد المتابعة` : '✓ تم إنجاز الكل';
+      }
+      medList.innerHTML = meds
+        .map(
+          (m) => `
+          <div class="check-item medical-reminder-item ${m.done ? 'checked' : ''}">
+            <div class="check-left" data-toggle-med="${m.id}" style="align-items:flex-start;">
+              <span class="custom-check" style="margin-top:2px;">${m.done ? '✓' : ''}</span>
+              <div>
+                <div class="check-text" style="font-weight:700;">${escapeHtml(m.icon || '🩺')} ${escapeHtml(m.text)}</div>
+                ${m.note ? `<div class="text-muted" style="font-size:0.78rem; margin-top:2px;">${escapeHtml(m.note)}</div>` : ''}
+              </div>
+            </div>
+            <span class="badge ${m.done ? 'badge-mint' : 'badge-gold'}">${m.done ? 'تم ✓' : 'ثابت 📌'}</span>
+          </div>`
+        )
+        .join('');
+    }
+  };
+
   const renderPlanner = () => {
+    renderDailyRoutine();
     const grid = $('#coreGoalsGrid');
-    grid.innerHTML = state.coreGoals
+    grid.innerHTML = App.state.coreGoals
       .map((g) => {
-        const isRunning = activeGoalId === g.id && activeGoalTimer;
+        const isRunning = App.activeGoalId === g.id && App.activeGoalTimer;
         return `
       <div class="goal-card ${g.done ? 'done' : ''} ${g.workOnly ? 'work-only rest-deferrable' : ''}">
         <div class="goal-card-top">
@@ -6159,13 +9953,13 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
               🐼 نسخة الكسل (2 د)
             </button>
           </div>
-          ${isRunning ? `<span class="timer-pill" data-timer-for="${g.id}">${formatTimer(activeGoalSeconds)}</span>` : ''}
+          ${isRunning ? `<span class="timer-pill" data-timer-for="${g.id}">${formatTimer(App.activeGoalSeconds)}</span>` : ''}
         </div>
       </div>`;
       })
       .join('');
 
-    const pct = Math.min(100, state.weeklyPoints);
+    const pct = Math.min(100, App.state.weeklyPoints);
     $('#plannerWeekPct').textContent = `${pct}%`;
     $('#plannerWeekBar').style.width = `${pct}%`;
     $('#plannerVoucherStatus').textContent =
@@ -6176,7 +9970,7 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
     // Moved Inspiration Tasks for Today
     const movedList = $('#dailyMovedTasksList');
     if (movedList) {
-      const tasks = state.dailyMovedTasks || [];
+      const tasks = App.state.dailyMovedTasks || [];
       movedList.innerHTML = tasks.length
         ? tasks
             .map(
@@ -6200,7 +9994,7 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
     }
 
     // Win Jar
-    $('#winJarList').innerHTML = state.wins
+    $('#winJarList').innerHTML = App.state.wins
       .slice()
       .reverse()
       .map(
@@ -6281,14 +10075,14 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
   let artTimerSeconds = 5 * 60;
 
   const ensureArtStudio = () => {
-    if (!state.artStudio || typeof state.artStudio !== 'object') {
-      state.artStudio = { warmupsDone: 0, lastChallengeIdx: 0, activeFilter: 'all', projects: [] };
+    if (!App.state.artStudio || typeof App.state.artStudio !== 'object') {
+      App.state.artStudio = { warmupsDone: 0, lastChallengeIdx: 0, activeFilter: 'all', projects: [] };
     }
-    if (!Array.isArray(state.artStudio.projects)) state.artStudio.projects = [];
-    if (typeof state.artStudio.warmupsDone !== 'number') state.artStudio.warmupsDone = 0;
-    if (typeof state.artStudio.lastChallengeIdx !== 'number') state.artStudio.lastChallengeIdx = 0;
-    if (!state.artStudio.activeFilter) state.artStudio.activeFilter = 'all';
-    return state.artStudio;
+    if (!Array.isArray(App.state.artStudio.projects)) App.state.artStudio.projects = [];
+    if (typeof App.state.artStudio.warmupsDone !== 'number') App.state.artStudio.warmupsDone = 0;
+    if (typeof App.state.artStudio.lastChallengeIdx !== 'number') App.state.artStudio.lastChallengeIdx = 0;
+    if (!App.state.artStudio.activeFilter) App.state.artStudio.activeFilter = 'all';
+    return App.state.artStudio;
   };
 
   const updateArtTimerUI = () => {
@@ -6374,12 +10168,12 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
 
   const renderCareer = () => {
     // STEP avg & ring
-    const latest = state.stepScores[state.stepScores.length - 1];
+    const latest = App.state.stepScores[App.state.stepScores.length - 1];
     const avg = latest ? Math.round((latest.listening + latest.reading + latest.grammar) / 3) : 0;
     $('#stepAvgScore').textContent = `${avg}%`;
     $('#stepRing').style.strokeDashoffset = 251 - (251 * avg) / 100;
 
-    $('#stepHistoryList').innerHTML = state.stepScores
+    $('#stepHistoryList').innerHTML = App.state.stepScores
       .slice()
       .reverse()
       .map((s) => {
@@ -6393,8 +10187,8 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
       .join('');
 
     // Active courses
-    $('#activeCoursesList').innerHTML = state.courses.length
-      ? state.courses
+    $('#activeCoursesList').innerHTML = App.state.courses.length
+      ? App.state.courses
           .map((c) => {
             const p = Math.min(100, Math.round((c.done / c.total) * 100));
             return `
@@ -6417,9 +10211,9 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
       : '<p class="text-muted">أضيفي دورتك القادمة من دروب أو أي منصة!</p>';
 
     // Certificates Vault
-    $('#certCountBadge').textContent = `${state.certificates.length} شهادة`;
-    $('#certificatesVault').innerHTML = state.certificates.length
-      ? state.certificates
+    $('#certCountBadge').textContent = `${App.state.certificates.length} شهادة`;
+    $('#certificatesVault').innerHTML = App.state.certificates.length
+      ? App.state.certificates
           .map(
             (cert) => `
       <div class="glass-card-inner" style="min-width:210px; border-color:var(--gold);">
@@ -6431,8 +10225,1638 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
       : '<span class="text-muted">ستظهر شهاداتك المكتملة هنا تلقائياً عند الوصول إلى 100%.</span>';
   };
 
+
+  // =========================================================================
+  // Triple Date System & Daily Spiritual Card (Mafatih al-Jinan + Ja'fari)
+  // =========================================================================
+  let currentSpiritualBundle = null;
+  let currentSmartTaskFilter = 'today';
+
+  const SECTION_META = {
+    cleaning: { label: 'تنظيف', icon: '🏡', badgeClass: 'badge-mint' },
+    care: { label: 'عناية', icon: '🌸', badgeClass: 'badge-peach' },
+    study: { label: 'دراسة', icon: '📘', badgeClass: 'badge-sky' },
+    general: { label: 'مهام عامة', icon: '✨', badgeClass: 'badge-plum' }
+  };
+
+  const RECURRENCE_LABELS = {
+    once: 'مرة واحدة',
+    daily: 'يومي',
+    every2days: 'كل يومين',
+    weekly: 'أسبوعي',
+    monthly: 'شهري',
+    smart: 'تلقائي ذكي 🤖'
+  };
+
+  const ensureSpiritualState = () => {
+    if (!App.state.spiritual || typeof App.state.spiritual !== 'object') {
+      App.state.spiritual = { jafariOffset: -1, jafariDefaultMigrated: true, tasbihDate: '', tasbihCount: 0, readerFontRem: 1.18 };
+    }
+    if (!App.state.spiritual.jafariDefaultMigrated) {
+      if (App.state.spiritual.jafariOffset === 0 || App.state.spiritual.jafariOffset === undefined || App.state.spiritual.jafariOffset === null) {
+        App.state.spiritual.jafariOffset = -1;
+      }
+      App.state.spiritual.jafariDefaultMigrated = true;
+    }
+    const today = todayISO();
+    if (App.state.spiritual.tasbihDate !== today) {
+      App.state.spiritual.tasbihDate = today;
+      App.state.spiritual.tasbihCount = 0;
+    }
+    if (!Array.isArray(App.state.husbandDays)) App.state.husbandDays = [5, 6];
+    if (!Array.isArray(App.state.smartTasks)) App.state.smartTasks = [];
+  };
+
+  const openSpiritualReader = (title, source, fullText) => {
+    ensureSpiritualState();
+    const titleEl = $('#readerModalTitle');
+    const srcEl = $('#readerModalSource');
+    const contentEl = $('#readerModalContent');
+    if (!titleEl || !contentEl) return;
+    titleEl.textContent = title || 'قراءة الدعاء';
+    if (srcEl) srcEl.textContent = source || 'مفاتيح الجنان';
+    contentEl.textContent = fullText || '';
+    contentEl.style.fontSize = `${App.state.spiritual.readerFontRem || 1.18}rem`;
+    openModal('spiritualReaderModal');
+  };
+
+  const renderSpiritualAndDates = () => {
+    if (!window.AuraSpiritual) return;
+    ensureSpiritualState();
+
+    const now = new Date();
+    const rawOffset = parseInt(App.state.spiritual.jafariOffset, 10);
+    const offset = Number.isNaN(rawOffset) ? -1 : rawOffset;
+    const bundle = window.AuraSpiritual.getDailyBundle(now, offset);
+    currentSpiritualBundle = bundle;
+
+    // 1. Top Bar Triple Dates
+    const gregEl = $('#headerGregDate');
+    const uqEl = $('#headerUmmAlQuraDate');
+    const jafEl = $('#headerJafariDate');
+    const offEl = $('#jafariOffsetBadge');
+    if (gregEl) gregEl.textContent = bundle.gregorian.full;
+    if (uqEl) uqEl.textContent = `${bundle.ummAlQura.weekday}، ${bundle.ummAlQura.formatted}`;
+    if (jafEl) jafEl.textContent = bundle.jafari.formatted;
+    if (offEl) offEl.textContent = offset > 0 ? `+${offset}` : String(offset);
+
+    // 2. Occasion Visual State (joy | mourning | special | normal) + Birthday Priority
+    const occ = bundle.occasion || { type: 'normal' };
+    const profile = App.state.profile || {};
+    let isBirthdayToday = false;
+    let birthdayAge = null;
+    if (profile.birthDate && /^\d{4}-\d{2}-\d{2}$/.test(profile.birthDate)) {
+      const [by, bm, bd] = profile.birthDate.split('-').map(Number);
+      if (bm === now.getMonth() + 1 && bd === now.getDate()) {
+        isBirthdayToday = true;
+        birthdayAge = Math.max(0, now.getFullYear() - by);
+      }
+    }
+
+    // Mourning overrides birthday celebration & frost snow
+    let effectiveMood = occ.type || 'normal';
+    if (effectiveMood !== 'mourning' && isBirthdayToday) {
+      effectiveMood = 'joy';
+    }
+    document.documentElement.setAttribute('data-occasion-mood', effectiveMood);
+
+    // Golden Birthday Greeting Card in Overview (only when NOT mourning)
+    const bdayCard = $('#overviewBirthdayCard');
+    if (bdayCard) {
+      const showBday = isBirthdayToday && occ.type !== 'mourning';
+      bdayCard.classList.toggle('hidden', !showBday);
+      if (showBday && $('#overviewBirthdayMsg')) {
+        $('#overviewBirthdayMsg').textContent = birthdayAge
+          ? `كل عام وأنتِ بألف خير وصحة وسعادة 🎂✨ عامكِ الـ ${birthdayAge} مليء بالسلام والإنجاز والبركة بإذن الله 💛`
+          : 'كل عام وأنتِ بألف خير وصحة وسعادة 🎂✨ عام جديد مليء بالسلام والإنجاز والبركة بإذن الله 💛';
+      }
+    }
+
+    // Update Daily Religious Occasion Card directly under the Calendar
+    const headerOccCard = $('#headerOccasionCard');
+    if (headerOccCard) {
+      const hIconEl = $('#headerOccasionIcon');
+      const hTitleEl = $('#headerOccasionTitle');
+      const hToneEl = $('#headerOccasionToneBadge');
+      const hMsgEl = $('#headerOccasionMsg');
+
+      const deedsArr = Array.isArray(occ.deeds) ? occ.deeds : [];
+      const hasFastingDeed = Boolean(occ.isWhiteDay) || deedsArr.some((d) => String(d).includes('صيام'));
+
+      let toneKey = 'normal';
+      let toneLabel = '🕌 يوم عادي';
+      let iconText = '🕌';
+      let titleText = 'لا توجد مناسبة دينية خاصة اليوم';
+      let msgText = '';
+
+      if (occ.type === 'joy') {
+        toneKey = 'joy';
+        toneLabel = hasFastingDeed ? '🎊 فرح • 🌿 مستحب الصيام' : '🎊 فرح';
+        iconText = '🎊';
+        titleText = occ.title || 'مناسبة سعيدة';
+        msgText = occ.message || '';
+      } else if (occ.type === 'mourning') {
+        toneKey = 'mourning';
+        toneLabel = occ.isWhiteDay ? '🏴 عزاء • 🌿 مستحب الصيام' : '🏴 عزاء';
+        iconText = '🏴';
+        titleText = occ.title || 'ذكرى عزاء ومواساة';
+        msgText = occ.message || '';
+      } else if (hasFastingDeed) {
+        toneKey = 'fasting';
+        toneLabel = '🌿 مستحب الصيام';
+        iconText = '🌕';
+        titleText = occ.title || `الأيام البيض (${bundle.jafari.day} ${bundle.jafari.monthName})`;
+        msgText = occ.message || 'يُستحب صيام هذا اليوم والإكثار من الذكر والصدقة 🌿';
+      } else if (occ.type === 'special' && occ.title) {
+        toneKey = 'special';
+        toneLabel = '🌿 يوم مبارك';
+        iconText = '🌿';
+        titleText = occ.title;
+        msgText = occ.message || '';
+      }
+
+      headerOccCard.setAttribute('data-occasion-tone', toneKey);
+      if (hIconEl) hIconEl.textContent = iconText;
+      if (hTitleEl) hTitleEl.textContent = titleText;
+      if (hToneEl) hToneEl.textContent = toneLabel;
+      if (hMsgEl) hMsgEl.textContent = msgText;
+    }
+
+    if (App.applyAtmosphere) App.applyAtmosphere();
+
+    const cardEl = $('#spiritualDailyCard');
+    const emblemEl = $('#spiritualEmblem');
+    const subEl = $('#spiritualDateSub');
+    const badgeEl = $('#spiritualOccasionBadge');
+    const bannerEl = $('#spiritualOccasionBanner');
+    const bIconEl = $('#occasionBannerIcon');
+    const bTitleEl = $('#occasionBannerTitle');
+    const bMsgEl = $('#occasionBannerMsg');
+
+    if (cardEl) cardEl.setAttribute('data-occasion', occ.type || 'normal');
+    if (subEl) subEl.textContent = `${bundle.weekly.dayName} • ${bundle.jafari.formatted} (التقويم الجعفري الشرعي)`;
+
+    if (occ.type === 'joy') {
+      if (emblemEl) emblemEl.textContent = '🎊';
+      if (badgeEl) {
+        badgeEl.className = 'badge badge-gold spiritual-occasion-pill';
+        badgeEl.textContent = '🎊✨ يوم فرح ومناسبة سعيدة';
+        badgeEl.classList.remove('hidden');
+      }
+      if (bannerEl) {
+        bIconEl.textContent = '🎊✨';
+        bTitleEl.textContent = occ.title;
+        bMsgEl.textContent = occ.message;
+        bannerEl.classList.remove('hidden');
+      }
+    } else if (occ.type === 'mourning') {
+      if (emblemEl) emblemEl.textContent = '🏴';
+      if (badgeEl) {
+        badgeEl.className = 'badge spiritual-occasion-pill';
+        badgeEl.textContent = '🏴🕊️ يوم عزاء ومواساة (تأثيرات الاحتفال هادئة)';
+        badgeEl.classList.remove('hidden');
+      }
+      if (bannerEl) {
+        bIconEl.textContent = '🏴🕊️';
+        bTitleEl.textContent = occ.title;
+        bMsgEl.textContent = occ.message;
+        bannerEl.classList.remove('hidden');
+      }
+    } else if (occ.type === 'special') {
+      if (emblemEl) emblemEl.textContent = '🌿';
+      if (badgeEl) {
+        badgeEl.className = 'badge badge-mint spiritual-occasion-pill';
+        badgeEl.textContent = '🌿 يوم مميز ومستحبات';
+        badgeEl.classList.remove('hidden');
+      }
+      if (bannerEl) {
+        bIconEl.textContent = '🌿';
+        bTitleEl.textContent = occ.title;
+        bMsgEl.textContent = occ.message;
+        bannerEl.classList.remove('hidden');
+      }
+    } else {
+      if (emblemEl) emblemEl.textContent = '🕌';
+      if (badgeEl) badgeEl.classList.add('hidden');
+      if (bannerEl) bannerEl.classList.add('hidden');
+    }
+
+    // 3. Daily Dua
+    if ($('#dailyDuaTitle')) $('#dailyDuaTitle').textContent = bundle.weekly.dua.title;
+    if ($('#dailyDuaSource')) $('#dailyDuaSource').textContent = bundle.weekly.dua.source;
+    if ($('#dailyDuaExcerpt')) $('#dailyDuaExcerpt').textContent = bundle.weekly.dua.excerpt;
+
+    // 4. Daily Dhikr & Interactive Tasbih Counter
+    const target = bundle.weekly.dhikr.target || 100;
+    const count = App.state.spiritual.tasbihCount || 0;
+    const pct = Math.min(100, Math.round((count / target) * 100));
+    if ($('#dailyDhikrText')) $('#dailyDhikrText').textContent = bundle.weekly.dhikr.text;
+    if ($('#dailyDhikrVirtue')) $('#dailyDhikrVirtue').textContent = bundle.weekly.dhikr.virtue;
+    if ($('#tasbihCountBadge')) $('#tasbihCountBadge').textContent = `${count} / ${target}`;
+    if ($('#tasbihTapCount')) $('#tasbihTapCount').textContent = String(count);
+    if ($('#tasbihProgressBar')) $('#tasbihProgressBar').style.width = `${pct}%`;
+
+    // 5. Daily Ziyarah
+    if ($('#dailyZiyarahDay')) $('#dailyZiyarahDay').textContent = `يوم ${bundle.weekly.dayName}`;
+    if ($('#dailyZiyarahTitle')) $('#dailyZiyarahTitle').textContent = bundle.weekly.ziyarah.title;
+    if ($('#dailyZiyarahExcerpt')) $('#dailyZiyarahExcerpt').textContent = bundle.weekly.ziyarah.excerpt;
+
+    // 6. Extra Recommended Deeds
+    const extraEl = $('#extraDeedsList');
+    if (extraEl) {
+      extraEl.innerHTML = (bundle.extraDeeds || [])
+        .map(
+          (d) => `
+          <div class="extra-deed-item">
+            <div class="extra-deed-top">
+              <span>${d.icon} ${escapeHtml(d.title)}</span>
+              ${
+                d.textKey
+                  ? `<button type="button" class="btn-mini-adj" data-read-extra="${escapeHtml(d.textKey)}">قراءة 📖</button>`
+                  : ''
+              }
+            </div>
+            <div class="extra-deed-desc">${escapeHtml(d.desc)}</div>
+          </div>`
+        )
+        .join('');
+    }
+  };
+
+  // =========================================================================
+  // Smart Task Recurrence & Auto-Scheduler (Sun-Thu, away from Husband Days)
+  // =========================================================================
+  const pickSmartAutoDay = () => {
+    ensureSpiritualState();
+    const weekdays = (window.AuraSpiritual && window.AuraSpiritual.ARABIC_WEEKDAYS) || [
+      'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'
+    ];
+    const husbandSet = new Set((App.state.husbandDays || [5, 6]).map(Number));
+    let candidates = [0, 1, 2, 3, 4].filter((d) => !husbandSet.has(d));
+    if (!candidates.length) candidates = [0, 1, 2, 3, 4];
+
+    const loads = {};
+    candidates.forEach((d) => {
+      let score = 0;
+      // 1. Existing rooms cleaning tasks on day d
+      const roomDay = (App.state.roomsSchedule || []).find((r) => Number(r.dayIndex) === d);
+      if (roomDay && Array.isArray(roomDay.tasks)) {
+        score += roomDay.tasks.length;
+      }
+      // 2. Existing weekly / smart tasks scheduled on day d
+      (App.state.smartTasks || []).forEach((t) => {
+        if ((t.recurrence === 'weekly' || t.recurrence === 'smart') && Number(t.weekDay) === d) {
+          score += 1;
+        }
+      });
+      // 3. Upcoming appointments within next 7 days falling on weekday d
+      ((App.state.fitness && App.state.fitness.appointments) || []).forEach((a) => {
+        if (!a.date) return;
+        const diff = daysUntil(a.date);
+        if (diff >= 0 && diff <= 7) {
+          const dt = new Date(a.date + 'T00:00:00');
+          if (dt.getDay() === d) score += 1;
+        }
+      });
+      loads[d] = score;
+    });
+
+    let bestDay = candidates[0];
+    let bestLoad = loads[bestDay];
+    candidates.forEach((d) => {
+      if (loads[d] < bestLoad) {
+        bestDay = d;
+        bestLoad = loads[d];
+      }
+    });
+
+    const dayName = weekdays[bestDay] || 'الخميس';
+    const reason =
+      bestLoad === 0
+        ? `تم اختيار يوم ${dayName} لأنه فارغ تماماً (0 مهام مزدحمة) وبعيد عن أيام تواجد زوجك 🤍`
+        : `تم اختيار يوم ${dayName} لأنه الأقل ازدحاماً (${bestLoad} مهام فقط) بين الأحد والخميس وبعيد عن أيام تواجد زوجك 🤍`;
+
+    return { dayIndex: bestDay, dayName, load: bestLoad, reason };
+  };
+
+  const isSmartTaskDueToday = (task, now = new Date()) => {
+    const todayStr = todayISO();
+    const dow = now.getDay();
+    const dom = now.getDate();
+
+    switch (task.recurrence) {
+      case 'daily':
+        return true;
+      case 'every2days': {
+        if (!task.startDate) return true;
+        const start = new Date(task.startDate + 'T00:00:00');
+        const cur = new Date(todayStr + 'T00:00:00');
+        const diffDays = Math.round((cur - start) / 86400000);
+        return diffDays >= 0 && diffDays % 2 === 0;
+      }
+      case 'weekly':
+      case 'smart':
+        return dow === Number(task.weekDay);
+      case 'monthly':
+        return dom === Number(task.monthDay);
+      case 'once':
+      default: {
+        const doneAny = task.completedDates && Object.keys(task.completedDates).length > 0;
+        if (doneAny && !(task.completedDates && task.completedDates[todayStr])) return false;
+        return !task.startDate || task.startDate <= todayStr;
+      }
+    }
+  };
+
+  const describeSmartTaskSchedule = (task) => {
+    const weekdays = (window.AuraSpiritual && window.AuraSpiritual.ARABIC_WEEKDAYS) || [
+      'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'
+    ];
+    if (task.recurrence === 'weekly') return `كل ${weekdays[Number(task.weekDay)] || ''}`;
+    if (task.recurrence === 'smart') return `🤖 تلقائي ذكي: كل ${weekdays[Number(task.weekDay)] || ''}`;
+    if (task.recurrence === 'monthly') return `يوم ${task.monthDay || 1} من كل شهر`;
+    return RECURRENCE_LABELS[task.recurrence] || 'مرة واحدة';
+  };
+
+  const renderSmartTaskRow = (task, showSectionBadge = true) => {
+    const todayStr = todayISO();
+    const isDoneToday = Boolean(task.completedDates && task.completedDates[todayStr]);
+    const dueToday = isSmartTaskDueToday(task);
+    const sec = SECTION_META[task.section] || SECTION_META.general;
+    const schedLabel = describeSmartTaskSchedule(task);
+
+    return `
+      <div class="check-item ${isDoneToday ? 'done' : ''}">
+        <label>
+          <input type="checkbox" data-toggle-st="${escapeHtml(task.id)}" ${isDoneToday ? 'checked' : ''} />
+          <div>
+            <span>${escapeHtml(task.title)}</span>
+            <div class="smart-task-meta">
+              ${showSectionBadge ? `<span class="badge ${sec.badgeClass}">${sec.icon} ${sec.label}</span>` : ''}
+              <span class="badge badge-gold">🔄 ${escapeHtml(schedLabel)}</span>
+              ${dueToday ? `<span class="badge badge-mint">مستحقة اليوم</span>` : `<span class="badge">مجدولة لاحقاً</span>`}
+            </div>
+            ${task.autoReason ? `<div class="text-muted" style="font-size:0.75rem; margin-top:3px;">${escapeHtml(task.autoReason)}</div>` : ''}
+          </div>
+        </label>
+        <button type="button" class="btn btn-icon btn-sm" data-del-st="${escapeHtml(task.id)}" title="حذف المهمة">✕</button>
+      </div>
+    `;
+  };
+
+  const updateSmartAutoPreviewUI = () => {
+    const rec = $('#smartTaskRecurrenceSelect') ? $('#smartTaskRecurrenceSelect').value : 'once';
+    const wWrap = $('#smartTaskWeeklyWrap');
+    const mWrap = $('#smartTaskMonthlyWrap');
+    const aPrev = $('#smartTaskAutoPreview');
+    if (wWrap) wWrap.classList.toggle('hidden', rec !== 'weekly');
+    if (mWrap) mWrap.classList.toggle('hidden', rec !== 'monthly');
+    if (aPrev) {
+      if (rec === 'smart') {
+        const pick = pickSmartAutoDay();
+        if ($('#smartAutoDayBadge')) $('#smartAutoDayBadge').textContent = `يوم ${pick.dayName}`;
+        if ($('#smartAutoReasonText')) $('#smartAutoReasonText').textContent = pick.reason;
+        aPrev.classList.remove('hidden');
+      } else {
+        aPrev.classList.add('hidden');
+      }
+    }
+  };
+
+  const renderSmartTasks = () => {
+    ensureSpiritualState();
+    const weekdays = (window.AuraSpiritual && window.AuraSpiritual.ARABIC_WEEKDAYS) || [
+      'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'
+    ];
+
+    // 1. Render Husband Presence Days picker in Planner
+    const hPicker = $('#husbandDaysPicker');
+    if (hPicker) {
+      const hSet = new Set((App.state.husbandDays || [5, 6]).map(Number));
+      hPicker.innerHTML = weekdays
+        .map(
+          (name, idx) => `
+          <button type="button" class="day-chip-btn ${hSet.has(idx) ? 'active' : ''}" data-toggle-hday="${idx}">
+            ${hSet.has(idx) ? '🤍 ' : ''}${name}
+          </button>`
+        )
+        .join('');
+    }
+
+    // 2. Render Planner Hub list (with filter)
+    const plannerList = $('#plannerSmartTasksList');
+    if (plannerList) {
+      let tasks = [...(App.state.smartTasks || [])];
+      if (currentSmartTaskFilter === 'today') {
+        tasks = tasks.filter((t) => isSmartTaskDueToday(t));
+      } else if (currentSmartTaskFilter !== 'all') {
+        tasks = tasks.filter((t) => t.section === currentSmartTaskFilter);
+      }
+      plannerList.innerHTML = tasks.length
+        ? tasks.map((t) => renderSmartTaskRow(t, true)).join('')
+        : `<div class="glass-card-inner text-muted" style="text-align:center;">
+            ${currentSmartTaskFilter === 'today'
+              ? 'لا توجد مهام متكررة مستحقة اليوم ✨ اضغطي "+ مهمة جديدة بتكرار مرن 🔄" لإضافة مهامك!'
+              : 'لا توجد مهام في هذا القسم بعد — أضيفي أول مهمة متكررة أو ذكية الآن 🔄'}
+           </div>`;
+    }
+
+    // 3. Render Section-specific lists (cleaning, care, study)
+    ['cleaning', 'care', 'study'].forEach((secKey) => {
+      const el = $(`#sectionSmartTasks-${secKey}`);
+      if (!el) return;
+      const list = (App.state.smartTasks || []).filter((t) => t.section === secKey);
+      el.innerHTML = list.length
+        ? list.map((t) => renderSmartTaskRow(t, false)).join('')
+        : `<div class="glass-card-inner text-muted" style="text-align:center; font-size:0.85rem;">
+            لا توجد مهام متكررة في قسم ${SECTION_META[secKey].label} بعد — أضيفي مهمة بتكرار مرن أو تحديد ذكي 🤖
+           </div>`;
+    });
+  };
+
+  // =========================================================================
+  // Al-Ahsa Prayer Times (Ja'fari Method 0) & 5 Daily Prayers Tracker
+  // =========================================================================
+  const PRAYER_CACHE_KEY = 'auraflow_prayers_ahsa_v2';
+  const ALADHAN_AHSA_URL = 'https://api.aladhan.com/v1/timings?latitude=25.3833&longitude=49.5833&method=0';
+
+  const PRAYER_LIST = [
+    {
+      key: 'fajr',
+      apiKey: 'Fajr',
+      name: 'الفجر',
+      icon: '🌅',
+      obligatory: true,
+      taqib: 'تسبيح الزهراء (ع): 34 الله أكبر، 33 الحمد لله، 33 سبحان الله • ثم: «اللّهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَاهْدِنِي لِمَا اخْتُلِفَ فِيهِ مِنَ الْحَقِّ بِإِذْنِكَ إِنَّكَ تَهْدِي مَنْ تَشاءُ إِلى صِراطٍ مُسْتَقِيمٍ».'
+    },
+    {
+      key: 'sunrise',
+      apiKey: 'Sunrise',
+      name: 'الشروق',
+      icon: '🌄',
+      obligatory: false,
+      taqib: 'وقت الشروق والصباح المبارك — «اللّهُمَّ بِكَ أَصْبَحْنا وَبِكَ أَمْسَيْنا وَعَلَيْكَ نَتَوَكَّلُ».'
+    },
+    {
+      key: 'dhuhr',
+      apiKey: 'Dhuhr',
+      name: 'الظهر',
+      icon: '☀️',
+      obligatory: true,
+      taqib: 'تسبيح الزهراء (ع) • ثم: «لا إِلهَ إِلاَّ اللَّهُ الْعَظِيمُ الْحَلِيمُ، لا إِلهَ إِلاَّ اللَّهُ رَبُّ الْعَرْشِ الْكَرِيمُ، الْحَمْدُ لِلَّهِ رَبِّ الْعالَمِينَ، اللّهُمَّ إِنِّي أَسْأَلُكَ مُوجِباتِ رَحْمَتِكَ وَعَزائِمَ مَغْفِرَتِكَ».'
+    },
+    {
+      key: 'asr',
+      apiKey: 'Asr',
+      name: 'العصر',
+      icon: '🌤️',
+      obligatory: true,
+      taqib: 'تسبيح الزهراء (ع) • ثم: «أَسْتَغْفِرُ اللَّهَ الَّذِي لا إِلهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ الرَّحْمنُ الرَّحِيمُ ذُو الْجَلالِ وَالإِكْرامِ، وَأَسْأَلُهُ أَنْ يَتُوبَ عَلَيَّ تَوْبَةَ عَبْدٍ ذَلِيلٍ خاضِعٍ فَقِيرٍ».'
+    },
+    {
+      key: 'maghrib',
+      apiKey: 'Maghrib',
+      name: 'المغرب',
+      icon: '🌇',
+      obligatory: true,
+      taqib: 'تسبيح الزهراء (ع) • ثم: «إِنَّ اللَّهَ وَمَلائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيماً — اللّهُمَّ صَلِّ عَلى مُحَمَّدٍ النَّبِيِّ وَعَلى ذُرِّيَّتِهِ وَعَلى أَهْلِ بَيْتِهِ».'
+    },
+    {
+      key: 'isha',
+      apiKey: 'Isha',
+      name: 'العشاء',
+      icon: '🌙',
+      obligatory: true,
+      taqib: 'تسبيح الزهراء (ع) • ثم: «اللّهُمَّ إِنَّهُ لَيْسَ لِي عِلْمٌ بِمَوْضِعِ رِزْقِي وَإِنَّما أَطْلُبُهُ بِخَطَراتٍ تَخْطُرُ عَلى قَلْبِي... فَصَلِّ عَلى مُحَمَّدٍ وَآلِهِ وَاجْعَلْ رِزْقِي واسِعاً ومَطْلَبَهُ سَهْلاً».'
+    }
+  ];
+
+  let cachedAhsaTimings = null;
+  let prayerCountdownTimer = null;
+
+  const cleanTimeStr = (t) => String(t || '').replace(/\s*\(.*?\)\s*/g, '').trim();
+
+  const formatArabic12h = (hhmm) => {
+    const clean = cleanTimeStr(hhmm);
+    const [hStr, mStr] = clean.split(':');
+    const h = parseInt(hStr, 10);
+    const m = parseInt(mStr, 10);
+    if (Number.isNaN(h) || Number.isNaN(m)) return '--:--';
+    const period = h >= 12 ? 'م' : 'ص';
+    const h12 = h % 12 === 0 ? 12 : h % 12;
+    return `${h12}:${String(m).padStart(2, '0')} ${period}`;
+  };
+
+  const getNextPrayerInfo = (timings) => {
+    if (!timings) return null;
+    const now = new Date();
+    const candidates = PRAYER_LIST.filter((p) => p.obligatory !== false).map((p) => {
+      const clean = cleanTimeStr(timings[p.apiKey]);
+      const [h, m] = clean.split(':').map((x) => parseInt(x, 10));
+      if (Number.isNaN(h) || Number.isNaN(m)) return null;
+      const dt = new Date(now);
+      dt.setHours(h, m, 0, 0);
+      return { ...p, dt };
+    }).filter(Boolean);
+
+    let next = candidates.find((c) => c.dt > now);
+    if (!next && candidates.length) {
+      // Next is tomorrow's Fajr
+      const tomorrowFajr = new Date(candidates[0].dt.getTime() + 86400000);
+      next = { ...candidates[0], dt: tomorrowFajr };
+    }
+    if (!next) return null;
+
+    const diffSec = Math.max(0, Math.floor((next.dt - now) / 1000));
+    const hrs = Math.floor(diffSec / 3600);
+    const mins = Math.floor((diffSec % 3600) / 60);
+    const secs = diffSec % 60;
+    return {
+      key: next.key,
+      name: next.name,
+      countdown: `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`
+    };
+  };
+
+  const updatePrayerCountdownUI = () => {
+    const el = $('#nextPrayerCountdown');
+    const ovEl = $('#overviewNextPrayerText');
+    const info = getNextPrayerInfo(cachedAhsaTimings);
+    if (!info) {
+      if (el) el.textContent = '⏳ مواقيت الأحساء غير متوفرة حالياً';
+      if (ovEl) ovEl.textContent = '🕌 مواقيت الأحساء (بانتظار التحديث)';
+      return;
+    }
+    const text = `⏳ الصلاة القادمة: ${info.name} خلال ${info.countdown}`;
+    if (el) el.textContent = text;
+    if (ovEl) ovEl.textContent = `🕌 ${info.name} خلال ${info.countdown}`;
+  };
+
+  const renderPrayerTimes = () => {
+    const grid = $('#prayerTimesGrid');
+    if (!grid) return;
+    if (!App.state.spiritual) App.state.spiritual = defaultState().spiritual;
+    if (!App.state.spiritual.prayersDoneByDay || typeof App.state.spiritual.prayersDoneByDay !== 'object') {
+      App.state.spiritual.prayersDoneByDay = {};
+    }
+    const today = todayISO();
+    const doneMap = App.state.spiritual.prayersDoneByDay[today] || {};
+    const obligatoryPrayers = PRAYER_LIST.filter((p) => p.obligatory !== false);
+    const doneCount = obligatoryPrayers.filter((p) => Boolean(doneMap[p.key])).length;
+
+    if ($('#prayersDoneBadge')) {
+      $('#prayersDoneBadge').textContent = `${doneCount} / 5 فرائض`;
+    }
+
+    const nextInfo = getNextPrayerInfo(cachedAhsaTimings);
+
+    grid.innerHTML = PRAYER_LIST.map((p) => {
+      const rawTime = cachedAhsaTimings ? cleanTimeStr(cachedAhsaTimings[p.apiKey]) : '';
+      const timeDisplay = rawTime ? formatArabic12h(rawTime) : '--:--';
+      const isObligatory = p.obligatory !== false;
+      const isDone = isObligatory && Boolean(doneMap[p.key]);
+      const isNext = nextInfo && nextInfo.key === p.key;
+
+      return `
+      <div class="prayer-tile glass-card-inner ${isDone ? 'done' : ''} ${isNext ? 'is-next' : ''}">
+        <div class="flex-between mb-4">
+          <span class="prayer-name">${p.icon} ${p.name}</span>
+          ${isNext ? '<span class="badge badge-gold">القادمة</span>' : ''}
+        </div>
+        <div class="prayer-time-val">${timeDisplay}</div>
+        ${
+          isObligatory
+            ? `<button type="button" class="btn btn-sm ${isDone ? 'btn-mint' : 'btn-gold'}" style="width:100%;" data-toggle-prayer="${p.key}">
+          ${isDone ? '✓ تمّت الصلاة' : 'تسجيل الصلاة 🤲'}
+        </button>`
+            : `<span class="badge badge-sky" style="width:100%; justify-content:center;">☀️ وقت الشروق</span>`
+        }
+      </div>`;
+    }).join('');
+
+    updatePrayerCountdownUI();
+    if (prayerCountdownTimer) clearInterval(prayerCountdownTimer);
+    if (cachedAhsaTimings) {
+      prayerCountdownTimer = setInterval(updatePrayerCountdownUI, 1000);
+    }
+  };
+
+  const fetchAhsaPrayerTimes = async (force = false) => {
+    const today = todayISO();
+    let stored = null;
+    try {
+      stored = JSON.parse(localStorage.getItem(PRAYER_CACHE_KEY) || 'null');
+    } catch {
+      stored = null;
+    }
+
+    if (!force && stored && stored.date === today && stored.timings) {
+      cachedAhsaTimings = stored.timings;
+      renderPrayerTimes();
+      return;
+    }
+
+    try {
+      const res = await fetch(ALADHAN_AHSA_URL, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      const timings = json && json.data && json.data.timings;
+      if (timings) {
+        cachedAhsaTimings = {
+          Fajr: cleanTimeStr(timings.Fajr),
+          Sunrise: cleanTimeStr(timings.Sunrise),
+          Dhuhr: cleanTimeStr(timings.Dhuhr),
+          Asr: cleanTimeStr(timings.Asr),
+          Maghrib: cleanTimeStr(timings.Maghrib),
+          Isha: cleanTimeStr(timings.Isha)
+        };
+        try {
+          localStorage.setItem(PRAYER_CACHE_KEY, JSON.stringify({ date: today, timings: cachedAhsaTimings }));
+        } catch {}
+        renderPrayerTimes();
+        if (force) showToast('🕌 تم تحديث مواقيت الصلاة لمدينة الأحساء بنجاح ✨');
+        return;
+      }
+    } catch (err) {
+      console.warn('Aladhan prayer times fetch error:', err);
+    }
+
+    // Fallback to last cached timings if offline
+    if (stored && stored.timings) {
+      cachedAhsaTimings = stored.timings;
+      renderPrayerTimes();
+      if (force) showToast('ℹ️ تم عرض آخر مواقيت محفوظة لمدينة الأحساء (وضع عدم الاتصال).');
+    } else {
+      renderPrayerTimes();
+      if (force) showToast('⚠️ تعذّر جلب مواقيت الصلاة حالياً — تحققي من الاتصال بالإنترنت.');
+    }
+  };
+
+  const bindPlannerSpiritualEvents = () => {
+    // Date Night & Me-Time Deck
+    $$('[data-deck]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentDeckMode = btn.dataset.deck;
+        $$('[data-deck]').forEach((b) => b.classList.toggle('active', b === btn));
+      });
+    });
+    $('#drawDeckCardBtn').addEventListener('click', () => drawFromDeck(currentDeckMode));
+    $('#quickDrawSoloBtn').addEventListener('click', () => drawFromDeck('solo'));
+    $('#quickDrawCoupleBtn').addEventListener('click', () => drawFromDeck('couple'));
+
+    // Win Jar
+    $('#addWinBtn').addEventListener('click', (e) => {
+      const val = $('#winInput').value.trim();
+      if (!val) return;
+      App.state.wins.push({ id: Date.now(), text: val, date: todayISO() });
+      $('#winInput').value = '';
+      saveState();
+      burstSparkles(e.clientX, e.clientY);
+      renderPlanner();
+      showToast('✨ أُضيف إنجازكِ إلى خزنة الامتنان!');
+    });
+
+    const pickRandomWin = () => {
+      if (!App.state.wins.length) return showToast('أضيفي أول انتصار صغير في خزنتك ✨');
+      const w = App.state.wins[Math.floor(Math.random() * App.state.wins.length)];
+      $('#winJarHighlight').classList.remove('hidden');
+      $('#winJarHighlight').innerHTML = `🌟 <strong>تذكير بإنجازكِ الجميل:</strong> ${escapeHtml(w.text)}`;
+      $('#overviewCardDrawBox').textContent = `✨ انتصار من خزنتك: ${w.text}`;
+      burstSparkles();
+    };
+    $('#drawRandomWinBtn').addEventListener('click', pickRandomWin);
+    $('#quickRandomWinBtn').addEventListener('click', pickRandomWin);
+
+    // Career: STEP & Courses
+    $('#addStepScoreBtn').addEventListener('click', (e) => {
+      const l = Number($('#stepListening').value);
+      const r = Number($('#stepReading').value);
+      const g = Number($('#stepGrammar').value);
+      if (!l && !r && !g) return showToast('أدخلي درجات الاختبار التجريبي أولاً');
+      App.state.stepScores.push({ id: Date.now(), date: todayISO(), listening: l, reading: r, grammar: g });
+      $('#stepListening').value = '';
+      $('#stepReading').value = '';
+      $('#stepGrammar').value = '';
+      saveState();
+      burstSparkles(e.clientX, e.clientY);
+      renderCareer();
+      showToast('📘 تم تسجيل درجتك في مقياس STEP!');
+    });
+
+    $('#addCourseBtn').addEventListener('click', () => {
+      const name = $('#courseNameInput').value.trim();
+      const platform = $('#coursePlatformInput').value.trim() || 'دروب';
+      const total = Math.max(1, Number($('#courseTotalInput').value) || 10);
+      if (!name) return;
+      App.state.courses.push({ id: Date.now(), name, platform, done: 0, total });
+      $('#courseNameInput').value = '';
+      saveState();
+      renderCareer();
+    });
+
+    // Ja'fari Hijri Manual Sighting Adjustment (-1 / +1 day)
+    const adjustJafari = (delta) => {
+      ensureSpiritualState();
+      const rawCurrent = parseInt(App.state.spiritual.jafariOffset, 10);
+      const current = Number.isNaN(rawCurrent) ? -1 : rawCurrent;
+      const next = Math.max(-3, Math.min(3, current + delta));
+      App.state.spiritual.jafariOffset = next;
+      App.state.spiritual.jafariDefaultMigrated = true;
+      saveState();
+      renderSpiritualAndDates();
+      showToast(`🌙 تم ضبط التاريخ الهجري الشرعي (${next > 0 ? '+' : ''}${next} يوم)`);
+    };
+    if ($('#jafariMinusBtn')) $('#jafariMinusBtn').addEventListener('click', () => adjustJafari(-1));
+    if ($('#jafariPlusBtn')) $('#jafariPlusBtn').addEventListener('click', () => adjustJafari(1));
+
+    // Spiritual Full Text Reader (Daily Dua & Daily Ziyarah)
+    if ($('#openDailyDuaBtn')) {
+      $('#openDailyDuaBtn').addEventListener('click', () => {
+        if (!currentSpiritualBundle) return;
+        const d = currentSpiritualBundle.weekly.dua;
+        openSpiritualReader(`📖 ${d.title}`, d.source, d.fullText);
+      });
+    }
+    if ($('#openDailyZiyarahBtn')) {
+      $('#openDailyZiyarahBtn').addEventListener('click', () => {
+        if (!currentSpiritualBundle) return;
+        const z = currentSpiritualBundle.weekly.ziyarah;
+        openSpiritualReader(`🕌 ${z.title}`, `مفاتيح الجنان — ${z.imam}`, z.fullText);
+      });
+    }
+
+    // Calm Reader Font Size Controls
+    const adjustReaderFont = (delta) => {
+      ensureSpiritualState();
+      const next = Math.max(0.95, Math.min(1.75, +(Number(App.state.spiritual.readerFontRem || 1.18) + delta).toFixed(2)));
+      App.state.spiritual.readerFontRem = next;
+      saveState();
+      if ($('#readerModalContent')) $('#readerModalContent').style.fontSize = `${next}rem`;
+    };
+    if ($('#readerFontMinusBtn')) $('#readerFontMinusBtn').addEventListener('click', () => adjustReaderFont(-0.1));
+    if ($('#readerFontPlusBtn')) $('#readerFontPlusBtn').addEventListener('click', () => adjustReaderFont(0.1));
+
+    // Interactive Daily Tasbih Counter
+    const incrementTasbih = (step, ev) => {
+      ensureSpiritualState();
+      const target = (currentSpiritualBundle && currentSpiritualBundle.weekly.dhikr.target) || 100;
+      const prev = App.state.spiritual.tasbihCount || 0;
+      App.state.spiritual.tasbihCount = prev + step;
+      saveState();
+      renderSpiritualAndDates();
+      if (prev < target && App.state.spiritual.tasbihCount >= target) {
+        if (ev && ev.clientX) burstSparkles(ev.clientX, ev.clientY);
+        showToast('📿 ما شاء الله! أتممتِ 100 تسبيحة لهذا اليوم — تقبّل الله ذكركِ ✨');
+      }
+    };
+    if ($('#tasbihTapBtn')) $('#tasbihTapBtn').addEventListener('click', (e) => incrementTasbih(1, e));
+    if ($('#tasbihPlus10Btn')) $('#tasbihPlus10Btn').addEventListener('click', (e) => incrementTasbih(10, e));
+    if ($('#tasbihResetBtn')) {
+      $('#tasbihResetBtn').addEventListener('click', () => {
+        ensureSpiritualState();
+        App.state.spiritual.tasbihCount = 0;
+        saveState();
+        renderSpiritualAndDates();
+        showToast('↺ تم تصفير عداد التسبيح');
+      });
+    }
+
+    // Smart Task Recurrence Modal Controls
+    if ($('#smartTaskRecurrenceSelect')) {
+      $('#smartTaskRecurrenceSelect').addEventListener('change', updateSmartAutoPreviewUI);
+    }
+    if ($('#saveSmartTaskBtn')) {
+      $('#saveSmartTaskBtn').addEventListener('click', (e) => {
+        ensureSpiritualState();
+        const title = ($('#smartTaskTitleInput') && $('#smartTaskTitleInput').value.trim()) || '';
+        if (!title) {
+          showToast('✍️ اكتبي عنوان المهمة أولاً');
+          return;
+        }
+        const section = ($('#smartTaskSectionSelect') && $('#smartTaskSectionSelect').value) || 'general';
+        const recurrence = ($('#smartTaskRecurrenceSelect') && $('#smartTaskRecurrenceSelect').value) || 'once';
+        let weekDay = Number(($('#smartTaskWeekDaySelect') && $('#smartTaskWeekDaySelect').value) || 0);
+        let monthDay = Math.max(1, Math.min(31, parseInt(($('#smartTaskMonthDayInput') && $('#smartTaskMonthDayInput').value) || '1', 10) || 1));
+        let autoReason = '';
+
+        if (recurrence === 'smart') {
+          const pick = pickSmartAutoDay();
+          weekDay = pick.dayIndex;
+          autoReason = pick.reason;
+        }
+
+        const newTask = {
+          id: 'st-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          title,
+          section,
+          recurrence,
+          weekDay,
+          monthDay,
+          startDate: todayISO(),
+          autoReason,
+          completedDates: {}
+        };
+
+        App.state.smartTasks.unshift(newTask);
+        saveState();
+        closeModal('smartTaskModal');
+        renderSmartTasks();
+        burstSparkles(e.clientX, e.clientY);
+
+        if (recurrence === 'smart') {
+          showToast(`🤖 تمت الجدولة الذكية: "${title}" — ${describeSmartTaskSchedule(newTask)}`);
+        } else {
+          showToast(`🔄 تمت إضافة المهمة: "${title}" (${describeSmartTaskSchedule(newTask)})`);
+        }
+      });
+    }
+
+    // ---- Art & DIY Crafts Studio Events ----
+    if ($('#artStartTimerBtn')) {
+      $('#artStartTimerBtn').addEventListener('click', () => {
+        if (artTimerInterval) {
+          clearInterval(artTimerInterval);
+          artTimerInterval = null;
+          updateArtTimerUI();
+          showToast('⏸️ تم إيقاف مؤقت الإحماء مؤقتاً');
+          return;
+        }
+        if (artTimerSeconds <= 0) artTimerSeconds = 5 * 60;
+        artTimerInterval = setInterval(() => {
+          artTimerSeconds--;
+          updateArtTimerUI();
+          if (artTimerSeconds <= 0) {
+            clearInterval(artTimerInterval);
+            artTimerInterval = null;
+            artTimerSeconds = 5 * 60;
+            const studio = ensureArtStudio();
+            studio.warmupsDone = (studio.warmupsDone || 0) + 1;
+            App.state.weeklyPoints = Math.min(100, App.state.weeklyPoints + 5);
+            saveState();
+            renderPlanner();
+            renderOverview();
+            burstSparkles();
+            showToast('🎨 رائع! أتممتِ إحماء الـ 5 دقائق الإبداعي (+5 نقاط) ✨');
+          }
+        }, 1000);
+        updateArtTimerUI();
+        showToast('✏️ بدأ مؤقت إحماء الـ 5 دقائق — استمتعي بدون أي ضغط!');
+      });
+    }
+
+    if ($('#artResetTimerBtn')) {
+      $('#artResetTimerBtn').addEventListener('click', () => {
+        if (artTimerInterval) {
+          clearInterval(artTimerInterval);
+          artTimerInterval = null;
+        }
+        artTimerSeconds = 5 * 60;
+        updateArtTimerUI();
+      });
+    }
+
+    if ($('#artNextChallengeBtn')) {
+      $('#artNextChallengeBtn').addEventListener('click', () => {
+        const studio = ensureArtStudio();
+        studio.lastChallengeIdx = (studio.lastChallengeIdx + 1) % ART_WARMUP_CHALLENGES.length;
+        saveState();
+        renderArtStudio();
+      });
+    }
+
+    if ($('#artCompleteWarmupBtn')) {
+      $('#artCompleteWarmupBtn').addEventListener('click', (e) => {
+        if (artTimerInterval) {
+          clearInterval(artTimerInterval);
+          artTimerInterval = null;
+          artTimerSeconds = 5 * 60;
+        }
+        const studio = ensureArtStudio();
+        studio.warmupsDone = (studio.warmupsDone || 0) + 1;
+        studio.lastChallengeIdx = (studio.lastChallengeIdx + 1) % ART_WARMUP_CHALLENGES.length;
+        App.state.weeklyPoints = Math.min(100, App.state.weeklyPoints + 5);
+        saveState();
+        renderPlanner();
+        renderOverview();
+        burstSparkles(e.clientX, e.clientY);
+        showToast('✨ بطلة! تم تسجيل إحماء الـ 5 دقائق (+5 نقاط) — شغفكِ يعود خطوة بخطوة 🎨');
+      });
+    }
+
+    if ($('#artFilterBar')) {
+      $('#artFilterBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-art-filter]');
+        if (!btn) return;
+        const studio = ensureArtStudio();
+        studio.activeFilter = btn.dataset.artFilter;
+        saveState();
+        renderArtStudio();
+      });
+    }
+
+    if ($('#addArtProjectBtn')) {
+      $('#addArtProjectBtn').addEventListener('click', (e) => {
+        const title = ($('#artProjectTitleInput') && $('#artProjectTitleInput').value.trim()) || '';
+        if (!title) {
+          showToast('🎨 اكتبي اسم الرسمة أو العمل اليدوي أولاً');
+          return;
+        }
+        const type = ($('#artProjectTypeSelect') && $('#artProjectTypeSelect').value) || 'رسم ✏️';
+        const status = ($('#artProjectStatusSelect') && $('#artProjectStatusSelect').value) || 'in_progress';
+        const rawMats = ($('#artProjectMaterialsInput') && $('#artProjectMaterialsInput').value.trim()) || '';
+        const materials = rawMats
+          ? rawMats
+              .split(/[,،]+/)
+              .map((s) => s.trim())
+              .filter(Boolean)
+          : [];
+        const skillNote = ($('#artProjectSkillInput') && $('#artProjectSkillInput').value.trim()) || '';
+
+        const studio = ensureArtStudio();
+        studio.projects.unshift({
+          id: 'art-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          title,
+          type,
+          status,
+          materials,
+          skillNote,
+          skillLevel: 1,
+          createdAt: todayISO()
+        });
+        if ($('#artProjectTitleInput')) $('#artProjectTitleInput').value = '';
+        if ($('#artProjectMaterialsInput')) $('#artProjectMaterialsInput').value = '';
+        if ($('#artProjectSkillInput')) $('#artProjectSkillInput').value = '';
+        saveState();
+        renderArtStudio();
+        burstSparkles(e.clientX, e.clientY);
+        showToast(`🖼️ تمت إضافة "${title}" إلى معرض أعمالكِ الفنية!`);
+      });
+    }
+
+    if ($('#artProjectsList')) {
+      $('#artProjectsList').addEventListener('click', (e) => {
+        const studio = ensureArtStudio();
+        const cycleBtn = e.target.closest('[data-art-cycle-status]');
+        if (cycleBtn) {
+          const proj = studio.projects.find((p) => p.id === cycleBtn.dataset.artCycleStatus);
+          if (!proj) return;
+          const cur = ART_STATUS_META[proj.status] || ART_STATUS_META.in_progress;
+          proj.status = cur.next;
+          if (proj.status === 'done') {
+            App.state.weeklyPoints = Math.min(100, App.state.weeklyPoints + 5);
+            burstSparkles(e.clientX, e.clientY);
+            showToast(`🎉 مبروك! تم إكمال "${proj.title}" (+5 نقاط) 🖼️✨`);
+          }
+          saveState();
+          renderPlanner();
+          renderOverview();
+          return;
+        }
+
+        const skillBtn = e.target.closest('[data-art-skill-up]');
+        if (skillBtn) {
+          const proj = studio.projects.find((p) => p.id === skillBtn.dataset.artSkillUp);
+          if (!proj) return;
+          proj.skillLevel = ((proj.skillLevel || 1) % ART_SKILL_LEVELS.length) + 1;
+          saveState();
+          renderArtStudio();
+          burstSparkles(e.clientX, e.clientY);
+          showToast(`⭐ تطور رائع! مستوى "${proj.title}": ${ART_SKILL_LEVELS[proj.skillLevel - 1]}`);
+          return;
+        }
+
+        const addMatBtn = e.target.closest('[data-art-add-grocery]');
+        if (addMatBtn) {
+          addToGroceries(`🎨 خامة فنية: ${addMatBtn.dataset.artAddGrocery}`, 'mine');
+          return;
+        }
+
+        const addAllBtn = e.target.closest('[data-art-add-all-groceries]');
+        if (addAllBtn) {
+          const proj = studio.projects.find((p) => p.id === addAllBtn.dataset.artAddAllGroceries);
+          if (!proj || !Array.isArray(proj.materials)) return;
+          proj.materials.forEach((m) => {
+            if (m) {
+              App.state.kitchen.groceries = App.state.kitchen.groceries || [];
+              App.state.kitchen.groceries.unshift({
+                id: Date.now() + Math.random(),
+                text: `🎨 خامة فنية: ${m}`,
+                owner: 'mine',
+                done: false
+              });
+            }
+          });
+          saveState();
+          App.renderKitchen();
+          showToast(`🛒 تمت إضافة ${proj.materials.length} خامات إلى قائمة المقاضي الذكية!`);
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-art-del]');
+        if (delBtn) {
+          studio.projects = studio.projects.filter((p) => p.id !== delBtn.dataset.artDel);
+          saveState();
+          renderArtStudio();
+        }
+      });
+    }
+
+    // ---- Quick Action Bar (Overview) ----
+    if ($('#qaAddWaterBtn')) {
+      $('#qaAddWaterBtn').addEventListener('click', (e) => {
+        App.state.kitchen.waterMl = (Number(App.state.kitchen.waterMl) || 0) + 250;
+        saveState();
+        renderAll();
+        burstSparkles(e.clientX, e.clientY);
+        showToast(`💧 +250 مل ماء! مجموعكِ اليوم: ${App.state.kitchen.waterMl} مل`);
+      });
+    }
+    if ($('#qaQuickIdeaBtn')) {
+      $('#qaQuickIdeaBtn').addEventListener('click', () => openModal('ideaModal'));
+    }
+    if ($('#qaRandomStepBtn')) {
+      $('#qaRandomStepBtn').addEventListener('click', () => {
+        if ($('#randomStepBtn')) $('#randomStepBtn').click();
+      });
+    }
+
+    // ---- Dynamic Completed Section Toggle ----
+    if ($('#toggleCompletedSectionBtn')) {
+      $('#toggleCompletedSectionBtn').addEventListener('click', () => {
+        const grid = $('#overviewCompletedGrid');
+        if (grid) grid.classList.toggle('hidden');
+      });
+    }
+
+    // ---- Smart Evening Summary -> Save to Win Jar ----
+    if ($('#saveEveningSummaryBtn')) {
+      $('#saveEveningSummaryBtn').addEventListener('click', (e) => {
+        const visibleGoals = App.state.coreGoals.filter((g) => !(App.state.weekMode === 'husband' && g.workOnly));
+        const doneCount = visibleGoals.filter((g) => g.done).length;
+        const steps = Number(App.state.fitness.dailySteps) || 0;
+        const wMl = Number(App.state.kitchen.waterMl) || 0;
+        const tasbih = (App.state.spiritual && App.state.spiritual.tasbihCount) || 0;
+        const summaryText = `خلاصة يوم ${todayISO()}: ${doneCount}/${visibleGoals.length} أهداف • ${steps} خطوة • ${wMl} مل ماء • ${tasbih} تسبيحة 🌆✨`;
+        App.state.wins.push({ id: Date.now(), text: summaryText });
+        saveState();
+        renderPlanner();
+        burstSparkles(e.clientX, e.clientY);
+        showToast('✨ تم حفظ خلاصة يومكِ في خزنة الامتنان (Win Jar) بنجاح!');
+      });
+    }
+
+    // ---- Al-Ahsa Prayer Times & 5 Daily Prayers Events ----
+    if ($('#refreshPrayerTimesBtn')) {
+      $('#refreshPrayerTimesBtn').addEventListener('click', () => fetchAhsaPrayerTimes(true));
+    }
+    if ($('#closePrayerTaqibBtn')) {
+      $('#closePrayerTaqibBtn').addEventListener('click', () => {
+        if ($('#prayerTaqibBox')) $('#prayerTaqibBox').classList.add('hidden');
+      });
+    }
+    if ($('#prayerTimesGrid')) {
+      $('#prayerTimesGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-toggle-prayer]');
+        if (!btn) return;
+        const pKey = btn.dataset.togglePrayer;
+        const prayerObj = PRAYER_LIST.find((p) => p.key === pKey);
+        if (!prayerObj) return;
+
+        if (!App.state.spiritual) App.state.spiritual = defaultState().spiritual;
+        if (!App.state.spiritual.prayersDoneByDay || typeof App.state.spiritual.prayersDoneByDay !== 'object') {
+          App.state.spiritual.prayersDoneByDay = {};
+        }
+        const today = todayISO();
+        if (!App.state.spiritual.prayersDoneByDay[today]) App.state.spiritual.prayersDoneByDay[today] = {};
+        const nextVal = !App.state.spiritual.prayersDoneByDay[today][pKey];
+        App.state.spiritual.prayersDoneByDay[today][pKey] = nextVal;
+
+        saveState();
+        renderPrayerTimes();
+
+        // Always display the short post-prayer Ta'qib when clicked
+        if ($('#prayerTaqibBox') && $('#prayerTaqibTitle') && $('#prayerTaqibText')) {
+          $('#prayerTaqibTitle').textContent = `📿 تعقيب صلاة ${prayerObj.name} القصير`;
+          $('#prayerTaqibText').textContent = prayerObj.taqib;
+          $('#prayerTaqibBox').classList.remove('hidden');
+        }
+
+        if (nextVal) {
+          burstSparkles(e.clientX, e.clientY);
+          showToast(`🤲 تقبّل الله صلاة ${prayerObj.name} — ظهر تعقيب الصلاة القصير أسفل البطاقة ✨`);
+        }
+      });
+    }
+
+    // ---- Flexible Daily Routine, Supplements & Medical Reminders Events ----
+    if ($('#routineIronDayToggle')) {
+      $('#routineIronDayToggle').addEventListener('click', () => {
+        const dr = ensureDailyRoutineState();
+        dr.ironDay = !dr.ironDay;
+        saveState();
+        renderDailyRoutine();
+        showToast(
+          dr.ironDay
+            ? '🩸 تم تفعيل يوم الحديد: حبة الحديد على الريق وتأجيل قهوة مايكرو والفطور ساعتين'
+            : '☕ يوم عادي: قهوة مايكرو ثم الفطور بعد 30 دقيقة'
+        );
+      });
+    }
+
+    if ($('#resetDailyRoutineBtn')) {
+      $('#resetDailyRoutineBtn').addEventListener('click', () => {
+        const dr = ensureDailyRoutineState();
+        dr.phases.forEach((ph) => {
+          (ph.tasks || []).forEach((t) => { t.done = false; });
+        });
+        dr.lastDate = todayISO();
+        if (routineTimerInterval) {
+          clearInterval(routineTimerInterval);
+          routineTimerInterval = null;
+          routineTimerTaskId = null;
+        }
+        saveState();
+        renderDailyRoutine();
+        showToast('↺ تم تصفير مهام الروتين لبداية يوم جديد بهدوء ✨');
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const rModeBtn = e.target.closest('[data-routine-mode]');
+      if (rModeBtn) {
+        const dr = ensureDailyRoutineState();
+        const nextMode = rModeBtn.dataset.routineMode;
+        if (nextMode === 'normal' || nextMode === 'fasting') {
+          dr.mode = nextMode;
+          saveState();
+          renderDailyRoutine();
+          showToast(
+            nextMode === 'fasting'
+              ? '🌙 تم التبديل إلى روتين أيام الصيام وتكييف أوقات المكملات'
+              : '☀️ تم التبديل إلى روتين الأيام العادية'
+          );
+        }
+        return;
+      }
+
+      const toggleRTask = e.target.closest('[data-toggle-rtask]');
+      if (toggleRTask) {
+        const [phaseId, taskId] = toggleRTask.dataset.toggleRtask.split('|');
+        const dr = ensureDailyRoutineState();
+        const ph = dr.phases.find((p) => p.id === phaseId);
+        const task = ph && (ph.tasks || []).find((t) => t.id === taskId);
+        if (task) {
+          task.done = !task.done;
+          if (task.done) {
+            App.state.weeklyPoints = Math.min(100, (App.state.weeklyPoints || 0) + 2);
+            burstSparkles(e.clientX, e.clientY);
+          } else {
+            App.state.weeklyPoints = Math.max(0, (App.state.weeklyPoints || 0) - 2);
+          }
+          saveState();
+          renderOverview();
+          renderDailyRoutine();
+        }
+        return;
+      }
+
+      const lazyBtn = e.target.closest('[data-lazy-rtask]');
+      if (lazyBtn) {
+        const [phaseId, taskId] = lazyBtn.dataset.lazyRtask.split('|');
+        startRoutineTwoMinTimer(phaseId, taskId);
+        return;
+      }
+
+      const medBtn = e.target.closest('[data-toggle-med]');
+      if (medBtn) {
+        const dr = ensureDailyRoutineState();
+        const med = (dr.medicalReminders || []).find((m) => m.id === medBtn.dataset.toggleMed);
+        if (med) {
+          med.done = !med.done;
+          if (med.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderDailyRoutine();
+        }
+      }
+    });
+
+    // Delegated Clicks for Planner, Career, Ideas, Smart Tasks & Spiritual
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-toggle-goal], [data-start-timer], [data-course-step], [data-del-course], [data-del-idea], [data-toggle-moved], [data-del-moved], [data-read-extra], [data-open-smart-task], [data-toggle-st], [data-del-st], [data-toggle-hday], [data-st-filter]');
+      if (!t) return;
+
+      if (t.dataset.toggleGoal) {
+        const g = App.state.coreGoals.find((x) => x.id === t.dataset.toggleGoal);
+        if (g) {
+          g.done = !g.done;
+          App.state.weeklyPoints = Math.min(100, Math.max(0, App.state.weeklyPoints + (g.done ? 8 : -8)));
+          if (g.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderAll();
+        }
+      } else if (t.dataset.startTimer) {
+        App.startGoalTimer(t.dataset.startTimer, Number(t.dataset.mins));
+      } else if (t.dataset.courseStep) {
+        const idx = App.state.courses.findIndex((c) => String(c.id) === t.dataset.courseStep);
+        if (idx > -1) {
+          const c = App.state.courses[idx];
+          c.done = Math.min(c.total, c.done + 1);
+          burstSparkles(e.clientX, e.clientY);
+          if (c.done >= c.total) {
+            App.state.certificates.unshift({ id: Date.now(), name: c.name, platform: c.platform, completedDate: todayISO() });
+            App.state.courses.splice(idx, 1);
+            showToast(`🎓 مبروك! انتقلت "${c.name}" تلقائياً إلى خزنة الشهادات المهنية!`);
+          }
+          saveState();
+          renderCareer();
+        }
+      } else if (t.dataset.delCourse) {
+        const removed = App.state.courses.find((c) => String(c.id) === t.dataset.delCourse);
+        if (!removed) return;
+        const idx = App.state.courses.indexOf(removed);
+        App.state.courses = App.state.courses.filter((c) => String(c.id) !== t.dataset.delCourse);
+        saveState();
+        renderCareer();
+        showToast(`🗑️ تم حذف الدورة "${removed.name}"`, {
+          onUndo: () => {
+            App.state.courses.splice(idx, 0, removed);
+            saveState();
+            renderCareer();
+            showToast('↩️ تمت استعادة الدورة');
+          }
+        });
+      } else if (t.dataset.delIdea) {
+        const removed = App.state.ideas.find((x) => String(x.id) === t.dataset.delIdea);
+        if (!removed) return;
+        const idx = App.state.ideas.indexOf(removed);
+        App.state.ideas = App.state.ideas.filter((x) => String(x.id) !== t.dataset.delIdea);
+        saveState();
+        renderOverview();
+        showToast(`🗑️ تم حذف الفكرة "${removed.text}"`, {
+          onUndo: () => {
+            App.state.ideas.splice(idx, 0, removed);
+            saveState();
+            renderOverview();
+            showToast('↩️ تمت استعادة الفكرة بنجاح ✨');
+          }
+        });
+      } else if (t.dataset.toggleMoved) {
+        const task = (App.state.dailyMovedTasks || []).find((x) => String(x.id) === t.dataset.toggleMoved);
+        if (task) {
+          task.done = !task.done;
+          App.state.weeklyPoints = Math.min(100, Math.max(0, App.state.weeklyPoints + (task.done ? 5 : -5)));
+          if (task.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderOverview();
+          renderPlanner();
+        }
+      } else if (t.dataset.delMoved) {
+        const list = App.state.dailyMovedTasks || [];
+        const removed = list.find((x) => String(x.id) === t.dataset.delMoved);
+        if (!removed) return;
+        const idx = list.indexOf(removed);
+        App.state.dailyMovedTasks = list.filter((x) => String(x.id) !== t.dataset.delMoved);
+        saveState();
+        renderPlanner();
+        showToast(`🗑️ تم حذف المهمة "${removed.title}"`, {
+          onUndo: () => {
+            App.state.dailyMovedTasks.splice(idx, 0, removed);
+            saveState();
+            renderPlanner();
+            showToast('↩️ تمت استعادة المهمة ✨');
+          }
+        });
+      } else if (t.dataset.readExtra) {
+        const extra = window.AuraSpiritual && window.AuraSpiritual.EXTRA_TEXTS && window.AuraSpiritual.EXTRA_TEXTS[t.dataset.readExtra];
+        if (extra) openSpiritualReader(extra.title, extra.source, extra.fullText);
+      } else if (t.dataset.openSmartTask) {
+        const sec = t.dataset.openSmartTask;
+        if ($('#smartTaskSectionSelect')) $('#smartTaskSectionSelect').value = sec;
+        if ($('#smartTaskTitleInput')) $('#smartTaskTitleInput').value = '';
+        if ($('#smartTaskRecurrenceSelect')) $('#smartTaskRecurrenceSelect').value = 'once';
+        updateSmartAutoPreviewUI();
+        openModal('smartTaskModal');
+        setTimeout(() => { if ($('#smartTaskTitleInput')) $('#smartTaskTitleInput').focus(); }, 60);
+      } else if (t.dataset.toggleSt) {
+        ensureSpiritualState();
+        const task = (App.state.smartTasks || []).find((x) => String(x.id) === t.dataset.toggleSt);
+        if (task) {
+          const todayStr = todayISO();
+          if (!task.completedDates) task.completedDates = {};
+          if (task.completedDates[todayStr]) {
+            delete task.completedDates[todayStr];
+          } else {
+            task.completedDates[todayStr] = true;
+            burstSparkles(e.clientX, e.clientY);
+          }
+          saveState();
+          renderSmartTasks();
+        }
+      } else if (t.dataset.delSt) {
+        ensureSpiritualState();
+        const list = App.state.smartTasks || [];
+        const removed = list.find((x) => String(x.id) === t.dataset.delSt);
+        if (!removed) return;
+        const idx = list.indexOf(removed);
+        App.state.smartTasks = list.filter((x) => String(x.id) !== t.dataset.delSt);
+        saveState();
+        renderSmartTasks();
+        showToast(`🗑️ تم حذف المهمة "${removed.title}"`, {
+          onUndo: () => {
+            App.state.smartTasks.splice(idx, 0, removed);
+            saveState();
+            renderSmartTasks();
+            showToast('↩️ تمت استعادة المهمة المتكررة ✨');
+          }
+        });
+      } else if (t.dataset.toggleHday !== undefined) {
+        ensureSpiritualState();
+        const dIdx = Number(t.dataset.toggleHday);
+        const set = new Set((App.state.husbandDays || [5, 6]).map(Number));
+        if (set.has(dIdx)) set.delete(dIdx);
+        else set.add(dIdx);
+        App.state.husbandDays = Array.from(set).sort((a, b) => a - b);
+        saveState();
+        renderSmartTasks();
+        updateSmartAutoPreviewUI();
+        showToast('🤍 تم تحديث أيام تواجد زوجك للجدولة الذكية');
+      } else if (t.dataset.stFilter) {
+        currentSmartTaskFilter = t.dataset.stFilter;
+        $$('#smartTasksFilterBar [data-st-filter]').forEach((b) =>
+          b.classList.toggle('active-state', b.dataset.stFilter === currentSmartTaskFilter)
+        );
+        renderSmartTasks();
+      }
+    });
+  };
+
+  App.renderOverview = renderOverview;
+  App.renderPlanner = renderPlanner;
+  App.renderCareer = renderCareer;
+  App.renderArtStudio = renderArtStudio;
+  App.renderSpiritualAndDates = renderSpiritualAndDates;
+  App.renderPrayerTimes = renderPrayerTimes;
+  App.renderSmartTasks = renderSmartTasks;
+  App.fetchAhsaPrayerTimes = fetchAhsaPrayerTimes;
+
+  App.registerRenderer(renderSpiritualAndDates);
+  App.registerRenderer(renderPrayerTimes);
+  App.registerRenderer(renderSmartTasks);
+  App.registerRenderer(renderOverview);
+  App.registerRenderer(renderPlanner);
+  App.registerRenderer(renderCareer);
+  App.registerBinder(bindPlannerSpiritualEvents);
+})();
+```
+
+---
+
+## 5. js/home-finance.js
+
+- **المسار:** `js/home-finance.js`
+- **الوصف:** إدارة البيت، العناية بالقطة والطبيعة، والمستشار المالي والمحفظة المزدوجة
+- **عدد الأسطر:** 1078 سطر | **الحجم:** 48.44 KB
+
+```javascript
+/* ==========================================================================
+   AuraFlow — Home, Cat (Prep & Daily Care), Plants, Fish & Finance (js/home-finance.js)
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  const App = window.AuraApp;
+  const { $, $$, escapeHtml, todayISO, daysUntil, saveState, showToast, burstSparkles, openModal, closeModal, defaultState, addToGroceries } = App;
+  const renderAll = () => App.renderAll();
+  const ensureHomeCleaningState = () => {
+    const defHome = defaultState().home;
+    if (!App.state.home || typeof App.state.home !== 'object') {
+      App.state.home = defHome;
+    }
+    const h = App.state.home;
+    if (h.cleaningMode !== 'moving' && h.cleaningMode !== 'regular') {
+      h.cleaningMode = 'moving';
+    }
+    if (!Array.isArray(h.movingPhases) || !h.movingPhases.length) {
+      h.movingPhases = defHome.movingPhases;
+    }
+    if (!Array.isArray(h.movingPacking)) {
+      h.movingPacking = defHome.movingPacking;
+    }
+    if (!h.regularSchedule || typeof h.regularSchedule !== 'object') {
+      h.regularSchedule = defHome.regularSchedule;
+    }
+    ['daily', 'weekly', 'periodic'].forEach((k) => {
+      if (!Array.isArray(h.regularSchedule[k])) h.regularSchedule[k] = defHome.regularSchedule[k];
+    });
+    return h;
+  };
+
+  const getCleaningGroupArray = (groupKey) => {
+    const h = ensureHomeCleaningState();
+    if (groupKey === 'packing') return h.movingPacking;
+    if (groupKey.startsWith('phase:')) {
+      const pid = groupKey.slice(6);
+      const ph = h.movingPhases.find((p) => p.id === pid);
+      return ph ? ph.tasks : null;
+    }
+    if (groupKey.startsWith('reg:')) {
+      const rk = groupKey.slice(4);
+      return h.regularSchedule[rk] || null;
+    }
+    return null;
+  };
+
+  const getCleaningGroupOptions = (mode) => {
+    const h = ensureHomeCleaningState();
+    if (mode === 'moving') {
+      return [
+        ...h.movingPhases.map((ph) => ({ value: `phase:${ph.id}`, label: `📦 ${ph.title}` })),
+        { value: 'packing', label: '🧳 خطة فرز الشنط وتفريغ الشقة الحالية' }
+      ];
+    }
+    return [
+      { value: 'reg:daily', label: '☀️ مهام يومية' },
+      { value: 'reg:weekly', label: '📅 مهام أسبوعية' },
+      { value: 'reg:periodic', label: '🔄 مهام دورية (شهري / ربع سنوي)' }
+    ];
+  };
+
+  const renderCleaningTaskRow = (task, groupKey) => `
+    <div class="cleaning-task-item ${task.done ? 'checked' : ''} ${task.isRestDay ? 'rest-day-item' : ''}">
+      <div class="check-left" data-toggle-ctask="${groupKey}|${task.id}" style="align-items:flex-start;">
+        <span class="custom-check" style="margin-top:2px;">${task.done ? '✓' : ''}</span>
+        <div>
+          <div class="cleaning-task-text" style="font-size:0.86rem; font-weight:600; line-height:1.45;">${escapeHtml(task.text)}</div>
+          <div class="cleaning-task-meta">
+            ${task.duration ? `<span class="cleaning-meta-pill">⏱️ ${escapeHtml(task.duration)}</span>` : ''}
+            ${task.frequency ? `<span class="cleaning-meta-pill">🔄 ${escapeHtml(task.frequency)}</span>` : ''}
+          </div>
+        </div>
+      </div>
+      <div class="cleaning-task-actions">
+        <button type="button" class="btn btn-sm" data-edit-ctask="${groupKey}|${task.id}" title="تعديل المهمة والمدة والتكرار">✏️</button>
+        <button type="button" class="btn btn-sm" data-del-ctask="${groupKey}|${task.id}" title="حذف المهمة">✕</button>
+      </div>
+    </div>`;
+
+  const renderDualCleaningCard = () => {
+    const body = $('#cleaningScheduleBody');
+    if (!body) return;
+    const h = ensureHomeCleaningState();
+    const isMoving = h.cleaningMode === 'moving';
+
+    if ($('#cleaningModeMovingBtn')) $('#cleaningModeMovingBtn').classList.toggle('active', isMoving);
+    if ($('#cleaningModeRegularBtn')) $('#cleaningModeRegularBtn').classList.toggle('active', !isMoving);
+
+    let totalTasks = 0;
+    let doneTasks = 0;
+
+    if (isMoving) {
+      const phaseCardsHtml = h.movingPhases
+        .map((ph) => {
+          const tasks = Array.isArray(ph.tasks) ? ph.tasks : [];
+          const pDone = tasks.filter((t) => t.done).length;
+          totalTasks += tasks.length;
+          doneTasks += pDone;
+          return `
+            <div class="cleaning-phase-card">
+              <div class="cleaning-phase-head">
+                <div>
+                  <strong style="font-size:0.93rem;">🏗️ ${escapeHtml(ph.title)}</strong>
+                  ${ph.subtitle ? `<div class="text-muted" style="font-size:0.78rem; margin-top:2px;">${escapeHtml(ph.subtitle)}</div>` : ''}
+                </div>
+                <div class="flex-gap" style="flex-shrink:0;">
+                  <span class="badge ${pDone === tasks.length && tasks.length > 0 ? 'badge-mint' : 'badge-sky'}">${pDone}/${tasks.length}</span>
+                  <button type="button" class="btn btn-sm" data-add-ctask="phase:${ph.id}" title="إضافة مهمة لهذه المرحلة">+</button>
+                </div>
+              </div>
+              <div class="check-list">
+                ${tasks.length ? tasks.map((t) => renderCleaningTaskRow(t, `phase:${ph.id}`)).join('') : '<p class="text-muted">لا توجد مهام في هذه المرحلة.</p>'}
+              </div>
+            </div>`;
+        })
+        .join('');
+
+      const packTasks = h.movingPacking || [];
+      const packDone = packTasks.filter((t) => t.done).length;
+      totalTasks += packTasks.length;
+      doneTasks += packDone;
+
+      const packingHtml = `
+        <div class="cleaning-phase-card packing-highlight mt-12">
+          <div class="cleaning-phase-head">
+            <div>
+              <strong style="font-size:0.95rem;">🧳 خطة فرز الشنط وتفريغ الشقة الحالية</strong>
+              <div class="text-muted" style="font-size:0.8rem; margin-top:2px;">تنظيم هادئ وتدريجي بدون إرهاق حتى يوم النقل ✨</div>
+            </div>
+            <div class="flex-gap" style="flex-shrink:0;">
+              <span class="badge badge-gold">${packDone}/${packTasks.length}</span>
+              <button type="button" class="btn btn-sm btn-gold" data-add-ctask="packing">+ مهمة فرز</button>
+            </div>
+          </div>
+          <div class="check-list">
+            ${packTasks.length ? packTasks.map((t) => renderCleaningTaskRow(t, 'packing')).join('') : '<p class="text-muted">لا توجد مهام فرز حالياً.</p>'}
+          </div>
+        </div>`;
+
+      body.innerHTML = `<div class="cleaning-groups-grid">${phaseCardsHtml}</div>${packingHtml}`;
+    } else {
+      const groups = [
+        { key: 'reg:daily', title: '☀️ التنظيف اليومي', sub: 'لمسات يومية خفيفة تحافظ على هدوء الشقة', tasks: h.regularSchedule.daily || [], badge: 'badge-mint' },
+        { key: 'reg:weekly', title: '📅 الجدول الأسبوعي', sub: 'مهمة رئيسية واحدة يومياً + راحة كاملة يوم الجمعة 🌿', tasks: h.regularSchedule.weekly || [], badge: 'badge-sky' },
+        { key: 'reg:periodic', title: '🔄 التنظيف الدوري (شهري / ربع سنوي)', sub: 'تنظيف عميق للمفروشات والأجهزة على فترات متباعدة', tasks: h.regularSchedule.periodic || [], badge: 'badge-plum' }
+      ];
+
+      const regularHtml = groups
+        .map((g) => {
+          const gDone = g.tasks.filter((t) => t.done).length;
+          totalTasks += g.tasks.length;
+          doneTasks += gDone;
+          return `
+            <div class="cleaning-phase-card">
+              <div class="cleaning-phase-head">
+                <div>
+                  <strong style="font-size:0.94rem;">${g.title}</strong>
+                  <div class="text-muted" style="font-size:0.78rem; margin-top:2px;">${g.sub}</div>
+                </div>
+                <div class="flex-gap" style="flex-shrink:0;">
+                  <span class="badge ${g.badge}">${gDone}/${g.tasks.length}</span>
+                  <button type="button" class="btn btn-sm" data-add-ctask="${g.key}" title="إضافة مهمة">+</button>
+                </div>
+              </div>
+              <div class="check-list">
+                ${g.tasks.length ? g.tasks.map((t) => renderCleaningTaskRow(t, g.key)).join('') : '<p class="text-muted">لا توجد مهام بعد — اضغطي + لإضافة مهمة.</p>'}
+              </div>
+            </div>`;
+        })
+        .join('');
+
+      body.innerHTML = `<div class="cleaning-groups-grid">${regularHtml}</div>`;
+    }
+
+    if ($('#cleaningModeProgressBadge')) {
+      $('#cleaningModeProgressBadge').textContent = `${doneTasks} / ${totalTasks} منجز`;
+    }
+  };
+
   const renderHome = () => {
-    $('#dailyCatHomeList').innerHTML = state.dailyCatHome
+    renderDualCleaningCard();
+    const catArrived = Boolean(App.state.catArrived);
+    if (!Array.isArray(App.state.catPrepChecklist)) {
+      App.state.catPrepChecklist = defaultState().catPrepChecklist;
+    }
+
+    if ($('#homeCatCardTitle')) {
+      $('#homeCatCardTitle').textContent = catArrived
+        ? 'القائمة اليومية الثابتة لقطتي والبيت 🐱'
+        : 'بانتظار استلام قطتي (وضع التجهيز) 🐱';
+    }
+    if ($('#homeCatCardSub')) {
+      $('#homeCatCardSub').textContent = catArrived
+        ? 'قطتي بعمر 6 شهور — عناية آمنة ومستمرة'
+        : 'جهّزي مستلزمات قطتكِ بهدوء قبل وصولها بالسلامة ✨';
+    }
+    if ($('#catModeWaitingBtn')) $('#catModeWaitingBtn').classList.toggle('active', !catArrived);
+    if ($('#catModeArrivedBtn')) $('#catModeArrivedBtn').classList.toggle('active', catArrived);
+    if ($('#homeCatPrepPanel')) $('#homeCatPrepPanel').classList.toggle('hidden', catArrived);
+    if ($('#homeCatDailyPanel')) $('#homeCatDailyPanel').classList.toggle('hidden', !catArrived);
+
+    if ($('#catExpectedDateInput')) {
+      $('#catExpectedDateInput').value = App.state.catExpectedDate || '';
+    }
+    if ($('#catCountdownBadge')) {
+      if (App.state.catExpectedDate) {
+        const remDays = daysUntil(App.state.catExpectedDate);
+        $('#catCountdownBadge').textContent =
+          remDays > 0
+            ? `باقي ${remDays} يوم على وصول قطتي 🐱`
+            : remDays === 0
+              ? '🎉 اليوم يوم وصول قطتي بالسلامة!'
+              : `مضى ${Math.abs(remDays)} يوم على الموعد — يمكنكِ تفعيل "وصلت بالسلامة" 🐱`;
+      } else {
+        $('#catCountdownBadge').textContent = 'حدّدي موعد الاستلام للعد التنازلي 🐱';
+      }
+    }
+
+    if ($('#catPrepChecklistEl')) {
+      $('#catPrepChecklistEl').innerHTML = App.state.catPrepChecklist.length
+        ? App.state.catPrepChecklist
+            .map(
+              (item) => `
+      <div class="check-item ${item.done ? 'checked' : ''}">
+        <div class="check-left" data-toggle-catprep="${item.id}">
+          <span class="custom-check">${item.done ? '✓' : ''}</span>
+          <span class="check-text">${escapeHtml(item.text)}</span>
+        </div>
+        <button type="button" class="btn btn-sm" data-del-catprep="${item.id}" title="حذف">✕</button>
+      </div>`
+            )
+            .join('')
+        : '<p class="text-muted">لا توجد عناصر تجهيز بعد — أضيفي ما تحتاجينه لاستقبال قطتكِ 🐱</p>';
+    }
+
+    $('#dailyCatHomeList').innerHTML = App.state.dailyCatHome
       .map(
         (item) => `
       <div class="check-item ${item.done ? 'checked' : ''}">
@@ -6444,7 +11868,7 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
       )
       .join('');
 
-    $('#catInventoryList').innerHTML = state.catInventory
+    $('#catInventoryList').innerHTML = App.state.catInventory
       .map(
         (inv) => `
       <div class="check-item">
@@ -6458,7 +11882,7 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
       .join('');
 
     const todayDayIdx = new Date().getDay(); // 0=Sun..3=Wed
-    $('#roomsScheduleGrid').innerHTML = state.roomsSchedule
+    $('#roomsScheduleGrid').innerHTML = App.state.roomsSchedule
       .map(
         (dayObj) => `
       <div class="room-day-card ${dayObj.dayIndex === todayDayIdx ? 'today-highlight' : ''}">
@@ -6484,7 +11908,7 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
       .join('');
 
     // Plants (Bamboo & Future Plants)
-    const nature = state.homeNature || { plants: [], fish: [] };
+    const nature = App.state.homeNature || { plants: [], fish: [] };
     const plants = nature.plants || [];
     if ($('#plantsCountBadge')) $('#plantsCountBadge').textContent = `${plants.length} نبتة`;
     if ($('#plantsList')) {
@@ -6561,7 +11985,7 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
   };
 
   const renderFinance = () => {
-    const f = state.finance;
+    const f = App.state.finance;
     $('#pctEssentials').value = f.pctEssentials;
     $('#pctSavings').value = f.pctSavings;
     $('#pctTreat').value = f.pctTreat;
@@ -6686,8 +12110,879 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
     }
   };
 
+
+  const bindHomeFinanceEvents = () => {
+    // Home: Cat Inventory
+    $('#addCatInvBtn').addEventListener('click', () => {
+      const name = $('#catInvName').value.trim();
+      const date = $('#catInvDate').value || todayISO();
+      const note = $('#catInvNote').value.trim() || 'متابعة 6 شهور';
+      if (!name) return;
+      App.state.catInventory.unshift({ id: Date.now(), name, date, note });
+      $('#catInvName').value = '';
+      $('#catInvNote').value = '';
+      saveState();
+      renderHome();
+      showToast('🐱 تم تحديث مخزون قطتكِ الصغيرة!');
+    });
+
+    // Finance: Wallet 1 Splitter
+    $('#splitIncomeBtn').addEventListener('click', (e) => {
+      const amount = Number($('#incomeAmountInput').value);
+      if (!amount || amount <= 0) return showToast('أدخلي مبلغاً صحيحاً بالريال');
+      const pE = Number($('#pctEssentials').value) || 0;
+      const pS = Number($('#pctSavings').value) || 0;
+      const pT = Number($('#pctTreat').value) || 0;
+      if (pE + pS + pT !== 100) return showToast('يجب أن يكون مجموع النسب 100%');
+
+      App.state.finance.pctEssentials = pE;
+      App.state.finance.pctSavings = pS;
+      App.state.finance.pctTreat = pT;
+      App.state.finance.essentialsBalance += Math.round((amount * pE) / 100);
+      App.state.finance.savingsBalance += Math.round((amount * pS) / 100);
+      App.state.finance.treatBalance += Math.round((amount * pT) / 100);
+      $('#incomeAmountInput').value = '';
+      saveState();
+      burstSparkles(e.clientX, e.clientY);
+      renderAll();
+      showToast(`💰 تم تقسيم ${amount} ر.س على صناديقك الثلاثة!`);
+    });
+
+    $('#savingsGoalInput').addEventListener('change', (e) => {
+      App.state.finance.savingsGoal = Math.max(100, Number(e.target.value) || 5000);
+      saveState();
+      renderFinance();
+    });
+
+    // Finance: Wallet 2 (Home & Gift)
+    const handleHomeWallet = (type) => {
+      const amount = Number($('#homeWalletInput').value);
+      if (!amount || amount <= 0) return showToast('أدخلي المبلغ أولاً');
+      const note = $('#homeWalletNote').value.trim() || (type === 'add' ? 'مصروف بيت' : type === 'gift' ? 'هدية شخصية' : 'مشتريات بيت');
+      if (type === 'add') {
+        App.state.finance.homeWalletBalance += amount;
+      } else if (type === 'deduct') {
+        App.state.finance.homeWalletBalance = Math.max(0, App.state.finance.homeWalletBalance - amount);
+      } else if (type === 'gift') {
+        App.state.finance.treatBalance += amount;
+      }
+      App.state.finance.homeWalletLog.push({ id: Date.now(), type, amount, note, date: todayISO() });
+      $('#homeWalletInput').value = '';
+      $('#homeWalletNote').value = '';
+      saveState();
+      renderAll();
+      showToast(type === 'gift' ? `🎁 تم تحويل ${amount} ر.س مباشرة لصندوق الدلع!` : '✅ تم تحديث محفظة مصروف البيت');
+    };
+    $('#addHomeFundBtn').addEventListener('click', () => handleHomeWallet('add'));
+    $('#deductHomeFundBtn').addEventListener('click', () => handleHomeWallet('deduct'));
+    $('#giftToTreatBtn').addEventListener('click', () => handleHomeWallet('gift'));
+
+    // Finance: 72-Hour Impulse Box
+    $('#addImpulseBtn').addEventListener('click', () => {
+      const name = $('#impulseItemInput').value.trim();
+      const price = Number($('#impulsePriceInput').value) || 0;
+      if (!name) return;
+      App.state.finance.impulseBox.unshift({ id: Date.now(), name, price, addedAt: Date.now() });
+      $('#impulseItemInput').value = '';
+      $('#impulsePriceInput').value = '';
+      saveState();
+      renderFinance();
+      showToast('⏳ أُضيف لصندوق الـ 72 ساعة — قرار حكيم!');
+    });
+
+    // Finance: Reverse Tamara (4-Month Pre-Saving)
+    if ($('#tamaraTotalPriceInput')) {
+      $('#tamaraTotalPriceInput').addEventListener('input', (e) => {
+        const total = Math.max(0, Number(e.target.value) || 0);
+        const monthly = +(total / 4).toFixed(2);
+        if ($('#tamaraMonthlyPreview')) {
+          $('#tamaraMonthlyPreview').textContent = `قيمة الدفعة الشهرية: ${monthly.toLocaleString('ar-SA')} ر.س × 4`;
+        }
+      });
+    }
+    if ($('#addTamaraGoalBtn')) {
+      $('#addTamaraGoalBtn').addEventListener('click', (e) => {
+        const name = $('#tamaraItemNameInput').value.trim();
+        const totalPrice = Number($('#tamaraTotalPriceInput').value);
+        if (!name || !totalPrice || totalPrice <= 0) {
+          return showToast('أدخلي اسم الغرض وسعره الإجمالي بالريال السعودي 💳');
+        }
+        App.state.finance.reverseTamara = App.state.finance.reverseTamara || [];
+        App.state.finance.reverseTamara.unshift({
+          id: Date.now(),
+          name,
+          totalPrice,
+          paidMonths: [false, false, false, false]
+        });
+        $('#tamaraItemNameInput').value = '';
+        $('#tamaraTotalPriceInput').value = '';
+        if ($('#tamaraMonthlyPreview')) $('#tamaraMonthlyPreview').textContent = 'قيمة الدفعة الشهرية: 0 ر.س × 4';
+        saveState();
+        burstSparkles(e.clientX, e.clientY);
+        renderFinance();
+        showToast(`💳✨ تمت إضافة "${name}" لخطة تمارا المعكوسة (4 دفعات ادخار)!`);
+      });
+    }
+
+    // Spending Day Modal Save
+    let editingSpendDay = null;
+    $('#saveSpendDayBtn').addEventListener('click', () => {
+      if (!editingSpendDay) return;
+      const val = $('#spendDayAmountInput').value;
+      if (val === '') delete App.state.finance.spendingByDay[editingSpendDay];
+      else App.state.finance.spendingByDay[editingSpendDay] = Math.max(0, Number(val));
+      saveState();
+      closeModal('spendModal');
+      renderAll();
+    });
+
+    // Home Nature: Plants (Bamboo) & Fish
+    if ($('#addPlantBtn')) {
+      $('#addPlantBtn').addEventListener('click', (e) => {
+        const name = $('#newPlantNameInput').value.trim();
+        if (!name) return showToast('أدخلي اسم النبتة أولاً 🎍');
+        App.state.homeNature = App.state.homeNature || { plants: [], fish: [] };
+        App.state.homeNature.plants.push({
+          id: 'pl-' + Date.now(),
+          name,
+          lastWaterChange: '',
+          lastFertilized: '',
+          note: $('#newPlantNoteInput').value.trim()
+        });
+        $('#newPlantNameInput').value = '';
+        $('#newPlantNoteInput').value = '';
+        saveState();
+        burstSparkles(e.clientX, e.clientY);
+        renderHome();
+        showToast(`🎍 تمت إضافة "${name}" لركن نباتاتكِ!`);
+      });
+    }
+    if ($('#toggleAddFishFormBtn')) {
+      $('#toggleAddFishFormBtn').addEventListener('click', () => {
+        if ($('#addFishFormWrap')) $('#addFishFormWrap').classList.toggle('hidden');
+      });
+    }
+    if ($('#addFishBtn')) {
+      $('#addFishBtn').addEventListener('click', (e) => {
+        const name = $('#newFishNameInput').value.trim();
+        if (!name) return showToast('أدخلي اسم السمكة أو الحوض أولاً 🐠');
+        App.state.homeNature = App.state.homeNature || { plants: [], fish: [] };
+        App.state.homeNature.fish.push({
+          id: 'fs-' + Date.now(),
+          name,
+          fedToday: false,
+          lastWaterChange: '',
+          lastFilterClean: '',
+          note: $('#newFishNoteInput').value.trim()
+        });
+        $('#newFishNameInput').value = '';
+        $('#newFishNoteInput').value = '';
+        if ($('#addFishFormWrap')) $('#addFishFormWrap').classList.add('hidden');
+        saveState();
+        burstSparkles(e.clientX, e.clientY);
+        renderHome();
+        showToast(`🐠 تمت إضافة "${name}" لركن أسماككِ!`);
+      });
+    }
+
+    // ---- Dual-Apartment Cleaning & Moving Schedule Events ----
+    let editingCleaningCtx = null; // { groupKey, taskId } or null for add
+
+    const openCleaningModal = (defaultGroupKey = null, taskId = null) => {
+      const h = ensureHomeCleaningState();
+      const sel = $('#cleaningTaskGroupSelect');
+      if (!sel) return;
+      const options = getCleaningGroupOptions(h.cleaningMode);
+      sel.innerHTML = options.map((o) => `<option value="${escapeHtml(o.value)}">${escapeHtml(o.label)}</option>`).join('');
+
+      if (defaultGroupKey && taskId) {
+        editingCleaningCtx = { groupKey: defaultGroupKey, taskId };
+        const arr = getCleaningGroupArray(defaultGroupKey) || [];
+        const existing = arr.find((t) => String(t.id) === String(taskId));
+        if (!existing) return;
+        sel.value = defaultGroupKey;
+        if ($('#cleaningTaskModalTitle')) $('#cleaningTaskModalTitle').textContent = '✏️ تعديل مهمة التنظيف';
+        if ($('#cleaningTaskTextInput')) $('#cleaningTaskTextInput').value = existing.text || '';
+        if ($('#cleaningTaskDurationInput')) $('#cleaningTaskDurationInput').value = existing.duration || '';
+        if ($('#cleaningTaskFreqInput')) $('#cleaningTaskFreqInput').value = existing.frequency || '';
+      } else {
+        editingCleaningCtx = null;
+        if (defaultGroupKey && options.some((o) => o.value === defaultGroupKey)) {
+          sel.value = defaultGroupKey;
+        }
+        if ($('#cleaningTaskModalTitle')) $('#cleaningTaskModalTitle').textContent = '🧹 إضافة مهمة تنظيف جديدة';
+        if ($('#cleaningTaskTextInput')) $('#cleaningTaskTextInput').value = '';
+        if ($('#cleaningTaskDurationInput')) $('#cleaningTaskDurationInput').value = '20 دقيقة';
+        if ($('#cleaningTaskFreqInput')) {
+          $('#cleaningTaskFreqInput').value = h.cleaningMode === 'moving' ? 'مرة واحدة' : 'أسبوعي';
+        }
+      }
+      openModal('cleaningTaskModal');
+      setTimeout(() => { if ($('#cleaningTaskTextInput')) $('#cleaningTaskTextInput').focus(); }, 60);
+    };
+
+    if ($('#openAddCleaningTaskBtn')) {
+      $('#openAddCleaningTaskBtn').addEventListener('click', () => openCleaningModal(null, null));
+    }
+
+    if ($('#saveCleaningTaskBtn')) {
+      $('#saveCleaningTaskBtn').addEventListener('click', (e) => {
+        const targetGroup = $('#cleaningTaskGroupSelect') ? $('#cleaningTaskGroupSelect').value : '';
+        const text = ($('#cleaningTaskTextInput') && $('#cleaningTaskTextInput').value.trim()) || '';
+        const duration = ($('#cleaningTaskDurationInput') && $('#cleaningTaskDurationInput').value.trim()) || '';
+        const frequency = ($('#cleaningTaskFreqInput') && $('#cleaningTaskFreqInput').value.trim()) || '';
+
+        if (!text) return showToast('أدخلي نص المهمة أولاً 🧹');
+        const destArr = getCleaningGroupArray(targetGroup);
+        if (!destArr) return;
+
+        if (editingCleaningCtx) {
+          const srcArr = getCleaningGroupArray(editingCleaningCtx.groupKey);
+          const idx = srcArr ? srcArr.findIndex((t) => String(t.id) === String(editingCleaningCtx.taskId)) : -1;
+          if (idx > -1) {
+            const updated = { ...srcArr[idx], text, duration, frequency };
+            if (editingCleaningCtx.groupKey === targetGroup) {
+              srcArr[idx] = updated;
+            } else {
+              srcArr.splice(idx, 1);
+              destArr.push(updated);
+            }
+            showToast('✅ تم تحديث المهمة والمدة والتكرار!');
+          }
+        } else {
+          destArr.push({
+            id: 'ct-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+            text,
+            duration,
+            frequency,
+            done: false
+          });
+          burstSparkles(e.clientX, e.clientY);
+          showToast(`🧹 تمت إضافة "${text}" إلى جدول التنظيف!`);
+        }
+
+        editingCleaningCtx = null;
+        saveState();
+        closeModal('cleaningTaskModal');
+        renderDualCleaningCard();
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const modeBtn = e.target.closest('[data-cleaning-mode]');
+      if (modeBtn) {
+        const h = ensureHomeCleaningState();
+        const nextMode = modeBtn.dataset.cleaningMode;
+        if (nextMode === 'moving' || nextMode === 'regular') {
+          h.cleaningMode = nextMode;
+          saveState();
+          renderDualCleaningCard();
+          showToast(
+            nextMode === 'moving'
+              ? '📦 تم التبديل إلى وضع الانتقال وتجهيز الشقة الجديدة'
+              : '🏡 تم التبديل إلى الوضع الدائم للشقة'
+          );
+        }
+        return;
+      }
+
+      const addBtn = e.target.closest('[data-add-ctask]');
+      if (addBtn) {
+        openCleaningModal(addBtn.dataset.addCtask, null);
+        return;
+      }
+
+      const editBtn = e.target.closest('[data-edit-ctask]');
+      if (editBtn) {
+        const [groupKey, taskId] = editBtn.dataset.editCtask.split('|');
+        openCleaningModal(groupKey, taskId);
+        return;
+      }
+
+      const toggleTask = e.target.closest('[data-toggle-ctask]');
+      if (toggleTask) {
+        const [groupKey, taskId] = toggleTask.dataset.toggleCtask.split('|');
+        const arr = getCleaningGroupArray(groupKey);
+        const task = arr && arr.find((t) => String(t.id) === String(taskId));
+        if (task) {
+          task.done = !task.done;
+          if (task.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderDualCleaningCard();
+        }
+        return;
+      }
+
+      const delBtn = e.target.closest('[data-del-ctask]');
+      if (delBtn) {
+        const [groupKey, taskId] = delBtn.dataset.delCtask.split('|');
+        const arr = getCleaningGroupArray(groupKey);
+        if (!arr) return;
+        const idx = arr.findIndex((t) => String(t.id) === String(taskId));
+        if (idx === -1) return;
+        const [removed] = arr.splice(idx, 1);
+        saveState();
+        renderDualCleaningCard();
+        showToast(`🗑️ تم حذف "${removed.text}"`, {
+          onUndo: () => {
+            arr.splice(idx, 0, removed);
+            saveState();
+            renderDualCleaningCard();
+            showToast('↩️ تمت استعادة مهمة التنظيف ✨');
+          }
+        });
+      }
+    });
+
+    // ---- Cat Pre-Arrival Prep Mode Events (Home & Overview) ----
+    const setCatArrivedMode = (arrived, ev) => {
+      App.state.catArrived = Boolean(arrived);
+      App.state.catPrepMode = !App.state.catArrived;
+      saveState();
+      renderHome();
+      App.renderOverview();
+      if (arrived && ev && ev.clientX) burstSparkles(ev.clientX, ev.clientY);
+      showToast(
+        arrived
+          ? '🎉 مبروك! تم تفعيل وضع العناية اليومية بقطتكِ الصغيرة 🐱✨'
+          : '🛍️ تم تفعيل وضع التجهيز قبل الاستلام لقطتكِ 🐱'
+      );
+    };
+
+    if ($('#catModeWaitingBtn')) {
+      $('#catModeWaitingBtn').addEventListener('click', (e) => setCatArrivedMode(false, e));
+    }
+    if ($('#catModeArrivedBtn')) {
+      $('#catModeArrivedBtn').addEventListener('click', (e) => setCatArrivedMode(true, e));
+    }
+    if ($('#overviewToggleCatModeBtn')) {
+      $('#overviewToggleCatModeBtn').addEventListener('click', (e) => setCatArrivedMode(!App.state.catArrived, e));
+    }
+    if ($('#catExpectedDateInput')) {
+      $('#catExpectedDateInput').addEventListener('change', (e) => {
+        App.state.catExpectedDate = e.target.value || '';
+        saveState();
+        renderHome();
+        App.renderOverview();
+        if (App.state.catExpectedDate) {
+          showToast('📅 تم حفظ موعد استلام قطتكِ المتوقع وتحديث العدّ التنازلي 🐱');
+        }
+      });
+    }
+    if ($('#addCatPrepBtn')) {
+      $('#addCatPrepBtn').addEventListener('click', () => {
+        const txt = ($('#newCatPrepInput') && $('#newCatPrepInput').value.trim()) || '';
+        if (!txt) return;
+        if (!Array.isArray(App.state.catPrepChecklist)) App.state.catPrepChecklist = [];
+        App.state.catPrepChecklist.push({ id: 'cp-' + Date.now(), text: txt, done: false });
+        if ($('#newCatPrepInput')) $('#newCatPrepInput').value = '';
+        saveState();
+        renderHome();
+        App.renderOverview();
+        showToast(`🐱 تمت إضافة "${txt}" إلى قائمة تجهيز القطة`);
+      });
+    }
+
+    // Delegated toggle & delete for Cat Prep Checklist (works in both Overview & Home)
+    document.addEventListener('click', (e) => {
+      const togglePrep = e.target.closest('[data-toggle-catprep]');
+      if (togglePrep) {
+        if (!Array.isArray(App.state.catPrepChecklist)) return;
+        const item = App.state.catPrepChecklist.find((x) => x.id === togglePrep.dataset.toggleCatprep);
+        if (!item) return;
+        item.done = !item.done;
+        if (item.done) burstSparkles(e.clientX, e.clientY);
+        saveState();
+        renderHome();
+        App.renderOverview();
+        return;
+      }
+      const delPrep = e.target.closest('[data-del-catprep]');
+      if (delPrep) {
+        if (!Array.isArray(App.state.catPrepChecklist)) return;
+        const removed = App.state.catPrepChecklist.find((x) => x.id === delPrep.dataset.delCatprep);
+        if (!removed) return;
+        const idx = App.state.catPrepChecklist.indexOf(removed);
+        App.state.catPrepChecklist = App.state.catPrepChecklist.filter((x) => x.id !== delPrep.dataset.delCatprep);
+        saveState();
+        renderHome();
+        App.renderOverview();
+        showToast(`🗑️ تم حذف "${removed.text}"`, {
+          onUndo: () => {
+            App.state.catPrepChecklist.splice(idx, 0, removed);
+            saveState();
+            renderHome();
+            App.renderOverview();
+            showToast('↩️ تمت استعادة عنصر تجهيز القطة ✨');
+          }
+        });
+      }
+    });
+
+
+    // Delegated Clicks for Home, Cat, Rooms, Plants, Fish & Finance
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-toggle-cat], [data-toggle-room], [data-del-catinv], [data-spend-day], [data-del-impulse], [data-toggle-tamara], [data-del-tamara], [data-water-plant], [data-fert-plant], [data-grocery-plant], [data-del-plant], [data-feed-fish], [data-water-fish], [data-filter-fish], [data-grocery-fish], [data-del-fish]');
+      if (!t) return;
+
+      if (t.dataset.toggleCat) {
+        const item = App.state.dailyCatHome.find((x) => x.id === t.dataset.toggleCat);
+        if (item) {
+          item.done = !item.done;
+          if (item.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          if (App.renderOverview) App.renderOverview();
+          renderHome();
+        }
+      } else if (t.dataset.toggleRoom) {
+        const [dIdx, rId] = t.dataset.toggleRoom.split(':');
+        const dayObj = App.state.roomsSchedule.find((d) => String(d.dayIndex) === dIdx);
+        const task = dayObj && dayObj.tasks.find((x) => x.id === rId);
+        if (task) {
+          task.done = !task.done;
+          if (task.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHome();
+        }
+      } else if (t.dataset.delCatinv) {
+        const removed = App.state.catInventory.find((i) => String(i.id) === t.dataset.delCatinv);
+        if (!removed) return;
+        const idx = App.state.catInventory.indexOf(removed);
+        App.state.catInventory = App.state.catInventory.filter((i) => String(i.id) !== t.dataset.delCatinv);
+        saveState();
+        renderHome();
+        showToast(`🗑️ تم حذف "${removed.name}"`, {
+          onUndo: () => {
+            App.state.catInventory.splice(idx, 0, removed);
+            saveState();
+            renderHome();
+          }
+        });
+      } else if (t.dataset.spendDay) {
+        editingSpendDay = t.dataset.spendDay;
+        if ($('#spendModalTitle')) $('#spendModalTitle').textContent = `تسجيل صرف يوم ${editingSpendDay}`;
+        const existing = App.state.finance.spendingByDay[editingSpendDay];
+        if ($('#spendDayAmountInput')) $('#spendDayAmountInput').value = existing !== undefined ? existing : '';
+        openModal('spendModal');
+      } else if (t.dataset.delImpulse) {
+        const removed = App.state.finance.impulseBox.find((i) => String(i.id) === t.dataset.delImpulse);
+        if (!removed) return;
+        const idx = App.state.finance.impulseBox.indexOf(removed);
+        App.state.finance.impulseBox = App.state.finance.impulseBox.filter((i) => String(i.id) !== t.dataset.delImpulse);
+        saveState();
+        renderFinance();
+        showToast(`🗑️ تم حذف "${removed.name}"`, {
+          onUndo: () => {
+            App.state.finance.impulseBox.splice(idx, 0, removed);
+            saveState();
+            renderFinance();
+          }
+        });
+      } else if (t.dataset.toggleTamara) {
+        const [itemId, mIdxStr] = t.dataset.toggleTamara.split(':');
+        const mIdx = Number(mIdxStr);
+        const item = (App.state.finance.reverseTamara || []).find((x) => String(x.id) === itemId);
+        if (item && Array.isArray(item.paidMonths)) {
+          item.paidMonths[mIdx] = !item.paidMonths[mIdx];
+          const allPaid = item.paidMonths.every(Boolean);
+          if (item.paidMonths[mIdx]) burstSparkles(e.clientX, e.clientY);
+          if (allPaid) showToast(`🎉 مبروك! "${item.name}" جاهز للشراء كاش بدون ديون!`);
+          saveState();
+          renderFinance();
+        }
+      } else if (t.dataset.delTamara) {
+        const list = App.state.finance.reverseTamara || [];
+        const removed = list.find((x) => String(x.id) === t.dataset.delTamara);
+        if (!removed) return;
+        const idx = list.indexOf(removed);
+        App.state.finance.reverseTamara = list.filter((x) => String(x.id) !== t.dataset.delTamara);
+        saveState();
+        renderFinance();
+        showToast(`🗑️ تم حذف "${removed.name}"`, {
+          onUndo: () => {
+            App.state.finance.reverseTamara.splice(idx, 0, removed);
+            saveState();
+            renderFinance();
+          }
+        });
+      } else if (t.dataset.waterPlant) {
+        const p = (App.state.homeNature.plants || []).find((x) => String(x.id) === t.dataset.waterPlant);
+        if (p) {
+          p.lastWaterChange = todayISO();
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHome();
+          showToast(`💧 تم تسجيل تغيير ماء "${p.name}" اليوم!`);
+        }
+      } else if (t.dataset.fertPlant) {
+        const p = (App.state.homeNature.plants || []).find((x) => String(x.id) === t.dataset.fertPlant);
+        if (p) {
+          p.lastFertilized = todayISO();
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHome();
+          showToast(`🌱 تم تسجيل تسميد "${p.name}" اليوم!`);
+        }
+      } else if (t.dataset.groceryPlant) {
+        const p = (App.state.homeNature.plants || []).find((x) => String(x.id) === t.dataset.groceryPlant);
+        if (p) addToGroceries(`سماد / مستلزمات ${p.name}`, 'mine');
+      } else if (t.dataset.delPlant) {
+        const list = App.state.homeNature.plants || [];
+        const removed = list.find((x) => String(x.id) === t.dataset.delPlant);
+        if (!removed) return;
+        const idx = list.indexOf(removed);
+        App.state.homeNature.plants = list.filter((x) => String(x.id) !== t.dataset.delPlant);
+        saveState();
+        renderHome();
+        showToast(`🗑️ تم حذف النبتة "${removed.name}"`, {
+          onUndo: () => {
+            App.state.homeNature.plants.splice(idx, 0, removed);
+            saveState();
+            renderHome();
+          }
+        });
+      } else if (t.dataset.feedFish) {
+        const f = (App.state.homeNature.fish || []).find((x) => String(x.id) === t.dataset.feedFish);
+        if (f) {
+          f.fedToday = !f.fedToday;
+          if (f.fedToday) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHome();
+        }
+      } else if (t.dataset.waterFish) {
+        const f = (App.state.homeNature.fish || []).find((x) => String(x.id) === t.dataset.waterFish);
+        if (f) {
+          f.lastWaterChange = todayISO();
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHome();
+          showToast(`💧 تم تسجيل تغيير جزء من ماء حوض "${f.name}"!`);
+        }
+      } else if (t.dataset.filterFish) {
+        const f = (App.state.homeNature.fish || []).find((x) => String(x.id) === t.dataset.filterFish);
+        if (f) {
+          f.lastFilterClean = todayISO();
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHome();
+          showToast(`🧽 تم تسجيل تنظيف فلتر "${f.name}"!`);
+        }
+      } else if (t.dataset.groceryFish) {
+        const f = (App.state.homeNature.fish || []).find((x) => String(x.id) === t.dataset.groceryFish);
+        if (f) addToGroceries(`أكل ومستلزمات ${f.name}`, 'mine');
+      } else if (t.dataset.delFish) {
+        const list = App.state.homeNature.fish || [];
+        const removed = list.find((x) => String(x.id) === t.dataset.delFish);
+        if (!removed) return;
+        const idx = list.indexOf(removed);
+        App.state.homeNature.fish = list.filter((x) => String(x.id) !== t.dataset.delFish);
+        saveState();
+        renderHome();
+        showToast(`🗑️ تم حذف "${removed.name}"`, {
+          onUndo: () => {
+            App.state.homeNature.fish.splice(idx, 0, removed);
+            saveState();
+            renderHome();
+          }
+        });
+      }
+    });
+  };
+
+  App.renderHome = renderHome;
+  App.renderFinance = renderFinance;
+
+  App.registerRenderer(renderHome);
+  App.registerRenderer(renderFinance);
+  App.registerBinder(bindHomeFinanceEvents);
+})();
+```
+
+---
+
+## 6. js/kitchen-coffee.js
+
+- **المسار:** `js/kitchen-coffee.js`
+- **الوصف:** المطبخ، جداول الوجبات، بصمتي في الأكل ومعالج الفرز السريع بفلترة الفقه الجعفري، الساوردو، والشاي والقهوة
+- **عدد الأسطر:** 2435 سطر | **الحجم:** 113.03 KB
+
+```javascript
+/* ==========================================================================
+   AuraFlow — Kitchen, Sourdough, Protein, Picky Eater & Coffee/Tea (js/kitchen-coffee.js)
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  const App = window.AuraApp;
+  const { $, $$, escapeHtml, todayISO, formatTimer, saveState, showToast, burstSparkles, openModal, closeModal, defaultState, addToGroceries, addGroceryUnique } = App;
+  const renderAll = () => App.renderAll();
+
+  // =========================================================================
+  // Picky Eater Profile & Quick Food Sorter Helpers
+  // =========================================================================
+  const QUICK_FOOD_SORTER_CATALOG = [
+    {
+      id: 'herbs',
+      label: '🌿 الورقيات والأعشاب',
+      items: ['الكزبرة', 'البقدونس', 'الجرجير', 'السبانخ', 'النعناع', 'الريحان', 'الكرفس', 'الشبنت']
+    },
+    {
+      id: 'veggies',
+      label: '🥦 الخضار الشائعة',
+      items: [
+        'الباذنجان', 'البامية', 'الكوسة', 'القرنبيط', 'البروكلي', 'الفلفل الرومي',
+        'الطماطم النيئة', 'البصل النيء', 'الثوم', 'الفطر (المشروم)', 'الزيتون',
+        'الخيار', 'الجزر', 'البطاطا الحلوة', 'القرع'
+      ]
+    },
+    {
+      id: 'protein',
+      label: '🍗 اللحوم والبروتين والبحريات',
+      items: [
+        'الكبدة', 'السمك (سلمون/تونة/كنعد/هامور)', 'الروبيان', 'لحم الغنم', 'اللحم المفروم',
+        'صدور الدجاج', 'البيض المسلوق', 'البيض المقلي', 'التوفو',
+        'الحبار / الكاليماري', 'الأخطبوط', 'السلطعون (القبقب)', 'المحار', 'الطحال / الكلى', 'لحم الأرنب'
+      ]
+    },
+    {
+      id: 'dairy',
+      label: '🧀 الألبان والأجبان',
+      items: ['الزبادي اليوناني', 'الجبن القريش', 'جبن الفيتا', 'اللبنة', 'الحليب السادة', 'القشطة']
+    },
+    {
+      id: 'grains',
+      label: '🌾 الحبوب والبقوليات',
+      items: ['الشوفان', 'الكينوا', 'البرغل', 'الفريك', 'العدس', 'الحمص', 'الفول', 'الفاصوليا الحمراء', 'الذرة', 'الباستا', 'الأرز']
+    },
+    {
+      id: 'fruits',
+      label: '🍓 الفواكه',
+      items: ['الأفوكادو', 'الكيوي', 'الرمان', 'التوت', 'الفراولة', 'المانجو', 'الأناناس', 'البابايا', 'التمر', 'الموز', 'التفاح', 'البرتقال', 'البطيخ']
+    },
+    {
+      id: 'sauces',
+      label: '🫙 الصلصات والإضافات',
+      items: ['المايونيز', 'الخردل', 'الطحينة', 'زبدة الفول السوداني', 'دبس الرمان', 'الخل', 'القرفة', 'الزنجبيل', 'الكركم', 'الشوكولاتة الداكنة']
+    }
+  ];
+
+  let quickSorterOpen = false;
+  let quickSorterActiveCat = 'all';
+
+  const normalizeFoodKey = (str) => String(str || '').trim().toLowerCase().replace(/^ال/, '');
+  const checkFiqhHaram = (foodName) =>
+    window.AuraSpiritual && typeof window.AuraSpiritual.isFiqhHaramFood === 'function'
+      ? window.AuraSpiritual.isFiqhHaramFood(foodName)
+      : { isHaram: false, reason: '' };
+  const splitMultiItems = (raw) =>
+    String(raw || '')
+      .split(/[,،]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+  const ensurePickyState = () => {
+    const k = App.state.kitchen;
+    if (typeof k.pickyCollapsed !== 'boolean') k.pickyCollapsed = true;
+    if (!k.pickyEater || typeof k.pickyEater !== 'object') {
+      k.pickyEater = {
+        disliked: [],
+        sensitive: [],
+        conditional: [],
+        neutral: [],
+        loved: [],
+        unknown: [],
+        addicted: [],
+        challenge: [],
+        produceChallenge: [],
+        bonusPointsEarned: 0
+      };
+    }
+    const pe = k.pickyEater;
+    if (!Array.isArray(pe.disliked)) pe.disliked = [];
+    if (!Array.isArray(pe.sensitive)) pe.sensitive = [];
+    if (!Array.isArray(pe.conditional)) pe.conditional = [];
+    if (!Array.isArray(pe.neutral)) pe.neutral = [];
+    if (!Array.isArray(pe.loved)) pe.loved = [];
+    if (!Array.isArray(pe.unknown)) pe.unknown = [];
+    if (!Array.isArray(pe.addicted)) pe.addicted = [];
+    if (!Array.isArray(pe.challenge)) pe.challenge = [];
+    if (!Array.isArray(pe.produceChallenge)) pe.produceChallenge = [];
+    if (typeof pe.bonusPointsEarned !== 'number') pe.bonusPointsEarned = 0;
+
+    // Normalize any legacy string entries in conditional
+    pe.conditional = pe.conditional.map((c, i) =>
+      typeof c === 'string'
+        ? { id: Date.now() + i, name: c, condition: '' }
+        : { id: c.id || Date.now() + i, name: String(c.name || '').trim(), condition: String(c.condition || '').trim() }
+    );
+    return pe;
+  };
+
+  const getSortedFoodSet = (pe) => {
+    const set = new Set();
+    (pe.disliked || []).forEach((x) => set.add(normalizeFoodKey(x)));
+    (pe.sensitive || []).forEach((x) => set.add(normalizeFoodKey(x)));
+    (pe.conditional || []).forEach((x) => set.add(normalizeFoodKey(typeof x === 'string' ? x : x.name)));
+    (pe.neutral || []).forEach((x) => set.add(normalizeFoodKey(x)));
+    (pe.loved || []).forEach((x) => set.add(normalizeFoodKey(x)));
+    (pe.unknown || []).forEach((x) => set.add(normalizeFoodKey(x)));
+    (pe.addicted || []).forEach((x) => set.add(normalizeFoodKey(x)));
+    (pe.challenge || []).forEach((x) => set.add(normalizeFoodKey(x && x.name)));
+    (pe.produceChallenge || []).forEach((x) => set.add(normalizeFoodKey(x && x.name)));
+    return set;
+  };
+
+  const addUniqueToPickyList = (pe, listKey, name, extra = {}) => {
+    const clean = String(name || '').trim();
+    if (!clean) return false;
+    const positiveLists = ['conditional', 'neutral', 'loved', 'addicted', 'challenge'];
+    if (positiveLists.includes(listKey)) {
+      const fiqhCheck = checkFiqhHaram(clean);
+      if (fiqhCheck.isHaram) {
+        showToast(`⚖️ تنبيه فقهي: "${clean}" محرم فقهياً (${fiqhCheck.reason}) — تم استبعاده من اقتراحات الأطباق.`);
+        return false;
+      }
+    }
+    const norm = normalizeFoodKey(clean);
+    if (listKey === 'disliked' || listKey === 'sensitive' || listKey === 'neutral' || listKey === 'loved' || listKey === 'unknown' || listKey === 'addicted') {
+      if (pe[listKey].some((x) => normalizeFoodKey(x) === norm)) return false;
+      pe[listKey].unshift(clean);
+      return true;
+    }
+    if (listKey === 'conditional') {
+      const existing = pe.conditional.find((x) => normalizeFoodKey(x.name) === norm);
+      if (existing) {
+        if (extra.condition) existing.condition = extra.condition;
+        return false;
+      }
+      pe.conditional.unshift({
+        id: Date.now() + Math.floor(Math.random() * 10000),
+        name: clean,
+        condition: String(extra.condition || '').trim()
+      });
+      return true;
+    }
+    if (listKey === 'challenge') {
+      if (pe.challenge.some((x) => normalizeFoodKey(x.name) === norm)) return false;
+      pe.challenge.unshift({
+        id: Date.now() + Math.floor(Math.random() * 10000),
+        name: clean,
+        tried: false,
+        triedCount: 0
+      });
+      return true;
+    }
+    return false;
+  };
+
+  const awardPickyBonus = (pe, winText) => {
+    pe.bonusPointsEarned = (pe.bonusPointsEarned || 0) + 10;
+    App.state.weeklyPoints = Math.min(100, (App.state.weeklyPoints || 0) + 10);
+    App.state.wins.push({
+      id: Date.now() + Math.floor(Math.random() * 1000),
+      text: winText,
+      date: todayISO()
+    });
+  };
+
+  const renderQuickFoodSorter = () => {
+    const pe = ensurePickyState();
+    const sortedSet = getSortedFoodSet(pe);
+
+    const catStats = QUICK_FOOD_SORTER_CATALOG.map((cat) => {
+      const remaining = cat.items.filter((item) => !sortedSet.has(normalizeFoodKey(item)));
+      return { ...cat, remaining };
+    });
+    const totalRemaining = catStats.reduce((sum, c) => sum + c.remaining.length, 0);
+
+    if ($('#pickySorterRemainingBadge')) {
+      $('#pickySorterRemainingBadge').textContent =
+        totalRemaining > 0 ? `${totalRemaining} صنف متبقي للفرز` : '✅ تم فرز القائمة بالكامل!';
+    }
+
+    const panel = $('#pickyQuickSorterPanel');
+    if (!panel) return;
+    panel.classList.toggle('hidden', !quickSorterOpen);
+    if (!quickSorterOpen) return;
+
+    const catsEl = $('#pickySorterCats');
+    if (catsEl) {
+      const pills = [
+        `<button type="button" class="picky-sorter-cat-pill ${quickSorterActiveCat === 'all' ? 'active' : ''}" data-sorter-cat="all">الكل (${totalRemaining})</button>`,
+        ...catStats.map(
+          (cat) =>
+            `<button type="button" class="picky-sorter-cat-pill ${quickSorterActiveCat === cat.id ? 'active' : ''}" data-sorter-cat="${cat.id}">${cat.label} (${cat.remaining.length})</button>`
+        )
+      ];
+      catsEl.innerHTML = pills.join('');
+    }
+
+    const itemsEl = $('#pickySorterItems');
+    if (!itemsEl) return;
+
+    if (totalRemaining === 0) {
+      itemsEl.innerHTML =
+        '<div class="glass-card-inner text-muted" style="text-align:center; padding:18px;">🎉 ما شاء الله! قمتِ بفرز جميع الأطعمة في القائمة الجاهزة بالكامل ✨</div>';
+      return;
+    }
+
+    const visibleCats =
+      quickSorterActiveCat === 'all'
+        ? catStats.filter((c) => c.remaining.length > 0)
+        : catStats.filter((c) => c.id === quickSorterActiveCat);
+
+    if (!visibleCats.length || visibleCats.every((c) => c.remaining.length === 0)) {
+      itemsEl.innerHTML =
+        '<div class="glass-card-inner text-muted" style="text-align:center; padding:14px;">✅ تم فرز جميع أصناف هذا التصنيف بالكامل! اختاري تصنيفاً آخر ✨</div>';
+      return;
+    }
+
+    itemsEl.innerHTML = visibleCats
+      .map(
+        (cat) => `
+        <div class="picky-sorter-group">
+          <div class="picky-sorter-group-title">${cat.label}</div>
+          <div class="picky-sorter-group-grid">
+            ${cat.remaining
+              .map((food) => {
+                const fiqh = checkFiqhHaram(food);
+                if (fiqh.isHaram) {
+                  return `
+              <div class="picky-sorter-row picky-sorter-row-haram">
+                <div class="flex-gap" style="flex-wrap:wrap; gap:6px;">
+                  <span class="picky-sorter-food-name">${escapeHtml(food)}</span>
+                  <span class="fiqh-haram-badge" title="${escapeHtml(fiqh.reason)}">⚖️ محرم فقهياً</span>
+                  <span class="picky-sorter-haram-note">مستبعد تلقائياً من اقتراحات الأطباق</span>
+                </div>
+                <div class="picky-sorter-actions">
+                  <button type="button" class="picky-mini-btn mini-rose" data-sort-food="disliked" data-food-name="${escapeHtml(food)}" title="نقل للممنوعات وإخفاؤه من الفرز">🚫 تأكيد الاستبعاد</button>
+                </div>
+              </div>`;
+                }
+                return `
+              <div class="picky-sorter-row">
+                <span class="picky-sorter-food-name">${escapeHtml(food)}</span>
+                <div class="picky-sorter-actions">
+                  <button type="button" class="picky-mini-btn mini-rose" data-sort-food="disliked" data-food-name="${escapeHtml(food)}" title="إضافة لأكرهها">🚫 أكرهها</button>
+                  <button type="button" class="picky-mini-btn mini-orange" data-sort-food="sensitive" data-food-name="${escapeHtml(food)}" title="تتعبني / أتحسس منها">😣 تتعبني</button>
+                  <button type="button" class="picky-mini-btn mini-amber" data-sort-food="conditional" data-food-name="${escapeHtml(food)}" title="مقبولة بشروط">🟡 بشروط</button>
+                  <button type="button" class="picky-mini-btn mini-mint" data-sort-food="neutral" data-food-name="${escapeHtml(food)}" title="إضافة لعادي / آكلها">🟢 عادي</button>
+                  <button type="button" class="picky-mini-btn mini-coral" data-sort-food="loved" data-food-name="${escapeHtml(food)}" title="إضافة لأحبها">😍 أحبها</button>
+                  <button type="button" class="picky-mini-btn mini-peach" data-sort-food="addicted" data-food-name="${escapeHtml(food)}" title="إضافة لأدمن عليها">❤️ أدمن عليها</button>
+                  <button type="button" class="picky-mini-btn mini-gold" data-sort-food="challenge" data-food-name="${escapeHtml(food)}" title="إضافة للتحدي">✨ للتحدي</button>
+                  <button type="button" class="picky-mini-btn mini-plum" data-sort-food="unknown" data-food-name="${escapeHtml(food)}" title="لم أجربها / ما أدري">❓ ما أدري</button>
+                </div>
+              </div>`;
+              })
+              .join('')}
+          </div>
+        </div>`
+      )
+      .join('');
+  };
   const renderKitchen = () => {
-    const k = state.kitchen;
+    const k = App.state.kitchen;
     $$('[data-mealprep]').forEach((b) => b.classList.toggle('active', b.dataset.mealprep === k.mealPrepMode));
     $('#myMealsText').value = k.myMeals || '';
     $('#husbandMealsText').value = k.husbandMeals || '';
@@ -6786,29 +13081,162 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
           .join('')
       : '<span class="text-muted">أضيفي أطباقك المفضلة هنا ❤️</span>';
 
-    // Picky Eater Profile (3 Editable Quick Lists)
-    const pe = k.pickyEater || { disliked: [], addicted: [], challenge: [], bonusPointsEarned: 0 };
-    const triedTotal = (pe.challenge || []).reduce((acc, c) => acc + (c.triedCount || (c.tried ? 1 : 0)), 0);
+    // Picky Eater Profile (Collapsible • 4 Interactive Lists + Produce Challenge + Quick Sorter)
+    const pe = ensurePickyState();
+    const isCollapsed = Boolean(k.pickyCollapsed);
+    const triedTotal =
+      (pe.challenge || []).reduce((acc, c) => acc + (c.triedCount || (c.tried ? 1 : 0)), 0) +
+      (pe.produceChallenge || []).reduce((acc, c) => acc + (c.triedCount || (c.tried ? 1 : 0)), 0);
+
     if ($('#pickyBonusBadge')) {
       $('#pickyBonusBadge').textContent = `🌟 تحديات منجزة: ${triedTotal} (+${pe.bonusPointsEarned || 0} نقطة)`;
     }
 
-    const renderPickyChips = (list, key, icon) =>
-      list.length
-        ? list
+    const collapseBtn = $('#togglePickyCollapseBtn');
+    if (collapseBtn) {
+      collapseBtn.textContent = isCollapsed ? '🔽 عرض' : '🔼 طيّ';
+      collapseBtn.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+    }
+    if ($('#pickyCardBody')) {
+      $('#pickyCardBody').classList.toggle('hidden', isCollapsed);
+    }
+    const summaryEl = $('#pickyCollapsedSummary');
+    if (summaryEl) {
+      summaryEl.classList.toggle('hidden', !isCollapsed);
+      summaryEl.innerHTML = `
+        <span class="picky-summary-pill pill-disliked">🚫 ${pe.disliked.length} ممنوعة</span>
+        <span class="picky-summary-pill pill-sensitive">😣 ${pe.sensitive.length} تتعبني</span>
+        <span class="picky-summary-pill pill-conditional">🟡 ${pe.conditional.length} بشروط</span>
+        <span class="picky-summary-pill pill-neutral">🟢 ${pe.neutral.length} عادي</span>
+        <span class="picky-summary-pill pill-loved">😍 ${pe.loved.length} أحبها</span>
+        <span class="picky-summary-pill pill-addicted">❤️ ${pe.addicted.length} أدمن عليها</span>
+        <span class="picky-summary-pill pill-challenge">✨ ${pe.challenge.length} تحدي</span>
+        <span class="picky-summary-pill pill-unknown">❓ ${pe.unknown.length} ما أدري</span>
+        <span class="picky-summary-pill pill-produce">🥦 ${pe.produceChallenge.length} خضار وفواكه</span>
+      `;
+    }
+
+    // List 1: Disliked with smart promote/conditional buttons
+    if ($('#pickyDislikedList')) {
+      $('#pickyDislikedList').innerHTML = pe.disliked.length
+        ? pe.disliked
+            .map(
+              (item, idx) => `
+          <div class="picky-smart-row">
+            <strong>🚫 ${escapeHtml(item)}</strong>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="picky-mini-btn mini-gold" data-promote-disliked-challenge="${idx}" title="ترقية لقائمة التحدي اللطيف">✨ ترقية للتحدي</button>
+              <button type="button" class="picky-mini-btn mini-amber" data-move-disliked-conditional="${idx}" title="نقل لمقبولة بشروط">🟡 بشروط</button>
+              <button type="button" class="btn btn-sm" data-del-picky="disliked:${idx}" title="حذف">✕</button>
+            </div>
+          </div>`
+            )
+            .join('')
+        : '<span class="text-muted">لا توجد عناصر بعد — أضيفي أول صنف أو استخدمي الفرز السريع ✨</span>';
+    }
+
+    // Sensitive / Digestive Discomfort or Allergy
+    if ($('#pickySensitiveList')) {
+      $('#pickySensitiveList').innerHTML = pe.sensitive.length
+        ? pe.sensitive
+            .map(
+              (item, idx) => `
+          <div class="picky-smart-row">
+            <strong>😣 ${escapeHtml(item)}</strong>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="picky-mini-btn mini-amber" data-move-sensitive-conditional="${idx}" title="نقل لمقبولة بشروط">🟡 بشروط</button>
+              <button type="button" class="picky-mini-btn mini-mint" data-move-sensitive-neutral="${idx}" title="نقل لعادي">🟢 عادي</button>
+              <button type="button" class="picky-mini-btn mini-rose" data-move-sensitive-disliked="${idx}" title="نقل لأكرهها">🚫 لأكرهها</button>
+              <button type="button" class="btn btn-sm" data-del-picky="sensitive:${idx}" title="حذف">✕</button>
+            </div>
+          </div>`
+            )
+            .join('')
+        : '<span class="text-muted">أضيفي الأطعمة التي تسبب حساسية أو ثقلاً لاستبعادها صحياً 😣</span>';
+    }
+
+    // List 2: Conditional / Accepted with conditions (Golden/Amber)
+    if ($('#pickyConditionalList')) {
+      $('#pickyConditionalList').innerHTML = pe.conditional.length
+        ? pe.conditional
+            .map(
+              (item) => `
+          <div class="picky-smart-row">
+            <div>
+              <strong>🟡 ${escapeHtml(item.name)}</strong>
+              <div>
+                <span class="picky-cond-note">${item.condition ? escapeHtml(item.condition) : 'اضغطي ✏️ لكتابة الشرط'}</span>
+              </div>
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="picky-mini-btn mini-amber" data-edit-conditional="${item.id}" title="كتابة أو تعديل الشرط">✏️ الشرط</button>
+              <button type="button" class="picky-mini-btn mini-peach" data-move-conditional-addicted="${item.id}" title="نقل لأدمن عليها">❤️ لأدمن عليها</button>
+              <button type="button" class="picky-mini-btn mini-rose" data-move-conditional-disliked="${item.id}" title="نقل لأكرهها">🚫 لأكرهها</button>
+              <button type="button" class="btn btn-sm" data-del-picky="conditional:${item.id}" title="حذف">✕</button>
+            </div>
+          </div>`
+            )
+            .join('')
+        : '<span class="text-muted">مثلاً: الكوسة (محشي أو مبشورة)، الجزر (مطبوخ)... 🟡</span>';
+    }
+
+    // List 3: Neutral / Acceptable Normally
+    if ($('#pickyNeutralList')) {
+      $('#pickyNeutralList').innerHTML = pe.neutral.length
+        ? pe.neutral
+            .map(
+              (item, idx) => `
+          <div class="picky-smart-row">
+            <strong>🟢 ${escapeHtml(item)}</strong>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="picky-mini-btn mini-peach" data-move-neutral-addicted="${idx}" title="نقل لأدمن عليها">❤️ لأدمن عليها</button>
+              <button type="button" class="picky-mini-btn mini-amber" data-move-neutral-conditional="${idx}" title="نقل لمقبولة بشروط">🟡 بشروط</button>
+              <button type="button" class="picky-mini-btn mini-rose" data-move-neutral-disliked="${idx}" title="نقل لأكرهها">🚫 لأكرهها</button>
+              <button type="button" class="btn btn-sm" data-del-picky="neutral:${idx}" title="حذف">✕</button>
+            </div>
+          </div>`
+            )
+            .join('')
+        : '<span class="text-muted">أضيفي الأطعمة العادية التي تأكلينها بشكل طبيعي لتنويع جدولكِ 🟢</span>';
+    }
+
+    // Loved / Favorite Everyday Foods
+    if ($('#pickyLovedList')) {
+      $('#pickyLovedList').innerHTML = pe.loved.length
+        ? pe.loved
+            .map(
+              (item, idx) => `
+          <div class="picky-smart-row">
+            <strong>😍 ${escapeHtml(item)}</strong>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="picky-mini-btn mini-peach" data-move-loved-addicted="${idx}" title="ترقية لأدمن عليها">❤️ ترقية لأدمن عليها</button>
+              <button type="button" class="picky-mini-btn mini-mint" data-move-loved-neutral="${idx}" title="نقل لعادي">🟢 نقل لعادي</button>
+              <button type="button" class="picky-mini-btn mini-amber" data-move-loved-conditional="${idx}" title="نقل لمقبولة بشروط">🟡 بشروط</button>
+              <button type="button" class="picky-mini-btn mini-orange" data-move-loved-sensitive="${idx}" title="نقل لتتعبني">😣 تتعبني</button>
+              <button type="button" class="btn btn-sm" data-del-picky="loved:${idx}" title="حذف">✕</button>
+            </div>
+          </div>`
+            )
+            .join('')
+        : '<span class="text-muted">أضيفي أكلاتكِ المفضلة التي تحبينها لبناء جدول وجباتكِ 😍</span>';
+    }
+
+    // List 4: Addicted
+    if ($('#pickyAddictedList')) {
+      $('#pickyAddictedList').innerHTML = pe.addicted.length
+        ? pe.addicted
             .map(
               (item, idx) => `
         <span class="picky-chip">
-          <span>${icon} ${escapeHtml(item)}</span>
-          <button type="button" data-del-picky="${key}:${idx}" title="حذف">✕</button>
+          <span>❤️ ${escapeHtml(item)}</span>
+          <button type="button" data-del-picky="addicted:${idx}" title="حذف">✕</button>
         </span>`
             )
             .join('')
-        : '<span class="text-muted">لا توجد عناصر بعد — أضيفي أول صنف ✨</span>';
+        : '<span class="text-muted">لا توجد عناصر بعد — أضيفي أكلاتكِ المفضلة أيام الكسل ❤️</span>';
+    }
 
-    if ($('#pickyDislikedList')) $('#pickyDislikedList').innerHTML = renderPickyChips(pe.disliked || [], 'disliked', '🚫');
-    if ($('#pickyAddictedList')) $('#pickyAddictedList').innerHTML = renderPickyChips(pe.addicted || [], 'addicted', '❤️');
-
+    // List 4: Gentle Challenge with flexible post-trial move buttons
     if ($('#pickyChallengeList')) {
       const challenges = pe.challenge || [];
       $('#pickyChallengeList').innerHTML = challenges.length
@@ -6820,11 +13248,13 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
               <strong>✨ ${escapeHtml(c.name)}</strong>
               ${c.triedCount ? `<div class="text-muted">🎉 تمت التجربة ${c.triedCount} مرة</div>` : ''}
             </div>
-            <div class="flex-gap">
-              <button type="button" class="btn btn-sm btn-sky" data-grocery-picky="${escapeHtml(c.name)}" title="أضف للمقاضي">🛒 أضف للمقاضي</button>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-sky" data-grocery-picky="${escapeHtml(c.name)}" title="أضف للمقاضي">🛒</button>
               <button type="button" class="btn btn-sm ${c.tried ? 'btn-mint' : 'btn-gold'}" data-try-challenge="${c.id}">
-                ${c.tried ? '🎉 جربتها مجدداً! (+10)' : '🎉 جربتها اليوم!'}
+                ${c.tried ? '🎉 مجدداً (+10)' : '🎉 جربتها!'}
               </button>
+              <button type="button" class="picky-mini-btn mini-peach" data-move-challenge-addicted="${c.id}" title="نقل لأدمن عليها (+10 نقاط مكافأة)">❤️ نقل لأدمن عليها</button>
+              <button type="button" class="picky-mini-btn mini-rose" data-move-challenge-disliked="${c.id}" title="نقل لأكرهها بدون تأنيب">🚫 نقل لأكرهها</button>
               <button type="button" class="btn btn-sm" data-del-picky="challenge:${c.id}" title="حذف">✕</button>
             </div>
           </div>`
@@ -6833,7 +13263,28 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
         : '<span class="text-muted">أضيفي أكلة جديدة تودين التشجع لتجربتها 💛</span>';
     }
 
-    // List 4: Veggies, Fruits & Grains Mini Challenge
+    // List 6: Unknown / Haven't Tried Yet
+    if ($('#pickyUnknownList')) {
+      $('#pickyUnknownList').innerHTML = pe.unknown.length
+        ? pe.unknown
+            .map(
+              (item, idx) => `
+          <div class="picky-smart-row">
+            <strong>❓ ${escapeHtml(item)}</strong>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="picky-mini-btn mini-gold" data-move-unknown-challenge="${idx}" title="نقل لقائمة التحدي اللطيف">✨ نقل للتحدي</button>
+              <button type="button" class="picky-mini-btn mini-mint" data-move-unknown-neutral="${idx}" title="نقل لعادي / آكلها">🟢 عادي</button>
+              <button type="button" class="picky-mini-btn mini-peach" data-move-unknown-addicted="${idx}" title="نقل لأدمن عليها">❤️ أدمن عليها</button>
+              <button type="button" class="picky-mini-btn mini-rose" data-move-unknown-disliked="${idx}" title="نقل لأكرهها">🚫 أكرهها</button>
+              <button type="button" class="btn btn-sm" data-del-picky="unknown:${idx}" title="حذف">✕</button>
+            </div>
+          </div>`
+            )
+            .join('')
+        : '<span class="text-muted">أصناف لم تتذوقيها بعد — صنّفيها هنا لتجربتها أو فرزها لاحقاً ❓</span>';
+    }
+
+    // List 5: Veggies, Fruits & Grains Mini Challenge with flexible post-trial move buttons
     const produceList = pe.produceChallenge || [];
     const triedProduceCount = produceList.filter((p) => p.tried).length;
     if ($('#pickyProduceCountBadge')) {
@@ -6849,11 +13300,13 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
               <strong>${escapeHtml(item.kind || '🥦')} — ${escapeHtml(item.name)}</strong>
               ${item.triedCount ? `<div class="text-muted">✅ جُرب بنجاح ${item.triedCount} مرة${item.lastTriedAt ? ` (${item.lastTriedAt})` : ''}</div>` : '<div class="text-muted">عنصر جديد بانتظار التجربة 🌱</div>'}
             </div>
-            <div class="flex-gap">
+            <div class="flex-gap" style="flex-wrap:wrap;">
               <button type="button" class="btn btn-sm btn-sky" data-grocery-picky="${escapeHtml(item.name)}" title="أضف للمقاضي">🛒</button>
               <button type="button" class="btn btn-sm ${item.tried ? 'btn-mint' : 'btn-gold'}" data-try-produce="${item.id}">
-                ${item.tried ? '✅ جربته مجدداً!' : 'جربته بنجاح! ✅'}
+                ${item.tried ? '✅ مجدداً!' : 'جربته بنجاح! ✅'}
               </button>
+              <button type="button" class="picky-mini-btn mini-peach" data-move-produce-addicted="${item.id}" title="نقل لأدمن عليها (+10 نقاط مكافأة)">❤️ نقل لأدمن عليها</button>
+              <button type="button" class="picky-mini-btn mini-rose" data-move-produce-disliked="${item.id}" title="نقل لأكرهها بدون تأنيب">🚫 نقل لأكرهها</button>
               <button type="button" class="btn btn-sm" data-del-produce="${item.id}" title="حذف">✕</button>
             </div>
           </div>`
@@ -6861,6 +13314,8 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
             .join('')
         : '<span class="text-muted">أضيفي نوع خضار أو فاكهة أو حبوب جديدة لتجربتها هذا الأسبوع 🥦🍎🌾</span>';
     }
+
+    renderQuickFoodSorter();
 
     renderSourdoughPantry();
   };
@@ -6884,20 +13339,20 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
   let doughTimerInterval = null;
 
   const ensureSourdoughPantryState = () => {
-    if (!state.kitchen.sourdough) {
-      state.kitchen.sourdough = defaultState().kitchen.sourdough;
+    if (!App.state.kitchen.sourdough) {
+      App.state.kitchen.sourdough = defaultState().kitchen.sourdough;
     }
-    const sd = state.kitchen.sourdough;
+    const sd = App.state.kitchen.sourdough;
     if (!sd.dough) sd.dough = defaultState().kitchen.sourdough.dough;
     if (!sd.dough.stageDurationsMin) sd.dough.stageDurationsMin = defaultState().kitchen.sourdough.dough.stageDurationsMin;
     if (!Array.isArray(sd.dough.completedStages)) sd.dough.completedStages = [];
     if (!sd.proteinLogsByDay || typeof sd.proteinLogsByDay !== 'object') sd.proteinLogsByDay = {};
     if (!Array.isArray(sd.recipes)) sd.recipes = [];
 
-    if (!state.kitchen.pantry || !Array.isArray(state.kitchen.pantry.categories)) {
-      state.kitchen.pantry = defaultState().kitchen.pantry;
+    if (!App.state.kitchen.pantry || !Array.isArray(App.state.kitchen.pantry.categories)) {
+      App.state.kitchen.pantry = defaultState().kitchen.pantry;
     }
-    return { sd, pantry: state.kitchen.pantry };
+    return { sd, pantry: App.state.kitchen.pantry };
   };
 
   const formatClockHMS = (totalSeconds) => {
@@ -6965,18 +13420,7 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
     }
   };
 
-  const addGroceryUnique = (itemText, silent = false) => {
-    const clean = String(itemText || '').trim();
-    if (!clean) return false;
-    state.kitchen.groceries = state.kitchen.groceries || [];
-    const exists = state.kitchen.groceries.some(
-      (g) => !g.done && String(g.text || '').trim().toLowerCase() === clean.toLowerCase()
-    );
-    if (exists) return false;
-    state.kitchen.groceries.unshift({ id: Date.now() + Math.random(), text: clean, owner: 'mine', done: false });
-    if (!silent) showToast(`🛒 تمت إضافة "${clean}" إلى قائمة المقاضي!`);
-    return true;
-  };
+
 
   const getDoughRemainingSec = (dough) => {
     if (dough.running && dough.endAt) {
@@ -7269,7 +13713,7 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
   let cozyBreakPaused = false;
 
   const updatePourStageUI = () => {
-    const ct = state.coffeeTea || { method: 'V60', grams: 15, ratio: 15 };
+    const ct = App.state.coffeeTea || { method: 'V60', grams: 15, ratio: 15 };
     const grams = Math.max(5, Number(ct.grams) || 15);
     const ratio = Number(ct.ratio) || 15;
     const totalWater = Math.round(grams * ratio);
@@ -7312,14 +13756,14 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
   };
 
   const renderCoffee = () => {
-    const ct = state.coffeeTea || { method: 'V60', grams: 15, ratio: 15, currentDrinkLabel: 'قهوة مقطرة V60 (15g)', recipes: [] };
+    const ct = App.state.coffeeTea || { method: 'V60', grams: 15, ratio: 15, currentDrinkLabel: 'قهوة مقطرة V60 (15g)', recipes: [] };
     $$('[data-brew-method]').forEach((b) => b.classList.toggle('active', b.dataset.brewMethod === ct.method));
     $$('[data-brew-ratio]').forEach((b) => b.classList.toggle('active', Number(b.dataset.brewRatio) === Number(ct.ratio)));
     if ($('#coffeeGramsInput')) $('#coffeeGramsInput').value = ct.grams || 15;
     updatePourStageUI();
 
     const drinkLabel = ct.currentDrinkLabel || `قهوة مقطرة ${ct.method} (${ct.grams}g)`;
-    const dessertLabel = (state.kitchen && state.kitchen.dessertNote && state.kitchen.dessertNote.trim()) || 'حصة الحلى اليومية 🍫';
+    const dessertLabel = (App.state.kitchen && App.state.kitchen.dessertNote && App.state.kitchen.dessertNote.trim()) || 'حصة الحلى اليومية 🍫';
     if ($('#pairingDrinkLabel')) $('#pairingDrinkLabel').textContent = drinkLabel;
     if ($('#pairingDessertLabel')) $('#pairingDessertLabel').textContent = dessertLabel;
 
@@ -7356,16 +13800,16 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
   };
 
   const startMoodSweetSession = (e) => {
-    const ct = state.coffeeTea || { method: 'V60', grams: 15, currentDrinkLabel: 'قهوة مقطرة V60 (15g)' };
+    const ct = App.state.coffeeTea || { method: 'V60', grams: 15, currentDrinkLabel: 'قهوة مقطرة V60 (15g)' };
     const drink = ct.currentDrinkLabel || `قهوة مقطرة ${ct.method} (${ct.grams}g)`;
-    const dessert = (state.kitchen && state.kitchen.dessertNote && state.kitchen.dessertNote.trim()) || 'حصة الحلى اليومية';
+    const dessert = (App.state.kitchen && App.state.kitchen.dessertNote && App.state.kitchen.dessertNote.trim()) || 'حصة الحلى اليومية';
 
     // Sync with Meal Planner dessert allowance + award self-care & daily reward points
-    state.kitchen.dessertDone = true;
-    state.weeklyPoints = Math.min(100, state.weeklyPoints + 8);
-    const selfCareGoal = state.coreGoals.find((g) => g.id === 'selfcare');
+    App.state.kitchen.dessertDone = true;
+    App.state.weeklyPoints = Math.min(100, App.state.weeklyPoints + 8);
+    const selfCareGoal = App.state.coreGoals.find((g) => g.id === 'selfcare');
     if (selfCareGoal) selfCareGoal.done = true;
-    state.wins.push({
+    App.state.wins.push({
       id: Date.now(),
       text: `جلسة المزاج والحلى ☕🍫: ${drink} + ${dessert} (استراحة دافئة 15 دقيقة 🐼)`,
       date: todayISO()
@@ -7403,1406 +13847,22 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
     }, 1000);
   };
 
-  const renderHealth = () => {
-    const h = state.health;
-    $('#lastPeriodDate').value = h.lastPeriodDate || '';
-    $('#cycleLengthInput').value = h.cycleLength || 28;
 
-    const hasPeriod = Boolean(h.lastPeriodDate);
-    const start = hasPeriod ? new Date(h.lastPeriodDate + 'T00:00:00') : null;
-    const ovulDayOffset = Math.max(10, (h.cycleLength || 28) - 14);
-    const fmtDate = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
-
-    if (hasPeriod && start && !isNaN(start.getTime())) {
-      const ovulDate = new Date(start);
-      ovulDate.setDate(start.getDate() + ovulDayOffset);
-      const nextPeriod = new Date(start);
-      nextPeriod.setDate(start.getDate() + (h.cycleLength || 28));
-      $('#fertilitySummaryBox').innerHTML = `
-        <span>🌸 التبويض المتوقع: <strong class="text-gold">${fmtDate(ovulDate)}</strong></span>
-        <span>📅 الدورة القادمة: <strong>${fmtDate(nextPeriod)}</strong></span>
-      `;
-    } else {
-      $('#fertilitySummaryBox').innerHTML = '<span>حدّدي تاريخ آخر دورة لحساب أيام التبويض والخصوبة 🌸</span>';
-    }
-
-    // Cycle calendar for current month
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = now.getMonth();
-    const firstDay = new Date(year, month, 1).getDay();
-    const daysInMonth = new Date(year, month + 1, 0).getDate();
-    const dayNames = ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
-
-    let html = dayNames.map((d) => `<div class="cal-day-head">${d}</div>`).join('');
-    for (let i = 0; i < firstDay; i++) html += '<div></div>';
-
-    for (let d = 1; d <= daysInMonth; d++) {
-      const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-      let cls = '';
-      if (hasPeriod && start && !isNaN(start.getTime())) {
-        const cellDate = new Date(iso + 'T00:00:00');
-        const diff = Math.round((cellDate - start) / (1000 * 3600 * 24));
-        const len = h.cycleLength || 28;
-        const cycleDay = ((diff % len) + len) % len;
-        if (cycleDay >= 0 && cycleDay <= 4) cls = 'cycle-period';
-        else if (cycleDay === ovulDayOffset) cls = 'cycle-ovulation';
-        else if (cycleDay >= ovulDayOffset - 4 && cycleDay <= ovulDayOffset + 1) cls = 'cycle-fertile';
-      }
-
-      const mood = (h.moodsByDay && h.moodsByDay[iso]) || '';
-      html += `
-        <button type="button" class="cal-cell ${cls} ${iso === todayISO() ? 'today' : ''}" data-mood-day="${iso}">
-          <span>${d}</span>
-          ${mood ? `<span class="cal-sub">${mood}</span>` : ''}
-        </button>`;
-    }
-    $('#cycleCalendarGrid').innerHTML = html;
-
-    // Supplements
-    $('#supplementsList').innerHTML = h.supplements
-      .map(
-        (s) => `
-      <div class="check-item ${s.done ? 'checked' : ''}">
-        <div>
-          <strong>${escapeHtml(s.name)}</strong>
-          <div class="text-muted">⏰ ${escapeHtml(s.timing)}</div>
-        </div>
-        <div class="flex-gap">
-          <button type="button" class="btn btn-sm ${s.done ? 'btn-mint' : 'btn-gold'}" data-toggle-supp="${s.id}">
-            ${s.done ? '✓ تم الاستخدام' : 'تم الاستخدام'}
-          </button>
-          <button type="button" class="btn btn-sm" data-del-supp="${s.id}">✕</button>
-        </div>
-      </div>`
-      )
-      .join('');
-
-    // Periodic Renewals
-    $('#renewalsList').innerHTML = h.renewals
-      .map((r) => {
-        const last = new Date(r.lastRenewed + 'T00:00:00');
-        const next = new Date(last);
-        next.setDate(last.getDate() + Number(r.cycleDays));
-        const rem = daysUntil(`${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, '0')}-${String(next.getDate()).padStart(2, '0')}`);
-        return `
-      <div class="glass-card-inner span-4">
-        <div class="flex-between mb-8">
-          <strong>${escapeHtml(r.name)}</strong>
-          <span class="badge ${rem <= 5 ? 'badge-peach' : 'badge-mint'}">${rem > 0 ? `متبقي ${rem} يوم` : 'حان وقت التجديد!'}</span>
-        </div>
-        <div class="text-muted mb-8">كل ${r.cycleDays} يوم • آخر تجديد: ${r.lastRenewed}</div>
-        <button type="button" class="btn btn-sm btn-gold" data-renew-item="${r.id}">🔄 تم التجديد</button>
-      </div>`;
-      })
-      .join('');
-
-    renderSkincareProtocol();
-  };
-
-  // =========================================================================
-  // Therapeutic Skincare & Body Renewal Protocol (Conflict Check + Weekly Tracker)
-  // =========================================================================
-  const SKINCARE_TIMING_META = {
-    morning: { label: '☀️ صباحي', isMorning: true, isEvening: false, weeklyTarget: 7 },
-    evening: { label: '🌙 مسائي', isMorning: false, isEvening: true, weeklyTarget: 7 },
-    both: { label: '☀️🌙 صباحي ومسائي', isMorning: true, isEvening: true, weeklyTarget: 7 },
-    twice_weekly: { label: '📅 مرتين أسبوعياً (مسائي)', isMorning: false, isEvening: true, weeklyTarget: 2 },
-    thrice_weekly: { label: '📅 3 مرات أسبوعياً (مسائي)', isMorning: false, isEvening: true, weeklyTarget: 3 },
-    weekly: { label: '📅 مرة أسبوعياً', isMorning: false, isEvening: true, weeklyTarget: 1 }
-  };
-
-  const SKINCARE_INGREDIENT_LABELS = {
-    gentle: '🌿 مرطب / مهدئ',
-    retinol: '🌙 ريتينول / ريتينويد',
-    vitc: '🍊 فيتامين C',
-    acids: '🧪 أحماض تقشير (AHA/BHA)',
-    benzoyl: '🛡️ بنزويل بيروكسايد',
-    niacinamide: '💎 نياسيناميد / تفتيح لطيف',
-    exfoliant: '✨ مقشر / سنفرة'
-  };
-
-  const ensureSkincareProtocol = () => {
-    if (!state.health) state.health = defaultState().health;
-    if (!state.health.skincareProtocol || typeof state.health.skincareProtocol !== 'object') {
-      state.health.skincareProtocol = defaultState().health.skincareProtocol;
-    }
-    const sp = state.health.skincareProtocol;
-    if (!Array.isArray(sp.plans) || !sp.plans.length) {
-      sp.plans = defaultState().health.skincareProtocol.plans;
-    }
-    if (!Array.isArray(sp.products)) sp.products = [];
-    if (!sp.activePlanFilter) sp.activePlanFilter = 'all';
-    return sp;
-  };
-
-  const getCurrentWeekDates = () => {
-    const now = new Date();
-    now.setHours(0, 0, 0, 0);
-    const sunday = new Date(now);
-    sunday.setDate(now.getDate() - now.getDay());
-    const labels = ['أحد', 'إثن', 'ثلا', 'أرب', 'خمي', 'جمع', 'سبت'];
-    const dates = [];
-    for (let i = 0; i < 7; i++) {
-      const dt = new Date(sunday);
-      dt.setDate(sunday.getDate() + i);
-      const iso = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
-      dates.push({ iso, label: labels[i] });
-    }
-    return dates;
-  };
-
-  const detectSkincareIngredient = (prod) => {
-    if (prod.ingredient && prod.ingredient !== 'gentle') return prod.ingredient;
-    const n = String(prod.name || '').toLowerCase();
-    if (/ريتينول|ريتينويد|تريتينوين|ديفرين|أكرتين|ادابالين|retinol|retinoid|tretinoin|adapalene|differin/.test(n)) return 'retinol';
-    if (/فيتامين\s*c|فيتامين\s*سي|vitamin\s*c|ascorbic/.test(n)) return 'vitc';
-    if (/جليكوليك|ساليسيليك|لاكتيك|أحماض|احماض|aha|bha|pha|glycolic|salicylic|azelaic/.test(n)) return 'acids';
-    if (/بنزويل|benzoyl/.test(n)) return 'benzoyl';
-    if (/مقشر|سنفرة|سكراب|scrub|exfoliat/.test(n)) return 'exfoliant';
-    if (/نياسيناميد|أربوتين|اربوتين|niacinamide|arbutin/.test(n)) return 'niacinamide';
-    return prod.ingredient || 'gentle';
-  };
-
-  const analyzeSkincareConflicts = (products) => {
-    const warnings = [];
-    const conflictIds = new Set();
-    const enriched = products.map((p) => ({
-      ...p,
-      detectedIng: detectSkincareIngredient(p),
-      meta: SKINCARE_TIMING_META[p.timing] || SKINCARE_TIMING_META.evening
-    }));
-
-    const sharesWindow = (a, b) => (a.meta.isMorning && b.meta.isMorning) || (a.meta.isEvening && b.meta.isEvening);
-
-    // 1. Sun sensitivity: Retinol or Acids scheduled in morning
-    const sunSensitiveMorning = enriched.filter((p) => (p.detectedIng === 'retinol' || p.detectedIng === 'acids') && p.meta.isMorning);
-    if (sunSensitiveMorning.length) {
-      sunSensitiveMorning.forEach((p) => conflictIds.add(p.id));
-      warnings.push(
-        `☀️ تنبيه حساسية الشمس: (${sunSensitiveMorning.map((p) => p.name).join('، ')}) مضاف في التوقيت الصباحي — الريتينول والأحماض يُفضّل استخدامها مساءً فقط مع الالتزام بواقي الشمس صباحاً.`
-      );
-    }
-
-    // 2. Pairwise ingredient conflicts
-    const seenPairs = new Set();
-    for (let i = 0; i < enriched.length; i++) {
-      for (let j = i + 1; j < enriched.length; j++) {
-        const a = enriched[i];
-        const b = enriched[j];
-        const pair = [a.detectedIng, b.detectedIng].sort().join('+');
-        const sameSlot = sharesWindow(a, b);
-
-        if (pair === 'acids+retinol' && sameSlot && !seenPairs.has('acids+retinol')) {
-          seenPairs.add('acids+retinol');
-          conflictIds.add(a.id);
-          conflictIds.add(b.id);
-          warnings.push(
-            `⚠️ تعارض مكونات (${a.name} + ${b.name}): الجمع بين الريتينول وأحماض التقشير في نفس التوقيت يسبب تهيّجاً وجفافاً — افصلي بينهما بأيام متبادلة (يوم ريتينول ويوم أحماض).`
-          );
-        } else if (pair === 'retinol+vitc' && sameSlot && !seenPairs.has('retinol+vitc')) {
-          seenPairs.add('retinol+vitc');
-          conflictIds.add(a.id);
-          conflictIds.add(b.id);
-          warnings.push(
-            `⚠️ تعارض مكونات (${a.name} + ${b.name}): يُفضّل وضع فيتامين C في الروتين الصباحي والريتينول في الروتين المسائي لتعزيز النتائج وتجنب التهيّج.`
-          );
-        } else if (pair === 'benzoyl+retinol' && sameSlot && !seenPairs.has('benzoyl+retinol')) {
-          seenPairs.add('benzoyl+retinol');
-          conflictIds.add(a.id);
-          conflictIds.add(b.id);
-          warnings.push(
-            `⚠️ تعارض مكونات (${a.name} + ${b.name}): البنزويل بيروكسايد قد يُضعف فعالية الريتينول — افصلي بينهما (صباحاً / مساءً).`
-          );
-        } else if (pair === 'acids+vitc' && sameSlot && !seenPairs.has('acids+vitc')) {
-          seenPairs.add('acids+vitc');
-          conflictIds.add(a.id);
-          conflictIds.add(b.id);
-          warnings.push(
-            `⚠️ تعارض مكونات (${a.name} + ${b.name}): استخدام فيتامين C مع أحماض التقشير في نفس التوقيت قد يرفع حساسية البشرة — اجعلي فيتامين C صباحاً والأحماض مساءً.`
-          );
-        } else if (
-          (a.detectedIng === 'acids' || a.detectedIng === 'exfoliant') &&
-          (b.detectedIng === 'acids' || b.detectedIng === 'exfoliant') &&
-          sameSlot &&
-          !seenPairs.has('double-exfoliant')
-        ) {
-          seenPairs.add('double-exfoliant');
-          conflictIds.add(a.id);
-          conflictIds.add(b.id);
-          warnings.push(
-            `⚠️ تنبيه فرط تقشير (${a.name} + ${b.name}): يوجد أكثر من مقشر في نفس التوقيت — اكتفي بمقشر واحد في الجلسة لحماية حاجز البشرة.`
-          );
-        }
-      }
-    }
-
-    return { warnings, conflictIds };
-  };
-
-  const renderSkincareProtocol = () => {
-    const sp = ensureSkincareProtocol();
-    const weekDates = getCurrentWeekDates();
-    const weekSet = new Set(weekDates.map((d) => d.iso));
-    const today = todayISO();
-
-    // Populate plan select dropdown
-    const planSelect = $('#skinProdPlanSelect');
-    if (planSelect) {
-      const prevVal = planSelect.value;
-      planSelect.innerHTML = sp.plans.map((pl) => `<option value="${pl.id}">${escapeHtml(pl.title)}</option>`).join('');
-      if (prevVal && sp.plans.some((pl) => pl.id === prevVal)) planSelect.value = prevVal;
-    }
-
-    // Render plans filter pills
-    const plansBar = $('#skincarePlansBar');
-    if (plansBar) {
-      plansBar.innerHTML =
-        `<button type="button" class="btn btn-sm ${sp.activePlanFilter === 'all' ? 'active-state' : ''}" data-skin-plan-filter="all">✨ كل الخطط (${sp.products.length})</button>` +
-        sp.plans
-          .map((pl) => {
-            const cnt = sp.products.filter((p) => p.planId === pl.id).length;
-            const isDefault = ['plan-spots', 'plan-stretch', 'plan-facehands'].includes(pl.id);
-            return `
-          <span class="skin-plan-pill-wrap">
-            <button type="button" class="btn btn-sm ${sp.activePlanFilter === pl.id ? 'active-state' : ''}" data-skin-plan-filter="${pl.id}" title="${escapeHtml(pl.goal || pl.title)}">
-              ${escapeHtml(pl.title)} (${cnt})
-            </button>
-            ${!isDefault ? `<button type="button" class="btn-mini-del" data-skin-plan-del="${pl.id}" title="حذف الخطة">✕</button>` : ''}
-          </span>`;
-          })
-          .join('');
-    }
-
-    // Weekly adherence calculation across all products
-    let totalDoneWeek = 0;
-    let totalTargetWeek = 0;
-    sp.products.forEach((p) => {
-      const meta = SKINCARE_TIMING_META[p.timing] || SKINCARE_TIMING_META.evening;
-      const dates = Array.isArray(p.appliedDates) ? p.appliedDates : [];
-      const doneThisWeek = dates.filter((d) => weekSet.has(d)).length;
-      totalDoneWeek += Math.min(doneThisWeek, meta.weeklyTarget);
-      totalTargetWeek += meta.weeklyTarget;
-    });
-    const weekPct = totalTargetWeek > 0 ? Math.min(100, Math.round((totalDoneWeek / totalTargetWeek) * 100)) : 0;
-
-    if ($('#skincareWeeklyBadge')) $('#skincareWeeklyBadge').textContent = `✨ التزام الأسبوع: ${weekPct}%`;
-    if ($('#skincareWeeklyStatsText')) {
-      $('#skincareWeeklyStatsText').textContent = `${totalDoneWeek} / ${totalTargetWeek} تطبيق هذا الأسبوع`;
-    }
-    if ($('#skincareWeeklyBar')) $('#skincareWeeklyBar').style.width = `${weekPct}%`;
-
-    // Smart Conflict Analysis
-    const { warnings, conflictIds } = analyzeSkincareConflicts(sp.products);
-    const banner = $('#skincareConflictBanner');
-    if (banner) {
-      if (warnings.length) {
-        banner.classList.remove('hidden', 'safe');
-        banner.classList.add('warning');
-        banner.innerHTML = `
-          <div class="skincare-conflict-title">🧠 تنبيه ذكي لتعارض المكونات (${warnings.length})</div>
-          <ul class="skincare-conflict-list">
-            ${warnings.map((w) => `<li>${escapeHtml(w)}</li>`).join('')}
-          </ul>`;
-      } else if (sp.products.length >= 2) {
-        banner.classList.remove('hidden', 'warning');
-        banner.classList.add('safe');
-        banner.innerHTML = '✅ الفحص الذكي للمكونات: لا يوجد تعارض بين منتجاتكِ المسجّلة — روتينكِ آمن ومتوازن ✨';
-      } else {
-        banner.classList.add('hidden');
-      }
-    }
-
-    // Render products grid
-    const listEl = $('#skincareProductsList');
-    if (!listEl) return;
-
-    const filtered = sp.products.filter((p) => sp.activePlanFilter === 'all' || p.planId === sp.activePlanFilter);
-    if (!filtered.length) {
-      listEl.innerHTML =
-        '<div class="span-12"><p class="text-muted">لا توجد منتجات علاجية مسجّلة في هذه الخطة بعد — أضيفي كريماتكِ أو سيروماتكِ أو مقشراتكِ لمتابعة الالتزام الأسبوعي وفحص التعارضات تلقائياً ✨🧴</p></div>';
-      return;
-    }
-
-    listEl.innerHTML = filtered
-      .map((p) => {
-        const meta = SKINCARE_TIMING_META[p.timing] || SKINCARE_TIMING_META.evening;
-        const plan = sp.plans.find((pl) => pl.id === p.planId);
-        const ingKey = detectSkincareIngredient(p);
-        const ingLabel = SKINCARE_INGREDIENT_LABELS[ingKey] || SKINCARE_INGREDIENT_LABELS.gentle;
-        const appliedDates = Array.isArray(p.appliedDates) ? p.appliedDates : [];
-        const appliedToday = appliedDates.includes(today);
-        const doneThisWeek = appliedDates.filter((d) => weekSet.has(d)).length;
-        const hasConflict = conflictIds.has(p.id);
-
-        return `
-      <div class="skincare-prod-card span-6 ${appliedToday ? 'applied-today' : ''} ${hasConflict ? 'has-conflict' : ''}">
-        <div class="flex-between" style="align-items:flex-start; gap:8px;">
-          <div>
-            <strong>${escapeHtml(p.name)}</strong>
-            <div class="flex-gap mt-4">
-              <span class="badge badge-sky">${escapeHtml(p.type || 'سيروم 💧')}</span>
-              <span class="badge badge-gold">${meta.label}</span>
-              <span class="badge badge-plum">${ingLabel}</span>
-              ${hasConflict ? '<span class="badge badge-peach">⚠️ راجعي التنبيه</span>' : ''}
-            </div>
-            ${plan ? `<div class="text-muted mt-4" style="font-size:0.8rem;">🎯 ${escapeHtml(plan.title)}</div>` : ''}
-          </div>
-          <button type="button" class="btn btn-sm" data-skin-del="${p.id}" title="حذف المنتج">✕</button>
-        </div>
-
-        <div class="skincare-week-strip mt-8">
-          <div class="flex-between mb-4" style="font-size:0.8rem;">
-            <span class="text-muted">الالتزام الأسبوعي:</span>
-            <strong class="${doneThisWeek >= meta.weeklyTarget ? 'text-mint' : 'text-gold'}">${doneThisWeek} / ${meta.weeklyTarget}</strong>
-          </div>
-          <div class="skincare-day-dots">
-            ${weekDates
-              .map((d) => {
-                const hit = appliedDates.includes(d.iso);
-                return `<span class="skin-day-dot ${hit ? 'hit' : ''} ${d.iso === today ? 'today' : ''}" title="${d.iso}">${d.label}</span>`;
-              })
-              .join('')}
-          </div>
-        </div>
-
-        <div class="flex-between mt-8">
-          <button type="button" class="btn btn-sm ${appliedToday ? 'btn-mint' : 'btn-primary'}" style="width:100%;" data-skin-apply="${p.id}">
-            ${appliedToday ? '✓ تم التطبيق اليوم ✨' : 'تم التطبيق ✨'}
-          </button>
-        </div>
-      </div>`;
-      })
-      .join('');
-  };
-
-  const renderInbodyChart = () => {
-    const metric = $('#inbodyMetricSelect').value;
-    const data = state.fitness.inbody;
-    const box = $('#inbodyChartBox');
-
-    if (!data.length) {
-      box.innerHTML = '<p class="text-muted">أضيفي قياسات InBody لعرض الرسم البياني.</p>';
-      return;
-    }
-
-    const vals = data.map((d) => Number(d[metric]));
-    const minVal = Math.min(...vals);
-    const maxVal = Math.max(...vals);
-    const pad = (maxVal - minVal) * 0.2 || 2;
-    const low = minVal - pad;
-    const high = maxVal + pad;
-
-    const W = 520;
-    const H = 175;
-    const padX = 36;
-    const padY = 24;
-
-    const pts = data.map((d, idx) => {
-      const x = data.length === 1 ? W / 2 : padX + (idx / (data.length - 1)) * (W - padX * 2);
-      const y = H - padY - ((Number(d[metric]) - low) / (high - low)) * (H - padY * 2);
-      return { x, y, val: d[metric], date: d.date.slice(5) };
-    });
-
-    const polyPoints = pts.map((p) => `${p.x},${p.y}`).join(' ');
-    const areaPoints = `${pts[0].x},${H - padY} ${polyPoints} ${pts[pts.length - 1].x},${H - padY}`;
-
-    box.innerHTML = `
-      <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:175px; overflow:visible;">
-        <defs>
-          <linearGradient id="inbodyGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.38" />
-            <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.02" />
-          </linearGradient>
-        </defs>
-        <polygon points="${areaPoints}" fill="url(#inbodyGrad)" />
-        <polyline points="${polyPoints}" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-        ${pts
-          .map(
-            (p) => `
-          <circle cx="${p.x}" cy="${p.y}" r="5" fill="#FDFBF7" stroke="#D4AF37" stroke-width="2.5" />
-          <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">${p.val}</text>
-          <text x="${p.x}" y="${H - 4}" text-anchor="middle" fill="currentColor" opacity="0.65" font-size="10">${p.date}</text>
-        `
-          )
-          .join('')}
-      </svg>`;
-  };
-
-  const renderFitness = () => {
-    const f = state.fitness;
-    $('#workoutsList').innerHTML = f.workouts
-      .map(
-        (w) => `
-      <div class="check-item ${w.done ? 'checked' : ''}">
-        <div class="check-left" data-toggle-workout="${w.id}">
-          <span class="custom-check">${w.done ? '✓' : ''}</span>
-          <span class="check-text">${escapeHtml(w.name)}</span>
-        </div>
-      </div>`
-      )
-      .join('');
-
-    $('#sleepHoursInput').value = f.sleepHours;
-    $('#dailyStepsInput').value = f.dailySteps;
-    renderInbodyChart();
-
-    // Appointments
-    const sorted = [...f.appointments].sort((a, b) => a.date.localeCompare(b.date));
-    $('#appointmentsList').innerHTML = sorted
-      .map((a) => {
-        const d = daysUntil(a.date);
-        const cd = d === 0 ? 'اليوم!' : d > 0 ? `متبقي ${d} يوم` : `مضى ${Math.abs(d)} يوم`;
-        const prepHtml =
-          a.prep && a.prep.length
-            ? `<div class="mt-8 flex-gap">${a.prep
-                .map(
-                  (p, i) => `
-                <button type="button" class="btn btn-sm ${a.prepDone[i] ? 'btn-mint' : ''}" data-toggle-prep="${a.id}:${i}">
-                  ${a.prepDone[i] ? '✓' : '○'} ${escapeHtml(p)}
-                </button>`
-                )
-                .join('')}</div>`
-            : '';
-        const hospBadge =
-          a.category === 'guests' && a.hospitalityType
-            ? `<span class="badge badge-peach">🫖 ضيافة: ${escapeHtml(a.hospitalityType)}</span>`
-            : '';
-        return `
-      <div class="appt-item cat-${a.category} span-4" style="flex-direction:column; align-items:stretch;">
-        <div class="flex-between">
-          <strong>${a.category === 'guests' ? '🫖 ' : ''}${escapeHtml(a.title)}</strong>
-          <span class="badge">${cd}</span>
-        </div>
-        <div class="flex-between mt-8">
-          <div class="flex-gap">
-            <span class="text-muted">📅 ${a.date}</span>
-            ${hospBadge}
-          </div>
-          <button type="button" class="btn btn-sm" data-del-appt="${a.id}">حذف</button>
-        </div>
-        ${prepHtml}
-      </div>`;
-      })
-      .join('');
-  };
-
-  let selectedShopRenewFilter = 'all';
-  let selectedAuditFilter = 'all';
-
-  const getShopRenewIcon = (cat) => {
-    if (cat === 'مكياج وتجميل') return '💄';
-    if (cat === 'ملابس وعبايات') return '👗';
-    if (cat === 'أحذية وحقائب') return '👠';
-    return '🧴';
-  };
-
-  const getAuditBadgeClass = (status) => {
-    if (status === 'غسيل جاف') return 'badge-sky';
-    if (status === 'تعديل') return 'badge-peach';
-    return 'badge-mint';
-  };
-
-  const renderWardrobe = () => {
-    const w = state.wardrobe || { outfits: [], shoppingRenewals: [], closetAudit: [], weekendBag: [] };
-    if (!Array.isArray(w.shoppingRenewals)) w.shoppingRenewals = [];
-
-    // 1. Shopping & Renewal Schedule Grid (Clothes & Makeup)
-    const shopBox = $('#shopRenewGrid');
-    if (shopBox) {
-      const pendingCount = w.shoppingRenewals.filter((x) => !x.purchased).length;
-      if ($('#shopRenewCountBadge')) {
-        $('#shopRenewCountBadge').textContent = `${pendingCount} عنصر قادم`;
-      }
-      const list = [...w.shoppingRenewals]
-        .filter((item) => selectedShopRenewFilter === 'all' || item.category === selectedShopRenewFilter)
-        .sort((a, b) => {
-          if (Boolean(a.purchased) !== Boolean(b.purchased)) return a.purchased ? 1 : -1;
-          return (a.date || '9999-12-31').localeCompare(b.date || '9999-12-31');
-        });
-
-      shopBox.innerHTML = list.length
-        ? list
-            .map((item) => {
-              const d = item.date ? daysUntil(item.date) : null;
-              const isDueSoon = !item.purchased && d !== null && d <= 7;
-              const cdText = item.purchased
-                ? '✅ تم الشراء / التجديد'
-                : d === null
-                  ? 'بدون تاريخ محدد'
-                  : d === 0
-                    ? 'اليوم! 🛍️'
-                    : d > 0
-                      ? `متبقي ${d} يوم`
-                      : `حان وقت التجديد ✨`;
-              return `
-          <div class="shop-renew-card ${item.purchased ? 'purchased' : ''} ${isDueSoon ? 'due-soon' : ''} span-6">
-            <div class="flex-between">
-              <span class="badge badge-plum">${getShopRenewIcon(item.category)} ${escapeHtml(item.category)}</span>
-              <span class="badge ${item.purchased ? 'badge-mint' : isDueSoon ? 'badge-gold' : ''}">${cdText}</span>
-            </div>
-            <strong style="font-size:0.98rem;">${escapeHtml(item.name)}</strong>
-            ${item.date ? `<div class="text-muted" style="font-size:0.8rem;">📅 الموعد: ${escapeHtml(item.date)}</div>` : ''}
-            ${item.note ? `<div class="text-muted" style="font-size:0.8rem;">📝 ${escapeHtml(item.note)}</div>` : ''}
-            <div class="flex-between mt-4">
-              <button type="button" class="btn btn-sm ${item.purchased ? 'btn-mint' : 'btn-gold'}" data-toggle-shoprenew="${item.id}">
-                ${item.purchased ? '↺ إعادة للقائمة' : '✓ تم الشراء / التجديد'}
-              </button>
-              <button type="button" class="btn btn-sm" data-del-shoprenew="${item.id}" title="حذف">✕</button>
-            </div>
-          </div>`;
-            })
-            .join('')
-        : '<p class="text-muted span-12">لا توجد مواعيد شراء أو تجديد في هذا التصنيف بعد — أضيفي أول منتج مكياج أو قطعة ملابس 🛍️💄</p>';
-    }
-
-    // 2. Closet Audit List
-    const auditBox = $('#closetAuditList');
-    if (auditBox) {
-      const items = (w.closetAudit || []).filter(
-        (i) => selectedAuditFilter === 'all' || i.status === selectedAuditFilter
-      );
-      auditBox.innerHTML = items.length
-        ? items
-            .map(
-              (item) => `
-          <div class="check-item ${item.done ? 'checked' : ''}">
-            <div class="check-left" data-toggle-audit="${item.id}">
-              <span class="custom-check">${item.done ? '✓' : ''}</span>
-              <div>
-                <div class="check-text">${escapeHtml(item.name)}</div>
-                ${item.note ? `<div class="text-muted" style="font-size:0.75rem;">${escapeHtml(item.note)}</div>` : ''}
-              </div>
-            </div>
-            <div class="flex-gap">
-              <span class="badge ${getAuditBadgeClass(item.status)}">${escapeHtml(item.status)}</span>
-              <button type="button" class="btn btn-sm" data-del-audit="${item.id}" title="حذف">✕</button>
-            </div>
-          </div>`
-            )
-            .join('')
-        : '<p class="text-muted">غرفة الملابس مرتبة تماماً ولا توجد قطع معلّقة هنا ✨</p>';
-    }
-
-    // 3. Weekend Bag Checklist
-    const bagBox = $('#weekendBagList');
-    if (bagBox) {
-      const bag = w.weekendBag || [];
-      const doneBag = bag.filter((b) => b.done).length;
-      if ($('#weekendBagCountBadge')) {
-        $('#weekendBagCountBadge').textContent = `${doneBag} / ${bag.length} جاهز`;
-      }
-      bagBox.innerHTML = bag.length
-        ? bag
-            .map(
-              (item) => `
-          <div class="check-item span-6 ${item.done ? 'checked' : ''}">
-            <div class="check-left" data-toggle-bag="${item.id}">
-              <span class="custom-check">${item.done ? '✓' : ''}</span>
-              <span class="check-text">${escapeHtml(item.text)}</span>
-            </div>
-            <button type="button" class="btn btn-sm" data-del-bag="${item.id}" title="حذف">✕</button>
-          </div>`
-            )
-            .join('')
-        : '<p class="text-muted span-12">أضيفي أساسيات حقيبة الويكند هنا 🧳</p>';
-    }
-  };
-
-  let selectedSpotRating = 5;
-  let selectedSpotVerdict = 'return'; // 'return' | 'once'
-
-  const renderVault = () => {
-    // 1. Saved Inspiration
-    const filterVal = $('#inspFilterSelect') ? $('#inspFilterSelect').value : 'all';
-    const items = (state.inspirations || []).filter((i) => filterVal === 'all' || i.category === filterVal);
-    const inspBox = $('#inspirationVaultList');
-    if (inspBox) {
-      inspBox.innerHTML = items.length
-        ? items
-            .map(
-              (item) => `
-          <div class="vault-card span-6">
-            <div>
-              <div class="flex-between mb-8">
-                <span class="badge badge-plum">${escapeHtml(item.category)}</span>
-                <button type="button" class="btn btn-sm" data-del-insp="${item.id}" title="حذف">✕</button>
-              </div>
-              <strong>${escapeHtml(item.title)}</strong>
-              ${
-                item.url
-                  ? `<div class="mt-8"><a class="vault-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">🔗 فتح الرابط ↗</a></div>`
-                  : ''
-              }
-            </div>
-            <div class="flex-gap mt-8">
-              <button type="button" class="btn btn-sm btn-gold" style="flex:1;" data-move-insp="${item.id}">
-                ⚡ نقل إلى مهام اليوم
-              </button>
-              <button type="button" class="btn btn-sm btn-sky" data-grocery-insp="${item.id}">
-                🛒 أضف للمقاضي
-              </button>
-            </div>
-          </div>`
-            )
-            .join('')
-        : '<p class="text-muted span-12">لا توجد عناصر محفوظة في هذا التصنيف بعد — أضيفي أول فيديو أو روتين ملهم!</p>';
-    }
-
-    // 2. My Spots & Reviews
-    const spotsBox = $('#spotsReviewsList');
-    if (spotsBox) {
-      const spots = state.spots || [];
-      spotsBox.innerHTML = spots.length
-        ? spots
-            .map((s) => {
-              const stars = '★'.repeat(s.rating) + '☆'.repeat(5 - s.rating);
-              return `
-          <div class="vault-card span-6">
-            <div>
-              <div class="flex-between mb-8">
-                <span class="badge badge-sky">${escapeHtml(s.category)}</span>
-                <span class="stars-display" title="${s.rating} من 5">${stars}</span>
-              </div>
-              <strong style="font-size:1rem;">${escapeHtml(s.name)}</strong>
-              ${s.note ? `<p class="text-muted mt-8">📝 ${escapeHtml(s.note)}</p>` : ''}
-            </div>
-            <div class="flex-between mt-8">
-              <button type="button" class="btn btn-sm ${s.worthReturning ? 'btn-peach' : ''}" data-toggle-spot-verdict="${s.id}">
-                ${s.worthReturning ? '❤️ يستحق العودة' : '✨ تجربة لمرة واحدة'}
-              </button>
-              <button type="button" class="btn btn-sm" data-del-spot="${s.id}">حذف</button>
-            </div>
-          </div>`;
-            })
-            .join('')
-        : '<p class="text-muted span-12">سجّلي أول مطعم أو مقهى جربتيه مع تقييمك بالنجوم الذهبية ✨</p>';
-    }
-  };
-
-  const renderSyncModal = () => {
-    if (!window.AuraSync) return;
-    const st = window.AuraSync.getStatus();
-    const cfg = window.AuraSync.getCloudConfig() || {};
-    const statusText =
-      st.mode === 'connected'
-        ? 'متصل بالسحابة ☁️'
-        : st.mode === 'configured'
-        ? 'تم حفظ إعدادات Firebase (جاهز للتفعيل) ☁️'
-        : 'حفظ محلي نشط + بنية مهيأة لـ Firebase ✅';
-    $('#syncStatusSummary').innerHTML = `
-      <div class="flex-between mb-8"><strong>الحالة:</strong><span class="badge badge-mint">${statusText}</span></div>
-      <div class="text-muted">معرّف الجهاز: <code>${escapeHtml(st.deviceId)}</code> • الإصدار: v${st.schemaVersion}</div>
-      <div class="text-muted mt-8">آخر حفظ محلي: ${st.lastLocalSave ? new Date(st.lastLocalSave).toLocaleString('ar-SA') : 'الآن'}</div>
-    `;
-    $('#firebaseProjectIdInput').value = cfg.projectId || '';
-    $('#firebaseApiKeyInput').value = cfg.apiKey || '';
-  };
-
-  // =========================================================================
-  // Triple Date System & Daily Spiritual Card (Mafatih al-Jinan + Ja'fari)
-  // =========================================================================
-  let currentSpiritualBundle = null;
-  let currentSmartTaskFilter = 'today';
-
-  const SECTION_META = {
-    cleaning: { label: 'تنظيف', icon: '🏡', badgeClass: 'badge-mint' },
-    care: { label: 'عناية', icon: '🌸', badgeClass: 'badge-peach' },
-    study: { label: 'دراسة', icon: '📘', badgeClass: 'badge-sky' },
-    general: { label: 'مهام عامة', icon: '✨', badgeClass: 'badge-plum' }
-  };
-
-  const RECURRENCE_LABELS = {
-    once: 'مرة واحدة',
-    daily: 'يومي',
-    every2days: 'كل يومين',
-    weekly: 'أسبوعي',
-    monthly: 'شهري',
-    smart: 'تلقائي ذكي 🤖'
-  };
-
-  const ensureSpiritualState = () => {
-    if (!state.spiritual || typeof state.spiritual !== 'object') {
-      state.spiritual = { jafariOffset: 0, tasbihDate: '', tasbihCount: 0, readerFontRem: 1.18 };
-    }
-    const today = todayISO();
-    if (state.spiritual.tasbihDate !== today) {
-      state.spiritual.tasbihDate = today;
-      state.spiritual.tasbihCount = 0;
-    }
-    if (!Array.isArray(state.husbandDays)) state.husbandDays = [5, 6];
-    if (!Array.isArray(state.smartTasks)) state.smartTasks = [];
-  };
-
-  const openSpiritualReader = (title, source, fullText) => {
-    ensureSpiritualState();
-    const titleEl = $('#readerModalTitle');
-    const srcEl = $('#readerModalSource');
-    const contentEl = $('#readerModalContent');
-    if (!titleEl || !contentEl) return;
-    titleEl.textContent = title || 'قراءة الدعاء';
-    if (srcEl) srcEl.textContent = source || 'مفاتيح الجنان';
-    contentEl.textContent = fullText || '';
-    contentEl.style.fontSize = `${state.spiritual.readerFontRem || 1.18}rem`;
-    openModal('spiritualReaderModal');
-  };
-
-  const renderSpiritualAndDates = () => {
-    if (!window.AuraSpiritual) return;
-    ensureSpiritualState();
-
-    const now = new Date();
-    const offset = parseInt(state.spiritual.jafariOffset, 10) || 0;
-    const bundle = window.AuraSpiritual.getDailyBundle(now, offset);
-    currentSpiritualBundle = bundle;
-
-    // 1. Top Bar Triple Dates
-    const gregEl = $('#headerGregDate');
-    const uqEl = $('#headerUmmAlQuraDate');
-    const jafEl = $('#headerJafariDate');
-    const offEl = $('#jafariOffsetBadge');
-    if (gregEl) gregEl.textContent = bundle.gregorian.full;
-    if (uqEl) uqEl.textContent = `${bundle.ummAlQura.weekday}، ${bundle.ummAlQura.formatted}`;
-    if (jafEl) jafEl.textContent = bundle.jafari.formatted;
-    if (offEl) offEl.textContent = offset > 0 ? `+${offset}` : String(offset);
-
-    // 2. Occasion Visual State (joy | mourning | special | normal)
-    const occ = bundle.occasion || { type: 'normal' };
-    document.documentElement.setAttribute('data-occasion-mood', occ.type || 'normal');
-
-    const cardEl = $('#spiritualDailyCard');
-    const emblemEl = $('#spiritualEmblem');
-    const subEl = $('#spiritualDateSub');
-    const badgeEl = $('#spiritualOccasionBadge');
-    const bannerEl = $('#spiritualOccasionBanner');
-    const bIconEl = $('#occasionBannerIcon');
-    const bTitleEl = $('#occasionBannerTitle');
-    const bMsgEl = $('#occasionBannerMsg');
-
-    if (cardEl) cardEl.setAttribute('data-occasion', occ.type || 'normal');
-    if (subEl) subEl.textContent = `${bundle.weekly.dayName} • ${bundle.jafari.formatted} (التقويم الجعفري الشرعي)`;
-
-    if (occ.type === 'joy') {
-      if (emblemEl) emblemEl.textContent = '🎊';
-      if (badgeEl) {
-        badgeEl.className = 'badge badge-gold spiritual-occasion-pill';
-        badgeEl.textContent = '🎊✨ يوم فرح ومناسبة سعيدة';
-        badgeEl.classList.remove('hidden');
-      }
-      if (bannerEl) {
-        bIconEl.textContent = '🎊✨';
-        bTitleEl.textContent = occ.title;
-        bMsgEl.textContent = occ.message;
-        bannerEl.classList.remove('hidden');
-      }
-    } else if (occ.type === 'mourning') {
-      if (emblemEl) emblemEl.textContent = '🏴';
-      if (badgeEl) {
-        badgeEl.className = 'badge spiritual-occasion-pill';
-        badgeEl.textContent = '🏴🕊️ يوم عزاء ومواساة (تأثيرات الاحتفال هادئة)';
-        badgeEl.classList.remove('hidden');
-      }
-      if (bannerEl) {
-        bIconEl.textContent = '🏴🕊️';
-        bTitleEl.textContent = occ.title;
-        bMsgEl.textContent = occ.message;
-        bannerEl.classList.remove('hidden');
-      }
-    } else if (occ.type === 'special') {
-      if (emblemEl) emblemEl.textContent = '🌿';
-      if (badgeEl) {
-        badgeEl.className = 'badge badge-mint spiritual-occasion-pill';
-        badgeEl.textContent = '🌿 يوم مميز ومستحبات';
-        badgeEl.classList.remove('hidden');
-      }
-      if (bannerEl) {
-        bIconEl.textContent = '🌿';
-        bTitleEl.textContent = occ.title;
-        bMsgEl.textContent = occ.message;
-        bannerEl.classList.remove('hidden');
-      }
-    } else {
-      if (emblemEl) emblemEl.textContent = '🕌';
-      if (badgeEl) badgeEl.classList.add('hidden');
-      if (bannerEl) bannerEl.classList.add('hidden');
-    }
-
-    // 3. Daily Dua
-    if ($('#dailyDuaTitle')) $('#dailyDuaTitle').textContent = bundle.weekly.dua.title;
-    if ($('#dailyDuaSource')) $('#dailyDuaSource').textContent = bundle.weekly.dua.source;
-    if ($('#dailyDuaExcerpt')) $('#dailyDuaExcerpt').textContent = bundle.weekly.dua.excerpt;
-
-    // 4. Daily Dhikr & Interactive Tasbih Counter
-    const target = bundle.weekly.dhikr.target || 100;
-    const count = state.spiritual.tasbihCount || 0;
-    const pct = Math.min(100, Math.round((count / target) * 100));
-    if ($('#dailyDhikrText')) $('#dailyDhikrText').textContent = bundle.weekly.dhikr.text;
-    if ($('#dailyDhikrVirtue')) $('#dailyDhikrVirtue').textContent = bundle.weekly.dhikr.virtue;
-    if ($('#tasbihCountBadge')) $('#tasbihCountBadge').textContent = `${count} / ${target}`;
-    if ($('#tasbihTapCount')) $('#tasbihTapCount').textContent = String(count);
-    if ($('#tasbihProgressBar')) $('#tasbihProgressBar').style.width = `${pct}%`;
-
-    // 5. Daily Ziyarah
-    if ($('#dailyZiyarahDay')) $('#dailyZiyarahDay').textContent = `يوم ${bundle.weekly.dayName}`;
-    if ($('#dailyZiyarahTitle')) $('#dailyZiyarahTitle').textContent = bundle.weekly.ziyarah.title;
-    if ($('#dailyZiyarahExcerpt')) $('#dailyZiyarahExcerpt').textContent = bundle.weekly.ziyarah.excerpt;
-
-    // 6. Extra Recommended Deeds
-    const extraEl = $('#extraDeedsList');
-    if (extraEl) {
-      extraEl.innerHTML = (bundle.extraDeeds || [])
-        .map(
-          (d) => `
-          <div class="extra-deed-item">
-            <div class="extra-deed-top">
-              <span>${d.icon} ${escapeHtml(d.title)}</span>
-              ${
-                d.textKey
-                  ? `<button type="button" class="btn-mini-adj" data-read-extra="${escapeHtml(d.textKey)}">قراءة 📖</button>`
-                  : ''
-              }
-            </div>
-            <div class="extra-deed-desc">${escapeHtml(d.desc)}</div>
-          </div>`
-        )
-        .join('');
-    }
-  };
-
-  // =========================================================================
-  // Smart Task Recurrence & Auto-Scheduler (Sun-Thu, away from Husband Days)
-  // =========================================================================
-  const pickSmartAutoDay = () => {
-    ensureSpiritualState();
-    const weekdays = (window.AuraSpiritual && window.AuraSpiritual.ARABIC_WEEKDAYS) || [
-      'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'
-    ];
-    const husbandSet = new Set((state.husbandDays || [5, 6]).map(Number));
-    let candidates = [0, 1, 2, 3, 4].filter((d) => !husbandSet.has(d));
-    if (!candidates.length) candidates = [0, 1, 2, 3, 4];
-
-    const loads = {};
-    candidates.forEach((d) => {
-      let score = 0;
-      // 1. Existing rooms cleaning tasks on day d
-      const roomDay = (state.roomsSchedule || []).find((r) => Number(r.dayIndex) === d);
-      if (roomDay && Array.isArray(roomDay.tasks)) {
-        score += roomDay.tasks.length;
-      }
-      // 2. Existing weekly / smart tasks scheduled on day d
-      (state.smartTasks || []).forEach((t) => {
-        if ((t.recurrence === 'weekly' || t.recurrence === 'smart') && Number(t.weekDay) === d) {
-          score += 1;
-        }
-      });
-      // 3. Upcoming appointments within next 7 days falling on weekday d
-      ((state.fitness && state.fitness.appointments) || []).forEach((a) => {
-        if (!a.date) return;
-        const diff = daysUntil(a.date);
-        if (diff >= 0 && diff <= 7) {
-          const dt = new Date(a.date + 'T00:00:00');
-          if (dt.getDay() === d) score += 1;
-        }
-      });
-      loads[d] = score;
-    });
-
-    let bestDay = candidates[0];
-    let bestLoad = loads[bestDay];
-    candidates.forEach((d) => {
-      if (loads[d] < bestLoad) {
-        bestDay = d;
-        bestLoad = loads[d];
-      }
-    });
-
-    const dayName = weekdays[bestDay] || 'الخميس';
-    const reason =
-      bestLoad === 0
-        ? `تم اختيار يوم ${dayName} لأنه فارغ تماماً (0 مهام مزدحمة) وبعيد عن أيام تواجد زوجك 🤍`
-        : `تم اختيار يوم ${dayName} لأنه الأقل ازدحاماً (${bestLoad} مهام فقط) بين الأحد والخميس وبعيد عن أيام تواجد زوجك 🤍`;
-
-    return { dayIndex: bestDay, dayName, load: bestLoad, reason };
-  };
-
-  const isSmartTaskDueToday = (task, now = new Date()) => {
-    const todayStr = todayISO();
-    const dow = now.getDay();
-    const dom = now.getDate();
-
-    switch (task.recurrence) {
-      case 'daily':
-        return true;
-      case 'every2days': {
-        if (!task.startDate) return true;
-        const start = new Date(task.startDate + 'T00:00:00');
-        const cur = new Date(todayStr + 'T00:00:00');
-        const diffDays = Math.round((cur - start) / 86400000);
-        return diffDays >= 0 && diffDays % 2 === 0;
-      }
-      case 'weekly':
-      case 'smart':
-        return dow === Number(task.weekDay);
-      case 'monthly':
-        return dom === Number(task.monthDay);
-      case 'once':
-      default: {
-        const doneAny = task.completedDates && Object.keys(task.completedDates).length > 0;
-        if (doneAny && !(task.completedDates && task.completedDates[todayStr])) return false;
-        return !task.startDate || task.startDate <= todayStr;
-      }
-    }
-  };
-
-  const describeSmartTaskSchedule = (task) => {
-    const weekdays = (window.AuraSpiritual && window.AuraSpiritual.ARABIC_WEEKDAYS) || [
-      'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'
-    ];
-    if (task.recurrence === 'weekly') return `كل ${weekdays[Number(task.weekDay)] || ''}`;
-    if (task.recurrence === 'smart') return `🤖 تلقائي ذكي: كل ${weekdays[Number(task.weekDay)] || ''}`;
-    if (task.recurrence === 'monthly') return `يوم ${task.monthDay || 1} من كل شهر`;
-    return RECURRENCE_LABELS[task.recurrence] || 'مرة واحدة';
-  };
-
-  const renderSmartTaskRow = (task, showSectionBadge = true) => {
-    const todayStr = todayISO();
-    const isDoneToday = Boolean(task.completedDates && task.completedDates[todayStr]);
-    const dueToday = isSmartTaskDueToday(task);
-    const sec = SECTION_META[task.section] || SECTION_META.general;
-    const schedLabel = describeSmartTaskSchedule(task);
-
-    return `
-      <div class="check-item ${isDoneToday ? 'done' : ''}">
-        <label>
-          <input type="checkbox" data-toggle-st="${escapeHtml(task.id)}" ${isDoneToday ? 'checked' : ''} />
-          <div>
-            <span>${escapeHtml(task.title)}</span>
-            <div class="smart-task-meta">
-              ${showSectionBadge ? `<span class="badge ${sec.badgeClass}">${sec.icon} ${sec.label}</span>` : ''}
-              <span class="badge badge-gold">🔄 ${escapeHtml(schedLabel)}</span>
-              ${dueToday ? `<span class="badge badge-mint">مستحقة اليوم</span>` : `<span class="badge">مجدولة لاحقاً</span>`}
-            </div>
-            ${task.autoReason ? `<div class="text-muted" style="font-size:0.75rem; margin-top:3px;">${escapeHtml(task.autoReason)}</div>` : ''}
-          </div>
-        </label>
-        <button type="button" class="btn btn-icon btn-sm" data-del-st="${escapeHtml(task.id)}" title="حذف المهمة">✕</button>
-      </div>
-    `;
-  };
-
-  const updateSmartAutoPreviewUI = () => {
-    const rec = $('#smartTaskRecurrenceSelect') ? $('#smartTaskRecurrenceSelect').value : 'once';
-    const wWrap = $('#smartTaskWeeklyWrap');
-    const mWrap = $('#smartTaskMonthlyWrap');
-    const aPrev = $('#smartTaskAutoPreview');
-    if (wWrap) wWrap.classList.toggle('hidden', rec !== 'weekly');
-    if (mWrap) mWrap.classList.toggle('hidden', rec !== 'monthly');
-    if (aPrev) {
-      if (rec === 'smart') {
-        const pick = pickSmartAutoDay();
-        if ($('#smartAutoDayBadge')) $('#smartAutoDayBadge').textContent = `يوم ${pick.dayName}`;
-        if ($('#smartAutoReasonText')) $('#smartAutoReasonText').textContent = pick.reason;
-        aPrev.classList.remove('hidden');
-      } else {
-        aPrev.classList.add('hidden');
-      }
-    }
-  };
-
-  const renderSmartTasks = () => {
-    ensureSpiritualState();
-    const weekdays = (window.AuraSpiritual && window.AuraSpiritual.ARABIC_WEEKDAYS) || [
-      'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'
-    ];
-
-    // 1. Render Husband Presence Days picker in Planner
-    const hPicker = $('#husbandDaysPicker');
-    if (hPicker) {
-      const hSet = new Set((state.husbandDays || [5, 6]).map(Number));
-      hPicker.innerHTML = weekdays
-        .map(
-          (name, idx) => `
-          <button type="button" class="day-chip-btn ${hSet.has(idx) ? 'active' : ''}" data-toggle-hday="${idx}">
-            ${hSet.has(idx) ? '🤍 ' : ''}${name}
-          </button>`
-        )
-        .join('');
-    }
-
-    // 2. Render Planner Hub list (with filter)
-    const plannerList = $('#plannerSmartTasksList');
-    if (plannerList) {
-      let tasks = [...(state.smartTasks || [])];
-      if (currentSmartTaskFilter === 'today') {
-        tasks = tasks.filter((t) => isSmartTaskDueToday(t));
-      } else if (currentSmartTaskFilter !== 'all') {
-        tasks = tasks.filter((t) => t.section === currentSmartTaskFilter);
-      }
-      plannerList.innerHTML = tasks.length
-        ? tasks.map((t) => renderSmartTaskRow(t, true)).join('')
-        : `<div class="glass-card-inner text-muted" style="text-align:center;">
-            ${currentSmartTaskFilter === 'today'
-              ? 'لا توجد مهام متكررة مستحقة اليوم ✨ اضغطي "+ مهمة جديدة بتكرار مرن 🔄" لإضافة مهامك!'
-              : 'لا توجد مهام في هذا القسم بعد — أضيفي أول مهمة متكررة أو ذكية الآن 🔄'}
-           </div>`;
-    }
-
-    // 3. Render Section-specific lists (cleaning, care, study)
-    ['cleaning', 'care', 'study'].forEach((secKey) => {
-      const el = $(`#sectionSmartTasks-${secKey}`);
-      if (!el) return;
-      const list = (state.smartTasks || []).filter((t) => t.section === secKey);
-      el.innerHTML = list.length
-        ? list.map((t) => renderSmartTaskRow(t, false)).join('')
-        : `<div class="glass-card-inner text-muted" style="text-align:center; font-size:0.85rem;">
-            لا توجد مهام متكررة في قسم ${SECTION_META[secKey].label} بعد — أضيفي مهمة بتكرار مرن أو تحديد ذكي 🤖
-           </div>`;
-    });
-  };
-
-  const renderAll = () => {
-    applyTheme();
-    applyModes();
-    renderSpiritualAndDates();
-    renderSmartTasks();
-    renderOverview();
-    renderPlanner();
-    renderCareer();
-    renderHome();
-    renderFinance();
-    renderKitchen();
-    renderCoffee();
-    renderHealth();
-    renderFitness();
-    renderWardrobe();
-    renderVault();
-  };
-
-  // =========================================================================
-  // Google AI Mode Smart Integration (Copy + Open)
-  // =========================================================================
-  const triggerGoogleAI = async (promptText, label) => {
-    try {
-      await navigator.clipboard.writeText(promptText);
-      showToast(`✅ تم نسخ "${label}" وفتح Google AI Mode!`);
-    } catch {
-      showToast(`✨ جاري فتح Google AI Mode — ${label}`);
-    }
-    const url = `https://www.google.com/search?udm=50&q=${encodeURIComponent(promptText)}`;
-    window.open(url, '_blank', 'noopener');
-  };
-
-  // =========================================================================
-  // Event Listeners
-  // =========================================================================
-  const bindEvents = () => {
-    // Dual Theme Switcher
-    $('#themeToggleBtn').addEventListener('click', () => {
-      state.theme = state.theme === 'pastel' ? 'victorian' : 'pastel';
-      saveState();
-      applyTheme();
-      showToast(state.theme === 'victorian' ? '🌙 تم تفعيل الوضع الليلي الفيكتوري' : '☀️ تم تفعيل الوضع النهاري الباستيل');
-    });
-
-    // Weekly Mode Switcher
-    $$('[data-weekmode]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.weekMode = btn.dataset.weekmode;
-        saveState();
-        renderAll();
-        showToast(state.weekMode === 'husband' ? '🤍 وضع تواجد زوجي / الويكند مفعّل' : '✨ وضع الإنجاز (الأحد - الخميس) مفعّل');
-      });
-    });
-
-    // Energy Buttons
-    $$('.energy-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.energy = btn.dataset.energy;
-        saveState();
-        applyModes();
-      });
-    });
-
-    // Mandatory Rest Day
-    const toggleRest = () => {
-      state.restDay = !state.restDay;
-      saveState();
-      applyModes();
-      if (state.restDay) showToast('🐼🌿 يوم راحة إجبارية — استرخي تماماً بدون أي تأنيب!');
-    };
-    $('#restDayBtn').addEventListener('click', toggleRest);
-    $('#endRestDayBtn').addEventListener('click', toggleRest);
-
-    // Focus Mode (Hide completed tasks & secondary sections)
-    const toggleFocusMode = () => {
-      state.focusMode = !state.focusMode;
-      saveState();
-      applyModes();
-      showToast(state.focusMode ? '🎯 تم تفعيل وضع التركيز — المهام المتبقية لليوم فقط!' : '✨ تم إغلاق وضع التركيز وعرض كل الأقسام.');
-    };
-    if ($('#focusModeBtn')) $('#focusModeBtn').addEventListener('click', toggleFocusMode);
-    if ($('#exitFocusModeBtn')) $('#exitFocusModeBtn').addEventListener('click', toggleFocusMode);
-
-    // Tabs Navigation & Quick Jumps
-    $$('.nav-tab').forEach((tab) => tab.addEventListener('click', () => switchTab(tab.dataset.tab)));
-    $$('[data-goto]').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.goto)));
-
-    // Fresh Start Without Resetting Streak
-    const handleFreshStart = (e) => {
-      state.coreGoals.forEach((g) => (g.done = false));
-      saveState();
-      burstSparkles(e.clientX, e.clientY);
-      renderAll();
-      showToast(`✨ بداية جديدة من هذه اللحظة! سلسلتك (${state.streak} أيام) محفوظة بالكامل.`);
-    };
-    $('#freshStartBtn').addEventListener('click', handleFreshStart);
-    $('#freshStartOverviewBtn').addEventListener('click', handleFreshStart);
-
-    // Random 10-Min Step Modal
-    $('#randomStepBtn').addEventListener('click', () => {
-      rollRandomStep();
-      openModal('randomStepModal');
-    });
-    $('#rerollStepBtn').addEventListener('click', rollRandomStep);
-    $('#startRandomTimerBtn').addEventListener('click', () => {
-      if (randomTimerInterval) clearInterval(randomTimerInterval);
-      showToast('⏱️ انطلقنا! 10 دقائق فقط وتنتهي الخطوة!');
-      randomTimerInterval = setInterval(() => {
-        randomSeconds--;
-        $('#randomTimerDisplay').textContent = formatTimer(Math.max(0, randomSeconds));
-        if (randomSeconds <= 0) {
-          clearInterval(randomTimerInterval);
-          burstSparkles();
-          showToast('🎉 رائعة! أنجزتِ خطوة الـ 10 دقائق!');
-        }
-      }, 1000);
-    });
-
-    // Quick Idea FAB & Modal
-    const openIdea = () => {
-      $('#ideaTextInput').value = '';
-      openModal('ideaModal');
-    };
-    $('#fabQuickIdea').addEventListener('click', openIdea);
-    $('#openIdeaModalFromCard').addEventListener('click', openIdea);
-    $('#saveIdeaBtn').addEventListener('click', () => {
-      const text = $('#ideaTextInput').value.trim();
-      if (!text) return;
-      state.ideas.unshift({ id: Date.now(), category: $('#ideaCategorySelect').value, text });
-      saveState();
-      closeModal('ideaModal');
-      renderOverview();
-      burstSparkles();
-      showToast('💡 تم حفظ فكرتكِ بنجاح!');
-    });
-
-    // Close modals
-    $$('[data-close-modal]').forEach((btn) => btn.addEventListener('click', () => closeModal(btn.dataset.closeModal)));
-    $$('.modal-backdrop').forEach((bg) => {
-      bg.addEventListener('click', (e) => {
-        if (e.target === bg) bg.classList.remove('open');
-      });
-    });
-
-    // Date Night & Me-Time Deck
-    $$('[data-deck]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        currentDeckMode = btn.dataset.deck;
-        $$('[data-deck]').forEach((b) => b.classList.toggle('active', b === btn));
-      });
-    });
-    $('#drawDeckCardBtn').addEventListener('click', () => drawFromDeck(currentDeckMode));
-    $('#quickDrawSoloBtn').addEventListener('click', () => drawFromDeck('solo'));
-    $('#quickDrawCoupleBtn').addEventListener('click', () => drawFromDeck('couple'));
-
-    // Win Jar
-    $('#addWinBtn').addEventListener('click', (e) => {
-      const val = $('#winInput').value.trim();
-      if (!val) return;
-      state.wins.push({ id: Date.now(), text: val, date: todayISO() });
-      $('#winInput').value = '';
-      saveState();
-      burstSparkles(e.clientX, e.clientY);
-      renderPlanner();
-      showToast('✨ أُضيف إنجازكِ إلى خزنة الامتنان!');
-    });
-
-    const pickRandomWin = () => {
-      if (!state.wins.length) return showToast('أضيفي أول انتصار صغير في خزنتك ✨');
-      const w = state.wins[Math.floor(Math.random() * state.wins.length)];
-      $('#winJarHighlight').classList.remove('hidden');
-      $('#winJarHighlight').innerHTML = `🌟 <strong>تذكير بإنجازكِ الجميل:</strong> ${escapeHtml(w.text)}`;
-      $('#overviewCardDrawBox').textContent = `✨ انتصار من خزنتك: ${w.text}`;
-      burstSparkles();
-    };
-    $('#drawRandomWinBtn').addEventListener('click', pickRandomWin);
-    $('#quickRandomWinBtn').addEventListener('click', pickRandomWin);
-
-    // Career: STEP & Courses
-    $('#addStepScoreBtn').addEventListener('click', (e) => {
-      const l = Number($('#stepListening').value);
-      const r = Number($('#stepReading').value);
-      const g = Number($('#stepGrammar').value);
-      if (!l && !r && !g) return showToast('أدخلي درجات الاختبار التجريبي أولاً');
-      state.stepScores.push({ id: Date.now(), date: todayISO(), listening: l, reading: r, grammar: g });
-      $('#stepListening').value = '';
-      $('#stepReading').value = '';
-      $('#stepGrammar').value = '';
-      saveState();
-      burstSparkles(e.clientX, e.clientY);
-      renderCareer();
-      showToast('📘 تم تسجيل درجتك في مقياس STEP!');
-    });
-
-    $('#addCourseBtn').addEventListener('click', () => {
-      const name = $('#courseNameInput').value.trim();
-      const platform = $('#coursePlatformInput').value.trim() || 'دروب';
-      const total = Math.max(1, Number($('#courseTotalInput').value) || 10);
-      if (!name) return;
-      state.courses.push({ id: Date.now(), name, platform, done: 0, total });
-      $('#courseNameInput').value = '';
-      saveState();
-      renderCareer();
-    });
-
-    // Home: Cat Inventory
-    $('#addCatInvBtn').addEventListener('click', () => {
-      const name = $('#catInvName').value.trim();
-      const date = $('#catInvDate').value || todayISO();
-      const note = $('#catInvNote').value.trim() || 'متابعة 6 شهور';
-      if (!name) return;
-      state.catInventory.unshift({ id: Date.now(), name, date, note });
-      $('#catInvName').value = '';
-      $('#catInvNote').value = '';
-      saveState();
-      renderHome();
-      showToast('🐱 تم تحديث مخزون قطتكِ الصغيرة!');
-    });
-
-    // Finance: Wallet 1 Splitter
-    $('#splitIncomeBtn').addEventListener('click', (e) => {
-      const amount = Number($('#incomeAmountInput').value);
-      if (!amount || amount <= 0) return showToast('أدخلي مبلغاً صحيحاً بالريال');
-      const pE = Number($('#pctEssentials').value) || 0;
-      const pS = Number($('#pctSavings').value) || 0;
-      const pT = Number($('#pctTreat').value) || 0;
-      if (pE + pS + pT !== 100) return showToast('يجب أن يكون مجموع النسب 100%');
-
-      state.finance.pctEssentials = pE;
-      state.finance.pctSavings = pS;
-      state.finance.pctTreat = pT;
-      state.finance.essentialsBalance += Math.round((amount * pE) / 100);
-      state.finance.savingsBalance += Math.round((amount * pS) / 100);
-      state.finance.treatBalance += Math.round((amount * pT) / 100);
-      $('#incomeAmountInput').value = '';
-      saveState();
-      burstSparkles(e.clientX, e.clientY);
-      renderAll();
-      showToast(`💰 تم تقسيم ${amount} ر.س على صناديقك الثلاثة!`);
-    });
-
-    $('#savingsGoalInput').addEventListener('change', (e) => {
-      state.finance.savingsGoal = Math.max(100, Number(e.target.value) || 5000);
-      saveState();
-      renderFinance();
-    });
-
-    // Finance: Wallet 2 (Home & Gift)
-    const handleHomeWallet = (type) => {
-      const amount = Number($('#homeWalletInput').value);
-      if (!amount || amount <= 0) return showToast('أدخلي المبلغ أولاً');
-      const note = $('#homeWalletNote').value.trim() || (type === 'add' ? 'مصروف بيت' : type === 'gift' ? 'هدية شخصية' : 'مشتريات بيت');
-      if (type === 'add') {
-        state.finance.homeWalletBalance += amount;
-      } else if (type === 'deduct') {
-        state.finance.homeWalletBalance = Math.max(0, state.finance.homeWalletBalance - amount);
-      } else if (type === 'gift') {
-        state.finance.treatBalance += amount;
-      }
-      state.finance.homeWalletLog.push({ id: Date.now(), type, amount, note, date: todayISO() });
-      $('#homeWalletInput').value = '';
-      $('#homeWalletNote').value = '';
-      saveState();
-      renderAll();
-      showToast(type === 'gift' ? `🎁 تم تحويل ${amount} ر.س مباشرة لصندوق الدلع!` : '✅ تم تحديث محفظة مصروف البيت');
-    };
-    $('#addHomeFundBtn').addEventListener('click', () => handleHomeWallet('add'));
-    $('#deductHomeFundBtn').addEventListener('click', () => handleHomeWallet('deduct'));
-    $('#giftToTreatBtn').addEventListener('click', () => handleHomeWallet('gift'));
-
-    // Finance: 72-Hour Impulse Box
-    $('#addImpulseBtn').addEventListener('click', () => {
-      const name = $('#impulseItemInput').value.trim();
-      const price = Number($('#impulsePriceInput').value) || 0;
-      if (!name) return;
-      state.finance.impulseBox.unshift({ id: Date.now(), name, price, addedAt: Date.now() });
-      $('#impulseItemInput').value = '';
-      $('#impulsePriceInput').value = '';
-      saveState();
-      renderFinance();
-      showToast('⏳ أُضيف لصندوق الـ 72 ساعة — قرار حكيم!');
-    });
-
-    // Finance: Reverse Tamara (4-Month Pre-Saving)
-    if ($('#tamaraTotalPriceInput')) {
-      $('#tamaraTotalPriceInput').addEventListener('input', (e) => {
-        const total = Math.max(0, Number(e.target.value) || 0);
-        const monthly = +(total / 4).toFixed(2);
-        if ($('#tamaraMonthlyPreview')) {
-          $('#tamaraMonthlyPreview').textContent = `قيمة الدفعة الشهرية: ${monthly.toLocaleString('ar-SA')} ر.س × 4`;
-        }
-      });
-    }
-    if ($('#addTamaraGoalBtn')) {
-      $('#addTamaraGoalBtn').addEventListener('click', (e) => {
-        const name = $('#tamaraItemNameInput').value.trim();
-        const totalPrice = Number($('#tamaraTotalPriceInput').value);
-        if (!name || !totalPrice || totalPrice <= 0) {
-          return showToast('أدخلي اسم الغرض وسعره الإجمالي بالريال السعودي 💳');
-        }
-        state.finance.reverseTamara = state.finance.reverseTamara || [];
-        state.finance.reverseTamara.unshift({
-          id: Date.now(),
-          name,
-          totalPrice,
-          paidMonths: [false, false, false, false]
-        });
-        $('#tamaraItemNameInput').value = '';
-        $('#tamaraTotalPriceInput').value = '';
-        if ($('#tamaraMonthlyPreview')) $('#tamaraMonthlyPreview').textContent = 'قيمة الدفعة الشهرية: 0 ر.س × 4';
-        saveState();
-        burstSparkles(e.clientX, e.clientY);
-        renderFinance();
-        showToast(`💳✨ تمت إضافة "${name}" لخطة تمارا المعكوسة (4 دفعات ادخار)!`);
-      });
-    }
-
-    // Spending Day Modal Save
-    let editingSpendDay = null;
-    $('#saveSpendDayBtn').addEventListener('click', () => {
-      if (!editingSpendDay) return;
-      const val = $('#spendDayAmountInput').value;
-      if (val === '') delete state.finance.spendingByDay[editingSpendDay];
-      else state.finance.spendingByDay[editingSpendDay] = Math.max(0, Number(val));
-      saveState();
-      closeModal('spendModal');
-      renderAll();
-    });
-
+  const bindKitchenCoffeeEvents = () => {
     // Kitchen: Meal Schedules, Prep Mode, Dessert, Water, Groceries, Favorites
     $$('[data-mealprep]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.kitchen.mealPrepMode = btn.dataset.mealprep;
+        App.state.kitchen.mealPrepMode = btn.dataset.mealprep;
         saveState();
         renderKitchen();
       });
     });
 
     const saveMeals = (who) => {
-      state.kitchen.myMeals = $('#myMealsText').value;
-      state.kitchen.husbandMeals = $('#husbandMealsText').value;
-      if (who === 'my') state.kitchen.lastUpdatedMy = todayISO();
-      if (who === 'husband') state.kitchen.lastUpdatedHusband = todayISO();
+      App.state.kitchen.myMeals = $('#myMealsText').value;
+      App.state.kitchen.husbandMeals = $('#husbandMealsText').value;
+      if (who === 'my') App.state.kitchen.lastUpdatedMy = todayISO();
+      if (who === 'husband') App.state.kitchen.lastUpdatedHusband = todayISO();
       saveState();
       renderKitchen();
       showToast('🍽️ تم حفظ وتحديث جدول الوجبات!');
@@ -8812,24 +13872,24 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
     $('#updateHusbandMealsBtn').addEventListener('click', () => saveMeals('husband'));
 
     $('#toggleDessertDoneBtn').addEventListener('click', (e) => {
-      state.kitchen.dessertDone = !state.kitchen.dessertDone;
+      App.state.kitchen.dessertDone = !App.state.kitchen.dessertDone;
       saveState();
-      if (state.kitchen.dessertDone) burstSparkles(e.clientX, e.clientY);
+      if (App.state.kitchen.dessertDone) burstSparkles(e.clientX, e.clientY);
       renderKitchen();
     });
     $('#dessertNoteInput').addEventListener('change', (e) => {
-      state.kitchen.dessertNote = e.target.value;
+      App.state.kitchen.dessertNote = e.target.value;
       saveState();
     });
     $('#sugarEmergencyBtn').addEventListener('click', () => openModal('sugarModal'));
 
     $('#incFastFoodBtn').addEventListener('click', () => {
-      state.kitchen.fastFoodCount++;
+      App.state.kitchen.fastFoodCount++;
       saveState();
       renderKitchen();
     });
     $('#decFastFoodBtn').addEventListener('click', () => {
-      state.kitchen.fastFoodCount = Math.max(0, state.kitchen.fastFoodCount - 1);
+      App.state.kitchen.fastFoodCount = Math.max(0, App.state.kitchen.fastFoodCount - 1);
       saveState();
       renderKitchen();
     });
@@ -8838,28 +13898,28 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
     const addWaterAmount = (ml, e) => {
       const amount = Math.max(0, Number(ml) || 0);
       if (!amount) return;
-      const goal = Math.max(200, Number(state.kitchen.waterGoalMl) || 2500);
-      const prev = Number(state.kitchen.waterMl) || 0;
-      state.kitchen.waterMl = prev + amount;
+      const goal = Math.max(200, Number(App.state.kitchen.waterGoalMl) || 2500);
+      const prev = Number(App.state.kitchen.waterMl) || 0;
+      App.state.kitchen.waterMl = prev + amount;
       saveState();
-      if (prev < goal && state.kitchen.waterMl >= goal) {
+      if (prev < goal && App.state.kitchen.waterMl >= goal) {
         burstSparkles(e && e.clientX, e && e.clientY);
         showToast('🌊🎉 مبروك! وصلتِ لهدفكِ اليومي في شرب الماء!');
       } else {
         showToast(`💧 تمت إضافة ${amount} مل — انتعاش رائع!`);
       }
-      renderOverview();
+      App.renderOverview();
       renderKitchen();
     };
 
     $('#quickAddWaterBtn').addEventListener('click', (e) => {
-      const firstPreset = (state.kitchen.waterPresets && state.kitchen.waterPresets[0]) || { ml: 250 };
+      const firstPreset = (App.state.kitchen.waterPresets && App.state.kitchen.waterPresets[0]) || { ml: 250 };
       addWaterAmount(firstPreset.ml, e);
     });
     const resetWaterToday = () => {
-      state.kitchen.waterMl = 0;
+      App.state.kitchen.waterMl = 0;
       saveState();
-      renderOverview();
+      App.renderOverview();
       renderKitchen();
       showToast('🔄 تم تصفير عداد الماء لليوم');
     };
@@ -8871,19 +13931,19 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
         const val = Number($('#waterGoalInput').value);
         const unit = $('#waterGoalUnitSelect').value;
         if (!val || val <= 0) return showToast('أدخلي هدفاً صالحاً للماء 💧');
-        state.kitchen.waterGoalUnit = unit;
-        state.kitchen.waterGoalMl = unit === 'L' ? Math.round(val * 1000) : Math.round(val);
+        App.state.kitchen.waterGoalUnit = unit;
+        App.state.kitchen.waterGoalMl = unit === 'L' ? Math.round(val * 1000) : Math.round(val);
         saveState();
-        renderOverview();
+        App.renderOverview();
         renderKitchen();
-        showToast(`💧 تم تحديث هدفك اليومي إلى ${(state.kitchen.waterGoalMl / 1000).toFixed(2)} لتر!`);
+        showToast(`💧 تم تحديث هدفك اليومي إلى ${(App.state.kitchen.waterGoalMl / 1000).toFixed(2)} لتر!`);
       });
     }
     if ($('#waterGoalUnitSelect')) {
       $('#waterGoalUnitSelect').addEventListener('change', (e) => {
         const unit = e.target.value;
-        state.kitchen.waterGoalUnit = unit;
-        const goalMl = Math.max(200, Number(state.kitchen.waterGoalMl) || 2500);
+        App.state.kitchen.waterGoalUnit = unit;
+        const goalMl = Math.max(200, Number(App.state.kitchen.waterGoalMl) || 2500);
         if ($('#waterGoalInput')) $('#waterGoalInput').value = unit === 'L' ? +(goalMl / 1000).toFixed(2) : goalMl;
         saveState();
       });
@@ -8905,7 +13965,7 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
     $('#addGroceryBtn').addEventListener('click', () => {
       const text = $('#groceryItemInput').value.trim();
       if (!text) return;
-      state.kitchen.groceries.unshift({ id: Date.now(), text, owner: $('#groceryOwnerSelect').value, done: false });
+      App.state.kitchen.groceries.unshift({ id: Date.now(), text, owner: $('#groceryOwnerSelect').value, done: false });
       $('#groceryItemInput').value = '';
       saveState();
       renderKitchen();
@@ -8914,39 +13974,73 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
     $('#addFavDishBtn').addEventListener('click', () => {
       const text = $('#favDishInput').value.trim();
       if (!text) return;
-      state.kitchen.favDishes.unshift(text);
+      App.state.kitchen.favDishes.unshift(text);
       $('#favDishInput').value = '';
       saveState();
       renderKitchen();
     });
 
-    // Picky Eater Profile: Add items to the 3 quick lists
+    // Picky Eater Profile: Collapse Toggle, Quick Food Sorter & Multi-Add for 4 Lists
+    if ($('#togglePickyCollapseBtn')) {
+      $('#togglePickyCollapseBtn').addEventListener('click', () => {
+        ensurePickyState();
+        App.state.kitchen.pickyCollapsed = !App.state.kitchen.pickyCollapsed;
+        saveState();
+        renderKitchen();
+      });
+    }
+
+    if ($('#toggleQuickSorterBtn')) {
+      $('#toggleQuickSorterBtn').addEventListener('click', () => {
+        quickSorterOpen = !quickSorterOpen;
+        renderQuickFoodSorter();
+      });
+    }
+    if ($('#closeQuickSorterBtn')) {
+      $('#closeQuickSorterBtn').addEventListener('click', () => {
+        quickSorterOpen = false;
+        renderQuickFoodSorter();
+      });
+    }
+
     const pickyInputMap = {
       disliked: '#pickyDislikedInput',
+      sensitive: '#pickySensitiveInput',
+      conditional: '#pickyConditionalInput',
+      neutral: '#pickyNeutralInput',
+      loved: '#pickyLovedInput',
+      unknown: '#pickyUnknownInput',
       addicted: '#pickyAddictedInput',
       challenge: '#pickyChallengeInput'
     };
     const addPickyItem = (listKey, e) => {
       const inputEl = $(pickyInputMap[listKey]);
       if (!inputEl) return;
-      const val = inputEl.value.trim();
-      if (!val) return;
-      state.kitchen.pickyEater = state.kitchen.pickyEater || {
-        disliked: [],
-        addicted: [],
-        challenge: [],
-        bonusPointsEarned: 0
-      };
-      if (listKey === 'challenge') {
-        state.kitchen.pickyEater.challenge.unshift({ id: Date.now(), name: val, tried: false, triedCount: 0 });
-      } else {
-        state.kitchen.pickyEater[listKey].unshift(val);
-      }
+      const items = splitMultiItems(inputEl.value);
+      if (!items.length) return;
+      const pe = ensurePickyState();
+      const condNoteEl = listKey === 'conditional' ? $('#pickyConditionalNoteInput') : null;
+      const condNote = condNoteEl ? condNoteEl.value.trim() : '';
+
+      let addedCount = 0;
+      items.forEach((name) => {
+        if (addUniqueToPickyList(pe, listKey, name, { condition: condNote })) {
+          addedCount++;
+        }
+      });
+
       inputEl.value = '';
+      if (condNoteEl) condNoteEl.value = '';
       saveState();
-      if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      if (addedCount > 0 && e && e.clientX) burstSparkles(e.clientX, e.clientY);
       renderKitchen();
-      showToast('🍽️ تم التحديث في بصمتكِ الغذائية!');
+      showToast(
+        addedCount > 1
+          ? `🍽️ تمت إضافة ${addedCount} أصناف إلى بصمتكِ الغذائية!`
+          : addedCount === 1
+            ? '🍽️ تم التحديث في بصمتكِ الغذائية!'
+            : '✨ الصنف موجود بالفعل في هذه القائمة'
+      );
     };
     $$('[data-add-picky]').forEach((btn) => {
       btn.addEventListener('click', (e) => addPickyItem(btn.dataset.addPicky, e));
@@ -8962,6 +14056,14 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
         });
       }
     });
+    if ($('#pickyConditionalNoteInput')) {
+      $('#pickyConditionalNoteInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addPickyItem('conditional');
+        }
+      });
+    }
 
     // Sourdough Bakery, Dough Timer, Protein & Pantry Inventory Module
     const spCard = $('#sourdoughPantryCard');
@@ -9428,23 +14530,23 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
     // Pour-Over Coffee & Tea Corner + Mood & Sweet Pairing
     $$('[data-brew-method]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.coffeeTea.method = btn.dataset.brewMethod;
-        state.coffeeTea.currentDrinkLabel = `قهوة مقطرة ${state.coffeeTea.method} (${state.coffeeTea.grams}g)`;
+        App.state.coffeeTea.method = btn.dataset.brewMethod;
+        App.state.coffeeTea.currentDrinkLabel = `قهوة مقطرة ${App.state.coffeeTea.method} (${App.state.coffeeTea.grams}g)`;
         saveState();
         renderCoffee();
       });
     });
     $$('[data-brew-ratio]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.coffeeTea.ratio = Number(btn.dataset.brewRatio);
+        App.state.coffeeTea.ratio = Number(btn.dataset.brewRatio);
         saveState();
         renderCoffee();
       });
     });
     if ($('#coffeeGramsInput')) {
       $('#coffeeGramsInput').addEventListener('input', (e) => {
-        state.coffeeTea.grams = Math.max(5, Number(e.target.value) || 15);
-        state.coffeeTea.currentDrinkLabel = `قهوة مقطرة ${state.coffeeTea.method} (${state.coffeeTea.grams}g)`;
+        App.state.coffeeTea.grams = Math.max(5, Number(e.target.value) || 15);
+        App.state.coffeeTea.currentDrinkLabel = `قهوة مقطرة ${App.state.coffeeTea.method} (${App.state.coffeeTea.grams}g)`;
         saveState();
         renderCoffee();
       });
@@ -9525,8 +14627,8 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
       $('#addCoffeeRecipeBtn').addEventListener('click', (e) => {
         const name = $('#recipeNameInput').value.trim();
         if (!name) return showToast('أدخلي اسم البن أو الشاي أولاً ☕');
-        state.coffeeTea.recipes = state.coffeeTea.recipes || [];
-        state.coffeeTea.recipes.unshift({
+        App.state.coffeeTea.recipes = App.state.coffeeTea.recipes || [];
+        App.state.coffeeTea.recipes.unshift({
           id: Date.now(),
           name,
           type: $('#recipeTypeSelect').value,
@@ -9545,7 +14647,7 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
     }
     if ($('#whatToDrinkBtn')) {
       $('#whatToDrinkBtn').addEventListener('click', (e) => {
-        const recipes = (state.coffeeTea && state.coffeeTea.recipes) || [];
+        const recipes = (App.state.coffeeTea && App.state.coffeeTea.recipes) || [];
         const box = $('#whatToDrinkResult');
         box.classList.remove('hidden');
         if (!recipes.length) {
@@ -9553,7 +14655,7 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
           return;
         }
         const pick = recipes[Math.floor(Math.random() * recipes.length)];
-        state.coffeeTea.currentDrinkLabel = `${pick.name} (${pick.type})`;
+        App.state.coffeeTea.currentDrinkLabel = `${pick.name} (${pick.type})`;
         saveState();
         renderCoffee();
         box.innerHTML = `
@@ -9571,62 +14673,1907 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
       });
     }
 
-    // Home Nature: Plants (Bamboo) & Fish
-    if ($('#addPlantBtn')) {
-      $('#addPlantBtn').addEventListener('click', (e) => {
-        const name = $('#newPlantNameInput').value.trim();
-        if (!name) return showToast('أدخلي اسم النبتة أولاً 🎍');
-        state.homeNature = state.homeNature || { plants: [], fish: [] };
-        state.homeNature.plants.push({
-          id: 'pl-' + Date.now(),
-          name,
-          lastWaterChange: '',
-          lastFertilized: '',
-          note: $('#newPlantNoteInput').value.trim()
-        });
-        $('#newPlantNameInput').value = '';
-        $('#newPlantNoteInput').value = '';
-        saveState();
-        burstSparkles(e.clientX, e.clientY);
-        renderHome();
-        showToast(`🎍 تمت إضافة "${name}" لركن نباتاتكِ!`);
+    // Picky Eater: Veggies, Fruits & Grains Mini Challenge (Supports multi-add with comma)
+    const addPickyProduceItem = (e) => {
+      const inp = $('#pickyProduceInput');
+      const items = splitMultiItems(inp ? inp.value : '');
+      if (!items.length) return showToast('أدخلي اسم الخضار أو الفاكهة أو الحبوب أولاً 🥦🍎🌾');
+      const pe = ensurePickyState();
+      const kind = ($('#pickyProduceKindSelect') && $('#pickyProduceKindSelect').value) || '🥦 خضار';
+      let addedCount = 0;
+      items.forEach((val, idx) => {
+        if (!pe.produceChallenge.some((p) => normalizeFoodKey(p.name) === normalizeFoodKey(val))) {
+          pe.produceChallenge.unshift({
+            id: Date.now() + idx,
+            name: val,
+            kind,
+            tried: false,
+            triedCount: 0,
+            lastTriedAt: ''
+          });
+          addedCount++;
+        }
       });
-    }
-    if ($('#toggleAddFishFormBtn')) {
-      $('#toggleAddFishFormBtn').addEventListener('click', () => {
-        if ($('#addFishFormWrap')) $('#addFishFormWrap').classList.toggle('hidden');
-      });
-    }
-    if ($('#addFishBtn')) {
-      $('#addFishBtn').addEventListener('click', (e) => {
-        const name = $('#newFishNameInput').value.trim();
-        if (!name) return showToast('أدخلي اسم السمكة أو الحوض أولاً 🐠');
-        state.homeNature = state.homeNature || { plants: [], fish: [] };
-        state.homeNature.fish.push({
-          id: 'fs-' + Date.now(),
-          name,
-          fedToday: false,
-          lastWaterChange: '',
-          lastFilterClean: '',
-          note: $('#newFishNoteInput').value.trim()
-        });
-        $('#newFishNameInput').value = '';
-        $('#newFishNoteInput').value = '';
-        if ($('#addFishFormWrap')) $('#addFishFormWrap').classList.add('hidden');
-        saveState();
-        burstSparkles(e.clientX, e.clientY);
-        renderHome();
-        showToast(`🐠 تمت إضافة "${name}" لركن أسماككِ!`);
+      inp.value = '';
+      saveState();
+      if (addedCount > 0 && e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      renderKitchen();
+      showToast(
+        addedCount > 1
+          ? `🌱 تمت إضافة ${addedCount} أصناف إلى تحدي الخضار والفواكه والحبوب!`
+          : addedCount === 1
+            ? `🌱 تمت إضافة "${items[0]}" إلى تحدي الخضار والفواكه والحبوب!`
+            : '✨ هذا الصنف موجود بالفعل في التحدي'
+      );
+    };
+    if ($('#addPickyProduceBtn')) $('#addPickyProduceBtn').addEventListener('click', addPickyProduceItem);
+    if ($('#pickyProduceInput')) {
+      $('#pickyProduceInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') addPickyProduceItem(e);
       });
     }
 
+
+    // Delegated Clicks for Kitchen, Water, Groceries, Picky Eater & Coffee/Tea
+    document.addEventListener('click', (e) => {
+      if (e.target && e.target.id === 'savePresetsBtn') {
+        const inputs = $$('[data-preset-edit-idx]');
+        inputs.forEach((inp) => {
+          const idx = Number(inp.dataset.presetEditIdx);
+          const val = Math.max(50, Math.min(5000, Number(inp.value) || 250));
+          if (App.state.kitchen.waterPresets && App.state.kitchen.waterPresets[idx]) {
+            App.state.kitchen.waterPresets[idx].ml = val;
+          }
+        });
+        saveState();
+        if ($('#editPresetsPanel')) $('#editPresetsPanel').classList.add('hidden');
+        if (App.renderOverview) App.renderOverview();
+        renderKitchen();
+        showToast('💧 تم حفظ سعات الأزرار السريعة بنجاح!');
+        return;
+      }
+
+      const t = e.target.closest(
+        '[data-add-water-ml], [data-toggle-grocery], [data-del-grocery], [data-del-fav], [data-del-picky], [data-grocery-picky], [data-try-challenge], [data-try-produce], [data-del-produce], [data-sorter-cat], [data-sort-food], [data-promote-disliked-challenge], [data-move-disliked-conditional], [data-edit-conditional], [data-move-conditional-addicted], [data-move-conditional-disliked], [data-move-neutral-addicted], [data-move-neutral-conditional], [data-move-neutral-disliked], [data-move-loved-addicted], [data-move-loved-neutral], [data-move-loved-conditional], [data-move-loved-sensitive], [data-move-sensitive-conditional], [data-move-sensitive-neutral], [data-move-sensitive-disliked], [data-move-unknown-challenge], [data-move-unknown-neutral], [data-move-unknown-addicted], [data-move-unknown-disliked], [data-move-challenge-addicted], [data-move-challenge-disliked], [data-move-produce-addicted], [data-move-produce-disliked], [data-pair-recipe], [data-grocery-recipe], [data-del-recipe]'
+      );
+      if (!t) return;
+
+      if (t.dataset.addWaterMl) {
+        addWaterAmount(Number(t.dataset.addWaterMl), e);
+      } else if (t.dataset.toggleGrocery) {
+        const g = App.state.kitchen.groceries.find((x) => String(x.id) === t.dataset.toggleGrocery);
+        if (g) {
+          g.done = !g.done;
+          saveState();
+          renderKitchen();
+        }
+      } else if (t.dataset.delGrocery) {
+        const removed = App.state.kitchen.groceries.find((x) => String(x.id) === t.dataset.delGrocery);
+        if (!removed) return;
+        const idx = App.state.kitchen.groceries.indexOf(removed);
+        App.state.kitchen.groceries = App.state.kitchen.groceries.filter((x) => String(x.id) !== t.dataset.delGrocery);
+        saveState();
+        renderKitchen();
+        showToast(`🗑️ تم حذف "${removed.text}" من المقاضي`, {
+          onUndo: () => {
+            App.state.kitchen.groceries.splice(idx, 0, removed);
+            saveState();
+            renderKitchen();
+            showToast('↩️ تمت استعادة الغرض إلى قائمة المقاضي ✨');
+          }
+        });
+      } else if (t.dataset.delFav !== undefined) {
+        const idx = Number(t.dataset.delFav);
+        const removed = App.state.kitchen.favDishes[idx];
+        App.state.kitchen.favDishes.splice(idx, 1);
+        saveState();
+        renderKitchen();
+        if (removed) {
+          showToast(`🗑️ تم حذف "${removed}"`, {
+            onUndo: () => {
+              App.state.kitchen.favDishes.splice(idx, 0, removed);
+              saveState();
+              renderKitchen();
+            }
+          });
+        }
+      } else if (t.dataset.delPicky) {
+        const [key, idOrIdx] = t.dataset.delPicky.split(':');
+        const pe = ensurePickyState();
+        if (pe && Array.isArray(pe[key])) {
+          if (key === 'challenge' || key === 'conditional') {
+            pe[key] = pe[key].filter((c) => String(c.id) !== idOrIdx);
+          } else {
+            pe[key].splice(Number(idOrIdx), 1);
+          }
+          saveState();
+          renderKitchen();
+        }
+      } else if (t.dataset.sorterCat) {
+        quickSorterActiveCat = t.dataset.sorterCat;
+        renderQuickFoodSorter();
+      } else if (t.dataset.sortFood) {
+        const targetList = t.dataset.sortFood;
+        const foodName = t.dataset.foodName;
+        const pe = ensurePickyState();
+        if (targetList === 'conditional') {
+          const cond = window.prompt(`كيف تتقبلين "${foodName}"؟ (مثلاً: مبشور، مطبوخ، محشي، في صوص...)`, '');
+          if (cond === null) return;
+          addUniqueToPickyList(pe, 'conditional', foodName, { condition: cond.trim() });
+          saveState();
+          renderKitchen();
+          showToast(`🟡 تم فرز "${foodName}" في قائمة مقبولة بشروط!`);
+        } else {
+          addUniqueToPickyList(pe, targetList, foodName);
+          saveState();
+          if (targetList === 'addicted' || targetList === 'loved' || targetList === 'challenge') burstSparkles(e.clientX, e.clientY);
+          renderKitchen();
+          const labels = {
+            disliked: '🚫 أكلات ممنوعة / أكرهها',
+            sensitive: '😣 تتعبني / أتحسس منها',
+            neutral: '🟢 عادي / آكلها',
+            loved: '😍 أحبها',
+            unknown: '❓ ما أدري / لم أجربها',
+            addicted: '❤️ أكلات أدمن عليها',
+            challenge: '✨ قائمة التحدي اللطيف'
+          };
+          showToast(`تم فرز "${foodName}" ← ${labels[targetList] || ''}`);
+        }
+      } else if (t.dataset.promoteDislikedChallenge !== undefined) {
+        const idx = Number(t.dataset.promoteDislikedChallenge);
+        const pe = ensurePickyState();
+        const name = pe.disliked[idx];
+        if (!name) return;
+        pe.disliked.splice(idx, 1);
+        addUniqueToPickyList(pe, 'challenge', name);
+        saveState();
+        burstSparkles(e.clientX, e.clientY);
+        renderKitchen();
+        showToast(`✨ خطوة شجاعة! تمت ترقية "${name}" إلى قائمة التحدي اللطيف!`);
+      } else if (t.dataset.moveDislikedConditional !== undefined) {
+        const idx = Number(t.dataset.moveDislikedConditional);
+        const pe = ensurePickyState();
+        const name = pe.disliked[idx];
+        if (!name) return;
+        const cond = window.prompt(`كيف تتقبلين "${name}"؟ (مثلاً: مبشور، مطبوخ، محشي...)`, '');
+        if (cond === null) return;
+        pe.disliked.splice(idx, 1);
+        addUniqueToPickyList(pe, 'conditional', name, { condition: cond.trim() });
+        saveState();
+        renderKitchen();
+        showToast(`🟡 تم نقل "${name}" إلى مقبولة بشروط!`);
+      } else if (t.dataset.editConditional) {
+        const pe = ensurePickyState();
+        const item = pe.conditional.find((c) => String(c.id) === t.dataset.editConditional);
+        if (!item) return;
+        const nextCond = window.prompt(`عدّلي الشرط لـ "${item.name}":`, item.condition || '');
+        if (nextCond === null) return;
+        item.condition = nextCond.trim();
+        saveState();
+        renderKitchen();
+        showToast(`✏️ تم تحديث شرط "${item.name}"!`);
+      } else if (t.dataset.moveConditionalAddicted) {
+        const pe = ensurePickyState();
+        const item = pe.conditional.find((c) => String(c.id) === t.dataset.moveConditionalAddicted);
+        if (!item) return;
+        pe.conditional = pe.conditional.filter((c) => String(c.id) !== t.dataset.moveConditionalAddicted);
+        addUniqueToPickyList(pe, 'addicted', item.name);
+        saveState();
+        burstSparkles(e.clientX, e.clientY);
+        renderKitchen();
+        showToast(`❤️ رائع! تم نقل "${item.name}" إلى أكلات أدمن عليها!`);
+      } else if (t.dataset.moveConditionalDisliked) {
+        const pe = ensurePickyState();
+        const item = pe.conditional.find((c) => String(c.id) === t.dataset.moveConditionalDisliked);
+        if (!item) return;
+        pe.conditional = pe.conditional.filter((c) => String(c.id) !== t.dataset.moveConditionalDisliked);
+        addUniqueToPickyList(pe, 'disliked', item.name);
+        saveState();
+        renderKitchen();
+        showToast(`🚫 تم نقل "${item.name}" إلى قائمة الممنوعات بهدوء.`);
+      } else if (t.dataset.moveNeutralAddicted !== undefined) {
+        const idx = Number(t.dataset.moveNeutralAddicted);
+        const pe = ensurePickyState();
+        const name = pe.neutral[idx];
+        if (!name) return;
+        pe.neutral.splice(idx, 1);
+        addUniqueToPickyList(pe, 'addicted', name);
+        saveState();
+        burstSparkles(e.clientX, e.clientY);
+        renderKitchen();
+        showToast(`❤️ تم نقل "${name}" إلى أكلات أدمن عليها!`);
+      } else if (t.dataset.moveNeutralConditional !== undefined) {
+        const idx = Number(t.dataset.moveNeutralConditional);
+        const pe = ensurePickyState();
+        const name = pe.neutral[idx];
+        if (!name) return;
+        const cond = window.prompt(`كيف تتقبلين "${name}"؟ (مثلاً: مبشور، مطبوخ، محشي...)`, '');
+        if (cond === null) return;
+        pe.neutral.splice(idx, 1);
+        addUniqueToPickyList(pe, 'conditional', name, { condition: cond.trim() });
+        saveState();
+        renderKitchen();
+        showToast(`🟡 تم نقل "${name}" إلى مقبولة بشروط!`);
+      } else if (t.dataset.moveNeutralDisliked !== undefined) {
+        const idx = Number(t.dataset.moveNeutralDisliked);
+        const pe = ensurePickyState();
+        const name = pe.neutral[idx];
+        if (!name) return;
+        pe.neutral.splice(idx, 1);
+        addUniqueToPickyList(pe, 'disliked', name);
+        saveState();
+        renderKitchen();
+        showToast(`🚫 تم نقل "${name}" إلى قائمة الممنوعات بهدوء.`);
+      } else if (t.dataset.moveLovedAddicted !== undefined) {
+        const idx = Number(t.dataset.moveLovedAddicted);
+        const pe = ensurePickyState();
+        const name = pe.loved[idx];
+        if (!name) return;
+        pe.loved.splice(idx, 1);
+        addUniqueToPickyList(pe, 'addicted', name);
+        saveState();
+        burstSparkles(e.clientX, e.clientY);
+        renderKitchen();
+        showToast(`❤️ تمت ترقية "${name}" إلى أكلات أدمن عليها!`);
+      } else if (t.dataset.moveLovedNeutral !== undefined) {
+        const idx = Number(t.dataset.moveLovedNeutral);
+        const pe = ensurePickyState();
+        const name = pe.loved[idx];
+        if (!name) return;
+        pe.loved.splice(idx, 1);
+        addUniqueToPickyList(pe, 'neutral', name);
+        saveState();
+        renderKitchen();
+        showToast(`🟢 تم نقل "${name}" إلى قائمة عادي / آكلها!`);
+      } else if (t.dataset.moveLovedConditional !== undefined) {
+        const idx = Number(t.dataset.moveLovedConditional);
+        const pe = ensurePickyState();
+        const name = pe.loved[idx];
+        if (!name) return;
+        const cond = window.prompt(`كيف تتقبلين "${name}"؟ (مثلاً: مبشور، مطبوخ، محشي...)`, '');
+        if (cond === null) return;
+        pe.loved.splice(idx, 1);
+        addUniqueToPickyList(pe, 'conditional', name, { condition: cond.trim() });
+        saveState();
+        renderKitchen();
+        showToast(`🟡 تم نقل "${name}" إلى مقبولة بشروط!`);
+      } else if (t.dataset.moveLovedSensitive !== undefined) {
+        const idx = Number(t.dataset.moveLovedSensitive);
+        const pe = ensurePickyState();
+        const name = pe.loved[idx];
+        if (!name) return;
+        pe.loved.splice(idx, 1);
+        addUniqueToPickyList(pe, 'sensitive', name);
+        saveState();
+        renderKitchen();
+        showToast(`😣 تم نقل "${name}" إلى تتعبني / أتحسس منها لاستبعادها صحياً.`);
+      } else if (t.dataset.moveSensitiveConditional !== undefined) {
+        const idx = Number(t.dataset.moveSensitiveConditional);
+        const pe = ensurePickyState();
+        const name = pe.sensitive[idx];
+        if (!name) return;
+        const cond = window.prompt(`كيف تتقبلين "${name}" بدون إزعاج للهضم؟`, '');
+        if (cond === null) return;
+        pe.sensitive.splice(idx, 1);
+        addUniqueToPickyList(pe, 'conditional', name, { condition: cond.trim() });
+        saveState();
+        renderKitchen();
+        showToast(`🟡 تم نقل "${name}" إلى مقبولة بشروط!`);
+      } else if (t.dataset.moveSensitiveNeutral !== undefined) {
+        const idx = Number(t.dataset.moveSensitiveNeutral);
+        const pe = ensurePickyState();
+        const name = pe.sensitive[idx];
+        if (!name) return;
+        pe.sensitive.splice(idx, 1);
+        addUniqueToPickyList(pe, 'neutral', name);
+        saveState();
+        renderKitchen();
+        showToast(`🟢 تم نقل "${name}" إلى قائمة عادي / آكلها!`);
+      } else if (t.dataset.moveSensitiveDisliked !== undefined) {
+        const idx = Number(t.dataset.moveSensitiveDisliked);
+        const pe = ensurePickyState();
+        const name = pe.sensitive[idx];
+        if (!name) return;
+        pe.sensitive.splice(idx, 1);
+        addUniqueToPickyList(pe, 'disliked', name);
+        saveState();
+        renderKitchen();
+        showToast(`🚫 تم نقل "${name}" إلى قائمة الممنوعات.`);
+      } else if (t.dataset.moveUnknownChallenge !== undefined) {
+        const idx = Number(t.dataset.moveUnknownChallenge);
+        const pe = ensurePickyState();
+        const name = pe.unknown[idx];
+        if (!name) return;
+        pe.unknown.splice(idx, 1);
+        addUniqueToPickyList(pe, 'challenge', name);
+        saveState();
+        burstSparkles(e.clientX, e.clientY);
+        renderKitchen();
+        showToast(`✨ تم نقل "${name}" إلى قائمة التحدي اللطيف لتجربتها!`);
+      } else if (t.dataset.moveUnknownNeutral !== undefined) {
+        const idx = Number(t.dataset.moveUnknownNeutral);
+        const pe = ensurePickyState();
+        const name = pe.unknown[idx];
+        if (!name) return;
+        pe.unknown.splice(idx, 1);
+        addUniqueToPickyList(pe, 'neutral', name);
+        saveState();
+        renderKitchen();
+        showToast(`🟢 تم نقل "${name}" إلى قائمة عادي / آكلها!`);
+      } else if (t.dataset.moveUnknownAddicted !== undefined) {
+        const idx = Number(t.dataset.moveUnknownAddicted);
+        const pe = ensurePickyState();
+        const name = pe.unknown[idx];
+        if (!name) return;
+        pe.unknown.splice(idx, 1);
+        addUniqueToPickyList(pe, 'addicted', name);
+        saveState();
+        burstSparkles(e.clientX, e.clientY);
+        renderKitchen();
+        showToast(`❤️ رائع! تم نقل "${name}" إلى أكلات أدمن عليها!`);
+      } else if (t.dataset.moveUnknownDisliked !== undefined) {
+        const idx = Number(t.dataset.moveUnknownDisliked);
+        const pe = ensurePickyState();
+        const name = pe.unknown[idx];
+        if (!name) return;
+        pe.unknown.splice(idx, 1);
+        addUniqueToPickyList(pe, 'disliked', name);
+        saveState();
+        renderKitchen();
+        showToast(`🚫 تم نقل "${name}" إلى قائمة الممنوعات بدون أي ضغط ✨`);
+      } else if (t.dataset.moveChallengeAddicted) {
+        const pe = ensurePickyState();
+        const item = pe.challenge.find((c) => String(c.id) === t.dataset.moveChallengeAddicted);
+        if (!item) return;
+        pe.challenge = pe.challenge.filter((c) => String(c.id) !== t.dataset.moveChallengeAddicted);
+        addUniqueToPickyList(pe, 'addicted', item.name);
+        awardPickyBonus(pe, `إنجاز غذائي رائع ❤️: أعجبتني "${item.name}" وانتقلت لأكلات أدمن عليها (+10 نقاط مكافأة)!`);
+        saveState();
+        burstSparkles(e.clientX, e.clientY);
+        renderAll();
+        showToast(`❤️🎉 مبروك! تم نقل "${item.name}" لأدمن عليها وحصلتِ على +10 نقاط مكافأة!`);
+      } else if (t.dataset.moveChallengeDisliked) {
+        const pe = ensurePickyState();
+        const item = pe.challenge.find((c) => String(c.id) === t.dataset.moveChallengeDisliked);
+        if (!item) return;
+        pe.challenge = pe.challenge.filter((c) => String(c.id) !== t.dataset.moveChallengeDisliked);
+        addUniqueToPickyList(pe, 'disliked', item.name);
+        saveState();
+        renderKitchen();
+        showToast(`🤍 ولا يهمكِ! تم نقل "${item.name}" لقائمة أكرهها — الأهم أنكِ جرّبتِ بدون أي ضغط ✨`);
+      } else if (t.dataset.moveProduceAddicted) {
+        const pe = ensurePickyState();
+        const item = pe.produceChallenge.find((x) => String(x.id) === t.dataset.moveProduceAddicted);
+        if (!item) return;
+        pe.produceChallenge = pe.produceChallenge.filter((x) => String(x.id) !== t.dataset.moveProduceAddicted);
+        addUniqueToPickyList(pe, 'addicted', item.name);
+        awardPickyBonus(pe, `تحدي الخضار والفواكه 🥦❤️: أعجبني "${item.name}" وانتقل لأدمن عليها (+10 نقاط مكافأة)!`);
+        saveState();
+        burstSparkles(e.clientX, e.clientY);
+        renderAll();
+        showToast(`❤️🎉 رائع! تم نقل "${item.name}" لأدمن عليها وحصلتِ على +10 نقاط مكافأة!`);
+      } else if (t.dataset.moveProduceDisliked) {
+        const pe = ensurePickyState();
+        const item = pe.produceChallenge.find((x) => String(x.id) === t.dataset.moveProduceDisliked);
+        if (!item) return;
+        pe.produceChallenge = pe.produceChallenge.filter((x) => String(x.id) !== t.dataset.moveProduceDisliked);
+        addUniqueToPickyList(pe, 'disliked', item.name);
+        saveState();
+        renderKitchen();
+        showToast(`🤍 بكل لطف! تم نقل "${item.name}" لقائمة أكرهها بدون أي تأنيب ✨`);
+      } else if (t.dataset.groceryPicky) {
+        addToGroceries(t.dataset.groceryPicky, 'mine');
+      } else if (t.dataset.tryChallenge) {
+        const pe = App.state.kitchen.pickyEater;
+        const item = pe && (pe.challenge || []).find((c) => String(c.id) === t.dataset.tryChallenge);
+        if (item) {
+          item.tried = true;
+          item.triedCount = (item.triedCount || 0) + 1;
+          pe.bonusPointsEarned = (pe.bonusPointsEarned || 0) + 10;
+          App.state.weeklyPoints = Math.min(100, App.state.weeklyPoints + 10);
+          App.state.wins.push({
+            id: Date.now(),
+            text: `تحدي الأكل اللطيف: جرّبت "${item.name}" اليوم وحصلت على +10 نقاط مكافأة! 🎉`,
+            date: todayISO()
+          });
+          saveState();
+          burstSparkles(e.clientX, e.clientY);
+          if (App.renderOverview) App.renderOverview();
+          if (App.renderPlanner) App.renderPlanner();
+          renderKitchen();
+          showToast(`🎉 برافو! جربتِ "${item.name}" وحصلتِ على +10 نقاط مكافأة إضافية!`);
+        }
+      } else if (t.dataset.tryProduce) {
+        const pe = App.state.kitchen && App.state.kitchen.pickyEater;
+        const item = pe && (pe.produceChallenge || []).find((x) => String(x.id) === t.dataset.tryProduce);
+        if (item) {
+          item.tried = true;
+          item.triedCount = (item.triedCount || 0) + 1;
+          item.lastTriedAt = todayISO();
+          pe.bonusPointsEarned = (pe.bonusPointsEarned || 0) + 10;
+          App.state.weeklyPoints = Math.min(100, (App.state.weeklyPoints || 0) + 10);
+          saveState();
+          burstSparkles(e.clientX, e.clientY);
+          renderAll();
+          showToast(`🥦🎉 رائع! جربتِ "${item.name}" بنجاح (+10 نقاط مكافأة)!`);
+        }
+      } else if (t.dataset.delProduce) {
+        const pe = App.state.kitchen && App.state.kitchen.pickyEater;
+        if (pe && Array.isArray(pe.produceChallenge)) {
+          pe.produceChallenge = pe.produceChallenge.filter((x) => String(x.id) !== t.dataset.delProduce);
+          saveState();
+          renderKitchen();
+        }
+      } else if (t.dataset.pairRecipe) {
+        const r = (App.state.coffeeTea.recipes || []).find((x) => String(x.id) === t.dataset.pairRecipe);
+        if (r) {
+          App.state.coffeeTea.currentDrinkLabel = `${r.name} (${r.type})`;
+          saveState();
+          renderCoffee();
+          showToast(`☕ تم اختيار "${r.name}" لجلسة المزاج والحلى!`);
+        }
+      } else if (t.dataset.groceryRecipe) {
+        const r = (App.state.coffeeTea.recipes || []).find((x) => String(x.id) === t.dataset.groceryRecipe);
+        if (r) addToGroceries(`${r.name}${r.notes ? ' (' + r.notes + ')' : ''}`, 'mine');
+      } else if (t.dataset.delRecipe) {
+        const list = App.state.coffeeTea.recipes || [];
+        const removed = list.find((x) => String(x.id) === t.dataset.delRecipe);
+        if (!removed) return;
+        const idx = list.indexOf(removed);
+        App.state.coffeeTea.recipes = list.filter((x) => String(x.id) !== t.dataset.delRecipe);
+        saveState();
+        renderCoffee();
+        showToast(`🗑️ تم حذف الوصفة "${removed.name}"`, {
+          onUndo: () => {
+            App.state.coffeeTea.recipes.splice(idx, 0, removed);
+            saveState();
+            renderCoffee();
+          }
+        });
+      }
+    });
+  };
+
+  App.renderKitchen = renderKitchen;
+  App.renderSourdoughPantry = renderSourdoughPantry;
+  App.renderCoffee = renderCoffee;
+
+  App.registerRenderer(renderKitchen);
+  App.registerRenderer(renderCoffee);
+  App.registerBinder(bindKitchenCoffeeEvents);
+})();
+```
+
+---
+
+## 7. js/health-lifestyle.js
+
+- **المسار:** `js/health-lifestyle.js`
+- **الوصف:** الصحة والمكملات، اللياقة والمواعيد، الملابس والمكياج، الإلهام والأماكن، والمزامنة الصحية
+- **عدد الأسطر:** 2343 سطر | **الحجم:** 106.59 KB
+
+```javascript
+/* ==========================================================================
+   AuraFlow — Health, Skincare, Fitness, Biometrics, Supabase, Wardrobe & Vault
+   (js/health-lifestyle.js)
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  const App = window.AuraApp;
+  const { $, $$, escapeHtml, todayISO, daysUntil, saveState, showToast, burstSparkles, openModal, closeModal, defaultState, addToGroceries } = App;
+  const renderAll = () => App.renderAll();
+  const renderHealth = () => {
+    const h = App.state.health;
+    $('#lastPeriodDate').value = h.lastPeriodDate || '';
+    $('#cycleLengthInput').value = h.cycleLength || 28;
+
+    const hasPeriod = Boolean(h.lastPeriodDate);
+    const start = hasPeriod ? new Date(h.lastPeriodDate + 'T00:00:00') : null;
+    const ovulDayOffset = Math.max(10, (h.cycleLength || 28) - 14);
+    const fmtDate = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+
+    if (hasPeriod && start && !isNaN(start.getTime())) {
+      const ovulDate = new Date(start);
+      ovulDate.setDate(start.getDate() + ovulDayOffset);
+      const nextPeriod = new Date(start);
+      nextPeriod.setDate(start.getDate() + (h.cycleLength || 28));
+      $('#fertilitySummaryBox').innerHTML = `
+        <span>🌸 التبويض المتوقع: <strong class="text-gold">${fmtDate(ovulDate)}</strong></span>
+        <span>📅 الدورة القادمة: <strong>${fmtDate(nextPeriod)}</strong></span>
+      `;
+    } else {
+      $('#fertilitySummaryBox').innerHTML = '<span>حدّدي تاريخ آخر دورة لحساب أيام التبويض والخصوبة 🌸</span>';
+    }
+
+    // Cycle calendar for current month
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth();
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const dayNames = ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
+
+    let html = dayNames.map((d) => `<div class="cal-day-head">${d}</div>`).join('');
+    for (let i = 0; i < firstDay; i++) html += '<div></div>';
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      let cls = '';
+      if (hasPeriod && start && !isNaN(start.getTime())) {
+        const cellDate = new Date(iso + 'T00:00:00');
+        const diff = Math.round((cellDate - start) / (1000 * 3600 * 24));
+        const len = h.cycleLength || 28;
+        const cycleDay = ((diff % len) + len) % len;
+        if (cycleDay >= 0 && cycleDay <= 4) cls = 'cycle-period';
+        else if (cycleDay === ovulDayOffset) cls = 'cycle-ovulation';
+        else if (cycleDay >= ovulDayOffset - 4 && cycleDay <= ovulDayOffset + 1) cls = 'cycle-fertile';
+      }
+
+      const mood = (h.moodsByDay && h.moodsByDay[iso]) || '';
+      html += `
+        <button type="button" class="cal-cell ${cls} ${iso === todayISO() ? 'today' : ''}" data-mood-day="${iso}">
+          <span>${d}</span>
+          ${mood ? `<span class="cal-sub">${mood}</span>` : ''}
+        </button>`;
+    }
+    $('#cycleCalendarGrid').innerHTML = html;
+
+    // Supplements
+    $('#supplementsList').innerHTML = h.supplements
+      .map(
+        (s) => `
+      <div class="check-item ${s.done ? 'checked' : ''}">
+        <div>
+          <strong>${escapeHtml(s.name)}</strong>
+          <div class="text-muted">⏰ ${escapeHtml(s.timing)}</div>
+        </div>
+        <div class="flex-gap">
+          <button type="button" class="btn btn-sm ${s.done ? 'btn-mint' : 'btn-gold'}" data-toggle-supp="${s.id}">
+            ${s.done ? '✓ تم الاستخدام' : 'تم الاستخدام'}
+          </button>
+          <button type="button" class="btn btn-sm" data-del-supp="${s.id}">✕</button>
+        </div>
+      </div>`
+      )
+      .join('');
+
+    // Periodic Renewals
+    $('#renewalsList').innerHTML = h.renewals
+      .map((r) => {
+        const last = new Date(r.lastRenewed + 'T00:00:00');
+        const next = new Date(last);
+        next.setDate(last.getDate() + Number(r.cycleDays));
+        const rem = daysUntil(`${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, '0')}-${String(next.getDate()).padStart(2, '0')}`);
+        return `
+      <div class="glass-card-inner span-4">
+        <div class="flex-between mb-8">
+          <strong>${escapeHtml(r.name)}</strong>
+          <span class="badge ${rem <= 5 ? 'badge-peach' : 'badge-mint'}">${rem > 0 ? `متبقي ${rem} يوم` : 'حان وقت التجديد!'}</span>
+        </div>
+        <div class="text-muted mb-8">كل ${r.cycleDays} يوم • آخر تجديد: ${r.lastRenewed}</div>
+        <button type="button" class="btn btn-sm btn-gold" data-renew-item="${r.id}">🔄 تم التجديد</button>
+      </div>`;
+      })
+      .join('');
+
+    renderSkincareProtocol();
+  };
+
+  // =========================================================================
+  // Therapeutic Skincare & Body Renewal Protocol (Conflict Check + Weekly Tracker)
+  // =========================================================================
+  const SKINCARE_TIMING_META = {
+    morning: { label: '☀️ صباحي', isMorning: true, isEvening: false, weeklyTarget: 7 },
+    evening: { label: '🌙 مسائي', isMorning: false, isEvening: true, weeklyTarget: 7 },
+    both: { label: '☀️🌙 صباحي ومسائي', isMorning: true, isEvening: true, weeklyTarget: 7 },
+    twice_weekly: { label: '📅 مرتين أسبوعياً (مسائي)', isMorning: false, isEvening: true, weeklyTarget: 2 },
+    thrice_weekly: { label: '📅 3 مرات أسبوعياً (مسائي)', isMorning: false, isEvening: true, weeklyTarget: 3 },
+    weekly: { label: '📅 مرة أسبوعياً', isMorning: false, isEvening: true, weeklyTarget: 1 }
+  };
+
+  const SKINCARE_INGREDIENT_LABELS = {
+    gentle: '🌿 مرطب / مهدئ',
+    retinol: '🌙 ريتينول / ريتينويد',
+    vitc: '🍊 فيتامين C',
+    acids: '🧪 أحماض تقشير (AHA/BHA)',
+    benzoyl: '🛡️ بنزويل بيروكسايد',
+    niacinamide: '💎 نياسيناميد / تفتيح لطيف',
+    exfoliant: '✨ مقشر / سنفرة'
+  };
+
+  const ensureSkincareProtocol = () => {
+    if (!App.state.health) App.state.health = defaultState().health;
+    if (!App.state.health.skincareProtocol || typeof App.state.health.skincareProtocol !== 'object') {
+      App.state.health.skincareProtocol = defaultState().health.skincareProtocol;
+    }
+    const sp = App.state.health.skincareProtocol;
+    if (!Array.isArray(sp.plans) || !sp.plans.length) {
+      sp.plans = defaultState().health.skincareProtocol.plans;
+    }
+    if (!Array.isArray(sp.products)) sp.products = [];
+    if (!sp.activePlanFilter) sp.activePlanFilter = 'all';
+    return sp;
+  };
+
+  const getCurrentWeekDates = () => {
+    const now = new Date();
+    now.setHours(0, 0, 0, 0);
+    const sunday = new Date(now);
+    sunday.setDate(now.getDate() - now.getDay());
+    const labels = ['أحد', 'إثن', 'ثلا', 'أرب', 'خمي', 'جمع', 'سبت'];
+    const dates = [];
+    for (let i = 0; i < 7; i++) {
+      const dt = new Date(sunday);
+      dt.setDate(sunday.getDate() + i);
+      const iso = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+      dates.push({ iso, label: labels[i] });
+    }
+    return dates;
+  };
+
+  const detectSkincareIngredient = (prod) => {
+    if (prod.ingredient && prod.ingredient !== 'gentle') return prod.ingredient;
+    const n = String(prod.name || '').toLowerCase();
+    if (/ريتينول|ريتينويد|تريتينوين|ديفرين|أكرتين|ادابالين|retinol|retinoid|tretinoin|adapalene|differin/.test(n)) return 'retinol';
+    if (/فيتامين\s*c|فيتامين\s*سي|vitamin\s*c|ascorbic/.test(n)) return 'vitc';
+    if (/جليكوليك|ساليسيليك|لاكتيك|أحماض|احماض|aha|bha|pha|glycolic|salicylic|azelaic/.test(n)) return 'acids';
+    if (/بنزويل|benzoyl/.test(n)) return 'benzoyl';
+    if (/مقشر|سنفرة|سكراب|scrub|exfoliat/.test(n)) return 'exfoliant';
+    if (/نياسيناميد|أربوتين|اربوتين|niacinamide|arbutin/.test(n)) return 'niacinamide';
+    return prod.ingredient || 'gentle';
+  };
+
+  const analyzeSkincareConflicts = (products) => {
+    const warnings = [];
+    const conflictIds = new Set();
+    const enriched = products.map((p) => ({
+      ...p,
+      detectedIng: detectSkincareIngredient(p),
+      meta: SKINCARE_TIMING_META[p.timing] || SKINCARE_TIMING_META.evening
+    }));
+
+    const sharesWindow = (a, b) => (a.meta.isMorning && b.meta.isMorning) || (a.meta.isEvening && b.meta.isEvening);
+
+    // 1. Sun sensitivity: Retinol or Acids scheduled in morning
+    const sunSensitiveMorning = enriched.filter((p) => (p.detectedIng === 'retinol' || p.detectedIng === 'acids') && p.meta.isMorning);
+    if (sunSensitiveMorning.length) {
+      sunSensitiveMorning.forEach((p) => conflictIds.add(p.id));
+      warnings.push(
+        `☀️ تنبيه حساسية الشمس: (${sunSensitiveMorning.map((p) => p.name).join('، ')}) مضاف في التوقيت الصباحي — الريتينول والأحماض يُفضّل استخدامها مساءً فقط مع الالتزام بواقي الشمس صباحاً.`
+      );
+    }
+
+    // 2. Pairwise ingredient conflicts
+    const seenPairs = new Set();
+    for (let i = 0; i < enriched.length; i++) {
+      for (let j = i + 1; j < enriched.length; j++) {
+        const a = enriched[i];
+        const b = enriched[j];
+        const pair = [a.detectedIng, b.detectedIng].sort().join('+');
+        const sameSlot = sharesWindow(a, b);
+
+        if (pair === 'acids+retinol' && sameSlot && !seenPairs.has('acids+retinol')) {
+          seenPairs.add('acids+retinol');
+          conflictIds.add(a.id);
+          conflictIds.add(b.id);
+          warnings.push(
+            `⚠️ تعارض مكونات (${a.name} + ${b.name}): الجمع بين الريتينول وأحماض التقشير في نفس التوقيت يسبب تهيّجاً وجفافاً — افصلي بينهما بأيام متبادلة (يوم ريتينول ويوم أحماض).`
+          );
+        } else if (pair === 'retinol+vitc' && sameSlot && !seenPairs.has('retinol+vitc')) {
+          seenPairs.add('retinol+vitc');
+          conflictIds.add(a.id);
+          conflictIds.add(b.id);
+          warnings.push(
+            `⚠️ تعارض مكونات (${a.name} + ${b.name}): يُفضّل وضع فيتامين C في الروتين الصباحي والريتينول في الروتين المسائي لتعزيز النتائج وتجنب التهيّج.`
+          );
+        } else if (pair === 'benzoyl+retinol' && sameSlot && !seenPairs.has('benzoyl+retinol')) {
+          seenPairs.add('benzoyl+retinol');
+          conflictIds.add(a.id);
+          conflictIds.add(b.id);
+          warnings.push(
+            `⚠️ تعارض مكونات (${a.name} + ${b.name}): البنزويل بيروكسايد قد يُضعف فعالية الريتينول — افصلي بينهما (صباحاً / مساءً).`
+          );
+        } else if (pair === 'acids+vitc' && sameSlot && !seenPairs.has('acids+vitc')) {
+          seenPairs.add('acids+vitc');
+          conflictIds.add(a.id);
+          conflictIds.add(b.id);
+          warnings.push(
+            `⚠️ تعارض مكونات (${a.name} + ${b.name}): استخدام فيتامين C مع أحماض التقشير في نفس التوقيت قد يرفع حساسية البشرة — اجعلي فيتامين C صباحاً والأحماض مساءً.`
+          );
+        } else if (
+          (a.detectedIng === 'acids' || a.detectedIng === 'exfoliant') &&
+          (b.detectedIng === 'acids' || b.detectedIng === 'exfoliant') &&
+          sameSlot &&
+          !seenPairs.has('double-exfoliant')
+        ) {
+          seenPairs.add('double-exfoliant');
+          conflictIds.add(a.id);
+          conflictIds.add(b.id);
+          warnings.push(
+            `⚠️ تنبيه فرط تقشير (${a.name} + ${b.name}): يوجد أكثر من مقشر في نفس التوقيت — اكتفي بمقشر واحد في الجلسة لحماية حاجز البشرة.`
+          );
+        }
+      }
+    }
+
+    return { warnings, conflictIds };
+  };
+
+  const renderSkincareProtocol = () => {
+    const sp = ensureSkincareProtocol();
+    const weekDates = getCurrentWeekDates();
+    const weekSet = new Set(weekDates.map((d) => d.iso));
+    const today = todayISO();
+
+    // Populate plan select dropdown
+    const planSelect = $('#skinProdPlanSelect');
+    if (planSelect) {
+      const prevVal = planSelect.value;
+      planSelect.innerHTML = sp.plans.map((pl) => `<option value="${pl.id}">${escapeHtml(pl.title)}</option>`).join('');
+      if (prevVal && sp.plans.some((pl) => pl.id === prevVal)) planSelect.value = prevVal;
+    }
+
+    // Render plans filter pills
+    const plansBar = $('#skincarePlansBar');
+    if (plansBar) {
+      plansBar.innerHTML =
+        `<button type="button" class="btn btn-sm ${sp.activePlanFilter === 'all' ? 'active-state' : ''}" data-skin-plan-filter="all">✨ كل الخطط (${sp.products.length})</button>` +
+        sp.plans
+          .map((pl) => {
+            const cnt = sp.products.filter((p) => p.planId === pl.id).length;
+            const isDefault = ['plan-spots', 'plan-stretch', 'plan-facehands'].includes(pl.id);
+            return `
+          <span class="skin-plan-pill-wrap">
+            <button type="button" class="btn btn-sm ${sp.activePlanFilter === pl.id ? 'active-state' : ''}" data-skin-plan-filter="${pl.id}" title="${escapeHtml(pl.goal || pl.title)}">
+              ${escapeHtml(pl.title)} (${cnt})
+            </button>
+            ${!isDefault ? `<button type="button" class="btn-mini-del" data-skin-plan-del="${pl.id}" title="حذف الخطة">✕</button>` : ''}
+          </span>`;
+          })
+          .join('');
+    }
+
+    // Weekly adherence calculation across all products
+    let totalDoneWeek = 0;
+    let totalTargetWeek = 0;
+    sp.products.forEach((p) => {
+      const meta = SKINCARE_TIMING_META[p.timing] || SKINCARE_TIMING_META.evening;
+      const dates = Array.isArray(p.appliedDates) ? p.appliedDates : [];
+      const doneThisWeek = dates.filter((d) => weekSet.has(d)).length;
+      totalDoneWeek += Math.min(doneThisWeek, meta.weeklyTarget);
+      totalTargetWeek += meta.weeklyTarget;
+    });
+    const weekPct = totalTargetWeek > 0 ? Math.min(100, Math.round((totalDoneWeek / totalTargetWeek) * 100)) : 0;
+
+    if ($('#skincareWeeklyBadge')) $('#skincareWeeklyBadge').textContent = `✨ التزام الأسبوع: ${weekPct}%`;
+    if ($('#skincareWeeklyStatsText')) {
+      $('#skincareWeeklyStatsText').textContent = `${totalDoneWeek} / ${totalTargetWeek} تطبيق هذا الأسبوع`;
+    }
+    if ($('#skincareWeeklyBar')) $('#skincareWeeklyBar').style.width = `${weekPct}%`;
+
+    // Smart Conflict Analysis
+    const { warnings, conflictIds } = analyzeSkincareConflicts(sp.products);
+    const banner = $('#skincareConflictBanner');
+    if (banner) {
+      if (warnings.length) {
+        banner.classList.remove('hidden', 'safe');
+        banner.classList.add('warning');
+        banner.innerHTML = `
+          <div class="skincare-conflict-title">🧠 تنبيه ذكي لتعارض المكونات (${warnings.length})</div>
+          <ul class="skincare-conflict-list">
+            ${warnings.map((w) => `<li>${escapeHtml(w)}</li>`).join('')}
+          </ul>`;
+      } else if (sp.products.length >= 2) {
+        banner.classList.remove('hidden', 'warning');
+        banner.classList.add('safe');
+        banner.innerHTML = '✅ الفحص الذكي للمكونات: لا يوجد تعارض بين منتجاتكِ المسجّلة — روتينكِ آمن ومتوازن ✨';
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    // Render products grid
+    const listEl = $('#skincareProductsList');
+    if (!listEl) return;
+
+    const filtered = sp.products.filter((p) => sp.activePlanFilter === 'all' || p.planId === sp.activePlanFilter);
+    if (!filtered.length) {
+      listEl.innerHTML =
+        '<div class="span-12"><p class="text-muted">لا توجد منتجات علاجية مسجّلة في هذه الخطة بعد — أضيفي كريماتكِ أو سيروماتكِ أو مقشراتكِ لمتابعة الالتزام الأسبوعي وفحص التعارضات تلقائياً ✨🧴</p></div>';
+      return;
+    }
+
+    listEl.innerHTML = filtered
+      .map((p) => {
+        const meta = SKINCARE_TIMING_META[p.timing] || SKINCARE_TIMING_META.evening;
+        const plan = sp.plans.find((pl) => pl.id === p.planId);
+        const ingKey = detectSkincareIngredient(p);
+        const ingLabel = SKINCARE_INGREDIENT_LABELS[ingKey] || SKINCARE_INGREDIENT_LABELS.gentle;
+        const appliedDates = Array.isArray(p.appliedDates) ? p.appliedDates : [];
+        const appliedToday = appliedDates.includes(today);
+        const doneThisWeek = appliedDates.filter((d) => weekSet.has(d)).length;
+        const hasConflict = conflictIds.has(p.id);
+
+        return `
+      <div class="skincare-prod-card span-6 ${appliedToday ? 'applied-today' : ''} ${hasConflict ? 'has-conflict' : ''}">
+        <div class="flex-between" style="align-items:flex-start; gap:8px;">
+          <div>
+            <strong>${escapeHtml(p.name)}</strong>
+            <div class="flex-gap mt-4">
+              <span class="badge badge-sky">${escapeHtml(p.type || 'سيروم 💧')}</span>
+              <span class="badge badge-gold">${meta.label}</span>
+              <span class="badge badge-plum">${ingLabel}</span>
+              ${hasConflict ? '<span class="badge badge-peach">⚠️ راجعي التنبيه</span>' : ''}
+            </div>
+            ${plan ? `<div class="text-muted mt-4" style="font-size:0.8rem;">🎯 ${escapeHtml(plan.title)}</div>` : ''}
+          </div>
+          <button type="button" class="btn btn-sm" data-skin-del="${p.id}" title="حذف المنتج">✕</button>
+        </div>
+
+        <div class="skincare-week-strip mt-8">
+          <div class="flex-between mb-4" style="font-size:0.8rem;">
+            <span class="text-muted">الالتزام الأسبوعي:</span>
+            <strong class="${doneThisWeek >= meta.weeklyTarget ? 'text-mint' : 'text-gold'}">${doneThisWeek} / ${meta.weeklyTarget}</strong>
+          </div>
+          <div class="skincare-day-dots">
+            ${weekDates
+              .map((d) => {
+                const hit = appliedDates.includes(d.iso);
+                return `<span class="skin-day-dot ${hit ? 'hit' : ''} ${d.iso === today ? 'today' : ''}" title="${d.iso}">${d.label}</span>`;
+              })
+              .join('')}
+          </div>
+        </div>
+
+        <div class="flex-between mt-8">
+          <button type="button" class="btn btn-sm ${appliedToday ? 'btn-mint' : 'btn-primary'}" style="width:100%;" data-skin-apply="${p.id}">
+            ${appliedToday ? '✓ تم التطبيق اليوم ✨' : 'تم التطبيق ✨'}
+          </button>
+        </div>
+      </div>`;
+      })
+      .join('');
+  };
+
+  // =========================================================================
+  // InBody Detailed Suite: Chart, Comparison, Records, Report Modal & Parser
+  // =========================================================================
+  let editingInbodyIdx = null;
+
+  const INBODY_NUMERIC_FIELD_MAP = [
+    ['weight', '#ibWeight'],
+    ['smm', '#ibSmm'],
+    ['fatMass', '#ibFat'],
+    ['pbf', '#ibPbf'],
+    ['vfl', '#ibVfl'],
+    ['bmr', '#ibBmr'],
+    ['bmi', '#ibBmi'],
+    ['bodyWater', '#ibBodyWater'],
+    ['protein', '#ibProtein'],
+    ['minerals', '#ibMinerals'],
+    ['ecwRatio', '#ibEcwRatio'],
+    ['tdee', '#ibTdee'],
+    ['bioAge', '#ibBioAge'],
+    ['totalScore', '#ibTotalScore'],
+    ['vfa', '#ibVfa'],
+    ['whr', '#ibWhr'],
+    ['smi', '#ibSmi'],
+    ['ffmi', '#ibFfmi'],
+    ['waistCm', '#ibWaistCm'],
+    ['thighCm', '#ibThighCm'],
+    ['calfCm', '#ibCalfCm']
+  ];
+
+  const INBODY_SEG_FIELD_MAP = [
+    ['rightArm', '#ibSegRightArm'],
+    ['leftArm', '#ibSegLeftArm'],
+    ['trunk', '#ibSegTrunk'],
+    ['rightLeg', '#ibSegRightLeg'],
+    ['leftLeg', '#ibSegLeftLeg']
+  ];
+
+  const computeAutoBmi = (weightKg) => {
+    const w = Number(weightKg);
+    const hCm = Number((App.state.profile && App.state.profile.heightCm) || 153);
+    if (!w || w <= 0 || !hCm || hCm <= 0) return null;
+    const hM = hCm / 100;
+    return +(w / (hM * hM)).toFixed(1);
+  };
+
+  const parseInbodyText = (raw) => {
+    const text = String(raw || '').replace(/,/g, '.');
+    const result = { segmental: {} };
+
+    const extractNum = (patterns) => {
+      for (const re of patterns) {
+        const m = text.match(re);
+        if (m && m[1] !== undefined) {
+          const val = parseFloat(m[1]);
+          if (!Number.isNaN(val)) return val;
+        }
+      }
+      return null;
+    };
+
+    // Date detection (YYYY-MM-DD or YYYY/MM/DD or DD/MM/YYYY)
+    const isoDateMatch = text.match(/\b(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})\b/);
+    if (isoDateMatch) {
+      result.date = `${isoDateMatch[1]}-${String(isoDateMatch[2]).padStart(2, '0')}-${String(isoDateMatch[3]).padStart(2, '0')}`;
+    } else {
+      const dmyMatch = text.match(/\b(\d{1,2})[-/.](\d{1,2})[-/.](20\d{2})\b/);
+      if (dmyMatch) {
+        result.date = `${dmyMatch[3]}-${String(dmyMatch[2]).padStart(2, '0')}-${String(dmyMatch[1]).padStart(2, '0')}`;
+      }
+    }
+
+    const rules = {
+      weight: [/(?:body\s*weight|weight|الوزن)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      smm: [/(?:skeletal\s*muscle\s*mass|smm|كتلة\s*العضلات|العضلات)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      fatMass: [/(?:body\s*fat\s*mass|fat\s*mass|bfm|كتلة\s*الدهون)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      pbf: [/(?:percent\s*body\s*fat|pbf|نسبة\s*الدهون)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      bmi: [/(?:body\s*mass\s*index|bmi|مؤشر\s*كتلة\s*الجسم)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      vfl: [/(?:visceral\s*fat\s*level|vfl|الدهون\s*الحشوية)\s*[:=\-]?\s*(?:level\s*)?(\d+(?:\.\d+)?)/i],
+      vfa: [/(?:visceral\s*fat\s*area|vfa|مساحة\s*الدهون\s*الحشوية)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      whr: [/(?:waist[\s\-]*hip\s*ratio|whr|نسبة\s*الخصر\s*للورك)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      bmr: [/(?:basal\s*metabolic\s*rate|bmr|معدل\s*الأيض)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      tdee: [/(?:total\s*daily\s*energy|tdee|recommended\s*calorie|إجمالي\s*الصرف)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      bodyWater: [/(?:total\s*body\s*water|body\s*water|tbw|ماء\s*الجسم)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      protein: [/(?:protein|البروتين)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      minerals: [/(?:minerals?|المعادن)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      ecwRatio: [/(?:ecw\s*\/?\s*tbw|ecw\s*ratio|ecw|الماء\s*الخارجي)\s*[:=\-]?\s*(0\.\d+|\d+(?:\.\d+)?)/i],
+      bioAge: [/(?:biological\s*age|bio\s*age|body\s*age|العمر\s*البيولوجي)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      totalScore: [/(?:total\s*score|inbody\s*score|نتيجة\s*الفحص)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      smi: [/(?:\bsmi\b|skeletal\s*muscle\s*index)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      ffmi: [/(?:\bffmi\b|fat[\s\-]*free\s*mass\s*index)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      waistCm: [/(?:waist\s*circumference|waist|محيط\s*البطن|محيط\s*الخصر)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      thighCm: [/(?:thigh\s*circumference|thigh|محيط\s*الفخذ)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i],
+      calfCm: [/(?:calf\s*circumference|calf|محيط\s*الساق)\s*[:=\-]?\s*(\d+(?:\.\d+)?)/i]
+    };
+
+    Object.entries(rules).forEach(([key, pats]) => {
+      const val = extractNum(pats);
+      if (val !== null) result[key] = val;
+    });
+
+    const segRules = {
+      rightArm: /(?:right\s*arm|الذراع\s*اليمنى)\s*[:=\-]?\s*([^\n;،]{1,36})/i,
+      leftArm: /(?:left\s*arm|الذراع\s*اليسرى)\s*[:=\-]?\s*([^\n;،]{1,36})/i,
+      trunk: /(?:trunk|الجذع)\s*[:=\-]?\s*([^\n;،]{1,36})/i,
+      rightLeg: /(?:right\s*leg|الساق\s*اليمنى)\s*[:=\-]?\s*([^\n;،]{1,36})/i,
+      leftLeg: /(?:left\s*leg|الساق\s*اليسرى)\s*[:=\-]?\s*([^\n;،]{1,36})/i
+    };
+    Object.entries(segRules).forEach(([segKey, re]) => {
+      const m = text.match(re);
+      if (m && m[1] && m[1].trim()) {
+        result.segmental[segKey] = m[1].trim();
+      }
+    });
+
+    if (result.weight && !result.bmi) {
+      const autoBmi = computeAutoBmi(result.weight);
+      if (autoBmi) result.bmi = autoBmi;
+    }
+
+    return result;
+  };
+
+  const renderInbodyChart = () => {
+    const selectEl = $('#inbodyMetricSelect');
+    const metric = selectEl ? selectEl.value : 'weight';
+    const rawData = (App.state.fitness && App.state.fitness.inbody) || [];
+    const data = rawData.filter((d) => d && d[metric] !== undefined && d[metric] !== null && d[metric] !== '' && !Number.isNaN(Number(d[metric])));
+    const box = $('#inbodyChartBox');
+    if (!box) return;
+
+    if (!data.length) {
+      box.innerHTML = '<p class="text-muted">لا توجد قيم مسجلة لهذا المؤشر بعد — سجّلي قياساً يتضمنه لعرض الرسم البياني 📊</p>';
+      return;
+    }
+
+    const vals = data.map((d) => Number(d[metric]));
+    const minVal = Math.min(...vals);
+    const maxVal = Math.max(...vals);
+    const pad = (maxVal - minVal) * 0.2 || 2;
+    const low = minVal - pad;
+    const high = maxVal + pad;
+
+    const W = 520;
+    const H = 175;
+    const padX = 36;
+    const padY = 24;
+
+    const pts = data.map((d, idx) => {
+      const x = data.length === 1 ? W / 2 : padX + (idx / (data.length - 1)) * (W - padX * 2);
+      const y = H - padY - ((Number(d[metric]) - low) / (high - low)) * (H - padY * 2);
+      return { x, y, val: d[metric], date: String(d.date || '').slice(5) };
+    });
+
+    const polyPoints = pts.map((p) => `${p.x},${p.y}`).join(' ');
+    const areaPoints = `${pts[0].x},${H - padY} ${polyPoints} ${pts[pts.length - 1].x},${H - padY}`;
+
+    box.innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:175px; overflow:visible;">
+        <defs>
+          <linearGradient id="inbodyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.38" />
+            <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.02" />
+          </linearGradient>
+        </defs>
+        ${pts.length > 1 ? `<polygon points="${areaPoints}" fill="url(#inbodyGrad)" />` : ''}
+        ${pts.length > 1 ? `<polyline points="${polyPoints}" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+        ${pts
+          .map(
+            (p) => `
+          <circle cx="${p.x}" cy="${p.y}" r="5" fill="#FDFBF7" stroke="#D4AF37" stroke-width="2.5" />
+          <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">${p.val}</text>
+          <text x="${p.x}" y="${H - 4}" text-anchor="middle" fill="currentColor" opacity="0.65" font-size="10">${p.date}</text>
+        `
+          )
+          .join('')}
+      </svg>`;
+  };
+
+  const renderInbodyComparison = () => {
+    const box = $('#inbodyComparisonBox');
+    if (!box) return;
+    const list = (App.state.fitness && App.state.fitness.inbody) || [];
+    if (!list.length) {
+      box.innerHTML = '<span class="text-muted">سجّلي قياسات InBody لعرض مقارنة التطور التلقائية بين الفحوصات 📊</span>';
+      return;
+    }
+    if (list.length === 1) {
+      const first = list[0];
+      box.innerHTML = `
+        <div class="flex-between" style="flex-wrap:wrap; gap:6px;">
+          <strong>🌱 قياس البداية المرجعي (${escapeHtml(first.date)})</strong>
+          <span class="badge badge-gold">النتيجة: ${first.totalScore || '--'}/100</span>
+        </div>
+        <div class="text-muted mt-4" style="font-size:0.82rem;">
+          الوزن: <strong>${first.weight} كجم</strong> • العضلات: <strong>${first.smm || '--'} كجم</strong> • الدهون: <strong>${first.fatMass || '--'} كجم (${first.pbf || '--'}%)</strong> — بمجرد تسجيل القياس القادم ستظهر هنا مقارنة تلقائية لمقدار نزول الدهون وزيادة العضل ✨
+        </div>`;
+      return;
+    }
+
+    const prev = list[list.length - 2];
+    const curr = list[list.length - 1];
+    const fmtDelta = (currVal, prevVal, unit, lowerIsBetter) => {
+      const a = Number(currVal);
+      const b = Number(prevVal);
+      if (Number.isNaN(a) || Number.isNaN(b)) return { text: '--', cls: '' };
+      const d = +(a - b).toFixed(2);
+      const sign = d > 0 ? '+' : '';
+      const isGood = lowerIsBetter ? d <= 0 : d >= 0;
+      return {
+        text: `${sign}${d} ${unit}`,
+        cls: d === 0 ? '' : isGood ? 'good' : 'warn'
+      };
+    };
+
+    const wDelta = fmtDelta(curr.weight, prev.weight, 'كجم', true);
+    const fatDelta = fmtDelta(curr.fatMass, prev.fatMass, 'كجم', true);
+    const smmDelta = fmtDelta(curr.smm, prev.smm, 'كجم', false);
+    const pbfDelta = fmtDelta(curr.pbf, prev.pbf, '%', true);
+
+    box.innerHTML = `
+      <div class="flex-between" style="flex-wrap:wrap; gap:6px;">
+        <strong>📊 مقارنة تلقائية بين آخر فحصين</strong>
+        <span class="text-muted" style="font-size:0.78rem;">${escapeHtml(prev.date)} ← ${escapeHtml(curr.date)}</span>
+      </div>
+      <div class="inbody-comp-grid">
+        <div class="inbody-comp-tile ${wDelta.cls}">
+          <span class="text-muted" style="font-size:0.74rem;">⚖️ تغيّر الوزن</span>
+          <strong>${wDelta.text}</strong>
+        </div>
+        <div class="inbody-comp-tile ${fatDelta.cls}">
+          <span class="text-muted" style="font-size:0.74rem;">🔥 تغيّر الدهون</span>
+          <strong>${fatDelta.text}</strong>
+        </div>
+        <div class="inbody-comp-tile ${smmDelta.cls}">
+          <span class="text-muted" style="font-size:0.74rem;">💪 تغيّر العضلات</span>
+          <strong>${smmDelta.text}</strong>
+        </div>
+        <div class="inbody-comp-tile ${pbfDelta.cls}">
+          <span class="text-muted" style="font-size:0.74rem;">📉 نسبة الدهون PBF</span>
+          <strong>${pbfDelta.text}</strong>
+        </div>
+      </div>`;
+  };
+
+  const renderInbodyRecordsList = () => {
+    const listEl = $('#inbodyRecordsList');
+    if (!listEl) return;
+    const records = (App.state.fitness && App.state.fitness.inbody) || [];
+    if (!records.length) {
+      listEl.innerHTML = '<p class="text-muted">لا توجد قياسات محفوظة بعد.</p>';
+      return;
+    }
+
+    listEl.innerHTML = records
+      .map((rec, origIdx) => ({ rec, origIdx }))
+      .reverse()
+      .map(({ rec, origIdx }) => {
+        const bmiVal = rec.bmi || computeAutoBmi(rec.weight) || '--';
+        return `
+          <div class="inbody-record-card">
+            <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+              <div class="flex-gap">
+                <strong>📅 ${escapeHtml(rec.date || '--')}</strong>
+                ${rec.totalScore ? `<span class="badge badge-gold">⭐ ${rec.totalScore}/100</span>` : ''}
+                ${origIdx === 0 ? '<span class="badge badge-sky">قياس البداية</span>' : ''}
+              </div>
+              <div class="flex-gap">
+                <button type="button" class="btn btn-sm btn-gold" data-view-inbody="${origIdx}">عرض التقرير الكامل 📄</button>
+                <button type="button" class="btn btn-sm" data-edit-inbody="${origIdx}" title="تعديل القياس">✏️</button>
+                <button type="button" class="btn btn-sm" data-del-inbody="${origIdx}" title="حذف القياس">✕</button>
+              </div>
+            </div>
+            <div class="inbody-metrics-pills">
+              <span class="inbody-metric-pill">⚖️ الوزن: ${rec.weight ?? '--'} kg</span>
+              <span class="inbody-metric-pill">💪 عضلات: ${rec.smm ?? '--'} kg</span>
+              <span class="inbody-metric-pill">🔥 دهون: ${rec.fatMass ?? '--'} kg</span>
+              <span class="inbody-metric-pill">📉 PBF: ${rec.pbf ?? '--'}%</span>
+              <span class="inbody-metric-pill">📊 BMI: ${bmiVal}</span>
+              <span class="inbody-metric-pill">🎯 VFL: ${rec.vfl ?? '--'}</span>
+              <span class="inbody-metric-pill">⚡ BMR: ${rec.bmr ?? '--'}</span>
+            </div>
+            ${
+              rec.specialistNote
+                ? `<div class="inbody-specialist-card"><strong>🩺 تعليق وتوصيات الأخصائية:</strong> ${escapeHtml(rec.specialistNote)}</div>`
+                : ''
+            }
+          </div>`;
+      })
+      .join('');
+  };
+
+  const openInbodyReportModal = (idx) => {
+    const records = (App.state.fitness && App.state.fitness.inbody) || [];
+    const rec = records[idx];
+    if (!rec) return;
+
+    if ($('#inbodyReportModalTitle')) {
+      $('#inbodyReportModalTitle').textContent = `📄 تقرير فحص InBody الكامل — ${rec.date || ''}`;
+    }
+    if ($('#inbodyReportModalSub')) {
+      const h = (App.state.profile && App.state.profile.heightCm) || 153;
+      const target = (App.state.profile && App.state.profile.targetWeight) || 55.4;
+      $('#inbodyReportModalSub').textContent = `الطول: ${h} سم • الهدف: ${target} كجم${rec.totalScore ? ` • نتيجة الفحص: ${rec.totalScore}/100` : ''}`;
+    }
+
+    const tile = (label, val, unit = '') =>
+      `<div class="inbody-report-tile"><span class="text-muted" style="font-size:0.75rem;">${label}</span><strong>${val !== undefined && val !== null && val !== '' ? `${escapeHtml(val)}${unit}` : '--'}</strong></div>`;
+
+    const seg = rec.segmental || {};
+    const hasSeg = ['rightArm', 'leftArm', 'trunk', 'rightLeg', 'leftLeg'].some((k) => seg[k]);
+
+    const bodyEl = $('#inbodyReportModalBody');
+    if (bodyEl) {
+      bodyEl.innerHTML = `
+        ${
+          rec.specialistNote
+            ? `<div class="inbody-specialist-card mb-12"><strong>🩺 تعليق وتوصيات الأخصائية يوم الوزن:</strong><div class="mt-4">${escapeHtml(rec.specialistNote)}</div></div>`
+            : ''
+        }
+
+        <div class="inbody-report-section-title">⚖️ المؤشرات الأساسية</div>
+        <div class="inbody-report-grid">
+          ${tile('الوزن (Weight)', rec.weight, ' kg')}
+          ${tile('كتلة العضلات (SMM)', rec.smm, ' kg')}
+          ${tile('كتلة الدهون (Fat Mass)', rec.fatMass, ' kg')}
+          ${tile('نسبة الدهون (PBF)', rec.pbf, '%')}
+          ${tile('مؤشر كتلة الجسم (BMI)', rec.bmi || computeAutoBmi(rec.weight))}
+          ${tile('الدهون الحشوية (VFL)', rec.vfl)}
+          ${tile('مساحة الحشوية (VFA)', rec.vfa, ' cm²')}
+          ${tile('نسبة الخصر للورك (WHR)', rec.whr)}
+        </div>
+
+        <div class="inbody-report-section-title">💧 التركيبة الحيوية والأيض</div>
+        <div class="inbody-report-grid">
+          ${tile('ماء الجسم الكلي', rec.bodyWater, ' L')}
+          ${tile('البروتين (Protein)', rec.protein, ' kg')}
+          ${tile('المعادن (Minerals)', rec.minerals, ' kg')}
+          ${tile('نسبة الماء الخارجي (ECW)', rec.ecwRatio)}
+          ${tile('معدل الأيض (BMR)', rec.bmr, ' kcal')}
+          ${tile('إجمالي الصرف (TDEE)', rec.tdee, ' kcal')}
+          ${tile('العمر البيولوجي', rec.bioAge, ' سنة')}
+          ${tile('نتيجة الفحص', rec.totalScore, '/100')}
+          ${tile('مؤشر العضلات (SMI)', rec.smi)}
+          ${tile('مؤشر الكتلة الصافية (FFMI)', rec.ffmi)}
+        </div>
+
+        <div class="inbody-report-section-title">📐 المقاسات (سم)</div>
+        <div class="inbody-report-grid">
+          ${tile('محيط البطن', rec.waistCm, ' سم')}
+          ${tile('محيط الفخذ', rec.thighCm, ' سم')}
+          ${tile('محيط الساق', rec.calfCm, ' سم')}
+        </div>
+
+        ${
+          hasSeg
+            ? `
+          <div class="inbody-report-section-title">🦾 توزيع العضلات والدهون للأطراف الخمسة (Segmental)</div>
+          <div class="inbody-report-grid">
+            ${tile('الذراع اليمنى', seg.rightArm)}
+            ${tile('الذراع اليسرى', seg.leftArm)}
+            ${tile('الجذع (Trunk)', seg.trunk)}
+            ${tile('الساق اليمنى', seg.rightLeg)}
+            ${tile('الساق اليسرى', seg.leftLeg)}
+          </div>`
+            : ''
+        }
+      `;
+    }
+    openModal('inbodyReportModal');
+  };
+
+  const renderWeeklyHealthChart = () => {
+    const boxes = [$('#weeklyHealthSvgBox'), $('#overviewWeeklyHealthSvgBox')].filter(Boolean);
+    if (!boxes.length) return;
+
+    const metric = (App.state.fitness && App.state.fitness.weeklyChartMetric) || 'steps';
+    $$('#weeklyHealthMetricBtns [data-health-metric], #overviewWeeklyHealthMetricBtns [data-health-metric]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.healthMetric === metric);
+    });
+
+    const metricConfig = {
+      steps: { label: 'الخطوات', unit: 'خطوة', color: '#D4AF37', gradId: 'whGradSteps' },
+      water_ml: { label: 'شرب الماء', unit: 'مل', color: '#6599C9', gradId: 'whGradWater' },
+      sleep_hours: { label: 'ساعات النوم', unit: 'ساعة', color: '#9A77B5', gradId: 'whGradSleep' }
+    };
+    const cfg = metricConfig[metric] || metricConfig.steps;
+
+    const history = Array.isArray(App.state.fitness.healthHistory) ? App.state.fitness.healthHistory : [];
+    if (!history.length) {
+      if ($('#weeklyHealthAvgLabel')) {
+        $('#weeklyHealthAvgLabel').textContent = 'اضغطي "🔄 تحديث" لجلب بيانات آخر 7 أيام من Supabase';
+      }
+      if ($('#weeklyHealthBestBadge')) $('#weeklyHealthBestBadge').textContent = '--';
+      const emptyHtml =
+        '<p class="text-muted" style="text-align:center; padding:18px 10px;">لا توجد بيانات تاريخية من السحابة بعد — سيتم عرض الرسم البياني تلقائياً بمجرد مزامنة جدول daily_health 📊</p>';
+      boxes.forEach((b) => { b.innerHTML = emptyHtml; });
+      return;
+    }
+
+    const vals = history.map((row) => Math.max(0, Number(row[metric]) || 0));
+    const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+    const maxVal = Math.max(...vals, 1);
+    const fmtVal = (v) => (metric === 'sleep_hours' ? v.toFixed(1) : Math.round(v).toLocaleString('en-US'));
+
+    if ($('#weeklyHealthAvgLabel')) {
+      $('#weeklyHealthAvgLabel').textContent = `متوسط ${cfg.label} (آخر ${history.length} أيام): ${fmtVal(avg)} ${cfg.unit}`;
+    }
+    if ($('#weeklyHealthBestBadge')) {
+      $('#weeklyHealthBestBadge').textContent = `🏆 أعلى يوم: ${fmtVal(maxVal)} ${cfg.unit}`;
+    }
+
+    const W = 560;
+    const H = 190;
+    const padX = 34;
+    const padTop = 30;
+    const padBottom = 30;
+    const plotW = W - padX * 2;
+    const plotH = H - padTop - padBottom;
+    const n = history.length;
+
+    const pts = history.map((row, idx) => {
+      const v = Math.max(0, Number(row[metric]) || 0);
+      const x = n === 1 ? W / 2 : padX + (idx / (n - 1)) * plotW;
+      const y = padTop + plotH - (v / maxVal) * plotH;
+      const shortDate = String(row.date || '').slice(5); // MM-DD
+      return { x, y, v, shortDate };
+    });
+
+    const barW = Math.min(34, Math.max(16, Math.floor(plotW / Math.max(n * 2, 1))));
+    const polyPoints = pts.map((p) => `${p.x},${p.y}`).join(' ');
+    const areaPoints = `${pts[0].x},${padTop + plotH} ${polyPoints} ${pts[pts.length - 1].x},${padTop + plotH}`;
+
+    boxes.forEach((box, boxIdx) => {
+      const gid = `${cfg.gradId}_${boxIdx}`;
+      const svgHeight = box.id === 'overviewWeeklyHealthSvgBox' ? '145px' : '195px';
+      box.innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:${svgHeight}; overflow:visible;" aria-label="رسم بياني أسبوعي لصحتي">
+        <defs>
+          <linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${cfg.color}" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="${cfg.color}" stop-opacity="0.03" />
+          </linearGradient>
+        </defs>
+        <line x1="${padX}" y1="${padTop + plotH}" x2="${W - padX}" y2="${padTop + plotH}" stroke="currentColor" stroke-opacity="0.16" stroke-width="1" />
+        ${n > 1 ? `<polygon points="${areaPoints}" fill="url(#${gid})" />` : ''}
+        ${pts
+          .map(
+            (p) =>
+              `<rect x="${p.x - barW / 2}" y="${p.y}" width="${barW}" height="${Math.max(2, padTop + plotH - p.y)}" rx="7" fill="${cfg.color}" fill-opacity="0.22" />`
+          )
+          .join('')}
+        ${n > 1 ? `<polyline points="${polyPoints}" fill="none" stroke="${cfg.color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+        ${pts
+          .map(
+            (p) => `
+          <circle cx="${p.x}" cy="${p.y}" r="5" fill="#FDFBF7" stroke="${cfg.color}" stroke-width="2.6" />
+          <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">${fmtVal(p.v)}</text>
+          <text x="${p.x}" y="${H - 8}" text-anchor="middle" fill="currentColor" opacity="0.7" font-size="10.5">${p.shortDate}</text>
+        `
+          )
+          .join('')}
+      </svg>`;
+    });
+  };
+
+  // =========================================================================
+  // Personal Biometrics & Profile (Age, BMI, Target Weight Progress)
+  // =========================================================================
+  const calculateAgeYears = (birthDateStr) => {
+    if (!birthDateStr || !/^\d{4}-\d{2}-\d{2}$/.test(birthDateStr)) return null;
+    const [y, m, d] = birthDateStr.split('-').map(Number);
+    const now = new Date();
+    let age = now.getFullYear() - y;
+    const mDiff = now.getMonth() + 1 - m;
+    if (mDiff < 0 || (mDiff === 0 && now.getDate() < d)) age--;
+    return age >= 0 ? age : null;
+  };
+
+  const renderBiometrics = () => {
+    const p = App.state.profile || { birthDate: '', age: 26, heightCm: 153, targetWeight: 55.4 };
+    const heightCm = Number(p.heightCm) > 0 ? Number(p.heightCm) : 153;
+    const targetW = Number(p.targetWeight) > 0 ? Number(p.targetWeight) : 55.4;
+    const calcAge = calculateAgeYears(p.birthDate);
+    const age = calcAge !== null ? calcAge : Number(p.age) > 0 ? Number(p.age) : 26;
+
+    if ($('#profileBirthDateInput')) $('#profileBirthDateInput').value = p.birthDate || '';
+    if ($('#profileAgeInput')) $('#profileAgeInput').value = age;
+    if ($('#profileHeightInput')) $('#profileHeightInput').value = heightCm;
+    if ($('#profileTargetWeightInput')) $('#profileTargetWeightInput').value = targetW;
+
+    if ($('#bioHeightVal')) $('#bioHeightVal').textContent = `${heightCm} سم`;
+    if ($('#bioAgeVal')) $('#bioAgeVal').textContent = `${age} سنة`;
+    if ($('#bioTargetWeightVal')) $('#bioTargetWeightVal').textContent = `${targetW} كجم`;
+
+    const inbody = (App.state.fitness && App.state.fitness.inbody) || [];
+    const latestIb = inbody.length ? inbody[inbody.length - 1] : null;
+    const firstIb = inbody.length ? inbody[0] : null;
+    const currentWeight = latestIb ? Number(latestIb.weight) : 0;
+    const heightM = heightCm / 100;
+
+    if ($('#bioLatestWeightVal')) {
+      $('#bioLatestWeightVal').textContent = currentWeight > 0 ? `${currentWeight} كجم` : 'سجّلي InBody';
+    }
+
+    const bmiValEl = $('#bioBmiVal');
+    const bmiBadgeEl = $('#bioBmiCategoryBadge');
+    if (bmiValEl && bmiBadgeEl) {
+      if (currentWeight > 0 && heightM > 0) {
+        const bmi = +(currentWeight / (heightM * heightM)).toFixed(1);
+        bmiValEl.textContent = String(bmi);
+        let cat = 'وزن مثالي ✨';
+        let cls = 'badge badge-mint';
+        if (bmi < 18.5) {
+          cat = 'نحافة 🌿';
+          cls = 'badge badge-sky';
+        } else if (bmi >= 25 && bmi < 30) {
+          cat = 'زيادة طفيفة 🌤️';
+          cls = 'badge badge-gold';
+        } else if (bmi >= 30) {
+          cat = 'رحلة النحت والشد 🌸';
+          cls = 'badge badge-peach';
+        }
+        bmiBadgeEl.className = cls;
+        bmiBadgeEl.textContent = cat;
+      } else {
+        bmiValEl.textContent = '--';
+        bmiBadgeEl.className = 'badge';
+        bmiBadgeEl.textContent = 'أدخلي الطول ووزن InBody';
+      }
+    }
+
+    const barEl = $('#bioTargetProgressBar');
+    const labelEl = $('#bioTargetProgressText');
+    const remBadge = $('#bioRemainingWeightBadge');
+    if (barEl && labelEl) {
+      if (currentWeight > 0 && targetW > 0) {
+        const diff = +(currentWeight - targetW).toFixed(1);
+        const absDiff = Math.abs(diff);
+        let pct = 100;
+        if (absDiff > 0.1) {
+          const startW = firstIb && Number(firstIb.weight) > 0 ? Number(firstIb.weight) : currentWeight;
+          const totalDist = Math.abs(startW - targetW);
+          if (totalDist > 0.1 && startW !== currentWeight) {
+            pct = Math.max(8, Math.min(100, Math.round(((totalDist - absDiff) / totalDist) * 100)));
+          } else {
+            pct = 8;
+          }
+        }
+        barEl.style.width = `${pct}%`;
+        if (remBadge) {
+          remBadge.textContent = absDiff <= 0.2 ? '🎉 وصلتِ للهدف!' : `متبقي ${absDiff} كجم للهدف`;
+        }
+        if (absDiff <= 0.2) {
+          labelEl.textContent = `🎉 وصلتِ إلى وزنكِ المستهدف (${targetW} كجم)! حافظي على توازنكِ الجميل ✨`;
+        } else {
+          labelEl.textContent = `الوزن الحالي: ${currentWeight} كجم ← المستهدف: ${targetW} كجم (متبقي ${absDiff} كجم بخطة Planfit والثبات اللطيف ✨)`;
+        }
+      } else {
+        barEl.style.width = '0%';
+        if (remBadge) remBadge.textContent = `الهدف: ${targetW} كجم`;
+        labelEl.textContent = 'حدّدي وزنكِ المستهدف وسجّلي قياس InBody لعرض شريط التقدم نحو هدفكِ 🌿';
+      }
+    }
+  };
+
+  // =========================================================================
+  // Export Appointment to Mobile Calendar (.ics RFC 5545)
+  // =========================================================================
+  const escapeICS = (text) =>
+    String(text || '')
+      .replace(/\\/g, '\\\\')
+      .replace(/;/g, '\\;')
+      .replace(/,/g, '\\,')
+      .replace(/\n/g, '\\n');
+
+  const exportAppointmentICS = (appt) => {
+    if (!appt || !appt.date) return showToast('⚠️ لا يوجد تاريخ صالح لهذا الموعد');
+    const dtStart = appt.date.replace(/-/g, '');
+    const nextDate = new Date(appt.date + 'T00:00:00');
+    nextDate.setDate(nextDate.getDate() + 1);
+    const dtEnd = `${nextDate.getFullYear()}${String(nextDate.getMonth() + 1).padStart(2, '0')}${String(nextDate.getDate()).padStart(2, '0')}`;
+    const nowStamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+    const prepText =
+      Array.isArray(appt.prep) && appt.prep.length
+        ? `التجهيزات المطلوبة: ${appt.prep.join(' • ')}`
+        : 'موعد مضاف من تطبيق AuraFlow';
+
+    const icsLines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//AuraFlow//Personal Dashboard//AR',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'BEGIN:VEVENT',
+      `UID:auraflow-${appt.id}@auraflow.local`,
+      `DTSTAMP:${nowStamp}`,
+      `DTSTART;VALUE=DATE:${dtStart}`,
+      `DTEND;VALUE=DATE:${dtEnd}`,
+      `SUMMARY:${escapeICS(appt.title)}`,
+      `DESCRIPTION:${escapeICS(prepText)}`,
+      'BEGIN:VALARM',
+      'TRIGGER:-P1D',
+      'ACTION:DISPLAY',
+      `DESCRIPTION:${escapeICS('تذكير غداً: ' + appt.title)}`,
+      'END:VALARM',
+      'BEGIN:VALARM',
+      'TRIGGER:-PT2H',
+      'ACTION:DISPLAY',
+      `DESCRIPTION:${escapeICS('تذكير موعد اليوم: ' + appt.title)}`,
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ];
+
+    const blob = new Blob([icsLines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    const safeName = String(appt.title || 'appointment').replace(/[^\w\u0600-\u06FF-]+/g, '_').slice(0, 40);
+    a.download = `AuraFlow-${safeName}-${appt.date}.ics`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast(`📅 تم تنزيل ملف التقويم (.ics) لموعد "${appt.title}" — افتحيه لإضافته مباشرة!`);
+  };
+
+  const renderFitness = () => {
+    const f = App.state.fitness;
+    $('#workoutsList').innerHTML = f.workouts
+      .map(
+        (w) => `
+      <div class="check-item ${w.done ? 'checked' : ''}">
+        <div class="check-left" data-toggle-workout="${w.id}">
+          <span class="custom-check">${w.done ? '✓' : ''}</span>
+          <span class="check-text">${escapeHtml(w.name)}</span>
+        </div>
+      </div>`
+      )
+      .join('');
+
+    $('#sleepHoursInput').value = f.sleepHours;
+    $('#dailyStepsInput').value = f.dailySteps;
+
+    // Back Reach Flexibility Challenge Meter
+    const reachLevel = f.backReachLevel || 'start';
+    const reachMeta = {
+      start: { pct: 33, badge: 'بداية التمرين 🌱', msg: 'استمري على إطالة المنشفة بلطف — كل يوم خطوة أقرب للمرونة الكاملة ✨' },
+      fingertips: { pct: 66, badge: 'لمس أطراف الأصابع 🤏', msg: 'تطوّر رائع في مرونة الكتف والظهر! خطوة واحدة وتصلين لراحة اليد الكاملة 💪' },
+      full_palm: { pct: 100, badge: 'راحة اليد كاملة 🙌', msg: '🎉 إنجاز مرونة رائع! وصلتِ لراحة اليد كاملة خلف الظهر ✨' }
+    };
+    const rm = reachMeta[reachLevel] || reachMeta.start;
+    if ($('#backReachBadge')) $('#backReachBadge').textContent = rm.badge;
+    if ($('#backReachProgressBar')) $('#backReachProgressBar').style.width = `${rm.pct}%`;
+    if ($('#backReachStatusText')) $('#backReachStatusText').textContent = rm.msg;
+    $$('[data-back-reach]').forEach((b) => b.classList.toggle('active', b.dataset.backReach === reachLevel));
+
+    if ($('#ibDate') && !$('#ibDate').value) $('#ibDate').value = todayISO();
+
+    renderBiometrics();
+    renderInbodyChart();
+    renderInbodyComparison();
+    renderInbodyRecordsList();
+    renderWeeklyHealthChart();
+
+    // Appointments
+    const sorted = [...f.appointments].sort((a, b) => a.date.localeCompare(b.date));
+    $('#appointmentsList').innerHTML = sorted
+      .map((a) => {
+        const d = daysUntil(a.date);
+        const cd = d === 0 ? 'اليوم!' : d > 0 ? `متبقي ${d} يوم` : `مضى ${Math.abs(d)} يوم`;
+        const prepHtml =
+          a.prep && a.prep.length
+            ? `<div class="mt-8 flex-gap">${a.prep
+                .map(
+                  (p, i) => `
+                <button type="button" class="btn btn-sm ${a.prepDone[i] ? 'btn-mint' : ''}" data-toggle-prep="${a.id}:${i}">
+                  ${a.prepDone[i] ? '✓' : '○'} ${escapeHtml(p)}
+                </button>`
+                )
+                .join('')}</div>`
+            : '';
+        const hospBadge =
+          a.category === 'guests' && a.hospitalityType
+            ? `<span class="badge badge-peach">🫖 ضيافة: ${escapeHtml(a.hospitalityType)}</span>`
+            : '';
+        return `
+      <div class="appt-item cat-${a.category} span-4" style="flex-direction:column; align-items:stretch;">
+        <div class="flex-between">
+          <strong>${a.category === 'guests' ? '🫖 ' : ''}${escapeHtml(a.title)}</strong>
+          <span class="badge">${cd}</span>
+        </div>
+        <div class="flex-between mt-8">
+          <div class="flex-gap">
+            <span class="text-muted">📅 ${a.date}</span>
+            ${hospBadge}
+          </div>
+          <div class="flex-gap">
+            <button type="button" class="btn btn-sm btn-sky" data-export-ics="${a.id}" title="تنزيل ملف تقويم .ics للآيفون وجوجل">📅 أضف لتقويم الجوال</button>
+            <button type="button" class="btn btn-sm" data-del-appt="${a.id}">حذف</button>
+          </div>
+        </div>
+        ${prepHtml}
+      </div>`;
+      })
+      .join('');
+  };
+
+  let selectedShopRenewFilter = 'all';
+  let selectedAuditFilter = 'all';
+
+  const getShopRenewIcon = (cat) => {
+    if (cat === 'مكياج وتجميل') return '💄';
+    if (cat === 'ملابس وعبايات') return '👗';
+    if (cat === 'أحذية وحقائب') return '👠';
+    return '🧴';
+  };
+
+  const getAuditBadgeClass = (status) => {
+    if (status === 'غسيل جاف') return 'badge-sky';
+    if (status === 'تعديل') return 'badge-peach';
+    return 'badge-mint';
+  };
+
+  const renderWardrobe = () => {
+    const w = App.state.wardrobe || { outfits: [], shoppingRenewals: [], closetAudit: [], weekendBag: [] };
+    if (!Array.isArray(w.shoppingRenewals)) w.shoppingRenewals = [];
+
+    // 1. Shopping & Renewal Schedule Grid (Clothes & Makeup)
+    const shopBox = $('#shopRenewGrid');
+    if (shopBox) {
+      const pendingCount = w.shoppingRenewals.filter((x) => !x.purchased).length;
+      if ($('#shopRenewCountBadge')) {
+        $('#shopRenewCountBadge').textContent = `${pendingCount} عنصر قادم`;
+      }
+      const list = [...w.shoppingRenewals]
+        .filter((item) => selectedShopRenewFilter === 'all' || item.category === selectedShopRenewFilter)
+        .sort((a, b) => {
+          if (Boolean(a.purchased) !== Boolean(b.purchased)) return a.purchased ? 1 : -1;
+          return (a.date || '9999-12-31').localeCompare(b.date || '9999-12-31');
+        });
+
+      shopBox.innerHTML = list.length
+        ? list
+            .map((item) => {
+              const d = item.date ? daysUntil(item.date) : null;
+              const isDueSoon = !item.purchased && d !== null && d <= 7;
+              const cdText = item.purchased
+                ? '✅ تم الشراء / التجديد'
+                : d === null
+                  ? 'بدون تاريخ محدد'
+                  : d === 0
+                    ? 'اليوم! 🛍️'
+                    : d > 0
+                      ? `متبقي ${d} يوم`
+                      : `حان وقت التجديد ✨`;
+              return `
+          <div class="shop-renew-card ${item.purchased ? 'purchased' : ''} ${isDueSoon ? 'due-soon' : ''} span-6">
+            <div class="flex-between">
+              <span class="badge badge-plum">${getShopRenewIcon(item.category)} ${escapeHtml(item.category)}</span>
+              <span class="badge ${item.purchased ? 'badge-mint' : isDueSoon ? 'badge-gold' : ''}">${cdText}</span>
+            </div>
+            <strong style="font-size:0.98rem;">${escapeHtml(item.name)}</strong>
+            ${item.date ? `<div class="text-muted" style="font-size:0.8rem;">📅 الموعد: ${escapeHtml(item.date)}</div>` : ''}
+            ${item.note ? `<div class="text-muted" style="font-size:0.8rem;">📝 ${escapeHtml(item.note)}</div>` : ''}
+            <div class="flex-between mt-4">
+              <button type="button" class="btn btn-sm ${item.purchased ? 'btn-mint' : 'btn-gold'}" data-toggle-shoprenew="${item.id}">
+                ${item.purchased ? '↺ إعادة للقائمة' : '✓ تم الشراء / التجديد'}
+              </button>
+              <button type="button" class="btn btn-sm" data-del-shoprenew="${item.id}" title="حذف">✕</button>
+            </div>
+          </div>`;
+            })
+            .join('')
+        : '<p class="text-muted span-12">لا توجد مواعيد شراء أو تجديد في هذا التصنيف بعد — أضيفي أول منتج مكياج أو قطعة ملابس 🛍️💄</p>';
+    }
+
+    // 2. Closet Audit List
+    const auditBox = $('#closetAuditList');
+    if (auditBox) {
+      const items = (w.closetAudit || []).filter(
+        (i) => selectedAuditFilter === 'all' || i.status === selectedAuditFilter
+      );
+      auditBox.innerHTML = items.length
+        ? items
+            .map(
+              (item) => `
+          <div class="check-item ${item.done ? 'checked' : ''}">
+            <div class="check-left" data-toggle-audit="${item.id}">
+              <span class="custom-check">${item.done ? '✓' : ''}</span>
+              <div>
+                <div class="check-text">${escapeHtml(item.name)}</div>
+                ${item.note ? `<div class="text-muted" style="font-size:0.75rem;">${escapeHtml(item.note)}</div>` : ''}
+              </div>
+            </div>
+            <div class="flex-gap">
+              <span class="badge ${getAuditBadgeClass(item.status)}">${escapeHtml(item.status)}</span>
+              <button type="button" class="btn btn-sm" data-del-audit="${item.id}" title="حذف">✕</button>
+            </div>
+          </div>`
+            )
+            .join('')
+        : '<p class="text-muted">غرفة الملابس مرتبة تماماً ولا توجد قطع معلّقة هنا ✨</p>';
+    }
+
+    // 3. Weekend Bag Checklist
+    const bagBox = $('#weekendBagList');
+    if (bagBox) {
+      const bag = w.weekendBag || [];
+      const doneBag = bag.filter((b) => b.done).length;
+      if ($('#weekendBagCountBadge')) {
+        $('#weekendBagCountBadge').textContent = `${doneBag} / ${bag.length} جاهز`;
+      }
+      bagBox.innerHTML = bag.length
+        ? bag
+            .map(
+              (item) => `
+          <div class="check-item span-6 ${item.done ? 'checked' : ''}">
+            <div class="check-left" data-toggle-bag="${item.id}">
+              <span class="custom-check">${item.done ? '✓' : ''}</span>
+              <span class="check-text">${escapeHtml(item.text)}</span>
+            </div>
+            <button type="button" class="btn btn-sm" data-del-bag="${item.id}" title="حذف">✕</button>
+          </div>`
+            )
+            .join('')
+        : '<p class="text-muted span-12">أضيفي أساسيات حقيبة الويكند هنا 🧳</p>';
+    }
+  };
+
+  let selectedSpotRating = 5;
+  let selectedSpotVerdict = 'return'; // 'return' | 'once'
+
+  const renderVault = () => {
+    // 1. Saved Inspiration
+    const filterVal = $('#inspFilterSelect') ? $('#inspFilterSelect').value : 'all';
+    const items = (App.state.inspirations || []).filter((i) => filterVal === 'all' || i.category === filterVal);
+    const inspBox = $('#inspirationVaultList');
+    if (inspBox) {
+      inspBox.innerHTML = items.length
+        ? items
+            .map(
+              (item) => `
+          <div class="vault-card span-6">
+            <div>
+              <div class="flex-between mb-8">
+                <span class="badge badge-plum">${escapeHtml(item.category)}</span>
+                <button type="button" class="btn btn-sm" data-del-insp="${item.id}" title="حذف">✕</button>
+              </div>
+              <strong>${escapeHtml(item.title)}</strong>
+              ${
+                item.url
+                  ? `<div class="mt-8"><a class="vault-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">🔗 فتح الرابط ↗</a></div>`
+                  : ''
+              }
+            </div>
+            <div class="flex-gap mt-8">
+              <button type="button" class="btn btn-sm btn-gold" style="flex:1;" data-move-insp="${item.id}">
+                ⚡ نقل إلى مهام اليوم
+              </button>
+              <button type="button" class="btn btn-sm btn-sky" data-grocery-insp="${item.id}">
+                🛒 أضف للمقاضي
+              </button>
+            </div>
+          </div>`
+            )
+            .join('')
+        : '<p class="text-muted span-12">لا توجد عناصر محفوظة في هذا التصنيف بعد — أضيفي أول فيديو أو روتين ملهم!</p>';
+    }
+
+    // 2. My Spots & Reviews
+    const spotsBox = $('#spotsReviewsList');
+    if (spotsBox) {
+      const spots = App.state.spots || [];
+      spotsBox.innerHTML = spots.length
+        ? spots
+            .map((s) => {
+              const stars = '★'.repeat(s.rating) + '☆'.repeat(5 - s.rating);
+              return `
+          <div class="vault-card span-6">
+            <div>
+              <div class="flex-between mb-8">
+                <span class="badge badge-sky">${escapeHtml(s.category)}</span>
+                <span class="stars-display" title="${s.rating} من 5">${stars}</span>
+              </div>
+              <strong style="font-size:1rem;">${escapeHtml(s.name)}</strong>
+              ${s.note ? `<p class="text-muted mt-8">📝 ${escapeHtml(s.note)}</p>` : ''}
+            </div>
+            <div class="flex-between mt-8">
+              <button type="button" class="btn btn-sm ${s.worthReturning ? 'btn-peach' : ''}" data-toggle-spot-verdict="${s.id}">
+                ${s.worthReturning ? '❤️ يستحق العودة' : '✨ تجربة لمرة واحدة'}
+              </button>
+              <button type="button" class="btn btn-sm" data-del-spot="${s.id}">حذف</button>
+            </div>
+          </div>`;
+            })
+            .join('')
+        : '<p class="text-muted span-12">سجّلي أول مطعم أو مقهى جربتيه مع تقييمك بالنجوم الذهبية ✨</p>';
+    }
+  };
+
+  const renderSyncModal = () => {
+    if (!window.AuraSync) return;
+    const st = window.AuraSync.getStatus();
+    const cfg = window.AuraSync.getCloudConfig() || {};
+    const sb = App.state.supabaseConfig || {};
+    const prof = App.state.profile || {};
+    const statusText =
+      st.mode === 'connected'
+        ? 'متصل بالسحابة ☁️'
+        : st.mode === 'configured'
+        ? 'تم حفظ إعدادات Firebase (جاهز للتفعيل) ☁️'
+        : 'حفظ محلي نشط + بنية مهيأة للسحابة ✅';
+    $('#syncStatusSummary').innerHTML = `
+      <div class="flex-between mb-8"><strong>الحالة:</strong><span class="badge badge-mint">${statusText}</span></div>
+      <div class="text-muted">معرّف الجهاز: <code>${escapeHtml(st.deviceId)}</code> • الإصدار: v${st.schemaVersion}</div>
+      <div class="text-muted mt-8">آخر حفظ محلي: ${st.lastLocalSave ? new Date(st.lastLocalSave).toLocaleString('ar-SA') : 'الآن'}</div>
+    `;
+    if ($('#firebaseProjectIdInput')) $('#firebaseProjectIdInput').value = cfg.projectId || '';
+    if ($('#firebaseApiKeyInput')) $('#firebaseApiKeyInput').value = cfg.apiKey || '';
+    if ($('#supabaseUrlInput')) $('#supabaseUrlInput').value = sb.url || '';
+    if ($('#supabaseAnonKeyInput')) $('#supabaseAnonKeyInput').value = sb.anonKey || '';
+    if ($('#syncProfileBirthDateInput')) $('#syncProfileBirthDateInput').value = prof.birthDate || '';
+    if ($('#syncProfileHeightInput')) $('#syncProfileHeightInput').value = prof.heightCm || '';
+    if ($('#syncProfileTargetWeightInput')) $('#syncProfileTargetWeightInput').value = prof.targetWeight || '';
+  };
+
+
+  // =========================================================================
+  // Supabase Daily Health Sync (7-Day History + Today's Steps, Sleep & Water)
+  // =========================================================================
+  const DEFAULT_SUPABASE_URL = 'https://znpkpounwlsitjhrwfgm.supabase.co';
+  const DEFAULT_SUPABASE_KEY = 'sb_publishable_vmJdcvWGrl8hGdD-tkdRQA_vZHqIYCN';
+
+  const getSupabaseEndpoint = () => {
+    const cfg = App.state.supabaseConfig || {};
+    const rawUrl = (cfg.url || DEFAULT_SUPABASE_URL).trim().replace(/\/+$/, '');
+    const endpoint = rawUrl.includes('/rest/v1/') ? rawUrl : `${rawUrl}/rest/v1/daily_health`;
+    const key = (cfg.anonKey || DEFAULT_SUPABASE_KEY).trim();
+    return { endpoint, key };
+  };
+
+  const fetchHealthFromSupabase = async (manual = false) => {
+    const syncBtns = [$('#syncHealthSupabaseBtn'), $('#qaSyncHealthBtn'), $('#overviewSyncHealthBtn'), $('#refreshWeeklyChartBtn')].filter(Boolean);
+    if (manual) {
+      syncBtns.forEach((b) => {
+        b.disabled = true;
+      });
+    }
+    try {
+      const { endpoint, key } = getSupabaseEndpoint();
+      const url = `${endpoint}?select=date,steps,sleep_hours,water_ml&order=date.desc&limit=7`;
+      const res = await fetch(url, {
+        method: 'GET',
+        cache: 'no-store',
+        headers: {
+          apikey: key,
+          Authorization: `Bearer ${key}`,
+          Accept: 'application/json'
+        }
+      });
+
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+
+      const rows = await res.json();
+      if (Array.isArray(rows) && rows.length > 0) {
+        // Store chronological (oldest -> newest) 7-day history
+        App.state.fitness.healthHistory = [...rows]
+          .filter((r) => r && r.date)
+          .sort((a, b) => String(a.date).localeCompare(String(b.date)))
+          .map((r) => ({
+            date: String(r.date),
+            steps: Number(r.steps) || 0,
+            sleep_hours: Number(r.sleep_hours) || 0,
+            water_ml: Number(r.water_ml) || 0
+          }));
+
+        const todayRow = rows.find((r) => r && String(r.date) === todayISO());
+        let updatedToday = false;
+
+        if (todayRow) {
+          const steps = Number(todayRow.steps);
+          const sleepHours = Number(todayRow.sleep_hours);
+          const waterMl = Number(todayRow.water_ml);
+
+          if (!Number.isNaN(steps) && steps > 0) {
+            App.state.fitness.dailySteps = steps;
+            updatedToday = true;
+          }
+          if (!Number.isNaN(sleepHours) && sleepHours > 0) {
+            App.state.fitness.sleepHours = sleepHours;
+            updatedToday = true;
+          }
+          if (!Number.isNaN(waterMl) && waterMl > 0) {
+            App.state.kitchen.waterMl = waterMl;
+            updatedToday = true;
+          }
+        }
+
+        saveState();
+        renderAll();
+
+        if (manual) {
+          if (updatedToday) {
+            showToast(
+              `✅ تمت مزامنة صحتكِ (آخر ${App.state.fitness.healthHistory.length} أيام) — الخطوات: ${App.state.fitness.dailySteps} 👟 | النوم: ${App.state.fitness.sleepHours} س 🌙 | الماء: ${App.state.kitchen.waterMl} مل 💧`
+            );
+          } else {
+            showToast(`✅ تم تحديث الرسم البياني لآخر ${App.state.fitness.healthHistory.length} أيام (لا توجد أرقام لليوم بعد).`);
+          }
+        }
+      } else if (manual) {
+        showToast('ℹ️ لا توجد بيانات مسجّلة في السحابة بعد.');
+      }
+    } catch (err) {
+      console.warn('Supabase health sync error:', err);
+      if (manual) {
+        showToast('⚠️ تعذّر الاتصال بسحابة الصحة حالياً — تأكدي من الاتصال بالإنترنت وحاولي مجدداً.');
+      }
+    } finally {
+      if (manual) {
+        syncBtns.forEach((b) => {
+          b.disabled = false;
+        });
+      }
+    }
+  };
+
+
+  const bindHealthLifestyleEvents = () => {
     // Wardrobe: Weekend Bag
     if ($('#addWeekendBagBtn')) {
       $('#addWeekendBagBtn').addEventListener('click', () => {
         const text = $('#weekendBagInput').value.trim();
         if (!text) return;
-        state.wardrobe.weekendBag = state.wardrobe.weekendBag || [];
-        state.wardrobe.weekendBag.push({ id: 'wb-' + Date.now(), text, done: false });
+        App.state.wardrobe.weekendBag = App.state.wardrobe.weekendBag || [];
+        App.state.wardrobe.weekendBag.push({ id: 'wb-' + Date.now(), text, done: false });
         $('#weekendBagInput').value = '';
         saveState();
         renderWardrobe();
@@ -9635,7 +16582,7 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
     }
     if ($('#resetWeekendBagBtn')) {
       $('#resetWeekendBagBtn').addEventListener('click', () => {
-        (state.wardrobe.weekendBag || []).forEach((b) => (b.done = false));
+        (App.state.wardrobe.weekendBag || []).forEach((b) => (b.done = false));
         saveState();
         renderWardrobe();
         showToast('🔄 تم تصفير حقيبة الويكند وجاهزة للرحلة القادمة!');
@@ -9644,12 +16591,12 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
 
     // Health: Cycle, Mood, Supplements, Renewals
     $('#lastPeriodDate').addEventListener('change', (e) => {
-      state.health.lastPeriodDate = e.target.value;
+      App.state.health.lastPeriodDate = e.target.value;
       saveState();
       renderHealth();
     });
     $('#cycleLengthInput').addEventListener('change', (e) => {
-      state.health.cycleLength = Math.min(40, Math.max(21, Number(e.target.value) || 28));
+      App.state.health.cycleLength = Math.min(40, Math.max(21, Number(e.target.value) || 28));
       saveState();
       renderHealth();
     });
@@ -9659,8 +16606,8 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
       btn.addEventListener('click', () => {
         if (!editingMoodDay) return;
         const mood = btn.dataset.mood;
-        if (!mood) delete state.health.moodsByDay[editingMoodDay];
-        else state.health.moodsByDay[editingMoodDay] = mood;
+        if (!mood) delete App.state.health.moodsByDay[editingMoodDay];
+        else App.state.health.moodsByDay[editingMoodDay] = mood;
         saveState();
         closeModal('moodModal');
         renderHealth();
@@ -9670,7 +16617,7 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
     $('#addSuppBtn').addEventListener('click', () => {
       const name = $('#suppNameInput').value.trim();
       if (!name) return;
-      state.health.supplements.push({ id: Date.now(), name, timing: $('#suppTimeSelect').value, done: false });
+      App.state.health.supplements.push({ id: Date.now(), name, timing: $('#suppTimeSelect').value, done: false });
       $('#suppNameInput').value = '';
       saveState();
       renderHealth();
@@ -9680,7 +16627,7 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
       const name = $('#renewalNameInput').value.trim();
       const cycleDays = Math.max(1, Number($('#renewalDaysInput').value) || 30);
       if (!name) return;
-      state.health.renewals.push({ id: Date.now(), name, cycleDays, lastRenewed: todayISO() });
+      App.state.health.renewals.push({ id: Date.now(), name, cycleDays, lastRenewed: todayISO() });
       $('#renewalNameInput').value = '';
       saveState();
       renderHealth();
@@ -9688,32 +16635,184 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
 
     // Fitness: Sleep, Steps, InBody, Appointments
     $('#sleepHoursInput').addEventListener('change', (e) => {
-      state.fitness.sleepHours = Number(e.target.value) || 0;
+      App.state.fitness.sleepHours = Number(e.target.value) || 0;
       saveState();
     });
     $('#dailyStepsInput').addEventListener('change', (e) => {
-      state.fitness.dailySteps = Number(e.target.value) || 0;
+      App.state.fitness.dailySteps = Number(e.target.value) || 0;
       saveState();
     });
     $('#inbodyMetricSelect').addEventListener('change', renderInbodyChart);
 
+    // Auto-calculate BMI when weight changes
+    if ($('#ibWeight')) {
+      $('#ibWeight').addEventListener('input', () => {
+        const autoBmi = computeAutoBmi($('#ibWeight').value);
+        if (autoBmi && $('#ibBmi')) $('#ibBmi').value = autoBmi;
+      });
+    }
+
+    // Back Reach Flexibility Challenge Meter clicks
+    $$('[data-back-reach]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        const lvl = btn.dataset.backReach;
+        App.state.fitness.backReachLevel = lvl;
+        saveState();
+        if (lvl === 'fingertips' || lvl === 'full_palm') burstSparkles(e.clientX, e.clientY);
+        renderFitness();
+        showToast(lvl === 'full_palm' ? '🙌🎉 مبروك! وصلتِ لراحة اليد كاملة في تحدي مرونة الظهر!' : '🧘‍♀️ تم تحديث مستوى مرونة الوصول للظهر!');
+      });
+    });
+
+    // Smart InBody Text Parser Toggle & Run
+    if ($('#toggleInbodyParserBtn')) {
+      $('#toggleInbodyParserBtn').addEventListener('click', () => {
+        const panel = $('#inbodyParserPanel');
+        if (panel) panel.classList.toggle('hidden');
+      });
+    }
+    if ($('#clearInbodyParserBtn')) {
+      $('#clearInbodyParserBtn').addEventListener('click', () => {
+        if ($('#inbodyRawTextInput')) $('#inbodyRawTextInput').value = '';
+      });
+    }
+    if ($('#parseInbodyTextBtn')) {
+      $('#parseInbodyTextBtn').addEventListener('click', (e) => {
+        const raw = $('#inbodyRawTextInput') ? $('#inbodyRawTextInput').value.trim() : '';
+        if (!raw) return showToast('الصقي نص فحص InBody أولاً لتعبئة الخانات تلقائياً ✨');
+        const parsed = parseInbodyText(raw);
+        let filled = 0;
+
+        if (parsed.date && $('#ibDate')) {
+          $('#ibDate').value = parsed.date;
+          filled++;
+        }
+        const detailKeys = new Set([
+          'bodyWater', 'protein', 'minerals', 'ecwRatio', 'tdee', 'bioAge',
+          'totalScore', 'vfa', 'whr', 'smi', 'ffmi', 'waistCm', 'thighCm', 'calfCm'
+        ]);
+        let hasDetails = false;
+
+        INBODY_NUMERIC_FIELD_MAP.forEach(([key, sel]) => {
+          if (parsed[key] !== undefined && parsed[key] !== null && $(sel)) {
+            $(sel).value = parsed[key];
+            filled++;
+            if (detailKeys.has(key)) hasDetails = true;
+          }
+        });
+
+        INBODY_SEG_FIELD_MAP.forEach(([segKey, sel]) => {
+          if (parsed.segmental && parsed.segmental[segKey] && $(sel)) {
+            $(sel).value = parsed.segmental[segKey];
+            filled++;
+            hasDetails = true;
+          }
+        });
+
+        if (hasDetails && $('#inbodyDetailsFormSection')) {
+          $('#inbodyDetailsFormSection').classList.remove('hidden');
+          if ($('#toggleInbodyDetailsBtn')) {
+            $('#toggleInbodyDetailsBtn').textContent = 'تفاصيل الفحص الكاملة 🔼';
+            $('#toggleInbodyDetailsBtn').setAttribute('aria-expanded', 'true');
+          }
+        }
+
+        if (filled > 0) {
+          burstSparkles(e.clientX, e.clientY);
+          showToast(`⚡ تم استخراج وتعبئة ${filled} خانة من نص الفحص تلقائياً! راجعيها واضغطي تسجيل ✨`);
+        } else {
+          showToast('⚠️ لم يتم العثور على مؤشرات InBody معروفة في النص — تأكدي من وجود الأسماء والأرقام.');
+        }
+      });
+    }
+
+    // Collapsible Full Details Section inside InBody Form
+    if ($('#toggleInbodyDetailsBtn')) {
+      $('#toggleInbodyDetailsBtn').addEventListener('click', () => {
+        const sec = $('#inbodyDetailsFormSection');
+        if (!sec) return;
+        const willOpen = sec.classList.contains('hidden');
+        sec.classList.toggle('hidden', !willOpen);
+        $('#toggleInbodyDetailsBtn').textContent = willOpen ? 'تفاصيل الفحص الكاملة 🔼' : 'تفاصيل الفحص الكاملة 🔽';
+        $('#toggleInbodyDetailsBtn').setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+    }
+
+    const resetInbodyForm = () => {
+      editingInbodyIdx = null;
+      if ($('#ibDate')) $('#ibDate').value = todayISO();
+      INBODY_NUMERIC_FIELD_MAP.forEach(([, sel]) => {
+        if ($(sel)) $(sel).value = '';
+      });
+      INBODY_SEG_FIELD_MAP.forEach(([, sel]) => {
+        if ($(sel)) $(sel).value = '';
+      });
+      if ($('#ibSpecialistNote')) $('#ibSpecialistNote').value = '';
+      if ($('#inbodyFormHeading')) $('#inbodyFormHeading').textContent = '📝 تسجيل قياس InBody جديد';
+      if ($('#addInbodyBtn')) $('#addInbodyBtn').textContent = '+ تسجيل قياس InBody جديد';
+      if ($('#cancelEditInbodyBtn')) $('#cancelEditInbodyBtn').classList.add('hidden');
+    };
+
+    if ($('#cancelEditInbodyBtn')) {
+      $('#cancelEditInbodyBtn').addEventListener('click', resetInbodyForm);
+    }
+
     $('#addInbodyBtn').addEventListener('click', (e) => {
       const weight = Number($('#ibWeight').value);
-      if (!weight) return showToast('أدخلي الوزن على الأقل لتسجيل القياس');
-      state.fitness.inbody.push({
-        date: todayISO(),
-        weight,
-        smm: Number($('#ibSmm').value) || 0,
-        fatMass: Number($('#ibFat').value) || 0,
-        pbf: Number($('#ibPbf').value) || 0,
-        vfl: Number($('#ibVfl').value) || 0,
-        bmr: Number($('#ibBmr').value) || 0
+      if (!weight) return showToast('أدخلي الوزن على الأقل لتسجيل القياس ⚖️');
+
+      const dateVal = ($('#ibDate') && $('#ibDate').value) || todayISO();
+      const record = {
+        id:
+          editingInbodyIdx !== null && App.state.fitness.inbody[editingInbodyIdx]
+            ? App.state.fitness.inbody[editingInbodyIdx].id || `ib-${Date.now()}`
+            : `ib-${Date.now()}`,
+        date: dateVal,
+        weight
+      };
+
+      INBODY_NUMERIC_FIELD_MAP.forEach(([key, sel]) => {
+        if (key === 'weight') return;
+        const el = $(sel);
+        if (el && el.value !== '') {
+          const num = Number(el.value);
+          if (!Number.isNaN(num)) record[key] = num;
+        }
       });
-      ['#ibWeight', '#ibSmm', '#ibFat', '#ibPbf', '#ibVfl', '#ibBmr'].forEach((id) => ($(id).value = ''));
+
+      if (!record.bmi) {
+        const autoBmi = computeAutoBmi(weight);
+        if (autoBmi) record.bmi = autoBmi;
+      }
+
+      record.specialistNote = ($('#ibSpecialistNote') && $('#ibSpecialistNote').value.trim()) || '';
+
+      const segmental = {};
+      let hasSeg = false;
+      INBODY_SEG_FIELD_MAP.forEach(([segKey, sel]) => {
+        const val = $(sel) ? $(sel).value.trim() : '';
+        if (val) {
+          segmental[segKey] = val;
+          hasSeg = true;
+        }
+      });
+      if (hasSeg) record.segmental = segmental;
+
+      if (editingInbodyIdx !== null && App.state.fitness.inbody[editingInbodyIdx]) {
+        App.state.fitness.inbody[editingInbodyIdx] = record;
+      } else {
+        App.state.fitness.inbody.push(record);
+      }
+
+      // Keep chronologically sorted by date
+      App.state.fitness.inbody.sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+
+      const wasEditing = editingInbodyIdx !== null;
+      resetInbodyForm();
       saveState();
       burstSparkles(e.clientX, e.clientY);
       renderFitness();
-      showToast('📈 تم تسجيل قياس InBody وتحديث الرسم البياني!');
+      showToast(wasEditing ? '✏️ تم تحديث قياس InBody بنجاح!' : '📈 تم تسجيل قياس InBody وتحديث الرسم البياني والمقارنة!');
     });
 
     // Guest Hosting Hospitality Prep (Majlis quick checklist)
@@ -9781,7 +16880,7 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
         const autoPrep = [...GUEST_MAJLIS_BASE, ...(GUEST_HOSP_EXTRA[selectedGuestHospitality] || [])];
         prep = [...autoPrep, ...customPrep];
       }
-      state.fitness.appointments.push({
+      App.state.fitness.appointments.push({
         id: Date.now(),
         title,
         date,
@@ -9797,95 +16896,62 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
       showToast(category === 'guests' ? `🫖 تم تجهيز موعد الضيوف وقائمة المجلس (${hospitalityType})!` : '📅 تمت إضافة الموعد بنجاح!');
     });
 
-    // Google AI Mode Smart Buttons
-    $('#aiSuggestDishesBtn').addEventListener('click', () => {
-      const pe = state.kitchen.pickyEater || {};
-      const dislikedStr = (pe.disliked || []).join('، ') || 'لا يوجد';
-      const addictedStr = (pe.addicted || []).join('، ') || 'لا يوجد';
-      const prompt = `اقترح لي 5 أطباق عالمية صحية ولذيذة بالصور والخطوات المختصرة بناءً على جدولي وبصمتي الغذائية:\nجدولي: ${state.kitchen.myMeals}\nجدول زوجي: ${state.kitchen.husbandMeals}\nأكلات ممنوعة (تجنبها تماماً): ${dislikedStr}\nأكلات أحبها وأدمن عليها: ${addictedStr}\nأطباقنا المفضلة: ${state.kitchen.favDishes.join('، ')}`;
-      triggerGoogleAI(prompt, 'اقتراح أطباق عالمية');
-    });
-
-    $('#aiMergeGroceriesBtn').addEventListener('click', () => {
-      const mine = state.kitchen.groceries.filter((g) => !g.done && g.owner === 'mine').map((g) => g.text);
-      const his = state.kitchen.groceries.filter((g) => !g.done && g.owner === 'husband').map((g) => g.text);
-      const prompt = `ادمج لي قائمة مشترياتي ومشتريات زوجي ورتبها حسب أقسام السوبرماركت بدون تكرار:\nمشترياتي: ${mine.join('، ') || 'لا يوجد'}\nمشتريات زوجي: ${his.join('، ') || 'لا يوجد'}`;
-      triggerGoogleAI(prompt, 'دمج قائمة المشتريات');
-    });
-
-    $('#aiWeeklyReportBtn').addEventListener('click', () => {
-      const latestStep = state.stepScores[state.stepScores.length - 1];
-      const latestIb = state.fitness.inbody[state.fitness.inbody.length - 1];
-      const prompt = `حلّل تقريري الأسبوعي في تطبيق AuraFlow واعطني نصائح لطيفة وعملية للأسبوع القادم:\n- التقدم الأسبوعي: ${state.weeklyPoints}% (السلسلة: ${state.streak} أيام)\n- الماء اليوم: ${state.kitchen.waterMl || 0} مل من هدف ${state.kitchen.waterGoalMl || 2500} مل\n- آخر درجة STEP: ${latestStep ? `استماع ${latestStep.listening}، قراءة ${latestStep.reading}، قواعد ${latestStep.grammar}` : 'غير مسجلة'}\n- الادخار الحالي: ${state.finance.savingsBalance} ر.س من هدف ${state.finance.savingsGoal} ر.س\n- آخر قياس InBody: ${latestIb ? `الوزن ${latestIb.weight}kg، العضلات ${latestIb.smm}، الدهون ${latestIb.pbf}%` : 'غير مسجل'}\n- ساعات النوم: ${state.fitness.sleepHours} ساعة، الخطوات: ${state.fitness.dailySteps}`;
-      triggerGoogleAI(prompt, 'تقرير الأسبوع الشامل');
-    });
-
-    // JSON Export / Import Backup (via AuraSync)
-    const triggerExportJson = () => {
-      const jsonStr = window.AuraSync ? window.AuraSync.exportBackupJSON(state) : JSON.stringify(state, null, 2);
-      const blob = new Blob([jsonStr], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `AuraFlow-Backup-${todayISO()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('⬇️ تم تصدير النسخة الاحتياطية JSON لنقلها بين أجهزتك!');
-    };
-    $('#exportJsonBtn').addEventListener('click', triggerExportJson);
-    $('#modalExportJsonBtn').addEventListener('click', triggerExportJson);
-
-    $('#importJsonInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          state = window.AuraSync
-            ? window.AuraSync.importBackupJSON(reader.result, defaultState)
-            : Object.assign(defaultState(), JSON.parse(reader.result));
-          saveState();
-          renderAll();
-          showToast('⬆️ تم استيراد النسخة الاحتياطية بنجاح!');
-        } catch {
-          showToast('⚠️ ملف JSON غير صالح');
-        }
-      };
-      reader.readAsText(file);
-      e.target.value = '';
-    });
-
-    // Cloud Sync Modal
+    // Cloud Sync, Supabase & Profile Modal
     $('#openSyncModalBtn').addEventListener('click', () => {
       renderSyncModal();
       openModal('syncModal');
     });
     $('#saveCloudCfgBtn').addEventListener('click', () => {
-      const projectId = $('#firebaseProjectIdInput').value.trim();
-      const apiKey = $('#firebaseApiKeyInput').value.trim();
+      const projectId = ($('#firebaseProjectIdInput') && $('#firebaseProjectIdInput').value.trim()) || '';
+      const apiKey = ($('#firebaseApiKeyInput') && $('#firebaseApiKeyInput').value.trim()) || '';
       if (window.AuraSync) {
         window.AuraSync.saveCloudConfig(projectId || apiKey ? { projectId, apiKey } : null);
       }
+
+      App.state.supabaseConfig = {
+        url: ($('#supabaseUrlInput') && $('#supabaseUrlInput').value.trim()) || '',
+        anonKey: ($('#supabaseAnonKeyInput') && $('#supabaseAnonKeyInput').value.trim()) || ''
+      };
+
+      if ($('#syncProfileBirthDateInput') || $('#syncProfileHeightInput') || $('#syncProfileTargetWeightInput')) {
+        const prevAge = (App.state.profile && App.state.profile.age) || 26;
+        App.state.profile = {
+          birthDate: ($('#syncProfileBirthDateInput') && $('#syncProfileBirthDateInput').value) || '',
+          age: prevAge,
+          heightCm: Math.max(0, Number($('#syncProfileHeightInput') && $('#syncProfileHeightInput').value) || 153),
+          targetWeight: Math.max(0, Number($('#syncProfileTargetWeightInput') && $('#syncProfileTargetWeightInput').value) || 55.4)
+        };
+      }
+
+      saveState();
       renderSyncModal();
-      showToast('☁️ تم حفظ إعدادات تهيئة السحابة بنجاح!');
+      renderAll();
+      fetchHealthFromSupabase(false);
+      showToast('☁️ تم حفظ إعدادات السحابة وSupabase والبيانات الحيوية بنجاح ✨');
     });
     $('#clearCloudCfgBtn').addEventListener('click', () => {
       if (window.AuraSync) window.AuraSync.saveCloudConfig(null);
+      App.state.supabaseConfig = { url: '', anonKey: '' };
+      saveState();
       renderSyncModal();
-      showToast('تم مسح إعدادات السحابة والعودة للحفظ المحلي.');
+      showToast('تم مسح إعدادات السحابة والعودة للإعدادات الافتراضية.');
     });
 
-    // Full Reset All Data Button in Settings
-    if ($('#resetAllDataBtn')) {
-      $('#resetAllDataBtn').addEventListener('click', () => {
-        if (!confirm('هل أنتِ متأكدة من تصفير جميع البيانات؟ 🗑️\nسيتم مسح كل السجلات المحفوظة والبدء بصفحة نظيفة تماماً.\n(يمكنكِ تصدير نسخة احتياطية JSON أولاً للاحتفاظ بها)')) {
-          return;
-        }
-        state = window.AuraSync ? window.AuraSync.resetAllData(defaultState) : defaultState();
-        if (!window.AuraSync) saveState();
-        closeModal('syncModal');
+    // Personal Biometrics Save (Fitness Tab)
+    if ($('#saveBiometricsBtn')) {
+      $('#saveBiometricsBtn').addEventListener('click', (e) => {
+        const birthDate = ($('#profileBirthDateInput') && $('#profileBirthDateInput').value) || '';
+        const ageInput = Number($('#profileAgeInput') && $('#profileAgeInput').value) || 26;
+        App.state.profile = {
+          birthDate,
+          age: ageInput,
+          heightCm: Math.max(0, Number($('#profileHeightInput') && $('#profileHeightInput').value) || 153),
+          targetWeight: Math.max(0, Number($('#profileTargetWeightInput') && $('#profileTargetWeightInput').value) || 55.4)
+        };
+        saveState();
         renderAll();
-        showToast('🗑️ تم تصفير جميع البيانات بنجاح — التطبيق نظيف وجاهز لكِ الآن ✨');
+        burstSparkles(e.clientX, e.clientY);
+        showToast('🧬 تم حفظ بياناتكِ الحيوية وتحديث مؤشر كتلة الجسم BMI ✨');
       });
     }
 
@@ -9904,8 +16970,8 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
       if (!title) return showToast('أدخلي عنوان الفيديو أو الروتين أولاً');
       let url = $('#inspUrlInput').value.trim();
       if (url && !/^https?:\/\//i.test(url)) url = 'https://' + url;
-      state.inspirations = state.inspirations || [];
-      state.inspirations.unshift({
+      App.state.inspirations = App.state.inspirations || [];
+      App.state.inspirations.unshift({
         id: Date.now(),
         title,
         url,
@@ -9942,8 +17008,8 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
     $('#addSpotBtn').addEventListener('click', (e) => {
       const name = $('#spotNameInput').value.trim();
       if (!name) return showToast('أدخلي اسم المطعم أو المكان أولاً');
-      state.spots = state.spots || [];
-      state.spots.unshift({
+      App.state.spots = App.state.spots || [];
+      App.state.spots.unshift({
         id: Date.now(),
         name,
         category: $('#spotCatSelect').value,
@@ -9961,7 +17027,7 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
 
     // "وين نروح اليوم؟ 🎲" (5-Star + Worth Returning Weekend Picker)
     $('#whereToGoBtn').addEventListener('click', (e) => {
-      const candidates = (state.spots || []).filter((s) => Number(s.rating) === 5 && s.worthReturning);
+      const candidates = (App.state.spots || []).filter((s) => Number(s.rating) === 5 && s.worthReturning);
       const box = $('#whereToGoResult');
       box.classList.remove('hidden');
       if (!candidates.length) {
@@ -9988,9 +17054,9 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
       $('#addShopRenewBtn').addEventListener('click', (e) => {
         const name = ($('#shopRenewNameInput') && $('#shopRenewNameInput').value.trim()) || '';
         if (!name) return showToast('أدخلي اسم القطعة أو منتج المكياج أولاً 🛍️💄');
-        state.wardrobe = state.wardrobe || { outfits: [], shoppingRenewals: [], closetAudit: [], weekendBag: [] };
-        if (!Array.isArray(state.wardrobe.shoppingRenewals)) state.wardrobe.shoppingRenewals = [];
-        state.wardrobe.shoppingRenewals.unshift({
+        App.state.wardrobe = App.state.wardrobe || { outfits: [], shoppingRenewals: [], closetAudit: [], weekendBag: [] };
+        if (!Array.isArray(App.state.wardrobe.shoppingRenewals)) App.state.wardrobe.shoppingRenewals = [];
+        App.state.wardrobe.shoppingRenewals.unshift({
           id: Date.now(),
           name,
           category: ($('#shopRenewCatSelect') && $('#shopRenewCatSelect').value) || 'مكياج وتجميل',
@@ -10003,7 +17069,7 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
         if ($('#shopRenewNoteInput')) $('#shopRenewNoteInput').value = '';
         saveState();
         burstSparkles(e.clientX, e.clientY);
-        renderOverview();
+        App.renderOverview();
         renderWardrobe();
         showToast('🛍️ تمت إضافة موعد الشراء / التجديد بنجاح!');
       });
@@ -10017,48 +17083,11 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
       });
     });
 
-    // Picky Eater: Veggies, Fruits & Grains Mini Challenge
-    const addPickyProduceItem = (e) => {
-      const inp = $('#pickyProduceInput');
-      const val = inp ? inp.value.trim() : '';
-      if (!val) return showToast('أدخلي اسم الخضار أو الفاكهة أو الحبوب أولاً 🥦🍎🌾');
-      state.kitchen.pickyEater = state.kitchen.pickyEater || {
-        disliked: [],
-        addicted: [],
-        challenge: [],
-        produceChallenge: [],
-        bonusPointsEarned: 0
-      };
-      if (!Array.isArray(state.kitchen.pickyEater.produceChallenge)) {
-        state.kitchen.pickyEater.produceChallenge = [];
-      }
-      const kind = ($('#pickyProduceKindSelect') && $('#pickyProduceKindSelect').value) || '🥦 خضار';
-      state.kitchen.pickyEater.produceChallenge.unshift({
-        id: Date.now(),
-        name: val,
-        kind,
-        tried: false,
-        triedCount: 0,
-        lastTriedAt: ''
-      });
-      inp.value = '';
-      saveState();
-      if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
-      renderKitchen();
-      showToast(`🌱 تمت إضافة "${val}" إلى تحدي الخضار والفواكه والحبوب!`);
-    };
-    if ($('#addPickyProduceBtn')) $('#addPickyProduceBtn').addEventListener('click', addPickyProduceItem);
-    if ($('#pickyProduceInput')) {
-      $('#pickyProduceInput').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') addPickyProduceItem(e);
-      });
-    }
-
     $('#addAuditBtn').addEventListener('click', (e) => {
       const name = $('#auditItemInput').value.trim();
       if (!name) return showToast('أدخلي اسم القطعة أولاً');
-      state.wardrobe = state.wardrobe || { outfits: [], closetAudit: [] };
-      state.wardrobe.closetAudit.unshift({
+      App.state.wardrobe = App.state.wardrobe || { outfits: [], closetAudit: [] };
+      App.state.wardrobe.closetAudit.unshift({
         id: Date.now(),
         name,
         status: $('#auditStatusSelect').value,
@@ -10069,7 +17098,7 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
       $('#auditNoteInput').value = '';
       saveState();
       burstSparkles(e.clientX, e.clientY);
-      renderOverview();
+      App.renderOverview();
       renderWardrobe();
       showToast('🧺 تمت إضافة القطعة لمتتبع جرد غرفة الملابس!');
     });
@@ -10081,756 +17110,6 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
         renderWardrobe();
       });
     });
-
-    // Global Delegated Clicks (Dynamic Lists)
-    document.addEventListener('click', (e) => {
-      if (e.target && e.target.id === 'savePresetsBtn') {
-        const inputs = $$('[data-preset-edit-idx]');
-        inputs.forEach((inp) => {
-          const idx = Number(inp.dataset.presetEditIdx);
-          const val = Math.max(50, Math.min(5000, Number(inp.value) || 250));
-          if (state.kitchen.waterPresets && state.kitchen.waterPresets[idx]) {
-            state.kitchen.waterPresets[idx].ml = val;
-          }
-        });
-        saveState();
-        if ($('#editPresetsPanel')) $('#editPresetsPanel').classList.add('hidden');
-        renderOverview();
-        renderKitchen();
-        showToast('💧 تم حفظ سعات الأزرار السريعة بنجاح!');
-        return;
-      }
-
-      const t = e.target.closest('[data-toggle-goal], [data-start-timer], [data-toggle-cat], [data-toggle-room], [data-course-step], [data-del-course], [data-del-catinv], [data-spend-day], [data-del-impulse], [data-toggle-tamara], [data-del-tamara], [data-add-water-ml], [data-toggle-grocery], [data-del-grocery], [data-del-fav], [data-del-picky], [data-grocery-picky], [data-try-challenge], [data-try-produce], [data-del-produce], [data-pair-recipe], [data-grocery-recipe], [data-del-recipe], [data-water-plant], [data-fert-plant], [data-grocery-plant], [data-del-plant], [data-feed-fish], [data-water-fish], [data-filter-fish], [data-grocery-fish], [data-del-fish], [data-toggle-bag], [data-del-bag], [data-del-outfit], [data-toggle-shoprenew], [data-del-shoprenew], [data-toggle-audit], [data-del-audit], [data-mood-day], [data-toggle-supp], [data-del-supp], [data-renew-item], [data-toggle-workout], [data-toggle-prep], [data-del-appt], [data-del-idea], [data-move-insp], [data-grocery-insp], [data-del-insp], [data-toggle-moved], [data-del-moved], [data-toggle-spot-verdict], [data-del-spot], [data-read-extra], [data-open-smart-task], [data-toggle-st], [data-del-st], [data-toggle-hday], [data-st-filter]');
-      if (!t) return;
-
-      if (t.dataset.toggleGoal) {
-        const g = state.coreGoals.find((x) => x.id === t.dataset.toggleGoal);
-        if (g) {
-          g.done = !g.done;
-          state.weeklyPoints = Math.min(100, Math.max(0, state.weeklyPoints + (g.done ? 8 : -8)));
-          if (g.done) burstSparkles(e.clientX, e.clientY);
-          saveState();
-          renderAll();
-        }
-      } else if (t.dataset.startTimer) {
-        startGoalTimer(t.dataset.startTimer, Number(t.dataset.mins));
-      } else if (t.dataset.toggleCat) {
-        const item = state.dailyCatHome.find((x) => x.id === t.dataset.toggleCat);
-        if (item) {
-          item.done = !item.done;
-          if (item.done) burstSparkles(e.clientX, e.clientY);
-          saveState();
-          renderOverview();
-          renderHome();
-        }
-      } else if (t.dataset.toggleRoom) {
-        const [dIdx, rId] = t.dataset.toggleRoom.split(':');
-        const dayObj = state.roomsSchedule.find((d) => String(d.dayIndex) === dIdx);
-        const task = dayObj && dayObj.tasks.find((x) => x.id === rId);
-        if (task) {
-          task.done = !task.done;
-          if (task.done) burstSparkles(e.clientX, e.clientY);
-          saveState();
-          renderHome();
-        }
-      } else if (t.dataset.courseStep) {
-        const idx = state.courses.findIndex((c) => String(c.id) === t.dataset.courseStep);
-        if (idx > -1) {
-          const c = state.courses[idx];
-          c.done = Math.min(c.total, c.done + 1);
-          burstSparkles(e.clientX, e.clientY);
-          if (c.done >= c.total) {
-            state.certificates.unshift({ id: Date.now(), name: c.name, platform: c.platform, completedDate: todayISO() });
-            state.courses.splice(idx, 1);
-            showToast(`🎓 مبروك! انتقلت "${c.name}" تلقائياً إلى خزنة الشهادات المهنية!`);
-          }
-          saveState();
-          renderCareer();
-        }
-      } else if (t.dataset.delCourse) {
-        state.courses = state.courses.filter((c) => String(c.id) !== t.dataset.delCourse);
-        saveState();
-        renderCareer();
-      } else if (t.dataset.delCatinv) {
-        state.catInventory = state.catInventory.filter((i) => String(i.id) !== t.dataset.delCatinv);
-        saveState();
-        renderHome();
-      } else if (t.dataset.spendDay) {
-        editingSpendDay = t.dataset.spendDay;
-        $('#spendModalTitle').textContent = `تسجيل صرف يوم ${editingSpendDay}`;
-        const existing = state.finance.spendingByDay[editingSpendDay];
-        $('#spendDayAmountInput').value = existing !== undefined ? existing : '';
-        openModal('spendModal');
-      } else if (t.dataset.delImpulse) {
-        state.finance.impulseBox = state.finance.impulseBox.filter((i) => String(i.id) !== t.dataset.delImpulse);
-        saveState();
-        renderFinance();
-      } else if (t.dataset.toggleTamara) {
-        const [itemId, mIdxStr] = t.dataset.toggleTamara.split(':');
-        const mIdx = Number(mIdxStr);
-        const item = (state.finance.reverseTamara || []).find((x) => String(x.id) === itemId);
-        if (item && Array.isArray(item.paidMonths)) {
-          item.paidMonths[mIdx] = !item.paidMonths[mIdx];
-          const allPaid = item.paidMonths.every(Boolean);
-          if (item.paidMonths[mIdx]) burstSparkles(e.clientX, e.clientY);
-          if (allPaid) showToast(`🎉 مبروك! "${item.name}" جاهز للشراء كاش بدون ديون!`);
-          saveState();
-          renderFinance();
-        }
-      } else if (t.dataset.delTamara) {
-        state.finance.reverseTamara = (state.finance.reverseTamara || []).filter((x) => String(x.id) !== t.dataset.delTamara);
-        saveState();
-        renderFinance();
-      } else if (t.dataset.addWaterMl) {
-        addWaterAmount(Number(t.dataset.addWaterMl), e);
-      } else if (t.dataset.toggleGrocery) {
-        const g = state.kitchen.groceries.find((x) => String(x.id) === t.dataset.toggleGrocery);
-        if (g) {
-          g.done = !g.done;
-          saveState();
-          renderKitchen();
-        }
-      } else if (t.dataset.delGrocery) {
-        state.kitchen.groceries = state.kitchen.groceries.filter((x) => String(x.id) !== t.dataset.delGrocery);
-        saveState();
-        renderKitchen();
-      } else if (t.dataset.delFav !== undefined) {
-        state.kitchen.favDishes.splice(Number(t.dataset.delFav), 1);
-        saveState();
-        renderKitchen();
-      } else if (t.dataset.moodDay) {
-        editingMoodDay = t.dataset.moodDay;
-        $('#moodModalTitle').textContent = `مزاج يوم ${editingMoodDay}`;
-        openModal('moodModal');
-      } else if (t.dataset.toggleSupp) {
-        const s = state.health.supplements.find((x) => String(x.id) === t.dataset.toggleSupp);
-        if (s) {
-          s.done = !s.done;
-          if (s.done) burstSparkles(e.clientX, e.clientY);
-          saveState();
-          renderHealth();
-        }
-      } else if (t.dataset.delSupp) {
-        state.health.supplements = state.health.supplements.filter((x) => String(x.id) !== t.dataset.delSupp);
-        saveState();
-        renderHealth();
-      } else if (t.dataset.renewItem) {
-        const r = state.health.renewals.find((x) => String(x.id) === t.dataset.renewItem);
-        if (r) {
-          r.lastRenewed = todayISO();
-          burstSparkles(e.clientX, e.clientY);
-          if (confirm(`تم إعادة ضبط عداد "${r.name}" 🔄\nهل ترغبين بإضافته لقائمة المشتريات الذكية للمرة القادمة؟`)) {
-            state.kitchen.groceries.unshift({ id: Date.now(), text: r.name, owner: 'mine', done: false });
-          }
-          saveState();
-          renderHealth();
-          renderKitchen();
-        }
-      } else if (t.dataset.toggleWorkout) {
-        const w = state.fitness.workouts.find((x) => x.id === t.dataset.toggleWorkout);
-        if (w) {
-          w.done = !w.done;
-          if (w.done) burstSparkles(e.clientX, e.clientY);
-          saveState();
-          renderFitness();
-        }
-      } else if (t.dataset.togglePrep) {
-        const [aId, pIdx] = t.dataset.togglePrep.split(':');
-        const appt = state.fitness.appointments.find((x) => String(x.id) === aId);
-        if (appt) {
-          appt.prepDone[Number(pIdx)] = !appt.prepDone[Number(pIdx)];
-          saveState();
-          renderFitness();
-        }
-      } else if (t.dataset.delAppt) {
-        state.fitness.appointments = state.fitness.appointments.filter((x) => String(x.id) !== t.dataset.delAppt);
-        saveState();
-        renderAll();
-      } else if (t.dataset.delIdea) {
-        state.ideas = state.ideas.filter((x) => String(x.id) !== t.dataset.delIdea);
-        saveState();
-        renderOverview();
-      } else if (t.dataset.moveInsp) {
-        const item = (state.inspirations || []).find((x) => String(x.id) === t.dataset.moveInsp);
-        if (item) {
-          state.dailyMovedTasks = state.dailyMovedTasks || [];
-          state.dailyMovedTasks.unshift({
-            id: Date.now(),
-            title: item.title,
-            category: item.category,
-            url: item.url || '',
-            done: false
-          });
-          saveState();
-          burstSparkles(e.clientX, e.clientY);
-          renderPlanner();
-          showToast(`⚡ تم نقل "${item.title}" إلى مهام اليوم في المخطط اليومي!`);
-        }
-      } else if (t.dataset.delInsp) {
-        state.inspirations = (state.inspirations || []).filter((x) => String(x.id) !== t.dataset.delInsp);
-        saveState();
-        renderVault();
-      } else if (t.dataset.toggleMoved) {
-        const task = (state.dailyMovedTasks || []).find((x) => String(x.id) === t.dataset.toggleMoved);
-        if (task) {
-          task.done = !task.done;
-          state.weeklyPoints = Math.min(100, Math.max(0, state.weeklyPoints + (task.done ? 5 : -5)));
-          if (task.done) burstSparkles(e.clientX, e.clientY);
-          saveState();
-          renderOverview();
-          renderPlanner();
-        }
-      } else if (t.dataset.delMoved) {
-        state.dailyMovedTasks = (state.dailyMovedTasks || []).filter((x) => String(x.id) !== t.dataset.delMoved);
-        saveState();
-        renderPlanner();
-      } else if (t.dataset.toggleSpotVerdict) {
-        const spot = (state.spots || []).find((x) => String(x.id) === t.dataset.toggleSpotVerdict);
-        if (spot) {
-          spot.worthReturning = !spot.worthReturning;
-          saveState();
-          renderVault();
-        }
-      } else if (t.dataset.delSpot) {
-        state.spots = (state.spots || []).filter((x) => String(x.id) !== t.dataset.delSpot);
-        saveState();
-        renderVault();
-      } else if (t.dataset.delPicky) {
-        const [key, idOrIdx] = t.dataset.delPicky.split(':');
-        const pe = state.kitchen.pickyEater;
-        if (pe && Array.isArray(pe[key])) {
-          if (key === 'challenge') {
-            pe.challenge = pe.challenge.filter((c) => String(c.id) !== idOrIdx);
-          } else {
-            pe[key].splice(Number(idOrIdx), 1);
-          }
-          saveState();
-          renderKitchen();
-        }
-      } else if (t.dataset.tryChallenge) {
-        const pe = state.kitchen.pickyEater;
-        const item = pe && (pe.challenge || []).find((c) => String(c.id) === t.dataset.tryChallenge);
-        if (item) {
-          item.tried = true;
-          item.triedCount = (item.triedCount || 0) + 1;
-          pe.bonusPointsEarned = (pe.bonusPointsEarned || 0) + 10;
-          state.weeklyPoints = Math.min(100, state.weeklyPoints + 10);
-          state.wins.push({
-            id: Date.now(),
-            text: `تحدي الأكل اللطيف: جرّبت "${item.name}" اليوم وحصلت على +10 نقاط مكافأة! 🎉`,
-            date: todayISO()
-          });
-          saveState();
-          burstSparkles(e.clientX, e.clientY);
-          renderOverview();
-          renderPlanner();
-          renderKitchen();
-          showToast(`🎉 برافو! جربتِ "${item.name}" وحصلتِ على +10 نقاط مكافأة إضافية!`);
-        }
-      } else if (t.dataset.delOutfit) {
-        state.wardrobe.outfits = (state.wardrobe.outfits || []).filter((o) => String(o.id) !== t.dataset.delOutfit);
-        saveState();
-        renderOverview();
-        renderWardrobe();
-      } else if (t.dataset.toggleAudit) {
-        const item = (state.wardrobe.closetAudit || []).find((i) => String(i.id) === t.dataset.toggleAudit);
-        if (item) {
-          item.done = !item.done;
-          if (item.done) burstSparkles(e.clientX, e.clientY);
-          saveState();
-          renderOverview();
-          renderWardrobe();
-        }
-      } else if (t.dataset.delAudit) {
-        state.wardrobe.closetAudit = (state.wardrobe.closetAudit || []).filter((i) => String(i.id) !== t.dataset.delAudit);
-        saveState();
-        renderOverview();
-        renderWardrobe();
-      } else if (t.dataset.groceryPicky) {
-        addToGroceries(t.dataset.groceryPicky, 'mine');
-      } else if (t.dataset.pairRecipe) {
-        const r = (state.coffeeTea.recipes || []).find((x) => String(x.id) === t.dataset.pairRecipe);
-        if (r) {
-          state.coffeeTea.currentDrinkLabel = `${r.name} (${r.type})`;
-          saveState();
-          renderCoffee();
-          showToast(`☕ تم اختيار "${r.name}" لجلسة المزاج والحلى!`);
-        }
-      } else if (t.dataset.groceryRecipe) {
-        const r = (state.coffeeTea.recipes || []).find((x) => String(x.id) === t.dataset.groceryRecipe);
-        if (r) addToGroceries(`${r.name}${r.notes ? ' (' + r.notes + ')' : ''}`, 'mine');
-      } else if (t.dataset.delRecipe) {
-        state.coffeeTea.recipes = (state.coffeeTea.recipes || []).filter((x) => String(x.id) !== t.dataset.delRecipe);
-        saveState();
-        renderCoffee();
-      } else if (t.dataset.waterPlant) {
-        const p = (state.homeNature.plants || []).find((x) => String(x.id) === t.dataset.waterPlant);
-        if (p) {
-          p.lastWaterChange = todayISO();
-          burstSparkles(e.clientX, e.clientY);
-          saveState();
-          renderHome();
-          showToast(`💧 تم تسجيل تغيير ماء "${p.name}" اليوم!`);
-        }
-      } else if (t.dataset.fertPlant) {
-        const p = (state.homeNature.plants || []).find((x) => String(x.id) === t.dataset.fertPlant);
-        if (p) {
-          p.lastFertilized = todayISO();
-          burstSparkles(e.clientX, e.clientY);
-          saveState();
-          renderHome();
-          showToast(`🌱 تم تسجيل تسميد "${p.name}" اليوم!`);
-        }
-      } else if (t.dataset.groceryPlant) {
-        const p = (state.homeNature.plants || []).find((x) => String(x.id) === t.dataset.groceryPlant);
-        if (p) addToGroceries(`سماد / مستلزمات ${p.name}`, 'mine');
-      } else if (t.dataset.delPlant) {
-        state.homeNature.plants = (state.homeNature.plants || []).filter((x) => String(x.id) !== t.dataset.delPlant);
-        saveState();
-        renderHome();
-      } else if (t.dataset.feedFish) {
-        const f = (state.homeNature.fish || []).find((x) => String(x.id) === t.dataset.feedFish);
-        if (f) {
-          f.fedToday = !f.fedToday;
-          if (f.fedToday) burstSparkles(e.clientX, e.clientY);
-          saveState();
-          renderHome();
-        }
-      } else if (t.dataset.waterFish) {
-        const f = (state.homeNature.fish || []).find((x) => String(x.id) === t.dataset.waterFish);
-        if (f) {
-          f.lastWaterChange = todayISO();
-          burstSparkles(e.clientX, e.clientY);
-          saveState();
-          renderHome();
-          showToast(`💧 تم تسجيل تغيير جزء من ماء حوض "${f.name}"!`);
-        }
-      } else if (t.dataset.filterFish) {
-        const f = (state.homeNature.fish || []).find((x) => String(x.id) === t.dataset.filterFish);
-        if (f) {
-          f.lastFilterClean = todayISO();
-          burstSparkles(e.clientX, e.clientY);
-          saveState();
-          renderHome();
-          showToast(`🧽 تم تسجيل تنظيف فلتر "${f.name}"!`);
-        }
-      } else if (t.dataset.groceryFish) {
-        const f = (state.homeNature.fish || []).find((x) => String(x.id) === t.dataset.groceryFish);
-        if (f) addToGroceries(`أكل ومستلزمات ${f.name}`, 'mine');
-      } else if (t.dataset.delFish) {
-        state.homeNature.fish = (state.homeNature.fish || []).filter((x) => String(x.id) !== t.dataset.delFish);
-        saveState();
-        renderHome();
-      } else if (t.dataset.toggleBag) {
-        const item = (state.wardrobe.weekendBag || []).find((b) => String(b.id) === t.dataset.toggleBag);
-        if (item) {
-          item.done = !item.done;
-          if (item.done) burstSparkles(e.clientX, e.clientY);
-          saveState();
-          renderWardrobe();
-        }
-      } else if (t.dataset.delBag) {
-        state.wardrobe.weekendBag = (state.wardrobe.weekendBag || []).filter((b) => String(b.id) !== t.dataset.delBag);
-        saveState();
-        renderWardrobe();
-      } else if (t.dataset.groceryInsp) {
-        const item = (state.inspirations || []).find((x) => String(x.id) === t.dataset.groceryInsp);
-        if (item) addToGroceries(`مستلزمات: ${item.title}`, 'mine');
-      } else if (t.dataset.readExtra) {
-        const extra = window.AuraSpiritual && window.AuraSpiritual.EXTRA_TEXTS && window.AuraSpiritual.EXTRA_TEXTS[t.dataset.readExtra];
-        if (extra) openSpiritualReader(extra.title, extra.source, extra.fullText);
-      } else if (t.dataset.openSmartTask) {
-        const sec = t.dataset.openSmartTask;
-        if ($('#smartTaskSectionSelect')) $('#smartTaskSectionSelect').value = sec;
-        if ($('#smartTaskTitleInput')) $('#smartTaskTitleInput').value = '';
-        if ($('#smartTaskRecurrenceSelect')) $('#smartTaskRecurrenceSelect').value = 'once';
-        updateSmartAutoPreviewUI();
-        openModal('smartTaskModal');
-        setTimeout(() => { if ($('#smartTaskTitleInput')) $('#smartTaskTitleInput').focus(); }, 60);
-      } else if (t.dataset.toggleSt) {
-        ensureSpiritualState();
-        const task = (state.smartTasks || []).find((x) => String(x.id) === t.dataset.toggleSt);
-        if (task) {
-          const todayStr = todayISO();
-          if (!task.completedDates) task.completedDates = {};
-          if (task.completedDates[todayStr]) {
-            delete task.completedDates[todayStr];
-          } else {
-            task.completedDates[todayStr] = true;
-            burstSparkles(e.clientX, e.clientY);
-          }
-          saveState();
-          renderSmartTasks();
-        }
-      } else if (t.dataset.delSt) {
-        ensureSpiritualState();
-        state.smartTasks = (state.smartTasks || []).filter((x) => String(x.id) !== t.dataset.delSt);
-        saveState();
-        renderSmartTasks();
-        showToast('🗑️ تم حذف المهمة المتكررة');
-      } else if (t.dataset.toggleHday !== undefined) {
-        ensureSpiritualState();
-        const dIdx = Number(t.dataset.toggleHday);
-        const set = new Set((state.husbandDays || [5, 6]).map(Number));
-        if (set.has(dIdx)) set.delete(dIdx);
-        else set.add(dIdx);
-        state.husbandDays = Array.from(set).sort((a, b) => a - b);
-        saveState();
-        renderSmartTasks();
-        updateSmartAutoPreviewUI();
-        showToast('🤍 تم تحديث أيام تواجد زوجك للجدولة الذكية');
-      } else if (t.dataset.stFilter) {
-        currentSmartTaskFilter = t.dataset.stFilter;
-        $$('#smartTasksFilterBar [data-st-filter]').forEach((b) =>
-          b.classList.toggle('active-state', b.dataset.stFilter === currentSmartTaskFilter)
-        );
-        renderSmartTasks();
-      } else if (t.dataset.tryProduce) {
-        const pe = state.kitchen && state.kitchen.pickyEater;
-        const item = pe && (pe.produceChallenge || []).find((x) => String(x.id) === t.dataset.tryProduce);
-        if (item) {
-          item.tried = true;
-          item.triedCount = (item.triedCount || 0) + 1;
-          item.lastTriedAt = todayISO();
-          pe.bonusPointsEarned = (pe.bonusPointsEarned || 0) + 10;
-          state.weeklyPoints = Math.min(100, (state.weeklyPoints || 0) + 10);
-          saveState();
-          burstSparkles(e.clientX, e.clientY);
-          renderAll();
-          showToast(`🥦🎉 رائع! جربتِ "${item.name}" بنجاح (+10 نقاط مكافأة)!`);
-        }
-      } else if (t.dataset.delProduce) {
-        const pe = state.kitchen && state.kitchen.pickyEater;
-        if (pe && Array.isArray(pe.produceChallenge)) {
-          pe.produceChallenge = pe.produceChallenge.filter((x) => String(x.id) !== t.dataset.delProduce);
-          saveState();
-          renderKitchen();
-        }
-      } else if (t.dataset.toggleShoprenew) {
-        const list = (state.wardrobe && state.wardrobe.shoppingRenewals) || [];
-        const item = list.find((x) => String(x.id) === t.dataset.toggleShoprenew);
-        if (item) {
-          item.purchased = !item.purchased;
-          if (item.purchased) burstSparkles(e.clientX, e.clientY);
-          saveState();
-          renderOverview();
-          renderWardrobe();
-          showToast(item.purchased ? `✅ تم شراء / تجديد "${item.name}" بنجاح!` : `↺ أُعيد "${item.name}" إلى قائمة الانتظار`);
-        }
-      } else if (t.dataset.delShoprenew) {
-        if (state.wardrobe && Array.isArray(state.wardrobe.shoppingRenewals)) {
-          state.wardrobe.shoppingRenewals = state.wardrobe.shoppingRenewals.filter((x) => String(x.id) !== t.dataset.delShoprenew);
-          saveState();
-          renderOverview();
-          renderWardrobe();
-        }
-      }
-    });
-
-    // Ja'fari Hijri Manual Sighting Adjustment (-1 / +1 day)
-    const adjustJafari = (delta) => {
-      ensureSpiritualState();
-      const next = Math.max(-3, Math.min(3, (parseInt(state.spiritual.jafariOffset, 10) || 0) + delta));
-      state.spiritual.jafariOffset = next;
-      saveState();
-      renderSpiritualAndDates();
-      showToast(`🌙 تم ضبط التاريخ الهجري الشرعي (${next > 0 ? '+' : ''}${next} يوم)`);
-    };
-    if ($('#jafariMinusBtn')) $('#jafariMinusBtn').addEventListener('click', () => adjustJafari(-1));
-    if ($('#jafariPlusBtn')) $('#jafariPlusBtn').addEventListener('click', () => adjustJafari(1));
-
-    // Spiritual Full Text Reader (Daily Dua & Daily Ziyarah)
-    if ($('#openDailyDuaBtn')) {
-      $('#openDailyDuaBtn').addEventListener('click', () => {
-        if (!currentSpiritualBundle) return;
-        const d = currentSpiritualBundle.weekly.dua;
-        openSpiritualReader(`📖 ${d.title}`, d.source, d.fullText);
-      });
-    }
-    if ($('#openDailyZiyarahBtn')) {
-      $('#openDailyZiyarahBtn').addEventListener('click', () => {
-        if (!currentSpiritualBundle) return;
-        const z = currentSpiritualBundle.weekly.ziyarah;
-        openSpiritualReader(`🕌 ${z.title}`, `مفاتيح الجنان — ${z.imam}`, z.fullText);
-      });
-    }
-
-    // Calm Reader Font Size Controls
-    const adjustReaderFont = (delta) => {
-      ensureSpiritualState();
-      const next = Math.max(0.95, Math.min(1.75, +(Number(state.spiritual.readerFontRem || 1.18) + delta).toFixed(2)));
-      state.spiritual.readerFontRem = next;
-      saveState();
-      if ($('#readerModalContent')) $('#readerModalContent').style.fontSize = `${next}rem`;
-    };
-    if ($('#readerFontMinusBtn')) $('#readerFontMinusBtn').addEventListener('click', () => adjustReaderFont(-0.1));
-    if ($('#readerFontPlusBtn')) $('#readerFontPlusBtn').addEventListener('click', () => adjustReaderFont(0.1));
-
-    // Interactive Daily Tasbih Counter
-    const incrementTasbih = (step, ev) => {
-      ensureSpiritualState();
-      const target = (currentSpiritualBundle && currentSpiritualBundle.weekly.dhikr.target) || 100;
-      const prev = state.spiritual.tasbihCount || 0;
-      state.spiritual.tasbihCount = prev + step;
-      saveState();
-      renderSpiritualAndDates();
-      if (prev < target && state.spiritual.tasbihCount >= target) {
-        if (ev && ev.clientX) burstSparkles(ev.clientX, ev.clientY);
-        showToast('📿 ما شاء الله! أتممتِ 100 تسبيحة لهذا اليوم — تقبّل الله ذكركِ ✨');
-      }
-    };
-    if ($('#tasbihTapBtn')) $('#tasbihTapBtn').addEventListener('click', (e) => incrementTasbih(1, e));
-    if ($('#tasbihPlus10Btn')) $('#tasbihPlus10Btn').addEventListener('click', (e) => incrementTasbih(10, e));
-    if ($('#tasbihResetBtn')) {
-      $('#tasbihResetBtn').addEventListener('click', () => {
-        ensureSpiritualState();
-        state.spiritual.tasbihCount = 0;
-        saveState();
-        renderSpiritualAndDates();
-        showToast('↺ تم تصفير عداد التسبيح');
-      });
-    }
-
-    // Smart Task Recurrence Modal Controls
-    if ($('#smartTaskRecurrenceSelect')) {
-      $('#smartTaskRecurrenceSelect').addEventListener('change', updateSmartAutoPreviewUI);
-    }
-    if ($('#saveSmartTaskBtn')) {
-      $('#saveSmartTaskBtn').addEventListener('click', (e) => {
-        ensureSpiritualState();
-        const title = ($('#smartTaskTitleInput') && $('#smartTaskTitleInput').value.trim()) || '';
-        if (!title) {
-          showToast('✍️ اكتبي عنوان المهمة أولاً');
-          return;
-        }
-        const section = ($('#smartTaskSectionSelect') && $('#smartTaskSectionSelect').value) || 'general';
-        const recurrence = ($('#smartTaskRecurrenceSelect') && $('#smartTaskRecurrenceSelect').value) || 'once';
-        let weekDay = Number(($('#smartTaskWeekDaySelect') && $('#smartTaskWeekDaySelect').value) || 0);
-        let monthDay = Math.max(1, Math.min(31, parseInt(($('#smartTaskMonthDayInput') && $('#smartTaskMonthDayInput').value) || '1', 10) || 1));
-        let autoReason = '';
-
-        if (recurrence === 'smart') {
-          const pick = pickSmartAutoDay();
-          weekDay = pick.dayIndex;
-          autoReason = pick.reason;
-        }
-
-        const newTask = {
-          id: 'st-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-          title,
-          section,
-          recurrence,
-          weekDay,
-          monthDay,
-          startDate: todayISO(),
-          autoReason,
-          completedDates: {}
-        };
-
-        state.smartTasks.unshift(newTask);
-        saveState();
-        closeModal('smartTaskModal');
-        renderSmartTasks();
-        burstSparkles(e.clientX, e.clientY);
-
-        if (recurrence === 'smart') {
-          showToast(`🤖 تمت الجدولة الذكية: "${title}" — ${describeSmartTaskSchedule(newTask)}`);
-        } else {
-          showToast(`🔄 تمت إضافة المهمة: "${title}" (${describeSmartTaskSchedule(newTask)})`);
-        }
-      });
-    }
-
-    // ---- Art & DIY Crafts Studio Events ----
-    if ($('#artStartTimerBtn')) {
-      $('#artStartTimerBtn').addEventListener('click', () => {
-        if (artTimerInterval) {
-          clearInterval(artTimerInterval);
-          artTimerInterval = null;
-          updateArtTimerUI();
-          showToast('⏸️ تم إيقاف مؤقت الإحماء مؤقتاً');
-          return;
-        }
-        if (artTimerSeconds <= 0) artTimerSeconds = 5 * 60;
-        artTimerInterval = setInterval(() => {
-          artTimerSeconds--;
-          updateArtTimerUI();
-          if (artTimerSeconds <= 0) {
-            clearInterval(artTimerInterval);
-            artTimerInterval = null;
-            artTimerSeconds = 5 * 60;
-            const studio = ensureArtStudio();
-            studio.warmupsDone = (studio.warmupsDone || 0) + 1;
-            state.weeklyPoints = Math.min(100, state.weeklyPoints + 5);
-            saveState();
-            renderPlanner();
-            renderOverview();
-            burstSparkles();
-            showToast('🎨 رائع! أتممتِ إحماء الـ 5 دقائق الإبداعي (+5 نقاط) ✨');
-          }
-        }, 1000);
-        updateArtTimerUI();
-        showToast('✏️ بدأ مؤقت إحماء الـ 5 دقائق — استمتعي بدون أي ضغط!');
-      });
-    }
-
-    if ($('#artResetTimerBtn')) {
-      $('#artResetTimerBtn').addEventListener('click', () => {
-        if (artTimerInterval) {
-          clearInterval(artTimerInterval);
-          artTimerInterval = null;
-        }
-        artTimerSeconds = 5 * 60;
-        updateArtTimerUI();
-      });
-    }
-
-    if ($('#artNextChallengeBtn')) {
-      $('#artNextChallengeBtn').addEventListener('click', () => {
-        const studio = ensureArtStudio();
-        studio.lastChallengeIdx = (studio.lastChallengeIdx + 1) % ART_WARMUP_CHALLENGES.length;
-        saveState();
-        renderArtStudio();
-      });
-    }
-
-    if ($('#artCompleteWarmupBtn')) {
-      $('#artCompleteWarmupBtn').addEventListener('click', (e) => {
-        if (artTimerInterval) {
-          clearInterval(artTimerInterval);
-          artTimerInterval = null;
-          artTimerSeconds = 5 * 60;
-        }
-        const studio = ensureArtStudio();
-        studio.warmupsDone = (studio.warmupsDone || 0) + 1;
-        studio.lastChallengeIdx = (studio.lastChallengeIdx + 1) % ART_WARMUP_CHALLENGES.length;
-        state.weeklyPoints = Math.min(100, state.weeklyPoints + 5);
-        saveState();
-        renderPlanner();
-        renderOverview();
-        burstSparkles(e.clientX, e.clientY);
-        showToast('✨ بطلة! تم تسجيل إحماء الـ 5 دقائق (+5 نقاط) — شغفكِ يعود خطوة بخطوة 🎨');
-      });
-    }
-
-    if ($('#artFilterBar')) {
-      $('#artFilterBar').addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-art-filter]');
-        if (!btn) return;
-        const studio = ensureArtStudio();
-        studio.activeFilter = btn.dataset.artFilter;
-        saveState();
-        renderArtStudio();
-      });
-    }
-
-    if ($('#addArtProjectBtn')) {
-      $('#addArtProjectBtn').addEventListener('click', (e) => {
-        const title = ($('#artProjectTitleInput') && $('#artProjectTitleInput').value.trim()) || '';
-        if (!title) {
-          showToast('🎨 اكتبي اسم الرسمة أو العمل اليدوي أولاً');
-          return;
-        }
-        const type = ($('#artProjectTypeSelect') && $('#artProjectTypeSelect').value) || 'رسم ✏️';
-        const status = ($('#artProjectStatusSelect') && $('#artProjectStatusSelect').value) || 'in_progress';
-        const rawMats = ($('#artProjectMaterialsInput') && $('#artProjectMaterialsInput').value.trim()) || '';
-        const materials = rawMats
-          ? rawMats
-              .split(/[,،]+/)
-              .map((s) => s.trim())
-              .filter(Boolean)
-          : [];
-        const skillNote = ($('#artProjectSkillInput') && $('#artProjectSkillInput').value.trim()) || '';
-
-        const studio = ensureArtStudio();
-        studio.projects.unshift({
-          id: 'art-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
-          title,
-          type,
-          status,
-          materials,
-          skillNote,
-          skillLevel: 1,
-          createdAt: todayISO()
-        });
-        if ($('#artProjectTitleInput')) $('#artProjectTitleInput').value = '';
-        if ($('#artProjectMaterialsInput')) $('#artProjectMaterialsInput').value = '';
-        if ($('#artProjectSkillInput')) $('#artProjectSkillInput').value = '';
-        saveState();
-        renderArtStudio();
-        burstSparkles(e.clientX, e.clientY);
-        showToast(`🖼️ تمت إضافة "${title}" إلى معرض أعمالكِ الفنية!`);
-      });
-    }
-
-    if ($('#artProjectsList')) {
-      $('#artProjectsList').addEventListener('click', (e) => {
-        const studio = ensureArtStudio();
-        const cycleBtn = e.target.closest('[data-art-cycle-status]');
-        if (cycleBtn) {
-          const proj = studio.projects.find((p) => p.id === cycleBtn.dataset.artCycleStatus);
-          if (!proj) return;
-          const cur = ART_STATUS_META[proj.status] || ART_STATUS_META.in_progress;
-          proj.status = cur.next;
-          if (proj.status === 'done') {
-            state.weeklyPoints = Math.min(100, state.weeklyPoints + 5);
-            burstSparkles(e.clientX, e.clientY);
-            showToast(`🎉 مبروك! تم إكمال "${proj.title}" (+5 نقاط) 🖼️✨`);
-          }
-          saveState();
-          renderPlanner();
-          renderOverview();
-          return;
-        }
-
-        const skillBtn = e.target.closest('[data-art-skill-up]');
-        if (skillBtn) {
-          const proj = studio.projects.find((p) => p.id === skillBtn.dataset.artSkillUp);
-          if (!proj) return;
-          proj.skillLevel = ((proj.skillLevel || 1) % ART_SKILL_LEVELS.length) + 1;
-          saveState();
-          renderArtStudio();
-          burstSparkles(e.clientX, e.clientY);
-          showToast(`⭐ تطور رائع! مستوى "${proj.title}": ${ART_SKILL_LEVELS[proj.skillLevel - 1]}`);
-          return;
-        }
-
-        const addMatBtn = e.target.closest('[data-art-add-grocery]');
-        if (addMatBtn) {
-          addToGroceries(`🎨 خامة فنية: ${addMatBtn.dataset.artAddGrocery}`, 'mine');
-          return;
-        }
-
-        const addAllBtn = e.target.closest('[data-art-add-all-groceries]');
-        if (addAllBtn) {
-          const proj = studio.projects.find((p) => p.id === addAllBtn.dataset.artAddAllGroceries);
-          if (!proj || !Array.isArray(proj.materials)) return;
-          proj.materials.forEach((m) => {
-            if (m) {
-              state.kitchen.groceries = state.kitchen.groceries || [];
-              state.kitchen.groceries.unshift({
-                id: Date.now() + Math.random(),
-                text: `🎨 خامة فنية: ${m}`,
-                owner: 'mine',
-                done: false
-              });
-            }
-          });
-          saveState();
-          renderKitchen();
-          showToast(`🛒 تمت إضافة ${proj.materials.length} خامات إلى قائمة المقاضي الذكية!`);
-          return;
-        }
-
-        const delBtn = e.target.closest('[data-art-del]');
-        if (delBtn) {
-          studio.projects = studio.projects.filter((p) => p.id !== delBtn.dataset.artDel);
-          saveState();
-          renderArtStudio();
-        }
-      });
-    }
 
     // ---- Therapeutic Skincare & Body Renewal Protocol Events ----
     if ($('#addSkincarePlanBtn')) {
@@ -10922,7 +17201,7 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
           const idx = prod.appliedDates.indexOf(today);
           if (idx === -1) {
             prod.appliedDates.push(today);
-            state.weeklyPoints = Math.min(100, state.weeklyPoints + 3);
+            App.state.weeklyPoints = Math.min(100, App.state.weeklyPoints + 3);
             burstSparkles(e.clientX, e.clientY);
             showToast(`✨ تم تسجيل تطبيق "${prod.name}" اليوم (+3 نقاط) — استمري للنتائج الرائعة!`);
           } else {
@@ -10931,8 +17210,8 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
           }
           saveState();
           renderSkincareProtocol();
-          renderOverview();
-          renderPlanner();
+          App.renderOverview();
+          App.renderPlanner();
           return;
         }
 
@@ -10944,48 +17223,288 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
         }
       });
     }
+
+    // ---- Supabase Daily Health Sync Buttons ----
+    if ($('#syncHealthSupabaseBtn')) {
+      $('#syncHealthSupabaseBtn').addEventListener('click', () => fetchHealthFromSupabase(true));
+    }
+    if ($('#qaSyncHealthBtn')) {
+      $('#qaSyncHealthBtn').addEventListener('click', () => fetchHealthFromSupabase(true));
+    }
+    if ($('#overviewSyncHealthBtn')) {
+      $('#overviewSyncHealthBtn').addEventListener('click', () => fetchHealthFromSupabase(true));
+    }
+    if ($('#refreshWeeklyChartBtn')) {
+      $('#refreshWeeklyChartBtn').addEventListener('click', () => fetchHealthFromSupabase(true));
+    }
+
+    // ---- Weekly 7-Day Health Chart Metric Toggle (Fitness & Overview) ----
+    ['#weeklyHealthMetricBtns', '#overviewWeeklyHealthMetricBtns'].forEach((sel) => {
+      if ($(sel)) {
+        $(sel).addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-health-metric]');
+          if (!btn) return;
+          App.state.fitness.weeklyChartMetric = btn.dataset.healthMetric;
+          saveState();
+          renderWeeklyHealthChart();
+        });
+      }
+    });
+
+
+    // Delegated Clicks for Health, Fitness, Wardrobe & Vault
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-toggle-bag], [data-del-bag], [data-del-outfit], [data-toggle-shoprenew], [data-del-shoprenew], [data-toggle-audit], [data-del-audit], [data-mood-day], [data-toggle-supp], [data-del-supp], [data-renew-item], [data-toggle-workout], [data-view-inbody], [data-edit-inbody], [data-del-inbody], [data-toggle-prep], [data-del-appt], [data-export-ics], [data-move-insp], [data-grocery-insp], [data-del-insp], [data-toggle-spot-verdict], [data-del-spot]');
+      if (!t) return;
+
+      if (t.dataset.moodDay) {
+        editingMoodDay = t.dataset.moodDay;
+        if ($('#moodModalTitle')) $('#moodModalTitle').textContent = `مزاج يوم ${editingMoodDay}`;
+        openModal('moodModal');
+      } else if (t.dataset.toggleSupp) {
+        const s = App.state.health.supplements.find((x) => String(x.id) === t.dataset.toggleSupp);
+        if (s) {
+          s.done = !s.done;
+          if (s.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHealth();
+        }
+      } else if (t.dataset.delSupp) {
+        const removed = App.state.health.supplements.find((x) => String(x.id) === t.dataset.delSupp);
+        if (!removed) return;
+        const idx = App.state.health.supplements.indexOf(removed);
+        App.state.health.supplements = App.state.health.supplements.filter((x) => String(x.id) !== t.dataset.delSupp);
+        saveState();
+        renderHealth();
+        showToast(`🗑️ تم حذف المكمل "${removed.name}"`, {
+          onUndo: () => {
+            App.state.health.supplements.splice(idx, 0, removed);
+            saveState();
+            renderHealth();
+          }
+        });
+      } else if (t.dataset.renewItem) {
+        const r = App.state.health.renewals.find((x) => String(x.id) === t.dataset.renewItem);
+        if (r) {
+          r.lastRenewed = todayISO();
+          burstSparkles(e.clientX, e.clientY);
+          if (confirm(`تم إعادة ضبط عداد "${r.name}" 🔄\nهل ترغبين بإضافته لقائمة المشتريات الذكية للمرة القادمة؟`)) {
+            App.state.kitchen.groceries.unshift({ id: Date.now(), text: r.name, owner: 'mine', done: false });
+          }
+          saveState();
+          renderHealth();
+          if (App.renderKitchen) App.renderKitchen();
+        }
+      } else if (t.dataset.toggleWorkout) {
+        const w = App.state.fitness.workouts.find((x) => x.id === t.dataset.toggleWorkout);
+        if (w) {
+          w.done = !w.done;
+          if (w.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderFitness();
+        }
+      } else if (t.dataset.viewInbody !== undefined) {
+        openInbodyReportModal(Number(t.dataset.viewInbody));
+      } else if (t.dataset.editInbody !== undefined) {
+        const idx = Number(t.dataset.editInbody);
+        const rec = App.state.fitness.inbody[idx];
+        if (!rec) return;
+        editingInbodyIdx = idx;
+        if ($('#ibDate')) $('#ibDate').value = rec.date || todayISO();
+        INBODY_NUMERIC_FIELD_MAP.forEach(([key, sel]) => {
+          if ($(sel)) $(sel).value = rec[key] !== undefined && rec[key] !== null ? rec[key] : '';
+        });
+        INBODY_SEG_FIELD_MAP.forEach(([segKey, sel]) => {
+          if ($(sel)) $(sel).value = (rec.segmental && rec.segmental[segKey]) || '';
+        });
+        if ($('#ibSpecialistNote')) $('#ibSpecialistNote').value = rec.specialistNote || '';
+        if ($('#inbodyDetailsFormSection')) $('#inbodyDetailsFormSection').classList.remove('hidden');
+        if ($('#toggleInbodyDetailsBtn')) {
+          $('#toggleInbodyDetailsBtn').textContent = 'تفاصيل الفحص الكاملة 🔼';
+          $('#toggleInbodyDetailsBtn').setAttribute('aria-expanded', 'true');
+        }
+        if ($('#inbodyFormHeading')) $('#inbodyFormHeading').textContent = `✏️ تعديل قياس ${rec.date}`;
+        if ($('#addInbodyBtn')) $('#addInbodyBtn').textContent = '💾 حفظ تعديل القياس';
+        if ($('#cancelEditInbodyBtn')) $('#cancelEditInbodyBtn').classList.remove('hidden');
+        if ($('#ibWeight')) $('#ibWeight').focus();
+      } else if (t.dataset.delInbody !== undefined) {
+        const idx = Number(t.dataset.delInbody);
+        const removed = App.state.fitness.inbody[idx];
+        if (!removed) return;
+        App.state.fitness.inbody.splice(idx, 1);
+        if (editingInbodyIdx === idx) resetInbodyForm();
+        saveState();
+        renderFitness();
+        showToast(`🗑️ تم حذف قياس ${removed.date}`, {
+          onUndo: () => {
+            App.state.fitness.inbody.splice(idx, 0, removed);
+            saveState();
+            renderFitness();
+            showToast('↩️ تمت استعادة قياس InBody ✨');
+          }
+        });
+      } else if (t.dataset.togglePrep) {
+        const [aId, pIdx] = t.dataset.togglePrep.split(':');
+        const appt = App.state.fitness.appointments.find((x) => String(x.id) === aId);
+        if (appt) {
+          appt.prepDone[Number(pIdx)] = !appt.prepDone[Number(pIdx)];
+          saveState();
+          renderFitness();
+        }
+      } else if (t.dataset.exportIcs) {
+        const appt = App.state.fitness.appointments.find((x) => String(x.id) === t.dataset.exportIcs);
+        if (appt && typeof exportAppointmentICS === 'function') {
+          exportAppointmentICS(appt);
+        }
+      } else if (t.dataset.delAppt) {
+        const removed = App.state.fitness.appointments.find((x) => String(x.id) === t.dataset.delAppt);
+        if (!removed) return;
+        const idx = App.state.fitness.appointments.indexOf(removed);
+        App.state.fitness.appointments = App.state.fitness.appointments.filter((x) => String(x.id) !== t.dataset.delAppt);
+        saveState();
+        renderAll();
+        showToast(`🗑️ تم حذف الموعد "${removed.title}"`, {
+          onUndo: () => {
+            App.state.fitness.appointments.splice(idx, 0, removed);
+            saveState();
+            renderAll();
+            showToast('↩️ تمت استعادة الموعد ✨');
+          }
+        });
+      } else if (t.dataset.moveInsp) {
+        const item = (App.state.inspirations || []).find((x) => String(x.id) === t.dataset.moveInsp);
+        if (item) {
+          App.state.dailyMovedTasks = App.state.dailyMovedTasks || [];
+          App.state.dailyMovedTasks.unshift({
+            id: Date.now(),
+            title: item.title,
+            category: item.category,
+            url: item.url || '',
+            done: false
+          });
+          saveState();
+          burstSparkles(e.clientX, e.clientY);
+          if (App.renderPlanner) App.renderPlanner();
+          showToast(`⚡ تم نقل "${item.title}" إلى مهام اليوم في المخطط اليومي!`);
+        }
+      } else if (t.dataset.groceryInsp) {
+        const item = (App.state.inspirations || []).find((x) => String(x.id) === t.dataset.groceryInsp);
+        if (item) addToGroceries(`مستلزمات: ${item.title}`, 'mine');
+      } else if (t.dataset.delInsp) {
+        const list = App.state.inspirations || [];
+        const removed = list.find((x) => String(x.id) === t.dataset.delInsp);
+        if (!removed) return;
+        const idx = list.indexOf(removed);
+        App.state.inspirations = list.filter((x) => String(x.id) !== t.dataset.delInsp);
+        saveState();
+        renderVault();
+        showToast(`🗑️ تم حذف "${removed.title}"`, {
+          onUndo: () => {
+            App.state.inspirations.splice(idx, 0, removed);
+            saveState();
+            renderVault();
+          }
+        });
+      } else if (t.dataset.toggleSpotVerdict) {
+        const spot = (App.state.spots || []).find((x) => String(x.id) === t.dataset.toggleSpotVerdict);
+        if (spot) {
+          spot.worthReturning = !spot.worthReturning;
+          saveState();
+          renderVault();
+        }
+      } else if (t.dataset.delSpot) {
+        const list = App.state.spots || [];
+        const removed = list.find((x) => String(x.id) === t.dataset.delSpot);
+        if (!removed) return;
+        const idx = list.indexOf(removed);
+        App.state.spots = list.filter((x) => String(x.id) !== t.dataset.delSpot);
+        saveState();
+        renderVault();
+        showToast(`🗑️ تم حذف المكان "${removed.name}"`, {
+          onUndo: () => {
+            App.state.spots.splice(idx, 0, removed);
+            saveState();
+            renderVault();
+          }
+        });
+      } else if (t.dataset.delOutfit) {
+        App.state.wardrobe.outfits = (App.state.wardrobe.outfits || []).filter((o) => String(o.id) !== t.dataset.delOutfit);
+        saveState();
+        if (App.renderOverview) App.renderOverview();
+        renderWardrobe();
+      } else if (t.dataset.toggleAudit) {
+        const item = (App.state.wardrobe.closetAudit || []).find((i) => String(i.id) === t.dataset.toggleAudit);
+        if (item) {
+          item.done = !item.done;
+          if (item.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          if (App.renderOverview) App.renderOverview();
+          renderWardrobe();
+        }
+      } else if (t.dataset.delAudit) {
+        App.state.wardrobe.closetAudit = (App.state.wardrobe.closetAudit || []).filter((i) => String(i.id) !== t.dataset.delAudit);
+        saveState();
+        if (App.renderOverview) App.renderOverview();
+        renderWardrobe();
+      } else if (t.dataset.toggleBag) {
+        const item = (App.state.wardrobe.weekendBag || []).find((b) => String(b.id) === t.dataset.toggleBag);
+        if (item) {
+          item.done = !item.done;
+          if (item.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderWardrobe();
+        }
+      } else if (t.dataset.delBag) {
+        App.state.wardrobe.weekendBag = (App.state.wardrobe.weekendBag || []).filter((b) => String(b.id) !== t.dataset.delBag);
+        saveState();
+        renderWardrobe();
+      } else if (t.dataset.toggleShoprenew) {
+        const list = (App.state.wardrobe && App.state.wardrobe.shoppingRenewals) || [];
+        const item = list.find((x) => String(x.id) === t.dataset.toggleShoprenew);
+        if (item) {
+          item.purchased = !item.purchased;
+          if (item.purchased) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          if (App.renderOverview) App.renderOverview();
+          renderWardrobe();
+          showToast(item.purchased ? `✅ تم شراء / تجديد "${item.name}" بنجاح!` : `↺ أُعيد "${item.name}" إلى قائمة الانتظار`);
+        }
+      } else if (t.dataset.delShoprenew) {
+        if (App.state.wardrobe && Array.isArray(App.state.wardrobe.shoppingRenewals)) {
+          App.state.wardrobe.shoppingRenewals = App.state.wardrobe.shoppingRenewals.filter((x) => String(x.id) !== t.dataset.delShoprenew);
+          saveState();
+          if (App.renderOverview) App.renderOverview();
+          renderWardrobe();
+        }
+      }
+    });
   };
 
-  // =========================================================================
-  // PWA Registration & Install Prompt
-  // =========================================================================
-  let deferredInstallPrompt = null;
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredInstallPrompt = e;
-    $('#installPwaBtn').classList.remove('hidden');
-  });
+  App.renderHealth = renderHealth;
+  App.renderSkincareProtocol = renderSkincareProtocol;
+  App.renderInbodyChart = renderInbodyChart;
+  App.renderWeeklyHealthChart = renderWeeklyHealthChart;
+  App.renderFitness = renderFitness;
+  App.renderWardrobe = renderWardrobe;
+  App.renderVault = renderVault;
+  App.renderSyncModal = renderSyncModal;
+  App.fetchHealthFromSupabase = fetchHealthFromSupabase;
 
-  $('#installPwaBtn').addEventListener('click', async () => {
-    if (!deferredInstallPrompt) return;
-    deferredInstallPrompt.prompt();
-    await deferredInstallPrompt.userChoice;
-    deferredInstallPrompt = null;
-    $('#installPwaBtn').classList.add('hidden');
-  });
-
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    });
-  }
-
-  // Greeting Date
-  const dateFmt = new Intl.DateTimeFormat('ar-SA', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
-  $('#todayGreeting').textContent = `${dateFmt} — مساحتك اللطيفة للتوازن والإنجاز بهدوء ✨`;
-
-  bindEvents();
-  renderAll();
+  App.registerRenderer(renderHealth);
+  App.registerRenderer(renderFitness);
+  App.registerRenderer(renderWardrobe);
+  App.registerRenderer(renderVault);
+  App.registerBinder(bindHealthLifestyleEvents);
 })();
 ```
 
 ---
 
-## 4. spiritual-data.js
+## 8. spiritual-data.js
 
 - **المسار:** `spiritual-data.js`
-- **الوصف:** بيانات المحتوى الروحاني والأذكار
-- **عدد الأسطر:** 698 سطر | **الحجم:** 75.49 KB
+- **الوصف:** بيانات التقويم الهجري الثلاثي، الأدعية والزيارات والأذكار، المناسبات الدينية، وضوابط الفقه الجعفري في الطعام
+- **عدد الأسطر:** 809 سطر | **الحجم:** 80.01 KB
 
 ```javascript
 /* ==========================================================================
@@ -11037,12 +17556,57 @@ window.AuraSpiritual = (() => {
     };
   };
 
+  // Algorithmic Hijri Fallback (Julian Day Number -> Tabular Islamic / Kuwaiti Calendar)
+  const algorithmicGregorianToHijri = (date) => {
+    const gy = date.getFullYear();
+    const gm = date.getMonth() + 1;
+    const gd = date.getDate();
+
+    const a = Math.floor((14 - gm) / 12);
+    const y = gy + 4800 - a;
+    const m = gm + 12 * a - 3;
+    const jd =
+      gd +
+      Math.floor((153 * m + 2) / 5) +
+      365 * y +
+      Math.floor(y / 4) -
+      Math.floor(y / 100) +
+      Math.floor(y / 400) -
+      32045;
+
+    let l = jd - 1948440 + 10632;
+    const n = Math.floor((l - 1) / 10631);
+    l = l - 10631 * n + 354;
+    const j =
+      Math.floor((10985 - l) / 5316) * Math.floor((50 * l) / 17719) +
+      Math.floor(l / 5670) * Math.floor((43 * l) / 15238);
+    l =
+      l -
+      Math.floor((30 - j) / 15) * Math.floor((17719 * j) / 50) -
+      Math.floor(j / 16) * Math.floor((15238 * j) / 43) +
+      29;
+
+    const month = Math.floor((24 * l) / 709);
+    const day = l - Math.floor((709 * month) / 24);
+    const year = 30 * n + j - 30;
+    const safeMonth = Math.max(1, Math.min(12, month));
+    const monthName = HIJRI_MONTHS[safeMonth] || '';
+
+    return {
+      day,
+      month: safeMonth,
+      year,
+      monthName,
+      formatted: `${day} ${monthName} ${year} هـ`,
+      short: `${day} ${monthName}`
+    };
+  };
+
   const extractHijriParts = (date) => {
     const locales = [
-      'ar-SA-u-ca-islamic-umalqura-nu-latn',
-      'ar-SA-u-ca-islamic-umalqura',
-      'ar-SA-u-ca-islamic-civil-nu-latn',
-      'ar-SA-u-ca-islamic'
+      'en-u-ca-islamic-umalqura',
+      'en-u-ca-islamic-civil',
+      'en-u-ca-islamic'
     ];
     for (const loc of locales) {
       try {
@@ -11051,6 +17615,10 @@ window.AuraSpiritual = (() => {
           month: 'numeric',
           year: 'numeric'
         });
+        const resolvedCal = fmt.resolvedOptions && fmt.resolvedOptions().calendar;
+        if (resolvedCal && !String(resolvedCal).includes('islamic')) {
+          continue;
+        }
         const parts = fmt.formatToParts(date);
         const dayPart = parts.find((p) => p.type === 'day');
         const monthPart = parts.find((p) => p.type === 'month');
@@ -11059,7 +17627,17 @@ window.AuraSpiritual = (() => {
           const day = parseInt(toAsciiDigits(dayPart.value), 10);
           const month = parseInt(toAsciiDigits(monthPart.value), 10);
           const year = parseInt(toAsciiDigits(yearPart.value), 10);
-          if (!Number.isNaN(day) && !Number.isNaN(month) && !Number.isNaN(year) && month >= 1 && month <= 12) {
+          if (
+            !Number.isNaN(day) &&
+            !Number.isNaN(month) &&
+            !Number.isNaN(year) &&
+            day >= 1 &&
+            day <= 30 &&
+            month >= 1 &&
+            month <= 12 &&
+            year >= 1300 &&
+            year <= 1600
+          ) {
             const monthName = HIJRI_MONTHS[month] || '';
             return {
               day,
@@ -11075,14 +17653,7 @@ window.AuraSpiritual = (() => {
         // try next locale
       }
     }
-    return {
-      day: 1,
-      month: 1,
-      year: 1448,
-      monthName: 'محرم',
-      formatted: '1 محرم 1448 هـ',
-      short: '1 محرم'
-    };
+    return algorithmicGregorianToHijri(date);
   };
 
   const getUmmAlQuraDateInfo = (date = new Date()) => {
@@ -11093,8 +17664,9 @@ window.AuraSpiritual = (() => {
     };
   };
 
-  const getJafariDateInfo = (date = new Date(), offsetDays = 0) => {
-    const safeOffset = Math.max(-3, Math.min(3, parseInt(offsetDays, 10) || 0));
+  const getJafariDateInfo = (date = new Date(), offsetDays = -1) => {
+    const parsedOffset = parseInt(offsetDays, 10);
+    const safeOffset = Math.max(-3, Math.min(3, Number.isNaN(parsedOffset) ? -1 : parsedOffset));
     const shifted = new Date(date.getTime() + safeOffset * 86400000);
     const parts = extractHijriParts(shifted);
     return {
@@ -11657,7 +18229,7 @@ window.AuraSpiritual = (() => {
     return list;
   };
 
-  const getDailyBundle = (date = new Date(), jafariOffset = 0) => {
+  const getDailyBundle = (date = new Date(), jafariOffset = -1) => {
     const gregorian = getGregorianDateInfo(date);
     const ummAlQura = getUmmAlQuraDateInfo(date);
     const jafari = getJafariDateInfo(date, jafariOffset);
@@ -11675,6 +18247,63 @@ window.AuraSpiritual = (() => {
     };
   };
 
+  // =========================================================================
+  // Ja'fari Fiqh Dietary & Daily Guidelines (Auto-integrated with Food & Gemini)
+  // =========================================================================
+  const JAFARI_FIQH_GEMINI_RULE =
+    'الالتزام التام بأحكام الفقه الجعفري في الطعام: يُسمح من البحريات بالأسماك ذات الفلس والروبيان فقط، ويُمنع الحبار والسلطعون والمحار والطحال والكلى والجيلاتين غير النباتي والفانيليا الكحولية';
+
+  const JAFARI_HARAM_RULES = [
+    {
+      reason: 'مأكولات بحرية غير ذات فلس (محرمة فقهياً)',
+      patterns: [
+        'حبار', 'كاليماري', 'كالماري', 'أخطبوط', 'اخطبوط', 'سلطعون', 'قبقب',
+        'كراب', 'استاكوزا', 'إستاكوزا', 'لوبستر', 'محار', 'أويستر', 'اويستر',
+        'بلح البحر', 'صدف', 'سمك الجري', 'ثعبان البحر', 'انقليس', 'قرش',
+        'squid', 'calamari', 'octopus', 'crab', 'lobster', 'oyster', 'clam', 'mussel', 'catfish', 'eel'
+      ],
+      exactTokens: ['جري', 'الجري']
+    },
+    {
+      reason: 'أجزاء محرمة من الذبيحة (وفق الفقه الجعفري)',
+      patterns: ['طحال', 'كلاوي', 'مثانة', 'مثانه', 'نخاع', 'غدد', 'spleen', 'kidney', 'kidneys'],
+      exactTokens: ['دم', 'الدم', 'كلى', 'الكلى', 'كلية', 'الكلية']
+    },
+    {
+      reason: 'لحوم غير مذكاة شرعاً أو لحم الأرنب',
+      patterns: ['أرنب', 'ارنب', 'أرانب', 'ارانب', 'خنزير', 'بيكون', 'غير مذك', 'غير حلال', 'rabbit', 'pork', 'bacon'],
+      exactTokens: ['هام']
+    },
+    {
+      reason: 'مواد كحولية أو جيلاتين حيواني غير مذكى',
+      patterns: [
+        'كحول', 'فانيليا سائلة', 'فانيليا كحولية', 'مستخلص فانيليا', 'خلاصة فانيليا',
+        'جيلاتين حيواني', 'جيلاتين غير نباتي', 'جيلاتين غير مذك', 'نبيذ', 'خمر',
+        'alcohol', 'wine', 'vanilla extract'
+      ],
+      exactTokens: []
+    }
+  ];
+
+  const isFiqhHaramFood = (foodName) => {
+    const raw = String(foodName || '').trim().toLowerCase();
+    if (!raw) return { isHaram: false, reason: '' };
+    const tokens = raw
+      .replace(/[^\u0600-\u06FFa-z0-9\s]/g, ' ')
+      .split(/\s+/)
+      .filter(Boolean);
+
+    for (const rule of JAFARI_HARAM_RULES) {
+      if (rule.patterns.some((p) => raw.includes(p))) {
+        return { isHaram: true, reason: rule.reason };
+      }
+      if (rule.exactTokens.some((tok) => tokens.includes(tok))) {
+        return { isHaram: true, reason: rule.reason };
+      }
+    }
+    return { isHaram: false, reason: '' };
+  };
+
   return {
     ARABIC_WEEKDAYS,
     HIJRI_MONTHS,
@@ -11682,18 +18311,20 @@ window.AuraSpiritual = (() => {
     getUmmAlQuraDateInfo,
     getJafariDateInfo,
     getDailyBundle,
-    EXTRA_TEXTS
+    EXTRA_TEXTS,
+    JAFARI_FIQH_GEMINI_RULE,
+    isFiqhHaramFood
   };
 })();
 ```
 
 ---
 
-## 5. sync.js
+## 9. sync.js
 
 - **المسار:** `sync.js`
-- **الوصف:** منطق المزامنة والنسخ الاحتياطي
-- **عدد الأسطر:** 306 سطر | **الحجم:** 10.92 KB
+- **الوصف:** طبقة التخزين المحلي والمزامنة السحابية والترحيل الآمن للإعدادات وتصدير/استيراد JSON
+- **عدد الأسطر:** 490 سطر | **الحجم:** 19.65 KB
 
 ```javascript
 /* ==========================================================================
@@ -11708,7 +18339,7 @@ window.AuraSync = (() => {
   const STORAGE_KEY = 'auraflow_state_v2';
   const META_KEY = 'auraflow_sync_meta_v2';
   const CLOUD_CFG_KEY = 'auraflow_cloud_config_v1';
-  const SCHEMA_VERSION = 4;
+  const SCHEMA_VERSION = 5;
 
   const getOrCreateDeviceId = () => {
     try {
@@ -11761,7 +18392,22 @@ window.AuraSync = (() => {
     if (!parsed || typeof parsed !== 'object') return base;
     const merged = { ...base, ...parsed };
 
-    ['finance', 'kitchen', 'health', 'fitness', 'wardrobe', 'coffeeTea', 'homeNature', 'spiritual', 'artStudio'].forEach((k) => {
+    [
+      'home',
+      'dailyRoutine',
+      'finance',
+      'kitchen',
+      'health',
+      'fitness',
+      'wardrobe',
+      'coffeeTea',
+      'homeNature',
+      'spiritual',
+      'artStudio',
+      'profile',
+      'supabaseConfig',
+      'overviewWidgets'
+    ].forEach((k) => {
       if (base[k] && parsed[k] && typeof parsed[k] === 'object') {
         merged[k] = { ...base[k], ...parsed[k] };
       }
@@ -11772,6 +18418,28 @@ window.AuraSync = (() => {
     }
     if (!Array.isArray(merged.husbandDays)) {
       merged.husbandDays = base.husbandDays || [5, 6];
+    }
+
+    // One-time migration: set default Ja'fari Hijri offset to -1 day from Umm al-Qura & preserve Fiqh settings
+    if (merged.spiritual && typeof merged.spiritual === 'object') {
+      if (!parsed.spiritual || !parsed.spiritual.jafariDefaultMigrated) {
+        if (merged.spiritual.jafariOffset === 0 || merged.spiritual.jafariOffset === undefined || merged.spiritual.jafariOffset === null) {
+          merged.spiritual.jafariOffset = -1;
+        }
+        merged.spiritual.jafariDefaultMigrated = true;
+      }
+      if (typeof merged.spiritual.fiqhFilterEnabled !== 'boolean') {
+        merged.spiritual.fiqhFilterEnabled = true;
+      }
+      if (typeof merged.spiritual.fiqhGeminiRuleEnabled !== 'boolean') {
+        merged.spiritual.fiqhGeminiRuleEnabled = true;
+      }
+      if (!merged.spiritual.prayersDoneByDay || typeof merged.spiritual.prayersDoneByDay !== 'object') {
+        merged.spiritual.prayersDoneByDay = {};
+      }
+    }
+    if (typeof merged.lastBackupDate !== 'string') {
+      merged.lastBackupDate = '';
     }
 
     // Migrate legacy waterCups -> waterMl if importing an older backup
@@ -11787,15 +18455,18 @@ window.AuraSync = (() => {
       merged.finance.reverseTamara = base.finance.reverseTamara;
     }
 
-    // Ensure nested Picky Eater profile lists stay intact across older backups
+    // Ensure nested Picky Eater profile lists & collapse state stay intact across older backups
     if (base.kitchen && base.kitchen.pickyEater) {
       const parsedPicky = (parsed.kitchen && parsed.kitchen.pickyEater) || {};
       merged.kitchen.pickyEater = { ...base.kitchen.pickyEater, ...parsedPicky };
-      ['disliked', 'addicted', 'challenge', 'produceChallenge'].forEach((listKey) => {
+      ['disliked', 'sensitive', 'conditional', 'neutral', 'loved', 'unknown', 'addicted', 'challenge', 'produceChallenge'].forEach((listKey) => {
         if (!Array.isArray(merged.kitchen.pickyEater[listKey])) {
           merged.kitchen.pickyEater[listKey] = base.kitchen.pickyEater[listKey];
         }
       });
+    }
+    if (merged.kitchen && typeof merged.kitchen.pickyCollapsed !== 'boolean') {
+      merged.kitchen.pickyCollapsed = base.kitchen ? Boolean(base.kitchen.pickyCollapsed) : true;
     }
 
     if (merged.wardrobe && !Array.isArray(merged.wardrobe.shoppingRenewals)) {
@@ -11867,6 +18538,97 @@ window.AuraSync = (() => {
       }
     }
 
+    // Ensure Cat Pre-Arrival Prep Mode fields stay intact (catArrived & catPrepMode in sync)
+    if (typeof parsed.catPrepMode === 'boolean' && typeof parsed.catArrived !== 'boolean') {
+      merged.catArrived = !parsed.catPrepMode;
+      merged.catPrepMode = parsed.catPrepMode;
+    } else {
+      if (typeof merged.catArrived !== 'boolean') {
+        merged.catArrived = Boolean(base.catArrived);
+      }
+      merged.catPrepMode = !merged.catArrived;
+    }
+    if (typeof merged.catExpectedDate !== 'string') {
+      merged.catExpectedDate = base.catExpectedDate || '';
+    }
+    if (!Array.isArray(merged.catPrepChecklist) || !merged.catPrepChecklist.length) {
+      merged.catPrepChecklist = base.catPrepChecklist || [];
+    }
+
+    // Ensure Profile (Biometrics), Atmosphere, Supabase Config, Overview Widgets & Backup Date stay intact
+    if (!merged.profile || typeof merged.profile !== 'object') {
+      merged.profile = base.profile || { birthDate: '', age: 26, heightCm: 153, targetWeight: 55.4 };
+    } else {
+      merged.profile = {
+        birthDate: typeof merged.profile.birthDate === 'string' ? merged.profile.birthDate : '',
+        age: Number(merged.profile.age) > 0 ? Number(merged.profile.age) : (base.profile && base.profile.age) || 26,
+        heightCm: Number(merged.profile.heightCm) > 0 ? Number(merged.profile.heightCm) : (base.profile && base.profile.heightCm) || 153,
+        targetWeight: Number(merged.profile.targetWeight) > 0 ? Number(merged.profile.targetWeight) : (base.profile && base.profile.targetWeight) || 55.4
+      };
+    }
+
+    const validAtmospheres = ['auto', 'frost', 'spring', 'warm'];
+    if (!validAtmospheres.includes(merged.atmosphere)) {
+      merged.atmosphere = base.atmosphere || 'auto';
+    }
+
+    if (!merged.supabaseConfig || typeof merged.supabaseConfig !== 'object') {
+      merged.supabaseConfig = base.supabaseConfig || { url: '', anonKey: '' };
+    } else {
+      merged.supabaseConfig = {
+        url: typeof merged.supabaseConfig.url === 'string' ? merged.supabaseConfig.url : '',
+        anonKey: typeof merged.supabaseConfig.anonKey === 'string' ? merged.supabaseConfig.anonKey : ''
+      };
+    }
+
+    if (!merged.overviewWidgets || typeof merged.overviewWidgets !== 'object') {
+      merged.overviewWidgets = { ...(base.overviewWidgets || {}) };
+    } else {
+      merged.overviewWidgets = { ...(base.overviewWidgets || {}), ...merged.overviewWidgets };
+    }
+
+    if (typeof merged.lastBackupDate !== 'string') {
+      merged.lastBackupDate = base.lastBackupDate || '';
+    }
+
+    // Ensure Spiritual Prayers Tracker stays intact
+    if (merged.spiritual && (!merged.spiritual.prayersDoneByDay || typeof merged.spiritual.prayersDoneByDay !== 'object')) {
+      merged.spiritual.prayersDoneByDay = {};
+    }
+
+    // Ensure Fitness 7-Day Health History, Planfit Workouts, Back Reach & Detailed InBody stay intact
+    if (merged.fitness) {
+      if (!Array.isArray(merged.fitness.healthHistory)) {
+        merged.fitness.healthHistory = [];
+      }
+      if (!merged.fitness.weeklyChartMetric) {
+        merged.fitness.weeklyChartMetric = 'steps';
+      }
+      const validReachLevels = ['start', 'fingertips', 'full_palm'];
+      if (!validReachLevels.includes(merged.fitness.backReachLevel)) {
+        merged.fitness.backReachLevel = 'start';
+      }
+      // Upgrade legacy default workouts to Planfit 6-Week Shaping Plan + Face/Neck routine
+      if (
+        !Array.isArray(merged.fitness.workouts) ||
+        !merged.fitness.workouts.length ||
+        merged.fitness.workouts.some((w) => w && w.name === 'Yoga للمرونة والاسترخاء 🧘‍♀️')
+      ) {
+        merged.fitness.workouts = (base.fitness && base.fitness.workouts) || [];
+      }
+      // Preserve detailed InBody records & specialistNote; seed 2026-08-01 baseline if empty
+      if (!Array.isArray(merged.fitness.inbody) || !merged.fitness.inbody.length) {
+        merged.fitness.inbody = (base.fitness && base.fitness.inbody) || [];
+      } else {
+        merged.fitness.inbody = merged.fitness.inbody.map((rec, idx) => ({
+          ...rec,
+          id: rec.id || `ib-${rec.date || idx}-${idx}`,
+          specialistNote: typeof rec.specialistNote === 'string' ? rec.specialistNote : '',
+          segmental: rec.segmental && typeof rec.segmental === 'object' ? { ...rec.segmental } : undefined
+        }));
+      }
+    }
+
     // Ensure Therapeutic Skincare & Body Protocol structure stays intact
     if (base.health && base.health.skincareProtocol) {
       const parsedSp = (parsed.health && parsed.health.skincareProtocol) || {};
@@ -11887,6 +18649,60 @@ window.AuraSync = (() => {
         selfGoal.title = baseSelfGoal.title;
         selfGoal.normalDesc = baseSelfGoal.normalDesc;
         selfGoal.lazyDesc = baseSelfGoal.lazyDesc;
+      }
+    }
+
+    // Ensure Dual-Apartment Cleaning & Moving Organization System (`home`) stays intact
+    if (base.home) {
+      const parsedHome = (parsed.home && typeof parsed.home === 'object') ? parsed.home : {};
+      merged.home = { ...base.home, ...parsedHome };
+      if (merged.home.cleaningMode !== 'moving' && merged.home.cleaningMode !== 'regular') {
+        merged.home.cleaningMode = base.home.cleaningMode || 'moving';
+      }
+      if (!Array.isArray(merged.home.movingPhases) || !merged.home.movingPhases.length) {
+        merged.home.movingPhases = base.home.movingPhases;
+      } else {
+        merged.home.movingPhases = merged.home.movingPhases.map((ph, idx) => ({
+          ...(base.home.movingPhases[idx] || {}),
+          ...ph,
+          tasks: Array.isArray(ph.tasks) ? ph.tasks : ((base.home.movingPhases[idx] && base.home.movingPhases[idx].tasks) || [])
+        }));
+      }
+      if (!Array.isArray(merged.home.movingPacking) || !merged.home.movingPacking.length) {
+        merged.home.movingPacking = base.home.movingPacking;
+      }
+      const parsedReg = (parsedHome.regularSchedule && typeof parsedHome.regularSchedule === 'object') ? parsedHome.regularSchedule : {};
+      merged.home.regularSchedule = {
+        daily: Array.isArray(parsedReg.daily) && parsedReg.daily.length ? parsedReg.daily : base.home.regularSchedule.daily,
+        weekly: Array.isArray(parsedReg.weekly) && parsedReg.weekly.length ? parsedReg.weekly : base.home.regularSchedule.weekly,
+        periodic: Array.isArray(parsedReg.periodic) && parsedReg.periodic.length ? parsedReg.periodic : base.home.regularSchedule.periodic
+      };
+    }
+
+    // Ensure Flexible Daily Routine, Supplements & Medical Reminders (`dailyRoutine`) stay intact
+    if (base.dailyRoutine) {
+      const parsedDr = (parsed.dailyRoutine && typeof parsed.dailyRoutine === 'object') ? parsed.dailyRoutine : {};
+      merged.dailyRoutine = { ...base.dailyRoutine, ...parsedDr };
+      if (merged.dailyRoutine.mode !== 'normal' && merged.dailyRoutine.mode !== 'fasting') {
+        merged.dailyRoutine.mode = base.dailyRoutine.mode || 'normal';
+      }
+      if (typeof merged.dailyRoutine.ironDay !== 'boolean') {
+        merged.dailyRoutine.ironDay = Boolean(base.dailyRoutine.ironDay);
+      }
+      if (typeof merged.dailyRoutine.lastDate !== 'string') {
+        merged.dailyRoutine.lastDate = base.dailyRoutine.lastDate || '';
+      }
+      if (!Array.isArray(merged.dailyRoutine.phases) || !merged.dailyRoutine.phases.length) {
+        merged.dailyRoutine.phases = base.dailyRoutine.phases;
+      } else {
+        merged.dailyRoutine.phases = merged.dailyRoutine.phases.map((ph, idx) => ({
+          ...(base.dailyRoutine.phases[idx] || {}),
+          ...ph,
+          tasks: Array.isArray(ph.tasks) ? ph.tasks : ((base.dailyRoutine.phases[idx] && base.dailyRoutine.phases[idx].tasks) || [])
+        }));
+      }
+      if (!Array.isArray(merged.dailyRoutine.medicalReminders) || !merged.dailyRoutine.medicalReminders.length) {
+        merged.dailyRoutine.medicalReminders = base.dailyRoutine.medicalReminders;
       }
     }
 
@@ -12005,21 +18821,25 @@ window.AuraSync = (() => {
 
 ---
 
-## 6. sw.js
+## 10. sw.js
 
 - **المسار:** `sw.js`
-- **الوصف:** ملف Service Worker لدعم العمل دون اتصال (PWA)
-- **عدد الأسطر:** 49 سطر | **الحجم:** 1.18 KB
+- **الوصف:** ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v27)
+- **عدد الأسطر:** 57 سطر | **الحجم:** 1.46 KB
 
 ```javascript
-const CACHE_NAME = 'auraflow-cache-v7';
+const CACHE_NAME = 'auraflow-cache-v27';
 const STATIC_ASSETS = [
   './',
   './index.html',
   './styles.css',
   './sync.js',
   './spiritual-data.js',
-  './app.js',
+  './js/core.js',
+  './js/planner-spiritual.js',
+  './js/home-finance.js',
+  './js/kitchen-coffee.js',
+  './js/health-lifestyle.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
@@ -12043,6 +18863,11 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  if (
+    event.request.url.includes('supabase.co') ||
+    event.request.url.includes('aladhan.com') ||
+    event.request.url.includes('open-meteo.com')
+  ) return;
 
   event.respondWith(
     caches.match(event.request).then((cached) => {
@@ -12064,11 +18889,11 @@ self.addEventListener('fetch', (event) => {
 
 ---
 
-## 7. manifest.json
+## 11. manifest.json
 
 - **المسار:** `manifest.json`
-- **الوصف:** إعدادات تطبيق الويب التقدمي (PWA Manifest)
-- **عدد الأسطر:** 27 سطر | **الحجم:** 0.76 KB
+- **الوصف:** إعدادات تطبيق الويب التقدمي (PWA Manifest) والأيقونات
+- **عدد الأسطر:** 26 سطر | **الحجم:** 0.76 KB
 
 ```json
 {
@@ -12099,3 +18924,4 @@ self.addEventListener('fetch', (event) => {
 }
 ```
 
+---

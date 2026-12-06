@@ -1164,6 +1164,8 @@ window.AuraApp = (() => {
     if ($('#themeToggleLabel')) $('#themeToggleLabel').textContent = isDark ? 'دارك باستيل' : 'نهاري باستيل';
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) metaTheme.setAttribute('content', isDark ? '#161522' : '#FDFBF7');
+    const brandIcon = document.querySelector('.brand-icon');
+    if (brandIcon) brandIcon.setAttribute('src', isDark ? './icon-192.png' : './icon-light.png');
   };
   App.applyTheme = applyTheme;
 

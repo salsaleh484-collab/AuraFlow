@@ -1,4 +1,4 @@
-const CACHE_NAME = 'auraflow-cache-v46';
+const CACHE_NAME = 'auraflow-cache-v47';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -12,7 +12,8 @@ const STATIC_ASSETS = [
   './js/health-lifestyle.js',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './icon-light.png'
 ];
 
 self.addEventListener('install', (event) => {

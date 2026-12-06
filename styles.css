@@ -267,11 +267,12 @@ body {
 .brand-icon {
   width: 48px;
   height: 48px;
-  border-radius: 15px;
-  border: 1.5px solid var(--gold);
-  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.24);
+  border-radius: 16px;
+  border: 1.5px solid rgba(212, 175, 55, 0.45);
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.22), 0 2px 6px rgba(212, 175, 55, 0.12);
   object-fit: cover;
-  background: linear-gradient(135deg, #0F1E2E, #1A1122);
+  background: transparent;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 
 .brand-title {

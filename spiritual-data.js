@@ -720,6 +720,69 @@ window.AuraSpiritual = (() => {
     return list;
   };
 
+  // Calculate Moon Ecliptic Longitude (degrees 0..360) to detect Moon in Scorpio (210°-240°)
+  const getMoonEclipticLongitude = (date = new Date()) => {
+    const jd = date.getTime() / 86400000 + 2440587.5;
+    const d = jd - 2451545.0;
+    const rad = Math.PI / 180;
+    const L = (218.316 + 13.176396 * d) % 360;
+    const M = (134.963 + 13.064993 * d) % 360;
+    let lon = (L + 6.289 * Math.sin(M * rad)) % 360;
+    if (lon < 0) lon += 360;
+    return lon;
+  };
+
+  // Detect White Days (13-14-15), Moon in Scorpio, and Monthly Nahes Days
+  const NAHES_HIJRI_DAYS = [3, 5, 13, 16, 21, 24, 25];
+  const getLunarAlertsForDate = (jafariInfo, date = new Date()) => {
+    const alerts = [];
+    const day = Number(jafariInfo && jafariInfo.day) || 0;
+    const isWhiteDay = day >= 13 && day <= 15;
+    if (isWhiteDay) {
+      alerts.push({
+        id: 'white-days',
+        icon: '🌕',
+        label: `الأيام البيض (${day})`,
+        shortLabel: '🌕 الأيام البيض • يُستحب الصيام',
+        advice: 'يُستحب صيام الأيام البيض (13-14-15) والإكثار من الذكر والصدقة',
+        tone: 'mint'
+      });
+    }
+
+    const moonLon = getMoonEclipticLongitude(date);
+    const isMoonInScorpio = moonLon >= 210 && moonLon < 240;
+    if (isMoonInScorpio) {
+      alerts.push({
+        id: 'moon-scorpio',
+        icon: '🦂',
+        label: 'القمر في العقرب',
+        shortLabel: '🦂 القمر في العقرب • يُستحب الصدقة',
+        advice: 'القمر في برج العقرب — يُستحب إخراج صدقة لدفع النحس والبركة وتأجيل السفر أو البدء بأمور مصيرية',
+        tone: 'peach'
+      });
+    }
+
+    const isNahesDay = NAHES_HIJRI_DAYS.includes(day);
+    if (isNahesDay) {
+      alerts.push({
+        id: 'nahes-day',
+        icon: '🌿',
+        label: 'يوم نحس شهري',
+        shortLabel: '🌿 يوم صدقة (دفع النحس)',
+        advice: 'من الأيام التي يُستحب فيها إخراج الصدقة وقراءة المعوّذات لدفع النحس واستجلاب البركة',
+        tone: 'gold'
+      });
+    }
+
+    return {
+      isWhiteDay,
+      isMoonInScorpio,
+      isNahesDay,
+      moonLongitude: Math.round(moonLon * 10) / 10,
+      alerts
+    };
+  };
+
   const getDailyBundle = (date = new Date(), jafariOffset = -1) => {
     const gregorian = getGregorianDateInfo(date);
     const ummAlQura = getUmmAlQuraDateInfo(date);
@@ -727,6 +790,7 @@ window.AuraSpiritual = (() => {
     const weekly = WEEKLY_CONTENT[date.getDay()] || WEEKLY_CONTENT[0];
     const occasion = getOccasionForDate(jafari, date);
     const extraDeeds = getExtraDeedsForDate(jafari, date);
+    const lunarAlerts = getLunarAlertsForDate(jafari, date);
 
     return {
       gregorian,
@@ -734,7 +798,8 @@ window.AuraSpiritual = (() => {
       jafari,
       weekly,
       occasion,
-      extraDeeds
+      extraDeeds,
+      lunarAlerts
     };
   };
 
@@ -802,6 +867,7 @@ window.AuraSpiritual = (() => {
     getUmmAlQuraDateInfo,
     getJafariDateInfo,
     getDailyBundle,
+    getLunarAlertsForDate,
     EXTRA_TEXTS,
     JAFARI_FIQH_GEMINI_RULE,
     isFiqhHaramFood

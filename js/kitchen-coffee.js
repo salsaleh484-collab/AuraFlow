@@ -713,6 +713,541 @@
     renderQuickFoodSorter();
 
     renderSourdoughPantry();
+    renderDailyCalories();
+    renderFoodWisdom();
+  };
+
+  // =========================================================================
+  // Food Wisdom Card: Ahl al-Bayt (AS) Etiquette + Scientific Benefits
+  // =========================================================================
+  const FOOD_WISDOM_DATA = [
+    {
+      id: 'pomegranate',
+      name: 'الرمان 🍎',
+      tag: 'فاكهة',
+      ahlAlBayt: 'ورد في الروايات عن أهل البيت (ع) أن أكل الرمان (وخاصةً بشحمه الأبيض الداخلي) يُنير القلب ويدبغ المعدة ويزيد في الذهن، ويُستحب أكله يوم الجمعة أو صباحاً.',
+      science: 'غني بمضادات الأكسدة القوية (البونيكالاجين) وفيتامين C، يدعم نضارة البشرة، يقلل الالتهابات، ويحسّن الهضم وتوازن بكتيريا الأمعاء.'
+    },
+    {
+      id: 'dates',
+      name: 'التمر 🌴',
+      tag: 'طاقة وشفاء',
+      ahlAlBayt: 'أوصى أهل البيت (ع) بالإفطار على التمر أو تناوله صباحاً لما فيه من بركة وطاقة طيبة وتقوية للبدن، مع الاعتدال وعدم الإفراط.',
+      science: 'مصدر طبيعي للألياف والبوتاسيوم والمغنيسيوم والحديد، يمنح طاقة متوازنة، يسهّل الهضم، ويدعم توازن الهرمونات الأنثوية.'
+    },
+    {
+      id: 'quince',
+      name: 'السفرجل 🍐',
+      tag: 'فاكهة',
+      ahlAlBayt: 'ورد في الآثار المأثورة عن أهل البيت (ع) أن السفرجل يُجمّ القلب، ويقوّي الفؤاد، ويحسّن الخلق، ويُذكر بخير لصحة الحامل والطفل.',
+      science: 'يحتوي على ألياف البكتين المهدّئة للمعدة ومضادات أكسدة وفيتامين C، مما يدعم صحة الجهاز الهضمي ونضارة البشرة.'
+    },
+    {
+      id: 'olive-oil',
+      name: 'زيت الزيتون 🫒',
+      tag: 'دهون صحية',
+      ahlAlBayt: 'ورد الحث على الائتدام بالزيت (زيت الزيتون) والادهان به، وأنه من شجرة مباركة يهدّئ الجوف ويقوّي البدن.',
+      science: 'دهون أحادية غير مشبعة وبوليفينولات تدعم توازن الهرمونات، ترطيب البشرة ولمعان الشعر، وصحة القلب وامتصاص الفيتامينات.'
+    },
+    {
+      id: 'honey',
+      name: 'العسل 🍯',
+      tag: 'شفاء',
+      ahlAlBayt: 'جاء في الروايات أن العسل شفاء وبركة ويُذهب البلغم ويريح المعدة، ويُستحب تناوله بماء فاتر باعتدال.',
+      science: 'مضاد طبيعي للبكتيريا والأكسدة، يدعم المناعة، يهدّئ بطانة المعدة، ويمنح بديلاً ألطف للسكر المكرر.'
+    },
+    {
+      id: 'fish',
+      name: 'السمك 🐟',
+      tag: 'بروتين وبحريات',
+      ahlAlBayt: 'يُؤكل من البحريات ذو الفلس فقط والروبيان وفق الفقه الجعفري، ووردت توصيات بعدم الجمع بين السمك والبيض أو السمك واللبن/الحليب في وجبة واحدة، ويُستحب أكل تمرة بعده.',
+      science: 'مصدر ممتاز لأوميغا 3 والبروتين الصافي السهل الهضم؛ يقلل الالتهابات، يغذّي بصيلات الشعر، ويحافظ على صفاء البشرة وتوازن الهرمونات.'
+    },
+    {
+      id: 'talbinah',
+      name: 'التلبينة / الشعير 🌾',
+      tag: 'حبوب مريحة',
+      ahlAlBayt: 'مأثور أنها تُجمّ فؤاد المحزون وتُريح المعدة وتُعين على تهدئة النفس واستعادة النشاط.',
+      science: 'غنية بألياف البيتا جلوكان والمغنيسيوم وفيتامينات B؛ تهدّئ القولون، تدعم هرمون السعادة (السيروتونين)، وتساعد على الشبع المستقر.'
+    },
+    {
+      id: 'vinegar',
+      name: 'الخل 🫙',
+      tag: 'إدام وهضم',
+      ahlAlBayt: 'ورد في الروايات «نعم الإدام الخل» وأنه يشدّ العقل ويقمع الصفراء ويُعين على الهضم عند استخدامه باعتدال مع الطعام.',
+      science: 'يساعد حمض الأسيتيك (خاصةً خل التفاح المخفف مع السلطة) على تحسين حساسية الإنسولين، تقليل ارتفاع السكر بعد الوجبة، ودعم الهضم.'
+    },
+    {
+      id: 'salt',
+      name: 'الملح 🧂',
+      tag: 'آداب البدء والختم',
+      ahlAlBayt: 'من أبرز آداب الطعام المأثورة عن أهل البيت (ع) البدء بذرة ملح قبل الطعام والختم بذرة ملح بعده لما فيه من تهيئة للمعدة وحفظ للصحة.',
+      science: 'كمية ضئيلة جداً من الملح البحري الطبيعي تحفّز إفراز اللعاب والإنزيمات الهاضمة بلطف وتساعد في توازن السوائل (مع تجنب الإكثار).'
+    },
+    {
+      id: 'etiquette',
+      name: 'آداب الطعام العامة 🕌',
+      tag: 'آداب وشروط',
+      ahlAlBayt: 'التسمية في الأول والحمد في الآخر، غسل اليدين قبل الطعام وبعده، عدم الأكل على الشبع والقيام قبل الامتلاء، تصغير اللقمة وإجادة المضغ، وعدم النفخ في الطعام أو الشراب الساخن.',
+      science: 'المضغ البطيء والتوقف قبل الشبع التام يحسّنان امتصاص العناصر الغذائية، يمنعان الانتفاخ وارتجاع المعدة، وينظّمان هرموني الجوع والشبع (اللبتين والغريلين).'
+    }
+  ];
+
+  let foodWisdomCollapsed = true;
+  let foodWisdomFilter = 'all';
+  let foodWisdomQuery = '';
+
+  const renderFoodWisdom = () => {
+    const card = $('#foodWisdomCard');
+    if (!card) return;
+    const normQ = normalizeArabicMatch(foodWisdomQuery);
+    const filtered = FOOD_WISDOM_DATA.filter((item) => {
+      if (foodWisdomFilter !== 'all' && item.id !== foodWisdomFilter) return false;
+      if (!normQ) return true;
+      return normalizeArabicMatch(`${item.name} ${item.tag} ${item.ahlAlBayt} ${item.science}`).includes(normQ);
+    });
+
+    const filterBtns = [
+      { id: 'all', label: 'الكل ✨' },
+      ...FOOD_WISDOM_DATA.map((x) => ({ id: x.id, label: x.name }))
+    ]
+      .map(
+        (b) => `
+      <button type="button" class="btn btn-sm fw-filter-pill ${foodWisdomFilter === b.id ? 'active-state' : ''}" data-fw-filter="${b.id}">
+        ${escapeHtml(b.label)}
+      </button>`
+      )
+      .join('');
+
+    const itemsHtml = filtered.length
+      ? filtered
+          .map(
+            (item) => `
+          <div class="glass-card-inner fw-item-card">
+            <div class="flex-between mb-8">
+              <strong style="font-size:0.96rem;">${escapeHtml(item.name)}</strong>
+              <span class="badge badge-mint">${escapeHtml(item.tag)}</span>
+            </div>
+            <div class="fw-sub-box fw-ahl-box mb-8">
+              <div class="fw-sub-label">🕌 في روايات وآداب أهل البيت (ع):</div>
+              <p>${escapeHtml(item.ahlAlBayt)}</p>
+            </div>
+            <div class="fw-sub-box fw-sci-box">
+              <div class="fw-sub-label">🔬 الفائدة العلمية والصحية:</div>
+              <p>${escapeHtml(item.science)}</p>
+            </div>
+          </div>`
+          )
+          .join('')
+      : '<p class="text-muted">لا توجد نتيجة مطابقة للبحث — جرّبي كلمة أخرى مثل: الرمان، التمر، السمك، الخل، الملح 🌿</p>';
+
+    card.innerHTML = `
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <div class="fw-emblem">📜</div>
+          <div>
+            <h2 class="card-title">📜🌿 حكمة الغذاء: فوائد الأكلات وآدابها (عند أهل البيت عليهم السلام + علمياً)</h2>
+            <p class="card-sub">مرجع سريع لفوائد المكونات وآداب الطعام — مدمج تلقائياً في اقتراحات أطباق Google AI Mode</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-sm btn-gold" data-fw-toggle-collapse aria-expanded="${!foodWisdomCollapsed}">
+          ${foodWisdomCollapsed ? '🔽 فتح دليل حكمة الغذاء' : '🔼 طيّ'}
+        </button>
+      </div>
+
+      <div class="fw-body ${foodWisdomCollapsed ? 'hidden' : ''}">
+        <div class="form-row mb-10">
+          <input type="search" id="foodWisdomSearchInput" value="${escapeHtml(foodWisdomQuery)}" placeholder="🔍 ابحثي عن مكون أو أدب طعام (مثلاً: الرمان، السمك، التلبينة، الملح، البشرة)..." />
+        </div>
+        <div class="fw-filters-row mb-12">${filterBtns}</div>
+        <div class="fw-grid">${itemsHtml}</div>
+      </div>
+    `;
+  };
+
+  // =========================================================================
+  // Auto-Categorize Pantry Input + Collapsible 1-Tap Quick-Fill Panel
+  // =========================================================================
+  const normalizeArabicMatch = (str) =>
+    String(str || '')
+      .trim()
+      .toLowerCase()
+      .replace(/[أإآ]/g, 'ا')
+      .replace(/ة/g, 'ه')
+      .replace(/ى/g, 'ي')
+      .replace(/[\u064B-\u065F]/g, '');
+
+  const PANTRY_AUTO_CATEGORIES = [
+    {
+      id: 'cat-grains',
+      name: '🌾 الحبوب والأرز والمعكرونة',
+      keywords: [
+        'ارز', 'رز', 'بسمتي', 'مزه', 'مصري', 'معكرونه', 'مكرونه', 'باستا', 'سباغيتي', 'اقلام', 'لازانيا', 'نودلز', 'اندومي',
+        'شوفان', 'كينوا', 'برغل', 'فريك', 'جريش', 'هريس', 'عدس', 'حمص', 'فول', 'فاصوليا', 'لوبيا', 'ترمس',
+        'دقيق', 'طحين', 'قمح', 'سميد', 'شعيريه', 'خبز', 'توست', 'تورتيلا', 'صامولي', 'بقسماط', 'ذره', 'كورن فليكس', 'جرانولا', 'ساوردو'
+      ],
+      quickItems: ['أرز بسمتي', 'أرز مصري', 'معكرونة سباغيتي', 'معكرونة أقلام', 'شوفان', 'كينوا', 'برغل', 'دقيق أبيض', 'دقيق قمح كامل']
+    },
+    {
+      id: 'cat-dairy',
+      name: '🥛 الألبان والبدائل',
+      keywords: [
+        'حليب', 'لبن', 'زبادي', 'روب', 'يوناني', 'لبنه', 'جبن', 'جبنه', 'قريش', 'فيتا', 'موزاريلا',
+        'شيدر', 'بارميزان', 'حلوم', 'كيري', 'فيلادلفيا', 'قشطه', 'كريمه', 'زبده', 'سمن', 'سمنه', 'لاكتوز', 'بيض'
+      ],
+      quickItems: ['حليب خالي اللاكتوز', 'زبادي يوناني', 'لبنة', 'جبن قريش', 'جبن فيتا', 'جبن موزاريلا', 'بيض']
+    },
+    {
+      id: 'cat-proteins',
+      name: '🍗 البروتينات',
+      keywords: [
+        'دجاج', 'صدور', 'فخذ', 'افخاذ', 'لحم', 'مفروم', 'ستيك', 'كفته', 'برجر', 'تيركي', 'ديك رومي', 'بط',
+        'سلمون', 'تونه', 'سمك', 'فيليه', 'روبيان', 'جمبري', 'كنعد', 'هامور', 'سردين',
+        'بروتين', 'واي', 'كولاجين', 'توفو', 'نقانق', 'مرتديلا', 'كبده'
+      ],
+      quickItems: ['صدور دجاج', 'لحم مفروم', 'سمك سلمون', 'تونة', 'روبيان']
+    },
+    {
+      id: 'cat-spices',
+      name: '🌿 البهارات المطحونة والأعشاب',
+      keywords: [
+        'كمون', 'كركم', 'فلفل اسود', 'فلفل ابيض', 'بابريكا', 'قرفه', 'دارسين', 'هيل', 'قرنفل', 'مسمار',
+        'زنجبيل', 'كزبره ناشفه', 'كزبره مطحونه', 'بهار', 'بهارات', 'كاري', 'سماق', 'زعتر', 'اوريغانو', 'اوريجانو',
+        'روزماري', 'اكليل الجبل', 'ريحان', 'نعناع مجفف', 'يانسون', 'شمر', 'حلبه', 'جوزه الطيب', 'ثوم بودره', 'بصل بودره',
+        'لومي', 'ماجي', 'مرق', 'زعفران', 'مستكه', 'شطه', 'فانيليا', 'بيكنج', 'خميره', 'ملح', 'ايطاليه'
+      ],
+      quickItems: ['فلفل أسود', 'كمون مطحون', 'كركم', 'بابريكا', 'قرفة مطحونة', 'ثوم بودرة', 'بصل بودرة', 'بهارات إيطالية', 'سماق', 'ملح بحري']
+    },
+    {
+      id: 'cat-veggies',
+      name: '🥦 الخضار',
+      keywords: [
+        'خيار', 'طماطم', 'بندوره', 'بصل', 'ثوم', 'بطاطس', 'بطاطا', 'جزر', 'خس', 'جرجير', 'سبانخ',
+        'بقدونس', 'كزبره', 'شبت', 'كوسه', 'باذنجان', 'فلفل رومي', 'فلفل بارد', 'فلفل حار', 'بروكلي', 'قرنبيط', 'زهره',
+        'ملفوف', 'كرنب', 'فاصوليا خضراء', 'باميه', 'ملوخيه', 'فطر', 'مشروم', 'شمندر', 'بنجر', 'فجل', 'لفت', 'كرفس', 'نعناع', 'خضار'
+      ],
+      quickItems: ['خيار', 'طماطم', 'خس', 'جرجير', 'جزر', 'فلفل رومي', 'بطاطا حلوة', 'بصل', 'ثوم', 'كوسة', 'بروكلي']
+    },
+    {
+      id: 'cat-fruits',
+      name: '🍎 الفواكه',
+      keywords: [
+        'تفاح', 'موز', 'برتقال', 'يوسفي', 'افندي', 'ليمون', 'فراوله', 'توت', 'بلوبيري', 'راسبيري',
+        'مانجو', 'اناناس', 'كيوي', 'افوكادو', 'رمان', 'عنب', 'بطيخ', 'حبحب', 'شمام', 'خوخ', 'مشمش',
+        'برقوق', 'كمثري', 'جوافه', 'تمر', 'رطب', 'تين', 'بابايا', 'كرز', 'فاكهه', 'فواكه'
+      ],
+      quickItems: ['تفاح', 'موز', 'فراولة', 'توت', 'أفوكادو', 'ليمون', 'برتقال', 'كيوي', 'رمان']
+    },
+    {
+      id: 'cat-sauces',
+      name: '🫙 الزيوت والصوصات',
+      keywords: [
+        'زيت', 'زيتون', 'سمسم', 'صويا', 'صوص', 'صلصه', 'معجون طماطم', 'كاتشب', 'مايونيز', 'خردل', 'ماسترد',
+        'طحينه', 'دبس رمان', 'خل', 'بلسمك', 'عسل', 'شراب القيقب', 'ميبل', 'سريراتشا', 'بيستو', 'باربكيو',
+        'ترياكي', 'زبده فول سوداني', 'زبده لوز', 'نوتيلا', 'مربي', 'رانش', 'سيزر', 'تتبيله'
+      ],
+      quickItems: ['زيت زيتون', 'طحينة', 'دبس رمان', 'خل تفاح', 'معجون طماطم', 'عسل طبيعي']
+    }
+  ];
+
+  // Specific compound phrases checked before single-word fallbacks
+  const PANTRY_PRIORITY_RULES = [
+    { pattern: /زيت|معجون طماطم|صلصه|صوص|دبس|زبده فول|زبده لوز|خل |طحين(ه|ة)/, catId: 'cat-sauces' },
+    { pattern: /ثوم بودر|بصل بودر|فلفل اسود|فلفل ابيض|كزبره ناشف|كزبره مطحون|نعناع مجفف|زنجبيل مطحون/, catId: 'cat-spices' },
+    { pattern: /حليب|لاكتوز|زبادي|لبنه|جبن/, catId: 'cat-dairy' }
+  ];
+
+  const classifyPantryItem = (rawName) => {
+    const norm = normalizeArabicMatch(rawName);
+    if (!norm) return { id: 'cat-misc', name: 'أصناف متنوعة 🧺' };
+
+    for (const rule of PANTRY_PRIORITY_RULES) {
+      if (rule.pattern.test(norm)) {
+        const found = PANTRY_AUTO_CATEGORIES.find((c) => c.id === rule.catId);
+        if (found) return found;
+      }
+    }
+
+    for (const cat of PANTRY_AUTO_CATEGORIES) {
+      for (const kw of cat.keywords) {
+        if (norm.includes(normalizeArabicMatch(kw))) {
+          return cat;
+        }
+      }
+    }
+    return { id: 'cat-misc', name: 'أصناف متنوعة 🧺' };
+  };
+
+  let pantryQuickFillMode = 'pantry'; // 'pantry' | 'grocery'
+  const openQuickFillCats = new Set();
+
+  const addItemToPantryByCategory = (itemName, catDef) => {
+    const clean = String(itemName || '').trim();
+    if (!clean) return { added: false, updated: false, catName: '' };
+    const { pantry } = ensureSourdoughPantryState();
+    let targetCat = (pantry.categories || []).find((c) => c.id === catDef.id);
+    if (!targetCat) {
+      targetCat = { id: catDef.id, name: catDef.name, items: [] };
+      pantry.categories.unshift(targetCat);
+    }
+    targetCat.items = targetCat.items || [];
+    const normKey = normalizeFoodKey(clean);
+    const existing = targetCat.items.find((it) => normalizeFoodKey(it.name) === normKey);
+    if (existing) {
+      const wasChanged = existing.status !== 'available';
+      existing.status = 'available';
+      return { added: false, updated: wasChanged, catName: targetCat.name };
+    }
+    targetCat.items.unshift({
+      id: `it-${Date.now()}-${Math.floor(Math.random() * 10000)}`,
+      name: clean,
+      status: 'available'
+    });
+    return { added: true, updated: false, catName: targetCat.name };
+  };
+
+  const renderPantryQuickFill = () => {
+    const acc = $('#pantryQuickFillAccordion');
+    if (!acc) return;
+    const { pantry } = ensureSourdoughPantryState();
+    const availSet = new Set();
+    (pantry.categories || []).forEach((c) => {
+      (c.items || []).forEach((it) => {
+        if (it.status === 'available') availSet.add(normalizeFoodKey(it.name));
+      });
+    });
+    const grocerySet = new Set(
+      ((App.state.kitchen && App.state.kitchen.groceriesMine) || []).map((g) => normalizeFoodKey(g.text))
+    );
+
+    $$('#pantryQuickFillModeGroup [data-qf-mode]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.qfMode === pantryQuickFillMode);
+    });
+
+    acc.innerHTML = PANTRY_AUTO_CATEGORIES.map((cat) => {
+      const isOpen = openQuickFillCats.has(cat.id);
+      const chips = cat.quickItems
+        .map((item) => {
+          const key = normalizeFoodKey(item);
+          const isMarked = pantryQuickFillMode === 'pantry' ? availSet.has(key) : grocerySet.has(key);
+          return `
+            <button type="button" class="pantry-qf-chip ${isMarked ? 'is-marked' : ''}" data-qf-item="${escapeHtml(item)}" data-qf-cat="${cat.id}">
+              <span>${isMarked ? '✓' : '+'}</span>
+              <span>${escapeHtml(item)}</span>
+            </button>`;
+        })
+        .join('');
+      return `
+        <details class="pantry-qf-cat" data-qf-details="${cat.id}" ${isOpen ? 'open' : ''}>
+          <summary class="pantry-qf-summary">
+            <span>${escapeHtml(cat.name)}</span>
+            <span class="badge">${cat.quickItems.length}</span>
+          </summary>
+          <div class="pantry-qf-chips">${chips}</div>
+        </details>`;
+    }).join('');
+  };
+
+  // =========================================================================
+  // Daily Calories & Macros Tracker (Synced in Kitchen & Fitness Tabs)
+  // =========================================================================
+  const QUICK_CALORIE_PRESETS = [
+    { key: 'breakfast', label: '+ فطور 350 سعرة', name: 'فطور', calories: 350, protein: 20 },
+    { key: 'lunch', label: '+ غداء 450 سعرة', name: 'غداء', calories: 450, protein: 35 },
+    { key: 'dinner', label: '+ عشاء 350 سعرة', name: 'عشاء', calories: 350, protein: 22 },
+    { key: 'snack', label: '+ سناك/حلى 150 سعرة', name: 'سناك / حلى', calories: 150, protein: 5 },
+    { key: 'protein', label: '+ سكوب بروتين 120 سعرة', name: 'سكوب بروتين', calories: 120, protein: 24 }
+  ];
+
+  const ensureDailyCaloriesState = () => {
+    if (!App.state.kitchen.dailyCalories || typeof App.state.kitchen.dailyCalories !== 'object') {
+      App.state.kitchen.dailyCalories = defaultState().kitchen.dailyCalories;
+    }
+    const dc = App.state.kitchen.dailyCalories;
+    if (!Number(dc.calorieGoal) || Number(dc.calorieGoal) <= 0) dc.calorieGoal = 1450;
+    if (!Number(dc.proteinGoal) || Number(dc.proteinGoal) <= 0) dc.proteinGoal = 95;
+    if (typeof dc.collapsed !== 'boolean') dc.collapsed = false;
+    if (!Array.isArray(dc.meals)) dc.meals = [];
+    if (!dc.historyByDay || typeof dc.historyByDay !== 'object') dc.historyByDay = {};
+
+    const today = todayISO();
+    if (dc.lastDate && dc.lastDate !== today) {
+      if (dc.meals.length) {
+        dc.historyByDay[dc.lastDate] = {
+          calories: dc.meals.reduce((s, m) => s + (Number(m.calories) || 0), 0),
+          protein: dc.meals.reduce((s, m) => s + (Number(m.protein) || 0), 0),
+          calorieGoal: Number(dc.calorieGoal) || 1450,
+          proteinGoal: Number(dc.proteinGoal) || 95,
+          mealsCount: dc.meals.length
+        };
+      }
+      dc.meals = [];
+      dc.lastDate = today;
+      saveState();
+    } else if (!dc.lastDate) {
+      dc.lastDate = today;
+    }
+    return dc;
+  };
+
+  const renderDailyCalories = () => {
+    const cards = $$('[data-calories-card]');
+    if (!cards.length) return;
+    const dc = ensureDailyCaloriesState();
+    const calorieGoal = Math.max(500, Number(dc.calorieGoal) || 1450);
+    const proteinGoal = Math.max(20, Number(dc.proteinGoal) || 95);
+    const totalCal = dc.meals.reduce((sum, m) => sum + (Number(m.calories) || 0), 0);
+    const totalProt = dc.meals.reduce((sum, m) => sum + (Number(m.protein) || 0), 0);
+
+    const calPct = Math.min(100, Math.round((totalCal / calorieGoal) * 100));
+    const protPct = Math.min(100, Math.round((totalProt / proteinGoal) * 100));
+    const remCal = calorieGoal - totalCal;
+    const remProt = proteinGoal - totalProt;
+
+    const calRemainText =
+      remCal >= 0
+        ? `المتبقي لليوم: ${remCal.toLocaleString('ar-SA')} سعرة ✨`
+        : `تجاوز لطيف بـ ${Math.abs(remCal).toLocaleString('ar-SA')} سعرة — توازن بهدوء 🤍`;
+    const protRemainText =
+      remProt > 0
+        ? `المتبقي لهدف البروتين: ${remProt} جم 💪`
+        : `أحسنتِ! حققتِ هدف البروتين اليوم (${totalProt} جم) 🎉`;
+
+    const presetsHtml = QUICK_CALORIE_PRESETS.map(
+      (p) => `
+      <button type="button" class="btn btn-sm cal-preset-btn" data-cal-preset="${p.key}" title="${escapeHtml(p.name)} (${p.calories} سعرة • ${p.protein} جم بروتين)">
+        ${escapeHtml(p.label)}
+      </button>`
+    ).join('');
+
+    const mealsHtml = dc.meals.length
+      ? dc.meals
+          .map(
+            (m) => `
+          <div class="cal-meal-row">
+            <div class="cal-meal-info">
+              <strong>${escapeHtml(m.name)}</strong>
+              <span class="text-muted" style="font-size:0.76rem;">${escapeHtml(m.time || '')}</span>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-peach">${Number(m.calories) || 0} سعرة</span>
+              ${Number(m.protein) > 0 ? `<span class="badge badge-mint">${Number(m.protein)} جم بروتين</span>` : ''}
+              <button type="button" class="btn btn-sm" style="padding:2px 7px;" data-del-cal-meal="${escapeHtml(String(m.id))}" title="حذف الوجبة">✕</button>
+            </div>
+          </div>`
+          )
+          .join('')
+      : '<p class="text-muted" style="font-size:0.82rem; margin:0;">لم تُسجّل وجبات اليوم بعد — استخدمي أزرار الإضافة السريعة أو الإدخال اليدوي 🥗</p>';
+
+    const historyKeys = Object.keys(dc.historyByDay || {})
+      .sort()
+      .reverse()
+      .slice(0, 5);
+    const historyHtml = historyKeys.length
+      ? `
+        <div class="cal-history-strip mt-10">
+          <span class="text-muted" style="font-size:0.78rem;">📅 سجل الأيام السابقة:</span>
+          <div class="flex-gap" style="flex-wrap:wrap; margin-top:4px;">
+            ${historyKeys
+              .map((d) => {
+                const h = dc.historyByDay[d] || {};
+                return `<span class="badge">${escapeHtml(d)}: ${Number(h.calories) || 0} سعرة • ${Number(h.protein) || 0} جم</span>`;
+              })
+              .join('')}
+          </div>
+        </div>`
+      : '';
+
+    const html = `
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <div class="calories-emblem">🔥</div>
+          <div>
+            <h2 class="card-title">🔥🥗 متتبع السعرات الحرارية والبروتين اليومي</h2>
+            <p class="card-sub">هدف النحت اليومي: ${calorieGoal} سعرة • ${proteinGoal} جم بروتين (يتصفر تلقائياً كل يوم جديد)</p>
+          </div>
+        </div>
+        <div class="flex-gap" style="flex-wrap:wrap;">
+          <span class="badge badge-peach">🔥 ${totalCal} / ${calorieGoal}</span>
+          <span class="badge badge-mint">💪 ${totalProt} / ${proteinGoal} جم</span>
+          <button type="button" class="btn btn-sm" data-cal-toggle-collapse aria-expanded="${!dc.collapsed}">
+            ${dc.collapsed ? '🔽 فتح المتتبع' : '🔼 طيّ'}
+          </button>
+        </div>
+      </div>
+
+      <div class="calories-card-body ${dc.collapsed ? 'hidden' : ''}">
+        <div class="cal-progress-grid mb-12">
+          <div class="glass-card-inner cal-meter-box">
+            <div class="flex-between mb-6">
+              <strong>🔥 السعرات الحرارية</strong>
+              <strong class="text-gold">${totalCal} / ${calorieGoal} سعرة</strong>
+            </div>
+            <div class="progress-track mb-6">
+              <div class="progress-fill cal-bar-fill ${remCal < 0 ? 'cal-bar-soft-over' : ''}" style="width:${calPct}%"></div>
+            </div>
+            <div class="text-muted" style="font-size:0.8rem;">${calRemainText}</div>
+          </div>
+
+          <div class="glass-card-inner cal-meter-box">
+            <div class="flex-between mb-6">
+              <strong>💪 البروتين اليومي</strong>
+              <strong style="color:var(--accent-mint);">${totalProt} / ${proteinGoal} جم</strong>
+            </div>
+            <div class="progress-track mb-6">
+              <div class="progress-fill prot-bar-fill" style="width:${protPct}%"></div>
+            </div>
+            <div class="text-muted" style="font-size:0.8rem;">${protRemainText}</div>
+          </div>
+        </div>
+
+        <div class="cal-presets-row mb-12">
+          ${presetsHtml}
+        </div>
+
+        <div class="cal-manual-form glass-card-inner mb-12">
+          <div class="cal-manual-grid">
+            <input type="text" data-cal-name placeholder="اسم الوجبة (مثلاً: سلمون مشوي مع رز)" />
+            <input type="number" data-cal-kcal min="0" max="3000" placeholder="السعرات (مثلاً 420)" />
+            <input type="number" data-cal-prot min="0" max="200" placeholder="البروتين جم (اختياري)" />
+            <button type="button" class="btn btn-sm btn-mint" data-cal-add-manual>+ تسجيل وجبة</button>
+          </div>
+        </div>
+
+        <div class="cal-meals-wrap">
+          <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+            <strong style="font-size:0.88rem;">🍽️ وجبات اليوم (${dc.meals.length})</strong>
+            <div class="flex-gap">
+              <details class="cal-goals-details">
+                <summary class="btn btn-sm">⚙️ تعديل الأهداف</summary>
+                <div class="cal-goals-popover glass-card-inner mt-8">
+                  <div class="form-row">
+                    <div>
+                      <label class="text-muted" style="font-size:0.76rem;">هدف السعرات اليومي</label>
+                      <input type="number" data-cal-goal-input min="800" max="4000" step="50" value="${calorieGoal}" />
+                    </div>
+                    <div>
+                      <label class="text-muted" style="font-size:0.76rem;">هدف البروتين (جم)</label>
+                      <input type="number" data-prot-goal-input min="30" max="250" step="5" value="${proteinGoal}" />
+                    </div>
+                    <div style="display:flex; align-items:flex-end;">
+                      <button type="button" class="btn btn-sm btn-gold" data-cal-save-goals>💾 حفظ الأهداف</button>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              ${dc.meals.length ? '<button type="button" class="btn btn-sm" data-cal-reset-today title="تصفير وجبات اليوم">↺ تصفير اليوم</button>' : ''}
+            </div>
+          </div>
+          <div class="cal-meals-list">${mealsHtml}</div>
+          ${historyHtml}
+        </div>
+      </div>
+    `;
+
+    cards.forEach((card) => {
+      card.innerHTML = html;
+    });
   };
 
   // =========================================================================
@@ -1049,6 +1584,8 @@
     if ($('#pantryOutCount')) $('#pantryOutCount').textContent = `🔴 نفد: ${outCount}`;
     if ($('#pantryDiscardPreview')) $('#pantryDiscardPreview').textContent = `🫙 فائض الساوردو: ${discardGrams} جم`;
 
+    renderPantryQuickFill();
+
     const gridEl = $('#pantryCategoriesGrid');
     if (gridEl) {
       gridEl.innerHTML = (pantry.categories || []).length
@@ -1224,6 +1761,9 @@
     openModal('cozyBreakModal');
     if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
     else burstSparkles();
+    if (App.startFloatingTimer) {
+      App.startFloatingTimer(`☕🍫 استراحة دافئة: ${drink}`, 15 * 60, null, { category: 'cooking' });
+    }
     renderAll();
     showToast('☕🍫🐼 بدأت استراحتكِ الدافئة (15 دقيقة) +8 نقاط عناية بالذات!');
 
@@ -1365,6 +1905,97 @@
       saveState();
       renderKitchen();
     });
+
+    if ($('#copyGroceriesWhatsappBtn')) {
+      $('#copyGroceriesWhatsappBtn').addEventListener('click', async () => {
+        const groceries = (App.state.kitchen && Array.isArray(App.state.kitchen.groceries))
+          ? App.state.kitchen.groceries.filter((g) => g && !g.done)
+          : [];
+        const supplies = (App.state.home && Array.isArray(App.state.home.cleaningSupplies))
+          ? App.state.home.cleaningSupplies.filter((s) => s && (s.status === 'out' || s.status === 'low'))
+          : [];
+        const pantryCats = (App.state.kitchen && App.state.kitchen.pantry && Array.isArray(App.state.kitchen.pantry.categories))
+          ? App.state.kitchen.pantry.categories
+          : [];
+        const pantryOut = [];
+        pantryCats.forEach((cat) => {
+          (cat.items || []).forEach((it) => {
+            if (it && (it.status === 'out' || it.status === 'low')) {
+              pantryOut.push(`${it.name}${it.status === 'low' ? ' (قارب)' : ''}`);
+            }
+          });
+        });
+
+        const cleaningRe = /منظف|معقم|مطهر|ملمع|صابون|إسفنج|ممسحة|أكياس قمامة|قفازات|مناديل|مذيب دهون|شامبو تنظيف|منظفات الشقة/i;
+        const catRe = /قطة|قطتي|ليتر|رمل|أكل قطط|قطط|خدّاشة|carrier|تطعيم/i;
+
+        const kitchenItems = [];
+        const cleaningItems = [];
+        const catItems = [];
+        const seen = new Set();
+        const pushUnique = (arr, label) => {
+          const clean = String(label || '').trim();
+          const key = clean.toLowerCase();
+          if (!clean || seen.has(key)) return;
+          seen.add(key);
+          arr.push(clean);
+        };
+
+        groceries.forEach((g) => {
+          const ownerTag = g.owner === 'husband' ? ' (زوجي)' : '';
+          const txt = `${g.text}${ownerTag}`;
+          if (catRe.test(g.text)) pushUnique(catItems, txt);
+          else if (cleaningRe.test(g.text)) pushUnique(cleaningItems, txt);
+          else pushUnique(kitchenItems, txt);
+        });
+
+        pantryOut.forEach((p) => pushUnique(kitchenItems, p));
+
+        supplies.forEach((s) => {
+          const tag = s.status === 'out' ? '🔴 نفد' : '🟡 قارب';
+          pushUnique(cleaningItems, `${s.name} (${tag})`);
+        });
+
+        if (!App.state.catArrived && Array.isArray(App.state.catPrepChecklist)) {
+          App.state.catPrepChecklist
+            .filter((c) => c && !c.done)
+            .forEach((c) => pushUnique(catItems, c.text));
+        }
+
+        const sections = [`🛒 *قائمة المقاضي المرتبة (${todayISO()})*`];
+        if (kitchenItems.length) {
+          sections.push(`\n🥗 *نواقص المطبخ والمقاضي (${kitchenItems.length}):*\n` + kitchenItems.map((x) => `• ${x}`).join('\n'));
+        }
+        if (cleaningItems.length) {
+          sections.push(`\n🧴 *منظفات وأدوات الشقة (${cleaningItems.length}):*\n` + cleaningItems.map((x) => `• ${x}`).join('\n'));
+        }
+        if (catItems.length) {
+          sections.push(`\n🐱 *مستلزمات القطة (${catItems.length}):*\n` + catItems.map((x) => `• ${x}`).join('\n'));
+        }
+
+        if (sections.length === 1) {
+          showToast('✨ لا توجد نواقص حالياً في المقاضي أو المنظفات أو مستلزمات القطة!');
+          return;
+        }
+
+        const msg = sections.join('\n');
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(msg);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = msg;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          showToast('📲 تم نسخ قائمة المقاضي مرتبة وجاهزة للواتساب! ✨');
+        } catch {
+          showToast('⚠️ تعذّر النسخ التلقائي — تأكدي من صلاحية الحافظة');
+        }
+      });
+    }
 
     $('#addFavDishBtn').addEventListener('click', () => {
       const text = $('#favDishInput').value.trim();
@@ -1623,6 +2254,9 @@
             dough.endAt = Date.now() + startSec * 1000;
             dough.running = true;
             syncDoughTimerLoop();
+            if (App.startFloatingTimer) {
+              App.startFloatingTimer(`🍞 عجين: ${stageInfo.short}`, startSec, null, { category: 'cooking' });
+            }
           }
           saveState();
           updateDoughTimerUI();
@@ -1730,6 +2364,120 @@
           });
         }
       });
+
+      // Pantry: Auto-Categorize Multi-Item Input
+      if ($('#aiSuggestBookRecipeBtn')) {
+        $('#aiSuggestBookRecipeBtn').addEventListener('click', (e) => {
+          if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+          if (typeof App.buildDynamicContextForAI === 'function' && typeof App.triggerGoogleAI === 'function') {
+            App.triggerGoogleAI(
+              App.buildDynamicContextForAI({ purpose: 'bookRecipe' }),
+              'اقتراح وصفة جديدة لكتبي من مخزوني'
+            );
+          }
+        });
+      }
+
+      const handleAutoCategorizePantry = (e) => {
+        const inp = $('#pantryAutoInput');
+        if (!inp) return;
+        const items = splitMultiItems(inp.value);
+        if (!items.length) {
+          showToast('✍️ اكتبي صنفاً واحداً أو أكثر (مفصولة بفاصلة) لتصنيفها تلقائياً.');
+          return;
+        }
+        let addedCount = 0;
+        let updatedCount = 0;
+        const touchedCats = new Set();
+
+        items.forEach((item) => {
+          const catDef = classifyPantryItem(item);
+          const res = addItemToPantryByCategory(item, catDef);
+          if (res.added) addedCount++;
+          else if (res.updated) updatedCount++;
+          if (res.catName) touchedCats.add(res.catName);
+        });
+
+        inp.value = '';
+        saveState();
+        if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+        renderSourdoughPantry();
+        const catSummary = Array.from(touchedCats).slice(0, 3).join('، ');
+        showToast(
+          addedCount > 0
+            ? `✨ تم تصنيف وإضافة ${addedCount} صنف تلقائياً (${catSummary})!`
+            : updatedCount > 0
+              ? `🟢 تم تحديث حالة ${updatedCount} صنف إلى متوفر في المخزون!`
+              : '🟢 جميع هذه الأصناف موجودة ومتوفرة بالفعل في مخزونكِ!'
+        );
+      };
+      if ($('#pantryAutoAddBtn')) $('#pantryAutoAddBtn').addEventListener('click', handleAutoCategorizePantry);
+      if ($('#pantryAutoInput')) {
+        $('#pantryAutoInput').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            handleAutoCategorizePantry();
+          }
+        });
+      }
+
+      // Pantry: Collapsible 1-Tap Quick-Fill Panel Toggle & Mode Switcher
+      if ($('#togglePantryQuickFillBtn') && $('#pantryQuickFillPanel')) {
+        $('#togglePantryQuickFillBtn').addEventListener('click', () => {
+          const panel = $('#pantryQuickFillPanel');
+          const btn = $('#togglePantryQuickFillBtn');
+          const isHidden = panel.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!isHidden));
+          btn.textContent = isHidden
+            ? '⚡ تعبئة سريعة للأصناف الشائعة 🔽'
+            : '⚡ تعبئة سريعة للأصناف الشائعة 🔼';
+          if (!isHidden) renderPantryQuickFill();
+        });
+      }
+      if ($('#pantryQuickFillModeGroup')) {
+        $('#pantryQuickFillModeGroup').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-qf-mode]');
+          if (!btn) return;
+          pantryQuickFillMode = btn.dataset.qfMode === 'grocery' ? 'grocery' : 'pantry';
+          renderPantryQuickFill();
+        });
+      }
+      if ($('#pantryQuickFillAccordion')) {
+        $('#pantryQuickFillAccordion').addEventListener('toggle', (e) => {
+          const det = e.target;
+          if (det && det.dataset && det.dataset.qfDetails) {
+            if (det.open) openQuickFillCats.add(det.dataset.qfDetails);
+            else openQuickFillCats.delete(det.dataset.qfDetails);
+          }
+        }, true);
+
+        $('#pantryQuickFillAccordion').addEventListener('click', (e) => {
+          const chip = e.target.closest('[data-qf-item]');
+          if (!chip) return;
+          const itemName = chip.dataset.qfItem;
+          const catId = chip.dataset.qfCat;
+          if (pantryQuickFillMode === 'grocery') {
+            const added = addGroceryUnique(itemName, true);
+            saveState();
+            renderKitchen();
+            if (e.clientX) burstSparkles(e.clientX, e.clientY);
+            showToast(added ? `🛒 تمت إضافة "${itemName}" إلى قائمة مقاضيكِ!` : `🛒 "${itemName}" موجود بالفعل في قائمة مقاضيكِ.`);
+          } else {
+            const catDef = PANTRY_AUTO_CATEGORIES.find((c) => c.id === catId) || classifyPantryItem(itemName);
+            const res = addItemToPantryByCategory(itemName, catDef);
+            saveState();
+            renderSourdoughPantry();
+            if (e.clientX) burstSparkles(e.clientX, e.clientY);
+            showToast(
+              res.added
+                ? `🟢 تمت إضافة "${itemName}" إلى ${res.catName}!`
+                : res.updated
+                  ? `🟢 تم تحديث "${itemName}" إلى متوفر!`
+                  : `🟢 "${itemName}" متوفر بالفعل في ${res.catName}.`
+            );
+          }
+        });
+      }
 
       // Pantry: Add New Category
       const addPantryCategory = (e) => {
@@ -1950,6 +2698,9 @@
       $('#startPourTimerBtn').addEventListener('click', () => {
         if (pourTimerInterval) return;
         updatePourStageUI();
+        if (App.startFloatingTimer) {
+          App.startFloatingTimer('☕ تقطير القهوة (V60)', Math.max(1, 150 - pourSecondsElapsed), null, { category: 'cooking' });
+        }
         showToast('☕ بدأ مؤقت الصبّات — ابدئي بالترطيب (Bloom) بهدوء!');
         pourTimerInterval = setInterval(() => {
           pourSecondsElapsed++;
@@ -2619,10 +3370,159 @@
         }
       }
     });
+
+    // =========================================================================
+    // Daily Calories & Macros Delegated Events (Synced across Kitchen & Fitness)
+    // =========================================================================
+    const logCalorieMeal = (name, calories, protein, evt) => {
+      const dc = ensureDailyCaloriesState();
+      const timeStr = new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+      dc.meals.unshift({
+        id: `meal-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        name: String(name || 'وجبة').trim(),
+        calories: Math.max(0, Math.round(Number(calories) || 0)),
+        protein: Math.max(0, Math.round(Number(protein) || 0)),
+        time: timeStr
+      });
+      saveState();
+      if (evt && evt.clientX) burstSparkles(evt.clientX, evt.clientY);
+      renderDailyCalories();
+    };
+
+    document.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-calories-card]');
+      if (!card) return;
+
+      if (e.target.closest('[data-cal-toggle-collapse]')) {
+        const dc = ensureDailyCaloriesState();
+        dc.collapsed = !dc.collapsed;
+        saveState();
+        renderDailyCalories();
+        return;
+      }
+
+      const presetBtn = e.target.closest('[data-cal-preset]');
+      if (presetBtn) {
+        const preset = QUICK_CALORIE_PRESETS.find((p) => p.key === presetBtn.dataset.calPreset);
+        if (preset) {
+          logCalorieMeal(preset.name, preset.calories, preset.protein, e);
+          showToast(`🔥 تم تسجيل ${preset.name} (+${preset.calories} سعرة • +${preset.protein} جم بروتين)`);
+        }
+        return;
+      }
+
+      if (e.target.closest('[data-cal-add-manual]')) {
+        const nameInp = card.querySelector('[data-cal-name]');
+        const kcalInp = card.querySelector('[data-cal-kcal]');
+        const protInp = card.querySelector('[data-cal-prot]');
+        const name = nameInp ? nameInp.value.trim() : '';
+        const kcal = kcalInp ? Number(kcalInp.value) : 0;
+        const prot = protInp ? Number(protInp.value) : 0;
+        if (!name && (!kcal || kcal <= 0)) {
+          showToast('🍽️ أدخلي اسم الوجبة أو عدد السعرات الحرارية.');
+          return;
+        }
+        logCalorieMeal(name || 'وجبة مخصصة', kcal, prot, e);
+        showToast(`🥗 تم تسجيل "${name || 'وجبة مخصصة'}" (${Math.round(kcal || 0)} سعرة)`);
+        return;
+      }
+
+      const delBtn = e.target.closest('[data-del-cal-meal]');
+      if (delBtn) {
+        const dc = ensureDailyCaloriesState();
+        const idx = dc.meals.findIndex((m) => String(m.id) === delBtn.dataset.delCalMeal);
+        if (idx >= 0) {
+          const [removed] = dc.meals.splice(idx, 1);
+          saveState();
+          renderDailyCalories();
+          showToast(`🗑️ تم حذف "${removed.name}"`, {
+            onUndo: () => {
+              dc.meals.splice(idx, 0, removed);
+              saveState();
+              renderDailyCalories();
+            }
+          });
+        }
+        return;
+      }
+
+      if (e.target.closest('[data-cal-save-goals]')) {
+        const calInput = card.querySelector('[data-cal-goal-input]');
+        const protInput = card.querySelector('[data-prot-goal-input]');
+        const nextCal = Math.max(800, Math.min(4000, Math.round(Number(calInput && calInput.value) || 1450)));
+        const nextProt = Math.max(30, Math.min(250, Math.round(Number(protInput && protInput.value) || 95)));
+        const dc = ensureDailyCaloriesState();
+        dc.calorieGoal = nextCal;
+        dc.proteinGoal = nextProt;
+        saveState();
+        renderDailyCalories();
+        showToast(`🎯 تم تحديث أهدافكِ: ${nextCal} سعرة و ${nextProt} جم بروتين يومياً!`);
+        return;
+      }
+
+      if (e.target.closest('[data-cal-reset-today]')) {
+        const dc = ensureDailyCaloriesState();
+        const backup = dc.meals.slice();
+        dc.meals = [];
+        saveState();
+        renderDailyCalories();
+        showToast('↺ تم تصفير وجبات اليوم', {
+          onUndo: () => {
+            dc.meals = backup;
+            saveState();
+            renderDailyCalories();
+          }
+        });
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      const card = e.target && e.target.closest && e.target.closest('[data-calories-card]');
+      if (!card) return;
+      if (e.target.matches('[data-cal-name], [data-cal-kcal], [data-cal-prot]')) {
+        e.preventDefault();
+        const addBtn = card.querySelector('[data-cal-add-manual]');
+        if (addBtn) addBtn.click();
+      }
+    });
+
+    // Food Wisdom Card Events
+    if ($('#foodWisdomCard')) {
+      $('#foodWisdomCard').addEventListener('click', (e) => {
+        if (e.target.closest('[data-fw-toggle-collapse]')) {
+          foodWisdomCollapsed = !foodWisdomCollapsed;
+          renderFoodWisdom();
+          return;
+        }
+        const fBtn = e.target.closest('[data-fw-filter]');
+        if (fBtn) {
+          foodWisdomFilter = fBtn.dataset.fwFilter || 'all';
+          renderFoodWisdom();
+        }
+      });
+
+      $('#foodWisdomCard').addEventListener('input', (e) => {
+        if (e.target && e.target.id === 'foodWisdomSearchInput') {
+          foodWisdomQuery = e.target.value || '';
+          const pos = e.target.selectionStart;
+          renderFoodWisdom();
+          const reFocused = $('#foodWisdomSearchInput');
+          if (reFocused) {
+            reFocused.focus();
+            try {
+              reFocused.setSelectionRange(pos, pos);
+            } catch {}
+          }
+        }
+      });
+    }
   };
 
   App.renderKitchen = renderKitchen;
   App.renderSourdoughPantry = renderSourdoughPantry;
+  App.renderDailyCalories = renderDailyCalories;
+  App.renderFoodWisdom = renderFoodWisdom;
   App.renderCoffee = renderCoffee;
 
   App.registerRenderer(renderKitchen);

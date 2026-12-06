@@ -10,7 +10,15 @@ window.AuraSync = (() => {
   const STORAGE_KEY = 'auraflow_state_v2';
   const META_KEY = 'auraflow_sync_meta_v2';
   const CLOUD_CFG_KEY = 'auraflow_cloud_config_v1';
-  const SCHEMA_VERSION = 6;
+  const SCHEMA_VERSION = 7;
+  const DEFAULT_SUPABASE_URL = 'https://znpkpounwlsitjhrwfgm.supabase.co';
+  const DEFAULT_SUPABASE_KEY = 'sb_publishable_vmJdcvWGrl8hGdD-tkdRQA_vZHqIYCN';
+  const SUPABASE_BACKUP_TABLE = 'auraflow_backup';
+  const SUPABASE_BACKUP_ROW_ID = 'main';
+  const CLOUD_DEBOUNCE_MS = 3000;
+
+  let supabaseDebounceTimer = null;
+  let pendingCloudState = null;
 
   const getOrCreateDeviceId = () => {
     try {
@@ -180,8 +188,34 @@ window.AuraSync = (() => {
       const parsedPantry = (parsed.kitchen && parsed.kitchen.pantry) || {};
       merged.kitchen.pantry = { ...base.kitchen.pantry, ...parsedPantry };
       if (!Array.isArray(merged.kitchen.pantry.categories) || !merged.kitchen.pantry.categories.length) {
-        merged.kitchen.pantry.categories = base.kitchen.pantry.categories;
+        merged.kitchen.pantry.categories = base.kitchen.pantry.categories.map((c) => ({
+          ...c,
+          items: Array.isArray(c.items) ? c.items.slice() : []
+        }));
+      } else {
+        merged.kitchen.pantry.categories = merged.kitchen.pantry.categories
+          .filter((c) => c && typeof c === 'object' && c.id && c.name)
+          .map((c) => ({
+            ...c,
+            items: Array.isArray(c.items) ? c.items : []
+          }));
       }
+    }
+
+    if (base.kitchen && base.kitchen.dailyCalories) {
+      const parsedCal = (parsed.kitchen && parsed.kitchen.dailyCalories) || {};
+      merged.kitchen.dailyCalories = {
+        ...base.kitchen.dailyCalories,
+        ...parsedCal,
+        calorieGoal: Number(parsedCal.calorieGoal) > 0 ? Number(parsedCal.calorieGoal) : base.kitchen.dailyCalories.calorieGoal,
+        proteinGoal: Number(parsedCal.proteinGoal) > 0 ? Number(parsedCal.proteinGoal) : base.kitchen.dailyCalories.proteinGoal,
+        lastDate: typeof parsedCal.lastDate === 'string' ? parsedCal.lastDate : (base.kitchen.dailyCalories.lastDate || ''),
+        collapsed: typeof parsedCal.collapsed === 'boolean' ? parsedCal.collapsed : Boolean(base.kitchen.dailyCalories.collapsed),
+        meals: Array.isArray(parsedCal.meals) ? parsedCal.meals : [],
+        historyByDay: (parsedCal.historyByDay && typeof parsedCal.historyByDay === 'object' && !Array.isArray(parsedCal.historyByDay))
+          ? parsedCal.historyByDay
+          : {}
+      };
     }
 
     // Ensure wardrobe arrays (including weekendBag) stay intact
@@ -275,6 +309,16 @@ window.AuraSync = (() => {
       merged.spiritual.prayersDoneByDay = {};
     }
 
+    // Ensure Health Periodic Labs & Periodic Care List stay intact
+    if (merged.health && base.health) {
+      if (!Array.isArray(merged.health.periodicLabs) || !merged.health.periodicLabs.length) {
+        merged.health.periodicLabs = (base.health.periodicLabs || []).map((x) => ({ ...x }));
+      }
+      if (!Array.isArray(merged.health.periodicCareList) || !merged.health.periodicCareList.length) {
+        merged.health.periodicCareList = (base.health.periodicCareList || []).map((x) => ({ ...x }));
+      }
+    }
+
     // Ensure Fitness 7-Day Health History, Planfit Workouts, Back Reach & Detailed InBody stay intact
     if (merged.fitness) {
       if (!Array.isArray(merged.fitness.healthHistory)) {
@@ -326,10 +370,20 @@ window.AuraSync = (() => {
       }
     }
 
-    // Ensure Happy Fitness Specialist Stock (`health.specialistStock`) stays intact
+    // Ensure Happy Fitness Specialist Stock (`health.specialistStock`) & Folic Acid Supplement stay intact
     if (merged.health && base.health) {
       if (!Array.isArray(merged.health.specialistStock) || !merged.health.specialistStock.length) {
         merged.health.specialistStock = (base.health.specialistStock || []).map((x) => ({ ...x }));
+      }
+      if (!Array.isArray(merged.health.supplements)) {
+        merged.health.supplements = (base.health.supplements || []).map((s) => ({ ...s }));
+      } else if (!parsed.v39DataMigrated) {
+        const hasFolic = merged.health.supplements.some(
+          (s) => s && (s.id === 'supp-folic-acid' || String(s.name || '').includes('الفوليك'))
+        );
+        if (!hasFolic && Array.isArray(base.health.supplements) && base.health.supplements.length) {
+          merged.health.supplements.unshift({ ...base.health.supplements[0] });
+        }
       }
     }
 
@@ -477,6 +531,43 @@ window.AuraSync = (() => {
           status: x && (x.status === 'low' || x.status === 'out') ? x.status : 'available'
         })).filter((x) => x.name);
       }
+
+      // Ensure Moving Graduation & Archived Snapshot stay intact
+      if (typeof merged.home.movingGraduated !== 'boolean') {
+        merged.home.movingGraduated = false;
+      }
+      if (typeof merged.home.movingGraduatedDate !== 'string') {
+        merged.home.movingGraduatedDate = '';
+      }
+      if (merged.home.movingArchivedSnapshot !== null && typeof merged.home.movingArchivedSnapshot !== 'object') {
+        merged.home.movingArchivedSnapshot = null;
+      }
+
+      // Ensure Emergency Go-Bag (`home.goBag`) stays intact & seeded
+      if (!Array.isArray(merged.home.goBag) || (!merged.home.goBag.length && !parsed.v39DataMigrated)) {
+        merged.home.goBag = (base.home.goBag || []).map((x) => ({ ...x }));
+      } else {
+        merged.home.goBag = merged.home.goBag
+          .map((x, idx) => ({
+            id: (x && x.id) || `gb-${idx + 1}`,
+            text: String((x && x.text) || '').trim(),
+            done: Boolean(x && x.done)
+          }))
+          .filter((x) => x.text);
+      }
+    }
+
+    // Preserve `lastCleaned` date on every room task in `roomsSchedule`
+    if (Array.isArray(merged.roomsSchedule)) {
+      merged.roomsSchedule = merged.roomsSchedule.map((dayObj) => ({
+        ...dayObj,
+        tasks: Array.isArray(dayObj && dayObj.tasks)
+          ? dayObj.tasks.map((t) => ({
+              ...t,
+              lastCleaned: typeof (t && t.lastCleaned) === 'string' ? t.lastCleaned : ''
+            }))
+          : []
+      }));
     }
 
     // Ensure Flexible Daily Routine, Supplements & Medical Reminders (`dailyRoutine`) stay intact
@@ -641,8 +732,27 @@ window.AuraSync = (() => {
       merged.collapsedCards = { ...(base.collapsedCards || {}) };
     }
 
+    // Ensure Optional 4-Digit Privacy PIN (`privacyPin`) stays intact
+    if (typeof merged.privacyPin !== 'string' || (merged.privacyPin !== '' && !/^\d{4}$/.test(merged.privacyPin))) {
+      merged.privacyPin = '';
+    }
+
+    // Ensure Auto Daily Reset fields (`lastActiveDate` & `dailyArchive`) stay intact
+    if (typeof merged.lastActiveDate !== 'string') {
+      merged.lastActiveDate = '';
+    }
+    if (!Array.isArray(merged.dailyArchive)) {
+      merged.dailyArchive = [];
+    }
+
+    // Ensure Late Wakeup Mode date (`lateWakeupDate`) stays intact
+    if (typeof merged.lateWakeupDate !== 'string') {
+      merged.lateWakeupDate = '';
+    }
+
     merged.v34DataSeeded = true;
     merged.v36DataMigrated = true;
+    merged.v39DataMigrated = true;
     return merged;
   };
 
@@ -657,7 +767,154 @@ window.AuraSync = (() => {
     }
   };
 
-  const saveLocal = (state) => {
+  const getSupabaseBackupEndpoint = (state) => {
+    const cfg = (state && state.supabaseConfig) || {};
+    const rawUrl = String(cfg.url || DEFAULT_SUPABASE_URL).trim().replace(/\/+$/, '');
+    const baseOrigin = rawUrl.includes('/rest/v1/') ? rawUrl.split('/rest/v1/')[0] : rawUrl;
+    const key = String(cfg.anonKey || DEFAULT_SUPABASE_KEY).trim();
+    if (!baseOrigin || !key) return null;
+    return {
+      endpoint: `${baseOrigin}/rest/v1/${SUPABASE_BACKUP_TABLE}`,
+      key
+    };
+  };
+
+  const pushToSupabaseBackup = async (state) => {
+    const ep = getSupabaseBackupEndpoint(state);
+    if (!ep) return { ok: false, error: 'Supabase غير مُعدّ' };
+    const nowIso = new Date().toISOString();
+    const payload = {
+      ...state,
+      _sync: {
+        schemaVersion: SCHEMA_VERSION,
+        updatedAt: nowIso,
+        deviceId
+      }
+    };
+    try {
+      const res = await fetch(`${ep.endpoint}?on_conflict=id`, {
+        method: 'POST',
+        headers: {
+          apikey: ep.key,
+          Authorization: `Bearer ${ep.key}`,
+          'Content-Type': 'application/json',
+          Prefer: 'resolution=merge-duplicates,return=minimal'
+        },
+        body: JSON.stringify({
+          id: SUPABASE_BACKUP_ROW_ID,
+          state_json: payload,
+          updated_at: nowIso,
+          device_id: deviceId
+        })
+      });
+      if (!res.ok) {
+        const errText = await res.text().catch(() => '');
+        throw new Error(`HTTP ${res.status}${errText ? `: ${errText.slice(0, 120)}` : ''}`);
+      }
+      const meta = getMeta();
+      localStorage.setItem(
+        META_KEY,
+        JSON.stringify({ ...meta, deviceId, lastCloudSync: nowIso, lastCloudError: '' })
+      );
+      notifyStatus(getStatus());
+      return { ok: true, updatedAt: nowIso };
+    } catch (err) {
+      const msg = (err && err.message) || 'تعذّر الحفظ السحابي';
+      const meta = getMeta();
+      try {
+        localStorage.setItem(META_KEY, JSON.stringify({ ...meta, lastCloudError: msg }));
+      } catch {}
+      notifyStatus(getStatus());
+      return { ok: false, error: msg };
+    }
+  };
+
+  const scheduleSupabasePush = (state) => {
+    pendingCloudState = state;
+    if (supabaseDebounceTimer) clearTimeout(supabaseDebounceTimer);
+    supabaseDebounceTimer = setTimeout(() => {
+      supabaseDebounceTimer = null;
+      const toPush = pendingCloudState;
+      pendingCloudState = null;
+      if (toPush) {
+        pushToSupabaseBackup(toPush).catch(() => {});
+      }
+    }, CLOUD_DEBOUNCE_MS);
+  };
+
+  const pullFromSupabaseBackup = async (defaultStateFactory, localState, options = {}) => {
+    const ep = getSupabaseBackupEndpoint(localState);
+    if (!ep) return { ok: false, direction: 'none', error: 'Supabase غير مُعدّ' };
+    try {
+      const url = `${ep.endpoint}?id=eq.${encodeURIComponent(SUPABASE_BACKUP_ROW_ID)}&select=id,state_json,updated_at,device_id&limit=1`;
+      const res = await fetch(url, {
+        method: 'GET',
+        cache: 'no-store',
+        headers: {
+          apikey: ep.key,
+          Authorization: `Bearer ${ep.key}`,
+          Accept: 'application/json'
+        }
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const rows = await res.json();
+      if (!Array.isArray(rows) || !rows.length || !rows[0] || !rows[0].state_json) {
+        return { ok: true, direction: 'empty', state: localState };
+      }
+      const row = rows[0];
+      const remoteState = typeof row.state_json === 'string' ? JSON.parse(row.state_json) : row.state_json;
+      const remoteUpdatedAt = row.updated_at || (remoteState && remoteState._sync && remoteState._sync.updatedAt) || '';
+      const meta = getMeta();
+      const localUpdatedAt =
+        (localState && localState._sync && localState._sync.updatedAt) || meta.lastLocalSave || '';
+
+      const remoteTs = remoteUpdatedAt ? new Date(remoteUpdatedAt).getTime() : 0;
+      const localTs = localUpdatedAt ? new Date(localUpdatedAt).getTime() : 0;
+
+      if (options.forcePull || (remoteTs > 0 && remoteTs > localTs + 1000)) {
+        const merged = mergeWithBase(remoteState, defaultStateFactory);
+        saveLocal(merged, { skipCloudPush: true });
+        const m = getMeta();
+        localStorage.setItem(
+          META_KEY,
+          JSON.stringify({
+            ...m,
+            deviceId,
+            lastLocalSave: remoteUpdatedAt || new Date().toISOString(),
+            lastCloudSync: new Date().toISOString(),
+            lastCloudError: ''
+          })
+        );
+        notifyStatus(getStatus());
+        return { ok: true, direction: 'pulled', state: merged, updatedAt: remoteUpdatedAt };
+      }
+
+      return { ok: true, direction: 'up-to-date', state: localState, updatedAt: remoteUpdatedAt };
+    } catch (err) {
+      const msg = (err && err.message) || 'تعذّر الجلب السحابي';
+      const meta = getMeta();
+      try {
+        localStorage.setItem(META_KEY, JSON.stringify({ ...meta, lastCloudError: msg }));
+      } catch {}
+      notifyStatus(getStatus());
+      return { ok: false, direction: 'error', error: msg };
+    }
+  };
+
+  const syncAllWithSupabase = async (localState, defaultStateFactory) => {
+    const pullRes = await pullFromSupabaseBackup(defaultStateFactory, localState, { forcePull: false });
+    if (!pullRes.ok) return pullRes;
+    if (pullRes.direction === 'pulled') {
+      return pullRes;
+    }
+    const pushRes = await pushToSupabaseBackup(localState);
+    if (!pushRes.ok) return { ok: false, direction: 'error', error: pushRes.error };
+    return { ok: true, direction: 'pushed', state: localState, updatedAt: pushRes.updatedAt };
+  };
+
+  const saveLocal = (state, options = {}) => {
     const nowIso = new Date().toISOString();
     const payload = {
       ...state,
@@ -674,7 +931,10 @@ window.AuraSync = (() => {
         META_KEY,
         JSON.stringify({ ...meta, deviceId, lastLocalSave: nowIso, schemaVersion: SCHEMA_VERSION })
       );
-      if (cloudAdapter && typeof cloudAdapter.push === 'function') {
+      if (!options.skipCloudPush) {
+        scheduleSupabasePush(payload);
+      }
+      if (cloudAdapter && typeof cloudAdapter.push === 'function' && !options.skipCloudPush) {
         cloudAdapter.push(payload).then(() => {
           const m = getMeta();
           localStorage.setItem(META_KEY, JSON.stringify({ ...m, lastCloudSync: nowIso }));
@@ -727,11 +987,12 @@ window.AuraSync = (() => {
     const meta = getMeta();
     const cfg = getCloudConfig();
     return {
-      mode: cloudAdapter ? 'connected' : cfg && cfg.projectId ? 'configured' : 'local-ready',
+      mode: cloudAdapter || meta.lastCloudSync ? 'connected' : cfg && cfg.projectId ? 'configured' : 'local-ready',
       deviceId,
       schemaVersion: SCHEMA_VERSION,
       lastLocalSave: meta.lastLocalSave || null,
       lastCloudSync: meta.lastCloudSync || null,
+      lastCloudError: meta.lastCloudError || '',
       projectId: cfg ? cfg.projectId : ''
     };
   };
@@ -750,6 +1011,9 @@ window.AuraSync = (() => {
     getCloudConfig,
     saveCloudConfig,
     registerCloudAdapter,
+    pushToSupabaseBackup,
+    pullFromSupabaseBackup,
+    syncAllWithSupabase,
     getStatus,
     onStatusChange
   };

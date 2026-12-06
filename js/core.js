@@ -27,7 +27,11 @@ window.AuraApp = (() => {
     energy: 'medium', // 'low' | 'medium' | 'high'
     restDay: false,
     familyVisitMode: false,
+    lateWakeupDate: '', // todayISO() when active for today
     focusMode: false,
+    privacyPin: '', // Optional 4-digit PIN for shared iPad privacy
+    lastActiveDate: todayISO(),
+    dailyArchive: [],
     streak: 0,
     weeklyPoints: 0, // out of 100 (70% unlocks weekend voucher)
     lastBackupDate: '',
@@ -131,15 +135,18 @@ window.AuraApp = (() => {
       { id: 'quicktidy', text: 'ترتيب سريع للصالة والمطبخ لمدة 5 دقائق', done: false }
     ],
     roomsSchedule: [
-      { day: 'الأحد', dayIndex: 0, tasks: [{ id: 'r1', text: 'غرفة النوم', done: false }, { id: 'r2', text: 'ترتيب الملابس', done: false }] },
-      { day: 'الإثنين', dayIndex: 1, tasks: [{ id: 'r3', text: 'غرفة القطة والمكياج', done: false }, { id: 'r4', text: 'زاوية الغسيل الخارجية', done: false }] },
-      { day: 'الثلاثاء', dayIndex: 2, tasks: [{ id: 'r5', text: 'تنظيف المطبخ', done: false }] },
-      { day: 'الأربعاء', dayIndex: 3, tasks: [{ id: 'r6', text: 'صالة الجلوس', done: false }, { id: 'r7', text: 'مجلس الضيوف', done: false }] }
+      { day: 'الأحد', dayIndex: 0, tasks: [{ id: 'r1', text: 'غرفة النوم', done: false, lastCleaned: '' }, { id: 'r2', text: 'ترتيب الملابس', done: false, lastCleaned: '' }] },
+      { day: 'الإثنين', dayIndex: 1, tasks: [{ id: 'r3', text: 'غرفة القطة والمكياج', done: false, lastCleaned: '' }, { id: 'r4', text: 'زاوية الغسيل الخارجية', done: false, lastCleaned: '' }] },
+      { day: 'الثلاثاء', dayIndex: 2, tasks: [{ id: 'r5', text: 'تنظيف المطبخ', done: false, lastCleaned: '' }] },
+      { day: 'الأربعاء', dayIndex: 3, tasks: [{ id: 'r6', text: 'صالة الجلوس', done: false, lastCleaned: '' }, { id: 'r7', text: 'مجلس الضيوف', done: false, lastCleaned: '' }] }
     ],
 
     // Dual-Apartment Cleaning & Moving Organization System
     home: {
       cleaningMode: 'moving', // 'moving' | 'regular'
+      movingGraduated: false,
+      movingGraduatedDate: '',
+      movingArchivedSnapshot: null,
       movingPhases: [
         {
           id: 'phase-1',
@@ -212,6 +219,12 @@ window.AuraApp = (() => {
         { id: 'csup-9', name: 'أكياس قمامة', status: 'available' },
         { id: 'csup-10', name: 'قفازات تنظيف 🧤', status: 'available' },
         { id: 'csup-11', name: 'رول مناديل مطبخ', status: 'available' }
+      ],
+      goBag: [
+        { id: 'gb-1', text: 'مضاد الهيستامين 💊', done: false },
+        { id: 'gb-2', text: 'شاحن الآيباد والسلك 🔌', done: false },
+        { id: 'gb-3', text: 'مرطب اليدين والشفاه 🧴', done: false },
+        { id: 'gb-4', text: 'مغلفات منتجات الرشاقة السعيدة 🌿', done: false }
       ]
     },
 
@@ -423,11 +436,24 @@ window.AuraApp = (() => {
       },
       pantry: {
         categories: [
-          { id: 'cat-spices', name: 'البهارات والأعشاب 🌿', items: [] },
-          { id: 'cat-sauces', name: 'الصوصات والزيوت 🫙', items: [] },
+          { id: 'cat-grains', name: '🌾 الحبوب والأرز والمعكرونة', items: [] },
+          { id: 'cat-dairy', name: '🥛 الألبان والبدائل', items: [] },
+          { id: 'cat-proteins', name: '🍗 البروتينات', items: [] },
+          { id: 'cat-spices', name: '🌿 البهارات المطحونة والأعشاب', items: [] },
+          { id: 'cat-veggies', name: '🥦 الخضار', items: [] },
+          { id: 'cat-fruits', name: '🍎 الفواكه', items: [] },
+          { id: 'cat-sauces', name: '🫙 الزيوت والصوصات', items: [] },
           { id: 'cat-baking', name: 'الدقيق، الشوفان، ومنتجات الخبز والساوردو 🌾', items: [] },
           { id: 'cat-protein', name: 'منتجات البروتين، المحليات، ونكهات الحلى 🍫', items: [] }
         ]
+      },
+      dailyCalories: {
+        calorieGoal: 1450,
+        proteinGoal: 95,
+        lastDate: '',
+        collapsed: false,
+        meals: [],
+        historyByDay: {}
       }
     },
 
@@ -445,8 +471,96 @@ window.AuraApp = (() => {
       lastPeriodDate: '',
       cycleLength: 28,
       moodsByDay: {},
-      supplements: [],
+      supplements: [
+        {
+          id: 'supp-folic-acid',
+          name: 'حمض الفوليك (الاستعداد للحمل) 💊',
+          timing: 'يومياً بعد الغداء مع فيتامين د',
+          done: false
+        }
+      ],
       renewals: [],
+      periodicLabs: [
+        {
+          id: 'lab-ferritin',
+          name: 'تحليل مخزون الحديد Ferritin وصورة الدم CBC',
+          freqLabel: 'كل 3 أشهر',
+          freqMonths: 3,
+          nextDate: '',
+          done: false
+        },
+        {
+          id: 'lab-vitd',
+          name: 'تحليل فيتامين D',
+          freqLabel: 'كل 3 أشهر',
+          freqMonths: 3,
+          nextDate: '',
+          done: false
+        },
+        {
+          id: 'lab-prepreg',
+          name: 'فحوصات ما قبل الحمل',
+          freqLabel: 'حسب توصية الطبيبة',
+          freqMonths: 0,
+          nextDate: '',
+          done: false
+        },
+        {
+          id: 'lab-hsg',
+          name: 'أشعة الصبغة للرحم والمضاد الحيوي',
+          freqLabel: 'تذكير طبي خاص',
+          freqMonths: 0,
+          nextDate: '',
+          done: false
+        }
+      ],
+      periodicCareList: [
+        {
+          id: 'care-nails',
+          name: '💅 عناية الأظافر',
+          freqKey: 'biweekly',
+          freqLabel: 'كل أسبوعين',
+          monthlyFactor: 2,
+          price: 120,
+          nextDate: ''
+        },
+        {
+          id: 'care-pedicure',
+          name: '🦶 عناية الأقدام / بديكير',
+          freqKey: 'monthly',
+          freqLabel: 'مرة بالشهر',
+          monthlyFactor: 1,
+          price: 150,
+          nextDate: ''
+        },
+        {
+          id: 'care-scalp',
+          name: '💆‍♀️ تنظيف وعلاج فروة الرأس',
+          freqKey: 'monthly',
+          freqLabel: 'مرة بالشهر',
+          monthlyFactor: 1,
+          price: 180,
+          nextDate: ''
+        },
+        {
+          id: 'care-massage',
+          name: '🧖‍♀️ مساج استرخاء',
+          freqKey: 'bimonthly',
+          freqLabel: 'كل شهرين - حسب الحاجة',
+          monthlyFactor: 0.5,
+          price: 220,
+          nextDate: ''
+        },
+        {
+          id: 'care-dental',
+          name: '🦷 تنظيف الأسنان الدوري',
+          freqKey: 'semiannual',
+          freqLabel: 'كل 6 أشهر',
+          monthlyFactor: 0.17,
+          price: 300,
+          nextDate: ''
+        }
+      ],
       specialistStock: [
         {
           id: 'ss-collagen',
@@ -982,9 +1096,11 @@ window.AuraApp = (() => {
     const isHusband = App.state.weekMode === 'husband';
     const isFocus = Boolean(App.state.focusMode);
     const isFamilyVisit = Boolean(App.state.familyVisitMode);
+    const isLateWakeup = App.state.lateWakeupDate === todayISO();
     document.body.classList.toggle('husband-mode', isHusband);
     document.body.classList.toggle('rest-day-mode', App.state.restDay);
     document.body.classList.toggle('family-visit-mode', isFamilyVisit);
+    document.body.classList.toggle('late-wakeup-mode', isLateWakeup);
     document.body.classList.toggle('focus-mode', isFocus);
 
     if ($('#modeAchievementBtn')) $('#modeAchievementBtn').classList.toggle('active', !isHusband);
@@ -996,6 +1112,9 @@ window.AuraApp = (() => {
 
     if ($('#familyVisitBtn')) $('#familyVisitBtn').classList.toggle('active-state', isFamilyVisit);
     if ($('#familyVisitBanner')) $('#familyVisitBanner').classList.toggle('visible', isFamilyVisit);
+
+    if ($('#lateWakeupBtn')) $('#lateWakeupBtn').classList.toggle('active-state', isLateWakeup);
+    if ($('#lateWakeupBanner')) $('#lateWakeupBanner').classList.toggle('visible', isLateWakeup);
 
     if ($('#focusModeBtn')) $('#focusModeBtn').classList.toggle('active-state', isFocus);
     if ($('#focusModeBanner')) $('#focusModeBanner').classList.toggle('visible', isFocus);
@@ -1354,7 +1473,16 @@ window.AuraApp = (() => {
     paused: false,
     label: '',
     seconds: 0,
+    totalSeconds: 0,
+    category: 'focus',
     onComplete: null
+  };
+
+  const TIMER_CATEGORY_META = {
+    workout: { badge: '🧘‍♀️ وضع التمرين — ملء الشاشة', hint: 'تنفّسي بانتظام وركّزي على حركتكِ بلطف ✨' },
+    cooking: { badge: '🍽️ مؤقت المطبخ والقهوة — ملء الشاشة', hint: 'مؤقت هادئ يرافقكِ أثناء الطبخ أو تحضير القهوة ☕' },
+    routine: { badge: '🌸 مؤقت الروتين — ملء الشاشة', hint: 'البداية الصغيرة تكسر التأجيل — خطوة واحدة تكفي ✨' },
+    focus: { badge: '⏱️ وضع التركيز الهادئ — ملء الشاشة', hint: 'تنفّسي بهدوء — خطوة واحدة صغيرة تكفي الآن ✨' }
   };
 
   const updateFloatingTimerUI = () => {
@@ -1375,23 +1503,37 @@ window.AuraApp = (() => {
     if ($('#fullscreenTimerPauseBtn')) {
       $('#fullscreenTimerPauseBtn').textContent = floatingTimerState.paused ? '▶️ استئناف' : '⏸️ إيقاف مؤقت';
     }
+    const meta = TIMER_CATEGORY_META[floatingTimerState.category] || TIMER_CATEGORY_META.focus;
+    if ($('#fullscreenTimerBadge')) $('#fullscreenTimerBadge').textContent = meta.badge;
+    if ($('#fullscreenTimerHint')) $('#fullscreenTimerHint').textContent = meta.hint;
+    if ($('#fullscreenTimerProgressBar')) {
+      const total = Math.max(1, floatingTimerState.totalSeconds || 1);
+      const pct = Math.min(100, Math.max(0, Math.round((floatingTimerState.seconds / total) * 100)));
+      $('#fullscreenTimerProgressBar').style.width = `${pct}%`;
+    }
   };
 
   const stopFloatingTimer = () => {
     if (floatingTimerInterval) clearInterval(floatingTimerInterval);
     floatingTimerInterval = null;
-    floatingTimerState = { active: false, paused: false, label: '', seconds: 0, onComplete: null };
+    floatingTimerState = { active: false, paused: false, label: '', seconds: 0, totalSeconds: 0, category: 'focus', onComplete: null };
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
     updateFloatingTimerUI();
   };
   App.stopFloatingTimer = stopFloatingTimer;
 
-  const startFloatingTimer = (label, seconds, onComplete = null) => {
+  const startFloatingTimer = (label, seconds, onComplete = null, options = {}) => {
     if (floatingTimerInterval) clearInterval(floatingTimerInterval);
+    const secs = Math.max(1, Number(seconds) || 300);
     floatingTimerState = {
       active: true,
       paused: false,
       label: label || 'مؤقت التركيز',
-      seconds: Math.max(1, Number(seconds) || 300),
+      seconds: secs,
+      totalSeconds: secs,
+      category: (options && options.category) || 'focus',
       onComplete
     };
     updateFloatingTimerUI();
@@ -1472,7 +1614,7 @@ window.AuraApp = (() => {
   };
   App.parseArabicTimeToMinutes = parseArabicTimeToMinutes;
 
-  let currentNextStepRef = null;
+  App.currentNextStepRef = null;
 
   const renderNextStepNow = () => {
     const bar = $('#nextStepNowBar');
@@ -1506,7 +1648,7 @@ window.AuraApp = (() => {
     const timerBtn = $('#nextStepTimerBtn');
 
     if (!candidates.length) {
-      currentNextStepRef = null;
+      App.currentNextStepRef = null;
       if (titleEl) titleEl.textContent = '🎉 أحسنتِ! أنجزتِ جميع خطوات روتينكِ اليومي بنجاح ✨';
       if (metaEl) metaEl.innerHTML = '<span class="badge badge-mint">يوم مكتمل 100%</span>';
       if (doneBtn) doneBtn.classList.add('hidden');
@@ -1534,7 +1676,7 @@ window.AuraApp = (() => {
       chosen = candidates.find((c) => c.task.priority === 'essential') || candidates[0];
     }
 
-    currentNextStepRef = chosen;
+    App.currentNextStepRef = chosen;
     const t = chosen.task;
     const displayText = isFasting && t.fastingHint ? t.fastingHint : t.text;
     const isEssential = t.priority === 'essential';
@@ -1666,7 +1808,8 @@ window.AuraApp = (() => {
     'kitchenSpecialistStockCard',
     'prepStorageGuideCard',
     'pregnancyPrepCard',
-    'husbandCornerCard'
+    'husbandCornerCard',
+    'goBagCard'
   ];
 
   const ensureCollapsedCardsState = () => {
@@ -1942,6 +2085,16 @@ window.AuraApp = (() => {
         </div>`;
     }
 
+    if (cardId === 'goBagCard') {
+      const bag = (App.state.home && Array.isArray(App.state.home.goBag)) ? App.state.home.goBag : [];
+      const done = bag.filter((x) => x.done).length;
+      return `
+        <div class="fold-summary-main">
+          <span class="badge ${done === bag.length && bag.length > 0 ? 'badge-mint' : 'badge-gold'}">👜 جاهز: ${done} / ${bag.length}</span>
+          <span class="fold-summary-text">حقيبة الطوارئ / شنطة الخروج (مضاد الهيستامين، شاحن الآيباد، مرطب اليدين، مغلفات الرشاقة)</span>
+        </div>`;
+    }
+
     return '';
   };
 
@@ -2118,14 +2271,19 @@ window.AuraApp = (() => {
     // Next Step Now Bar Actions
     if ($('#nextStepDoneBtn')) {
       $('#nextStepDoneBtn').addEventListener('click', (e) => {
-        if (!currentNextStepRef) return;
+        const ref = App.currentNextStepRef;
+        if (!ref) return;
         const ph = ((App.state.dailyRoutine && App.state.dailyRoutine.phases) || []).find(
-          (p) => p.id === currentNextStepRef.phaseId
+          (p) => p.id === ref.phaseId
         );
-        const task = ph && (ph.tasks || []).find((t) => String(t.id) === String(currentNextStepRef.task.id));
+        const task = ph && (ph.tasks || []).find((t) => String(t.id) === String(ref.task.id));
         if (task) {
           task.done = true;
           App.state.weeklyPoints = Math.min(100, (Number(App.state.weeklyPoints) || 0) + 3);
+          if (App.recordHabitCompletion) App.recordHabitCompletion(task.id, task.text, true);
+          if (task.isIronRule && App.state.dailyRoutine && App.state.dailyRoutine.ironDay && App.triggerIronTakenCountdown) {
+            App.triggerIronTakenCountdown();
+          }
           burstSparkles(e.clientX, e.clientY);
           saveState();
           renderAll();
@@ -2135,8 +2293,9 @@ window.AuraApp = (() => {
     }
     if ($('#nextStepTimerBtn')) {
       $('#nextStepTimerBtn').addEventListener('click', () => {
-        if (!currentNextStepRef) return;
-        const taskRef = currentNextStepRef;
+        const ref = App.currentNextStepRef;
+        if (!ref) return;
+        const taskRef = ref;
         startFloatingTimer(taskRef.task.text, 5 * 60, () => {
           showToast(`✨ انتهى مؤقت الـ 5 دقائق لـ "${taskRef.task.text}"!`);
         });
@@ -2147,12 +2306,30 @@ window.AuraApp = (() => {
     // Floating & Fullscreen Live Timer Controls
     if ($('#floatingTimerExpandBtn')) {
       $('#floatingTimerExpandBtn').addEventListener('click', () => {
-        if ($('#fullscreenTimerOverlay')) $('#fullscreenTimerOverlay').classList.remove('hidden');
+        const ov = $('#fullscreenTimerOverlay');
+        if (ov) {
+          ov.classList.remove('hidden');
+          if (ov.requestFullscreen) {
+            ov.requestFullscreen().catch(() => {});
+          }
+        }
       });
     }
     if ($('#fullscreenTimerCloseBtn')) {
       $('#fullscreenTimerCloseBtn').addEventListener('click', () => {
         if ($('#fullscreenTimerOverlay')) $('#fullscreenTimerOverlay').classList.add('hidden');
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+    }
+    if ($('#fullscreenTimerAddMinBtn')) {
+      $('#fullscreenTimerAddMinBtn').addEventListener('click', () => {
+        if (!floatingTimerState.active) return;
+        floatingTimerState.seconds += 60;
+        floatingTimerState.totalSeconds += 60;
+        updateFloatingTimerUI();
+        showToast('⏱️ تمت إضافة دقيقة إضافية (+1 د)');
       });
     }
     const toggleFloatingPause = () => {
@@ -2366,6 +2543,23 @@ window.AuraApp = (() => {
     if ($('#familyVisitBtn')) $('#familyVisitBtn').addEventListener('click', toggleFamilyVisit);
     if ($('#endFamilyVisitBtn')) $('#endFamilyVisitBtn').addEventListener('click', toggleFamilyVisit);
 
+    // Late Wakeup Mode (😴 وضع الاستيقاظ المتأخر)
+    const toggleLateWakeup = () => {
+      const today = todayISO();
+      const willEnable = App.state.lateWakeupDate !== today;
+      App.state.lateWakeupDate = willEnable ? today : '';
+      applyLateWakeupReschedule(willEnable);
+      saveState();
+      renderAll();
+      showToast(
+        willEnable
+          ? '😴✨ تم تفعيل وضع الاستيقاظ المتأخر وإعادة جدولة مهامكِ المتبقية بهدوء دون أي تأنيب!'
+          : '☀️ تم إنهاء وضع الاستيقاظ المتأخر واستعادة أوقات روتينكِ المعتادة.'
+      );
+    };
+    if ($('#lateWakeupBtn')) $('#lateWakeupBtn').addEventListener('click', toggleLateWakeup);
+    if ($('#endLateWakeupBtn')) $('#endLateWakeupBtn').addEventListener('click', toggleLateWakeup);
+
     // Focus Mode
     const toggleFocusMode = () => {
       App.state.focusMode = !App.state.focusMode;
@@ -2448,8 +2642,12 @@ window.AuraApp = (() => {
     });
 
     // Google AI Mode / Gemini Smart Buttons
-    const buildMealsGeminiPrompt = () => {
-      const pe = App.state.kitchen.pickyEater || {};
+    // Centralized Dynamic Context Builder for Google AI Mode (always reads live state on click)
+    const buildDynamicContextForAI = (options = {}) => {
+      const purpose = options.purpose || 'meals'; // 'meals' | 'plan' | 'bookRecipe' | 'weeklyReport'
+      const s = App.state;
+      const k = s.kitchen || {};
+      const pe = k.pickyEater || {};
       const isHaramItem = (itemName) =>
         window.AuraSpiritual && typeof window.AuraSpiritual.isFiqhHaramFood === 'function'
           ? window.AuraSpiritual.isFiqhHaramFood(itemName).isHaram
@@ -2458,6 +2656,36 @@ window.AuraApp = (() => {
         (window.AuraSpiritual && window.AuraSpiritual.JAFARI_FIQH_GEMINI_RULE) ||
         'الالتزام التام بأحكام الفقه الجعفري في الطعام: يُسمح من البحريات بالأسماك ذات الفلس والروبيان فقط، ويُمنع الحبار والسلطعون والمحار والطحال والكلى والجيلاتين غير النباتي والفانيليا الكحولية';
 
+      // 1. Active Mode(s)
+      const activeModes = [];
+      if (s.restDay) activeModes.push('يوم راحة إجبارية 🐼🌿');
+      if (s.familyVisitMode) activeModes.push('زيارة بيت أهلي 🏡🤍');
+      if (s.lateWakeupDate && s.lateWakeupDate === todayISO()) activeModes.push('استيقاظ متأخر 😴✨');
+      if (s.weekMode === 'husband') activeModes.push('تواجد زوجي / الويكند 🤍');
+      if (!activeModes.length) activeModes.push('وضع الإنجاز (الأحد - الخميس) ✨');
+      const activeModeStr = activeModes.join(' + ');
+
+      // 2. Available Pantry Items (🟢 متوفر) + Sourdough Discard (g)
+      const pantryCats = (k.pantry && Array.isArray(k.pantry.categories)) ? k.pantry.categories : [];
+      const availableByCat = [];
+      const availableHerbs = [];
+      pantryCats.forEach((cat) => {
+        const availItems = (cat.items || [])
+          .filter((it) => it && it.status === 'available' && it.name && !isHaramItem(it.name))
+          .map((it) => it.name);
+        if (availItems.length) {
+          availableByCat.push(`• ${cat.name}: ${availItems.join('، ')}`);
+          if (/أعشاب|بهارات|شاي|صيدلية/i.test(cat.name || '') || cat.id === 'cat-spices') {
+            availableHerbs.push(...availItems);
+          }
+        }
+      });
+      const pantryStr = availableByCat.length
+        ? availableByCat.join('\n')
+        : '• لا توجد أصناف محددة كـ متوفر 🟢 حالياً في مخزون المطبخ';
+      const discardGrams = Math.max(0, Number(k.sourdough && k.sourdough.discardGrams) || 0);
+
+      // 3. Updated Food Fingerprint (بصمتي في الأكل)
       const dislikedStr = (pe.disliked || []).join('، ') || 'لا يوجد';
       const sensitiveStr = (pe.sensitive || []).join('، ') || 'لا يوجد';
       const conditionalStr =
@@ -2467,24 +2695,114 @@ window.AuraApp = (() => {
           .join('، ') || 'لا يوجد';
       const neutralStr = (pe.neutral || []).filter((x) => !isHaramItem(x)).join('، ') || 'لا يوجد';
       const lovedStr = (pe.loved || []).filter((x) => !isHaramItem(x)).join('، ') || 'لا يوجد';
-      const unknownStr = (pe.unknown || []).join('، ');
       const addictedStr = (pe.addicted || []).filter((x) => !isHaramItem(x)).join('، ') || 'لا يوجد';
-      const safeFavDishes = (App.state.kitchen.favDishes || []).filter((x) => !isHaramItem(x));
-      const unknownExclusionLine = unknownStr
-        ? `\nأكلات لم أجربها بعد (استبعدها من اقتراحات الوجبات الأساسية): ${unknownStr}`
+      const unknownStr = (pe.unknown || []).join('، ');
+      const safeFavDishes = (k.favDishes || []).filter((x) => !isHaramItem(x));
+      const unknownLine = unknownStr
+        ? `\n- أكلات لم أجربها بعد (استبعدها من الوجبات الأساسية): ${unknownStr}`
         : '';
-      return `اقترح لي 5 أطباق عالمية صحية ولذيذة بالصور والخطوات المختصرة بناءً على جدولي وبصمتي الغذائية:\n⚖️ شرط فقهي إلزامي: ${fiqhRule}.\nجدولي: ${App.state.kitchen.myMeals}\nجدول زوجي: ${App.state.kitchen.husbandMeals}\nأكلات تتعبني / أتحسس منها (ممنوعة صحياً — يجب استبعادها تماماً): ${sensitiveStr}\nأكلات ممنوعة / أكرهها (تجنبها تماماً): ${dislikedStr}${unknownExclusionLine}\nأكلات مقبولة بشروط (التزم بالطريقة المحددة): ${conditionalStr}\nأكلات عادية ومقبولة (خيارات إضافية متاحة لتنويع جدول الوجبات): ${neutralStr}\nأكلات أحبها (خيارات أساسية مفضلة لبناء جدول وجباتي): ${lovedStr}\nأكلات أدمن عليها: ${addictedStr}\nأطباقنا المفضلة: ${safeFavDishes.join('، ') || 'لا يوجد'}`;
+
+      // 4. Happy Slimming Specialist Stock + Herbal Pharmacy
+      const statusLabels = {
+        abundant: 'وفير',
+        available: 'متوفر',
+        half: 'النصف',
+        low: 'قارب على النفاد',
+        out: 'نفد'
+      };
+      const specialistItems = (s.health && Array.isArray(s.health.specialistStock)) ? s.health.specialistStock : [];
+      const specialistStr = specialistItems.length
+        ? specialistItems
+            .map((item) => `${item.name} (${statusLabels[item.status] || item.status}${item.qty ? ` — ${item.qty}` : ''})`)
+            .join('، ')
+        : 'لا يوجد';
+
+      const herbalItems = (s.health && Array.isArray(s.health.herbalPharmacy))
+        ? s.health.herbalPharmacy.filter((h) => h && h.status !== 'out').map((h) => h.name || h)
+        : [];
+      const teaRecipes = (s.coffeeTea && Array.isArray(s.coffeeTea.recipes))
+        ? s.coffeeTea.recipes.map((r) => r.name).filter(Boolean)
+        : [];
+      const allHerbs = Array.from(new Set([...herbalItems, ...availableHerbs, ...teaRecipes]));
+      const herbsStr = allHerbs.length ? allHerbs.join('، ') : 'شاي فيدا، الأعشاب المتوفرة في المطبخ';
+
+      // Shared dynamic context block (strictly excludes InBody & daily calories for meal/plan prompts)
+      const dynamicContextBlock = [
+        `🧭 الوضع النشط حالياً: ${activeModeStr}`,
+        `⚖️ الضوابط الفقهية الجعفرية الإلزامية: ${fiqhRule}.`,
+        `🫙 المكونات المتوفرة حالياً في مخزون مطبخي (🟢 متوفر):\n${pantryStr}`,
+        `🍞 فائض خميرة الساوردو المتاح (Discard): ${discardGrams} جم`,
+        `🍽️ بصمتي في الأكل (محدّثة):`,
+        `- أكلات أكرهها (تجنبها تماماً): ${dislikedStr}`,
+        `- أكلات تتعبني / أتحسس منها (ممنوعة صحياً): ${sensitiveStr}${unknownLine}`,
+        `- أكلات مقبولة بشروط (التزم بالشرط): ${conditionalStr}`,
+        `- أكلات عادية ومقبولة: ${neutralStr}`,
+        `- أكلات أحبها (مفضلة): ${lovedStr}`,
+        `- أكلات أدمن عليها: ${addictedStr}`,
+        `🌿 مستودع منتجات الرشاقة السعيدة: ${specialistStr}`,
+        `🍵 صيدلية الأعشاب والبهارات المتوفرة: ${herbsStr}`
+      ].join('\n');
+
+      const foodWisdomRule =
+        '📜🌿 توجيه إضافي إلزامي لكل طبق مقترح: اذكر في سطرين مختصرين مع كل وصفة (1) فائدة مكوناتها وآدابها في روايات أهل البيت (ع) إن وُجدت، و(2) الفائدة العلمية والصحية لها (على الهضم أو البشرة أو الشعر أو الهرمونات).';
+
+      if (purpose === 'bookRecipe') {
+        const savedBookRecipes = ((k.sourdough && k.sourdough.recipes) || []).map((r) => r.name).filter(Boolean);
+        return [
+          'اقترح لي وصفة جديدة ومبتكرة لإضافتها إلى دفتر وصفاتي (ساوردو / بروتين / طبق منزلي صحي) بالاعتماد على المكونات المتوفرة حالياً في مخزون مطبخي وفائض الساوردو، مع خطوات مختصرة وواضحة (بدون ذكر أرقام سعرات حرارية أو قياسات InBody):',
+          foodWisdomRule,
+          '',
+          dynamicContextBlock,
+          `📖 وصفات محفوظة حالياً في دفتري (لعدم التكرار): ${savedBookRecipes.join('، ') || 'لا يوجد'}`
+        ].join('\n');
+      }
+
+      if (purpose === 'weeklyReport') {
+        const latestStep = s.stepScores && s.stepScores[s.stepScores.length - 1];
+        return [
+          'حلّل تقريري الأسبوعي في تطبيق AuraFlow واعطني نصائح لطيفة وعملية للأسبوع القادم تتناسب مع وضعي النشط ومخزوني الحالي:',
+          '',
+          `📊 ملخص الأسبوع:`,
+          `- التقدم الأسبوعي: ${s.weeklyPoints}% (السلسلة: ${s.streak} أيام)`,
+          `- الماء اليوم: ${k.waterMl || 0} مل من هدف ${k.waterGoalMl || 2500} مل`,
+          `- آخر درجة STEP: ${latestStep ? `استماع ${latestStep.listening}، قراءة ${latestStep.reading}، قواعد ${latestStep.grammar}` : 'غير مسجلة'}`,
+          `- الادخار الحالي: ${s.finance.savingsBalance} ر.س من هدف ${s.finance.savingsGoal} ر.س`,
+          `- ساعات النوم: ${s.fitness.sleepHours} ساعة، الخطوات: ${s.fitness.dailySteps}`,
+          '',
+          dynamicContextBlock
+        ].join('\n');
+      }
+
+      // Default: 'meals' or 'plan' (strictly excludes InBody & daily calories)
+      const intro =
+        purpose === 'plan'
+          ? 'راجع جدول وجباتي وبصمتي الغذائية واقترح لي خطة وجبات متوازنة وعملية للأسبوع بناءً على مخزوني المتوفر ووضعي النشط حالياً (بدون ذكر أرقام سعرات حرارية أو قياسات InBody):'
+          : 'اقترح لي 5 أطباق عالمية صحية ولذيذة بالصور والخطوات المختصرة بناءً على جدولي ومخزوني المتوفر وبصمتي الغذائية (بدون ذكر أرقام سعرات حرارية أو قياسات InBody):';
+
+      return [
+        intro,
+        foodWisdomRule,
+        '',
+        `📅 جدولي الحالي: ${k.myMeals || 'غير محدد'}`,
+        `📅 جدول زوجي: ${k.husbandMeals || 'غير محدد'}`,
+        `❤️ أطباقنا المفضلة: ${safeFavDishes.join('، ') || 'لا يوجد'}`,
+        '',
+        dynamicContextBlock
+      ].join('\n');
     };
+
+    App.buildDynamicContextForAI = buildDynamicContextForAI;
+    App.triggerGoogleAI = triggerGoogleAI;
 
     if ($('#aiSuggestDishesBtn')) {
       $('#aiSuggestDishesBtn').addEventListener('click', () => {
-        triggerGoogleAI(buildMealsGeminiPrompt(), 'اقتراح أطباق عالمية');
+        triggerGoogleAI(buildDynamicContextForAI({ purpose: 'meals' }), 'اقتراح أطباق عالمية');
       });
     }
 
     if ($('#sendPlanToGeminiBtn')) {
       $('#sendPlanToGeminiBtn').addEventListener('click', () => {
-        triggerGoogleAI(buildMealsGeminiPrompt(), 'إرسال خطة الوجبات وبصمتي إلى Gemini');
+        triggerGoogleAI(buildDynamicContextForAI({ purpose: 'plan' }), 'إرسال خطة الوجبات وبصمتي إلى Gemini');
       });
     }
 
@@ -2499,10 +2817,7 @@ window.AuraApp = (() => {
 
     if ($('#aiWeeklyReportBtn')) {
       $('#aiWeeklyReportBtn').addEventListener('click', () => {
-        const latestStep = App.state.stepScores[App.state.stepScores.length - 1];
-        const latestIb = App.state.fitness.inbody[App.state.fitness.inbody.length - 1];
-        const prompt = `حلّل تقريري الأسبوعي في تطبيق AuraFlow واعطني نصائح لطيفة وعملية للأسبوع القادم:\n- التقدم الأسبوعي: ${App.state.weeklyPoints}% (السلسلة: ${App.state.streak} أيام)\n- الماء اليوم: ${App.state.kitchen.waterMl || 0} مل من هدف ${App.state.kitchen.waterGoalMl || 2500} مل\n- آخر درجة STEP: ${latestStep ? `استماع ${latestStep.listening}، قراءة ${latestStep.reading}، قواعد ${latestStep.grammar}` : 'غير مسجلة'}\n- الادخار الحالي: ${App.state.finance.savingsBalance} ر.س من هدف ${App.state.finance.savingsGoal} ر.س\n- آخر قياس InBody: ${latestIb ? `الوزن ${latestIb.weight}kg، العضلات ${latestIb.smm}، الدهون ${latestIb.pbf}%` : 'غير مسجل'}\n- ساعات النوم: ${App.state.fitness.sleepHours} ساعة، الخطوات: ${App.state.fitness.dailySteps}`;
-        triggerGoogleAI(prompt, 'تقرير الأسبوع الشامل');
+        triggerGoogleAI(buildDynamicContextForAI({ purpose: 'weeklyReport' }), 'تقرير الأسبوع الشامل');
       });
     }
 
@@ -2575,7 +2890,258 @@ window.AuraApp = (() => {
     }
   };
 
+  // =========================================================================
+  // Late Wakeup Rescheduler, Auto Daily Reset & Privacy PIN Lock
+  // =========================================================================
+  const formatMinutesToArabicTime = (totalMins) => {
+    const clamped = Math.max(0, Math.min(23 * 60 + 55, Math.round(totalMins)));
+    const h24 = Math.floor(clamped / 60);
+    const mins = clamped % 60;
+    const suffix = h24 >= 12 ? 'م' : 'ص';
+    let h12 = h24 % 12;
+    if (h12 === 0) h12 = 12;
+    return `${String(h12).padStart(2, '0')}:${String(mins).padStart(2, '0')} ${suffix}`;
+  };
+
+  const applyLateWakeupReschedule = (enable) => {
+    const phases = (App.state.dailyRoutine && App.state.dailyRoutine.phases) || [];
+    if (!enable) {
+      phases.forEach((ph) => {
+        (ph.tasks || []).forEach((t) => {
+          if (typeof t.origTime === 'string') {
+            t.time = t.origTime;
+            delete t.origTime;
+          }
+        });
+      });
+      return;
+    }
+
+    const now = new Date();
+    const startMin = Math.min(22 * 60, now.getHours() * 60 + now.getMinutes() + 15);
+    const endMin = 23 * 60 + 30;
+    const isFamilyVisit = Boolean(App.state.familyVisitMode);
+    const pendingTasks = [];
+
+    phases.forEach((ph) => {
+      (ph.tasks || []).forEach((t) => {
+        if (t.done) return;
+        if (isFamilyVisit && (t.familyVisitHide || t.id === 'dr-m6' || t.id === 'dr-m7')) return;
+        pendingTasks.push(t);
+      });
+    });
+
+    if (!pendingTasks.length) return;
+    const availableSpan = Math.max(30, endMin - startMin);
+    const step = pendingTasks.length > 1
+      ? Math.max(15, Math.min(45, Math.floor(availableSpan / (pendingTasks.length - 1))))
+      : 0;
+
+    pendingTasks.forEach((t, idx) => {
+      if (typeof t.origTime !== 'string') {
+        t.origTime = typeof t.time === 'string' ? t.time : '';
+      }
+      t.time = formatMinutesToArabicTime(Math.min(endMin, startMin + idx * step));
+    });
+  };
+  App.applyLateWakeupReschedule = applyLateWakeupReschedule;
+
+  const runAutoDailyReset = () => {
+    const today = todayISO();
+    const lastDate = App.state.lastActiveDate || '';
+    if (!lastDate) {
+      App.state.lastActiveDate = today;
+      saveState();
+      return false;
+    }
+    if (lastDate === today) return false;
+
+    // 1. Archive yesterday's (lastActiveDate's) summary before resetting
+    const coreGoals = Array.isArray(App.state.coreGoals) ? App.state.coreGoals : [];
+    const catTasks = Array.isArray(App.state.dailyCatHome) ? App.state.dailyCatHome : [];
+    const phases = (App.state.dailyRoutine && Array.isArray(App.state.dailyRoutine.phases)) ? App.state.dailyRoutine.phases : [];
+    const workouts = (App.state.fitness && Array.isArray(App.state.fitness.workouts)) ? App.state.fitness.workouts : [];
+
+    let routineDone = 0;
+    let routineTotal = 0;
+    phases.forEach((ph) => {
+      (ph.tasks || []).forEach((t) => {
+        routineTotal += 1;
+        if (t.done) routineDone += 1;
+      });
+    });
+
+    const summary = {
+      date: lastDate,
+      waterMl: Number(App.state.kitchen && App.state.kitchen.waterMl) || 0,
+      waterGoalMl: Number(App.state.kitchen && App.state.kitchen.waterGoalMl) || 2500,
+      coreGoalsDone: coreGoals.filter((g) => g.done).length,
+      coreGoalsTotal: coreGoals.length,
+      routineDone,
+      routineTotal,
+      catDone: catTasks.filter((c) => c.done).length,
+      catTotal: catTasks.length,
+      workoutsDone: workouts.filter((w) => w.done).length
+    };
+
+    if (!Array.isArray(App.state.dailyArchive)) App.state.dailyArchive = [];
+    App.state.dailyArchive = App.state.dailyArchive.filter((a) => a && a.date !== lastDate);
+    App.state.dailyArchive.unshift(summary);
+    if (App.state.dailyArchive.length > 90) {
+      App.state.dailyArchive = App.state.dailyArchive.slice(0, 90);
+    }
+
+    // 2. Reset daily counters & checklists (keeping pinned medicalReminders intact!)
+    if (App.state.kitchen) {
+      App.state.kitchen.waterMl = 0;
+      if (App.state.kitchen.dailyCalories && typeof App.state.kitchen.dailyCalories === 'object') {
+        const dc = App.state.kitchen.dailyCalories;
+        const prevMeals = Array.isArray(dc.meals) ? dc.meals : [];
+        if (prevMeals.length) {
+          if (!dc.historyByDay || typeof dc.historyByDay !== 'object') dc.historyByDay = {};
+          const prevDate = dc.lastDate || lastDate;
+          if (prevDate) {
+            dc.historyByDay[prevDate] = {
+              calories: prevMeals.reduce((s, m) => s + (Number(m.calories) || 0), 0),
+              protein: prevMeals.reduce((s, m) => s + (Number(m.protein) || 0), 0),
+              calorieGoal: Number(dc.calorieGoal) || 1450,
+              proteinGoal: Number(dc.proteinGoal) || 95,
+              mealsCount: prevMeals.length
+            };
+          }
+        }
+        dc.meals = [];
+        dc.lastDate = today;
+      }
+    }
+    coreGoals.forEach((g) => { g.done = false; });
+    catTasks.forEach((c) => { c.done = false; });
+    phases.forEach((ph) => {
+      (ph.tasks || []).forEach((t) => {
+        t.done = false;
+        if (typeof t.origTime === 'string') {
+          t.time = t.origTime;
+          delete t.origTime;
+        }
+      });
+    });
+    if (App.state.dailyRoutine) {
+      App.state.dailyRoutine.lastDate = today;
+    }
+    App.state.lateWakeupDate = '';
+    App.state.lastActiveDate = today;
+
+    saveState();
+    return true;
+  };
+  App.runAutoDailyReset = runAutoDailyReset;
+
+  // Optional 4-Digit Privacy PIN Lock Screen
+  const PIN_SESSION_KEY = 'auraflow_pin_unlocked_v1';
+  let enteredPinBuffer = '';
+
+  const updatePinDotsUI = () => {
+    const dots = $$('#pinDotsRow .pin-dot');
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle('filled', idx < enteredPinBuffer.length);
+    });
+  };
+
+  const showPrivacyLock = (forceLock = false) => {
+    const pin = String(App.state.privacyPin || '');
+    const overlay = $('#privacyLockOverlay');
+    if (!overlay || !/^\d{4}$/.test(pin)) return;
+    if (!forceLock) {
+      try {
+        if (sessionStorage.getItem(PIN_SESSION_KEY) === '1') return;
+      } catch {}
+    } else {
+      try {
+        sessionStorage.removeItem(PIN_SESSION_KEY);
+      } catch {}
+    }
+    enteredPinBuffer = '';
+    updatePinDotsUI();
+    if ($('#pinErrorMsg')) $('#pinErrorMsg').textContent = '';
+    overlay.classList.remove('hidden');
+  };
+  App.showPrivacyLock = showPrivacyLock;
+
+  const handlePinDigitInput = (digit) => {
+    const overlay = $('#privacyLockOverlay');
+    if (!overlay || overlay.classList.contains('hidden')) return;
+    if (!/^\d$/.test(digit) || enteredPinBuffer.length >= 4) return;
+    enteredPinBuffer += digit;
+    updatePinDotsUI();
+    if ($('#pinErrorMsg')) $('#pinErrorMsg').textContent = '';
+
+    if (enteredPinBuffer.length === 4) {
+      const targetPin = String(App.state.privacyPin || '');
+      if (enteredPinBuffer === targetPin) {
+        try {
+          sessionStorage.setItem(PIN_SESSION_KEY, '1');
+        } catch {}
+        overlay.classList.add('hidden');
+        enteredPinBuffer = '';
+        updatePinDotsUI();
+        showToast('🔓 أهلاً بكِ في AuraFlow ✨');
+      } else {
+        const dotsRow = $('#pinDotsRow');
+        if (dotsRow) {
+          dotsRow.classList.remove('shake');
+          void dotsRow.offsetWidth;
+          dotsRow.classList.add('shake');
+        }
+        if ($('#pinErrorMsg')) $('#pinErrorMsg').textContent = 'الرمز غير صحيح — حاولي مجدداً';
+        setTimeout(() => {
+          enteredPinBuffer = '';
+          updatePinDotsUI();
+        }, 320);
+      }
+    }
+  };
+
+  const bindPrivacyLockEvents = () => {
+    const keypad = $('#pinKeypad');
+    if (keypad) {
+      keypad.addEventListener('click', (e) => {
+        const keyBtn = e.target.closest('.pin-key');
+        if (!keyBtn) return;
+        if (keyBtn.dataset.pinDigit !== undefined) {
+          handlePinDigitInput(keyBtn.dataset.pinDigit);
+        } else if (keyBtn.dataset.pinAction === 'clear') {
+          enteredPinBuffer = '';
+          updatePinDotsUI();
+          if ($('#pinErrorMsg')) $('#pinErrorMsg').textContent = '';
+        } else if (keyBtn.dataset.pinAction === 'back') {
+          enteredPinBuffer = enteredPinBuffer.slice(0, -1);
+          updatePinDotsUI();
+        }
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      const overlay = $('#privacyLockOverlay');
+      if (!overlay || overlay.classList.contains('hidden')) return;
+      if (/^\d$/.test(e.key)) {
+        e.preventDefault();
+        handlePinDigitInput(e.key);
+      } else if (e.key === 'Backspace') {
+        e.preventDefault();
+        enteredPinBuffer = enteredPinBuffer.slice(0, -1);
+        updatePinDotsUI();
+      }
+    });
+  };
+
   App.init = () => {
+    // Auto Daily Reset if opened on a new Gregorian day
+    let didMorningReset = false;
+    try {
+      didMorningReset = runAutoDailyReset();
+    } catch (err) {
+      console.warn('Auto daily reset error:', err);
+    }
+
     // Greeting Date
     try {
       const dateFmt = new Intl.DateTimeFormat('ar-SA', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
@@ -2588,6 +3154,7 @@ window.AuraApp = (() => {
 
     try {
       bindCoreEvents();
+      bindPrivacyLockEvents();
     } catch (err) {
       console.warn('Core binder error:', err);
     }
@@ -2604,6 +3171,36 @@ window.AuraApp = (() => {
       renderAll();
     } catch (err) {
       console.warn('Initial renderAll error:', err);
+    }
+
+    // Show optional 4-digit Privacy PIN Lock Screen if enabled
+    try {
+      showPrivacyLock(false);
+    } catch (err) {
+      console.warn('Privacy lock init error:', err);
+    }
+
+    if (didMorningReset) {
+      showToast('🌅 صباح الخير! تم حفظ إنجاز الأمس في الأرشيف وتجهيز مهام يومكِ الجديد ✨');
+    }
+
+    // Pull latest full-state snapshot from Supabase `auraflow_backup` on app open
+    try {
+      if (window.AuraSync && typeof window.AuraSync.pullFromSupabaseBackup === 'function') {
+        Promise.resolve(window.AuraSync.pullFromSupabaseBackup(defaultState, App.state))
+          .then((res) => {
+            if (res && res.ok && res.direction === 'pulled' && res.state) {
+              App.state = res.state;
+              runAutoDailyReset();
+              renderAll();
+              showPrivacyLock(false);
+              showToast('☁️ تم جلب أحدث نسخة محفوظة من السحابة تلقائياً ✨');
+            }
+          })
+          .catch((err) => console.warn('Supabase cloud backup pull failed:', err));
+      }
+    } catch (err) {
+      console.warn('Supabase backup init error:', err);
     }
 
     // External API fetches wrapped safely so UI never blocks or crashes offline

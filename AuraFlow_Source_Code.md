@@ -1,27 +1,27 @@
 # الكود المصدري الكامل لمشروع AuraFlow
 
-يحتوي هذا الملف المرجعي الموحّد على **الكود المصدري الكامل والمحدّث** لجميع ملفات مشروع **AuraFlow** بصيغته الحية الحالية بعد جميع التعديلات والتقسيمات (بما في ذلك مجلد `js/` وتحديثات التقويم الجعفري وضوابط الفقه الجعفري و`auraflow-cache-v27`) دون أي اختصار أو حذف.
+يحتوي هذا الملف المرجعي الموحّد على **الكود المصدري الكامل والمحدّث** لجميع ملفات مشروع **AuraFlow** بصيغته الحية الحالية بعد جميع التعديلات والتقسيمات (بما في ذلك مجلد `js/` وتحديثات التقويم الجعفري وضوابط الفقه الجعفري، وتنظيف لوحتي، والتصنيف التلقائي لمخزون المطبخ، ومتتبع السعرات والماكروز، والربط الديناميكي مع Google AI Mode، والتحليل الدوري الصحي وجدول العناية بالأسعار، والاقتراح الذكي للمناسبات، وحكمة الغذاء، و`auraflow-cache-v45`) دون أي اختصار أو حذف.
 
 - **عدد ملفات الكود المضمّنة:** 11 ملفاً
-- **إجمالي عدد الأسطر:** 18780 سطر
-- **الحجم الإجمالي للأكواد:** 829.9 كيلوبايت
+- **إجمالي عدد الأسطر:** 27002 سطر
+- **الحجم الإجمالي للأكواد:** 1183 كيلوبايت
 - **ملاحظة:** الملفات الرسومية الثنائية (`icon-192.png`، `icon-512.png`) وملف إعدادات Git (`.gitattributes`) غير مضمّنة كنص برمجي.
 
 ## فهرس المحتويات
 
 | # | اسم الملف ومساره | الوصف | عدد الأسطر | الحجم |
 |---:|---|---|---:|---:|
-| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق (لوحتي، الروحانيات، المخطط، البيت، المالية، المطبخ، الصحة، اللياقة، الخزنة) | 3375 | 192.44 KB |
-| 2 | [`styles.css`](#2-stylescss) | تنسيقات نظام الزجاج السائل، المظهران (النهاري باستيل والفيكتوري)، بطاقات المناسبات والفقه، والتجاوب مع الجوال | 4442 | 103.97 KB |
-| 3 | [`js/core.js`](#3-jscorejs) | النواة الأساسية للتطبيق، الحالة الافتراضية، التنقل، الطقس، الأجواء، نقطة تنبيه النسخ الاحتياطي، وربط Gemini | 1593 | 68.66 KB |
-| 4 | [`js/planner-spiritual.js`](#4-jsplanner-spiritualjs) | المخطط اليومي والأسبوعي، المسار وSTEP، مواقيت صلاة الأحساء، التقويم الهجري الجعفري (-1 يوم)، وبطاقة المناسبات | 2132 | 94.89 KB |
-| 5 | [`js/home-finance.js`](#5-jshome-financejs) | إدارة البيت، العناية بالقطة والطبيعة، والمستشار المالي والمحفظة المزدوجة | 1078 | 48.44 KB |
-| 6 | [`js/kitchen-coffee.js`](#6-jskitchen-coffeejs) | المطبخ، جداول الوجبات، بصمتي في الأكل ومعالج الفرز السريع بفلترة الفقه الجعفري، الساوردو، والشاي والقهوة | 2435 | 113.03 KB |
-| 7 | [`js/health-lifestyle.js`](#7-jshealth-lifestylejs) | الصحة والمكملات، اللياقة والمواعيد، الملابس والمكياج، الإلهام والأماكن، والمزامنة الصحية | 2343 | 106.59 KB |
-| 8 | [`spiritual-data.js`](#8-spiritual-datajs) | بيانات التقويم الهجري الثلاثي، الأدعية والزيارات والأذكار، المناسبات الدينية، وضوابط الفقه الجعفري في الطعام | 809 | 80.01 KB |
-| 9 | [`sync.js`](#9-syncjs) | طبقة التخزين المحلي والمزامنة السحابية والترحيل الآمن للإعدادات وتصدير/استيراد JSON | 490 | 19.65 KB |
-| 10 | [`sw.js`](#10-swjs) | ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v27) | 57 | 1.46 KB |
-| 11 | [`manifest.json`](#11-manifestjson) | إعدادات تطبيق الويب التقدمي (PWA Manifest) والأيقونات | 26 | 0.76 KB |
+| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق (لوحتي، الروحانيات، المخطط، البيت، المالية، المطبخ، الصحة، اللياقة، الخزنة) | 4065 | 238.56 KB |
+| 2 | [`styles.css`](#2-stylescss) | تنسيقات نظام الزجاج السائل، المظهران (النهاري باستيل والفيكتوري)، بطاقات المناسبات والفقه، والتجاوب مع الجوال | 5868 | 133.68 KB |
+| 3 | [`js/core.js`](#3-jscorejs) | النواة الأساسية للتطبيق، الحالة الافتراضية، التنقل، الطقس، الأجواء، نقطة تنبيه النسخ الاحتياطي، وربط Gemini الديناميكي | 3238 | 144.71 KB |
+| 4 | [`js/planner-spiritual.js`](#4-jsplanner-spiritualjs) | المخطط اليومي والأسبوعي، المسار وSTEP، مواقيت صلاة الأحساء، التقويم الهجري الجعفري (-1 يوم)، وبطاقة المناسبات | 3078 | 134.43 KB |
+| 5 | [`js/home-finance.js`](#5-jshome-financejs) | إدارة البيت، العناية بالقطة والطبيعة، والمستشار المالي والمحفظة المزدوجة | 1782 | 78.42 KB |
+| 6 | [`js/kitchen-coffee.js`](#6-jskitchen-coffeejs) | المطبخ، جداول الوجبات، بصمتي في الأكل بفلترة الفقه الجعفري، التصنيف التلقائي والتعبئة السريعة، السعرات والماكروز، الساوردو، والشاي والقهوة | 3531 | 165.08 KB |
+| 7 | [`js/health-lifestyle.js`](#7-jshealth-lifestylejs) | الصحة والمكملات، اللياقة والمواعيد، الملابس والمكياج، الإلهام والأماكن، والمزامنة الصحية | 3458 | 159.67 KB |
+| 8 | [`spiritual-data.js`](#8-spiritual-datajs) | بيانات التقويم الهجري الثلاثي، الأدعية والزيارات والأذكار، المناسبات الدينية، وضوابط الفقه الجعفري في الطعام | 876 | 82.43 KB |
+| 9 | [`sync.js`](#9-syncjs) | طبقة التخزين المحلي والمزامنة السحابية والترحيل الآمن للإعدادات وتصدير/استيراد JSON | 1021 | 43.81 KB |
+| 10 | [`sw.js`](#10-swjs) | ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v45) | 58 | 1.46 KB |
+| 11 | [`manifest.json`](#11-manifestjson) | إعدادات تطبيق الويب التقدمي (PWA Manifest) والأيقونات | 27 | 0.76 KB |
 
 ---
 
@@ -29,7 +29,7 @@
 
 - **المسار:** `index.html`
 - **الوصف:** الهيكل الرئيسي وواجهات التطبيق (لوحتي، الروحانيات، المخطط، البيت، المالية، المطبخ، الصحة، اللياقة، الخزنة)
-- **عدد الأسطر:** 3375 سطر | **الحجم:** 192.44 KB
+- **عدد الأسطر:** 4065 سطر | **الحجم:** 238.56 KB
 
 ```html
 <!DOCTYPE html>
@@ -160,6 +160,11 @@
             🎲 محتارة؟ اختر لي خطوة
           </button>
 
+          <!-- End-of-Day Review Button -->
+          <button type="button" class="btn btn-sm btn-peach" id="openEodReviewBtn" title="تقييم سريع ولطيف لآخر اليوم">
+            🌙 تقييم اليوم
+          </button>
+
           <!-- Prominent JSON Export / Import + Cloud Sync & Settings -->
           <div class="backup-group" title="نقل البيانات بين الجوال والكمبيوتر بضغطة واحدة">
             <button type="button" class="btn btn-sm btn-gold" id="exportJsonBtn" title="تصدير نسخة احتياطية JSON">⬇️ تصدير JSON</button>
@@ -208,6 +213,7 @@
               <button type="button" class="btn-mini-adj" id="jafariPlusBtn" title="تقديم يوم واحد (+1 يوم)">+1 يوم</button>
             </div>
           </div>
+          <div class="jafari-lunar-indicators" id="jafariLunarIndicators" aria-live="polite"></div>
         </div>
       </div>
 
@@ -245,6 +251,8 @@
           <button type="button" class="btn btn-sm energy-btn active-state" data-energy="medium">⚡ متوسطة</button>
           <button type="button" class="btn btn-sm energy-btn" data-energy="high">🔥 عالية</button>
           <button type="button" class="btn btn-sm btn-mint" id="restDayBtn">🐼🌿 يوم راحة إجبارية</button>
+          <button type="button" class="btn btn-sm btn-peach" id="familyVisitBtn">🏡 زيارة بيت أهلي</button>
+          <button type="button" class="btn btn-sm btn-sky" id="lateWakeupBtn">😴 استيقاظ متأخر</button>
         </div>
       </div>
     </header>
@@ -266,12 +274,39 @@
       <button type="button" class="btn btn-sm" id="endRestDayBtn">إنهاء وضع الراحة</button>
     </div>
 
+    <div class="mode-banner family-visit-banner" id="familyVisitBanner">
+      <div class="mode-banner-text">
+        <span>🏡🤍</span>
+        <span>وضع زيارة بيت أهلي مفعّل 🏡🤍 — تم إخفاء مهام تنظيف الشقة والطبخ الثقيل لتستمتعي بوقتكِ مع أهلكِ، مع إبقاء مهامكِ الأساسية (الصلوات، المكملات، الماء، والأسنان).</span>
+      </div>
+      <button type="button" class="btn btn-sm btn-peach" id="endFamilyVisitBtn">إنهاء وضع الزيارة</button>
+    </div>
+
+    <div class="mode-banner late-wakeup-banner" id="lateWakeupBanner">
+      <div class="mode-banner-text">
+        <span>😴✨</span>
+        <span>وضع الاستيقاظ المتأخر مفعّل 😴✨ — تم إعادة جدولة مهامكِ المتبقية لليوم بهدوء بدءاً من الآن، بدون أي تأنيب أو تصفير لسلسلة إنجازكِ!</span>
+      </div>
+      <button type="button" class="btn btn-sm btn-sky" id="endLateWakeupBtn">إنهاء الوضع</button>
+    </div>
+
     <div class="mode-banner" id="focusModeBanner">
       <div class="mode-banner-text">
         <span>🎯</span>
         <span>وضع التركيز مفعّل — تم إخفاء المهام المكتملة والأقسام الثانوية ليبقى أمامكِ ما تبقّى لليوم فقط بهدوء.</span>
       </div>
       <button type="button" class="btn btn-sm btn-sky" id="exitFocusModeBtn">إغلاق وضع التركيز</button>
+    </div>
+
+    <!-- Auto Low-Energy 5-Minute Meal Savers Banner (appears when energy === 'low') -->
+    <div class="mode-banner low-energy-savers-banner" id="lowEnergySaversBanner">
+      <div class="low-energy-savers-content">
+        <div class="flex-between" style="flex-wrap:wrap; gap:8px; width:100%;">
+          <strong>🔋⚡ طاقتكِ منخفضة اليوم — إليكِ منقذات الـ 5 دقائق (بديل الأكل الجاهز):</strong>
+          <button type="button" class="btn btn-sm btn-mint" data-goto="kitchen">🧊 فتح دليل التجهيز السريع</button>
+        </div>
+        <div class="low-energy-savers-chips" id="lowEnergySaversChips"></div>
+      </div>
     </div>
 
     <!-- ==================== NAVIGATION TABS ==================== -->
@@ -292,6 +327,37 @@
 
     <!-- ==================== TAB 0: BENTO OVERVIEW ==================== -->
     <section class="section-view active" id="tab-overview">
+      <!-- Top Smart Bar: Next Step Now (⚡ الخطوة القادمة الآن) + Iron/Coffee 2h Conflict Alert -->
+      <article class="next-step-now-bar glass-card featured mb-12" id="nextStepNowBar" aria-live="polite">
+        <div class="next-step-top-row">
+          <div class="next-step-now-main">
+            <span class="next-step-badge">⚡ الخطوة القادمة الآن</span>
+            <div class="next-step-text-wrap">
+              <strong id="nextStepNowTitle">جاري تحديد خطوتكِ القادمة...</strong>
+              <div class="next-step-meta" id="nextStepNowMeta"></div>
+            </div>
+          </div>
+          <div class="next-step-actions">
+            <button type="button" class="btn btn-sm btn-mint" id="nextStepDoneBtn">✓ إنجاز الآن</button>
+            <button type="button" class="btn btn-sm btn-sky" id="nextStepTimerBtn" title="تشغيل مؤقت تركيز 5 دقائق لهذه الخطوة">⏱️ 5 د</button>
+            <button type="button" class="btn btn-sm" data-goto="planner" title="الانتقال إلى روتيني اليومي">📋 الروتين</button>
+          </div>
+        </div>
+        <div class="iron-coffee-alert-strip hidden" id="ironCoffeeAlertStrip" role="status" aria-live="polite">
+          <div class="iron-coffee-alert-main">
+            <span class="iron-alert-icon" id="ironCoffeeAlertIcon">🩸⏳</span>
+            <div class="iron-coffee-alert-text">
+              <strong id="ironCoffeeAlertTitle">تنبيه تعارض الحديد والقهوة</strong>
+              <span id="ironCoffeeAlertSub">يُؤجّل شرب قهوة مايكرو والألبان حتى انتهاء الساعتين لضمان امتصاص الحديد</span>
+            </div>
+          </div>
+          <div class="iron-coffee-alert-right">
+            <span class="iron-countdown-pill" id="ironCoffeeCountdown">02:00:00</span>
+            <button type="button" class="btn btn-sm" id="clearIronTimerBtn" title="إلغاء عداد الحديد">✕</button>
+          </div>
+        </div>
+      </article>
+
       <!-- Golden Birthday Greeting Card (Auto-shown on birthday if not mourning) -->
       <article class="glass-card featured birthday-greeting-card hidden mb-12" id="overviewBirthdayCard">
         <div class="flex-between" style="flex-wrap:wrap; gap:10px;">
@@ -344,7 +410,7 @@
               <div class="health-sync-emblem">⌚</div>
               <div>
                 <h2 class="card-title">ملخص صحتي التلقائي (من الآيفون و Supabase)</h2>
-                <p class="card-sub">تحديث تلقائي للخطوات، الماء، وساعات النوم في مكان واحد</p>
+                <p class="card-sub">تحديث تلقائي للخطوات وساعات النوم في مكان واحد</p>
               </div>
             </div>
             <div class="flex-gap">
@@ -362,13 +428,6 @@
               </div>
             </div>
             <div class="glass-card-inner health-stat-tile">
-              <span class="health-stat-icon">💧</span>
-              <div>
-                <div class="text-muted">شرب الماء</div>
-                <strong class="health-stat-val" id="overviewHealthWaterVal">0 مل</strong>
-              </div>
-            </div>
-            <div class="glass-card-inner health-stat-tile">
               <span class="health-stat-icon">🌙</span>
               <div>
                 <div class="text-muted">ساعات النوم</div>
@@ -377,17 +436,22 @@
             </div>
           </div>
 
-          <!-- Compact Weekly 7-Day Health Chart in Overview -->
+          <!-- Compact Weekly 7-Day Health Chart in Overview (Collapsed by default) -->
           <div class="mt-12">
-            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
-              <span class="text-muted" style="font-size:0.84rem;">📊 الرسم البياني الأسبوعي (آخر 7 أيام)</span>
-              <div class="segmented-control" id="overviewWeeklyHealthMetricBtns" role="group" aria-label="مؤشر الرسم الأسبوعي في لوحتي">
-                <button type="button" class="seg-btn active" data-health-metric="steps">👟 خطوات</button>
-                <button type="button" class="seg-btn" data-health-metric="water_ml">💧 ماء</button>
-                <button type="button" class="seg-btn" data-health-metric="sleep_hours">🌙 نوم</button>
+            <button type="button" class="btn btn-sm overview-chart-toggle-btn" id="toggleOverviewWeeklyChartBtn" aria-expanded="false" aria-controls="overviewWeeklyHealthWrap">
+              📊 عرض الرسم البياني الأسبوعي 🔽
+            </button>
+            <div class="hidden mt-12" id="overviewWeeklyHealthWrap">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+                <span class="text-muted" style="font-size:0.84rem;">📊 الرسم البياني الأسبوعي (آخر 7 أيام)</span>
+                <div class="segmented-control" id="overviewWeeklyHealthMetricBtns" role="group" aria-label="مؤشر الرسم الأسبوعي في لوحتي">
+                  <button type="button" class="seg-btn active" data-health-metric="steps">👟 خطوات</button>
+                  <button type="button" class="seg-btn" data-health-metric="water_ml">💧 ماء</button>
+                  <button type="button" class="seg-btn" data-health-metric="sleep_hours">🌙 نوم</button>
+                </div>
               </div>
+              <div class="chart-box" id="overviewWeeklyHealthSvgBox"></div>
             </div>
-            <div class="chart-box" id="overviewWeeklyHealthSvgBox"></div>
           </div>
         </article>
 
@@ -490,14 +554,12 @@
                 <p class="card-sub" id="overviewCatCardSub">وضع التجهيز والاستعداد</p>
               </div>
             </div>
-            <div class="flex-gap">
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <span class="badge badge-peach" id="overviewCatStatusBadge">⏳ بانتظار الوصول</span>
+              <span class="badge badge-gold hidden" id="overviewCatCountdownBadge"></span>
               <span class="badge badge-mint hidden" id="overviewCatDoneBadge">✅ مكتمل</span>
               <button type="button" class="btn btn-sm" data-goto="home">التفاصيل ←</button>
             </div>
-          </div>
-          <div class="flex-between mb-8" style="gap:6px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-sm btn-peach" id="overviewToggleCatModeBtn">⏳ بانتظار استلام قطتي</button>
-            <span class="badge badge-gold hidden" id="overviewCatCountdownBadge"></span>
           </div>
           <div id="overviewCatSummary" class="check-list"></div>
         </article>
@@ -817,8 +879,19 @@
             <div class="flex-gap">
               <span class="badge badge-mint" id="routineProgressBadge">0 / 0 منجز</span>
               <button type="button" class="btn btn-sm" id="routineIronDayToggle" title="تبديل يوم الحديد في الصباح">🩸 يوم حديد: لا</button>
+              <button type="button" class="btn btn-sm btn-peach hidden" id="logIronTakenNowBtn" title="تسجيل أخذ حبة الحديد الآن وتفعيل عداد الساعتين">🩸 أخذت الحديد الآن</button>
+              <button type="button" class="btn btn-sm" id="resetRoutineOrderBtn" title="استعادة الترتيب الافتراضي لمهام الروتين">↺ إعادة الترتيب الافتراضي</button>
               <button type="button" class="btn btn-sm" id="resetDailyRoutineBtn" title="تصفير مهام اليوم">↺ يوم جديد</button>
             </div>
+          </div>
+
+          <!-- 1-Tap Habit Pills (الإنجاز السريع للواجبات الفورية) -->
+          <div class="quick-habit-pills-wrap glass-card-inner mb-12" id="quickHabitPillsWrap">
+            <div class="quick-habit-pills-head">
+              <strong>⚡ الإنجاز السريع للواجبات الفورية (بلمسة واحدة)</strong>
+              <span class="badge badge-mint" id="quickHabitPillsCount">0 / 6</span>
+            </div>
+            <div class="quick-habit-pills-row" id="quickHabitPillsBar" role="group" aria-label="كبسولات الإنجاز السريع"></div>
           </div>
 
           <div class="segmented-control mb-12" style="width:100%;" role="group" aria-label="وضع الروتين اليومي">
@@ -836,6 +909,29 @@
           </div>
 
           <div class="routine-phases-grid" id="dailyRoutinePhasesGrid"></div>
+
+          <!-- Add New Routine Task with Optional Time & Priority -->
+          <div class="glass-card-inner mt-12">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+              <strong>➕ إضافة مهمة جديدة لروتيني اليومي</strong>
+              <span class="text-muted" style="font-size:0.78rem;">↕️ يمكنكِ سحب أي مهمة لإعادة ترتيبها أو تعديل ساعتها وأولويتها</span>
+            </div>
+            <div class="form-row">
+              <select id="newRoutinePhaseSelect" style="flex:0.6 1 130px;">
+                <option value="morning">🌅 الصباح</option>
+                <option value="noon">☀️ الظهر</option>
+                <option value="evening">🌇 العصر / المساء</option>
+                <option value="bedtime">🌙 قبل النوم</option>
+              </select>
+              <input type="text" id="newRoutineTextInput" placeholder="اسم المهمة (مثلاً: شاي فيدا، إخراج الدجاج...)" style="flex:1.4 1 190px;" />
+              <input type="text" id="newRoutineTimeInput" placeholder="الساعة اختيارياً (مثل 12:30 م)" style="flex:0.65 1 135px;" />
+              <select id="newRoutinePrioritySelect" style="flex:0.75 1 150px;">
+                <option value="essential">⭐ أساسي لا يُؤجّل</option>
+                <option value="flexible">🌿 مرن حسب الطاقة</option>
+              </select>
+              <button type="button" class="btn btn-sm btn-mint" id="addRoutineTaskBtn" style="flex:0 0 auto;">+ إضافة</button>
+            </div>
+          </div>
 
           <!-- Pinned Medical Reminders -->
           <div class="glass-card-inner mt-16 medical-reminders-panel" id="medicalRemindersPanel">
@@ -1052,6 +1148,73 @@
     <!-- ==================== TAB 2: CAREER, STEP & DOROOB ==================== -->
     <section class="section-view" id="tab-career">
       <div class="bento-grid">
+        <!-- Career Path & Future Job Preparation -->
+        <article class="glass-card featured span-6 rest-deferrable" id="careerPathCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">📊 تحليل البيانات (Excel, SQL, Power BI) + اللغات</h2>
+              <p class="card-sub">مساركِ المهني بجانب اختبار STEP — ابني مهاراتكِ بخطوات هادئة ومستمرة 💼</p>
+            </div>
+            <span class="badge badge-gold" id="careerSkillsBadge">0 / 0 مهارة</span>
+          </div>
+
+          <div class="glass-card-inner mb-12">
+            <label class="text-muted" for="careerTargetRoleInput">🎯 التخصص / المسار الوظيفي المستهدف</label>
+            <div class="form-row mt-8">
+              <input type="text" id="careerTargetRoleInput" placeholder="مثلاً: إدارة مشاريع، تسويق رقمي، تصميم جرافيك، موارد بشرية..." />
+              <button type="button" class="btn btn-gold btn-sm" style="flex:0 0 auto;" id="saveCareerTargetRoleBtn">💾 حفظ المسار</button>
+            </div>
+            <div class="flex-between mt-8" style="flex-wrap:wrap; gap:8px;">
+              <span class="text-muted" id="careerSavedRoleHint" style="font-size:0.82rem;">لم يتم تحديد المسار المستهدف بعد</span>
+              <span class="badge badge-mint" id="careerLearningBadge">🐼 خطوات التعلم: 0</span>
+            </div>
+          </div>
+
+          <div class="flex-between mb-12" style="flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn btn-mint btn-sm" id="careerLearnStepBtn">🐼 خطوة تعلم 15 دقيقة اليوم</button>
+            <span class="text-muted" id="careerLearnTodayStatus" style="font-size:0.8rem;">15 دقيقة فقط تصنع فرقاً كبيراً ✨</span>
+          </div>
+
+          <div class="form-row mb-12">
+            <input type="text" id="careerSkillInput" placeholder="أضيفي مهارة أو متطلب وظيفي (مثلاً: Excel متقدم، تحديث السيرة الذاتية...)" />
+            <button type="button" class="btn btn-primary btn-sm" style="flex:0 0 auto;" id="addCareerSkillBtn">+ إضافة مهارة</button>
+          </div>
+
+          <div id="careerSkillsList" class="check-list"></div>
+        </article>
+
+        <!-- Mom's Store Assistance Schedule -->
+        <article class="glass-card featured span-6 rest-deferrable" id="momStoreCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🛍️ تأسيس متجر والدتي الإلكتروني</h2>
+              <p class="card-sub">مهام مجدولة بوقت محدد ومنفصلة بدون أن تطغى على وقتكِ الشخصي أو رياضتكِ 🌿</p>
+            </div>
+            <span class="badge badge-peach" id="momStoreCountBadge">0 / 0 منجز</span>
+          </div>
+
+          <div class="glass-card-inner mb-12 mom-store-boundary-note">
+            <span>🛡️ <strong>حدود متوازنة:</strong> حدّدي الأيام أو الساعات المخصصة للمتجر هنا فقط لتبقى واضحة ومحترمة لوقتكِ الخاص ورياضتكِ.</span>
+          </div>
+
+          <div class="form-row mb-8">
+            <input type="text" id="momStoreTaskInput" placeholder="المهمة المطلوبة (مثلاً: تصوير منتجات، ترتيب، رد على العملاء...)" />
+          </div>
+          <div class="form-row mb-12">
+            <input type="text" id="momStoreTimeInput" placeholder="اليوم / الساعات (مثلاً: الإثنين 4-5 م)" />
+            <select id="momStoreCatSelect" style="flex:0.65 1 130px;">
+              <option value="تصوير 📸">📸 تصوير</option>
+              <option value="ترتيب 📦">📦 ترتيب</option>
+              <option value="رد على العملاء 💬">💬 رد على العملاء</option>
+              <option value="تنسيق وطلبات 🎀">🎀 تنسيق وطلبات</option>
+              <option value="مهمة أخرى ✨">✨ أخرى</option>
+            </select>
+            <button type="button" class="btn btn-gold btn-sm" style="flex:0 0 auto;" id="addMomStoreTaskBtn">+ إضافة</button>
+          </div>
+
+          <div id="momStoreTasksList" class="check-list"></div>
+        </article>
+
         <!-- STEP Readiness Gauge & Mock Scores -->
         <article class="glass-card featured span-6 rest-deferrable">
           <div class="card-head">
@@ -1219,19 +1382,27 @@
         </article>
 
         <!-- Dual-Apartment Cleaning & Moving Organization Card -->
-        <article class="glass-card featured span-12 dual-cleaning-card" id="dualAptCleaningCard">
+        <article class="glass-card featured span-12 dual-cleaning-card family-visit-hide" id="dualAptCleaningCard">
           <div class="card-head">
             <div>
               <h2 class="card-title">✨ جدول التنظيف وتنظيم الشقتين</h2>
               <p class="card-sub">تنقّلي بمرونة بين خطة تجهيز الشقة الجديدة وفرز الشنط، وبين الجدول الدائم بعد الاستقرار</p>
             </div>
-            <div class="flex-gap">
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-mint" id="graduateMovingBtn">🎉 تم الانتقال والاستقرار بحمد الله</button>
               <span class="badge badge-gold" id="cleaningModeProgressBadge">0 / 0 منجز</span>
               <button type="button" class="btn btn-sm btn-primary" id="openAddCleaningTaskBtn">+ إضافة مهمة 🧹</button>
             </div>
           </div>
 
-          <div class="segmented-control mb-12" style="width:100%;" role="group" aria-label="وضع جدول التنظيف">
+          <div id="movingSettledBanner" class="glass-card-inner mb-12 hidden" style="border-color: var(--accent-mint);">
+            <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+              <span id="movingSettledDateText" style="font-size:0.86rem; font-weight:600;">🏡✨ تم الانتقال والاستقرار بحمد الله</span>
+              <button type="button" class="btn btn-sm" id="restoreMovingModeBtn">📦 عرض أرشيف مهام النقل</button>
+            </div>
+          </div>
+
+          <div class="segmented-control mb-12" id="cleaningModeSegmentedWrap" style="width:100%;" role="group" aria-label="وضع جدول التنظيف">
             <button type="button" class="seg-btn active" style="flex:1;justify-content:center;" id="cleaningModeMovingBtn" data-cleaning-mode="moving">
               📦 وضع الانتقال وتجهيز الشقة الجديدة
             </button>
@@ -1243,8 +1414,127 @@
           <div id="cleaningScheduleBody"></div>
         </article>
 
+        <!-- Apartment Cleaning Supplies & Detergents Inventory Card -->
+        <article class="glass-card featured span-12 cleaning-supplies-card family-visit-hide" id="cleaningSuppliesCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🧴🫧 مخزون منظفات الشقة</h2>
+              <p class="card-sub">تابعي توفر منظفات وأدوات الشقة — اختيار «🔴 نفد» يضيف الصنف تلقائياً لقائمة المقاضي الذكية 🛒</p>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-mint" id="cleaningSuppliesCountBadge">0 أصناف</span>
+            </div>
+          </div>
+
+          <div id="cleaningSuppliesList" class="cleaning-supplies-grid mb-12"></div>
+
+          <div class="glass-card-inner">
+            <div class="mb-8"><strong>➕ إضافة أداة أو منظف جديد للمخزون</strong></div>
+            <div class="form-row">
+              <input type="text" id="newCleaningSupplyNameInput" placeholder="اسم المنظف أو الأداة (مثلاً: معطر مفروشات، ممسحة غيار...)" style="flex:1.4 1 180px;" />
+              <select id="newCleaningSupplyStatusSelect" style="flex:0.65 1 130px;">
+                <option value="available" selected>🟢 متوفر</option>
+                <option value="low">🟡 قارب</option>
+                <option value="out">🔴 نفد</option>
+              </select>
+              <button type="button" class="btn btn-sm btn-mint" id="addCleaningSupplyBtn" style="flex:0 0 auto;">+ إضافة للمخزون</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Emergency Go-Bag / Outing Bag Card -->
+        <article class="glass-card featured span-12" id="goBagCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">👜 حقيبة الطوارئ / شنطة الخروج (Go-Bag)</h2>
+              <p class="card-sub">قائمة سريعة قابلة للتصفير قبل كل خروج (مضاد الهيستامين، شاحن الآيباد، مرطب اليدين، مغلفات الرشاقة السعيدة)</p>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-gold" id="goBagCountBadge">0 / 4 جاهز</span>
+              <button type="button" class="btn btn-sm" id="resetGoBagBtn" title="تصفير الشنطة للخروج القادم">↺ تصفير الشنطة</button>
+            </div>
+          </div>
+
+          <div class="form-row mb-12">
+            <input type="text" id="newGoBagInput" placeholder="أضيفي غرضاً لشنطة الخروج (مثلاً: عطر صغير، مناديل، شاحن جوال...)" />
+            <button type="button" class="btn btn-sm btn-gold" id="addGoBagBtn" style="flex:0 0 auto;">+ إضافة للشنطة</button>
+          </div>
+
+          <div id="goBagList" class="check-list"></div>
+        </article>
+
+        <!-- Husband Corner & Touches of Care -->
+        <article class="glass-card featured span-12 husband-corner-card" id="husbandCornerCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🤍 ركن تفضيلات ولمسات الاهتمام بزوجي</h2>
+              <p class="card-sub">مرجع دائم لتفضيلاته، لمسات اهتمام أسبوعية لطيفة، وتذكيرات مناسباتكم الخاصة ✨</p>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-peach" id="husbandTouchesBadge">0 / 0 لمسة</span>
+              <button type="button" class="btn btn-sm" id="resetHusbandTouchesBtn" title="تصفير لمسات الأسبوع">↺ أسبوع جديد</button>
+            </div>
+          </div>
+
+          <div class="husband-corner-grid">
+            <!-- Quick Preferences (Permanent Reference) -->
+            <div class="glass-card-inner">
+              <div class="flex-between mb-8">
+                <strong>☕ تفضيلات سريعة (مرجع دائم)</strong>
+                <button type="button" class="btn btn-sm btn-gold" id="saveHusbandPrefsBtn">💾 حفظ التفضيلات</button>
+              </div>
+              <div class="husband-prefs-grid">
+                <div>
+                  <label class="text-muted" for="husbandPrefDrink">☕ مشروبه المفضل</label>
+                  <input type="text" id="husbandPrefDrink" placeholder="مثلاً: كورتادو، شاي كرك، قهوة سوداء..." />
+                </div>
+                <div>
+                  <label class="text-muted" for="husbandPrefFood">🍽️ أكلته المفضلة</label>
+                  <input type="text" id="husbandPrefFood" placeholder="مثلاً: كبسة، باستا، مشاوي، حلى معين..." />
+                </div>
+                <div>
+                  <label class="text-muted" for="husbandPrefSizes">👔 مقاساته (ملابس / أحذية / عطر)</label>
+                  <input type="text" id="husbandPrefSizes" placeholder="مثلاً: تيشيرت L، حذاء 43، عطره المفضل..." />
+                </div>
+                <div>
+                  <label class="text-muted" for="husbandPrefLoves">🤍 أشياء تسعده</label>
+                  <input type="text" id="husbandPrefLoves" placeholder="مثلاً: سهرة هادئة، رسالة لطيفة، هدايا عملية..." />
+                </div>
+              </div>
+            </div>
+
+            <!-- Weekly Touches of Care -->
+            <div class="glass-card-inner">
+              <div class="flex-between mb-8">
+                <strong>🌷 لمسة اهتمام أسبوعية</strong>
+                <span class="text-muted" style="font-size:0.78rem;">قابلة للإضافة والتعديل والتحديث</span>
+              </div>
+              <div class="form-row mb-12">
+                <input type="text" id="husbandTouchInput" placeholder="أضيفي لمسة لطيفة (مثلاً: تحضير قهوته، عشاء مميز، رسالة تقدير...)" />
+                <button type="button" class="btn btn-primary btn-sm" style="flex:0 0 auto;" id="addHusbandTouchBtn">+ إضافة</button>
+              </div>
+              <div id="husbandTouchesList" class="check-list"></div>
+            </div>
+          </div>
+
+          <!-- Special Occasions Reminders -->
+          <div class="glass-card-inner mt-12">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+              <strong>🎉 تذكيرات مناسباتنا الخاصة</strong>
+              <span class="badge badge-gold" id="husbandOccasionsCountBadge">0 مناسبة</span>
+            </div>
+            <div class="form-row mb-12">
+              <input type="text" id="husbandOccTitleInput" placeholder="اسم المناسبة (مثلاً: ذكرى زواجنا، يوم ميلاده، مفاجأة...)" />
+              <input type="date" id="husbandOccDateInput" style="flex:0.55 1 140px;" />
+              <input type="text" id="husbandOccNoteInput" placeholder="فكرة هدية أو ملاحظة (اختياري)" />
+              <button type="button" class="btn btn-gold btn-sm" style="flex:0 0 auto;" id="addHusbandOccBtn">+ تذكير</button>
+            </div>
+            <div id="husbandOccasionsList" class="check-list"></div>
+          </div>
+        </article>
+
         <!-- 7 Rooms Distributed Strictly Sun-Wed -->
-        <article class="glass-card span-12 work-only rest-deferrable">
+        <article class="glass-card span-12 work-only rest-deferrable family-visit-hide">
           <div class="card-head">
             <div>
               <h2 class="card-title">🏡 جدول تنظيف الغرف الـ 7 (الأحد إلى الأربعاء فقط)</h2>
@@ -1256,7 +1546,7 @@
         </article>
 
         <!-- Smart Recurring Cleaning Tasks -->
-        <article class="glass-card span-12 work-only rest-deferrable">
+        <article class="glass-card span-12 work-only rest-deferrable family-visit-hide">
           <div class="card-head">
             <div>
               <h2 class="card-title">🔄 مهام التنظيف المتكررة والذكية 🏡</h2>
@@ -1312,6 +1602,46 @@
     <!-- ==================== TAB 4: FINANCIAL ADVISOR & DUAL WALLET ==================== -->
     <section class="section-view" id="tab-finance">
       <div class="bento-grid">
+        <!-- Monthly Progress Insights Card (📊 تقرير التقدم الشهري) -->
+        <article class="glass-card featured span-12 monthly-insights-card" id="monthlyInsightsCard">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="insights-emblem">📊</div>
+              <div>
+                <h2 class="card-title">📊 تقرير التقدم الشهري (Monthly Insights)</h2>
+                <p class="card-sub" id="monthlyInsightsSubtitle">ملخص التزامكِ بالعادات، أيام عدم الصرف، وتطوّر الوزن هذا الشهر</p>
+              </div>
+            </div>
+            <span class="badge badge-gold" id="monthlyInsightsMonthBadge">الشهر الحالي</span>
+          </div>
+          <div class="monthly-insights-grid" id="monthlyInsightsGrid">
+            <div class="glass-card-inner insight-tile">
+              <span class="insight-tile-icon">🏆</span>
+              <div class="insight-tile-body">
+                <span class="text-muted">أكثر عادة التزمتِ بها</span>
+                <strong class="insight-tile-val" id="insightTopHabitVal">--</strong>
+                <span class="insight-tile-sub" id="insightTopHabitSub">سجّلي مهامكِ اليومية لحساب الالتزام</span>
+              </div>
+            </div>
+            <div class="glass-card-inner insight-tile">
+              <span class="insight-tile-icon">🌿</span>
+              <div class="insight-tile-body">
+                <span class="text-muted">أيام عدم الصرف هذا الشهر</span>
+                <strong class="insight-tile-val text-gold" id="insightNoSpendVal">0 يوم</strong>
+                <span class="insight-tile-sub" id="insightNoSpendSub">من تقويم المصاريف الشهري</span>
+              </div>
+            </div>
+            <div class="glass-card-inner insight-tile">
+              <span class="insight-tile-icon">⚖️</span>
+              <div class="insight-tile-body">
+                <span class="text-muted">مقدار التغيّر في الوزن</span>
+                <strong class="insight-tile-val" id="insightWeightDeltaVal">--</strong>
+                <span class="insight-tile-sub" id="insightWeightDeltaSub">مقارنة قياسات InBody</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
         <!-- Wallet 1: Personal Income & 3-Bucket Splitter + Savings Jar -->
         <article class="glass-card featured span-6">
           <div class="card-head">
@@ -1454,8 +1784,14 @@
     <!-- ==================== TAB 5: SHARED KITCHEN, DESSERT & WATER ==================== -->
     <section class="section-view" id="tab-kitchen">
       <div class="bento-grid">
+        <!-- Daily Calories & Macros Tracker Card (Synced with Fitness Tab) -->
+        <article class="glass-card featured span-12 calories-tracker-card" data-calories-card="kitchen"></article>
+
+        <!-- Food Wisdom Card: Ahl al-Bayt (AS) Etiquette + Scientific Benefits (Collapsible) -->
+        <article class="glass-card featured span-12 food-wisdom-card" id="foodWisdomCard"></article>
+
         <!-- Meal Schedules & Husband Meal Prep -->
-        <article class="glass-card featured span-7">
+        <article class="glass-card featured span-7 family-visit-hide">
           <div class="card-head">
             <div>
               <h2 class="card-title">🍽️ المطبخ المشترك وتجهيز الوجبات</h2>
@@ -1540,6 +1876,71 @@
           </div>
         </article>
 
+        <!-- Prep & Fast Storage Guide + Freezer Stock Log (Alternative to Fast Food) -->
+        <article class="glass-card featured span-12 prep-storage-card family-visit-hide" id="prepStorageGuideCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🧊🥡 دليل الحفظ وملصق الفريزر</h2>
+              <p class="card-sub">حفظ الخضار والبروتين والساوردو مسبقاً + منقذات الـ 5 دقائق وسجل ملصق الفريزر المصغر</p>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-sky" id="freezerStockCountBadge">❄️ 0 أصناف بالفريزر</span>
+            </div>
+          </div>
+
+          <div class="prep-guide-grid mb-12" id="prepGuideSectionsGrid"></div>
+
+          <!-- 5-Minute Savers Box -->
+          <div class="glass-card-inner mb-12 quick-savers-box" id="prepQuickSaversBox">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+              <strong>⚡ منقذات الـ 5 دقائق (تظهر تلقائياً عند اختيار طاقتي منخفضة 🔋)</strong>
+              <span class="badge badge-peach" id="quickSaversEnergyTag">جاهزة للطوارئ</span>
+            </div>
+            <div id="prepQuickSaversList" class="check-list"></div>
+          </div>
+
+          <!-- Custom Storage Tips + Add to Groceries -->
+          <div class="glass-card-inner mb-12">
+            <div class="mb-8"><strong>💡 نصائحي الإضافية للحفظ أو غرض للمقاضي</strong></div>
+            <div class="form-row mb-8">
+              <input type="text" id="newPrepTipInput" placeholder="أضيفي نصيحة حفظ سريعة أو غرضاً تريدين إضافته للمقاضي..." />
+              <button type="button" class="btn btn-sm btn-mint" id="addPrepTipBtn" style="flex:0 0 auto;">+ حفظ كنصيحة</button>
+              <button type="button" class="btn btn-sm btn-gold" id="addPrepToGroceryBtn" style="flex:0 0 auto;">🛒 أضف للمقاضي</button>
+            </div>
+            <div id="prepCustomTipsList" class="check-list"></div>
+          </div>
+
+          <!-- Mini Freezer Sticker Log (`freezerStock`) -->
+          <div class="glass-card-inner">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+              <strong>❄️ سجل ملصق الفريزر المصغر</strong>
+              <span class="text-muted" style="font-size:0.8rem;">تابعي الأصناف المفرزة وتاريخ التفريز والكمية المتبقية</span>
+            </div>
+            <div class="form-row mb-12">
+              <input type="text" id="freezerItemNameInput" placeholder="الصنف المفرز (مثلاً: صدور دجاج متبلة، شرائح ساوردو...)" style="flex:1.4 1 180px;" />
+              <input type="text" id="freezerItemQtyInput" placeholder="الكمية (مثلاً: 4 حصص)" style="flex:0.7 1 110px;" />
+              <input type="date" id="freezerItemDateInput" style="flex:0.65 1 130px;" />
+              <button type="button" class="btn btn-sm btn-sky" id="addFreezerItemBtn" style="flex:0 0 auto;">+ تسجيل بالفريزر ❄️</button>
+            </div>
+            <div id="freezerStockList" class="check-list"></div>
+          </div>
+        </article>
+
+        <!-- Happy Fitness Specialist Products Warehouse (Synced with Health Tab) -->
+        <article class="glass-card featured span-12 specialist-stock-card" id="kitchenSpecialistStockCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🌿 مستودع منتجات الرشاقة السعيدة (منتجات الأخصائية)</h2>
+              <p class="card-sub">متابعة مخزون منتجات الأخصائية والتوقيت وإدراجها أو استبدالها في روتينكِ اليومي بضغطة زر</p>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-mint" data-specialist-count-badge>7 منتجات</span>
+              <button type="button" class="btn btn-sm btn-gold" data-open-specialist-summary="stock">📋 ملخص لزيارة الأخصائية</button>
+            </div>
+          </div>
+          <div class="specialist-stock-container" data-specialist-stock-root="kitchen"></div>
+        </article>
+
         <!-- Smart Hydration Tracker (ml / L + Custom Presets) -->
         <article class="glass-card span-5">
           <div class="card-head">
@@ -1586,6 +1987,7 @@
               <h2 class="card-title">🛒 قائمة المشتريات الذكية</h2>
               <p class="card-sub">مشترياتي + مشتريات زوجي</p>
             </div>
+            <button type="button" class="btn btn-sm btn-mint" id="copyGroceriesWhatsappBtn" title="نسخ نواقص المطبخ ومنظفات الشقة ومستلزمات القطة مرتبة للواتساب">📲 نسخ المقاضي مرتبة للواتساب</button>
           </div>
 
           <div class="form-row mb-8">
@@ -1983,12 +2385,15 @@
 
               <!-- 4. Sourdough & Protein Recipe Book -->
               <div class="glass-card-inner sp-box sp-recipes-box">
-                <div class="flex-between mb-8">
+                <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
                   <div>
                     <strong class="sp-box-title">📖 دفتر وصفات «ساوردو & بروتين» المفضلة</strong>
                     <div class="text-muted">احفظي وصفاتكِ المفضلة وأرسلي مكوناتها للمقاضي بضغطة زر</div>
                   </div>
-                  <span class="badge badge-peach" id="spRecipesCountBadge">0 وصفات</span>
+                  <div class="flex-gap" style="flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm btn-plum" id="aiSuggestBookRecipeBtn">📖✨ اقتراح وصفة جديدة لكتبي من مخزوني</button>
+                    <span class="badge badge-peach" id="spRecipesCountBadge">0 وصفات</span>
+                  </div>
                 </div>
 
                 <div class="sp-recipe-form mb-12">
@@ -2014,6 +2419,36 @@
 
           <!-- ========== SUB-TAB 2: PANTRY INVENTORY ========== -->
           <div class="sp-tab-panel" id="sp-panel-pantry">
+            <!-- Auto-Categorize Unified Pantry Input + Collapsible 1-Tap Quick Fill -->
+            <div class="pantry-smart-input-card glass-card-inner mb-12">
+              <div class="pantry-smart-head">
+                <div>
+                  <strong class="pantry-smart-title">✍️ أضيفي أي أصناف (مفصولة بفاصلة) وسيتم تصنيفها تلقائياً ✨</strong>
+                  <p class="text-muted" style="font-size:0.8rem; margin:2px 0 0;">توزيع تلقائي ذكي على الحبوب، البروتينات، البهارات، الخضار، الفواكه، الألبان، أو الزيوت والصوصات</p>
+                </div>
+                <button type="button" class="btn btn-sm btn-gold" id="togglePantryQuickFillBtn" aria-expanded="false" aria-controls="pantryQuickFillPanel">
+                  ⚡ تعبئة سريعة للأصناف الشائعة 🔽
+                </button>
+              </div>
+
+              <div class="form-row mt-8">
+                <input type="text" id="pantryAutoInput" placeholder="مثال: أرز بسمتي، صدور دجاج، كمون، خيار، حليب خالي اللاكتوز..." />
+                <button type="button" class="btn btn-sm btn-mint" style="flex:0 0 auto;" id="pantryAutoAddBtn">+ إضافة وتصنيف تلقائي ✨</button>
+              </div>
+
+              <!-- Collapsible 1-Tap Quick-Fill 7-Category Panel -->
+              <div class="pantry-quickfill-panel hidden mt-12" id="pantryQuickFillPanel">
+                <div class="flex-between mb-10" style="flex-wrap:wrap; gap:8px;">
+                  <span class="text-muted" style="font-size:0.82rem;">اختاري وجهة الإضافة بلمسة واحدة:</span>
+                  <div class="segmented-control" id="pantryQuickFillModeGroup" role="group" aria-label="وجهة التعبئة السريعة">
+                    <button type="button" class="seg-btn active" data-qf-mode="pantry">🫙 إضافة إلى مخزون مطبخي (متوفر 🟢)</button>
+                    <button type="button" class="seg-btn" data-qf-mode="grocery">🛒 إضافة إلى قائمة المقاضي</button>
+                  </div>
+                </div>
+                <div class="pantry-qf-accordion" id="pantryQuickFillAccordion"></div>
+              </div>
+            </div>
+
             <!-- Top Actions Bar: Smart Copy for Notebook + Add Category -->
             <div class="pantry-toolbar glass-card-inner mb-12">
               <div class="pantry-toolbar-info">
@@ -2184,6 +2619,21 @@
     <!-- ==================== TAB 6: FEMININE HEALTH, SUPPLEMENTS & EXPIRY ==================== -->
     <section class="section-view" id="tab-health">
       <div class="bento-grid">
+        <!-- Happy Fitness Specialist Products Warehouse (7 Pre-filled Products) -->
+        <article class="glass-card featured span-12 specialist-stock-card" id="healthSpecialistStockCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🌿 مستودع منتجات الرشاقة السعيدة (منتجات الأخصائية)</h2>
+              <p class="card-sub">تعديل الكميات والحالة وإدراج أو استبدال أي منتج في روتينكِ اليومي مباشرة</p>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-mint" data-specialist-count-badge>7 منتجات</span>
+              <button type="button" class="btn btn-sm btn-gold" data-open-specialist-summary="stock">📋 ملخص لزيارة الأخصائية</button>
+            </div>
+          </div>
+          <div class="specialist-stock-container" data-specialist-stock-root="health"></div>
+        </article>
+
         <!-- Cycle, Ovulation & Mood Calendar -->
         <article class="glass-card featured span-6">
           <div class="card-head">
@@ -2239,6 +2689,42 @@
           </div>
 
           <div id="supplementsList" class="check-list"></div>
+        </article>
+
+        <!-- Pregnancy Preparation & Medical Follow-up Plan -->
+        <article class="glass-card featured span-12 pregnancy-prep-card" id="pregnancyPrepCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🌸 خطتي للاستعداد للحمل والفحوصات</h2>
+              <p class="card-sub">متابعة هادئة ومرتبة للخطوات الطبية والفحوصات وتوصيات الطبيبة ✨</p>
+            </div>
+            <span class="badge badge-mint" id="pregnancyPrepBadge">0 / 4 خطوات</span>
+          </div>
+
+          <div class="pregnancy-prep-grid">
+            <!-- Medical Checklist -->
+            <div class="glass-card-inner">
+              <div class="flex-between mb-8">
+                <strong>🩺 قائمة متابعة الفحوصات والخطوات الطبية</strong>
+                <span class="text-muted" style="font-size:0.78rem;">اضغطي للتحديد أو ✏️ للتعديل</span>
+              </div>
+              <div class="form-row mb-12">
+                <input type="text" id="pregPrepItemInput" placeholder="أضيفي فحصاً أو خطوة طبية جديدة..." />
+                <button type="button" class="btn btn-primary btn-sm" style="flex:0 0 auto;" id="addPregPrepItemBtn">+ إضافة</button>
+              </div>
+              <div id="pregPrepChecklist" class="check-list"></div>
+            </div>
+
+            <!-- Medical Notes -->
+            <div class="glass-card-inner">
+              <div class="flex-between mb-8">
+                <strong>📝 ملاحظات طبية (نتائج التحاليل وتوصيات الطبيبة)</strong>
+                <button type="button" class="btn btn-sm btn-gold" id="savePregPrepNotesBtn">💾 حفظ الملاحظات</button>
+              </div>
+              <textarea id="pregPrepNotesInput" rows="7" placeholder="دوّني هنا نتائج التحاليل، أسماء الأدوية والجرعات، موعد أشعة الصبغة، وتوصيات الطبيبة..."></textarea>
+              <div class="text-muted mt-8" id="pregPrepNotesSavedAt" style="font-size:0.78rem;">تُحفظ تلقائياً مع بياناتكِ بأمان 🔒</div>
+            </div>
+          </div>
         </article>
 
         <!-- Smart Recurring Self-Care Tasks -->
@@ -2336,6 +2822,9 @@
           <div id="skincareProductsList" class="bento-grid skincare-products-grid"></div>
         </article>
 
+        <!-- Periodic Health Labs & Salon/Dental Care Budget Card (Synced with Fitness Tab) -->
+        <article class="glass-card featured span-12 periodic-health-care-card" data-periodic-health-card="health"></article>
+
         <!-- Periodic Renewal & Expiry Countdowns -->
         <article class="glass-card span-12">
           <div class="card-head">
@@ -2366,7 +2855,11 @@
               <h2 class="card-title">🧬 بياناتي الحيوية الثابتة والقياسات (العمر، الطول، والهدف)</h2>
               <p class="card-sub">حساب تلقائي لمؤشر كتلة الجسم BMI من الطول الثابت وآخر قياس InBody مع تتبع الوزن المتبقي للهدف</p>
             </div>
-            <span class="badge badge-mint" id="bioBmiCategoryBadge">جاهز للحساب ✨</span>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-mint" id="copySpecialistVisitDirectBtn">🩺 نسخ ملخص زيارة الأخصائية</button>
+              <button type="button" class="btn btn-sm btn-gold" id="openVisitSummaryBtn">📋 عرض تفاصيل الزيارة</button>
+              <span class="badge badge-mint" id="bioBmiCategoryBadge">جاهز للحساب ✨</span>
+            </div>
           </div>
 
           <div class="bio-stats-grid mb-12">
@@ -2440,6 +2933,9 @@
             </div>
           </div>
         </article>
+
+        <!-- Daily Calories & Macros Tracker Card (Synced with Kitchen Tab) -->
+        <article class="glass-card featured span-12 calories-tracker-card" data-calories-card="fitness"></article>
 
         <!-- Planfit Shaping Plan (6 Weeks) + Face/Neck Routine + Back Reach Challenge -->
         <article class="glass-card featured span-5">
@@ -2721,12 +3217,15 @@
           <div class="chart-box" id="weeklyHealthSvgBox"></div>
         </article>
 
+        <!-- Periodic Health Labs & Salon/Dental Care Budget Card (Synced with Health Tab) -->
+        <article class="glass-card featured span-12 periodic-health-care-card" data-periodic-health-card="fitness"></article>
+
         <!-- 3-Color Appointments, Events & Guest Hosting Prep -->
         <article class="glass-card span-12">
           <div class="card-head">
             <div>
               <h2 class="card-title">📅 المواعيد والمناسبات واستقبال الضيوف</h2>
-              <p class="card-sub">🔵 طبي وInBody • 🍑 بيطري للقطة • 🟡 STEP ومناسبات • 🫖 تحضير استقبال ضيوف</p>
+              <p class="card-sub">🔵 طبي وInBody • 🍑 بيطري للقطة • 🟡 مناسبة سعيدة / عيد / STEP • 🫖 تحضير استقبال ضيوف</p>
             </div>
             <button type="button" class="btn btn-sm btn-peach" id="quickGuestPrepBtn">🫖 تحضير استقبال ضيوف</button>
           </div>
@@ -2737,7 +3236,7 @@
             <select id="apptCatSelect">
               <option value="medical">🔵 طبي / InBody</option>
               <option value="vet">🍑 بيطري لقطتي</option>
-              <option value="event">🟡 STEP / مناسبة سعيدة</option>
+              <option value="event">🟡 مناسبة سعيدة / عيد / عزيمة</option>
               <option value="guests">🫖 تحضير استقبال ضيوف</option>
             </select>
             <input type="text" id="apptPrepInput" placeholder="تجهيزات إضافية مفصولة بفاصلة (اختياري)..." />
@@ -2759,6 +3258,20 @@
               </div>
             </div>
             <div class="text-muted" id="guestMajlisPreview" style="font-size:0.82rem;"></div>
+          </div>
+
+          <!-- Smart Event Prep Suggestion Banner (Auto-shown when adding a happy event) -->
+          <div id="smartEventPrepBanner" class="glass-card-inner smart-event-prep-banner mb-12 hidden" aria-live="polite">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+              <strong id="smartEventPrepText">✨ مناسبة سعيدة! هل تودين تجهيز موعد (مشغل / أظافر / حنّاء) قبل المناسبة؟</strong>
+              <span class="badge badge-gold" id="smartEventPrepDateBadge"></span>
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-peach" data-event-prep-opt="nails">💅 أظافر ومشغل (150 ر.س)</button>
+              <button type="button" class="btn btn-sm btn-mint" data-event-prep-opt="henna">🌿 نقش حنّاء (120 ر.س)</button>
+              <button type="button" class="btn btn-sm btn-gold" data-event-prep-opt="full">✨ باقة كاملة (320 ر.س)</button>
+              <button type="button" class="btn btn-sm" data-event-prep-opt="skip">تخطي</button>
+            </div>
           </div>
 
           <div id="appointmentsList" class="bento-grid" style="gap:10px;"></div>
@@ -3104,8 +3617,12 @@
         <button type="button" class="btn btn-icon btn-sm" data-close-modal="syncModal">✕</button>
       </div>
       <div class="glass-card-inner mb-12" id="syncStatusSummary"></div>
+      <div class="flex-between mb-12" style="gap:8px; flex-wrap:wrap;">
+        <span class="text-muted" style="font-size:0.82rem;">☁️ مزامنة كاملة لبيانات التطبيق مع جدول <code>auraflow_backup</code> + صحة الآيفون</span>
+        <button type="button" class="btn btn-sm btn-sky" id="syncAllCloudNowBtn">☁️ مزامنة الكل الآن</button>
+      </div>
       <p class="text-muted mb-8">
-        بنية البيانات في AuraFlow مهيأة تلقائياً بمعرّف جهاز وطوابع زمنية وإصدار مخطط (Schema v4) لتدعم الربط السحابي مع <strong>Firebase Firestore</strong> مستقبلاً لاستخدامه على الجوال والكمبيوتر معاً بدون فقدان أي بيانات.
+        بنية البيانات في AuraFlow تحفظ تلقائياً في السحابة عبر <strong>Supabase</strong> (بتهدئة ذكية 3 ثوانٍ) وتجلب أحدث نسخة عند فتح التطبيق على الآيباد أو الجوال بدون فقدان أي بيانات.
       </p>
       <div class="check-list mb-12">
         <strong style="font-size:0.9rem;">⌚ ربط صحة الآيفون السحابي (Supabase `daily_health`)</strong>
@@ -3128,6 +3645,25 @@
         <div class="flex-gap">
           <button type="button" class="btn btn-sm btn-gold" id="modalExportJsonBtn">⬇️ تصدير JSON الآن</button>
           <button type="button" class="btn btn-sm btn-primary" id="saveCloudCfgBtn">حفظ إعدادات السحابة</button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="glass-card-inner mb-12" id="privacyPinSettingsBox">
+        <div class="flex-between mb-8">
+          <strong>🔒 قفل الخصوصية (رمز PIN من 4 أرقام)</strong>
+          <span class="badge badge-sky" id="privacyPinStatusBadge">🔓 غير مفعّل</span>
+        </div>
+        <p class="text-muted mb-8" style="font-size:0.8rem;">
+          لحماية بياناتكِ الطبية والمالية على الآيباد المشترك بشاشة قفل زجاجية أنيقة عند فتح التطبيق.
+        </p>
+        <div class="form-row mb-8">
+          <input type="password" id="privacyPinInput" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="أدخلي 4 أرقام (مثلاً: 1234)" autocomplete="off" dir="ltr" />
+          <button type="button" class="btn btn-sm btn-mint" id="savePrivacyPinBtn" style="flex:0 0 auto;">🔒 حفظ / تفعيل</button>
+        </div>
+        <div class="flex-gap">
+          <button type="button" class="btn btn-sm btn-sky hidden" id="lockAppNowBtn">🛡️ قفل الشاشة الآن</button>
+          <button type="button" class="btn btn-sm btn-danger-soft hidden" id="disablePrivacyPinBtn">🔓 إلغاء القفل</button>
         </div>
       </div>
 
@@ -3354,6 +3890,129 @@
     </div>
   </div>
 
+  <!-- Floating Live Timer Pill (Dynamic Pill) -->
+  <div class="floating-timer-pill hidden" id="floatingLiveTimerBar" role="status" aria-live="polite">
+    <div class="floating-timer-info">
+      <span class="floating-timer-dot"></span>
+      <strong id="floatingTimerLabel">مؤقت التركيز</strong>
+      <span class="floating-timer-clock" id="floatingTimerClock">00:00</span>
+    </div>
+    <div class="floating-timer-actions">
+      <button type="button" class="btn btn-sm btn-sky" id="floatingTimerExpandBtn" title="فتح شاشة المؤقت الزجاجية بملء الشاشة">🖥️ ملء الشاشة</button>
+      <button type="button" class="btn btn-sm btn-peach" id="floatingTimerPauseBtn" title="إيقاف مؤقت / استئناف">⏸️</button>
+      <button type="button" class="btn btn-sm" id="floatingTimerStopBtn" title="إغلاق المؤقت">✕</button>
+    </div>
+  </div>
+
+  <!-- Fullscreen Focus Timer Overlay (Liquid Glass Full-Screen Timer) -->
+  <div class="fullscreen-timer-overlay hidden" id="fullscreenTimerOverlay">
+    <div class="fullscreen-timer-card glass-card featured">
+      <span class="badge badge-gold mb-12" id="fullscreenTimerBadge">⏱️ وضع التركيز الهادئ — ملء الشاشة</span>
+      <h2 id="fullscreenTimerTitle" class="mb-12">مؤقت التركيز</h2>
+      <div class="fullscreen-timer-clock" id="fullscreenTimerClock">00:00</div>
+      <div class="progress-track fullscreen-timer-progress mb-12">
+        <div class="progress-fill" id="fullscreenTimerProgressBar" style="width:100%"></div>
+      </div>
+      <p class="text-muted mb-16" id="fullscreenTimerHint">تنفّسي بهدوء — خطوة واحدة صغيرة تكفي الآن ✨</p>
+      <div class="flex-gap" style="justify-content:center; flex-wrap:wrap;">
+        <button type="button" class="btn btn-sky" id="fullscreenTimerAddMinBtn">+1 دقيقة</button>
+        <button type="button" class="btn btn-gold" id="fullscreenTimerPauseBtn">⏸️ إيقاف مؤقت</button>
+        <button type="button" class="btn btn-mint" id="fullscreenTimerDoneBtn">✓ أنجزتها الآن!</button>
+        <button type="button" class="btn" id="fullscreenTimerCloseBtn">تصغير ↙</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Specialist Visit Summary Modal (Stock Summary & Full Clinic Visit Mode) -->
+  <div class="modal-backdrop" id="visitSummaryModal">
+    <div class="modal-box inbody-report-modal-box">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title" id="visitSummaryModalTitle">🩺 ملخص زيارة الأخصائية</h3>
+          <p class="card-sub" id="visitSummaryModalSub">جاهز للعرض المباشر أو النسخ قبل موعدكِ</p>
+        </div>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="visitSummaryModal">✕</button>
+      </div>
+      <div id="visitSummaryModalBody" class="mb-12"></div>
+      <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+        <button type="button" class="btn btn-sm btn-mint" id="copyVisitSummaryBtn">📋 نسخ الملخص للحافظة</button>
+        <button type="button" class="btn btn-sm btn-primary" data-close-modal="visitSummaryModal">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Insert / Replace Specialist Product in Daily Routine Modal -->
+  <div class="modal-backdrop" id="routineReplaceModal">
+    <div class="modal-box">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title">🔄 إدراج / استبدال في روتيني اليومي</h3>
+          <p class="card-sub" id="routineReplaceProdLabel">اختاري إضافة المنتج كمهمة جديدة أو استبداله مكان مهمة قديمة</p>
+        </div>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="routineReplaceModal">✕</button>
+      </div>
+      <div class="form-col" style="display:flex; flex-direction:column; gap:10px;">
+        <div>
+          <label class="text-muted" style="display:block; margin-bottom:4px;">🕒 وقت التنفيذ المقترح (اختياري):</label>
+          <input type="text" id="routineReplaceTimeInput" placeholder="مثلاً: 12:30 م أو 10:00 م" style="width:100%;" />
+        </div>
+        <div>
+          <label class="text-muted" style="display:block; margin-bottom:4px;">📂 المرحلة في الروتين اليومي:</label>
+          <select id="routineReplacePhaseSelect" style="width:100%;">
+            <option value="morning">🌅 الصباح</option>
+            <option value="noon">☀️ الظهر</option>
+            <option value="evening">🌇 العصر / المساء</option>
+            <option value="bedtime">🌙 قبل النوم</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-muted" style="display:block; margin-bottom:4px;">🔄 الإجراء:</label>
+          <select id="routineReplaceTargetSelect" style="width:100%;"></select>
+        </div>
+        <div class="flex-between mt-8">
+          <button type="button" class="btn btn-sm" data-close-modal="routineReplaceModal">إلغاء</button>
+          <button type="button" class="btn btn-sm btn-mint" id="confirmRoutineReplaceBtn">✓ تطبيق على الروتين</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- End-of-Day Reflection & Review Modal -->
+  <div class="modal-backdrop" id="eodReviewModal">
+    <div class="modal-box">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title">🌙 تقييم آخر اليوم اللطيف</h3>
+          <p class="card-sub">لحظة امتنان سريعة لإغلاق يومكِ بسلام وتحديد أولوية الغد</p>
+        </div>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="eodReviewModal">✕</button>
+      </div>
+      <div id="eodTodaySummaryStrip" class="glass-card-inner mb-12"></div>
+      <div class="mb-12">
+        <label class="text-muted" style="display:block; margin-bottom:6px;">كيف كان يومكِ بشكل عام؟</label>
+        <div class="flex-gap" id="eodRatingBtns">
+          <button type="button" class="btn btn-sm eod-rate-btn" data-eod-rating="5">🌟 رائع (5/5)</button>
+          <button type="button" class="btn btn-sm eod-rate-btn active-state" data-eod-rating="4">✨ جيد جداً (4/5)</button>
+          <button type="button" class="btn btn-sm eod-rate-btn" data-eod-rating="3">🌿 متوازن (3/5)</button>
+          <button type="button" class="btn btn-sm eod-rate-btn" data-eod-rating="2">🐼 هادئ / متعب (2/5)</button>
+        </div>
+      </div>
+      <div class="mb-12">
+        <label class="text-muted" style="display:block; margin-bottom:4px;">🏆 أجمل إنجاز أو لحظة حلوة اليوم:</label>
+        <input type="text" id="eodWinInput" placeholder="حتى لو كانت شرب الماء أو الراحة بدون تأنيب..." style="width:100%;" />
+      </div>
+      <div class="mb-12">
+        <label class="text-muted" style="display:block; margin-bottom:4px;">🌅 أولوية واحدة لطيفة ليوم غد:</label>
+        <input type="text" id="eodTomorrowInput" placeholder="مثلاً: إخراج الدجاج صباحاً + تمرين Planfit..." style="width:100%;" />
+      </div>
+      <div class="flex-between mb-12">
+        <button type="button" class="btn btn-sm" data-close-modal="eodReviewModal">إلغاء</button>
+        <button type="button" class="btn btn-sm btn-gold" id="saveEodReviewBtn">💾 حفظ تقييم اليوم ✨</button>
+      </div>
+      <div id="eodHistoryList" class="check-list"></div>
+    </div>
+  </div>
+
   <!-- Mobile Bottom Navigation Bar (< 768px) -->
   <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="التنقل السريع للجوال">
     <button type="button" class="mobile-nav-btn active" data-mobile-tab="overview">
@@ -3398,6 +4057,36 @@
     </div>
   </div>
 
+  <!-- Liquid Glass Privacy PIN Lock Screen (Optional 4-Digit PIN) -->
+  <div class="privacy-lock-overlay hidden" id="privacyLockOverlay" role="dialog" aria-modal="true" aria-label="قفل الخصوصية">
+    <div class="glass-card featured privacy-lock-card">
+      <div class="privacy-lock-emblem">🔒</div>
+      <h2 class="brand-title" style="font-size:1.5rem; margin-bottom:4px;">AuraFlow</h2>
+      <p class="text-muted mb-12">أدخلي رمز الخصوصية المكوّن من 4 أرقام لفتح لوحتكِ ✨</p>
+      <div class="pin-dots-row" id="pinDotsRow" aria-hidden="true">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+      <div class="pin-error-msg" id="pinErrorMsg" aria-live="polite"></div>
+      <div class="pin-keypad" id="pinKeypad" dir="ltr">
+        <button type="button" class="pin-key" data-pin-digit="1">1</button>
+        <button type="button" class="pin-key" data-pin-digit="2">2</button>
+        <button type="button" class="pin-key" data-pin-digit="3">3</button>
+        <button type="button" class="pin-key" data-pin-digit="4">4</button>
+        <button type="button" class="pin-key" data-pin-digit="5">5</button>
+        <button type="button" class="pin-key" data-pin-digit="6">6</button>
+        <button type="button" class="pin-key" data-pin-digit="7">7</button>
+        <button type="button" class="pin-key" data-pin-digit="8">8</button>
+        <button type="button" class="pin-key" data-pin-digit="9">9</button>
+        <button type="button" class="pin-key pin-key-util" data-pin-action="clear">مسح</button>
+        <button type="button" class="pin-key" data-pin-digit="0">0</button>
+        <button type="button" class="pin-key pin-key-util" data-pin-action="back">⌫</button>
+      </div>
+    </div>
+  </div>
+
   <script src="./sync.js"></script>
   <script src="./spiritual-data.js"></script>
   <script src="./js/core.js"></script>
@@ -3409,13 +4098,11 @@
 </html>
 ```
 
----
-
 ## 2. styles.css
 
 - **المسار:** `styles.css`
 - **الوصف:** تنسيقات نظام الزجاج السائل، المظهران (النهاري باستيل والفيكتوري)، بطاقات المناسبات والفقه، والتجاوب مع الجوال
-- **عدد الأسطر:** 4442 سطر | **الحجم:** 103.97 KB
+- **عدد الأسطر:** 5868 سطر | **الحجم:** 133.68 KB
 
 ```css
 /* ==========================================================================
@@ -3631,7 +4318,7 @@ body {
   z-index: 1;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 18px 20px 104px;
+  padding: 18px 20px 110px;
 }
 
 /* ==========================================================================
@@ -4518,28 +5205,33 @@ input:focus, select:focus, textarea:focus {
    ========================================================================== */
 .fab-idea {
   position: fixed;
-  bottom: 20px;
-  left: 20px;
+  bottom: 16px;
+  left: 16px;
   z-index: 950;
-  border: 1.5px solid var(--gold);
-  background: linear-gradient(135deg, var(--gold) 0%, #B4892B 100%);
+  border: 1px solid rgba(212, 175, 55, 0.52);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.78) 0%, rgba(180, 137, 43, 0.78) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: #FFFDF8;
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 0.86rem;
-  padding: 10px 16px;
+  font-size: 0.76rem;
+  padding: 7px 12px;
   border-radius: var(--radius-pill);
-  box-shadow: 0 10px 26px rgba(200, 159, 60, 0.38);
+  box-shadow: 0 6px 18px rgba(200, 159, 60, 0.24);
+  opacity: 0.78;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  transition: transform var(--trans-fast), box-shadow var(--trans-fast);
+  gap: 5px;
+  transition: transform var(--trans-fast), box-shadow var(--trans-fast), opacity var(--trans-fast);
 }
 
-.fab-idea:hover {
-  transform: translateY(-3px) scale(1.03);
-  box-shadow: 0 16px 36px rgba(200, 159, 60, 0.52);
+.fab-idea:hover,
+.fab-idea:focus-visible {
+  opacity: 1;
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 12px 28px rgba(200, 159, 60, 0.42);
 }
 
 /* ==========================================================================
@@ -5917,7 +6609,7 @@ body.focus-mode .focus-secondary {
 
 @media (max-width: 720px) {
   html { font-size: 14px; }
-  .app-shell { padding: 12px 12px 104px; }
+  .app-shell { padding: 12px 12px 110px; }
   .span-12, .span-8, .span-7, .span-6, .span-5, .span-4, .span-3 {
     grid-column: span 12;
   }
@@ -5961,9 +6653,10 @@ body.focus-mode .focus-secondary {
     grid-template-columns: 1fr;
   }
   .fab-idea {
-    bottom: 18px;
-    left: 16px;
-    padding: 11px 15px;
+    bottom: 16px;
+    left: 14px;
+    padding: 6px 11px;
+    font-size: 0.74rem;
   }
   .header-top-row {
     flex-direction: column;
@@ -6973,8 +7666,17 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
 
 .health-summary-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+}
+
+.overview-chart-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--glass-bg-soft);
+  border-color: var(--glass-border);
+  font-size: 0.82rem;
 }
 
 .health-stat-tile {
@@ -7174,7 +7876,7 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
 }
 
 .app-shell {
-  padding-bottom: 85px;
+  padding-bottom: 110px;
 }
 
 /* Undo Toast Layout */
@@ -7307,14 +8009,14 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
   }
 
   .app-shell {
-    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px));
   }
 
   .fab-idea {
-    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
-    left: 14px;
-    padding: 9px 14px;
-    font-size: 0.82rem;
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+    left: 12px;
+    padding: 6px 11px;
+    font-size: 0.74rem;
   }
 
   .mobile-bottom-nav {
@@ -7860,15 +8562,1423 @@ html[data-occasion-mood="joy"] .glass-card.featured::before {
 .medical-reminder-item {
   border-right: 3px solid var(--gold);
 }
-```
 
----
+/* ==========================================================================
+   Career Path, Mom's Store, Husband Corner, Pregnancy Prep & Smart Card Folding
+   ========================================================================== */
+.mom-store-boundary-note {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  border-right: 4px solid var(--accent-peach);
+  background: var(--accent-peach-soft);
+  padding: 10px 14px;
+}
+
+.husband-corner-grid,
+.pregnancy-prep-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.husband-prefs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.husband-prefs-grid label {
+  display: block;
+  font-size: 0.78rem;
+  margin-bottom: 4px;
+}
+
+.husband-corner-card {
+  border-color: rgba(232, 154, 135, 0.42);
+}
+
+.pregnancy-prep-card {
+  border-color: rgba(90, 168, 151, 0.42);
+}
+
+.pregnancy-prep-card textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 138px;
+  line-height: 1.65;
+}
+
+/* Smart Card Folding & Compact Live Summary Strip */
+.card-fold-btn {
+  white-space: nowrap;
+  border-color: var(--glass-border-strong);
+  background: var(--glass-bg-soft);
+  font-weight: 600;
+  transition: transform var(--trans-fast), background var(--trans-fast), border-color var(--trans-fast);
+}
+
+.card-fold-btn:hover {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  transform: translateY(-1px);
+}
+
+.card-collapsed-summary {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 14px;
+  margin-top: 2px;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-card.is-collapsed > :not(.card-head):not(.card-collapsed-summary) {
+  display: none !important;
+}
+
+.glass-card.is-collapsed > .card-head {
+  margin-bottom: 10px;
+}
+
+.glass-card.is-collapsed > .card-collapsed-summary {
+  display: flex;
+}
+
+.fold-summary-main {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.fold-summary-text {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.fold-quick-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+@media (max-width: 820px) {
+  .husband-corner-grid,
+  .pregnancy-prep-grid,
+  .husband-prefs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   v34: Next Step Now Bar, Low-Energy Savers, Specialist Warehouse,
+   Prep & Freezer Guide, Timed/Prioritized Routine, Floating/Fullscreen Timer,
+   Drag-and-Drop Reordering & Visit Summary Mode
+   ========================================================================== */
+
+/* Next Step Now Top Bar */
+.next-step-now-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  border-color: rgba(212, 175, 55, 0.42);
+  background: linear-gradient(135deg, var(--glass-bg-strong), rgba(212, 175, 55, 0.08));
+}
+
+.next-step-now-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.next-step-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(232, 154, 135, 0.22));
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  color: var(--text-primary);
+}
+
+.next-step-text-wrap {
+  min-width: 0;
+  flex: 1;
+}
+
+.next-step-text-wrap strong {
+  display: block;
+  font-size: 0.94rem;
+  line-height: 1.4;
+}
+
+.next-step-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 0.76rem;
+}
+
+.next-step-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Low-Energy 5-Minute Savers Banner */
+.low-energy-savers-banner {
+  border-color: rgba(114, 196, 168, 0.48);
+  background: linear-gradient(135deg, rgba(114, 196, 168, 0.14), rgba(240, 178, 138, 0.12));
+}
+
+.low-energy-savers-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.low-energy-savers-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.saver-chip {
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+}
+
+/* Timed & Prioritized Routine Tasks + Drag-and-Drop */
+.routine-task-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+}
+
+.routine-time-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  border: 1px dashed var(--glass-border);
+  background: var(--glass-bg-soft);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s ease;
+}
+
+.routine-time-btn:hover {
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.routine-time-btn.has-time {
+  border-style: solid;
+  border-color: rgba(115, 178, 224, 0.45);
+  background: rgba(115, 178, 224, 0.12);
+  color: var(--text-primary);
+}
+
+.routine-priority-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease;
+}
+
+.routine-priority-btn:hover {
+  transform: translateY(-1px);
+}
+
+.routine-priority-btn.is-essential {
+  background: rgba(212, 175, 55, 0.18);
+  border-color: rgba(212, 175, 55, 0.48);
+  color: var(--text-primary);
+}
+
+.routine-priority-btn.is-flexible {
+  background: rgba(114, 196, 168, 0.16);
+  border-color: rgba(114, 196, 168, 0.4);
+  color: var(--text-secondary);
+}
+
+.drag-handle {
+  cursor: grab;
+  opacity: 0.55;
+  font-size: 0.9rem;
+  padding: 2px 4px;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.drag-handle:hover {
+  opacity: 1;
+}
+
+.draggable-row.dragging {
+  opacity: 0.45;
+  transform: scale(0.985);
+}
+
+.draggable-row.drag-over {
+  outline: 2px dashed var(--gold);
+  outline-offset: 2px;
+}
+
+/* Specialist Products Warehouse */
+.specialist-stock-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.specialist-item-card {
+  padding: 13px 14px;
+  border-radius: 18px;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.specialist-item-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(212, 175, 55, 0.35);
+}
+
+.specialist-item-card.status-low,
+.specialist-item-card.status-half {
+  border-color: rgba(236, 181, 79, 0.5);
+}
+
+.specialist-item-card.status-out {
+  border-color: rgba(226, 114, 114, 0.55);
+  background: rgba(226, 114, 114, 0.06);
+}
+
+.specialist-status-select {
+  width: auto !important;
+  padding: 4px 8px !important;
+  font-size: 0.78rem !important;
+  border-radius: 999px !important;
+}
+
+.specialist-qty-input {
+  padding: 6px 10px !important;
+  font-size: 0.82rem !important;
+}
+
+/* Prep & Fast Storage Guide */
+.prep-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.prep-guide-section {
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+}
+
+.prep-guide-section h3 {
+  font-size: 0.94rem;
+  margin: 0 0 8px 0;
+}
+
+.prep-guide-list {
+  margin: 0;
+  padding-inline-start: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.quick-savers-box.energy-low-active {
+  border-color: rgba(114, 196, 168, 0.65);
+  box-shadow: 0 0 0 2px rgba(114, 196, 168, 0.18);
+}
+
+/* Floating Live Timer Pill & Fullscreen Focus Timer */
+.floating-timer-pill {
+  position: fixed;
+  bottom: 22px;
+  left: 22px;
+  z-index: 940;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--glass-bg-strong);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.floating-timer-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+}
+
+.floating-timer-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent-mint);
+  box-shadow: 0 0 10px var(--accent-mint);
+  animation: pulseDot 1.6s infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.55; }
+}
+
+.floating-timer-clock {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: var(--gold);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--glass-bg-soft);
+}
+
+.floating-timer-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.fullscreen-timer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(10, 18, 28, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.fullscreen-timer-overlay.hidden,
+.floating-timer-pill.hidden {
+  display: none !important;
+}
+
+.fullscreen-timer-card {
+  width: min(520px, 100%);
+  text-align: center;
+  padding: 36px 26px !important;
+}
+
+.fullscreen-timer-clock {
+  font-size: clamp(3.2rem, 10vw, 5.2rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold);
+  margin: 14px 0 18px;
+  letter-spacing: 0.04em;
+}
+
+/* Visit Summary Modal Layout */
+.visit-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.visit-summary-box {
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+}
+
+.visit-summary-box h4 {
+  margin: 0 0 8px 0;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .floating-timer-pill {
+    bottom: 78px;
+    left: 12px;
+    right: 12px;
+    justify-content: space-between;
+  }
+}
+
+/* ==========================================================================
+   Family Visit Mode (🏡🤍) & Apartment Cleaning Supplies Inventory (🧴🫧)
+   ========================================================================== */
+body.family-visit-mode .family-visit-hide {
+  display: none !important;
+}
+
+.mode-banner.family-visit-banner {
+  background: linear-gradient(135deg, rgba(248, 215, 224, 0.72), rgba(252, 226, 210, 0.76));
+  border: 1px solid rgba(232, 154, 135, 0.55);
+  box-shadow: 0 8px 24px rgba(232, 154, 135, 0.16);
+}
+
+[data-theme="victorian"] .mode-banner.family-visit-banner {
+  background: linear-gradient(135deg, rgba(138, 72, 92, 0.42), rgba(146, 92, 76, 0.38));
+  border: 1px solid rgba(236, 174, 162, 0.45);
+}
+
+.cleaning-supplies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 10px;
+}
+
+.cleaning-supply-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.cleaning-supply-item:hover {
+  transform: translateY(-2px);
+}
+
+.cleaning-supply-item.status-available {
+  border-color: rgba(107, 184, 156, 0.42);
+}
+
+.cleaning-supply-item.status-low {
+  border-color: rgba(212, 175, 55, 0.52);
+}
+
+.cleaning-supply-item.status-out {
+  border-color: rgba(224, 114, 128, 0.55);
+  background: rgba(240, 146, 158, 0.09);
+}
+
+.cleaning-supply-status-select {
+  width: auto !important;
+  min-width: 112px;
+  padding: 5px 10px !important;
+  font-size: 0.8rem !important;
+  border-radius: var(--radius-pill) !important;
+}
+
+/* ==========================================================================
+   Late Wakeup Mode Banner (😴✨) & Liquid Glass Privacy PIN Lock Screen (🔒)
+   ========================================================================== */
+.mode-banner.late-wakeup-banner {
+  background: linear-gradient(135deg, rgba(196, 224, 249, 0.72), rgba(224, 212, 248, 0.72));
+  border: 1px solid rgba(132, 178, 224, 0.55);
+  box-shadow: 0 8px 24px rgba(132, 178, 224, 0.16);
+}
+
+[data-theme="victorian"] .mode-banner.late-wakeup-banner {
+  background: linear-gradient(135deg, rgba(64, 96, 140, 0.44), rgba(92, 74, 134, 0.42));
+  border: 1px solid rgba(154, 192, 236, 0.42);
+}
+
+.privacy-lock-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(246, 242, 235, 0.76);
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  animation: fadeIn 220ms ease;
+}
+
+[data-theme="victorian"] .privacy-lock-overlay {
+  background: rgba(11, 22, 34, 0.84);
+}
+
+.privacy-lock-overlay.hidden {
+  display: none !important;
+}
+
+.privacy-lock-card {
+  width: min(360px, 100%);
+  text-align: center;
+  padding: 28px 22px !important;
+  border-radius: 26px !important;
+}
+
+.privacy-lock-emblem {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--gold);
+  box-shadow: 0 8px 22px rgba(212, 175, 55, 0.2);
+}
+
+.pin-dots-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 14px 0 8px;
+}
+
+.pin-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: transparent;
+  transition: transform 150ms ease, background 150ms ease;
+}
+
+.pin-dot.filled {
+  background: var(--gold);
+  transform: scale(1.18);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.45);
+}
+
+.pin-dots-row.shake {
+  animation: pinShake 320ms ease;
+}
+
+@keyframes pinShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  50% { transform: translateX(8px); }
+  75% { transform: translateX(-5px); }
+}
+
+.pin-error-msg {
+  min-height: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-rose, #d96b7e);
+  margin-bottom: 10px;
+}
+
+.pin-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  max-width: 260px;
+  margin: 0 auto;
+}
+
+.pin-key {
+  height: 54px;
+  border-radius: 16px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-soft);
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease, background 150ms ease, border-color 150ms ease;
+}
+
+.pin-key:hover {
+  border-color: var(--gold);
+  background: var(--glass-bg-strong);
+}
+
+.pin-key:active {
+  transform: scale(0.94);
+}
+
+.pin-key-util {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   iPad & Focus Upgrade (v38): Next Step + Iron/Coffee Alert, 1-Tap Habit Pills,
+   Lunar Indicators, Touch Drag-and-Drop, Dynamic Pill & Fullscreen Timer,
+   and Monthly Insights Card
+   ========================================================================== */
+.next-step-now-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.next-step-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+}
+
+.iron-coffee-alert-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(244, 186, 172, 0.28), rgba(248, 220, 198, 0.24));
+  border: 1px solid rgba(232, 134, 118, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+[data-theme="victorian"] .iron-coffee-alert-strip {
+  background: linear-gradient(135deg, rgba(164, 78, 72, 0.34), rgba(132, 86, 62, 0.3));
+  border-color: rgba(238, 162, 148, 0.44);
+}
+
+.iron-coffee-alert-strip.iron-ready {
+  background: linear-gradient(135deg, rgba(128, 206, 178, 0.28), rgba(212, 175, 55, 0.18));
+  border-color: rgba(107, 184, 156, 0.55);
+}
+
+.iron-coffee-alert-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 220px;
+}
+
+.iron-alert-icon {
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.iron-coffee-alert-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.84rem;
+}
+
+.iron-coffee-alert-text span {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.iron-coffee-alert-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.iron-countdown-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border-strong);
+  font-weight: 800;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+}
+
+/* 1-Tap Quick Habit Pills */
+.quick-habit-pills-wrap {
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+}
+
+.quick-habit-pills-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.88rem;
+}
+
+.quick-habit-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.habit-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border-strong);
+  background: var(--glass-bg-strong);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 150ms ease, background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.habit-pill-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--gold);
+}
+
+.habit-pill-btn:active {
+  transform: scale(0.96);
+}
+
+.habit-pill-btn.done {
+  background: linear-gradient(135deg, rgba(107, 184, 156, 0.34), rgba(162, 220, 198, 0.28));
+  border-color: rgba(90, 170, 140, 0.65);
+  box-shadow: 0 4px 14px rgba(90, 170, 140, 0.18);
+}
+
+[data-theme="victorian"] .habit-pill-btn.done {
+  background: linear-gradient(135deg, rgba(56, 126, 102, 0.45), rgba(76, 152, 126, 0.32));
+  border-color: rgba(128, 212, 182, 0.55);
+}
+
+.habit-pill-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border-strong);
+}
+
+.habit-pill-btn.done .habit-pill-check {
+  background: var(--accent-mint, #5aa897);
+  border-color: transparent;
+  color: #fff;
+}
+
+/* Compact Lunar Indicators beside Ja'fari Date */
+.jafari-lunar-indicators {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.lunar-indicator-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-soft);
+  color: var(--text-primary);
+}
+
+.lunar-tone-mint {
+  background: rgba(107, 184, 156, 0.22);
+  border-color: rgba(107, 184, 156, 0.52);
+}
+
+.lunar-tone-peach {
+  background: rgba(232, 142, 124, 0.22);
+  border-color: rgba(232, 142, 124, 0.52);
+}
+
+.lunar-tone-gold {
+  background: rgba(212, 175, 55, 0.2);
+  border-color: rgba(212, 175, 55, 0.5);
+}
+
+.lunar-tone-calm {
+  opacity: 0.8;
+  font-weight: 600;
+}
+
+/* Touch-Friendly Drag Handle (⠿) for iPad */
+.drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 36px;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--text-muted);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: 8px;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.drag-handle:hover,
+.drag-handle:active {
+  background: var(--glass-bg-soft);
+  color: var(--gold);
+  cursor: grabbing;
+}
+
+.draggable-row.dragging {
+  opacity: 0.58;
+  transform: scale(0.99);
+  border-style: dashed;
+  border-color: var(--gold);
+}
+
+.draggable-row.drag-over {
+  border-top: 2px solid var(--gold) !important;
+  box-shadow: 0 -4px 14px rgba(212, 175, 55, 0.22);
+}
+
+/* Fullscreen Timer Progress Bar Enhancement */
+.fullscreen-timer-progress {
+  max-width: 340px;
+  margin-left: auto;
+  margin-right: auto;
+  height: 8px;
+}
+
+.fullscreen-timer-overlay {
+  backdrop-filter: blur(30px) saturate(155%);
+  -webkit-backdrop-filter: blur(30px) saturate(155%);
+}
+
+/* Monthly Progress Insights Card (📊 تقرير التقدم الشهري) */
+.insights-emblem {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(107, 184, 156, 0.22));
+  border: 1px solid var(--glass-border-strong);
+  flex-shrink: 0;
+}
+
+.monthly-insights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 820px) {
+  .monthly-insights-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.insight-tile {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 18px;
+}
+
+.insight-tile-icon {
+  font-size: 1.6rem;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.insight-tile-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.insight-tile-val {
+  font-size: 1.12rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.insight-tile-sub {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.text-mint {
+  color: var(--accent-mint, #3c9b7f) !important;
+}
+
+/* ==========================================================================
+   v43: Auto-Categorize Pantry Input, 1-Tap Quick-Fill & Daily Calories Card
+   ========================================================================== */
+.pantry-smart-input-card {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, var(--gold-soft) 0%, var(--glass-bg-soft) 55%, var(--accent-mint-soft) 100%);
+  padding: 14px 16px;
+}
+
+.pantry-smart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pantry-smart-title {
+  font-size: 0.94rem;
+  color: var(--text-primary);
+}
+
+.pantry-quickfill-panel {
+  border-top: 1px dashed var(--glass-border-strong);
+  padding-top: 12px;
+}
+
+.pantry-qf-accordion {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pantry-qf-cat {
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 8px 10px;
+}
+
+.pantry-qf-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.84rem;
+  list-style: none;
+  user-select: none;
+}
+
+.pantry-qf-summary::-webkit-details-marker {
+  display: none;
+}
+
+.pantry-qf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--glass-border);
+}
+
+.pantry-qf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--trans-fast), border-color var(--trans-fast), background var(--trans-fast);
+}
+
+.pantry-qf-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.pantry-qf-chip.is-marked {
+  border-color: var(--accent-mint);
+  background: var(--accent-mint-soft);
+  color: var(--text-primary);
+}
+
+/* Daily Calories & Macros Tracker Card */
+.calories-emblem {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, var(--accent-peach-soft) 0%, var(--accent-mint-soft) 100%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular);
+}
+
+.cal-progress-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cal-meter-box {
+  padding: 12px 14px;
+}
+
+.cal-bar-fill {
+  background: linear-gradient(90deg, var(--accent-peach) 0%, var(--gold) 100%);
+}
+
+.cal-bar-soft-over {
+  background: linear-gradient(90deg, var(--gold) 0%, var(--accent-plum) 100%);
+}
+
+.prot-bar-fill {
+  background: linear-gradient(90deg, var(--accent-mint) 0%, var(--accent-sky) 100%);
+}
+
+.cal-presets-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cal-preset-btn {
+  background: var(--glass-bg-soft);
+  border-color: var(--glass-border);
+}
+
+.cal-preset-btn:hover {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.cal-manual-form {
+  padding: 10px 12px;
+}
+
+.cal-manual-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.cal-meals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cal-meal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+}
+
+.cal-meal-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cal-goals-details summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.cal-goals-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.cal-goals-popover {
+  padding: 10px 12px;
+}
+
+.cal-history-strip {
+  padding-top: 8px;
+  border-top: 1px dashed var(--glass-border);
+}
+
+@media (max-width: 767px) {
+  .pantry-qf-accordion,
+  .cal-progress-grid,
+  .cal-manual-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   v45: Periodic Health & Care Budget, Smart Event Prep & Food Wisdom Card
+   ========================================================================== */
+.phc-emblem,
+.fw-emblem {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, var(--accent-mint-soft) 0%, var(--gold-soft) 100%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular);
+}
+
+.phc-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.phc-panel {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.phc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+
+.phc-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+}
+
+.phc-item-row.is-done {
+  opacity: 0.72;
+  border-color: var(--accent-mint);
+}
+
+.phc-item-row.is-done strong {
+  text-decoration: line-through;
+}
+
+.phc-item-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.phc-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.phc-check-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 1.5px solid var(--glass-border-strong);
+  background: var(--glass-bg-soft);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.phc-check-btn.checked {
+  background: var(--accent-mint);
+  border-color: var(--accent-mint);
+}
+
+.phc-date-mini {
+  max-width: 128px;
+  padding: 4px 6px !important;
+  font-size: 0.76rem !important;
+}
+
+.phc-price-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.phc-price-input {
+  width: 68px !important;
+  padding: 4px 6px !important;
+  font-size: 0.8rem !important;
+  text-align: center;
+}
+
+.phc-add-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1px dashed var(--glass-border);
+}
+
+.phc-add-row input,
+.phc-add-row select {
+  flex: 1 1 110px;
+}
+
+.smart-event-prep-banner {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, var(--gold-soft) 0%, var(--glass-bg-soft) 55%, var(--accent-peach-soft) 100%);
+  padding: 12px 14px;
+}
+
+/* Food Wisdom Card */
+.fw-filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fw-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.fw-item-card {
+  padding: 12px 14px;
+}
+
+.fw-sub-box {
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.fw-sub-box p {
+  margin: 4px 0 0;
+}
+
+.fw-sub-label {
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+
+.fw-ahl-box {
+  background: linear-gradient(135deg, var(--gold-soft) 0%, var(--glass-bg-soft) 100%);
+  border-color: rgba(212, 175, 55, 0.32);
+}
+
+.fw-sci-box {
+  background: linear-gradient(135deg, var(--accent-mint-soft) 0%, var(--glass-bg-soft) 100%);
+  border-color: rgba(107, 184, 156, 0.32);
+}
+
+@media (max-width: 900px) {
+  .phc-two-col,
+  .fw-grid {
+    grid-template-columns: 1fr;
+  }
+}
+```
 
 ## 3. js/core.js
 
 - **المسار:** `js/core.js`
-- **الوصف:** النواة الأساسية للتطبيق، الحالة الافتراضية، التنقل، الطقس، الأجواء، نقطة تنبيه النسخ الاحتياطي، وربط Gemini
-- **عدد الأسطر:** 1593 سطر | **الحجم:** 68.66 KB
+- **الوصف:** النواة الأساسية للتطبيق، الحالة الافتراضية، التنقل، الطقس، الأجواء، نقطة تنبيه النسخ الاحتياطي، وربط Gemini الديناميكي
+- **عدد الأسطر:** 3238 سطر | **الحجم:** 144.71 KB
 
 ```javascript
 /* ==========================================================================
@@ -7899,7 +10009,12 @@ window.AuraApp = (() => {
     weekMode: 'achievement', // 'achievement' | 'husband'
     energy: 'medium', // 'low' | 'medium' | 'high'
     restDay: false,
+    familyVisitMode: false,
+    lateWakeupDate: '', // todayISO() when active for today
     focusMode: false,
+    privacyPin: '', // Optional 4-digit PIN for shared iPad privacy
+    lastActiveDate: todayISO(),
+    dailyArchive: [],
     streak: 0,
     weeklyPoints: 0, // out of 100 (70% unlocks weekend voucher)
     lastBackupDate: '',
@@ -8003,15 +10118,18 @@ window.AuraApp = (() => {
       { id: 'quicktidy', text: 'ترتيب سريع للصالة والمطبخ لمدة 5 دقائق', done: false }
     ],
     roomsSchedule: [
-      { day: 'الأحد', dayIndex: 0, tasks: [{ id: 'r1', text: 'غرفة النوم', done: false }, { id: 'r2', text: 'ترتيب الملابس', done: false }] },
-      { day: 'الإثنين', dayIndex: 1, tasks: [{ id: 'r3', text: 'غرفة القطة والمكياج', done: false }, { id: 'r4', text: 'زاوية الغسيل الخارجية', done: false }] },
-      { day: 'الثلاثاء', dayIndex: 2, tasks: [{ id: 'r5', text: 'تنظيف المطبخ', done: false }] },
-      { day: 'الأربعاء', dayIndex: 3, tasks: [{ id: 'r6', text: 'صالة الجلوس', done: false }, { id: 'r7', text: 'مجلس الضيوف', done: false }] }
+      { day: 'الأحد', dayIndex: 0, tasks: [{ id: 'r1', text: 'غرفة النوم', done: false, lastCleaned: '' }, { id: 'r2', text: 'ترتيب الملابس', done: false, lastCleaned: '' }] },
+      { day: 'الإثنين', dayIndex: 1, tasks: [{ id: 'r3', text: 'غرفة القطة والمكياج', done: false, lastCleaned: '' }, { id: 'r4', text: 'زاوية الغسيل الخارجية', done: false, lastCleaned: '' }] },
+      { day: 'الثلاثاء', dayIndex: 2, tasks: [{ id: 'r5', text: 'تنظيف المطبخ', done: false, lastCleaned: '' }] },
+      { day: 'الأربعاء', dayIndex: 3, tasks: [{ id: 'r6', text: 'صالة الجلوس', done: false, lastCleaned: '' }, { id: 'r7', text: 'مجلس الضيوف', done: false, lastCleaned: '' }] }
     ],
 
     // Dual-Apartment Cleaning & Moving Organization System
     home: {
       cleaningMode: 'moving', // 'moving' | 'regular'
+      movingGraduated: false,
+      movingGraduatedDate: '',
+      movingArchivedSnapshot: null,
       movingPhases: [
         {
           id: 'phase-1',
@@ -8053,26 +10171,44 @@ window.AuraApp = (() => {
       ],
       regularSchedule: {
         daily: [
-          { id: 'reg-d1', text: 'ترتيب السرير', duration: '5 دقائق', frequency: 'يومي', done: false },
-          { id: 'reg-d2', text: 'غسل المواعين', duration: '15 دقيقة', frequency: 'يومي', done: false },
-          { id: 'reg-d3', text: 'لملمة 5 دقائق', duration: '5 دقائق', frequency: 'يومي', done: false },
-          { id: 'reg-d4', text: 'تفريغ وعاء غبار مكنسة تيفال (Tefal) وتنظيف فرشاتها', duration: '5 دقائق', frequency: 'يومي', done: false }
+          { id: 'reg-d1', text: 'غسيل المواعين فور الانتهاء وعدم تركها في الحوض + مسح طاولات الطعام ورخام المطبخ ✨', duration: '10 دقائق', frequency: 'يومي', done: false },
+          { id: 'reg-d2', text: 'تفريغ وعاء غبار مكنسة تيفال (Tefal) وإزالة الشعر العالق من الفرشاة الدوارة.', duration: '3 دقائق', frequency: 'يومي', done: false },
+          { id: 'reg-d3', text: 'ترتيب السرير ولملمة 5 دقائق', duration: '5 دقائق', frequency: 'يومي', done: false }
         ],
         weekly: [
-          { id: 'reg-w1', text: 'مسح الغبار (الأحد)', duration: '20 دقيقة', frequency: 'أسبوعي • الأحد', done: false },
-          { id: 'reg-w2', text: 'تعقيم دورات المياه (الإثنين)', duration: '25 دقيقة', frequency: 'أسبوعي • الإثنين', done: false },
-          { id: 'reg-w3', text: 'مسح الأرضيات (الثلاثاء)', duration: '25 دقيقة', frequency: 'أسبوعي • الثلاثاء', done: false },
-          { id: 'reg-w4', text: 'جرد الثلاجة وتحضير السلطة مسبقاً (الأربعاء)', duration: '30 دقيقة', frequency: 'أسبوعي • الأربعاء', done: false },
-          { id: 'reg-w5', text: 'الغسيل والملاءات (الخميس)', duration: '30 دقيقة', frequency: 'أسبوعي • الخميس', done: false },
-          { id: 'reg-w6', text: 'يوم راحة الجمعة 🌿', duration: 'راحة كاملة', frequency: 'أسبوعي • الجمعة', done: false, isRestDay: true },
-          { id: 'reg-w7', text: 'تنظيف الميكروويف بالبخار وغسل فلتر وقطع مكنسة تيفال (السبت)', duration: '25 دقيقة', frequency: 'أسبوعي • السبت', done: false }
+          { id: 'reg-w1', text: 'مسح الغبار عن الطاولات والأرفف والشاشات والتحف بقطعة مايكروفايبر.', duration: '20 دقيقة', frequency: 'أسبوعي • الأحد', done: false },
+          { id: 'reg-w2', text: 'تنظيف وتعقيم دورات المياه والمغاسل والمرايا.', duration: '25 دقيقة', frequency: 'أسبوعي • الإثنين', done: false },
+          { id: 'reg-w3', text: 'كنس ومسح الأرضيات في كامل الشقة.', duration: '25 دقيقة', frequency: 'أسبوعي • الثلاثاء', done: false },
+          { id: 'reg-w4', text: 'مسح مفاتيح الكهرباء والأفياش ومقابض الأبواب + جرد الثلاجة وتحضير السلطة مسبقاً.', duration: '20 دقيقة', frequency: 'أسبوعي • الأربعاء', done: false },
+          { id: 'reg-w5', text: 'غسيل الملابس وتغيير ملاءات السرير والمناشف.', duration: '30 دقيقة', frequency: 'أسبوعي • الخميس', done: false },
+          { id: 'reg-w6', text: 'يوم راحة إجبارية من التنظيف الثقيل 🌿', duration: 'راحة كاملة', frequency: 'أسبوعي • الجمعة', done: false, isRestDay: true },
+          { id: 'reg-w7', text: 'تنظيف الميكروويف من الداخل والخارج بقطعة قماش مبللة بالماء الدافئ والليمون وتجفيفه ✨ + غسل فلتر ووعاء مكنسة تيفال بالماء الفاتر وتركهما يجفان 24 ساعة.', duration: '15 دقيقة', frequency: 'أسبوعي • السبت', done: false }
         ],
         periodic: [
-          { id: 'reg-p1', text: 'تنظيف الكنب والمراتب بماكينة غسيل المفروشات (ماكينة الماء)', duration: '60 دقيقة', frequency: 'ربع سنوي', done: false },
+          { id: 'reg-p1', text: 'غسيل الكنب والمراتب بماكينة غسيل المفروشات (ماكينة الماء) مع تهوية الغرفة للتجفيف التام.', duration: '60 دقيقة', frequency: 'دوري', done: false },
           { id: 'reg-p2', text: 'تنظيف عميق للفرن', duration: '40 دقيقة', frequency: 'شهري', done: false },
           { id: 'reg-p3', text: 'تنظيف فلاتر المكيفات والشفاط', duration: '30 دقيقة', frequency: 'شهري', done: false }
         ]
-      }
+      },
+      cleaningSupplies: [
+        { id: 'csup-1', name: 'مطهر ومعقم أرضيات', status: 'available' },
+        { id: 'csup-2', name: 'ملمع زجاج ومرايا', status: 'available' },
+        { id: 'csup-3', name: 'بخاخ متعدد الاستخدامات للأسطح والرخام', status: 'available' },
+        { id: 'csup-4', name: 'صابون مواعين + إسفنجات ومناشف مايكروفايبر', status: 'available' },
+        { id: 'csup-5', name: 'مذيب دهون للفرن', status: 'available' },
+        { id: 'csup-6', name: 'شامبو تنظيف المفروشات (لماكينة الماء)', status: 'available' },
+        { id: 'csup-7', name: 'معقم دورات المياه', status: 'available' },
+        { id: 'csup-8', name: 'صابون غسيل ملابس + منعم أقمشة', status: 'available' },
+        { id: 'csup-9', name: 'أكياس قمامة', status: 'available' },
+        { id: 'csup-10', name: 'قفازات تنظيف 🧤', status: 'available' },
+        { id: 'csup-11', name: 'رول مناديل مطبخ', status: 'available' }
+      ],
+      goBag: [
+        { id: 'gb-1', text: 'مضاد الهيستامين 💊', done: false },
+        { id: 'gb-2', text: 'شاحن الآيباد والسلك 🔌', done: false },
+        { id: 'gb-3', text: 'مرطب اليدين والشفاه 🧴', done: false },
+        { id: 'gb-4', text: 'مغلفات منتجات الرشاقة السعيدة 🌿', done: false }
+      ]
     },
 
     // Flexible Daily Routine, Supplements & Pinned Medical Reminders
@@ -8086,18 +10222,21 @@ window.AuraApp = (() => {
           title: '🌅 الصباح',
           fastingTitle: '🌙 السحور / بداية اليوم (صيام)',
           tasks: [
-            { id: 'dr-m1', text: 'كوب ماء', fastingHint: 'كوب ماء كافٍ في السحور قبل الإمساك', done: false },
-            { id: 'dr-m2', text: 'تفريش الأسنان 🪥', fastingHint: 'تفريش الأسنان بعد السحور أو بلطف صباحاً', done: false },
-            { id: 'dr-m3', text: 'مشي 5 دقائق حول الشقة', fastingHint: 'مشي خفيف 5 دقائق حول الشقة لتنشيط الدورة الدموية', done: false },
-            { id: 'dr-m4', text: 'صلاة الفجر', fastingHint: 'صلاة الفجر في وقتها', done: false },
+            { id: 'dr-m4', text: 'صلاة الفجر', time: '05:00 ص', priority: 'essential', fastingHint: 'صلاة الفجر في وقتها', done: false },
+            { id: 'dr-m1', text: 'كوب ماء كبير على الريق', time: '07:30 ص', priority: 'essential', fastingHint: 'كوب ماء كافٍ في السحور قبل الإمساك', done: false },
+            { id: 'dr-m2', text: 'تفريش الأسنان الصباحي 🪥', time: '07:40 ص', priority: 'essential', fastingHint: 'تفريش الأسنان بعد السحور أو بلطف صباحاً', done: false },
             {
               id: 'dr-m5',
               text: 'أيام الحديد: حبة الحديد على الريق وتأجيل قهوة مايكرو والفطور ساعتين / الأيام العادية: قهوة مايكرو ثم الفطور بعد 30 دقيقة',
+              time: '08:00 ص',
+              priority: 'essential',
               fastingHint: 'في الصيام: حبة الحديد قبل السحور أو بعد الإفطار بساعتين مع فصلها عن القهوة بساعتين',
               isIronRule: true,
               done: false
             },
-            { id: 'dr-m6', text: 'فرز شنطة ملابس واحدة', fastingHint: 'فرز شنطة ملابس واحدة (30 دقيقة فقط بهدوء)', done: false }
+            { id: 'dr-m7', text: 'إخراج البروتين من الفريزر لتجهيز الغداء/العشاء (للشوي في الفرن أو المقلاة) 🍗', time: '09:00 ص', priority: 'essential', fastingHint: 'إخراج البروتين من الفريزر قبل وقت كافٍ من تجهيز الإفطار', familyVisitHide: true, done: false },
+            { id: 'dr-m3', text: 'مشي 5 دقائق حول الشقة', time: '09:30 ص', priority: 'flexible', fastingHint: 'مشي خفيف 5 دقائق حول الشقة لتنشيط الدورة الدموية', done: false },
+            { id: 'dr-m6', text: 'فرز شنطة ملابس واحدة', time: '10:30 ص', priority: 'flexible', fastingHint: 'فرز شنطة ملابس واحدة (30 دقيقة فقط بهدوء)', familyVisitHide: true, done: false }
           ]
         },
         {
@@ -8105,10 +10244,10 @@ window.AuraApp = (() => {
           title: '☀️ الظهر',
           fastingTitle: '☀️ الظهر / الإفطار (صيام)',
           tasks: [
-            { id: 'dr-n1', text: 'صلاة الظهرين (الظهر والعصر جمعاً)', fastingHint: 'صلاة الظهرين (الظهر والعصر جمعاً)', done: false },
-            { id: 'dr-n2', text: 'أناناس بيرفكت قبل الغداء بـ 30 دقيقة', fastingHint: 'أناناس بيرفكت عند الإفطار قبل الوجبة الرئيسية بـ 30 دقيقة', done: false },
-            { id: 'dr-n3', text: 'حبة فيتامين د بعد الغداء', fastingHint: 'حبة فيتامين د بعد وجبة الإفطار الرئيسية', done: false },
-            { id: 'dr-n4', text: 'مشي 10 دقائق حول الشقة', fastingHint: 'مشي 10 دقائق حول الشقة (قبل الإفطار أو بعده بساعة)', done: false }
+            { id: 'dr-n1', text: 'صلاة الظهرين (الظهر والعصر جمعاً)', time: '12:15 م', priority: 'essential', fastingHint: 'صلاة الظهرين (الظهر والعصر جمعاً)', done: false },
+            { id: 'dr-n2', text: 'أناناس بيرفكت قبل الغداء بـ 30 دقيقة', time: '01:00 م', priority: 'essential', fastingHint: 'أناناس بيرفكت عند الإفطار قبل الوجبة الرئيسية بـ 30 دقيقة', done: false },
+            { id: 'dr-n3', text: 'حبة فيتامين د بعد الغداء + حمض الفوليك', time: '02:00 م', priority: 'essential', fastingHint: 'حبة فيتامين د وحمض الفوليك بعد وجبة الإفطار الرئيسية', done: false },
+            { id: 'dr-n4', text: 'مشي 10 دقائق حول الشقة', time: '03:00 م', priority: 'flexible', fastingHint: 'مشي 10 دقائق حول الشقة (قبل الإفطار أو بعده بساعة)', done: false }
           ]
         },
         {
@@ -8116,9 +10255,10 @@ window.AuraApp = (() => {
           title: '🌇 العصر / المساء',
           fastingTitle: '🌇 المساء (بعد الإفطار)',
           tasks: [
-            { id: 'dr-e1', text: 'تمرين Planfit (نهاراً عند نزول الزوج أو قبل العشاء)', fastingHint: 'تمرين Planfit بعد الإفطار بساعتين أو قبل الإفطار بجهد خفيف', done: false },
-            { id: 'dr-e2', text: '5 دقائق تمارين الوجه والرقبة وإطالة الظهر', fastingHint: '5 دقائق تمارين الوجه والرقبة وإطالة الظهر', done: false },
-            { id: 'dr-e3', text: 'صلاة العشاءين (المغرب والعشاء جمعاً)', fastingHint: 'صلاة العشاءين (المغرب والعشاء جمعاً)', done: false }
+            { id: 'dr-e4', text: 'شاي فيدا أو عصير كيرفي حسب الخطة 🍵', time: '04:30 م', priority: 'flexible', fastingHint: 'شاي فيدا بعد وجبة الإفطار بساعة لتخفيف الانتفاخ', done: false },
+            { id: 'dr-e1', text: 'تمرين Planfit (نهاراً عند نزول الزوج أو قبل العشاء)', time: '05:00 م', priority: 'flexible', fastingHint: 'تمرين Planfit بعد الإفطار بساعتين أو قبل الإفطار بجهد خفيف', done: false },
+            { id: 'dr-e2', text: '5 دقائق تمارين الوجه والرقبة وإطالة الظهر', time: '05:45 م', priority: 'flexible', fastingHint: '5 دقائق تمارين الوجه والرقبة وإطالة الظهر', done: false },
+            { id: 'dr-e3', text: 'صلاة العشاءين (المغرب والعشاء جمعاً)', time: '06:15 م', priority: 'essential', fastingHint: 'صلاة العشاءين (المغرب والعشاء جمعاً)', done: false }
           ]
         },
         {
@@ -8126,19 +10266,23 @@ window.AuraApp = (() => {
           title: '🌙 قبل النوم',
           fastingTitle: '🌙 قبل النوم (صيام)',
           tasks: [
-            { id: 'dr-b1', text: 'الكولاجين', fastingHint: 'الكولاجين قبل النوم مع كوب ماء', done: false },
+            { id: 'dr-b1', text: 'الكولاجين قبل النوم يومياً ✨', time: '10:00 م', priority: 'essential', fastingHint: 'الكولاجين قبل النوم مع كوب ماء', done: false },
             {
               id: 'dr-b2',
               text: 'روتين العناية (ترطيب علامات التمدد وآثار الجروح/الحروق والمناطق الداكنة + تدليك فروة الرأس دقيقتين + مرطب الأظافر)',
+              time: '10:15 م',
+              priority: 'flexible',
               fastingHint: 'روتين العناية الكامل قبل النوم (الترطيب + تدليك فروة الرأس + مرطب الأظافر)',
               done: false
             },
-            { id: 'dr-b3', text: 'تفريش الأسنان المسائي', fastingHint: 'تفريش الأسنان المسائي قبل النوم', done: false },
-            { id: 'dr-b4', text: 'مضاد الهيستامين عند اللزوم', fastingHint: 'مضاد الهيستامين عند اللزوم قبل النوم', done: false }
+            { id: 'dr-b3', text: 'تفريش الأسنان المسائي 🪥', time: '10:45 م', priority: 'essential', fastingHint: 'تفريش الأسنان المسائي قبل النوم', done: false },
+            { id: 'dr-b4', text: 'مضاد الهيستامين عند اللزوم', time: '11:00 م', priority: 'flexible', fastingHint: 'مضاد الهيستامين عند اللزوم قبل النوم', done: false },
+            { id: 'dr-b5', text: '🔌🔒 جولة الأمان قبل النوم (3 دقائق): التأكد من إطفاء الكهرباء والأجهزة غير الضرورية، إغلاق الغاز، ضبط المكيفات، والتأكد من قفل باب الشقة.', time: '11:15 م', priority: 'essential', fastingHint: '🔌🔒 جولة الأمان قبل النوم (3 دقائق): إطفاء الكهرباء والأجهزة غير الضرورية، إغلاق الغاز، ضبط المكيفات، وقفل باب الشقة.', done: false }
           ]
         }
       ],
       medicalReminders: [
+        { id: 'med-4', icon: '💊', text: 'البدء بحمض الفوليك يومياً (الاستعداد للحمل)', note: 'يومياً بانتظام بعد استلام الوصفة', done: false },
         { id: 'med-1', icon: '🦷', text: 'حجز موعد طبيب الأسنان', note: 'تذكير طبي ثابت', done: false },
         { id: 'med-2', icon: '🏥', text: 'التوجه لمستشفى الولادة (يوم 2 أو 3 أو 4 من الدورة) لتحليل وحجز أشعة الصبغة', note: 'مرتبط ببداية الدورة الشهرية', done: false },
         { id: 'med-3', icon: '💊', text: 'تذكير أخذ 4 حبات مضاد حيوي يوم فحص الصبغة', note: 'تنبيه هام يوم الأشعة', done: false }
@@ -8199,7 +10343,7 @@ window.AuraApp = (() => {
       groceries: [],
       pickyCollapsed: true,
       pickyEater: {
-        disliked: [],
+        disliked: ['الكبدة', 'الشبنت', 'البازلاء'],
         sensitive: [],
         conditional: [],
         neutral: [],
@@ -8209,6 +10353,46 @@ window.AuraApp = (() => {
         challenge: [],
         produceChallenge: [],
         bonusPointsEarned: 0
+      },
+      prepStorageGuide: {
+        sections: [
+          {
+            id: 'ps-veggies',
+            title: '🥗 حفظ وتجهيز الخضار والسلطة (يدوم 5 أيام)',
+            tips: [
+              'غسل وتجفيف الخيار والجزر والفلفل وتقطيعها بعلبة زجاجية مبطنة بمنديل ورقي',
+              'لف الورقيات المجففة بورق مطبخ داخل كيس محكم الإغلاق',
+              'حفظ الثوم والزنجبيل المفروم ببرطمان زجاجي مع زيت زيتون'
+            ]
+          },
+          {
+            id: 'ps-protein',
+            title: '🍗 تجهيز البروتين (من الفريزر للفرن أو المقلاة)',
+            tips: [
+              'تتبيل صدور الدجاج وتقسيمها لحصص فردية في الفريزر لتكون جاهزة للشوي في الفرن أو المقلاة خلال 15 دقيقة + غرف السلطة المقطعة مسبقاً 🥗',
+              'تعصيج نصف كمية اللحم المفروم وتقسيمه بعلب صغيرة بالفريزر'
+            ]
+          },
+          {
+            id: 'ps-carbs',
+            title: '🍞 حفظ النشويات والساوردو',
+            tips: [
+              'تقطيع الساوردو شرائح وحفظه بالفريزر للمحمصة أو الفرن مباشرة',
+              'طبخ الأرز أو الكينوا لـ 3 أيام وحفظها بعلب زجاجية محكمة'
+            ]
+          }
+        ],
+        quickSavers: [
+          'ساندويتش ساوردو محمص + لبنة أو جبن قريش + خيار مقطع 🥪',
+          'تتبيل صدور الدجاج وتقسيمها لحصص فردية في الفريزر لتكون جاهزة للشوي في الفرن أو المقلاة خلال 15 دقيقة + غرف السلطة المقطعة مسبقاً 🥗',
+          'بيض أومليت سريع + شريحة ساوردو محمصة 🍳🍞'
+        ],
+        customTips: [],
+        freezerStock: [
+          { id: 'frz-1', name: 'صدور دجاج متبلة ومبططة (150-200 جم)', qty: '4 حصص', date: todayISO() },
+          { id: 'frz-2', name: 'شرائح خبز ساوردو مقطعة', qty: '10 شرائح', date: todayISO() },
+          { id: 'frz-3', name: 'لحم مفروم معصج جاهز بعلب صغيرة', qty: '2 علبة', date: todayISO() }
+        ]
       },
       sourdough: {
         activeSubtab: 'bakery', // 'bakery' | 'pantry'
@@ -8235,11 +10419,24 @@ window.AuraApp = (() => {
       },
       pantry: {
         categories: [
-          { id: 'cat-spices', name: 'البهارات والأعشاب 🌿', items: [] },
-          { id: 'cat-sauces', name: 'الصوصات والزيوت 🫙', items: [] },
+          { id: 'cat-grains', name: '🌾 الحبوب والأرز والمعكرونة', items: [] },
+          { id: 'cat-dairy', name: '🥛 الألبان والبدائل', items: [] },
+          { id: 'cat-proteins', name: '🍗 البروتينات', items: [] },
+          { id: 'cat-spices', name: '🌿 البهارات المطحونة والأعشاب', items: [] },
+          { id: 'cat-veggies', name: '🥦 الخضار', items: [] },
+          { id: 'cat-fruits', name: '🍎 الفواكه', items: [] },
+          { id: 'cat-sauces', name: '🫙 الزيوت والصوصات', items: [] },
           { id: 'cat-baking', name: 'الدقيق، الشوفان، ومنتجات الخبز والساوردو 🌾', items: [] },
           { id: 'cat-protein', name: 'منتجات البروتين، المحليات، ونكهات الحلى 🍫', items: [] }
         ]
+      },
+      dailyCalories: {
+        calorieGoal: 1450,
+        proteinGoal: 95,
+        lastDate: '',
+        collapsed: false,
+        meals: [],
+        historyByDay: {}
       }
     },
 
@@ -8252,13 +10449,159 @@ window.AuraApp = (() => {
       recipes: []
     },
 
-    // Feminine Health, Supplements, Therapeutic Skincare & Renewals
+    // Feminine Health, Supplements, Specialist Stock, Therapeutic Skincare & Renewals
     health: {
       lastPeriodDate: '',
       cycleLength: 28,
       moodsByDay: {},
-      supplements: [],
+      supplements: [
+        {
+          id: 'supp-folic-acid',
+          name: 'حمض الفوليك (الاستعداد للحمل) 💊',
+          timing: 'يومياً بعد الغداء مع فيتامين د',
+          done: false
+        }
+      ],
       renewals: [],
+      periodicLabs: [
+        {
+          id: 'lab-ferritin',
+          name: 'تحليل مخزون الحديد Ferritin وصورة الدم CBC',
+          freqLabel: 'كل 3 أشهر',
+          freqMonths: 3,
+          nextDate: '',
+          done: false
+        },
+        {
+          id: 'lab-vitd',
+          name: 'تحليل فيتامين D',
+          freqLabel: 'كل 3 أشهر',
+          freqMonths: 3,
+          nextDate: '',
+          done: false
+        },
+        {
+          id: 'lab-prepreg',
+          name: 'فحوصات ما قبل الحمل',
+          freqLabel: 'حسب توصية الطبيبة',
+          freqMonths: 0,
+          nextDate: '',
+          done: false
+        },
+        {
+          id: 'lab-hsg',
+          name: 'أشعة الصبغة للرحم والمضاد الحيوي',
+          freqLabel: 'تذكير طبي خاص',
+          freqMonths: 0,
+          nextDate: '',
+          done: false
+        }
+      ],
+      periodicCareList: [
+        {
+          id: 'care-nails',
+          name: '💅 عناية الأظافر',
+          freqKey: 'biweekly',
+          freqLabel: 'كل أسبوعين',
+          monthlyFactor: 2,
+          price: 120,
+          nextDate: ''
+        },
+        {
+          id: 'care-pedicure',
+          name: '🦶 عناية الأقدام / بديكير',
+          freqKey: 'monthly',
+          freqLabel: 'مرة بالشهر',
+          monthlyFactor: 1,
+          price: 150,
+          nextDate: ''
+        },
+        {
+          id: 'care-scalp',
+          name: '💆‍♀️ تنظيف وعلاج فروة الرأس',
+          freqKey: 'monthly',
+          freqLabel: 'مرة بالشهر',
+          monthlyFactor: 1,
+          price: 180,
+          nextDate: ''
+        },
+        {
+          id: 'care-massage',
+          name: '🧖‍♀️ مساج استرخاء',
+          freqKey: 'bimonthly',
+          freqLabel: 'كل شهرين - حسب الحاجة',
+          monthlyFactor: 0.5,
+          price: 220,
+          nextDate: ''
+        },
+        {
+          id: 'care-dental',
+          name: '🦷 تنظيف الأسنان الدوري',
+          freqKey: 'semiannual',
+          freqLabel: 'كل 6 أشهر',
+          monthlyFactor: 0.17,
+          price: 300,
+          nextDate: ''
+        }
+      ],
+      specialistStock: [
+        {
+          id: 'ss-collagen',
+          name: 'كولاجين',
+          qty: '6 كراتين - 1 مفتوح والبقية مغلقة',
+          status: 'abundant', // 'abundant' | 'available' | 'half' | 'low' | 'out'
+          timing: 'قبل النوم يومياً',
+          routinePhase: 'bedtime'
+        },
+        {
+          id: 'ss-curvy-coffee',
+          name: 'قهوة كيرفي',
+          qty: 'كرتونان مغلقان - 40 مغلف',
+          status: 'abundant',
+          timing: 'حسب الخطة الأسبوعية',
+          routinePhase: 'morning'
+        },
+        {
+          id: 'ss-vida-tea',
+          name: 'شاي فيدا',
+          qty: 'كرتونان - 1 مغلق + 1 مفتوح',
+          status: 'available',
+          timing: 'بعد الوجبات / العصر',
+          routinePhase: 'evening'
+        },
+        {
+          id: 'ss-curvy-juice',
+          name: 'عصير كيرفي نكهات',
+          qty: '33 مغلف متبقي',
+          status: 'available',
+          timing: 'قبل الوجبات / سناك',
+          routinePhase: 'evening'
+        },
+        {
+          id: 'ss-pineapple',
+          name: 'أناناس بيرفكت',
+          qty: 'كرتونان مفتوحان - تفقدي العدد',
+          status: 'low',
+          timing: 'قبل الغداء بـ 30 دقيقة',
+          routinePhase: 'noon'
+        },
+        {
+          id: 'ss-micro-coffee',
+          name: 'قهوة مايكرو',
+          qty: '14 مغلف متبقي',
+          status: 'available',
+          timing: 'قبل الفطور بنصف ساعة (يُفصل عن الحديد ساعتين)',
+          routinePhase: 'morning'
+        },
+        {
+          id: 'ss-manicure-shot',
+          name: 'ماني كيور شوت',
+          qty: '7 شوت متبقية من 14',
+          status: 'half',
+          timing: 'يومياً حسب الخطة',
+          routinePhase: 'noon'
+        }
+      ],
       skincareProtocol: {
         activePlanFilter: 'all',
         plans: [
@@ -8266,7 +10609,62 @@ window.AuraApp = (() => {
           { id: 'plan-stretch', title: 'علاج علامات التمدد وترطيب الجسم العميق 🧴', goal: 'تعزيز مرونة الجلد وترطيبه بعمق يومياً' },
           { id: 'plan-facehands', title: 'العناية بالبشرة واليدين 🌸', goal: 'نضارة البشرة ونعومة اليدين وحماية حاجز الجلد' }
         ],
-        products: []
+        products: [
+          {
+            id: 'sp-cleanser-spf',
+            name: 'غسول لطيف + واقي شمس يومي ☀️',
+            type: 'كريم 🧴',
+            planId: 'plan-facehands',
+            ingredient: 'gentle',
+            timing: 'morning',
+            appliedDates: []
+          },
+          {
+            id: 'sp-brightening-serum',
+            name: 'سيروم تفتيح للمناطق الداكنة والتصبغات ✨',
+            type: 'سيروم 💧',
+            planId: 'plan-spots',
+            ingredient: 'niacinamide',
+            timing: 'evening',
+            appliedDates: []
+          },
+          {
+            id: 'sp-body-stretch',
+            name: 'ترطيب الجسم العميق وعلامات التمدد 🧴',
+            type: 'مرطب / لوشن 🫧',
+            planId: 'plan-stretch',
+            ingredient: 'gentle',
+            timing: 'both',
+            appliedDates: []
+          },
+          {
+            id: 'sp-silicone-gel',
+            name: 'جل سيليكون لآثار الجروح والحروق 🩹',
+            type: 'كريم 🧴',
+            planId: 'plan-stretch',
+            ingredient: 'gentle',
+            timing: 'both',
+            appliedDates: []
+          },
+          {
+            id: 'sp-scalp-nails',
+            name: 'تدليك فروة الرأس دقيقتين + مرطب الأظافر 💅',
+            type: 'زيت 🌿',
+            planId: 'plan-facehands',
+            ingredient: 'gentle',
+            timing: 'evening',
+            appliedDates: []
+          },
+          {
+            id: 'sp-body-scrub',
+            name: 'مقشر الجسم اللطيف (مرتين أسبوعياً) ✨',
+            type: 'مقشر ✨',
+            planId: 'plan-stretch',
+            ingredient: 'exfoliant',
+            timing: 'twice_weekly',
+            appliedDates: []
+          }
+        ]
       }
     },
 
@@ -8281,12 +10679,13 @@ window.AuraApp = (() => {
     // Fitness, InBody & Appointments
     fitness: {
       workouts: [
-        { id: 'w1', name: 'خطة Planfit اليومية (Shaping Plan — الشد ونحت الجسم) 💪', done: false },
-        { id: 'w2', name: 'تعديل القوام: الحوض والأكتاف ورفع الصدر (Glute Bridge & Wall Angels) 🦵', done: false },
-        { id: 'w3', name: 'التدرج في البوش أب والبلانك (نسخة الجدار / الركبتين) ✨', done: false },
-        { id: 'w4', name: 'روتين شد الوجه والرقبة وتخفيف اللقلوق (5 دقائق يومياً) 🌸', done: false },
-        { id: 'w5', name: 'إطالة الكتف والظهر بالمنشفة (تحدي الوصول للظهر) 🧘‍♀️', done: false },
-        { id: 'w6', name: 'نسخة الكسل: مشي هادئ 15 دقيقة + تنفس عميق 🐼', done: false }
+        { id: 'w1', name: 'تمارين Planfit (Shaping Plan 30-40 دقيقة بأوزان خفيفة 15-20 تكراراً) 💪', done: false },
+        { id: 'w-hip', name: 'تصحيح الحوض (Glute Bridge 3×15 + Dead Bug 3×12 + إطالة الورك 30 ثانية) 🦵', done: false },
+        { id: 'w-shoulders', name: 'تعديل الأكتاف والصدر (Wall Angels 3×12 + Y-T-W 3×10 + إطالة الصدر عند الباب) ✨', done: false },
+        { id: 'w-pushplank', name: 'التدرج في البوش أب والبلانك (جدار/ركبتين) 🏋️‍♀️', done: false },
+        { id: 'w4', name: 'روتين شد الوجه والرقبة (5 دقائق) 🌸', done: false },
+        { id: 'w5', name: 'تحدي الوصول للظهر بالمنشفة 🧘‍♀️', done: false },
+        { id: 'w6', name: 'نسخة الكسل (15 دقيقة مشي) 🐼', done: false }
       ],
       backReachLevel: 'start', // 'start' | 'fingertips' | 'full_palm'
       sleepHours: 0,
@@ -8358,7 +10757,67 @@ window.AuraApp = (() => {
 
     // Smart Task Recurrence & Husband Presence Days (0=Sun..6=Sat; Fri & Sat default)
     husbandDays: [5, 6],
-    smartTasks: []
+    smartTasks: [],
+
+    // Career Path & Job Preparation
+    careerPath: {
+      targetRole: '📊 محللة بيانات (Data Analyst) + تطوير اللغات',
+      skills: [
+        { id: 'cs-excel', text: 'إتقان Excel و Google Sheets (Pivot Tables & Formulas) 📊', done: false },
+        { id: 'cs-sql', text: 'أساسيات SQL واستعلامات قواعد البيانات 🗄️', done: false },
+        { id: 'cs-bi', text: 'بناء لوحات بيانات تفاعلية (Power BI) 📈', done: false },
+        { id: 'cs-python', text: 'تحليل البيانات بـ Python (Pandas & Visualization) 🐍', done: false },
+        { id: 'cs-step', text: 'تطوير اللغة الإنجليزية واجتياز اختبار STEP بدرجة عالية 📘', done: false },
+        { id: 'cs-lang', text: 'ممارسة اللغات 20 دقيقة يومياً وتطوير مهارات العرض المهني 🌍', done: false }
+      ],
+      learningStepsCount: 0,
+      lastLearningDate: ''
+    },
+
+    // Mom's Store Assistance Schedule (kept separate from personal/workout time)
+    momStoreTasks: [
+      { id: 'mom-1', text: 'تأسيس المتجر الإلكتروني وترتيب الأقسام والواجهة 🛍️', category: 'تأسيس المتجر', dayOrTime: 'الأحد / الثلاثاء', done: false },
+      { id: 'mom-2', text: 'حصر المنتجات وتسعيرها وجرد الكميات المتوفرة 📦', category: 'حصر وتسعير', dayOrTime: 'الإثنين', done: false },
+      { id: 'mom-3', text: 'تصوير المنتجات بإضاءة طبيعية جميلة وزوايا واضحة 📸', category: 'تصوير', dayOrTime: 'نهاراً (ساعة واحدة)', done: false },
+      { id: 'mom-4', text: 'الرفع على المتجر وكتابة وصف جذاب لكل منتج ✍️', category: 'رفع ومحتوى', dayOrTime: 'الأربعاء', done: false },
+      { id: 'mom-5', text: 'تجهيز التغليف وخيارات الشحن والتوصيل 🎀', category: 'تغليف وشحن', dayOrTime: 'مرن', done: false }
+    ],
+
+    // Husband Corner & Weekly Touches of Care
+    husbandCorner: {
+      preferences: {
+        drink: 'قهوة مقطرة / شاي دافئ حسب مزاجه ☕',
+        food: 'أطباق منزلية متوازنة (دجاج بالأعشاب، رز بسمتي، سلطات طازجة) 🍽️',
+        sizes: 'سجّلي المقاسات المفضلة هنا للتسوق السريع 👔',
+        loves: 'الهدوء في الويكند، التقدير بالكلمات اللطيفة، والاهتمام بالتفاصيل 🤍'
+      },
+      weeklyTouches: [
+        { id: 'ht-1', text: 'تحضير قهوته أو مشروبه المفضل ☕', done: false },
+        { id: 'ht-2', text: 'عشاء مميز أو طبق يحبه 🍽️', done: false },
+        { id: 'ht-3', text: 'رسالة تقدير لطيفة تسعد قلبه 💌', done: false },
+        { id: 'ht-4', text: 'سهرة هادئة معاً بدون جوالات 🌙', done: false },
+        { id: 'ht-5', text: 'تجهيز وجبات الغداء والسلطات له بحب (السبت) 🥗', done: false }
+      ],
+      occasions: []
+    },
+
+    // Pregnancy Preparation & Medical Follow-up
+    pregnancyPrep: {
+      checklist: [
+        { id: 'pp-1', text: '💊 البدء بحمض الفوليك يومياً (فور استلام الوصفة)', done: false },
+        { id: 'pp-2', text: '🏥 زيارة مستشفى الولادة (ثاني أو ثالث أو رابع يوم من الدورة) للتحليل وحجز أشعة الصبغة للرحم', done: false },
+        { id: 'pp-3', text: '🩺 تذكير يوم أشعة الصبغة: أخذ 4 حبات المضاد الحيوي الموصوف', done: false },
+        { id: 'pp-4', text: '🦷 مراجعة طبيب الأسنان وإتمام الفحص', done: false }
+      ],
+      medicalNotes: '',
+      notesUpdatedAt: ''
+    },
+
+    // End-of-Day Reflection Reviews
+    endOfDayReviews: [],
+
+    // Smart Collapsible Cards State
+    collapsedCards: {}
   });
 
   // Load & save via Cloud-Ready AuraSync layer
@@ -8406,6 +10865,9 @@ window.AuraApp = (() => {
       } catch (e) {
         console.warn('LocalStorage save failed:', e);
       }
+    }
+    if (typeof App.scheduleCollapsedSummaryRefresh === 'function') {
+      App.scheduleCollapsedSummaryRefresh();
     }
   };
   App.saveState = saveState;
@@ -8616,8 +11078,12 @@ window.AuraApp = (() => {
   const applyModes = () => {
     const isHusband = App.state.weekMode === 'husband';
     const isFocus = Boolean(App.state.focusMode);
+    const isFamilyVisit = Boolean(App.state.familyVisitMode);
+    const isLateWakeup = App.state.lateWakeupDate === todayISO();
     document.body.classList.toggle('husband-mode', isHusband);
     document.body.classList.toggle('rest-day-mode', App.state.restDay);
+    document.body.classList.toggle('family-visit-mode', isFamilyVisit);
+    document.body.classList.toggle('late-wakeup-mode', isLateWakeup);
     document.body.classList.toggle('focus-mode', isFocus);
 
     if ($('#modeAchievementBtn')) $('#modeAchievementBtn').classList.toggle('active', !isHusband);
@@ -8626,6 +11092,12 @@ window.AuraApp = (() => {
 
     if ($('#restDayBtn')) $('#restDayBtn').classList.toggle('active-state', App.state.restDay);
     if ($('#restDayBanner')) $('#restDayBanner').classList.toggle('visible', App.state.restDay);
+
+    if ($('#familyVisitBtn')) $('#familyVisitBtn').classList.toggle('active-state', isFamilyVisit);
+    if ($('#familyVisitBanner')) $('#familyVisitBanner').classList.toggle('visible', isFamilyVisit);
+
+    if ($('#lateWakeupBtn')) $('#lateWakeupBtn').classList.toggle('active-state', isLateWakeup);
+    if ($('#lateWakeupBanner')) $('#lateWakeupBanner').classList.toggle('visible', isLateWakeup);
 
     if ($('#focusModeBtn')) $('#focusModeBtn').classList.toggle('active-state', isFocus);
     if ($('#focusModeBanner')) $('#focusModeBanner').classList.toggle('visible', isFocus);
@@ -8644,6 +11116,28 @@ window.AuraApp = (() => {
       $('#dessertModeLabel').textContent = isHusband
         ? '🍰 الويكند: حلى مفتوح وممتع بدون أي تأنيب!'
         : '🌿 أيام الأسبوع: بديل حلى صحي ولذيذ';
+    }
+
+    // Auto-show 5-Minute Savers Banner when energy === 'low'
+    const lowBanner = $('#lowEnergySaversBanner');
+    if (lowBanner) {
+      const isLow = App.state.energy === 'low';
+      lowBanner.classList.toggle('visible', isLow);
+      if (isLow) {
+        const chipsEl = $('#lowEnergySaversChips');
+        const savers =
+          (App.state.kitchen &&
+            App.state.kitchen.prepStorageGuide &&
+            Array.isArray(App.state.kitchen.prepStorageGuide.quickSavers) &&
+            App.state.kitchen.prepStorageGuide.quickSavers) || [
+            'ساندويتش ساوردو محمص + لبنة أو جبن قريش + خيار مقطع 🥪',
+            'تتبيل صدور الدجاج وتقسيمها لحصص فردية في الفريزر لتكون جاهزة للشوي في الفرن أو المقلاة خلال 15 دقيقة + غرف السلطة المقطعة مسبقاً 🥗',
+            'بيض أومليت سريع + شريحة ساوردو محمصة 🍳🍞'
+          ];
+        if (chipsEl) {
+          chipsEl.innerHTML = savers.map((s) => `<span class="saver-chip">⚡ ${escapeHtml(s)}</span>`).join('');
+        }
+      }
     }
   };
   App.applyModes = applyModes;
@@ -8954,8 +11448,93 @@ window.AuraApp = (() => {
   App.openQuickSearch = openQuickSearch;
 
   // =========================================================================
-  // Built-in Live Timers (Core Goals + Random 10-Min Step)
+  // Floating Live Timer & Fullscreen Focus Timer + Built-in Timers
   // =========================================================================
+  let floatingTimerInterval = null;
+  let floatingTimerState = {
+    active: false,
+    paused: false,
+    label: '',
+    seconds: 0,
+    totalSeconds: 0,
+    category: 'focus',
+    onComplete: null
+  };
+
+  const TIMER_CATEGORY_META = {
+    workout: { badge: '🧘‍♀️ وضع التمرين — ملء الشاشة', hint: 'تنفّسي بانتظام وركّزي على حركتكِ بلطف ✨' },
+    cooking: { badge: '🍽️ مؤقت المطبخ والقهوة — ملء الشاشة', hint: 'مؤقت هادئ يرافقكِ أثناء الطبخ أو تحضير القهوة ☕' },
+    routine: { badge: '🌸 مؤقت الروتين — ملء الشاشة', hint: 'البداية الصغيرة تكسر التأجيل — خطوة واحدة تكفي ✨' },
+    focus: { badge: '⏱️ وضع التركيز الهادئ — ملء الشاشة', hint: 'تنفّسي بهدوء — خطوة واحدة صغيرة تكفي الآن ✨' }
+  };
+
+  const updateFloatingTimerUI = () => {
+    const pill = $('#floatingLiveTimerBar');
+    const overlay = $('#fullscreenTimerOverlay');
+    const clockStr = formatTimer(Math.max(0, floatingTimerState.seconds));
+    if (!floatingTimerState.active) {
+      if (pill) pill.classList.add('hidden');
+      if (overlay) overlay.classList.add('hidden');
+      return;
+    }
+    if (pill) pill.classList.remove('hidden');
+    if ($('#floatingTimerLabel')) $('#floatingTimerLabel').textContent = floatingTimerState.label || 'مؤقت التركيز';
+    if ($('#floatingTimerClock')) $('#floatingTimerClock').textContent = clockStr;
+    if ($('#floatingTimerPauseBtn')) $('#floatingTimerPauseBtn').textContent = floatingTimerState.paused ? '▶️' : '⏸️';
+    if ($('#fullscreenTimerTitle')) $('#fullscreenTimerTitle').textContent = floatingTimerState.label || 'مؤقت التركيز';
+    if ($('#fullscreenTimerClock')) $('#fullscreenTimerClock').textContent = clockStr;
+    if ($('#fullscreenTimerPauseBtn')) {
+      $('#fullscreenTimerPauseBtn').textContent = floatingTimerState.paused ? '▶️ استئناف' : '⏸️ إيقاف مؤقت';
+    }
+    const meta = TIMER_CATEGORY_META[floatingTimerState.category] || TIMER_CATEGORY_META.focus;
+    if ($('#fullscreenTimerBadge')) $('#fullscreenTimerBadge').textContent = meta.badge;
+    if ($('#fullscreenTimerHint')) $('#fullscreenTimerHint').textContent = meta.hint;
+    if ($('#fullscreenTimerProgressBar')) {
+      const total = Math.max(1, floatingTimerState.totalSeconds || 1);
+      const pct = Math.min(100, Math.max(0, Math.round((floatingTimerState.seconds / total) * 100)));
+      $('#fullscreenTimerProgressBar').style.width = `${pct}%`;
+    }
+  };
+
+  const stopFloatingTimer = () => {
+    if (floatingTimerInterval) clearInterval(floatingTimerInterval);
+    floatingTimerInterval = null;
+    floatingTimerState = { active: false, paused: false, label: '', seconds: 0, totalSeconds: 0, category: 'focus', onComplete: null };
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+    updateFloatingTimerUI();
+  };
+  App.stopFloatingTimer = stopFloatingTimer;
+
+  const startFloatingTimer = (label, seconds, onComplete = null, options = {}) => {
+    if (floatingTimerInterval) clearInterval(floatingTimerInterval);
+    const secs = Math.max(1, Number(seconds) || 300);
+    floatingTimerState = {
+      active: true,
+      paused: false,
+      label: label || 'مؤقت التركيز',
+      seconds: secs,
+      totalSeconds: secs,
+      category: (options && options.category) || 'focus',
+      onComplete
+    };
+    updateFloatingTimerUI();
+    floatingTimerInterval = setInterval(() => {
+      if (floatingTimerState.paused) return;
+      floatingTimerState.seconds -= 1;
+      updateFloatingTimerUI();
+      if (floatingTimerState.seconds <= 0) {
+        const cb = floatingTimerState.onComplete;
+        stopFloatingTimer();
+        burstSparkles();
+        if (typeof cb === 'function') cb();
+        else showToast(`✨ أحسنتِ! انتهى مؤقت "${label}" بنجاح!`);
+      }
+    }, 1000);
+  };
+  App.startFloatingTimer = startFloatingTimer;
+
   let activeGoalTimer = null;
   App.activeGoalTimer = null;
   App.activeGoalId = null;
@@ -8965,32 +11544,197 @@ window.AuraApp = (() => {
     if (activeGoalTimer) clearInterval(activeGoalTimer);
     App.activeGoalId = goalId;
     App.activeGoalSeconds = minutes * 60;
+    const gObj = App.state.coreGoals.find((x) => x.id === goalId);
+
+    startFloatingTimer(gObj ? gObj.title : 'هدف يومي', minutes * 60, () => {
+      const g = App.state.coreGoals.find((x) => x.id === goalId);
+      if (g && !g.done) {
+        g.done = true;
+        App.state.weeklyPoints = Math.min(100, App.state.weeklyPoints + 8);
+        saveState();
+      }
+      showToast('✨ أحسنتِ! انتهى المؤقت وتم احتساب إنجازكِ!');
+      renderAll();
+    });
 
     activeGoalTimer = setInterval(() => {
-      App.activeGoalSeconds--;
-      const el = document.querySelector(`[data-timer-for="${goalId}"]`);
-      if (el) el.textContent = formatTimer(Math.max(0, App.activeGoalSeconds));
-
-      if (App.activeGoalSeconds <= 0) {
+      if (!floatingTimerState.active) {
         clearInterval(activeGoalTimer);
         activeGoalTimer = null;
         App.activeGoalTimer = null;
-        const g = App.state.coreGoals.find((x) => x.id === goalId);
-        if (g && !g.done) {
-          g.done = true;
-          App.state.weeklyPoints = Math.min(100, App.state.weeklyPoints + 8);
-          saveState();
-        }
-        burstSparkles();
-        showToast('✨ أحسنتِ! انتهى المؤقت وتم احتساب إنجازكِ!');
-        renderAll();
+        return;
       }
+      App.activeGoalSeconds = floatingTimerState.seconds;
+      const el = document.querySelector(`[data-timer-for="${goalId}"]`);
+      if (el) el.textContent = formatTimer(Math.max(0, App.activeGoalSeconds));
     }, 1000);
     App.activeGoalTimer = activeGoalTimer;
     if (App.renderPlanner) App.renderPlanner();
     showToast(`⏱️ بدأ مؤقت ${minutes} دقيقة — خطوة رائعة!`);
   };
   App.startGoalTimer = startGoalTimer;
+
+  // =========================================================================
+  // Top Bar: Next Step Now (⚡ الخطوة القادمة الآن) + Time Parser
+  // =========================================================================
+  const parseArabicTimeToMinutes = (timeStr) => {
+    if (!timeStr || typeof timeStr !== 'string') return null;
+    const cleaned = timeStr
+      .trim()
+      .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
+    const m = cleaned.match(/(\d{1,2})\s*:\s*(\d{2})\s*(ص|م|am|pm)?/i);
+    if (!m) return null;
+    let h = parseInt(m[1], 10);
+    const min = parseInt(m[2], 10);
+    const meridiem = (m[3] || '').toLowerCase();
+    if (Number.isNaN(h) || Number.isNaN(min) || h > 23 || min > 59) return null;
+    if (meridiem === 'م' || meridiem === 'pm') {
+      if (h < 12) h += 12;
+    } else if (meridiem === 'ص' || meridiem === 'am') {
+      if (h === 12) h = 0;
+    }
+    return h * 60 + min;
+  };
+  App.parseArabicTimeToMinutes = parseArabicTimeToMinutes;
+
+  App.currentNextStepRef = null;
+
+  const renderNextStepNow = () => {
+    const bar = $('#nextStepNowBar');
+    if (!bar) return;
+    const dr = App.state.dailyRoutine || { mode: 'normal', phases: [] };
+    const isFasting = dr.mode === 'fasting';
+    const now = new Date();
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+
+    const isFamilyVisit = Boolean(App.state.familyVisitMode);
+    const candidates = [];
+    (dr.phases || []).forEach((ph) => {
+      const phTitle = isFasting && ph.fastingTitle ? ph.fastingTitle : ph.title;
+      (ph.tasks || []).forEach((t, idx) => {
+        if (t.done) return;
+        if (isFamilyVisit && (t.familyVisitHide || t.id === 'dr-m6' || t.id === 'dr-m7')) return;
+        const mins = parseArabicTimeToMinutes(t.time);
+        candidates.push({
+          phaseId: ph.id,
+          phaseTitle: phTitle,
+          task: t,
+          mins,
+          orderIdx: idx
+        });
+      });
+    });
+
+    const titleEl = $('#nextStepNowTitle');
+    const metaEl = $('#nextStepNowMeta');
+    const doneBtn = $('#nextStepDoneBtn');
+    const timerBtn = $('#nextStepTimerBtn');
+
+    if (!candidates.length) {
+      App.currentNextStepRef = null;
+      if (titleEl) titleEl.textContent = '🎉 أحسنتِ! أنجزتِ جميع خطوات روتينكِ اليومي بنجاح ✨';
+      if (metaEl) metaEl.innerHTML = '<span class="badge badge-mint">يوم مكتمل 100%</span>';
+      if (doneBtn) doneBtn.classList.add('hidden');
+      if (timerBtn) timerBtn.classList.add('hidden');
+      return;
+    }
+
+    // Pick closest due/upcoming timed task (within -90 min past to future), else earliest pending essential, else first pending
+    const timed = candidates.filter((c) => c.mins !== null);
+    let chosen = null;
+    if (timed.length) {
+      const upcomingOrRecent = timed
+        .map((c) => ({ ...c, diff: c.mins - nowMin }))
+        .filter((c) => c.diff >= -90)
+        .sort((a, b) => a.diff - b.diff);
+      if (upcomingOrRecent.length) {
+        chosen = upcomingOrRecent[0];
+      } else {
+        // All timed tasks are earlier than 90m ago -> pick the earliest overdue essential or earliest overdue
+        chosen =
+          timed.find((c) => c.task.priority === 'essential') ||
+          timed.sort((a, b) => a.mins - b.mins)[0];
+      }
+    } else {
+      chosen = candidates.find((c) => c.task.priority === 'essential') || candidates[0];
+    }
+
+    App.currentNextStepRef = chosen;
+    const t = chosen.task;
+    const displayText = isFasting && t.fastingHint ? t.fastingHint : t.text;
+    const isEssential = t.priority === 'essential';
+
+    if (titleEl) titleEl.textContent = displayText;
+    if (metaEl) {
+      metaEl.innerHTML = `
+        <span class="badge badge-sky">${escapeHtml(chosen.phaseTitle)}</span>
+        ${t.time ? `<span class="badge badge-gold">🕒 ${escapeHtml(t.time)}</span>` : ''}
+        <span class="badge ${isEssential ? 'badge-peach' : 'badge-mint'}">${isEssential ? '⭐ أساسي لا يُؤجّل' : '🌿 مرن حسب الطاقة'}</span>
+      `;
+    }
+    if (doneBtn) doneBtn.classList.remove('hidden');
+    if (timerBtn) timerBtn.classList.remove('hidden');
+  };
+  App.renderNextStepNow = renderNextStepNow;
+
+  // =========================================================================
+  // End-of-Day Reflection Review Modal (`state.endOfDayReviews`)
+  // =========================================================================
+  let selectedEodRating = 4;
+
+  const renderEodReviewModal = () => {
+    const strip = $('#eodTodaySummaryStrip');
+    const histEl = $('#eodHistoryList');
+    const dr = App.state.dailyRoutine || { phases: [] };
+    let rDone = 0;
+    let rTotal = 0;
+    (dr.phases || []).forEach((ph) => {
+      (ph.tasks || []).forEach((t) => {
+        rTotal += 1;
+        if (t.done) rDone += 1;
+      });
+    });
+    const waterMl = (App.state.kitchen && App.state.kitchen.waterMl) || 0;
+    const wDone = ((App.state.fitness && App.state.fitness.workouts) || []).filter((w) => w.done).length;
+
+    if (strip) {
+      strip.innerHTML = `
+        <div class="flex-gap" style="justify-content:space-between; flex-wrap:wrap;">
+          <span class="badge badge-mint">🌸 الروتين: ${rDone}/${rTotal}</span>
+          <span class="badge badge-sky">💧 الماء: ${waterMl} مل</span>
+          <span class="badge badge-gold">💪 التمارين: ${wDone}</span>
+        </div>`;
+    }
+
+    $$('.eod-rate-btn').forEach((b) => {
+      b.classList.toggle('active-state', Number(b.dataset.eodRating) === selectedEodRating);
+    });
+
+    const reviews = Array.isArray(App.state.endOfDayReviews) ? App.state.endOfDayReviews : [];
+    const todayRec = reviews.find((r) => r.date === todayISO());
+    if (todayRec) {
+      if ($('#eodWinInput') && !$('#eodWinInput').value) $('#eodWinInput').value = todayRec.win || '';
+      if ($('#eodTomorrowInput') && !$('#eodTomorrowInput').value) $('#eodTomorrowInput').value = todayRec.tomorrowFocus || '';
+    }
+
+    if (histEl) {
+      histEl.innerHTML = reviews.length
+        ? reviews
+            .slice(0, 5)
+            .map(
+              (r) => `
+            <div class="check-item">
+              <div>
+                <strong>📅 ${escapeHtml(r.date)} — ${'⭐'.repeat(Math.max(1, Math.min(5, Number(r.rating) || 4)))}</strong>
+                ${r.win ? `<div class="text-muted" style="font-size:0.8rem;">🏆 ${escapeHtml(r.win)}</div>` : ''}
+                ${r.tomorrowFocus ? `<div class="text-muted" style="font-size:0.78rem;">🌅 أولوية الغد: ${escapeHtml(r.tomorrowFocus)}</div>` : ''}
+              </div>
+            </div>`
+            )
+            .join('')
+        : '<p class="text-muted" style="font-size:0.82rem;">لم تسجلي تقييمات سابقة بعد — ابدئي بتقييم لطيف لليوم 🌙</p>';
+    }
+  };
 
   const RANDOM_STEPS = [
     'اشربي كوب ماء بارد + تمدد خفيف للكتفين (10 دقائق) 💧',
@@ -9031,6 +11775,373 @@ window.AuraApp = (() => {
   App.triggerGoogleAI = triggerGoogleAI;
 
   // =========================================================================
+  // Smart Card Folding with Live Summary Strips (`state.collapsedCards`)
+  // =========================================================================
+  const COLLAPSIBLE_CARD_IDS = [
+    'dailyRoutineCard',
+    'dualAptCleaningCard',
+    'cleaningSuppliesCard',
+    'artStudioCard',
+    'skincareProtocolCard',
+    'inbodyCard',
+    'jafariFiqhCard',
+    'sourdoughPantryCard',
+    'smartTasksPlannerCard',
+    'healthSpecialistStockCard',
+    'kitchenSpecialistStockCard',
+    'prepStorageGuideCard',
+    'pregnancyPrepCard',
+    'husbandCornerCard',
+    'goBagCard'
+  ];
+
+  const ensureCollapsedCardsState = () => {
+    if (!App.state.collapsedCards || typeof App.state.collapsedCards !== 'object' || Array.isArray(App.state.collapsedCards)) {
+      App.state.collapsedCards = {};
+    }
+    return App.state.collapsedCards;
+  };
+
+  const buildCollapsedSummaryHtml = (cardId) => {
+    const today = todayISO();
+
+    if (cardId === 'dailyRoutineCard') {
+      const dr = App.state.dailyRoutine || { mode: 'normal', phases: [] };
+      const phases = Array.isArray(dr.phases) ? dr.phases : [];
+      const isFamilyVisit = Boolean(App.state.familyVisitMode);
+      let total = 0;
+      let done = 0;
+      let nextItem = null;
+      phases.forEach((ph) => {
+        (ph.tasks || []).forEach((t) => {
+          if (isFamilyVisit && (t.familyVisitHide || t.id === 'dr-m6' || t.id === 'dr-m7')) return;
+          total += 1;
+          if (t.done) done += 1;
+          else if (!nextItem) nextItem = { phaseId: ph.id, phaseTitle: dr.mode === 'fasting' && ph.fastingTitle ? ph.fastingTitle : ph.title, task: t };
+        });
+      });
+      const modePill = dr.mode === 'fasting' ? '🌙 صيام' : '☀️ عادي';
+      if (nextItem) {
+        const txt = dr.mode === 'fasting' && nextItem.task.fastingHint ? nextItem.task.fastingHint : nextItem.task.text;
+        return `
+          <div class="fold-summary-main">
+            <span class="badge badge-mint">${done} / ${total} منجز</span>
+            <span class="badge badge-sky">${modePill}</span>
+            <span class="fold-summary-text"><strong>القادمة:</strong> ${escapeHtml(txt)}</span>
+          </div>
+          <button type="button" class="btn btn-sm btn-mint fold-quick-btn" data-fold-quick="routine-done" data-phase-id="${escapeHtml(nextItem.phaseId)}" data-task-id="${escapeHtml(nextItem.task.id)}">✓ إتمام سريع</button>`;
+      }
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-mint">${done} / ${total} منجز</span>
+          <span class="badge badge-sky">${modePill}</span>
+          <span class="fold-summary-text">🎉 أنجزتِ جميع مهام روتينكِ اليومي بنجاح!</span>
+        </div>`;
+    }
+
+    if (cardId === 'dualAptCleaningCard') {
+      const h = App.state.home || {};
+      const isMoving = h.cleaningMode !== 'regular';
+      const groups = isMoving
+        ? [
+            ...(Array.isArray(h.movingPhases) ? h.movingPhases.map((p) => ({ key: `phase:${p.id}`, tasks: p.tasks || [] })) : []),
+            { key: 'packing', tasks: Array.isArray(h.movingPacking) ? h.movingPacking : [] }
+          ]
+        : [
+            { key: 'reg:daily', tasks: (h.regularSchedule && h.regularSchedule.daily) || [] },
+            { key: 'reg:weekly', tasks: (h.regularSchedule && h.regularSchedule.weekly) || [] },
+            { key: 'reg:periodic', tasks: (h.regularSchedule && h.regularSchedule.periodic) || [] }
+          ];
+      let total = 0;
+      let done = 0;
+      let nextClean = null;
+      groups.forEach((g) => {
+        g.tasks.forEach((t) => {
+          total += 1;
+          if (t.done) done += 1;
+          else if (!nextClean) nextClean = { groupKey: g.key, task: t };
+        });
+      });
+      const modeLabel = isMoving ? '📦 وضع الانتقال' : '🏡 الوضع الدائم';
+      if (nextClean) {
+        return `
+          <div class="fold-summary-main">
+            <span class="badge badge-gold">${modeLabel}</span>
+            <span class="badge badge-mint">${done} / ${total} منجز</span>
+            <span class="fold-summary-text"><strong>التالية:</strong> ${escapeHtml(nextClean.task.text)}</span>
+          </div>
+          <button type="button" class="btn btn-sm btn-mint fold-quick-btn" data-fold-quick="cleaning-done" data-group-key="${escapeHtml(nextClean.groupKey)}" data-task-id="${escapeHtml(nextClean.task.id)}">✓ إتمام سريع</button>`;
+      }
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-gold">${modeLabel}</span>
+          <span class="badge badge-mint">${done} / ${total} منجز</span>
+          <span class="fold-summary-text">✨ جميع مهام التنظيف في هذا الوضع منجزة!</span>
+        </div>`;
+    }
+
+    if (cardId === 'cleaningSuppliesCard') {
+      const supplies = (App.state.home && Array.isArray(App.state.home.cleaningSupplies) ? App.state.home.cleaningSupplies : []);
+      const avail = supplies.filter((x) => x.status === 'available').length;
+      const low = supplies.filter((x) => x.status === 'low').length;
+      const out = supplies.filter((x) => x.status === 'out').length;
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-mint">🟢 متوفر: ${avail}</span>
+          ${low > 0 ? `<span class="badge badge-gold">🟡 قارب: ${low}</span>` : ''}
+          ${out > 0 ? `<span class="badge badge-rose">🔴 نفد: ${out}</span>` : ''}
+          <span class="fold-summary-text">🧴 إجمالي أدوات ومنظفات الشقة: <strong>${supplies.length}</strong> أصناف</span>
+        </div>`;
+    }
+
+    if (cardId === 'artStudioCard') {
+      const art = App.state.artStudio || { warmupsDone: 0, projects: [] };
+      const projects = Array.isArray(art.projects) ? art.projects : [];
+      const activeProj = projects.find((p) => p.status !== 'done') || projects[0];
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-plum">✏️ إحماءات: ${Number(art.warmupsDone) || 0}</span>
+          <span class="badge badge-mint">🖼️ مشاريعي: ${projects.length}</span>
+          <span class="fold-summary-text">${activeProj ? `<strong>المشروع الحالي:</strong> ${escapeHtml(activeProj.title || activeProj.name || 'مشروع فني')}` : 'استعيدي شغفكِ بخطوة إحماء 5 دقائق بدون ضغط 🎨'}</span>
+        </div>
+        <button type="button" class="btn btn-sm btn-gold fold-quick-btn" data-fold-quick="art-warmup">✏️ +1 إحماء 5 دقائق</button>`;
+    }
+
+    if (cardId === 'skincareProtocolCard') {
+      const sp = (App.state.health && App.state.health.skincareProtocol) || { plans: [], products: [] };
+      const products = Array.isArray(sp.products) ? sp.products : [];
+      const targets = { morning: 7, evening: 7, both: 7, twice_weekly: 2, thrice_weekly: 3, weekly: 1 };
+      const now = new Date();
+      const startOfWeek = new Date(now);
+      startOfWeek.setDate(now.getDate() - now.getDay());
+      const weekSet = new Set();
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(startOfWeek);
+        d.setDate(startOfWeek.getDate() + i);
+        weekSet.add(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`);
+      }
+      let doneWeek = 0;
+      let targetWeek = 0;
+      let todayApplied = 0;
+      products.forEach((p) => {
+        const tgt = targets[p.timing] || 7;
+        const dates = Array.isArray(p.appliedDates) ? p.appliedDates : [];
+        doneWeek += Math.min(dates.filter((d) => weekSet.has(d)).length, tgt);
+        targetWeek += tgt;
+        if (dates.includes(today)) todayApplied += 1;
+      });
+      const pct = targetWeek > 0 ? Math.min(100, Math.round((doneWeek / targetWeek) * 100)) : 0;
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-mint">✨ التزام الأسبوع: ${pct}%</span>
+          <span class="badge badge-sky">🧴 ${products.length} منتج</span>
+          <span class="fold-summary-text">تطبيقات اليوم: <strong>${todayApplied}</strong> • خطط العناية النشطة: <strong>${(sp.plans || []).length}</strong></span>
+        </div>`;
+    }
+
+    if (cardId === 'inbodyCard') {
+      const list = (App.state.fitness && Array.isArray(App.state.fitness.inbody) ? App.state.fitness.inbody : [])
+        .slice()
+        .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+      const latest = list[list.length - 1];
+      if (!latest) {
+        return `
+          <div class="fold-summary-main">
+            <span class="badge badge-sky">📈 لا توجد قياسات بعد</span>
+            <span class="fold-summary-text">افتحي البطاقة لتسجيل أول قياس InBody</span>
+          </div>`;
+      }
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-gold">⚖️ آخر وزن: ${latest.weight ?? '—'} كجم</span>
+          ${latest.pbf != null ? `<span class="badge badge-peach">دهون: ${latest.pbf}%</span>` : ''}
+          ${latest.smm != null ? `<span class="badge badge-mint">عضلات: ${latest.smm} كجم</span>` : ''}
+          <span class="fold-summary-text">${latest.specialistNote ? `🩺 <strong>تعليق الأخصائية:</strong> ${escapeHtml(latest.specialistNote)}` : `📅 تاريخ القياس: ${escapeHtml(latest.date || '—')}`}</span>
+        </div>`;
+    }
+
+    if (cardId === 'jafariFiqhCard') {
+      const sp = App.state.spiritual || {};
+      const active = sp.fiqhFilterEnabled !== false;
+      return `
+        <div class="fold-summary-main">
+          <span class="badge ${active ? 'badge-mint' : 'badge-peach'}">${active ? '✅ مفعّل تلقائياً في الأكل و Gemini' : '⏸️ الفلتر متوقف مؤقتاً'}</span>
+          <span class="fold-summary-text">⚖️ ضوابط المحرمات والمكروهات وفق الفقه الجعفري محفوظة كمرجع دائم</span>
+        </div>`;
+    }
+
+    if (cardId === 'sourdoughPantryCard') {
+      const sd = (App.state.kitchen && App.state.kitchen.sourdough) || {};
+      const pantryCats = (App.state.kitchen && App.state.kitchen.pantry && App.state.kitchen.pantry.categories) || [];
+      const pantryCount = pantryCats.reduce((sum, c) => sum + ((c.items && c.items.length) || 0), 0);
+      const locLabel = sd.location === 'counter' ? '🌡️ على الرخامة' : '❄️ في الثلاجة';
+      let statusBadge = '<span class="badge badge-gold">بانتظار أول تغذية</span>';
+      if (sd.lastFedAt) {
+        const lastDate = new Date(sd.lastFedAt);
+        const hrsInterval = sd.location === 'fridge' ? 7 * 24 : Number(sd.counterIntervalHours || 12);
+        const diffMs = lastDate.getTime() + hrsInterval * 3600 * 1000 - Date.now();
+        if (diffMs <= 0) {
+          statusBadge = '<span class="badge badge-rose">🌾 حان وقت التغذية الآن!</span>';
+        } else {
+          const totalHrs = Math.ceil(diffMs / (3600 * 1000));
+          const days = Math.floor(totalHrs / 24);
+          const hrs = totalHrs % 24;
+          const remain = days > 0 ? `${days} يوم${hrs > 0 ? ` و ${hrs} س` : ''}` : `${totalHrs} ساعة`;
+          statusBadge = `<span class="badge ${totalHrs <= 3 ? 'badge-gold' : 'badge-mint'}">${totalHrs <= 3 ? '⏰ قريباً' : '✓ نشطة'} (${remain})</span>`;
+        }
+      }
+      const discard = Number(sd.discardGrams) || 0;
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-sky">${locLabel}</span>
+          ${statusBadge}
+          <span class="badge badge-peach">🫙 الفائض: ${discard} غرام</span>
+          <span class="fold-summary-text">🧂 مخزون المطبخ: <strong>${pantryCount}</strong> صنف</span>
+        </div>
+        <button type="button" class="btn btn-sm btn-mint fold-quick-btn" data-fold-quick="sourdough-feed">🌾 تمت التغذية</button>`;
+    }
+
+    if (cardId === 'smartTasksPlannerCard') {
+      const tasks = Array.isArray(App.state.smartTasks) ? App.state.smartTasks : [];
+      const dueTasks = tasks.filter((t) => !t.done && (!t.nextDue || t.nextDue <= today));
+      const nextTask = dueTasks[0];
+      if (nextTask) {
+        return `
+          <div class="fold-summary-main">
+            <span class="badge badge-peach">📅 مستحقة اليوم: ${dueTasks.length}</span>
+            <span class="badge badge-sky">📋 الكل: ${tasks.length}</span>
+            <span class="fold-summary-text"><strong>التالية:</strong> ${escapeHtml(nextTask.title || '')}</span>
+          </div>
+          <button type="button" class="btn btn-sm btn-mint fold-quick-btn" data-fold-quick="smarttask-done" data-task-id="${escapeHtml(nextTask.id)}">✓ إتمام سريع</button>`;
+      }
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-mint">📅 مستحقة اليوم: 0</span>
+          <span class="badge badge-sky">📋 الكل: ${tasks.length}</span>
+          <span class="fold-summary-text">✨ لا توجد مهام ذكية متأخرة لليوم!</span>
+        </div>`;
+    }
+
+    if (cardId === 'healthSpecialistStockCard' || cardId === 'kitchenSpecialistStockCard') {
+      const items = (App.state.health && Array.isArray(App.state.health.specialistStock) ? App.state.health.specialistStock : []);
+      const lowCount = items.filter((i) => i.status === 'low' || i.status === 'out' || i.status === 'half').length;
+      const abundantCount = items.filter((i) => i.status === 'abundant' || i.status === 'available').length;
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-mint">🟢 متوفر: ${abundantCount}</span>
+          <span class="badge ${lowCount > 0 ? 'badge-peach' : 'badge-sky'}">🟡 متابعة/قارب: ${lowCount}</span>
+          <span class="fold-summary-text">🌿 إجمالي منتجات الأخصائية: <strong>${items.length}</strong> منتجات جاهزة للإدراج في الروتين</span>
+        </div>`;
+    }
+
+    if (cardId === 'prepStorageGuideCard') {
+      const guide = (App.state.kitchen && App.state.kitchen.prepStorageGuide) || {};
+      const frz = Array.isArray(guide.freezerStock) ? guide.freezerStock : [];
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-sky">❄️ بالفريزر: ${frz.length} أصناف</span>
+          <span class="badge badge-peach">⚡ منقذات 5 دقائق جاهزة</span>
+          <span class="fold-summary-text">${frz[0] ? `<strong>أحدث صنف مفرز:</strong> ${escapeHtml(frz[0].name)} (${escapeHtml(frz[0].qty || '')})` : 'افتحي الدليل لتسجيل أصناف الفريزر وحفظ الخضار والبروتين'}</span>
+        </div>`;
+    }
+
+    if (cardId === 'pregnancyPrepCard') {
+      const pp = App.state.pregnancyPrep || { checklist: [] };
+      const list = Array.isArray(pp.checklist) ? pp.checklist : [];
+      const done = list.filter((x) => x.done).length;
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-mint">${done} / ${list.length} خطوات</span>
+          <span class="fold-summary-text">🤰 خطة الاستعداد للحمل وحمض الفوليك وأشعة الصبغة</span>
+        </div>`;
+    }
+
+    if (cardId === 'husbandCornerCard') {
+      const hc = App.state.husbandCorner || { weeklyTouches: [], occasions: [] };
+      const touches = Array.isArray(hc.weeklyTouches) ? hc.weeklyTouches : [];
+      const done = touches.filter((t) => t.done).length;
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-peach">🤍 لمسات الأسبوع: ${done} / ${touches.length}</span>
+          <span class="badge badge-gold">🎉 مناسبات: ${(hc.occasions || []).length}</span>
+          <span class="fold-summary-text">تفضيلات زوجي ولمسات الاهتمام الأسبوعية</span>
+        </div>`;
+    }
+
+    if (cardId === 'goBagCard') {
+      const bag = (App.state.home && Array.isArray(App.state.home.goBag)) ? App.state.home.goBag : [];
+      const done = bag.filter((x) => x.done).length;
+      return `
+        <div class="fold-summary-main">
+          <span class="badge ${done === bag.length && bag.length > 0 ? 'badge-mint' : 'badge-gold'}">👜 جاهز: ${done} / ${bag.length}</span>
+          <span class="fold-summary-text">حقيبة الطوارئ / شنطة الخروج (مضاد الهيستامين، شاحن الآيباد، مرطب اليدين، مغلفات الرشاقة)</span>
+        </div>`;
+    }
+
+    return '';
+  };
+
+  const renderCollapsedCards = () => {
+    const map = ensureCollapsedCardsState();
+    COLLAPSIBLE_CARD_IDS.forEach((cardId) => {
+      const card = document.getElementById(cardId);
+      if (!card) return;
+      const head = card.querySelector(':scope > .card-head');
+      if (!head) return;
+
+      // Ensure fold toggle button exists in .card-head
+      let btn = head.querySelector(`.card-fold-btn[data-fold-card="${cardId}"]`);
+      if (!btn) {
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-sm card-fold-btn';
+        btn.dataset.foldCard = cardId;
+        const actionsWrap = head.querySelector(':scope > .flex-gap');
+        if (actionsWrap) {
+          actionsWrap.appendChild(btn);
+        } else {
+          head.appendChild(btn);
+        }
+      }
+
+      // Ensure live summary strip exists directly after .card-head
+      let summaryBar = card.querySelector(':scope > .card-collapsed-summary');
+      if (!summaryBar) {
+        summaryBar = document.createElement('div');
+        summaryBar.className = 'card-collapsed-summary';
+        summaryBar.dataset.foldSummaryFor = cardId;
+        head.insertAdjacentElement('afterend', summaryBar);
+      }
+
+      const isCollapsed = Boolean(map[cardId]);
+      card.classList.toggle('is-collapsed', isCollapsed);
+      btn.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+      btn.textContent = isCollapsed ? '🔽 عرض التفاصيل' : '🔼 طيّ';
+
+      if (isCollapsed) {
+        summaryBar.innerHTML = buildCollapsedSummaryHtml(cardId);
+      }
+    });
+  };
+  App.renderCollapsedCards = renderCollapsedCards;
+
+  let _foldRefreshQueued = false;
+  App.scheduleCollapsedSummaryRefresh = () => {
+    if (_foldRefreshQueued) return;
+    _foldRefreshQueued = true;
+    const run = () => {
+      _foldRefreshQueued = false;
+      try {
+        renderCollapsedCards();
+      } catch (err) {
+        console.warn('Collapsed summary refresh error:', err);
+      }
+    };
+    if (typeof window.requestAnimationFrame === 'function') window.requestAnimationFrame(run);
+    else setTimeout(run, 0);
+  };
+
+  // =========================================================================
   // Module Registration & Lifecycle
   // =========================================================================
   App.registerRenderer = (fn) => {
@@ -9053,6 +12164,8 @@ window.AuraApp = (() => {
     applyAtmosphere();
     applyOverviewWidgets();
     renderBackupReminder();
+    renderNextStepNow();
+    renderCollapsedCards();
   };
   App.renderAll = renderAll;
 
@@ -9060,6 +12173,206 @@ window.AuraApp = (() => {
   // Core Event Bindings
   // =========================================================================
   const bindCoreEvents = () => {
+    // Smart Card Folding & Quick Actions from Live Collapsed Summaries
+    document.addEventListener('click', (e) => {
+      const foldBtn = e.target.closest('[data-fold-card]');
+      if (foldBtn) {
+        const cardId = foldBtn.dataset.foldCard;
+        const map = ensureCollapsedCardsState();
+        map[cardId] = !map[cardId];
+        saveState();
+        renderCollapsedCards();
+        return;
+      }
+
+      const quickBtn = e.target.closest('[data-fold-quick]');
+      if (!quickBtn) return;
+      const action = quickBtn.dataset.foldQuick;
+
+      if (action === 'routine-done') {
+        const phaseId = quickBtn.dataset.phaseId;
+        const taskId = quickBtn.dataset.taskId;
+        const ph = (App.state.dailyRoutine && App.state.dailyRoutine.phases || []).find((p) => p.id === phaseId);
+        const task = ph && (ph.tasks || []).find((t) => String(t.id) === String(taskId));
+        if (task) {
+          task.done = true;
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderAll();
+          showToast(`✓ تم إتمام "${task.text}" سريعاً ✨`);
+        }
+      } else if (action === 'cleaning-done') {
+        const groupKey = quickBtn.dataset.groupKey || '';
+        const taskId = quickBtn.dataset.taskId;
+        const h = App.state.home || {};
+        let arr = null;
+        if (groupKey === 'packing') arr = h.movingPacking;
+        else if (groupKey.startsWith('phase:')) {
+          const ph = (h.movingPhases || []).find((p) => p.id === groupKey.slice(6));
+          arr = ph ? ph.tasks : null;
+        } else if (groupKey.startsWith('reg:')) {
+          arr = h.regularSchedule ? h.regularSchedule[groupKey.slice(4)] : null;
+        }
+        const task = Array.isArray(arr) ? arr.find((t) => String(t.id) === String(taskId)) : null;
+        if (task) {
+          task.done = true;
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderAll();
+          showToast(`✨ تم إتمام مهمة التنظيف "${task.text}"!`);
+        }
+      } else if (action === 'art-warmup') {
+        if (!App.state.artStudio) App.state.artStudio = defaultState().artStudio;
+        App.state.artStudio.warmupsDone = (Number(App.state.artStudio.warmupsDone) || 0) + 1;
+        App.state.weeklyPoints = Math.min(100, (Number(App.state.weeklyPoints) || 0) + 5);
+        burstSparkles(e.clientX, e.clientY);
+        saveState();
+        renderAll();
+        showToast('🎨 رائع! تم تسجيل إحماء إبداعي جديد (+5%) ✨');
+      } else if (action === 'sourdough-feed') {
+        if (App.state.kitchen && App.state.kitchen.sourdough) {
+          App.state.kitchen.sourdough.lastFedAt = new Date().toISOString();
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderAll();
+          showToast('🌾 تم تسجيل تغذية خميرة الساوردو الآن!');
+        }
+      } else if (action === 'smarttask-done') {
+        const taskId = quickBtn.dataset.taskId;
+        const task = (App.state.smartTasks || []).find((t) => String(t.id) === String(taskId));
+        if (task) {
+          task.done = true;
+          task.lastDone = todayISO();
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderAll();
+          showToast(`✓ تم إتمام "${task.title}" سريعاً ✨`);
+        }
+      }
+    });
+
+    // Next Step Now Bar Actions
+    if ($('#nextStepDoneBtn')) {
+      $('#nextStepDoneBtn').addEventListener('click', (e) => {
+        const ref = App.currentNextStepRef;
+        if (!ref) return;
+        const ph = ((App.state.dailyRoutine && App.state.dailyRoutine.phases) || []).find(
+          (p) => p.id === ref.phaseId
+        );
+        const task = ph && (ph.tasks || []).find((t) => String(t.id) === String(ref.task.id));
+        if (task) {
+          task.done = true;
+          App.state.weeklyPoints = Math.min(100, (Number(App.state.weeklyPoints) || 0) + 3);
+          if (App.recordHabitCompletion) App.recordHabitCompletion(task.id, task.text, true);
+          if (task.isIronRule && App.state.dailyRoutine && App.state.dailyRoutine.ironDay && App.triggerIronTakenCountdown) {
+            App.triggerIronTakenCountdown();
+          }
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderAll();
+          showToast(`⚡✓ أحسنتِ! تم إنجاز "${task.text}" الآن!`);
+        }
+      });
+    }
+    if ($('#nextStepTimerBtn')) {
+      $('#nextStepTimerBtn').addEventListener('click', () => {
+        const ref = App.currentNextStepRef;
+        if (!ref) return;
+        const taskRef = ref;
+        startFloatingTimer(taskRef.task.text, 5 * 60, () => {
+          showToast(`✨ انتهى مؤقت الـ 5 دقائق لـ "${taskRef.task.text}"!`);
+        });
+        showToast('⏱️ بدأ مؤقت التركيز 5 دقائق للخطوة القادمة!');
+      });
+    }
+
+    // Floating & Fullscreen Live Timer Controls
+    if ($('#floatingTimerExpandBtn')) {
+      $('#floatingTimerExpandBtn').addEventListener('click', () => {
+        const ov = $('#fullscreenTimerOverlay');
+        if (ov) {
+          ov.classList.remove('hidden');
+          if (ov.requestFullscreen) {
+            ov.requestFullscreen().catch(() => {});
+          }
+        }
+      });
+    }
+    if ($('#fullscreenTimerCloseBtn')) {
+      $('#fullscreenTimerCloseBtn').addEventListener('click', () => {
+        if ($('#fullscreenTimerOverlay')) $('#fullscreenTimerOverlay').classList.add('hidden');
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+    }
+    if ($('#fullscreenTimerAddMinBtn')) {
+      $('#fullscreenTimerAddMinBtn').addEventListener('click', () => {
+        if (!floatingTimerState.active) return;
+        floatingTimerState.seconds += 60;
+        floatingTimerState.totalSeconds += 60;
+        updateFloatingTimerUI();
+        showToast('⏱️ تمت إضافة دقيقة إضافية (+1 د)');
+      });
+    }
+    const toggleFloatingPause = () => {
+      if (!floatingTimerState.active) return;
+      floatingTimerState.paused = !floatingTimerState.paused;
+      updateFloatingTimerUI();
+    };
+    if ($('#floatingTimerPauseBtn')) $('#floatingTimerPauseBtn').addEventListener('click', toggleFloatingPause);
+    if ($('#fullscreenTimerPauseBtn')) $('#fullscreenTimerPauseBtn').addEventListener('click', toggleFloatingPause);
+    if ($('#floatingTimerStopBtn')) $('#floatingTimerStopBtn').addEventListener('click', stopFloatingTimer);
+    if ($('#fullscreenTimerDoneBtn')) {
+      $('#fullscreenTimerDoneBtn').addEventListener('click', () => {
+        const cb = floatingTimerState.onComplete;
+        const lbl = floatingTimerState.label;
+        stopFloatingTimer();
+        burstSparkles();
+        if (typeof cb === 'function') cb();
+        else showToast(`🎉 رائعة! تم إنجاز "${lbl}"!`);
+      });
+    }
+
+    // End-of-Day Reflection Modal
+    if ($('#openEodReviewBtn')) {
+      $('#openEodReviewBtn').addEventListener('click', () => {
+        renderEodReviewModal();
+        openModal('eodReviewModal');
+      });
+    }
+    if ($('#eodRatingBtns')) {
+      $('#eodRatingBtns').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-eod-rating]');
+        if (!btn) return;
+        selectedEodRating = Number(btn.dataset.eodRating) || 4;
+        $$('.eod-rate-btn').forEach((b) => {
+          b.classList.toggle('active-state', Number(b.dataset.eodRating) === selectedEodRating);
+        });
+      });
+    }
+    if ($('#saveEodReviewBtn')) {
+      $('#saveEodReviewBtn').addEventListener('click', () => {
+        const win = ($('#eodWinInput') && $('#eodWinInput').value.trim()) || '';
+        const tomorrowFocus = ($('#eodTomorrowInput') && $('#eodTomorrowInput').value.trim()) || '';
+        if (!Array.isArray(App.state.endOfDayReviews)) App.state.endOfDayReviews = [];
+        const today = todayISO();
+        const existingIdx = App.state.endOfDayReviews.findIndex((r) => r.date === today);
+        const rec = { date: today, rating: selectedEodRating, win, tomorrowFocus };
+        if (existingIdx >= 0) App.state.endOfDayReviews[existingIdx] = rec;
+        else App.state.endOfDayReviews.unshift(rec);
+        if (win) {
+          App.state.wins = App.state.wins || [];
+          App.state.wins.unshift({ id: Date.now(), text: `🌙 ${win}`, date: today });
+        }
+        saveState();
+        renderAll();
+        renderEodReviewModal();
+        burstSparkles();
+        showToast('🌙✨ تم حفظ تقييم يومكِ بكل لطف — ليلة هادئة ومريحة!');
+      });
+    }
+
     // Dual Theme Switcher
     if ($('#themeToggleBtn')) {
       $('#themeToggleBtn').addEventListener('click', () => {
@@ -9182,6 +12495,10 @@ window.AuraApp = (() => {
         App.state.energy = btn.dataset.energy;
         saveState();
         applyModes();
+        if (App.renderKitchen) App.renderKitchen();
+        if (App.state.energy === 'low') {
+          showToast('🔋 طاقتكِ منخفضة اليوم — أظهرنا لكِ منقذات الـ 5 دقائق في الأعلى والمطبخ ✨');
+        }
       });
     });
 
@@ -9194,6 +12511,37 @@ window.AuraApp = (() => {
     };
     if ($('#restDayBtn')) $('#restDayBtn').addEventListener('click', toggleRest);
     if ($('#endRestDayBtn')) $('#endRestDayBtn').addEventListener('click', toggleRest);
+
+    // Family Visit Mode (🏡 زيارة بيت أهلي)
+    const toggleFamilyVisit = () => {
+      App.state.familyVisitMode = !App.state.familyVisitMode;
+      saveState();
+      renderAll();
+      showToast(
+        App.state.familyVisitMode
+          ? '🏡🤍 وضع زيارة بيت أهلي مفعّل — استمتعي بوقتكِ مع أهلكِ!'
+          : '✨ تم إنهاء وضع زيارة بيت أهلي وإعادة عرض مهام الشقة.'
+      );
+    };
+    if ($('#familyVisitBtn')) $('#familyVisitBtn').addEventListener('click', toggleFamilyVisit);
+    if ($('#endFamilyVisitBtn')) $('#endFamilyVisitBtn').addEventListener('click', toggleFamilyVisit);
+
+    // Late Wakeup Mode (😴 وضع الاستيقاظ المتأخر)
+    const toggleLateWakeup = () => {
+      const today = todayISO();
+      const willEnable = App.state.lateWakeupDate !== today;
+      App.state.lateWakeupDate = willEnable ? today : '';
+      applyLateWakeupReschedule(willEnable);
+      saveState();
+      renderAll();
+      showToast(
+        willEnable
+          ? '😴✨ تم تفعيل وضع الاستيقاظ المتأخر وإعادة جدولة مهامكِ المتبقية بهدوء دون أي تأنيب!'
+          : '☀️ تم إنهاء وضع الاستيقاظ المتأخر واستعادة أوقات روتينكِ المعتادة.'
+      );
+    };
+    if ($('#lateWakeupBtn')) $('#lateWakeupBtn').addEventListener('click', toggleLateWakeup);
+    if ($('#endLateWakeupBtn')) $('#endLateWakeupBtn').addEventListener('click', toggleLateWakeup);
 
     // Focus Mode
     const toggleFocusMode = () => {
@@ -9231,15 +12579,18 @@ window.AuraApp = (() => {
     if ($('#startRandomTimerBtn')) {
       $('#startRandomTimerBtn').addEventListener('click', () => {
         if (randomTimerInterval) clearInterval(randomTimerInterval);
+        const stepLabel = ($('#randomStepText') && $('#randomStepText').textContent) || 'خطوة 10 دقائق';
+        startFloatingTimer(stepLabel, randomSeconds, () => {
+          showToast('🎉 رائعة! أنجزتِ خطوة الـ 10 دقائق!');
+        });
         showToast('⏱️ انطلقنا! 10 دقائق فقط وتنتهي الخطوة!');
         randomTimerInterval = setInterval(() => {
-          randomSeconds--;
-          if ($('#randomTimerDisplay')) $('#randomTimerDisplay').textContent = formatTimer(Math.max(0, randomSeconds));
-          if (randomSeconds <= 0) {
+          if (!floatingTimerState.active) {
             clearInterval(randomTimerInterval);
-            burstSparkles();
-            showToast('🎉 رائعة! أنجزتِ خطوة الـ 10 دقائق!');
+            return;
           }
+          randomSeconds = floatingTimerState.seconds;
+          if ($('#randomTimerDisplay')) $('#randomTimerDisplay').textContent = formatTimer(Math.max(0, randomSeconds));
         }, 1000);
       });
     }
@@ -9274,8 +12625,12 @@ window.AuraApp = (() => {
     });
 
     // Google AI Mode / Gemini Smart Buttons
-    const buildMealsGeminiPrompt = () => {
-      const pe = App.state.kitchen.pickyEater || {};
+    // Centralized Dynamic Context Builder for Google AI Mode (always reads live state on click)
+    const buildDynamicContextForAI = (options = {}) => {
+      const purpose = options.purpose || 'meals'; // 'meals' | 'plan' | 'bookRecipe' | 'weeklyReport'
+      const s = App.state;
+      const k = s.kitchen || {};
+      const pe = k.pickyEater || {};
       const isHaramItem = (itemName) =>
         window.AuraSpiritual && typeof window.AuraSpiritual.isFiqhHaramFood === 'function'
           ? window.AuraSpiritual.isFiqhHaramFood(itemName).isHaram
@@ -9284,6 +12639,36 @@ window.AuraApp = (() => {
         (window.AuraSpiritual && window.AuraSpiritual.JAFARI_FIQH_GEMINI_RULE) ||
         'الالتزام التام بأحكام الفقه الجعفري في الطعام: يُسمح من البحريات بالأسماك ذات الفلس والروبيان فقط، ويُمنع الحبار والسلطعون والمحار والطحال والكلى والجيلاتين غير النباتي والفانيليا الكحولية';
 
+      // 1. Active Mode(s)
+      const activeModes = [];
+      if (s.restDay) activeModes.push('يوم راحة إجبارية 🐼🌿');
+      if (s.familyVisitMode) activeModes.push('زيارة بيت أهلي 🏡🤍');
+      if (s.lateWakeupDate && s.lateWakeupDate === todayISO()) activeModes.push('استيقاظ متأخر 😴✨');
+      if (s.weekMode === 'husband') activeModes.push('تواجد زوجي / الويكند 🤍');
+      if (!activeModes.length) activeModes.push('وضع الإنجاز (الأحد - الخميس) ✨');
+      const activeModeStr = activeModes.join(' + ');
+
+      // 2. Available Pantry Items (🟢 متوفر) + Sourdough Discard (g)
+      const pantryCats = (k.pantry && Array.isArray(k.pantry.categories)) ? k.pantry.categories : [];
+      const availableByCat = [];
+      const availableHerbs = [];
+      pantryCats.forEach((cat) => {
+        const availItems = (cat.items || [])
+          .filter((it) => it && it.status === 'available' && it.name && !isHaramItem(it.name))
+          .map((it) => it.name);
+        if (availItems.length) {
+          availableByCat.push(`• ${cat.name}: ${availItems.join('، ')}`);
+          if (/أعشاب|بهارات|شاي|صيدلية/i.test(cat.name || '') || cat.id === 'cat-spices') {
+            availableHerbs.push(...availItems);
+          }
+        }
+      });
+      const pantryStr = availableByCat.length
+        ? availableByCat.join('\n')
+        : '• لا توجد أصناف محددة كـ متوفر 🟢 حالياً في مخزون المطبخ';
+      const discardGrams = Math.max(0, Number(k.sourdough && k.sourdough.discardGrams) || 0);
+
+      // 3. Updated Food Fingerprint (بصمتي في الأكل)
       const dislikedStr = (pe.disliked || []).join('، ') || 'لا يوجد';
       const sensitiveStr = (pe.sensitive || []).join('، ') || 'لا يوجد';
       const conditionalStr =
@@ -9293,24 +12678,114 @@ window.AuraApp = (() => {
           .join('، ') || 'لا يوجد';
       const neutralStr = (pe.neutral || []).filter((x) => !isHaramItem(x)).join('، ') || 'لا يوجد';
       const lovedStr = (pe.loved || []).filter((x) => !isHaramItem(x)).join('، ') || 'لا يوجد';
-      const unknownStr = (pe.unknown || []).join('، ');
       const addictedStr = (pe.addicted || []).filter((x) => !isHaramItem(x)).join('، ') || 'لا يوجد';
-      const safeFavDishes = (App.state.kitchen.favDishes || []).filter((x) => !isHaramItem(x));
-      const unknownExclusionLine = unknownStr
-        ? `\nأكلات لم أجربها بعد (استبعدها من اقتراحات الوجبات الأساسية): ${unknownStr}`
+      const unknownStr = (pe.unknown || []).join('، ');
+      const safeFavDishes = (k.favDishes || []).filter((x) => !isHaramItem(x));
+      const unknownLine = unknownStr
+        ? `\n- أكلات لم أجربها بعد (استبعدها من الوجبات الأساسية): ${unknownStr}`
         : '';
-      return `اقترح لي 5 أطباق عالمية صحية ولذيذة بالصور والخطوات المختصرة بناءً على جدولي وبصمتي الغذائية:\n⚖️ شرط فقهي إلزامي: ${fiqhRule}.\nجدولي: ${App.state.kitchen.myMeals}\nجدول زوجي: ${App.state.kitchen.husbandMeals}\nأكلات تتعبني / أتحسس منها (ممنوعة صحياً — يجب استبعادها تماماً): ${sensitiveStr}\nأكلات ممنوعة / أكرهها (تجنبها تماماً): ${dislikedStr}${unknownExclusionLine}\nأكلات مقبولة بشروط (التزم بالطريقة المحددة): ${conditionalStr}\nأكلات عادية ومقبولة (خيارات إضافية متاحة لتنويع جدول الوجبات): ${neutralStr}\nأكلات أحبها (خيارات أساسية مفضلة لبناء جدول وجباتي): ${lovedStr}\nأكلات أدمن عليها: ${addictedStr}\nأطباقنا المفضلة: ${safeFavDishes.join('، ') || 'لا يوجد'}`;
+
+      // 4. Happy Slimming Specialist Stock + Herbal Pharmacy
+      const statusLabels = {
+        abundant: 'وفير',
+        available: 'متوفر',
+        half: 'النصف',
+        low: 'قارب على النفاد',
+        out: 'نفد'
+      };
+      const specialistItems = (s.health && Array.isArray(s.health.specialistStock)) ? s.health.specialistStock : [];
+      const specialistStr = specialistItems.length
+        ? specialistItems
+            .map((item) => `${item.name} (${statusLabels[item.status] || item.status}${item.qty ? ` — ${item.qty}` : ''})`)
+            .join('، ')
+        : 'لا يوجد';
+
+      const herbalItems = (s.health && Array.isArray(s.health.herbalPharmacy))
+        ? s.health.herbalPharmacy.filter((h) => h && h.status !== 'out').map((h) => h.name || h)
+        : [];
+      const teaRecipes = (s.coffeeTea && Array.isArray(s.coffeeTea.recipes))
+        ? s.coffeeTea.recipes.map((r) => r.name).filter(Boolean)
+        : [];
+      const allHerbs = Array.from(new Set([...herbalItems, ...availableHerbs, ...teaRecipes]));
+      const herbsStr = allHerbs.length ? allHerbs.join('، ') : 'شاي فيدا، الأعشاب المتوفرة في المطبخ';
+
+      // Shared dynamic context block (strictly excludes InBody & daily calories for meal/plan prompts)
+      const dynamicContextBlock = [
+        `🧭 الوضع النشط حالياً: ${activeModeStr}`,
+        `⚖️ الضوابط الفقهية الجعفرية الإلزامية: ${fiqhRule}.`,
+        `🫙 المكونات المتوفرة حالياً في مخزون مطبخي (🟢 متوفر):\n${pantryStr}`,
+        `🍞 فائض خميرة الساوردو المتاح (Discard): ${discardGrams} جم`,
+        `🍽️ بصمتي في الأكل (محدّثة):`,
+        `- أكلات أكرهها (تجنبها تماماً): ${dislikedStr}`,
+        `- أكلات تتعبني / أتحسس منها (ممنوعة صحياً): ${sensitiveStr}${unknownLine}`,
+        `- أكلات مقبولة بشروط (التزم بالشرط): ${conditionalStr}`,
+        `- أكلات عادية ومقبولة: ${neutralStr}`,
+        `- أكلات أحبها (مفضلة): ${lovedStr}`,
+        `- أكلات أدمن عليها: ${addictedStr}`,
+        `🌿 مستودع منتجات الرشاقة السعيدة: ${specialistStr}`,
+        `🍵 صيدلية الأعشاب والبهارات المتوفرة: ${herbsStr}`
+      ].join('\n');
+
+      const foodWisdomRule =
+        '📜🌿 توجيه إضافي إلزامي لكل طبق مقترح: اذكر في سطرين مختصرين مع كل وصفة (1) فائدة مكوناتها وآدابها في روايات أهل البيت (ع) إن وُجدت، و(2) الفائدة العلمية والصحية لها (على الهضم أو البشرة أو الشعر أو الهرمونات).';
+
+      if (purpose === 'bookRecipe') {
+        const savedBookRecipes = ((k.sourdough && k.sourdough.recipes) || []).map((r) => r.name).filter(Boolean);
+        return [
+          'اقترح لي وصفة جديدة ومبتكرة لإضافتها إلى دفتر وصفاتي (ساوردو / بروتين / طبق منزلي صحي) بالاعتماد على المكونات المتوفرة حالياً في مخزون مطبخي وفائض الساوردو، مع خطوات مختصرة وواضحة (بدون ذكر أرقام سعرات حرارية أو قياسات InBody):',
+          foodWisdomRule,
+          '',
+          dynamicContextBlock,
+          `📖 وصفات محفوظة حالياً في دفتري (لعدم التكرار): ${savedBookRecipes.join('، ') || 'لا يوجد'}`
+        ].join('\n');
+      }
+
+      if (purpose === 'weeklyReport') {
+        const latestStep = s.stepScores && s.stepScores[s.stepScores.length - 1];
+        return [
+          'حلّل تقريري الأسبوعي في تطبيق AuraFlow واعطني نصائح لطيفة وعملية للأسبوع القادم تتناسب مع وضعي النشط ومخزوني الحالي:',
+          '',
+          `📊 ملخص الأسبوع:`,
+          `- التقدم الأسبوعي: ${s.weeklyPoints}% (السلسلة: ${s.streak} أيام)`,
+          `- الماء اليوم: ${k.waterMl || 0} مل من هدف ${k.waterGoalMl || 2500} مل`,
+          `- آخر درجة STEP: ${latestStep ? `استماع ${latestStep.listening}، قراءة ${latestStep.reading}، قواعد ${latestStep.grammar}` : 'غير مسجلة'}`,
+          `- الادخار الحالي: ${s.finance.savingsBalance} ر.س من هدف ${s.finance.savingsGoal} ر.س`,
+          `- ساعات النوم: ${s.fitness.sleepHours} ساعة، الخطوات: ${s.fitness.dailySteps}`,
+          '',
+          dynamicContextBlock
+        ].join('\n');
+      }
+
+      // Default: 'meals' or 'plan' (strictly excludes InBody & daily calories)
+      const intro =
+        purpose === 'plan'
+          ? 'راجع جدول وجباتي وبصمتي الغذائية واقترح لي خطة وجبات متوازنة وعملية للأسبوع بناءً على مخزوني المتوفر ووضعي النشط حالياً (بدون ذكر أرقام سعرات حرارية أو قياسات InBody):'
+          : 'اقترح لي 5 أطباق عالمية صحية ولذيذة بالصور والخطوات المختصرة بناءً على جدولي ومخزوني المتوفر وبصمتي الغذائية (بدون ذكر أرقام سعرات حرارية أو قياسات InBody):';
+
+      return [
+        intro,
+        foodWisdomRule,
+        '',
+        `📅 جدولي الحالي: ${k.myMeals || 'غير محدد'}`,
+        `📅 جدول زوجي: ${k.husbandMeals || 'غير محدد'}`,
+        `❤️ أطباقنا المفضلة: ${safeFavDishes.join('، ') || 'لا يوجد'}`,
+        '',
+        dynamicContextBlock
+      ].join('\n');
     };
+
+    App.buildDynamicContextForAI = buildDynamicContextForAI;
+    App.triggerGoogleAI = triggerGoogleAI;
 
     if ($('#aiSuggestDishesBtn')) {
       $('#aiSuggestDishesBtn').addEventListener('click', () => {
-        triggerGoogleAI(buildMealsGeminiPrompt(), 'اقتراح أطباق عالمية');
+        triggerGoogleAI(buildDynamicContextForAI({ purpose: 'meals' }), 'اقتراح أطباق عالمية');
       });
     }
 
     if ($('#sendPlanToGeminiBtn')) {
       $('#sendPlanToGeminiBtn').addEventListener('click', () => {
-        triggerGoogleAI(buildMealsGeminiPrompt(), 'إرسال خطة الوجبات وبصمتي إلى Gemini');
+        triggerGoogleAI(buildDynamicContextForAI({ purpose: 'plan' }), 'إرسال خطة الوجبات وبصمتي إلى Gemini');
       });
     }
 
@@ -9325,10 +12800,7 @@ window.AuraApp = (() => {
 
     if ($('#aiWeeklyReportBtn')) {
       $('#aiWeeklyReportBtn').addEventListener('click', () => {
-        const latestStep = App.state.stepScores[App.state.stepScores.length - 1];
-        const latestIb = App.state.fitness.inbody[App.state.fitness.inbody.length - 1];
-        const prompt = `حلّل تقريري الأسبوعي في تطبيق AuraFlow واعطني نصائح لطيفة وعملية للأسبوع القادم:\n- التقدم الأسبوعي: ${App.state.weeklyPoints}% (السلسلة: ${App.state.streak} أيام)\n- الماء اليوم: ${App.state.kitchen.waterMl || 0} مل من هدف ${App.state.kitchen.waterGoalMl || 2500} مل\n- آخر درجة STEP: ${latestStep ? `استماع ${latestStep.listening}، قراءة ${latestStep.reading}، قواعد ${latestStep.grammar}` : 'غير مسجلة'}\n- الادخار الحالي: ${App.state.finance.savingsBalance} ر.س من هدف ${App.state.finance.savingsGoal} ر.س\n- آخر قياس InBody: ${latestIb ? `الوزن ${latestIb.weight}kg، العضلات ${latestIb.smm}، الدهون ${latestIb.pbf}%` : 'غير مسجل'}\n- ساعات النوم: ${App.state.fitness.sleepHours} ساعة، الخطوات: ${App.state.fitness.dailySteps}`;
-        triggerGoogleAI(prompt, 'تقرير الأسبوع الشامل');
+        triggerGoogleAI(buildDynamicContextForAI({ purpose: 'weeklyReport' }), 'تقرير الأسبوع الشامل');
       });
     }
 
@@ -9401,7 +12873,258 @@ window.AuraApp = (() => {
     }
   };
 
+  // =========================================================================
+  // Late Wakeup Rescheduler, Auto Daily Reset & Privacy PIN Lock
+  // =========================================================================
+  const formatMinutesToArabicTime = (totalMins) => {
+    const clamped = Math.max(0, Math.min(23 * 60 + 55, Math.round(totalMins)));
+    const h24 = Math.floor(clamped / 60);
+    const mins = clamped % 60;
+    const suffix = h24 >= 12 ? 'م' : 'ص';
+    let h12 = h24 % 12;
+    if (h12 === 0) h12 = 12;
+    return `${String(h12).padStart(2, '0')}:${String(mins).padStart(2, '0')} ${suffix}`;
+  };
+
+  const applyLateWakeupReschedule = (enable) => {
+    const phases = (App.state.dailyRoutine && App.state.dailyRoutine.phases) || [];
+    if (!enable) {
+      phases.forEach((ph) => {
+        (ph.tasks || []).forEach((t) => {
+          if (typeof t.origTime === 'string') {
+            t.time = t.origTime;
+            delete t.origTime;
+          }
+        });
+      });
+      return;
+    }
+
+    const now = new Date();
+    const startMin = Math.min(22 * 60, now.getHours() * 60 + now.getMinutes() + 15);
+    const endMin = 23 * 60 + 30;
+    const isFamilyVisit = Boolean(App.state.familyVisitMode);
+    const pendingTasks = [];
+
+    phases.forEach((ph) => {
+      (ph.tasks || []).forEach((t) => {
+        if (t.done) return;
+        if (isFamilyVisit && (t.familyVisitHide || t.id === 'dr-m6' || t.id === 'dr-m7')) return;
+        pendingTasks.push(t);
+      });
+    });
+
+    if (!pendingTasks.length) return;
+    const availableSpan = Math.max(30, endMin - startMin);
+    const step = pendingTasks.length > 1
+      ? Math.max(15, Math.min(45, Math.floor(availableSpan / (pendingTasks.length - 1))))
+      : 0;
+
+    pendingTasks.forEach((t, idx) => {
+      if (typeof t.origTime !== 'string') {
+        t.origTime = typeof t.time === 'string' ? t.time : '';
+      }
+      t.time = formatMinutesToArabicTime(Math.min(endMin, startMin + idx * step));
+    });
+  };
+  App.applyLateWakeupReschedule = applyLateWakeupReschedule;
+
+  const runAutoDailyReset = () => {
+    const today = todayISO();
+    const lastDate = App.state.lastActiveDate || '';
+    if (!lastDate) {
+      App.state.lastActiveDate = today;
+      saveState();
+      return false;
+    }
+    if (lastDate === today) return false;
+
+    // 1. Archive yesterday's (lastActiveDate's) summary before resetting
+    const coreGoals = Array.isArray(App.state.coreGoals) ? App.state.coreGoals : [];
+    const catTasks = Array.isArray(App.state.dailyCatHome) ? App.state.dailyCatHome : [];
+    const phases = (App.state.dailyRoutine && Array.isArray(App.state.dailyRoutine.phases)) ? App.state.dailyRoutine.phases : [];
+    const workouts = (App.state.fitness && Array.isArray(App.state.fitness.workouts)) ? App.state.fitness.workouts : [];
+
+    let routineDone = 0;
+    let routineTotal = 0;
+    phases.forEach((ph) => {
+      (ph.tasks || []).forEach((t) => {
+        routineTotal += 1;
+        if (t.done) routineDone += 1;
+      });
+    });
+
+    const summary = {
+      date: lastDate,
+      waterMl: Number(App.state.kitchen && App.state.kitchen.waterMl) || 0,
+      waterGoalMl: Number(App.state.kitchen && App.state.kitchen.waterGoalMl) || 2500,
+      coreGoalsDone: coreGoals.filter((g) => g.done).length,
+      coreGoalsTotal: coreGoals.length,
+      routineDone,
+      routineTotal,
+      catDone: catTasks.filter((c) => c.done).length,
+      catTotal: catTasks.length,
+      workoutsDone: workouts.filter((w) => w.done).length
+    };
+
+    if (!Array.isArray(App.state.dailyArchive)) App.state.dailyArchive = [];
+    App.state.dailyArchive = App.state.dailyArchive.filter((a) => a && a.date !== lastDate);
+    App.state.dailyArchive.unshift(summary);
+    if (App.state.dailyArchive.length > 90) {
+      App.state.dailyArchive = App.state.dailyArchive.slice(0, 90);
+    }
+
+    // 2. Reset daily counters & checklists (keeping pinned medicalReminders intact!)
+    if (App.state.kitchen) {
+      App.state.kitchen.waterMl = 0;
+      if (App.state.kitchen.dailyCalories && typeof App.state.kitchen.dailyCalories === 'object') {
+        const dc = App.state.kitchen.dailyCalories;
+        const prevMeals = Array.isArray(dc.meals) ? dc.meals : [];
+        if (prevMeals.length) {
+          if (!dc.historyByDay || typeof dc.historyByDay !== 'object') dc.historyByDay = {};
+          const prevDate = dc.lastDate || lastDate;
+          if (prevDate) {
+            dc.historyByDay[prevDate] = {
+              calories: prevMeals.reduce((s, m) => s + (Number(m.calories) || 0), 0),
+              protein: prevMeals.reduce((s, m) => s + (Number(m.protein) || 0), 0),
+              calorieGoal: Number(dc.calorieGoal) || 1450,
+              proteinGoal: Number(dc.proteinGoal) || 95,
+              mealsCount: prevMeals.length
+            };
+          }
+        }
+        dc.meals = [];
+        dc.lastDate = today;
+      }
+    }
+    coreGoals.forEach((g) => { g.done = false; });
+    catTasks.forEach((c) => { c.done = false; });
+    phases.forEach((ph) => {
+      (ph.tasks || []).forEach((t) => {
+        t.done = false;
+        if (typeof t.origTime === 'string') {
+          t.time = t.origTime;
+          delete t.origTime;
+        }
+      });
+    });
+    if (App.state.dailyRoutine) {
+      App.state.dailyRoutine.lastDate = today;
+    }
+    App.state.lateWakeupDate = '';
+    App.state.lastActiveDate = today;
+
+    saveState();
+    return true;
+  };
+  App.runAutoDailyReset = runAutoDailyReset;
+
+  // Optional 4-Digit Privacy PIN Lock Screen
+  const PIN_SESSION_KEY = 'auraflow_pin_unlocked_v1';
+  let enteredPinBuffer = '';
+
+  const updatePinDotsUI = () => {
+    const dots = $$('#pinDotsRow .pin-dot');
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle('filled', idx < enteredPinBuffer.length);
+    });
+  };
+
+  const showPrivacyLock = (forceLock = false) => {
+    const pin = String(App.state.privacyPin || '');
+    const overlay = $('#privacyLockOverlay');
+    if (!overlay || !/^\d{4}$/.test(pin)) return;
+    if (!forceLock) {
+      try {
+        if (sessionStorage.getItem(PIN_SESSION_KEY) === '1') return;
+      } catch {}
+    } else {
+      try {
+        sessionStorage.removeItem(PIN_SESSION_KEY);
+      } catch {}
+    }
+    enteredPinBuffer = '';
+    updatePinDotsUI();
+    if ($('#pinErrorMsg')) $('#pinErrorMsg').textContent = '';
+    overlay.classList.remove('hidden');
+  };
+  App.showPrivacyLock = showPrivacyLock;
+
+  const handlePinDigitInput = (digit) => {
+    const overlay = $('#privacyLockOverlay');
+    if (!overlay || overlay.classList.contains('hidden')) return;
+    if (!/^\d$/.test(digit) || enteredPinBuffer.length >= 4) return;
+    enteredPinBuffer += digit;
+    updatePinDotsUI();
+    if ($('#pinErrorMsg')) $('#pinErrorMsg').textContent = '';
+
+    if (enteredPinBuffer.length === 4) {
+      const targetPin = String(App.state.privacyPin || '');
+      if (enteredPinBuffer === targetPin) {
+        try {
+          sessionStorage.setItem(PIN_SESSION_KEY, '1');
+        } catch {}
+        overlay.classList.add('hidden');
+        enteredPinBuffer = '';
+        updatePinDotsUI();
+        showToast('🔓 أهلاً بكِ في AuraFlow ✨');
+      } else {
+        const dotsRow = $('#pinDotsRow');
+        if (dotsRow) {
+          dotsRow.classList.remove('shake');
+          void dotsRow.offsetWidth;
+          dotsRow.classList.add('shake');
+        }
+        if ($('#pinErrorMsg')) $('#pinErrorMsg').textContent = 'الرمز غير صحيح — حاولي مجدداً';
+        setTimeout(() => {
+          enteredPinBuffer = '';
+          updatePinDotsUI();
+        }, 320);
+      }
+    }
+  };
+
+  const bindPrivacyLockEvents = () => {
+    const keypad = $('#pinKeypad');
+    if (keypad) {
+      keypad.addEventListener('click', (e) => {
+        const keyBtn = e.target.closest('.pin-key');
+        if (!keyBtn) return;
+        if (keyBtn.dataset.pinDigit !== undefined) {
+          handlePinDigitInput(keyBtn.dataset.pinDigit);
+        } else if (keyBtn.dataset.pinAction === 'clear') {
+          enteredPinBuffer = '';
+          updatePinDotsUI();
+          if ($('#pinErrorMsg')) $('#pinErrorMsg').textContent = '';
+        } else if (keyBtn.dataset.pinAction === 'back') {
+          enteredPinBuffer = enteredPinBuffer.slice(0, -1);
+          updatePinDotsUI();
+        }
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      const overlay = $('#privacyLockOverlay');
+      if (!overlay || overlay.classList.contains('hidden')) return;
+      if (/^\d$/.test(e.key)) {
+        e.preventDefault();
+        handlePinDigitInput(e.key);
+      } else if (e.key === 'Backspace') {
+        e.preventDefault();
+        enteredPinBuffer = enteredPinBuffer.slice(0, -1);
+        updatePinDotsUI();
+      }
+    });
+  };
+
   App.init = () => {
+    // Auto Daily Reset if opened on a new Gregorian day
+    let didMorningReset = false;
+    try {
+      didMorningReset = runAutoDailyReset();
+    } catch (err) {
+      console.warn('Auto daily reset error:', err);
+    }
+
     // Greeting Date
     try {
       const dateFmt = new Intl.DateTimeFormat('ar-SA', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
@@ -9414,6 +13137,7 @@ window.AuraApp = (() => {
 
     try {
       bindCoreEvents();
+      bindPrivacyLockEvents();
     } catch (err) {
       console.warn('Core binder error:', err);
     }
@@ -9430,6 +13154,36 @@ window.AuraApp = (() => {
       renderAll();
     } catch (err) {
       console.warn('Initial renderAll error:', err);
+    }
+
+    // Show optional 4-digit Privacy PIN Lock Screen if enabled
+    try {
+      showPrivacyLock(false);
+    } catch (err) {
+      console.warn('Privacy lock init error:', err);
+    }
+
+    if (didMorningReset) {
+      showToast('🌅 صباح الخير! تم حفظ إنجاز الأمس في الأرشيف وتجهيز مهام يومكِ الجديد ✨');
+    }
+
+    // Pull latest full-state snapshot from Supabase `auraflow_backup` on app open
+    try {
+      if (window.AuraSync && typeof window.AuraSync.pullFromSupabaseBackup === 'function') {
+        Promise.resolve(window.AuraSync.pullFromSupabaseBackup(defaultState, App.state))
+          .then((res) => {
+            if (res && res.ok && res.direction === 'pulled' && res.state) {
+              App.state = res.state;
+              runAutoDailyReset();
+              renderAll();
+              showPrivacyLock(false);
+              showToast('☁️ تم جلب أحدث نسخة محفوظة من السحابة تلقائياً ✨');
+            }
+          })
+          .catch((err) => console.warn('Supabase cloud backup pull failed:', err));
+      }
+    } catch (err) {
+      console.warn('Supabase backup init error:', err);
     }
 
     // External API fetches wrapped safely so UI never blocks or crashes offline
@@ -9466,13 +13220,11 @@ window.AuraApp = (() => {
 })();
 ```
 
----
-
 ## 4. js/planner-spiritual.js
 
 - **المسار:** `js/planner-spiritual.js`
 - **الوصف:** المخطط اليومي والأسبوعي، المسار وSTEP، مواقيت صلاة الأحساء، التقويم الهجري الجعفري (-1 يوم)، وبطاقة المناسبات
-- **عدد الأسطر:** 2132 سطر | **الحجم:** 94.89 KB
+- **عدد الأسطر:** 3078 سطر | **الحجم:** 134.43 KB
 
 ```javascript
 /* ==========================================================================
@@ -9556,10 +13308,10 @@ window.AuraApp = (() => {
     if ($('#overviewCatCardSub')) {
       $('#overviewCatCardSub').textContent = catArrived ? 'العناية اليومية والمنزل' : 'وضع التجهيز والاستعداد';
     }
-    if ($('#overviewToggleCatModeBtn')) {
-      $('#overviewToggleCatModeBtn').textContent = catArrived
-        ? '🐱 قطتي وصلت (تبديل للتجهيز)'
-        : '⏳ بانتظار استلام قطتي (تفعيل الوصول)';
+    const ovCatStatus = $('#overviewCatStatusBadge');
+    if (ovCatStatus) {
+      ovCatStatus.textContent = catArrived ? '🐱 وصلت' : '⏳ بانتظار الوصول';
+      ovCatStatus.className = `badge ${catArrived ? 'badge-mint' : 'badge-peach'}`;
     }
     const ovCatCd = $('#overviewCatCountdownBadge');
     if (ovCatCd) {
@@ -9609,9 +13361,6 @@ window.AuraApp = (() => {
     const sleepVal = Number(App.state.fitness.sleepHours) || 0;
     if ($('#overviewHealthStepsVal')) {
       $('#overviewHealthStepsVal').textContent = `${stepsVal.toLocaleString('ar-SA')} خطوة`;
-    }
-    if ($('#overviewHealthWaterVal')) {
-      $('#overviewHealthWaterVal').textContent = wMl >= 1000 ? `${(wMl / 1000).toFixed(2)} لتر` : `${wMl} مل`;
     }
     if ($('#overviewHealthSleepVal')) {
       $('#overviewHealthSleepVal').textContent = `${sleepVal} ساعة`;
@@ -9758,6 +13507,8 @@ window.AuraApp = (() => {
     const dr = App.state.dailyRoutine;
     if (dr.mode !== 'normal' && dr.mode !== 'fasting') dr.mode = 'normal';
     if (typeof dr.ironDay !== 'boolean') dr.ironDay = false;
+    if (dr.ironTakenAt === undefined) dr.ironTakenAt = null;
+    if (typeof dr.ironNotified !== 'boolean') dr.ironNotified = false;
     if (!Array.isArray(dr.phases) || !dr.phases.length) dr.phases = defDr.phases;
     if (!Array.isArray(dr.medicalReminders) || !dr.medicalReminders.length) {
       dr.medicalReminders = defDr.medicalReminders;
@@ -9768,6 +13519,8 @@ window.AuraApp = (() => {
       dr.phases.forEach((ph) => {
         (ph.tasks || []).forEach((t) => { t.done = false; });
       });
+      dr.ironTakenAt = null;
+      dr.ironNotified = false;
       dr.lastDate = todayStr;
       saveState();
     } else if (!dr.lastDate) {
@@ -9775,6 +13528,275 @@ window.AuraApp = (() => {
     }
     return dr;
   };
+
+  // ---- Monthly Habit Completion Log (used by Monthly Insights) ----
+  const recordHabitCompletion = (habitId, label, isDone) => {
+    if (!habitId) return;
+    if (!App.state.habitLog || typeof App.state.habitLog !== 'object') {
+      App.state.habitLog = {};
+    }
+    const today = todayISO();
+    if (!App.state.habitLog[today] || typeof App.state.habitLog[today] !== 'object') {
+      App.state.habitLog[today] = {};
+    }
+    if (isDone) {
+      App.state.habitLog[today][String(habitId)] = String(label || habitId).slice(0, 60);
+    } else {
+      delete App.state.habitLog[today][String(habitId)];
+    }
+  };
+  App.recordHabitCompletion = recordHabitCompletion;
+
+  // ---- 1-Tap Quick Habit Pills Definition ----
+  const QUICK_HABIT_PILLS = [
+    { id: 'dr-m2', phaseId: 'morning', label: '🪥 أسنان الصباح', habitLabel: 'تفريش الأسنان الصباحي 🪥' },
+    { id: 'dr-b3', phaseId: 'bedtime', label: '🪥 أسنان المساء', habitLabel: 'تفريش الأسنان المسائي 🪥' },
+    { id: 'dr-m4', phaseId: 'morning', label: '🕌 صلاة الفجر', habitLabel: 'صلاة الفجر 🕌', prayers: ['fajr'] },
+    { id: 'dr-n1', phaseId: 'noon', label: '☀️ صلاة الظهرين', habitLabel: 'صلاة الظهرين ☀️', prayers: ['dhuhr', 'asr'] },
+    { id: 'dr-e3', phaseId: 'evening', label: '🌙 صلاة العشاءين', habitLabel: 'صلاة العشاءين 🌙', prayers: ['maghrib', 'isha'] },
+    { id: 'dr-b5', phaseId: 'bedtime', label: '🔌🔒 أمان الليل', habitLabel: 'جولة أمان الليل 🔌🔒' }
+  ];
+
+  const findRoutineTaskById = (dr, taskId) => {
+    for (const ph of dr.phases || []) {
+      const found = (ph.tasks || []).find((t) => t.id === taskId);
+      if (found) return { phase: ph, task: found };
+    }
+    return null;
+  };
+
+  const renderQuickHabitPills = () => {
+    const bar = $('#quickHabitPillsBar');
+    if (!bar) return;
+    const dr = ensureDailyRoutineState();
+    let doneCount = 0;
+
+    bar.innerHTML = QUICK_HABIT_PILLS.map((pill) => {
+      const found = findRoutineTaskById(dr, pill.id);
+      const isDone = Boolean(found && found.task && found.task.done);
+      if (isDone) doneCount += 1;
+      return `
+        <button type="button" class="habit-pill-btn ${isDone ? 'done' : ''}" data-quick-habit="${pill.id}" aria-pressed="${isDone}">
+          <span class="habit-pill-check">${isDone ? '✓' : '○'}</span>
+          <span>${escapeHtml(pill.label)}</span>
+        </button>`;
+    }).join('');
+
+    if ($('#quickHabitPillsCount')) {
+      $('#quickHabitPillsCount').textContent = `${doneCount} / ${QUICK_HABIT_PILLS.length}`;
+    }
+  };
+
+  // ---- Iron & Coffee 2-Hour Conflict Engine + Smart Next Step Now ----
+  const IRON_LOCK_MS = 2 * 60 * 60 * 1000;
+  let ironCountdownInterval = null;
+
+  const formatHMS = (totalSec) => {
+    const s = Math.max(0, Math.floor(totalSec));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const sec = s % 60;
+    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+  };
+
+  const getIronLockRemainingMs = () => {
+    const dr = ensureDailyRoutineState();
+    if (!dr.ironTakenAt) return 0;
+    return Math.max(0, Number(dr.ironTakenAt) + IRON_LOCK_MS - Date.now());
+  };
+
+  const isIronLockActive = () => getIronLockRemainingMs() > 0;
+
+  const isCoffeeOrDairyTask = (text) => {
+    const s = String(text || '');
+    return /قهوة|مايكرو|كافيين|ألبان|حليب|لبن|زبادي|جبن|كابتشينو|لاتيه|ماتشا/i.test(s);
+  };
+
+  const updateIronCountdownUI = () => {
+    const strip = $('#ironCoffeeAlertStrip');
+    const dr = ensureDailyRoutineState();
+    if (!dr.ironTakenAt) {
+      if (strip) {
+        strip.classList.add('hidden');
+        strip.classList.remove('iron-ready');
+      }
+      if (ironCountdownInterval) {
+        clearInterval(ironCountdownInterval);
+        ironCountdownInterval = null;
+      }
+      return;
+    }
+
+    const remMs = Number(dr.ironTakenAt) + IRON_LOCK_MS - Date.now();
+    if (remMs > 0) {
+      if (strip) {
+        strip.classList.remove('hidden');
+        strip.classList.remove('iron-ready');
+      }
+      if ($('#ironCoffeeAlertIcon')) $('#ironCoffeeAlertIcon').textContent = '🩸⏳';
+      if ($('#ironCoffeeAlertTitle')) $('#ironCoffeeAlertTitle').textContent = 'تم أخذ حبة الحديد — تأجيل قهوة مايكرو والألبان';
+      if ($('#ironCoffeeAlertSub')) {
+        $('#ironCoffeeAlertSub').textContent = 'يُؤجّل اقتراح قهوة مايكرو ومنتجات الألبان تلقائياً لمدة ساعتين لضمان امتصاص الحديد';
+      }
+      if ($('#ironCoffeeCountdown')) $('#ironCoffeeCountdown').textContent = formatHMS(Math.ceil(remMs / 1000));
+    } else {
+      if (ironCountdownInterval) {
+        clearInterval(ironCountdownInterval);
+        ironCountdownInterval = null;
+      }
+      if (strip) {
+        strip.classList.remove('hidden');
+        strip.classList.add('iron-ready');
+      }
+      if ($('#ironCoffeeAlertIcon')) $('#ironCoffeeAlertIcon').textContent = '☕✨';
+      if ($('#ironCoffeeAlertTitle')) $('#ironCoffeeAlertTitle').textContent = 'انتهت الساعتان بعد حبة الحديد!';
+      if ($('#ironCoffeeAlertSub')) {
+        $('#ironCoffeeAlertSub').textContent = 'يمكنكِ الآن الاستمتاع بقهوة مايكرو أو الألبان بأمان 💛';
+      }
+      if ($('#ironCoffeeCountdown')) $('#ironCoffeeCountdown').textContent = '✓ جاهز الآن';
+      if (!dr.ironNotified) {
+        dr.ironNotified = true;
+        saveState();
+        burstSparkles();
+        showToast('☕✨ انتهت الساعتان بعد حبة الحديد! يمكنكِ الآن شرب قهوة مايكرو أو تناول الألبان بأمان 💛');
+        renderNextStepNow();
+      }
+    }
+  };
+
+  const syncIronCountdownTicker = () => {
+    updateIronCountdownUI();
+    if (isIronLockActive() && !ironCountdownInterval) {
+      ironCountdownInterval = setInterval(updateIronCountdownUI, 1000);
+    }
+  };
+
+  const triggerIronTakenCountdown = (sourceLabel = 'حبة الحديد') => {
+    const dr = ensureDailyRoutineState();
+    dr.ironDay = true;
+    dr.ironTakenAt = Date.now();
+    dr.ironNotified = false;
+    saveState();
+    syncIronCountdownTicker();
+    renderDailyRoutine();
+    renderNextStepNow();
+    showToast(`🩸⏳ تم تسجيل أخذ ${sourceLabel} — بدأ عدّاد ساعتين لتأجيل قهوة مايكرو والألبان!`);
+  };
+  App.triggerIronTakenCountdown = triggerIronTakenCountdown;
+
+  const clearIronCountdown = () => {
+    const dr = ensureDailyRoutineState();
+    dr.ironTakenAt = null;
+    dr.ironNotified = false;
+    if (ironCountdownInterval) {
+      clearInterval(ironCountdownInterval);
+      ironCountdownInterval = null;
+    }
+    saveState();
+    updateIronCountdownUI();
+    renderDailyRoutine();
+    renderNextStepNow();
+  };
+  App.clearIronCountdown = clearIronCountdown;
+
+  const renderNextStepNow = () => {
+    const bar = $('#nextStepNowBar');
+    if (!bar) return;
+    const dr = ensureDailyRoutineState();
+    const isFasting = dr.mode === 'fasting';
+    const now = new Date();
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+    const ironLock = isIronLockActive();
+
+    const isFamilyVisit = Boolean(App.state.familyVisitMode);
+    const parseTime = App.parseArabicTimeToMinutes || (() => null);
+    const candidates = [];
+    let deferredCoffeeCount = 0;
+
+    (dr.phases || []).forEach((ph) => {
+      const phTitle = isFasting && ph.fastingTitle ? ph.fastingTitle : ph.title;
+      (ph.tasks || []).forEach((t, idx) => {
+        if (t.done) return;
+        if (isFamilyVisit && (t.familyVisitHide || t.id === 'dr-m6' || t.id === 'dr-m7')) return;
+        const displayStr = isFasting && t.fastingHint ? t.fastingHint : t.text;
+        // During active 2-hour iron window, defer coffee/micro-coffee/dairy suggestions
+        if (ironLock && isCoffeeOrDairyTask(displayStr)) {
+          deferredCoffeeCount += 1;
+          return;
+        }
+        const mins = parseTime(t.time);
+        candidates.push({
+          phaseId: ph.id,
+          phaseTitle: phTitle,
+          task: t,
+          mins,
+          orderIdx: idx
+        });
+      });
+    });
+
+    const titleEl = $('#nextStepNowTitle');
+    const metaEl = $('#nextStepNowMeta');
+    const doneBtn = $('#nextStepDoneBtn');
+    const timerBtn = $('#nextStepTimerBtn');
+
+    syncIronCountdownTicker();
+
+    if (!candidates.length) {
+      App.currentNextStepRef = null;
+      if (deferredCoffeeCount > 0 && ironLock) {
+        if (titleEl) titleEl.textContent = '⏳ بانتظار انتهاء ساعتَي الحديد قبل قهوة مايكرو أو الألبان';
+        if (metaEl) metaEl.innerHTML = '<span class="badge badge-peach">🩸 مؤقت الحديد نشط</span>';
+      } else {
+        if (titleEl) titleEl.textContent = '🎉 أحسنتِ! أنجزتِ جميع خطوات روتينكِ اليومي بنجاح ✨';
+        if (metaEl) metaEl.innerHTML = '<span class="badge badge-mint">يوم مكتمل 100%</span>';
+      }
+      if (doneBtn) doneBtn.classList.add('hidden');
+      if (timerBtn) timerBtn.classList.add('hidden');
+      return;
+    }
+
+    const timed = candidates.filter((c) => c.mins !== null);
+    let chosen = null;
+    if (timed.length) {
+      const upcomingOrRecent = timed
+        .map((c) => ({ ...c, diff: c.mins - nowMin }))
+        .filter((c) => c.diff >= -90)
+        .sort((a, b) => a.diff - b.diff);
+      if (upcomingOrRecent.length) {
+        chosen = upcomingOrRecent[0];
+      } else {
+        chosen =
+          timed.find((c) => c.task.priority === 'essential') ||
+          timed.sort((a, b) => a.mins - b.mins)[0];
+      }
+    } else {
+      chosen = candidates.find((c) => c.task.priority === 'essential') || candidates[0];
+    }
+
+    App.currentNextStepRef = chosen;
+    const t = chosen.task;
+    let displayText = isFasting && t.fastingHint ? t.fastingHint : t.text;
+    if (t.isIronRule && !isFasting) {
+      displayText = dr.ironDay
+        ? '🩸 حبة الحديد على الريق (وتأجيل قهوة مايكرو والألبان ساعتين)'
+        : '☕ قهوة مايكرو ثم الفطور بعد 30 دقيقة';
+    }
+    const isEssential = t.priority === 'essential';
+
+    if (titleEl) titleEl.textContent = displayText;
+    if (metaEl) {
+      metaEl.innerHTML = `
+        <span class="badge badge-sky">${escapeHtml(chosen.phaseTitle)}</span>
+        ${t.time ? `<span class="badge badge-gold">🕒 ${escapeHtml(t.time)}</span>` : ''}
+        <span class="badge ${isEssential ? 'badge-peach' : 'badge-mint'}">${isEssential ? '⭐ أساسي لا يُؤجّل' : '🌿 مرن حسب الطاقة'}</span>
+        ${ironLock && deferredCoffeeCount > 0 ? '<span class="badge badge-peach">🩸 تم تأجيل القهوة ساعتين</span>' : ''}
+      `;
+    }
+    if (doneBtn) doneBtn.classList.remove('hidden');
+    if (timerBtn) timerBtn.classList.remove('hidden');
+  };
+  App.renderNextStepNow = renderNextStepNow;
 
   const startRoutineTwoMinTimer = (phaseId, taskId) => {
     if (routineTimerInterval && routineTimerTaskId === taskId) {
@@ -9790,6 +13812,31 @@ window.AuraApp = (() => {
     if (routineTimerInterval) clearInterval(routineTimerInterval);
     routineTimerTaskId = taskId;
     routineTimerSeconds = 2 * 60;
+
+    const drForLabel = ensureDailyRoutineState();
+    const phForLabel = drForLabel.phases.find((p) => p.id === phaseId);
+    const taskForLabel = phForLabel && (phForLabel.tasks || []).find((t) => t.id === taskId);
+    if (App.startFloatingTimer) {
+      App.startFloatingTimer(
+        (taskForLabel && taskForLabel.text) || 'نسخة 2 دقيقة',
+        2 * 60,
+        () => {
+          if (routineTimerInterval) clearInterval(routineTimerInterval);
+          routineTimerInterval = null;
+          routineTimerTaskId = null;
+          const dr = ensureDailyRoutineState();
+          const ph = dr.phases.find((p) => p.id === phaseId);
+          const task = ph && (ph.tasks || []).find((t) => t.id === taskId);
+          if (task && !task.done) {
+            task.done = true;
+            App.state.weeklyPoints = Math.min(100, (App.state.weeklyPoints || 0) + 3);
+            saveState();
+          }
+          showToast('🐼✨ رائع! أنهيتِ نسخة الدقيقتين وتم احتساب المهمة!');
+          renderAll();
+        }
+      );
+    }
 
     routineTimerInterval = setInterval(() => {
       routineTimerSeconds--;
@@ -9835,13 +13882,24 @@ window.AuraApp = (() => {
       ironBtn.classList.toggle('active-state', dr.ironDay);
       ironBtn.classList.toggle('btn-peach', dr.ironDay);
     }
+    const logIronBtn = $('#logIronTakenNowBtn');
+    if (logIronBtn) {
+      logIronBtn.classList.toggle('hidden', !dr.ironDay);
+      logIronBtn.textContent = isIronLockActive() ? '🩸⏳ عداد الحديد نشط' : '🩸 أخذت الحديد الآن';
+    }
+
+    renderQuickHabitPills();
 
     let total = 0;
     let done = 0;
+    const isFamilyVisit = Boolean(App.state.familyVisitMode);
 
     grid.innerHTML = dr.phases
       .map((ph) => {
-        const tasks = Array.isArray(ph.tasks) ? ph.tasks : [];
+        const rawTasks = Array.isArray(ph.tasks) ? ph.tasks : [];
+        const tasks = isFamilyVisit
+          ? rawTasks.filter((t) => !(t.familyVisitHide || t.id === 'dr-m6' || t.id === 'dr-m7'))
+          : rawTasks;
         const phDone = tasks.filter((t) => t.done).length;
         total += tasks.length;
         done += phDone;
@@ -9852,17 +13910,28 @@ window.AuraApp = (() => {
               <strong style="font-size:0.95rem;">${escapeHtml(heading)}</strong>
               <span class="badge ${phDone === tasks.length && tasks.length > 0 ? 'badge-mint' : 'badge-sky'}">${phDone}/${tasks.length}</span>
             </div>
-            <div class="check-list">
+            <div class="check-list" data-routine-phase-list="${ph.id}">
               ${tasks
-                .map((t) => {
+                .map((t, idx) => {
                   const isRunning = routineTimerInterval && routineTimerTaskId === t.id;
                   const ironHighlight = Boolean(t.isIronRule && dr.ironDay);
+                  const isEssential = t.priority === 'essential';
+                  const timeStr = (t.time || '').trim();
                   return `
-                    <div class="routine-task-row ${t.done ? 'checked' : ''} ${ironHighlight ? 'iron-highlight' : ''}">
+                    <div class="routine-task-row draggable-row ${t.done ? 'checked' : ''} ${ironHighlight ? 'iron-highlight' : ''}" draggable="true" data-drag-phase="${ph.id}" data-drag-idx="${idx}" data-task-id="${t.id}">
+                      <span class="drag-handle" title="اسحبي لإعادة الترتيب باللمس أو الماوس" aria-label="سحب لإعادة الترتيب">⠿</span>
                       <div class="routine-task-content" data-toggle-rtask="${ph.id}|${t.id}">
                         <span class="custom-check" style="margin-top:2px;">${t.done ? '✓' : ''}</span>
                         <div>
                           <div class="routine-task-title">${escapeHtml(t.text)}</div>
+                          <div class="routine-task-meta-row">
+                            <button type="button" class="routine-time-btn ${timeStr ? 'has-time' : ''}" data-edit-rtime="${ph.id}|${t.id}" title="تعديل أو تحديد ساعة المهمة (اختياري)">
+                              🕒 ${timeStr ? escapeHtml(timeStr) : '+ ساعة'}
+                            </button>
+                            <button type="button" class="routine-priority-btn ${isEssential ? 'is-essential' : 'is-flexible'}" data-toggle-rprio="${ph.id}|${t.id}" title="اضغطي للتبديل بين أساسي لا يُؤجّل ومرن حسب الطاقة">
+                              ${isEssential ? '⭐ أساسي لا يُؤجّل' : '🌿 مرن حسب الطاقة'}
+                            </button>
+                          </div>
                           ${
                             ironHighlight
                               ? '<div class="mt-4"><span class="badge badge-peach">🩸 اليوم يوم حديد: حبة الحديد على الريق وتأجيل قهوة مايكرو والفطور ساعتين</span></div>'
@@ -9884,6 +13953,7 @@ window.AuraApp = (() => {
                         <button type="button" class="btn btn-sm btn-mint btn-lazy-2m" data-lazy-rtask="${ph.id}|${t.id}" title="ابدئي نسخة دقيقتين فقط لتفادي التأجيل">
                           ${isRunning ? '⏹️ إيقاف' : '🐼 نسخة 2 دقيقة'}
                         </button>
+                        <button type="button" class="btn btn-sm" data-del-rtask="${ph.id}|${t.id}" title="حذف المهمة">✕</button>
                       </div>
                     </div>`;
                 })
@@ -10223,6 +14293,88 @@ window.AuraApp = (() => {
           )
           .join('')
       : '<span class="text-muted">ستظهر شهاداتك المكتملة هنا تلقائياً عند الوصول إلى 100%.</span>';
+
+    // Career Path & Future Job Prep
+    if (!App.state.careerPath || typeof App.state.careerPath !== 'object') {
+      App.state.careerPath = defaultState().careerPath;
+    }
+    const cp = App.state.careerPath;
+    if (!Array.isArray(cp.skills)) cp.skills = [];
+    const roleInput = $('#careerTargetRoleInput');
+    if (roleInput && document.activeElement !== roleInput) {
+      roleInput.value = cp.targetRole || '';
+    }
+    if ($('#careerSavedRoleHint')) {
+      $('#careerSavedRoleHint').innerHTML = cp.targetRole
+        ? `🎯 المسار المحفوظ: <strong class="text-gold">${escapeHtml(cp.targetRole)}</strong>`
+        : 'لم يتم تحديد المسار المستهدف بعد';
+    }
+    const doneSkills = cp.skills.filter((s) => s.done).length;
+    if ($('#careerSkillsBadge')) {
+      $('#careerSkillsBadge').textContent = `${doneSkills} / ${cp.skills.length} مهارة`;
+    }
+    const learnCount = Number(cp.learningStepsCount) || 0;
+    if ($('#careerLearningBadge')) {
+      $('#careerLearningBadge').textContent = `🐼 خطوات التعلم: ${learnCount}`;
+    }
+    const learnedToday = cp.lastLearningDate === todayISO();
+    if ($('#careerLearnTodayStatus')) {
+      $('#careerLearnTodayStatus').textContent = learnedToday
+        ? '✓ أنجزتِ خطوة التعلم 15 دقيقة اليوم — فخورة بكِ! ✨'
+        : '15 دقيقة فقط تصنع فرقاً كبيراً ✨';
+    }
+    if ($('#careerLearnStepBtn')) {
+      $('#careerLearnStepBtn').classList.toggle('btn-gold', learnedToday);
+      $('#careerLearnStepBtn').classList.toggle('btn-mint', !learnedToday);
+    }
+    if ($('#careerSkillsList')) {
+      $('#careerSkillsList').innerHTML = cp.skills.length
+        ? cp.skills
+            .map(
+              (sk) => `
+          <div class="check-item ${sk.done ? 'checked' : ''}">
+            <div class="check-left" data-toggle-career-skill="${sk.id}">
+              <span class="custom-check">${sk.done ? '✓' : ''}</span>
+              <span>${escapeHtml(sk.text)}</span>
+            </div>
+            <button type="button" class="btn btn-sm" data-del-career-skill="${sk.id}" title="حذف المهارة">✕</button>
+          </div>`
+            )
+            .join('')
+        : '<p class="text-muted">أضيفي أهم مهارات أو متطلبات وظيفتكِ المستقبلية لمتابعتها خطوة بخطوة 💼</p>';
+    }
+
+    // Mom's Store Assistance Schedule
+    if (!Array.isArray(App.state.momStoreTasks)) {
+      App.state.momStoreTasks = [];
+    }
+    const mTasks = App.state.momStoreTasks;
+    const mDone = mTasks.filter((t) => t.done).length;
+    if ($('#momStoreCountBadge')) {
+      $('#momStoreCountBadge').textContent = `${mDone} / ${mTasks.length} منجز`;
+    }
+    if ($('#momStoreTasksList')) {
+      $('#momStoreTasksList').innerHTML = mTasks.length
+        ? mTasks
+            .map(
+              (mt) => `
+          <div class="check-item ${mt.done ? 'checked' : ''}">
+            <div class="check-left" data-toggle-mom-task="${mt.id}" style="align-items:flex-start;">
+              <span class="custom-check" style="margin-top:2px;">${mt.done ? '✓' : ''}</span>
+              <div>
+                <div style="font-weight:600;">${escapeHtml(mt.text)}</div>
+                <div class="cleaning-task-meta">
+                  ${mt.category ? `<span class="cleaning-meta-pill">${escapeHtml(mt.category)}</span>` : ''}
+                  ${mt.dayOrTime ? `<span class="cleaning-meta-pill">🗓️ ${escapeHtml(mt.dayOrTime)}</span>` : ''}
+                </div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm" data-del-mom-task="${mt.id}" title="حذف المهمة">✕</button>
+          </div>`
+            )
+            .join('')
+        : '<p class="text-muted">أضيفي أيام أو ساعات مساعدة متجر أمي والمهام المطلوبة لتبقى منظمة ومنفصلة 🛍️</p>';
+    }
   };
 
 
@@ -10299,6 +14451,23 @@ window.AuraApp = (() => {
     if (uqEl) uqEl.textContent = `${bundle.ummAlQura.weekday}، ${bundle.ummAlQura.formatted}`;
     if (jafEl) jafEl.textContent = bundle.jafari.formatted;
     if (offEl) offEl.textContent = offset > 0 ? `+${offset}` : String(offset);
+
+    // 1.5 Compact Lunar Indicators (White Days 13-14-15, Moon in Scorpio, Nahes Days)
+    const lunarEl = $('#jafariLunarIndicators');
+    if (lunarEl && bundle.lunarAlerts) {
+      const alerts = Array.isArray(bundle.lunarAlerts.alerts) ? bundle.lunarAlerts.alerts : [];
+      if (alerts.length) {
+        lunarEl.innerHTML = alerts
+          .map(
+            (a) =>
+              `<span class="lunar-indicator-pill lunar-tone-${a.tone}" title="${escapeHtml(a.advice)}">${escapeHtml(a.shortLabel)}</span>`
+          )
+          .join('');
+      } else {
+        lunarEl.innerHTML =
+          '<span class="lunar-indicator-pill lunar-tone-calm" title="اليوم ليس من الأيام البيض ولا القمر في العقرب ولا أيام النحس">✨ يوم هادئ فلكياً</span>';
+      }
+    }
 
     // 2. Occasion Visual State (joy | mourning | special | normal) + Birthday Priority
     const occ = bundle.occasion || { type: 'normal' };
@@ -10954,6 +15123,166 @@ window.AuraApp = (() => {
       renderCareer();
     });
 
+    // Career Path & Future Job Prep Events
+    const saveCareerRole = () => {
+      if (!App.state.careerPath || typeof App.state.careerPath !== 'object') {
+        App.state.careerPath = defaultState().careerPath;
+      }
+      const val = ($('#careerTargetRoleInput') && $('#careerTargetRoleInput').value.trim()) || '';
+      App.state.careerPath.targetRole = val;
+      saveState();
+      renderCareer();
+      showToast(val ? `💼 تم حفظ المسار الوظيفي المستهدف: "${val}"` : 'تم مسح المسار الوظيفي');
+    };
+    if ($('#saveCareerTargetRoleBtn')) {
+      $('#saveCareerTargetRoleBtn').addEventListener('click', saveCareerRole);
+    }
+    if ($('#careerTargetRoleInput')) {
+      $('#careerTargetRoleInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          saveCareerRole();
+        }
+      });
+    }
+
+    const addCareerSkill = () => {
+      if (!App.state.careerPath || typeof App.state.careerPath !== 'object') {
+        App.state.careerPath = defaultState().careerPath;
+      }
+      if (!Array.isArray(App.state.careerPath.skills)) App.state.careerPath.skills = [];
+      const text = ($('#careerSkillInput') && $('#careerSkillInput').value.trim()) || '';
+      if (!text) return showToast('اكتبي اسم المهارة أو المتطلب الوظيفي أولاً');
+      App.state.careerPath.skills.push({ id: `cs-${Date.now()}`, text, done: false });
+      $('#careerSkillInput').value = '';
+      saveState();
+      renderCareer();
+      showToast('💼 تمت إضافة المهارة إلى خطة المسار المهني!');
+    };
+    if ($('#addCareerSkillBtn')) {
+      $('#addCareerSkillBtn').addEventListener('click', addCareerSkill);
+    }
+    if ($('#careerSkillInput')) {
+      $('#careerSkillInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addCareerSkill();
+        }
+      });
+    }
+
+    if ($('#careerLearnStepBtn')) {
+      $('#careerLearnStepBtn').addEventListener('click', (e) => {
+        if (!App.state.careerPath || typeof App.state.careerPath !== 'object') {
+          App.state.careerPath = defaultState().careerPath;
+        }
+        App.state.careerPath.learningStepsCount = (Number(App.state.careerPath.learningStepsCount) || 0) + 1;
+        App.state.careerPath.lastLearningDate = todayISO();
+        App.state.weeklyPoints = Math.min(100, (Number(App.state.weeklyPoints) || 0) + 5);
+        saveState();
+        burstSparkles(e.clientX, e.clientY);
+        renderAll();
+        showToast('🐼 رائع! تم تسجيل خطوة تعلم 15 دقيقة اليوم (+5% لنقاط الأسبوع) ✨');
+      });
+    }
+
+    // Mom's Store Assistance Events
+    const addMomStoreTask = () => {
+      if (!Array.isArray(App.state.momStoreTasks)) App.state.momStoreTasks = [];
+      const text = ($('#momStoreTaskInput') && $('#momStoreTaskInput').value.trim()) || '';
+      if (!text) return showToast('اكتبي المهمة المطلوبة لمتجر أمي أولاً');
+      const dayOrTime = ($('#momStoreTimeInput') && $('#momStoreTimeInput').value.trim()) || '';
+      const category = ($('#momStoreCatSelect') && $('#momStoreCatSelect').value) || 'تصوير 📸';
+      App.state.momStoreTasks.push({
+        id: `mom-${Date.now()}`,
+        text,
+        dayOrTime,
+        category,
+        done: false
+      });
+      $('#momStoreTaskInput').value = '';
+      if ($('#momStoreTimeInput')) $('#momStoreTimeInput').value = '';
+      saveState();
+      renderCareer();
+      showToast('🛍️ تمت إضافة مهمة مساعدة متجر أمي بوضوح!');
+    };
+    if ($('#addMomStoreTaskBtn')) {
+      $('#addMomStoreTaskBtn').addEventListener('click', addMomStoreTask);
+    }
+    if ($('#momStoreTaskInput')) {
+      $('#momStoreTaskInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addMomStoreTask();
+        }
+      });
+    }
+
+    // Delegated clicks for Career Path skills & Mom's Store tasks
+    document.addEventListener('click', (e) => {
+      const toggleSkillEl = e.target.closest('[data-toggle-career-skill]');
+      if (toggleSkillEl) {
+        const id = toggleSkillEl.dataset.toggleCareerSkill;
+        const sk = (App.state.careerPath && App.state.careerPath.skills || []).find((x) => String(x.id) === String(id));
+        if (sk) {
+          sk.done = !sk.done;
+          if (sk.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderCareer();
+        }
+        return;
+      }
+      const delSkillEl = e.target.closest('[data-del-career-skill]');
+      if (delSkillEl) {
+        const id = delSkillEl.dataset.delCareerSkill;
+        const list = (App.state.careerPath && App.state.careerPath.skills) || [];
+        const idx = list.findIndex((x) => String(x.id) === String(id));
+        if (idx === -1) return;
+        const removed = list[idx];
+        App.state.careerPath.skills.splice(idx, 1);
+        saveState();
+        renderCareer();
+        showToast(`🗑️ تم حذف المهارة "${removed.text}"`, {
+          onUndo: () => {
+            App.state.careerPath.skills.splice(idx, 0, removed);
+            saveState();
+            renderCareer();
+          }
+        });
+        return;
+      }
+      const toggleMomEl = e.target.closest('[data-toggle-mom-task]');
+      if (toggleMomEl) {
+        const id = toggleMomEl.dataset.toggleMomTask;
+        const mt = (App.state.momStoreTasks || []).find((x) => String(x.id) === String(id));
+        if (mt) {
+          mt.done = !mt.done;
+          if (mt.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderCareer();
+        }
+        return;
+      }
+      const delMomEl = e.target.closest('[data-del-mom-task]');
+      if (delMomEl) {
+        const id = delMomEl.dataset.delMomTask;
+        const list = App.state.momStoreTasks || [];
+        const idx = list.findIndex((x) => String(x.id) === String(id));
+        if (idx === -1) return;
+        const removed = list[idx];
+        App.state.momStoreTasks.splice(idx, 1);
+        saveState();
+        renderCareer();
+        showToast(`🗑️ تم حذف المهمة "${removed.text}"`, {
+          onUndo: () => {
+            App.state.momStoreTasks.splice(idx, 0, removed);
+            saveState();
+            renderCareer();
+          }
+        });
+      }
+    });
+
     // Ja'fari Hijri Manual Sighting Adjustment (-1 / +1 day)
     const adjustJafari = (delta) => {
       ensureSpiritualState();
@@ -11353,13 +15682,100 @@ window.AuraApp = (() => {
       $('#routineIronDayToggle').addEventListener('click', () => {
         const dr = ensureDailyRoutineState();
         dr.ironDay = !dr.ironDay;
+        if (!dr.ironDay) {
+          dr.ironTakenAt = null;
+          dr.ironNotified = false;
+        }
         saveState();
         renderDailyRoutine();
+        renderNextStepNow();
         showToast(
           dr.ironDay
             ? '🩸 تم تفعيل يوم الحديد: حبة الحديد على الريق وتأجيل قهوة مايكرو والفطور ساعتين'
             : '☕ يوم عادي: قهوة مايكرو ثم الفطور بعد 30 دقيقة'
         );
+      });
+    }
+
+    if ($('#logIronTakenNowBtn')) {
+      $('#logIronTakenNowBtn').addEventListener('click', (e) => {
+        const dr = ensureDailyRoutineState();
+        const ironTaskRef = findRoutineTaskById(dr, 'dr-m5');
+        if (ironTaskRef && ironTaskRef.task) {
+          ironTaskRef.task.done = true;
+          recordHabitCompletion(ironTaskRef.task.id, 'حبة الحديد الصباحية 🩸', true);
+        }
+        burstSparkles(e.clientX, e.clientY);
+        triggerIronTakenCountdown('حبة الحديد الصباحية');
+      });
+    }
+
+    if ($('#clearIronTimerBtn')) {
+      $('#clearIronTimerBtn').addEventListener('click', () => {
+        clearIronCountdown();
+        showToast('تم إيقاف عدّاد تعارض الحديد والقهوة');
+      });
+    }
+
+    // 1-Tap Quick Habit Pills Handler
+    if ($('#quickHabitPillsBar')) {
+      $('#quickHabitPillsBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-quick-habit]');
+        if (!btn) return;
+        const pillId = btn.dataset.quickHabit;
+        const pillDef = QUICK_HABIT_PILLS.find((p) => p.id === pillId);
+        if (!pillDef) return;
+        const dr = ensureDailyRoutineState();
+        let found = findRoutineTaskById(dr, pillId);
+        if (!found) {
+          const targetPh = dr.phases.find((p) => p.id === pillDef.phaseId) || dr.phases[0];
+          if (targetPh) {
+            targetPh.tasks = targetPh.tasks || [];
+            const newTask = {
+              id: pillDef.id,
+              text: pillDef.habitLabel,
+              time: '',
+              priority: 'essential',
+              fastingHint: pillDef.habitLabel,
+              done: false
+            };
+            targetPh.tasks.push(newTask);
+            found = { phase: targetPh, task: newTask };
+          }
+        }
+        if (!found || !found.task) return;
+
+        found.task.done = !found.task.done;
+        const nextVal = found.task.done;
+        recordHabitCompletion(found.task.id, pillDef.habitLabel, nextVal);
+
+        // Sync with 5 Daily Prayers tracker if this pill represents prayers
+        if (Array.isArray(pillDef.prayers) && pillDef.prayers.length) {
+          ensureSpiritualState();
+          if (!App.state.spiritual.prayersDoneByDay || typeof App.state.spiritual.prayersDoneByDay !== 'object') {
+            App.state.spiritual.prayersDoneByDay = {};
+          }
+          const today = todayISO();
+          if (!App.state.spiritual.prayersDoneByDay[today]) App.state.spiritual.prayersDoneByDay[today] = {};
+          pillDef.prayers.forEach((pKey) => {
+            App.state.spiritual.prayersDoneByDay[today][pKey] = nextVal;
+          });
+        }
+
+        if (nextVal) {
+          App.state.weeklyPoints = Math.min(100, (App.state.weeklyPoints || 0) + 2);
+          burstSparkles(e.clientX, e.clientY);
+          showToast(`⚡✓ تم إنجاز ${pillDef.label} بلمسة واحدة!`);
+        } else {
+          App.state.weeklyPoints = Math.max(0, (App.state.weeklyPoints || 0) - 2);
+        }
+
+        saveState();
+        renderDailyRoutine();
+        renderPrayerTimes();
+        renderOverview();
+        renderNextStepNow();
+        if (App.renderFinance) App.renderFinance();
       });
     }
 
@@ -11369,14 +15785,21 @@ window.AuraApp = (() => {
         dr.phases.forEach((ph) => {
           (ph.tasks || []).forEach((t) => { t.done = false; });
         });
+        dr.ironTakenAt = null;
+        dr.ironNotified = false;
         dr.lastDate = todayISO();
         if (routineTimerInterval) {
           clearInterval(routineTimerInterval);
           routineTimerInterval = null;
           routineTimerTaskId = null;
         }
+        if (ironCountdownInterval) {
+          clearInterval(ironCountdownInterval);
+          ironCountdownInterval = null;
+        }
         saveState();
         renderDailyRoutine();
+        renderNextStepNow();
         showToast('↺ تم تصفير مهام الروتين لبداية يوم جديد بهدوء ✨');
       });
     }
@@ -11399,6 +15822,69 @@ window.AuraApp = (() => {
         return;
       }
 
+      const editTimeBtn = e.target.closest('[data-edit-rtime]');
+      if (editTimeBtn) {
+        e.stopPropagation();
+        const [phaseId, taskId] = editTimeBtn.dataset.editRtime.split('|');
+        const dr = ensureDailyRoutineState();
+        const ph = dr.phases.find((p) => p.id === phaseId);
+        const task = ph && (ph.tasks || []).find((t) => t.id === taskId);
+        if (task) {
+          const val = prompt('🕒 حدّدي ساعة المهمة (مثلاً: 12:30 م أو 08:00 ص — اتركيه فارغاً للإلغاء):', task.time || '');
+          if (val !== null) {
+            task.time = val.trim();
+            saveState();
+            renderDailyRoutine();
+            if (App.renderNextStepNow) App.renderNextStepNow();
+            showToast(task.time ? `🕒 تم تحديد الساعة: ${task.time}` : 'تم إزالة الساعة من المهمة');
+          }
+        }
+        return;
+      }
+
+      const prioBtn = e.target.closest('[data-toggle-rprio]');
+      if (prioBtn) {
+        e.stopPropagation();
+        const [phaseId, taskId] = prioBtn.dataset.toggleRprio.split('|');
+        const dr = ensureDailyRoutineState();
+        const ph = dr.phases.find((p) => p.id === phaseId);
+        const task = ph && (ph.tasks || []).find((t) => t.id === taskId);
+        if (task) {
+          task.priority = task.priority === 'essential' ? 'flexible' : 'essential';
+          saveState();
+          renderDailyRoutine();
+          if (App.renderNextStepNow) App.renderNextStepNow();
+          showToast(task.priority === 'essential' ? '⭐ تم التعيين كـ أساسي لا يُؤجّل' : '🌿 تم التعيين كـ مرن حسب الطاقة');
+        }
+        return;
+      }
+
+      const delRTaskBtn = e.target.closest('[data-del-rtask]');
+      if (delRTaskBtn) {
+        e.stopPropagation();
+        const [phaseId, taskId] = delRTaskBtn.dataset.delRtask.split('|');
+        const dr = ensureDailyRoutineState();
+        const ph = dr.phases.find((p) => p.id === phaseId);
+        if (ph && Array.isArray(ph.tasks)) {
+          const idx = ph.tasks.findIndex((t) => t.id === taskId);
+          if (idx >= 0) {
+            const [removed] = ph.tasks.splice(idx, 1);
+            saveState();
+            renderDailyRoutine();
+            if (App.renderNextStepNow) App.renderNextStepNow();
+            showToast(`🗑️ تم حذف "${removed.text}"`, {
+              onUndo: () => {
+                ph.tasks.splice(idx, 0, removed);
+                saveState();
+                renderDailyRoutine();
+                if (App.renderNextStepNow) App.renderNextStepNow();
+              }
+            });
+          }
+        }
+        return;
+      }
+
       const toggleRTask = e.target.closest('[data-toggle-rtask]');
       if (toggleRTask) {
         const [phaseId, taskId] = toggleRTask.dataset.toggleRtask.split('|');
@@ -11407,15 +15893,24 @@ window.AuraApp = (() => {
         const task = ph && (ph.tasks || []).find((t) => t.id === taskId);
         if (task) {
           task.done = !task.done;
+          recordHabitCompletion(task.id, task.text, task.done);
           if (task.done) {
             App.state.weeklyPoints = Math.min(100, (App.state.weeklyPoints || 0) + 2);
             burstSparkles(e.clientX, e.clientY);
+            if (task.isIronRule && dr.ironDay) {
+              triggerIronTakenCountdown('حبة الحديد الصباحية');
+            }
           } else {
             App.state.weeklyPoints = Math.max(0, (App.state.weeklyPoints || 0) - 2);
+            if (task.isIronRule && dr.ironDay) {
+              clearIronCountdown();
+            }
           }
           saveState();
           renderOverview();
           renderDailyRoutine();
+          renderNextStepNow();
+          if (App.renderFinance) App.renderFinance();
         }
         return;
       }
@@ -11439,6 +15934,208 @@ window.AuraApp = (() => {
         }
       }
     });
+
+    // Add New Routine Task (with Optional Time & Priority)
+    if ($('#addRoutineTaskBtn')) {
+      $('#addRoutineTaskBtn').addEventListener('click', () => {
+        const phaseId = ($('#newRoutinePhaseSelect') && $('#newRoutinePhaseSelect').value) || 'morning';
+        const text = ($('#newRoutineTextInput') && $('#newRoutineTextInput').value.trim()) || '';
+        const time = ($('#newRoutineTimeInput') && $('#newRoutineTimeInput').value.trim()) || '';
+        const priority = ($('#newRoutinePrioritySelect') && $('#newRoutinePrioritySelect').value) || 'flexible';
+        if (!text) return;
+        const dr = ensureDailyRoutineState();
+        const ph = dr.phases.find((p) => p.id === phaseId) || dr.phases[0];
+        if (ph) {
+          ph.tasks = ph.tasks || [];
+          ph.tasks.push({
+            id: `dr-custom-${Date.now()}`,
+            text,
+            time,
+            priority,
+            fastingHint: text,
+            done: false
+          });
+          if ($('#newRoutineTextInput')) $('#newRoutineTextInput').value = '';
+          if ($('#newRoutineTimeInput')) $('#newRoutineTimeInput').value = '';
+          saveState();
+          renderDailyRoutine();
+          if (App.renderNextStepNow) App.renderNextStepNow();
+          showToast(`✨ تمت إضافة "${text}" إلى روتينكِ اليومي!`);
+        }
+      });
+    }
+
+    // Reset Routine Order to Default (↺ إعادة الترتيب الافتراضي)
+    if ($('#resetRoutineOrderBtn')) {
+      $('#resetRoutineOrderBtn').addEventListener('click', () => {
+        const dr = ensureDailyRoutineState();
+        const defPhases = defaultState().dailyRoutine.phases;
+
+        // Collect all existing tasks by id to preserve done/time/priority edits
+        const existingById = new Map();
+        const customByPhase = new Map();
+        const defIds = new Set();
+        defPhases.forEach((p) => (p.tasks || []).forEach((t) => defIds.add(t.id)));
+
+        (dr.phases || []).forEach((ph) => {
+          (ph.tasks || []).forEach((t) => {
+            existingById.set(t.id, t);
+            if (!defIds.has(t.id)) {
+              if (!customByPhase.has(ph.id)) customByPhase.set(ph.id, []);
+              customByPhase.get(ph.id).push(t);
+            }
+          });
+        });
+
+        dr.phases = defPhases.map((defPh) => {
+          const orderedTasks = (defPh.tasks || []).map((defTask) => {
+            const cur = existingById.get(defTask.id);
+            return cur
+              ? { ...defTask, done: Boolean(cur.done), time: cur.time || defTask.time, priority: cur.priority || defTask.priority }
+              : { ...defTask };
+          });
+          const customs = customByPhase.get(defPh.id) || [];
+          return {
+            ...defPh,
+            tasks: [...orderedTasks, ...customs]
+          };
+        });
+
+        saveState();
+        renderDailyRoutine();
+        renderNextStepNow();
+        showToast('↺ تمت استعادة الترتيب الافتراضي لمهام الروتين اليومي ✨');
+      });
+    }
+
+    // Drag-and-Drop Reordering for Daily Routine Tasks (Desktop Mouse + iPad Touch)
+    let dragState = null;
+    const routineGridEl = $('#dailyRoutinePhasesGrid');
+    const performRoutineReorder = (fromPhaseId, fromTaskId, toPhaseId, toTaskId) => {
+      const dr = ensureDailyRoutineState();
+      const fromPh = dr.phases.find((p) => p.id === fromPhaseId);
+      const toPh = dr.phases.find((p) => p.id === toPhaseId);
+      if (!fromPh || !toPh || !Array.isArray(fromPh.tasks) || !Array.isArray(toPh.tasks)) return false;
+      const fromIdx = fromPh.tasks.findIndex((t) => String(t.id) === String(fromTaskId));
+      if (fromIdx < 0) return false;
+      const [moved] = fromPh.tasks.splice(fromIdx, 1);
+      if (!moved) return false;
+      if (toTaskId) {
+        const toIdx = toPh.tasks.findIndex((t) => String(t.id) === String(toTaskId));
+        if (toIdx >= 0) toPh.tasks.splice(toIdx, 0, moved);
+        else toPh.tasks.push(moved);
+      } else {
+        toPh.tasks.push(moved);
+      }
+      saveState();
+      renderDailyRoutine();
+      renderNextStepNow();
+      showToast('⠿ تم حفظ الترتيب الجديد للمهمة!');
+      return true;
+    };
+
+    if (routineGridEl) {
+      routineGridEl.addEventListener('dragstart', (e) => {
+        const row = e.target.closest('.draggable-row');
+        if (!row) return;
+        dragState = {
+          phaseId: row.dataset.dragPhase,
+          taskId: row.dataset.taskId,
+          idx: Number(row.dataset.dragIdx)
+        };
+        row.classList.add('dragging');
+        if (e.dataTransfer) {
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', `${dragState.phaseId}:${dragState.taskId}`);
+        }
+      });
+
+      routineGridEl.addEventListener('dragover', (e) => {
+        const row = e.target.closest('.draggable-row');
+        if (!row || !dragState) return;
+        e.preventDefault();
+        routineGridEl.querySelectorAll('.drag-over').forEach((el) => el.classList.remove('drag-over'));
+        row.classList.add('drag-over');
+      });
+
+      routineGridEl.addEventListener('dragleave', (e) => {
+        const row = e.target.closest('.draggable-row');
+        if (row) row.classList.remove('drag-over');
+      });
+
+      routineGridEl.addEventListener('drop', (e) => {
+        const targetRow = e.target.closest('.draggable-row');
+        if (!targetRow || !dragState) return;
+        e.preventDefault();
+        const targetPhaseId = targetRow.dataset.dragPhase;
+        const targetTaskId = targetRow.dataset.taskId;
+        if (targetTaskId !== dragState.taskId) {
+          performRoutineReorder(dragState.phaseId, dragState.taskId, targetPhaseId, targetTaskId);
+        }
+        dragState = null;
+      });
+
+      routineGridEl.addEventListener('dragend', () => {
+        dragState = null;
+        routineGridEl.querySelectorAll('.dragging, .drag-over').forEach((el) => {
+          el.classList.remove('dragging', 'drag-over');
+        });
+      });
+
+      // Touch-Friendly Drag & Drop on iPad / Mobile via ⠿ Handle
+      let touchDrag = null;
+      routineGridEl.addEventListener(
+        'touchstart',
+        (e) => {
+          const handle = e.target.closest('.drag-handle');
+          if (!handle) return;
+          const row = handle.closest('.draggable-row');
+          if (!row || !e.touches || !e.touches.length) return;
+          touchDrag = {
+            phaseId: row.dataset.dragPhase,
+            taskId: row.dataset.taskId,
+            sourceRow: row,
+            targetRow: null
+          };
+          row.classList.add('dragging');
+        },
+        { passive: true }
+      );
+
+      routineGridEl.addEventListener(
+        'touchmove',
+        (e) => {
+          if (!touchDrag || !e.touches || !e.touches.length) return;
+          e.preventDefault();
+          const touch = e.touches[0];
+          const elUnder = document.elementFromPoint(touch.clientX, touch.clientY);
+          const overRow = elUnder && elUnder.closest ? elUnder.closest('.draggable-row') : null;
+          routineGridEl.querySelectorAll('.drag-over').forEach((el) => el.classList.remove('drag-over'));
+          if (overRow && overRow !== touchDrag.sourceRow) {
+            overRow.classList.add('drag-over');
+            touchDrag.targetRow = overRow;
+          } else {
+            touchDrag.targetRow = null;
+          }
+        },
+        { passive: false }
+      );
+
+      const finishTouchDrag = () => {
+        if (!touchDrag) return;
+        const { phaseId, taskId, targetRow } = touchDrag;
+        routineGridEl.querySelectorAll('.dragging, .drag-over').forEach((el) => {
+          el.classList.remove('dragging', 'drag-over');
+        });
+        if (targetRow && targetRow.dataset.taskId !== taskId) {
+          performRoutineReorder(phaseId, taskId, targetRow.dataset.dragPhase, targetRow.dataset.taskId);
+        }
+        touchDrag = null;
+      };
+
+      routineGridEl.addEventListener('touchend', finishTouchDrag, { passive: true });
+      routineGridEl.addEventListener('touchcancel', finishTouchDrag, { passive: true });
+    }
 
     // Delegated Clicks for Planner, Career, Ideas, Smart Tasks & Spiritual
     document.addEventListener('click', (e) => {
@@ -11603,19 +16300,18 @@ window.AuraApp = (() => {
   App.registerRenderer(renderPrayerTimes);
   App.registerRenderer(renderSmartTasks);
   App.registerRenderer(renderOverview);
+  App.registerRenderer(renderNextStepNow);
   App.registerRenderer(renderPlanner);
   App.registerRenderer(renderCareer);
   App.registerBinder(bindPlannerSpiritualEvents);
 })();
 ```
 
----
-
 ## 5. js/home-finance.js
 
 - **المسار:** `js/home-finance.js`
 - **الوصف:** إدارة البيت، العناية بالقطة والطبيعة، والمستشار المالي والمحفظة المزدوجة
-- **عدد الأسطر:** 1078 سطر | **الحجم:** 48.44 KB
+- **عدد الأسطر:** 1782 سطر | **الحجم:** 78.42 KB
 
 ```javascript
 /* ==========================================================================
@@ -11649,7 +16345,106 @@ window.AuraApp = (() => {
     ['daily', 'weekly', 'periodic'].forEach((k) => {
       if (!Array.isArray(h.regularSchedule[k])) h.regularSchedule[k] = defHome.regularSchedule[k];
     });
+    if (!Array.isArray(h.cleaningSupplies)) {
+      h.cleaningSupplies = (defHome.cleaningSupplies || []).map((x) => ({ ...x }));
+    }
+    if (!Array.isArray(h.goBag)) {
+      h.goBag = (defHome.goBag || []).map((x) => ({ ...x }));
+    }
+    if (typeof h.movingGraduated !== 'boolean') {
+      h.movingGraduated = false;
+    }
+    if (typeof h.movingGraduatedDate !== 'string') {
+      h.movingGraduatedDate = '';
+    }
     return h;
+  };
+
+  const formatDaysSinceCleaned = (isoDate) => {
+    if (!isoDate) return { label: 'لم يُسجّل بعد', cls: 'badge-sky', style: 'opacity:0.75;' };
+    const start = new Date(`${isoDate}T00:00:00`);
+    const now = new Date(`${todayISO()}T00:00:00`);
+    if (isNaN(start.getTime())) return { label: 'لم يُسجّل بعد', cls: 'badge-sky', style: 'opacity:0.75;' };
+    const diffDays = Math.max(0, Math.round((now - start) / (1000 * 60 * 60 * 24)));
+    if (diffDays === 0) return { label: '✨ اليوم', cls: 'badge-mint', style: '' };
+    if (diffDays === 1) return { label: 'منذ يوم واحد', cls: 'badge-mint', style: '' };
+    if (diffDays === 2) return { label: 'منذ يومين', cls: 'badge-sky', style: '' };
+    if (diffDays <= 6) return { label: `منذ ${diffDays} أيام`, cls: 'badge-sky', style: '' };
+    return { label: `منذ ${diffDays} يوم ⏰`, cls: 'badge-peach', style: '' };
+  };
+
+  const renderGoBag = () => {
+    const listEl = $('#goBagList');
+    if (!listEl) return;
+    const h = ensureHomeCleaningState();
+    const bag = h.goBag || [];
+    const done = bag.filter((x) => x.done).length;
+    if ($('#goBagCountBadge')) {
+      $('#goBagCountBadge').textContent = `${done} / ${bag.length} جاهز`;
+      $('#goBagCountBadge').className = `badge ${done === bag.length && bag.length > 0 ? 'badge-mint' : 'badge-gold'}`;
+    }
+    listEl.innerHTML = bag.length
+      ? bag
+          .map(
+            (item) => `
+          <div class="check-item ${item.done ? 'checked' : ''}">
+            <div class="check-left" data-toggle-gobag="${escapeHtml(item.id)}">
+              <span class="custom-check">${item.done ? '✓' : ''}</span>
+              <span class="check-text">${escapeHtml(item.text)}</span>
+            </div>
+            <button type="button" class="btn btn-sm" data-del-gobag="${escapeHtml(item.id)}" title="حذف">✕</button>
+          </div>`
+          )
+          .join('')
+      : '<p class="text-muted">الشنطة فارغة — أضيفي أساسيات الخروج السريع 👜</p>';
+  };
+
+  const CLEANING_SUPPLY_STATUS_META = {
+    available: { label: '🟢 متوفر', badgeClass: 'badge-mint' },
+    low: { label: '🟡 قارب', badgeClass: 'badge-gold' },
+    out: { label: '🔴 نفد', badgeClass: 'badge-rose' }
+  };
+
+  const renderCleaningSupplies = () => {
+    const listEl = $('#cleaningSuppliesList');
+    if (!listEl) return;
+    const h = ensureHomeCleaningState();
+    const supplies = h.cleaningSupplies || [];
+
+    const outCount = supplies.filter((x) => x.status === 'out').length;
+    const lowCount = supplies.filter((x) => x.status === 'low').length;
+    if ($('#cleaningSuppliesCountBadge')) {
+      $('#cleaningSuppliesCountBadge').textContent =
+        outCount > 0
+          ? `${supplies.length} أصناف • 🔴 ${outCount} نفد`
+          : lowCount > 0
+            ? `${supplies.length} أصناف • 🟡 ${lowCount} قارب`
+            : `${supplies.length} أصناف • 🟢 مكتمل`;
+    }
+
+    listEl.innerHTML = supplies.length
+      ? supplies
+          .map((item) => {
+            const st = item.status === 'low' || item.status === 'out' ? item.status : 'available';
+            const meta = CLEANING_SUPPLY_STATUS_META[st] || CLEANING_SUPPLY_STATUS_META.available;
+            return `
+              <div class="cleaning-supply-item status-${escapeHtml(st)}">
+                <div class="flex-between" style="align-items:flex-start; gap:8px;">
+                  <strong style="font-size:0.9rem; line-height:1.45;">🫧 ${escapeHtml(item.name)}</strong>
+                  <button type="button" class="btn btn-sm" data-csup-del="${escapeHtml(item.id)}" title="حذف الصنف">✕</button>
+                </div>
+                <div class="flex-between" style="gap:8px; margin-top:auto;">
+                  <span class="badge ${meta.badgeClass}">${meta.label}</span>
+                  <select class="cleaning-supply-status-select" data-csup-status="${escapeHtml(item.id)}" aria-label="حالة ${escapeHtml(item.name)}">
+                    <option value="available" ${st === 'available' ? 'selected' : ''}>🟢 متوفر</option>
+                    <option value="low" ${st === 'low' ? 'selected' : ''}>🟡 قارب</option>
+                    <option value="out" ${st === 'out' ? 'selected' : ''}>🔴 نفد</option>
+                  </select>
+                </div>
+              </div>`;
+          })
+          .join('')
+      : '<p class="text-muted">لا توجد منظفات أو أدوات مسجلة بعد — أضيفي أول صنف من الأسفل 🧴</p>';
   };
 
   const getCleaningGroupArray = (groupKey) => {
@@ -11705,6 +16500,20 @@ window.AuraApp = (() => {
     if (!body) return;
     const h = ensureHomeCleaningState();
     const isMoving = h.cleaningMode === 'moving';
+    const isGraduated = Boolean(h.movingGraduated);
+
+    const gradBtn = $('#graduateMovingBtn');
+    const settledBanner = $('#movingSettledBanner');
+    const settledDateEl = $('#movingSettledDateText');
+    const segWrap = $('#cleaningModeSegmentedWrap');
+    if (gradBtn) gradBtn.classList.toggle('hidden', isGraduated);
+    if (settledBanner) settledBanner.classList.toggle('hidden', !isGraduated);
+    if (settledDateEl && isGraduated) {
+      settledDateEl.textContent = h.movingGraduatedDate
+        ? `تم الانتقال والاستقرار بحمد الله بتاريخ ${h.movingGraduatedDate} — مهام النقل المؤقتة محفوظة في الأرشيف والوضع الدائم والعناية بالقطة مفعّلان ✨`
+        : 'تم الانتقال والاستقرار بحمد الله — مهام النقل المؤقتة محفوظة في الأرشيف والوضع الدائم والعناية بالقطة مفعّلان ✨';
+    }
+    if (segWrap) segWrap.classList.toggle('hidden', isGraduated && !isMoving);
 
     if ($('#cleaningModeMovingBtn')) $('#cleaningModeMovingBtn').classList.toggle('active', isMoving);
     if ($('#cleaningModeRegularBtn')) $('#cleaningModeRegularBtn').classList.toggle('active', !isMoving);
@@ -11802,6 +16611,8 @@ window.AuraApp = (() => {
 
   const renderHome = () => {
     renderDualCleaningCard();
+    renderCleaningSupplies();
+    renderGoBag();
     const catArrived = Boolean(App.state.catArrived);
     if (!Array.isArray(App.state.catPrepChecklist)) {
       App.state.catPrepChecklist = defaultState().catPrepChecklist;
@@ -11892,15 +16703,17 @@ window.AuraApp = (() => {
         </div>
         <div class="check-list">
           ${dayObj.tasks
-            .map(
-              (t) => `
-            <div class="check-item ${t.done ? 'checked' : ''}" style="padding:7px 9px;">
-              <div class="check-left" data-toggle-room="${dayObj.dayIndex}:${t.id}">
+            .map((t) => {
+              const cleanMeta = formatDaysSinceCleaned(t.lastCleaned);
+              return `
+            <div class="check-item ${t.done ? 'checked' : ''}" style="padding:7px 9px; gap:6px;">
+              <div class="check-left" data-toggle-room="${dayObj.dayIndex}:${t.id}" style="flex:1; min-width:0;">
                 <span class="custom-check">${t.done ? '✓' : ''}</span>
                 <span class="check-text" style="font-size:0.84rem;">${escapeHtml(t.text)}</span>
               </div>
-            </div>`
-            )
+              <span class="badge ${cleanMeta.cls}" style="font-size:0.7rem; white-space:nowrap; ${cleanMeta.style}" title="${t.lastCleaned ? `آخر تنظيف: ${t.lastCleaned}` : 'اضغطي لتسجيل تنظيف اليوم'}">${cleanMeta.label}</span>
+            </div>`;
+            })
             .join('')}
         </div>
       </div>`
@@ -11969,6 +16782,104 @@ window.AuraApp = (() => {
             .join('')
         : '<div class="glass-card-inner text-muted" style="text-align:center; padding:18px;">🐠 ركن الأسماك جاهز للتفعيل مستقبلاً — اضغطي <strong>"+ إضافة سمكة / حوض 🐠"</strong> عند اقتنائها لتتبع الإطعام وتغيير الماء وتنظيف الفلتر.</div>';
     }
+
+    renderHusbandCorner();
+  };
+
+  // =========================================================================
+  // Husband Corner & Weekly Touches of Care
+  // =========================================================================
+  const ensureHusbandCornerState = () => {
+    const def = defaultState().husbandCorner;
+    if (!App.state.husbandCorner || typeof App.state.husbandCorner !== 'object') {
+      App.state.husbandCorner = def;
+    }
+    const hc = App.state.husbandCorner;
+    if (!hc.preferences || typeof hc.preferences !== 'object') {
+      hc.preferences = { ...def.preferences };
+    }
+    if (!Array.isArray(hc.weeklyTouches)) {
+      hc.weeklyTouches = def.weeklyTouches;
+    }
+    if (!Array.isArray(hc.occasions)) {
+      hc.occasions = [];
+    }
+    return hc;
+  };
+
+  const renderHusbandCorner = () => {
+    if (!$('#husbandCornerCard')) return;
+    const hc = ensureHusbandCornerState();
+    const prefs = hc.preferences;
+
+    const setIfIdle = (sel, val) => {
+      const el = $(sel);
+      if (el && document.activeElement !== el) el.value = val || '';
+    };
+    setIfIdle('#husbandPrefDrink', prefs.drink);
+    setIfIdle('#husbandPrefFood', prefs.food);
+    setIfIdle('#husbandPrefSizes', prefs.sizes);
+    setIfIdle('#husbandPrefLoves', prefs.loves);
+
+    const touches = hc.weeklyTouches;
+    const doneCount = touches.filter((t) => t.done).length;
+    if ($('#husbandTouchesBadge')) {
+      $('#husbandTouchesBadge').textContent = `${doneCount} / ${touches.length} لمسة`;
+    }
+
+    if ($('#husbandTouchesList')) {
+      $('#husbandTouchesList').innerHTML = touches.length
+        ? touches
+            .map(
+              (t) => `
+          <div class="check-item ${t.done ? 'checked' : ''}">
+            <div class="check-left" data-toggle-htouch="${t.id}">
+              <span class="custom-check">${t.done ? '✓' : ''}</span>
+              <span>${escapeHtml(t.text)}</span>
+            </div>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-sm" data-edit-htouch="${t.id}" title="تعديل">✏️</button>
+              <button type="button" class="btn btn-sm" data-del-htouch="${t.id}" title="حذف">✕</button>
+            </div>
+          </div>`
+            )
+            .join('')
+        : '<p class="text-muted">أضيفي لمسات الاهتمام الأسبوعية اللطيفة هنا 🤍</p>';
+    }
+
+    const occs = hc.occasions.slice().sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
+    if ($('#husbandOccasionsCountBadge')) {
+      $('#husbandOccasionsCountBadge').textContent = `${occs.length} مناسبة`;
+    }
+    if ($('#husbandOccasionsList')) {
+      $('#husbandOccasionsList').innerHTML = occs.length
+        ? occs
+            .map((o) => {
+              let badgeHtml = '';
+              if (o.date) {
+                const rem = daysUntil(o.date);
+                if (rem === 0) badgeHtml = '<span class="badge badge-gold">🎉 اليوم!</span>';
+                else if (rem > 0) badgeHtml = `<span class="badge badge-mint">متبقي ${rem} يوم</span>`;
+                else badgeHtml = `<span class="badge badge-peach">مضى ${Math.abs(rem)} يوم</span>`;
+              }
+              return `
+          <div class="check-item">
+            <div>
+              <strong>🎉 ${escapeHtml(o.title)}</strong>
+              <div class="text-muted" style="font-size:0.8rem;">
+                ${o.date ? `📅 ${escapeHtml(o.date)}` : 'بدون تاريخ محدد'}
+                ${o.note ? ` • 💭 ${escapeHtml(o.note)}` : ''}
+              </div>
+            </div>
+            <div class="flex-gap">
+              ${badgeHtml}
+              <button type="button" class="btn btn-sm" data-del-hocc="${o.id}" title="حذف المناسبة">✕</button>
+            </div>
+          </div>`;
+            })
+            .join('')
+        : '<p class="text-muted">لا توجد مناسبات مسجلة بعد — أضيفي ذكرى زواجكم أو مناسباتكم الجميلة 🎉</p>';
+    }
   };
 
   const getSpendBracketClass = (val) => {
@@ -11984,7 +16895,152 @@ window.AuraApp = (() => {
     return 'spend-7';
   };
 
+  const renderMonthlyInsights = () => {
+    if (!$('#monthlyInsightsCard')) return;
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth() + 1;
+    const monthPrefix = `${year}-${String(month).padStart(2, '0')}-`;
+
+    let monthLabel = `${year}/${month}`;
+    try {
+      monthLabel = new Intl.DateTimeFormat('ar-SA', { month: 'long', year: 'numeric' }).format(now);
+    } catch {
+      // fallback
+    }
+    if ($('#monthlyInsightsMonthBadge')) {
+      $('#monthlyInsightsMonthBadge').textContent = `🗓️ ${monthLabel}`;
+    }
+
+    // 1. Most Consistent Habit this Month
+    const habitCounts = new Map();
+    const bumpHabit = (label) => {
+      const clean = String(label || '').trim();
+      if (!clean) return;
+      habitCounts.set(clean, (habitCounts.get(clean) || 0) + 1);
+    };
+
+    const habitLog = (App.state && App.state.habitLog) || {};
+    Object.keys(habitLog).forEach((iso) => {
+      if (!iso.startsWith(monthPrefix)) return;
+      const dayMap = habitLog[iso] || {};
+      Object.values(dayMap).forEach((lbl) => bumpHabit(lbl));
+    });
+
+    const prayerNames = {
+      fajr: 'صلاة الفجر 🕌',
+      dhuhr: 'صلاة الظهر ☀️',
+      asr: 'صلاة العصر 🌤️',
+      maghrib: 'صلاة المغرب 🌇',
+      isha: 'صلاة العشاء 🌙'
+    };
+    const prayersByDay = (App.state.spiritual && App.state.spiritual.prayersDoneByDay) || {};
+    Object.keys(prayersByDay).forEach((iso) => {
+      if (!iso.startsWith(monthPrefix)) return;
+      const pDay = prayersByDay[iso] || {};
+      Object.keys(pDay).forEach((pKey) => {
+        if (pDay[pKey] && prayerNames[pKey]) bumpHabit(prayerNames[pKey]);
+      });
+    });
+
+    // Fallback to today's completed routine tasks if monthly log is still empty
+    if (habitCounts.size === 0 && App.state.dailyRoutine && Array.isArray(App.state.dailyRoutine.phases)) {
+      App.state.dailyRoutine.phases.forEach((ph) => {
+        (ph.tasks || []).forEach((t) => {
+          if (t.done) bumpHabit(t.text);
+        });
+      });
+    }
+
+    let topHabit = '';
+    let topCount = 0;
+    habitCounts.forEach((cnt, lbl) => {
+      if (cnt > topCount) {
+        topCount = cnt;
+        topHabit = lbl;
+      }
+    });
+
+    if ($('#insightTopHabitVal')) {
+      $('#insightTopHabitVal').textContent = topHabit || 'لم تُسجّل عادات بعد';
+    }
+    if ($('#insightTopHabitSub')) {
+      $('#insightTopHabitSub').textContent = topCount > 0
+        ? `التزمتِ بها ${topCount} ${topCount === 1 ? 'مرة' : 'مرات'} هذا الشهر ✨`
+        : 'أنجزي أي مهمة من روتينكِ اليومي لتظهر هنا 🌿';
+    }
+
+    // 2. No-Spend Days this Month
+    const spendingByDay = (App.state.finance && App.state.finance.spendingByDay) || {};
+    let noSpendDays = 0;
+    let loggedDays = 0;
+    Object.keys(spendingByDay).forEach((iso) => {
+      if (!iso.startsWith(monthPrefix)) return;
+      const val = Number(spendingByDay[iso]);
+      if (!Number.isNaN(val)) {
+        loggedDays += 1;
+        if (val === 0) noSpendDays += 1;
+      }
+    });
+
+    if ($('#insightNoSpendVal')) {
+      $('#insightNoSpendVal').textContent = `${noSpendDays} يوم`;
+    }
+    if ($('#insightNoSpendSub')) {
+      if (loggedDays > 0) {
+        const pct = Math.round((noSpendDays / loggedDays) * 100);
+        $('#insightNoSpendSub').textContent = `من أصل ${loggedDays} يوم مسجّل (${pct}% التزام مالي) 💚`;
+      } else {
+        $('#insightNoSpendSub').textContent = 'سجّلي أيام عدم الصرف (0 ر.س) في تقويم المصاريف أدناه 🌿';
+      }
+    }
+
+    // 3. Weight Change from InBody
+    const inbody = ((App.state.fitness && App.state.fitness.inbody) || [])
+      .filter((r) => r && r.weight !== undefined && r.weight !== null && !Number.isNaN(Number(r.weight)))
+      .slice()
+      .sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+
+    const monthInbody = inbody.filter((r) => String(r.date || '').startsWith(monthPrefix));
+    const valEl = $('#insightWeightDeltaVal');
+    const subEl = $('#insightWeightDeltaSub');
+
+    if (valEl && subEl) {
+      let baseRec = null;
+      let latestRec = null;
+      let scopeText = '';
+
+      if (monthInbody.length >= 2) {
+        baseRec = monthInbody[0];
+        latestRec = monthInbody[monthInbody.length - 1];
+        scopeText = `خلال هذا الشهر (${baseRec.weight} ← ${latestRec.weight} كجم)`;
+      } else if (inbody.length >= 2) {
+        baseRec = inbody[inbody.length - 2];
+        latestRec = inbody[inbody.length - 1];
+        scopeText = `مقارنة بآخر قياسين (${baseRec.weight} ← ${latestRec.weight} كجم)`;
+      }
+
+      if (baseRec && latestRec) {
+        const delta = Math.round((Number(latestRec.weight) - Number(baseRec.weight)) * 10) / 10;
+        const sign = delta > 0 ? '+' : '';
+        valEl.textContent = `${sign}${delta} كجم`;
+        valEl.classList.toggle('text-mint', delta < 0);
+        valEl.classList.toggle('text-gold', delta === 0);
+        subEl.textContent = scopeText;
+      } else if (inbody.length === 1) {
+        valEl.textContent = `${inbody[0].weight} كجم`;
+        valEl.classList.remove('text-mint');
+        subEl.textContent = `آخر قياس مسجّل (${inbody[0].date || 'حديثاً'}) — أضيفي قياساً جديداً للمقارنة`;
+      } else {
+        valEl.textContent = '--';
+        valEl.classList.remove('text-mint');
+        subEl.textContent = 'سجّلي قياسات InBody من قسم اللياقة لمتابعة التغيّر';
+      }
+    }
+  };
+
   const renderFinance = () => {
+    renderMonthlyInsights();
     const f = App.state.finance;
     $('#pctEssentials').value = f.pctEssentials;
     $('#pctSavings').value = f.pctSavings;
@@ -12455,9 +17511,6 @@ window.AuraApp = (() => {
     if ($('#catModeArrivedBtn')) {
       $('#catModeArrivedBtn').addEventListener('click', (e) => setCatArrivedMode(true, e));
     }
-    if ($('#overviewToggleCatModeBtn')) {
-      $('#overviewToggleCatModeBtn').addEventListener('click', (e) => setCatArrivedMode(!App.state.catArrived, e));
-    }
     if ($('#catExpectedDateInput')) {
       $('#catExpectedDateInput').addEventListener('change', (e) => {
         App.state.catExpectedDate = e.target.value || '';
@@ -12540,7 +17593,10 @@ window.AuraApp = (() => {
         const task = dayObj && dayObj.tasks.find((x) => x.id === rId);
         if (task) {
           task.done = !task.done;
-          if (task.done) burstSparkles(e.clientX, e.clientY);
+          if (task.done) {
+            task.lastCleaned = todayISO();
+            burstSparkles(e.clientX, e.clientY);
+          }
           saveState();
           renderHome();
         }
@@ -12687,10 +17743,354 @@ window.AuraApp = (() => {
         });
       }
     });
+
+    // Husband Corner & Touches of Care Events
+    const saveHusbandPrefs = (silent = false) => {
+      const hc = ensureHusbandCornerState();
+      hc.preferences = {
+        drink: ($('#husbandPrefDrink') && $('#husbandPrefDrink').value.trim()) || '',
+        food: ($('#husbandPrefFood') && $('#husbandPrefFood').value.trim()) || '',
+        sizes: ($('#husbandPrefSizes') && $('#husbandPrefSizes').value.trim()) || '',
+        loves: ($('#husbandPrefLoves') && $('#husbandPrefLoves').value.trim()) || ''
+      };
+      saveState();
+      if (!silent) showToast('🤍 تم حفظ تفضيلات زوجكِ كمرجع دائم!');
+    };
+    if ($('#saveHusbandPrefsBtn')) {
+      $('#saveHusbandPrefsBtn').addEventListener('click', () => saveHusbandPrefs(false));
+    }
+    ['#husbandPrefDrink', '#husbandPrefFood', '#husbandPrefSizes', '#husbandPrefLoves'].forEach((sel) => {
+      const el = $(sel);
+      if (el) el.addEventListener('blur', () => saveHusbandPrefs(true));
+    });
+
+    const addHusbandTouch = () => {
+      const hc = ensureHusbandCornerState();
+      const text = ($('#husbandTouchInput') && $('#husbandTouchInput').value.trim()) || '';
+      if (!text) return showToast('اكتبي لمسة الاهتمام أولاً 🤍');
+      hc.weeklyTouches.push({ id: `ht-${Date.now()}`, text, done: false });
+      $('#husbandTouchInput').value = '';
+      saveState();
+      renderHusbandCorner();
+      showToast('🌷 تمت إضافة لمسة اهتمام جديدة!');
+    };
+    if ($('#addHusbandTouchBtn')) $('#addHusbandTouchBtn').addEventListener('click', addHusbandTouch);
+    if ($('#husbandTouchInput')) {
+      $('#husbandTouchInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addHusbandTouch();
+        }
+      });
+    }
+
+    if ($('#resetHusbandTouchesBtn')) {
+      $('#resetHusbandTouchesBtn').addEventListener('click', () => {
+        const hc = ensureHusbandCornerState();
+        hc.weeklyTouches.forEach((t) => (t.done = false));
+        saveState();
+        renderHusbandCorner();
+        showToast('↺ تم تصفير لمسات الاهتمام لأسبوع جديد لطيف 🤍');
+      });
+    }
+
+    const addHusbandOccasion = () => {
+      const hc = ensureHusbandCornerState();
+      const title = ($('#husbandOccTitleInput') && $('#husbandOccTitleInput').value.trim()) || '';
+      const date = ($('#husbandOccDateInput') && $('#husbandOccDateInput').value) || '';
+      const note = ($('#husbandOccNoteInput') && $('#husbandOccNoteInput').value.trim()) || '';
+      if (!title) return showToast('اكتبي اسم المناسبة أولاً 🎉');
+      hc.occasions.push({ id: `hocc-${Date.now()}`, title, date, note });
+      $('#husbandOccTitleInput').value = '';
+      if ($('#husbandOccDateInput')) $('#husbandOccDateInput').value = '';
+      if ($('#husbandOccNoteInput')) $('#husbandOccNoteInput').value = '';
+      saveState();
+      renderHusbandCorner();
+      showToast('🎉 تمت إضافة تذكير المناسبة الخاصة!');
+    };
+    if ($('#addHusbandOccBtn')) $('#addHusbandOccBtn').addEventListener('click', addHusbandOccasion);
+
+    document.addEventListener('click', (e) => {
+      const toggleTouch = e.target.closest('[data-toggle-htouch]');
+      if (toggleTouch) {
+        const hc = ensureHusbandCornerState();
+        const item = hc.weeklyTouches.find((x) => String(x.id) === String(toggleTouch.dataset.toggleHtouch));
+        if (item) {
+          item.done = !item.done;
+          if (item.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHusbandCorner();
+        }
+        return;
+      }
+      const editTouch = e.target.closest('[data-edit-htouch]');
+      if (editTouch) {
+        const hc = ensureHusbandCornerState();
+        const item = hc.weeklyTouches.find((x) => String(x.id) === String(editTouch.dataset.editHtouch));
+        if (!item) return;
+        const updated = window.prompt('تعديل لمسة الاهتمام:', item.text);
+        if (updated && updated.trim()) {
+          item.text = updated.trim();
+          saveState();
+          renderHusbandCorner();
+          showToast('✏️ تم تحديث لمسة الاهتمام');
+        }
+        return;
+      }
+      const delTouch = e.target.closest('[data-del-htouch]');
+      if (delTouch) {
+        const hc = ensureHusbandCornerState();
+        const idx = hc.weeklyTouches.findIndex((x) => String(x.id) === String(delTouch.dataset.delHtouch));
+        if (idx === -1) return;
+        const removed = hc.weeklyTouches[idx];
+        hc.weeklyTouches.splice(idx, 1);
+        saveState();
+        renderHusbandCorner();
+        showToast(`🗑️ تم حذف "${removed.text}"`, {
+          onUndo: () => {
+            hc.weeklyTouches.splice(idx, 0, removed);
+            saveState();
+            renderHusbandCorner();
+          }
+        });
+        return;
+      }
+      const delOcc = e.target.closest('[data-del-hocc]');
+      if (delOcc) {
+        const hc = ensureHusbandCornerState();
+        const idx = hc.occasions.findIndex((x) => String(x.id) === String(delOcc.dataset.delHocc));
+        if (idx === -1) return;
+        const removed = hc.occasions[idx];
+        hc.occasions.splice(idx, 1);
+        saveState();
+        renderHusbandCorner();
+        showToast(`🗑️ تم حذف المناسبة "${removed.title}"`, {
+          onUndo: () => {
+            hc.occasions.splice(idx, 0, removed);
+            saveState();
+            renderHusbandCorner();
+          }
+        });
+        return;
+      }
+
+      const delSupply = e.target.closest('[data-csup-del]');
+      if (delSupply) {
+        const h = ensureHomeCleaningState();
+        const idx = h.cleaningSupplies.findIndex((x) => String(x.id) === String(delSupply.dataset.csupDel));
+        if (idx === -1) return;
+        const removed = h.cleaningSupplies[idx];
+        h.cleaningSupplies.splice(idx, 1);
+        saveState();
+        renderCleaningSupplies();
+        showToast(`🗑️ تم حذف "${removed.name}" من مخزون المنظفات`, {
+          onUndo: () => {
+            h.cleaningSupplies.splice(idx, 0, removed);
+            saveState();
+            renderCleaningSupplies();
+          }
+        });
+      }
+    });
+
+    // Apartment Cleaning Supplies Inventory: Status Change (auto-add to groceries on 'out') & Add New
+    document.addEventListener('change', (e) => {
+      const sel = e.target.closest('[data-csup-status]');
+      if (!sel) return;
+      const h = ensureHomeCleaningState();
+      const item = h.cleaningSupplies.find((x) => String(x.id) === String(sel.dataset.csupStatus));
+      if (!item) return;
+      const nextStatus = sel.value === 'low' || sel.value === 'out' ? sel.value : 'available';
+      const prevStatus = item.status;
+      item.status = nextStatus;
+      if (nextStatus === 'out' && prevStatus !== 'out') {
+        const added = App.addGroceryUnique ? App.addGroceryUnique(`🧴 ${item.name}`, true) : false;
+        if (App.renderKitchen) App.renderKitchen();
+        showToast(
+          added
+            ? `🔴 نفد "${item.name}" — تمت إضافته تلقائياً لقائمة المقاضي الذكية 🛒`
+            : `🔴 تم تحديث حالة "${item.name}" إلى نفد (موجود مسبقاً في المقاضي 🛒)`
+        );
+      } else if (nextStatus === 'low') {
+        showToast(`🟡 "${item.name}" قارب على النفاد`);
+      } else {
+        showToast(`🟢 "${item.name}" متوفر`);
+      }
+      saveState();
+      renderCleaningSupplies();
+    });
+
+    const addCleaningSupply = (e) => {
+      const nameEl = $('#newCleaningSupplyNameInput');
+      const statusEl = $('#newCleaningSupplyStatusSelect');
+      const name = nameEl ? nameEl.value.trim() : '';
+      if (!name) return showToast('أدخلي اسم المنظف أو الأداة أولاً 🧴');
+      const status = statusEl && (statusEl.value === 'low' || statusEl.value === 'out') ? statusEl.value : 'available';
+      const h = ensureHomeCleaningState();
+      h.cleaningSupplies.push({
+        id: 'csup-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        name,
+        status
+      });
+      if (nameEl) nameEl.value = '';
+      if (status === 'out') {
+        if (App.addGroceryUnique) App.addGroceryUnique(`🧴 ${name}`, true);
+        if (App.renderKitchen) App.renderKitchen();
+        showToast(`🧴 تمت إضافة "${name}" للمخزون + إضافته تلقائياً للمقاضي 🛒`);
+      } else {
+        showToast(`🧴🫧 تمت إضافة "${name}" إلى مخزون أدوات ومنظفات الشقة!`);
+      }
+      if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      saveState();
+      renderCleaningSupplies();
+    };
+    if ($('#addCleaningSupplyBtn')) $('#addCleaningSupplyBtn').addEventListener('click', addCleaningSupply);
+    if ($('#newCleaningSupplyNameInput')) {
+      $('#newCleaningSupplyNameInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addCleaningSupply(e);
+        }
+      });
+    }
+
+    // One-Click Move Graduation ("🎉 تم الانتقال والاستقرار بحمد الله")
+    if ($('#graduateMovingBtn')) {
+      $('#graduateMovingBtn').addEventListener('click', (e) => {
+        const h = ensureHomeCleaningState();
+        const prevState = {
+          cleaningMode: h.cleaningMode,
+          movingGraduated: h.movingGraduated,
+          movingGraduatedDate: h.movingGraduatedDate,
+          movingArchivedSnapshot: h.movingArchivedSnapshot,
+          catArrived: App.state.catArrived,
+          catPrepMode: App.state.catPrepMode
+        };
+
+        h.movingArchivedSnapshot = {
+          archivedAt: todayISO(),
+          movingPhases: JSON.parse(JSON.stringify(h.movingPhases || [])),
+          movingPacking: JSON.parse(JSON.stringify(h.movingPacking || []))
+        };
+        h.movingGraduated = true;
+        h.movingGraduatedDate = todayISO();
+        h.cleaningMode = 'regular';
+        App.state.catArrived = true;
+        App.state.catPrepMode = false;
+
+        if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+        saveState();
+        renderAll();
+        showToast('🎉 ألف مبارك الانتقال والاستقرار بحمد الله! تم أرشفة مهام النقل وتفعيل الوضع الدائم للشقة والعناية اليومية بالقطة 🏡🐱', {
+          onUndo: () => {
+            h.cleaningMode = prevState.cleaningMode;
+            h.movingGraduated = prevState.movingGraduated;
+            h.movingGraduatedDate = prevState.movingGraduatedDate;
+            h.movingArchivedSnapshot = prevState.movingArchivedSnapshot;
+            App.state.catArrived = prevState.catArrived;
+            App.state.catPrepMode = prevState.catPrepMode;
+            saveState();
+            renderAll();
+            showToast('↩️ تم التراجع عن أرشفة مهام الانتقال');
+          }
+        });
+      });
+    }
+
+    if ($('#restoreMovingModeBtn')) {
+      $('#restoreMovingModeBtn').addEventListener('click', () => {
+        const h = ensureHomeCleaningState();
+        h.cleaningMode = h.cleaningMode === 'moving' ? 'regular' : 'moving';
+        saveState();
+        renderHome();
+      });
+    }
+
+    // Emergency Go-Bag ("👜 حقيبة الطوارئ / شنطة الخروج")
+    const addGoBagItem = (e) => {
+      const inp = $('#newGoBagInput');
+      const text = inp ? inp.value.trim() : '';
+      if (!text) return showToast('أدخلي اسم الغرض أولاً 👜');
+      const h = ensureHomeCleaningState();
+      h.goBag.push({ id: `gb-${Date.now()}`, text, done: false });
+      if (inp) inp.value = '';
+      if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      saveState();
+      renderGoBag();
+      if (App.renderCollapsedCards) App.renderCollapsedCards();
+    };
+    if ($('#addGoBagBtn')) $('#addGoBagBtn').addEventListener('click', addGoBagItem);
+    if ($('#newGoBagInput')) {
+      $('#newGoBagInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addGoBagItem(e);
+        }
+      });
+    }
+
+    if ($('#resetGoBagBtn')) {
+      $('#resetGoBagBtn').addEventListener('click', () => {
+        const h = ensureHomeCleaningState();
+        const prevDone = h.goBag.map((x) => ({ id: x.id, done: x.done }));
+        h.goBag.forEach((x) => { x.done = false; });
+        saveState();
+        renderGoBag();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast('↺ تم تصفير شنطة الخروج لتجهيزها للخروج القادم 👜', {
+          onUndo: () => {
+            prevDone.forEach((p) => {
+              const found = h.goBag.find((x) => x.id === p.id);
+              if (found) found.done = p.done;
+            });
+            saveState();
+            renderGoBag();
+            if (App.renderCollapsedCards) App.renderCollapsedCards();
+          }
+        });
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const toggleBag = e.target.closest('[data-toggle-gobag]');
+      if (toggleBag) {
+        const h = ensureHomeCleaningState();
+        const item = h.goBag.find((x) => String(x.id) === String(toggleBag.dataset.toggleGobag));
+        if (item) {
+          item.done = !item.done;
+          if (item.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderGoBag();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+        }
+        return;
+      }
+
+      const delBag = e.target.closest('[data-del-gobag]');
+      if (delBag) {
+        const h = ensureHomeCleaningState();
+        const idx = h.goBag.findIndex((x) => String(x.id) === String(delBag.dataset.delGobag));
+        if (idx >= 0) {
+          const [removed] = h.goBag.splice(idx, 1);
+          saveState();
+          renderGoBag();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(`🗑️ تم حذف "${removed.text}" من شنطة الخروج`, {
+            onUndo: () => {
+              h.goBag.splice(idx, 0, removed);
+              saveState();
+              renderGoBag();
+              if (App.renderCollapsedCards) App.renderCollapsedCards();
+            }
+          });
+        }
+      }
+    });
   };
 
   App.renderHome = renderHome;
   App.renderFinance = renderFinance;
+  App.renderMonthlyInsights = renderMonthlyInsights;
 
   App.registerRenderer(renderHome);
   App.registerRenderer(renderFinance);
@@ -12698,13 +18098,11 @@ window.AuraApp = (() => {
 })();
 ```
 
----
-
 ## 6. js/kitchen-coffee.js
 
 - **المسار:** `js/kitchen-coffee.js`
-- **الوصف:** المطبخ، جداول الوجبات، بصمتي في الأكل ومعالج الفرز السريع بفلترة الفقه الجعفري، الساوردو، والشاي والقهوة
-- **عدد الأسطر:** 2435 سطر | **الحجم:** 113.03 KB
+- **الوصف:** المطبخ، جداول الوجبات، بصمتي في الأكل بفلترة الفقه الجعفري، التصنيف التلقائي والتعبئة السريعة، السعرات والماكروز، الساوردو، والشاي والقهوة
+- **عدد الأسطر:** 3531 سطر | **الحجم:** 165.08 KB
 
 ```javascript
 /* ==========================================================================
@@ -12981,8 +18379,112 @@ window.AuraApp = (() => {
       )
       .join('');
   };
+  const ensurePrepStorageGuide = () => {
+    if (!App.state.kitchen) App.state.kitchen = defaultState().kitchen;
+    if (!App.state.kitchen.prepStorageGuide || typeof App.state.kitchen.prepStorageGuide !== 'object') {
+      App.state.kitchen.prepStorageGuide = defaultState().kitchen.prepStorageGuide;
+    }
+    const g = App.state.kitchen.prepStorageGuide;
+    if (!Array.isArray(g.sections) || !g.sections.length) {
+      g.sections = defaultState().kitchen.prepStorageGuide.sections;
+    }
+    if (!Array.isArray(g.quickSavers) || !g.quickSavers.length) {
+      g.quickSavers = defaultState().kitchen.prepStorageGuide.quickSavers;
+    }
+    if (!Array.isArray(g.customTips)) g.customTips = [];
+    if (!Array.isArray(g.freezerStock)) g.freezerStock = [];
+    return g;
+  };
+
+  const renderPrepStorageGuide = () => {
+    if (!$('#prepStorageGuideCard')) return;
+    const g = ensurePrepStorageGuide();
+
+    const sectionsGrid = $('#prepGuideSectionsGrid');
+    if (sectionsGrid) {
+      sectionsGrid.innerHTML = g.sections
+        .map(
+          (sec) => `
+        <div class="prep-guide-section">
+          <h3>${escapeHtml(sec.title)}</h3>
+          <ul class="prep-guide-list">
+            ${(sec.tips || []).map((tip) => `<li>${escapeHtml(tip)}</li>`).join('')}
+          </ul>
+        </div>`
+        )
+        .join('');
+    }
+
+    const isLowEnergy = App.state.energy === 'low';
+    if ($('#prepQuickSaversBox')) {
+      $('#prepQuickSaversBox').classList.toggle('energy-low-active', isLowEnergy);
+    }
+    if ($('#quickSaversEnergyTag')) {
+      $('#quickSaversEnergyTag').textContent = isLowEnergy ? '🔋 مقترح الآن لطاقتكِ المنخفضة!' : 'جاهزة للطوارئ';
+    }
+    if ($('#prepQuickSaversList')) {
+      $('#prepQuickSaversList').innerHTML = g.quickSavers
+        .map(
+          (s) => `
+        <div class="check-item">
+          <span>⚡ ${escapeHtml(s)}</span>
+          <button type="button" class="btn btn-sm btn-gold" data-prep-grocery-text="${escapeHtml(s)}" title="إضافة مكوناته للمقاضي">🛒 للمقاضي</button>
+        </div>`
+        )
+        .join('');
+    }
+
+    if ($('#prepCustomTipsList')) {
+      $('#prepCustomTipsList').innerHTML = g.customTips.length
+        ? g.customTips
+            .map(
+              (tip) => `
+          <div class="check-item">
+            <span>💡 ${escapeHtml(tip.text)}</span>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-sm btn-gold" data-prep-grocery-text="${escapeHtml(tip.text)}" title="أضف للمقاضي">🛒</button>
+              <button type="button" class="btn btn-sm" data-del-prep-tip="${tip.id}" title="حذف">✕</button>
+            </div>
+          </div>`
+            )
+            .join('')
+        : '<p class="text-muted" style="font-size:0.8rem;">أضيفي أي نصيحة حفظ خاصة بكِ أو غرض تريدين تحويله للمقاضي ✨</p>';
+    }
+
+    if ($('#freezerItemDateInput') && !$('#freezerItemDateInput').value) {
+      $('#freezerItemDateInput').value = todayISO();
+    }
+    if ($('#freezerStockCountBadge')) {
+      $('#freezerStockCountBadge').textContent = `❄️ ${g.freezerStock.length} أصناف بالفريزر`;
+    }
+    if ($('#freezerStockList')) {
+      $('#freezerStockList').innerHTML = g.freezerStock.length
+        ? g.freezerStock
+            .map(
+              (item) => `
+          <div class="check-item">
+            <div>
+              <strong>❄️ ${escapeHtml(item.name)}</strong>
+              <div class="text-muted" style="font-size:0.8rem;">
+                الكمية: <strong>${escapeHtml(item.qty || 'غير محددة')}</strong>
+                ${item.date ? ` • 📅 تاريخ التفريز: ${escapeHtml(item.date)}` : ''}
+              </div>
+            </div>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-sm btn-sky" data-edit-freezer-qty="${item.id}" title="تعديل الكمية المتبقية">✏️ الكمية</button>
+              <button type="button" class="btn btn-sm btn-gold" data-prep-grocery-text="${escapeHtml(item.name)}" title="إضافة للمقاضي">🛒</button>
+              <button type="button" class="btn btn-sm" data-del-freezer-item="${item.id}" title="حذف">✕</button>
+            </div>
+          </div>`
+            )
+            .join('')
+        : '<p class="text-muted" style="font-size:0.82rem;">سجّلي أصناف الفريزر وتاريخ تفريزها لسهولة التخطيط بدون أكل جاهز ❄️</p>';
+    }
+  };
+
   const renderKitchen = () => {
     const k = App.state.kitchen;
+    renderPrepStorageGuide();
     $$('[data-mealprep]').forEach((b) => b.classList.toggle('active', b.dataset.mealprep === k.mealPrepMode));
     $('#myMealsText').value = k.myMeals || '';
     $('#husbandMealsText').value = k.husbandMeals || '';
@@ -13318,6 +18820,541 @@ window.AuraApp = (() => {
     renderQuickFoodSorter();
 
     renderSourdoughPantry();
+    renderDailyCalories();
+    renderFoodWisdom();
+  };
+
+  // =========================================================================
+  // Food Wisdom Card: Ahl al-Bayt (AS) Etiquette + Scientific Benefits
+  // =========================================================================
+  const FOOD_WISDOM_DATA = [
+    {
+      id: 'pomegranate',
+      name: 'الرمان 🍎',
+      tag: 'فاكهة',
+      ahlAlBayt: 'ورد في الروايات عن أهل البيت (ع) أن أكل الرمان (وخاصةً بشحمه الأبيض الداخلي) يُنير القلب ويدبغ المعدة ويزيد في الذهن، ويُستحب أكله يوم الجمعة أو صباحاً.',
+      science: 'غني بمضادات الأكسدة القوية (البونيكالاجين) وفيتامين C، يدعم نضارة البشرة، يقلل الالتهابات، ويحسّن الهضم وتوازن بكتيريا الأمعاء.'
+    },
+    {
+      id: 'dates',
+      name: 'التمر 🌴',
+      tag: 'طاقة وشفاء',
+      ahlAlBayt: 'أوصى أهل البيت (ع) بالإفطار على التمر أو تناوله صباحاً لما فيه من بركة وطاقة طيبة وتقوية للبدن، مع الاعتدال وعدم الإفراط.',
+      science: 'مصدر طبيعي للألياف والبوتاسيوم والمغنيسيوم والحديد، يمنح طاقة متوازنة، يسهّل الهضم، ويدعم توازن الهرمونات الأنثوية.'
+    },
+    {
+      id: 'quince',
+      name: 'السفرجل 🍐',
+      tag: 'فاكهة',
+      ahlAlBayt: 'ورد في الآثار المأثورة عن أهل البيت (ع) أن السفرجل يُجمّ القلب، ويقوّي الفؤاد، ويحسّن الخلق، ويُذكر بخير لصحة الحامل والطفل.',
+      science: 'يحتوي على ألياف البكتين المهدّئة للمعدة ومضادات أكسدة وفيتامين C، مما يدعم صحة الجهاز الهضمي ونضارة البشرة.'
+    },
+    {
+      id: 'olive-oil',
+      name: 'زيت الزيتون 🫒',
+      tag: 'دهون صحية',
+      ahlAlBayt: 'ورد الحث على الائتدام بالزيت (زيت الزيتون) والادهان به، وأنه من شجرة مباركة يهدّئ الجوف ويقوّي البدن.',
+      science: 'دهون أحادية غير مشبعة وبوليفينولات تدعم توازن الهرمونات، ترطيب البشرة ولمعان الشعر، وصحة القلب وامتصاص الفيتامينات.'
+    },
+    {
+      id: 'honey',
+      name: 'العسل 🍯',
+      tag: 'شفاء',
+      ahlAlBayt: 'جاء في الروايات أن العسل شفاء وبركة ويُذهب البلغم ويريح المعدة، ويُستحب تناوله بماء فاتر باعتدال.',
+      science: 'مضاد طبيعي للبكتيريا والأكسدة، يدعم المناعة، يهدّئ بطانة المعدة، ويمنح بديلاً ألطف للسكر المكرر.'
+    },
+    {
+      id: 'fish',
+      name: 'السمك 🐟',
+      tag: 'بروتين وبحريات',
+      ahlAlBayt: 'يُؤكل من البحريات ذو الفلس فقط والروبيان وفق الفقه الجعفري، ووردت توصيات بعدم الجمع بين السمك والبيض أو السمك واللبن/الحليب في وجبة واحدة، ويُستحب أكل تمرة بعده.',
+      science: 'مصدر ممتاز لأوميغا 3 والبروتين الصافي السهل الهضم؛ يقلل الالتهابات، يغذّي بصيلات الشعر، ويحافظ على صفاء البشرة وتوازن الهرمونات.'
+    },
+    {
+      id: 'talbinah',
+      name: 'التلبينة / الشعير 🌾',
+      tag: 'حبوب مريحة',
+      ahlAlBayt: 'مأثور أنها تُجمّ فؤاد المحزون وتُريح المعدة وتُعين على تهدئة النفس واستعادة النشاط.',
+      science: 'غنية بألياف البيتا جلوكان والمغنيسيوم وفيتامينات B؛ تهدّئ القولون، تدعم هرمون السعادة (السيروتونين)، وتساعد على الشبع المستقر.'
+    },
+    {
+      id: 'vinegar',
+      name: 'الخل 🫙',
+      tag: 'إدام وهضم',
+      ahlAlBayt: 'ورد في الروايات «نعم الإدام الخل» وأنه يشدّ العقل ويقمع الصفراء ويُعين على الهضم عند استخدامه باعتدال مع الطعام.',
+      science: 'يساعد حمض الأسيتيك (خاصةً خل التفاح المخفف مع السلطة) على تحسين حساسية الإنسولين، تقليل ارتفاع السكر بعد الوجبة، ودعم الهضم.'
+    },
+    {
+      id: 'salt',
+      name: 'الملح 🧂',
+      tag: 'آداب البدء والختم',
+      ahlAlBayt: 'من أبرز آداب الطعام المأثورة عن أهل البيت (ع) البدء بذرة ملح قبل الطعام والختم بذرة ملح بعده لما فيه من تهيئة للمعدة وحفظ للصحة.',
+      science: 'كمية ضئيلة جداً من الملح البحري الطبيعي تحفّز إفراز اللعاب والإنزيمات الهاضمة بلطف وتساعد في توازن السوائل (مع تجنب الإكثار).'
+    },
+    {
+      id: 'etiquette',
+      name: 'آداب الطعام العامة 🕌',
+      tag: 'آداب وشروط',
+      ahlAlBayt: 'التسمية في الأول والحمد في الآخر، غسل اليدين قبل الطعام وبعده، عدم الأكل على الشبع والقيام قبل الامتلاء، تصغير اللقمة وإجادة المضغ، وعدم النفخ في الطعام أو الشراب الساخن.',
+      science: 'المضغ البطيء والتوقف قبل الشبع التام يحسّنان امتصاص العناصر الغذائية، يمنعان الانتفاخ وارتجاع المعدة، وينظّمان هرموني الجوع والشبع (اللبتين والغريلين).'
+    }
+  ];
+
+  let foodWisdomCollapsed = true;
+  let foodWisdomFilter = 'all';
+  let foodWisdomQuery = '';
+
+  const renderFoodWisdom = () => {
+    const card = $('#foodWisdomCard');
+    if (!card) return;
+    const normQ = normalizeArabicMatch(foodWisdomQuery);
+    const filtered = FOOD_WISDOM_DATA.filter((item) => {
+      if (foodWisdomFilter !== 'all' && item.id !== foodWisdomFilter) return false;
+      if (!normQ) return true;
+      return normalizeArabicMatch(`${item.name} ${item.tag} ${item.ahlAlBayt} ${item.science}`).includes(normQ);
+    });
+
+    const filterBtns = [
+      { id: 'all', label: 'الكل ✨' },
+      ...FOOD_WISDOM_DATA.map((x) => ({ id: x.id, label: x.name }))
+    ]
+      .map(
+        (b) => `
+      <button type="button" class="btn btn-sm fw-filter-pill ${foodWisdomFilter === b.id ? 'active-state' : ''}" data-fw-filter="${b.id}">
+        ${escapeHtml(b.label)}
+      </button>`
+      )
+      .join('');
+
+    const itemsHtml = filtered.length
+      ? filtered
+          .map(
+            (item) => `
+          <div class="glass-card-inner fw-item-card">
+            <div class="flex-between mb-8">
+              <strong style="font-size:0.96rem;">${escapeHtml(item.name)}</strong>
+              <span class="badge badge-mint">${escapeHtml(item.tag)}</span>
+            </div>
+            <div class="fw-sub-box fw-ahl-box mb-8">
+              <div class="fw-sub-label">🕌 في روايات وآداب أهل البيت (ع):</div>
+              <p>${escapeHtml(item.ahlAlBayt)}</p>
+            </div>
+            <div class="fw-sub-box fw-sci-box">
+              <div class="fw-sub-label">🔬 الفائدة العلمية والصحية:</div>
+              <p>${escapeHtml(item.science)}</p>
+            </div>
+          </div>`
+          )
+          .join('')
+      : '<p class="text-muted">لا توجد نتيجة مطابقة للبحث — جرّبي كلمة أخرى مثل: الرمان، التمر، السمك، الخل، الملح 🌿</p>';
+
+    card.innerHTML = `
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <div class="fw-emblem">📜</div>
+          <div>
+            <h2 class="card-title">📜🌿 حكمة الغذاء: فوائد الأكلات وآدابها (عند أهل البيت عليهم السلام + علمياً)</h2>
+            <p class="card-sub">مرجع سريع لفوائد المكونات وآداب الطعام — مدمج تلقائياً في اقتراحات أطباق Google AI Mode</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-sm btn-gold" data-fw-toggle-collapse aria-expanded="${!foodWisdomCollapsed}">
+          ${foodWisdomCollapsed ? '🔽 فتح دليل حكمة الغذاء' : '🔼 طيّ'}
+        </button>
+      </div>
+
+      <div class="fw-body ${foodWisdomCollapsed ? 'hidden' : ''}">
+        <div class="form-row mb-10">
+          <input type="search" id="foodWisdomSearchInput" value="${escapeHtml(foodWisdomQuery)}" placeholder="🔍 ابحثي عن مكون أو أدب طعام (مثلاً: الرمان، السمك، التلبينة، الملح، البشرة)..." />
+        </div>
+        <div class="fw-filters-row mb-12">${filterBtns}</div>
+        <div class="fw-grid">${itemsHtml}</div>
+      </div>
+    `;
+  };
+
+  // =========================================================================
+  // Auto-Categorize Pantry Input + Collapsible 1-Tap Quick-Fill Panel
+  // =========================================================================
+  const normalizeArabicMatch = (str) =>
+    String(str || '')
+      .trim()
+      .toLowerCase()
+      .replace(/[أإآ]/g, 'ا')
+      .replace(/ة/g, 'ه')
+      .replace(/ى/g, 'ي')
+      .replace(/[\u064B-\u065F]/g, '');
+
+  const PANTRY_AUTO_CATEGORIES = [
+    {
+      id: 'cat-grains',
+      name: '🌾 الحبوب والأرز والمعكرونة',
+      keywords: [
+        'ارز', 'رز', 'بسمتي', 'مزه', 'مصري', 'معكرونه', 'مكرونه', 'باستا', 'سباغيتي', 'اقلام', 'لازانيا', 'نودلز', 'اندومي',
+        'شوفان', 'كينوا', 'برغل', 'فريك', 'جريش', 'هريس', 'عدس', 'حمص', 'فول', 'فاصوليا', 'لوبيا', 'ترمس',
+        'دقيق', 'طحين', 'قمح', 'سميد', 'شعيريه', 'خبز', 'توست', 'تورتيلا', 'صامولي', 'بقسماط', 'ذره', 'كورن فليكس', 'جرانولا', 'ساوردو'
+      ],
+      quickItems: ['أرز بسمتي', 'أرز مصري', 'معكرونة سباغيتي', 'معكرونة أقلام', 'شوفان', 'كينوا', 'برغل', 'دقيق أبيض', 'دقيق قمح كامل']
+    },
+    {
+      id: 'cat-dairy',
+      name: '🥛 الألبان والبدائل',
+      keywords: [
+        'حليب', 'لبن', 'زبادي', 'روب', 'يوناني', 'لبنه', 'جبن', 'جبنه', 'قريش', 'فيتا', 'موزاريلا',
+        'شيدر', 'بارميزان', 'حلوم', 'كيري', 'فيلادلفيا', 'قشطه', 'كريمه', 'زبده', 'سمن', 'سمنه', 'لاكتوز', 'بيض'
+      ],
+      quickItems: ['حليب خالي اللاكتوز', 'زبادي يوناني', 'لبنة', 'جبن قريش', 'جبن فيتا', 'جبن موزاريلا', 'بيض']
+    },
+    {
+      id: 'cat-proteins',
+      name: '🍗 البروتينات',
+      keywords: [
+        'دجاج', 'صدور', 'فخذ', 'افخاذ', 'لحم', 'مفروم', 'ستيك', 'كفته', 'برجر', 'تيركي', 'ديك رومي', 'بط',
+        'سلمون', 'تونه', 'سمك', 'فيليه', 'روبيان', 'جمبري', 'كنعد', 'هامور', 'سردين',
+        'بروتين', 'واي', 'كولاجين', 'توفو', 'نقانق', 'مرتديلا', 'كبده'
+      ],
+      quickItems: ['صدور دجاج', 'لحم مفروم', 'سمك سلمون', 'تونة', 'روبيان']
+    },
+    {
+      id: 'cat-spices',
+      name: '🌿 البهارات المطحونة والأعشاب',
+      keywords: [
+        'كمون', 'كركم', 'فلفل اسود', 'فلفل ابيض', 'بابريكا', 'قرفه', 'دارسين', 'هيل', 'قرنفل', 'مسمار',
+        'زنجبيل', 'كزبره ناشفه', 'كزبره مطحونه', 'بهار', 'بهارات', 'كاري', 'سماق', 'زعتر', 'اوريغانو', 'اوريجانو',
+        'روزماري', 'اكليل الجبل', 'ريحان', 'نعناع مجفف', 'يانسون', 'شمر', 'حلبه', 'جوزه الطيب', 'ثوم بودره', 'بصل بودره',
+        'لومي', 'ماجي', 'مرق', 'زعفران', 'مستكه', 'شطه', 'فانيليا', 'بيكنج', 'خميره', 'ملح', 'ايطاليه'
+      ],
+      quickItems: ['فلفل أسود', 'كمون مطحون', 'كركم', 'بابريكا', 'قرفة مطحونة', 'ثوم بودرة', 'بصل بودرة', 'بهارات إيطالية', 'سماق', 'ملح بحري']
+    },
+    {
+      id: 'cat-veggies',
+      name: '🥦 الخضار',
+      keywords: [
+        'خيار', 'طماطم', 'بندوره', 'بصل', 'ثوم', 'بطاطس', 'بطاطا', 'جزر', 'خس', 'جرجير', 'سبانخ',
+        'بقدونس', 'كزبره', 'شبت', 'كوسه', 'باذنجان', 'فلفل رومي', 'فلفل بارد', 'فلفل حار', 'بروكلي', 'قرنبيط', 'زهره',
+        'ملفوف', 'كرنب', 'فاصوليا خضراء', 'باميه', 'ملوخيه', 'فطر', 'مشروم', 'شمندر', 'بنجر', 'فجل', 'لفت', 'كرفس', 'نعناع', 'خضار'
+      ],
+      quickItems: ['خيار', 'طماطم', 'خس', 'جرجير', 'جزر', 'فلفل رومي', 'بطاطا حلوة', 'بصل', 'ثوم', 'كوسة', 'بروكلي']
+    },
+    {
+      id: 'cat-fruits',
+      name: '🍎 الفواكه',
+      keywords: [
+        'تفاح', 'موز', 'برتقال', 'يوسفي', 'افندي', 'ليمون', 'فراوله', 'توت', 'بلوبيري', 'راسبيري',
+        'مانجو', 'اناناس', 'كيوي', 'افوكادو', 'رمان', 'عنب', 'بطيخ', 'حبحب', 'شمام', 'خوخ', 'مشمش',
+        'برقوق', 'كمثري', 'جوافه', 'تمر', 'رطب', 'تين', 'بابايا', 'كرز', 'فاكهه', 'فواكه'
+      ],
+      quickItems: ['تفاح', 'موز', 'فراولة', 'توت', 'أفوكادو', 'ليمون', 'برتقال', 'كيوي', 'رمان']
+    },
+    {
+      id: 'cat-sauces',
+      name: '🫙 الزيوت والصوصات',
+      keywords: [
+        'زيت', 'زيتون', 'سمسم', 'صويا', 'صوص', 'صلصه', 'معجون طماطم', 'كاتشب', 'مايونيز', 'خردل', 'ماسترد',
+        'طحينه', 'دبس رمان', 'خل', 'بلسمك', 'عسل', 'شراب القيقب', 'ميبل', 'سريراتشا', 'بيستو', 'باربكيو',
+        'ترياكي', 'زبده فول سوداني', 'زبده لوز', 'نوتيلا', 'مربي', 'رانش', 'سيزر', 'تتبيله'
+      ],
+      quickItems: ['زيت زيتون', 'طحينة', 'دبس رمان', 'خل تفاح', 'معجون طماطم', 'عسل طبيعي']
+    }
+  ];
+
+  // Specific compound phrases checked before single-word fallbacks
+  const PANTRY_PRIORITY_RULES = [
+    { pattern: /زيت|معجون طماطم|صلصه|صوص|دبس|زبده فول|زبده لوز|خل |طحين(ه|ة)/, catId: 'cat-sauces' },
+    { pattern: /ثوم بودر|بصل بودر|فلفل اسود|فلفل ابيض|كزبره ناشف|كزبره مطحون|نعناع مجفف|زنجبيل مطحون/, catId: 'cat-spices' },
+    { pattern: /حليب|لاكتوز|زبادي|لبنه|جبن/, catId: 'cat-dairy' }
+  ];
+
+  const classifyPantryItem = (rawName) => {
+    const norm = normalizeArabicMatch(rawName);
+    if (!norm) return { id: 'cat-misc', name: 'أصناف متنوعة 🧺' };
+
+    for (const rule of PANTRY_PRIORITY_RULES) {
+      if (rule.pattern.test(norm)) {
+        const found = PANTRY_AUTO_CATEGORIES.find((c) => c.id === rule.catId);
+        if (found) return found;
+      }
+    }
+
+    for (const cat of PANTRY_AUTO_CATEGORIES) {
+      for (const kw of cat.keywords) {
+        if (norm.includes(normalizeArabicMatch(kw))) {
+          return cat;
+        }
+      }
+    }
+    return { id: 'cat-misc', name: 'أصناف متنوعة 🧺' };
+  };
+
+  let pantryQuickFillMode = 'pantry'; // 'pantry' | 'grocery'
+  const openQuickFillCats = new Set();
+
+  const addItemToPantryByCategory = (itemName, catDef) => {
+    const clean = String(itemName || '').trim();
+    if (!clean) return { added: false, updated: false, catName: '' };
+    const { pantry } = ensureSourdoughPantryState();
+    let targetCat = (pantry.categories || []).find((c) => c.id === catDef.id);
+    if (!targetCat) {
+      targetCat = { id: catDef.id, name: catDef.name, items: [] };
+      pantry.categories.unshift(targetCat);
+    }
+    targetCat.items = targetCat.items || [];
+    const normKey = normalizeFoodKey(clean);
+    const existing = targetCat.items.find((it) => normalizeFoodKey(it.name) === normKey);
+    if (existing) {
+      const wasChanged = existing.status !== 'available';
+      existing.status = 'available';
+      return { added: false, updated: wasChanged, catName: targetCat.name };
+    }
+    targetCat.items.unshift({
+      id: `it-${Date.now()}-${Math.floor(Math.random() * 10000)}`,
+      name: clean,
+      status: 'available'
+    });
+    return { added: true, updated: false, catName: targetCat.name };
+  };
+
+  const renderPantryQuickFill = () => {
+    const acc = $('#pantryQuickFillAccordion');
+    if (!acc) return;
+    const { pantry } = ensureSourdoughPantryState();
+    const availSet = new Set();
+    (pantry.categories || []).forEach((c) => {
+      (c.items || []).forEach((it) => {
+        if (it.status === 'available') availSet.add(normalizeFoodKey(it.name));
+      });
+    });
+    const grocerySet = new Set(
+      ((App.state.kitchen && App.state.kitchen.groceriesMine) || []).map((g) => normalizeFoodKey(g.text))
+    );
+
+    $$('#pantryQuickFillModeGroup [data-qf-mode]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.qfMode === pantryQuickFillMode);
+    });
+
+    acc.innerHTML = PANTRY_AUTO_CATEGORIES.map((cat) => {
+      const isOpen = openQuickFillCats.has(cat.id);
+      const chips = cat.quickItems
+        .map((item) => {
+          const key = normalizeFoodKey(item);
+          const isMarked = pantryQuickFillMode === 'pantry' ? availSet.has(key) : grocerySet.has(key);
+          return `
+            <button type="button" class="pantry-qf-chip ${isMarked ? 'is-marked' : ''}" data-qf-item="${escapeHtml(item)}" data-qf-cat="${cat.id}">
+              <span>${isMarked ? '✓' : '+'}</span>
+              <span>${escapeHtml(item)}</span>
+            </button>`;
+        })
+        .join('');
+      return `
+        <details class="pantry-qf-cat" data-qf-details="${cat.id}" ${isOpen ? 'open' : ''}>
+          <summary class="pantry-qf-summary">
+            <span>${escapeHtml(cat.name)}</span>
+            <span class="badge">${cat.quickItems.length}</span>
+          </summary>
+          <div class="pantry-qf-chips">${chips}</div>
+        </details>`;
+    }).join('');
+  };
+
+  // =========================================================================
+  // Daily Calories & Macros Tracker (Synced in Kitchen & Fitness Tabs)
+  // =========================================================================
+  const QUICK_CALORIE_PRESETS = [
+    { key: 'breakfast', label: '+ فطور 350 سعرة', name: 'فطور', calories: 350, protein: 20 },
+    { key: 'lunch', label: '+ غداء 450 سعرة', name: 'غداء', calories: 450, protein: 35 },
+    { key: 'dinner', label: '+ عشاء 350 سعرة', name: 'عشاء', calories: 350, protein: 22 },
+    { key: 'snack', label: '+ سناك/حلى 150 سعرة', name: 'سناك / حلى', calories: 150, protein: 5 },
+    { key: 'protein', label: '+ سكوب بروتين 120 سعرة', name: 'سكوب بروتين', calories: 120, protein: 24 }
+  ];
+
+  const ensureDailyCaloriesState = () => {
+    if (!App.state.kitchen.dailyCalories || typeof App.state.kitchen.dailyCalories !== 'object') {
+      App.state.kitchen.dailyCalories = defaultState().kitchen.dailyCalories;
+    }
+    const dc = App.state.kitchen.dailyCalories;
+    if (!Number(dc.calorieGoal) || Number(dc.calorieGoal) <= 0) dc.calorieGoal = 1450;
+    if (!Number(dc.proteinGoal) || Number(dc.proteinGoal) <= 0) dc.proteinGoal = 95;
+    if (typeof dc.collapsed !== 'boolean') dc.collapsed = false;
+    if (!Array.isArray(dc.meals)) dc.meals = [];
+    if (!dc.historyByDay || typeof dc.historyByDay !== 'object') dc.historyByDay = {};
+
+    const today = todayISO();
+    if (dc.lastDate && dc.lastDate !== today) {
+      if (dc.meals.length) {
+        dc.historyByDay[dc.lastDate] = {
+          calories: dc.meals.reduce((s, m) => s + (Number(m.calories) || 0), 0),
+          protein: dc.meals.reduce((s, m) => s + (Number(m.protein) || 0), 0),
+          calorieGoal: Number(dc.calorieGoal) || 1450,
+          proteinGoal: Number(dc.proteinGoal) || 95,
+          mealsCount: dc.meals.length
+        };
+      }
+      dc.meals = [];
+      dc.lastDate = today;
+      saveState();
+    } else if (!dc.lastDate) {
+      dc.lastDate = today;
+    }
+    return dc;
+  };
+
+  const renderDailyCalories = () => {
+    const cards = $$('[data-calories-card]');
+    if (!cards.length) return;
+    const dc = ensureDailyCaloriesState();
+    const calorieGoal = Math.max(500, Number(dc.calorieGoal) || 1450);
+    const proteinGoal = Math.max(20, Number(dc.proteinGoal) || 95);
+    const totalCal = dc.meals.reduce((sum, m) => sum + (Number(m.calories) || 0), 0);
+    const totalProt = dc.meals.reduce((sum, m) => sum + (Number(m.protein) || 0), 0);
+
+    const calPct = Math.min(100, Math.round((totalCal / calorieGoal) * 100));
+    const protPct = Math.min(100, Math.round((totalProt / proteinGoal) * 100));
+    const remCal = calorieGoal - totalCal;
+    const remProt = proteinGoal - totalProt;
+
+    const calRemainText =
+      remCal >= 0
+        ? `المتبقي لليوم: ${remCal.toLocaleString('ar-SA')} سعرة ✨`
+        : `تجاوز لطيف بـ ${Math.abs(remCal).toLocaleString('ar-SA')} سعرة — توازن بهدوء 🤍`;
+    const protRemainText =
+      remProt > 0
+        ? `المتبقي لهدف البروتين: ${remProt} جم 💪`
+        : `أحسنتِ! حققتِ هدف البروتين اليوم (${totalProt} جم) 🎉`;
+
+    const presetsHtml = QUICK_CALORIE_PRESETS.map(
+      (p) => `
+      <button type="button" class="btn btn-sm cal-preset-btn" data-cal-preset="${p.key}" title="${escapeHtml(p.name)} (${p.calories} سعرة • ${p.protein} جم بروتين)">
+        ${escapeHtml(p.label)}
+      </button>`
+    ).join('');
+
+    const mealsHtml = dc.meals.length
+      ? dc.meals
+          .map(
+            (m) => `
+          <div class="cal-meal-row">
+            <div class="cal-meal-info">
+              <strong>${escapeHtml(m.name)}</strong>
+              <span class="text-muted" style="font-size:0.76rem;">${escapeHtml(m.time || '')}</span>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-peach">${Number(m.calories) || 0} سعرة</span>
+              ${Number(m.protein) > 0 ? `<span class="badge badge-mint">${Number(m.protein)} جم بروتين</span>` : ''}
+              <button type="button" class="btn btn-sm" style="padding:2px 7px;" data-del-cal-meal="${escapeHtml(String(m.id))}" title="حذف الوجبة">✕</button>
+            </div>
+          </div>`
+          )
+          .join('')
+      : '<p class="text-muted" style="font-size:0.82rem; margin:0;">لم تُسجّل وجبات اليوم بعد — استخدمي أزرار الإضافة السريعة أو الإدخال اليدوي 🥗</p>';
+
+    const historyKeys = Object.keys(dc.historyByDay || {})
+      .sort()
+      .reverse()
+      .slice(0, 5);
+    const historyHtml = historyKeys.length
+      ? `
+        <div class="cal-history-strip mt-10">
+          <span class="text-muted" style="font-size:0.78rem;">📅 سجل الأيام السابقة:</span>
+          <div class="flex-gap" style="flex-wrap:wrap; margin-top:4px;">
+            ${historyKeys
+              .map((d) => {
+                const h = dc.historyByDay[d] || {};
+                return `<span class="badge">${escapeHtml(d)}: ${Number(h.calories) || 0} سعرة • ${Number(h.protein) || 0} جم</span>`;
+              })
+              .join('')}
+          </div>
+        </div>`
+      : '';
+
+    const html = `
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <div class="calories-emblem">🔥</div>
+          <div>
+            <h2 class="card-title">🔥🥗 متتبع السعرات الحرارية والبروتين اليومي</h2>
+            <p class="card-sub">هدف النحت اليومي: ${calorieGoal} سعرة • ${proteinGoal} جم بروتين (يتصفر تلقائياً كل يوم جديد)</p>
+          </div>
+        </div>
+        <div class="flex-gap" style="flex-wrap:wrap;">
+          <span class="badge badge-peach">🔥 ${totalCal} / ${calorieGoal}</span>
+          <span class="badge badge-mint">💪 ${totalProt} / ${proteinGoal} جم</span>
+          <button type="button" class="btn btn-sm" data-cal-toggle-collapse aria-expanded="${!dc.collapsed}">
+            ${dc.collapsed ? '🔽 فتح المتتبع' : '🔼 طيّ'}
+          </button>
+        </div>
+      </div>
+
+      <div class="calories-card-body ${dc.collapsed ? 'hidden' : ''}">
+        <div class="cal-progress-grid mb-12">
+          <div class="glass-card-inner cal-meter-box">
+            <div class="flex-between mb-6">
+              <strong>🔥 السعرات الحرارية</strong>
+              <strong class="text-gold">${totalCal} / ${calorieGoal} سعرة</strong>
+            </div>
+            <div class="progress-track mb-6">
+              <div class="progress-fill cal-bar-fill ${remCal < 0 ? 'cal-bar-soft-over' : ''}" style="width:${calPct}%"></div>
+            </div>
+            <div class="text-muted" style="font-size:0.8rem;">${calRemainText}</div>
+          </div>
+
+          <div class="glass-card-inner cal-meter-box">
+            <div class="flex-between mb-6">
+              <strong>💪 البروتين اليومي</strong>
+              <strong style="color:var(--accent-mint);">${totalProt} / ${proteinGoal} جم</strong>
+            </div>
+            <div class="progress-track mb-6">
+              <div class="progress-fill prot-bar-fill" style="width:${protPct}%"></div>
+            </div>
+            <div class="text-muted" style="font-size:0.8rem;">${protRemainText}</div>
+          </div>
+        </div>
+
+        <div class="cal-presets-row mb-12">
+          ${presetsHtml}
+        </div>
+
+        <div class="cal-manual-form glass-card-inner mb-12">
+          <div class="cal-manual-grid">
+            <input type="text" data-cal-name placeholder="اسم الوجبة (مثلاً: سلمون مشوي مع رز)" />
+            <input type="number" data-cal-kcal min="0" max="3000" placeholder="السعرات (مثلاً 420)" />
+            <input type="number" data-cal-prot min="0" max="200" placeholder="البروتين جم (اختياري)" />
+            <button type="button" class="btn btn-sm btn-mint" data-cal-add-manual>+ تسجيل وجبة</button>
+          </div>
+        </div>
+
+        <div class="cal-meals-wrap">
+          <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+            <strong style="font-size:0.88rem;">🍽️ وجبات اليوم (${dc.meals.length})</strong>
+            <div class="flex-gap">
+              <details class="cal-goals-details">
+                <summary class="btn btn-sm">⚙️ تعديل الأهداف</summary>
+                <div class="cal-goals-popover glass-card-inner mt-8">
+                  <div class="form-row">
+                    <div>
+                      <label class="text-muted" style="font-size:0.76rem;">هدف السعرات اليومي</label>
+                      <input type="number" data-cal-goal-input min="800" max="4000" step="50" value="${calorieGoal}" />
+                    </div>
+                    <div>
+                      <label class="text-muted" style="font-size:0.76rem;">هدف البروتين (جم)</label>
+                      <input type="number" data-prot-goal-input min="30" max="250" step="5" value="${proteinGoal}" />
+                    </div>
+                    <div style="display:flex; align-items:flex-end;">
+                      <button type="button" class="btn btn-sm btn-gold" data-cal-save-goals>💾 حفظ الأهداف</button>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              ${dc.meals.length ? '<button type="button" class="btn btn-sm" data-cal-reset-today title="تصفير وجبات اليوم">↺ تصفير اليوم</button>' : ''}
+            </div>
+          </div>
+          <div class="cal-meals-list">${mealsHtml}</div>
+          ${historyHtml}
+        </div>
+      </div>
+    `;
+
+    cards.forEach((card) => {
+      card.innerHTML = html;
+    });
   };
 
   // =========================================================================
@@ -13654,6 +19691,8 @@ window.AuraApp = (() => {
     if ($('#pantryOutCount')) $('#pantryOutCount').textContent = `🔴 نفد: ${outCount}`;
     if ($('#pantryDiscardPreview')) $('#pantryDiscardPreview').textContent = `🫙 فائض الساوردو: ${discardGrams} جم`;
 
+    renderPantryQuickFill();
+
     const gridEl = $('#pantryCategoriesGrid');
     if (gridEl) {
       gridEl.innerHTML = (pantry.categories || []).length
@@ -13829,6 +19868,9 @@ window.AuraApp = (() => {
     openModal('cozyBreakModal');
     if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
     else burstSparkles();
+    if (App.startFloatingTimer) {
+      App.startFloatingTimer(`☕🍫 استراحة دافئة: ${drink}`, 15 * 60, null, { category: 'cooking' });
+    }
     renderAll();
     showToast('☕🍫🐼 بدأت استراحتكِ الدافئة (15 دقيقة) +8 نقاط عناية بالذات!');
 
@@ -13970,6 +20012,97 @@ window.AuraApp = (() => {
       saveState();
       renderKitchen();
     });
+
+    if ($('#copyGroceriesWhatsappBtn')) {
+      $('#copyGroceriesWhatsappBtn').addEventListener('click', async () => {
+        const groceries = (App.state.kitchen && Array.isArray(App.state.kitchen.groceries))
+          ? App.state.kitchen.groceries.filter((g) => g && !g.done)
+          : [];
+        const supplies = (App.state.home && Array.isArray(App.state.home.cleaningSupplies))
+          ? App.state.home.cleaningSupplies.filter((s) => s && (s.status === 'out' || s.status === 'low'))
+          : [];
+        const pantryCats = (App.state.kitchen && App.state.kitchen.pantry && Array.isArray(App.state.kitchen.pantry.categories))
+          ? App.state.kitchen.pantry.categories
+          : [];
+        const pantryOut = [];
+        pantryCats.forEach((cat) => {
+          (cat.items || []).forEach((it) => {
+            if (it && (it.status === 'out' || it.status === 'low')) {
+              pantryOut.push(`${it.name}${it.status === 'low' ? ' (قارب)' : ''}`);
+            }
+          });
+        });
+
+        const cleaningRe = /منظف|معقم|مطهر|ملمع|صابون|إسفنج|ممسحة|أكياس قمامة|قفازات|مناديل|مذيب دهون|شامبو تنظيف|منظفات الشقة/i;
+        const catRe = /قطة|قطتي|ليتر|رمل|أكل قطط|قطط|خدّاشة|carrier|تطعيم/i;
+
+        const kitchenItems = [];
+        const cleaningItems = [];
+        const catItems = [];
+        const seen = new Set();
+        const pushUnique = (arr, label) => {
+          const clean = String(label || '').trim();
+          const key = clean.toLowerCase();
+          if (!clean || seen.has(key)) return;
+          seen.add(key);
+          arr.push(clean);
+        };
+
+        groceries.forEach((g) => {
+          const ownerTag = g.owner === 'husband' ? ' (زوجي)' : '';
+          const txt = `${g.text}${ownerTag}`;
+          if (catRe.test(g.text)) pushUnique(catItems, txt);
+          else if (cleaningRe.test(g.text)) pushUnique(cleaningItems, txt);
+          else pushUnique(kitchenItems, txt);
+        });
+
+        pantryOut.forEach((p) => pushUnique(kitchenItems, p));
+
+        supplies.forEach((s) => {
+          const tag = s.status === 'out' ? '🔴 نفد' : '🟡 قارب';
+          pushUnique(cleaningItems, `${s.name} (${tag})`);
+        });
+
+        if (!App.state.catArrived && Array.isArray(App.state.catPrepChecklist)) {
+          App.state.catPrepChecklist
+            .filter((c) => c && !c.done)
+            .forEach((c) => pushUnique(catItems, c.text));
+        }
+
+        const sections = [`🛒 *قائمة المقاضي المرتبة (${todayISO()})*`];
+        if (kitchenItems.length) {
+          sections.push(`\n🥗 *نواقص المطبخ والمقاضي (${kitchenItems.length}):*\n` + kitchenItems.map((x) => `• ${x}`).join('\n'));
+        }
+        if (cleaningItems.length) {
+          sections.push(`\n🧴 *منظفات وأدوات الشقة (${cleaningItems.length}):*\n` + cleaningItems.map((x) => `• ${x}`).join('\n'));
+        }
+        if (catItems.length) {
+          sections.push(`\n🐱 *مستلزمات القطة (${catItems.length}):*\n` + catItems.map((x) => `• ${x}`).join('\n'));
+        }
+
+        if (sections.length === 1) {
+          showToast('✨ لا توجد نواقص حالياً في المقاضي أو المنظفات أو مستلزمات القطة!');
+          return;
+        }
+
+        const msg = sections.join('\n');
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(msg);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = msg;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          showToast('📲 تم نسخ قائمة المقاضي مرتبة وجاهزة للواتساب! ✨');
+        } catch {
+          showToast('⚠️ تعذّر النسخ التلقائي — تأكدي من صلاحية الحافظة');
+        }
+      });
+    }
 
     $('#addFavDishBtn').addEventListener('click', () => {
       const text = $('#favDishInput').value.trim();
@@ -14228,6 +20361,9 @@ window.AuraApp = (() => {
             dough.endAt = Date.now() + startSec * 1000;
             dough.running = true;
             syncDoughTimerLoop();
+            if (App.startFloatingTimer) {
+              App.startFloatingTimer(`🍞 عجين: ${stageInfo.short}`, startSec, null, { category: 'cooking' });
+            }
           }
           saveState();
           updateDoughTimerUI();
@@ -14335,6 +20471,120 @@ window.AuraApp = (() => {
           });
         }
       });
+
+      // Pantry: Auto-Categorize Multi-Item Input
+      if ($('#aiSuggestBookRecipeBtn')) {
+        $('#aiSuggestBookRecipeBtn').addEventListener('click', (e) => {
+          if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+          if (typeof App.buildDynamicContextForAI === 'function' && typeof App.triggerGoogleAI === 'function') {
+            App.triggerGoogleAI(
+              App.buildDynamicContextForAI({ purpose: 'bookRecipe' }),
+              'اقتراح وصفة جديدة لكتبي من مخزوني'
+            );
+          }
+        });
+      }
+
+      const handleAutoCategorizePantry = (e) => {
+        const inp = $('#pantryAutoInput');
+        if (!inp) return;
+        const items = splitMultiItems(inp.value);
+        if (!items.length) {
+          showToast('✍️ اكتبي صنفاً واحداً أو أكثر (مفصولة بفاصلة) لتصنيفها تلقائياً.');
+          return;
+        }
+        let addedCount = 0;
+        let updatedCount = 0;
+        const touchedCats = new Set();
+
+        items.forEach((item) => {
+          const catDef = classifyPantryItem(item);
+          const res = addItemToPantryByCategory(item, catDef);
+          if (res.added) addedCount++;
+          else if (res.updated) updatedCount++;
+          if (res.catName) touchedCats.add(res.catName);
+        });
+
+        inp.value = '';
+        saveState();
+        if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+        renderSourdoughPantry();
+        const catSummary = Array.from(touchedCats).slice(0, 3).join('، ');
+        showToast(
+          addedCount > 0
+            ? `✨ تم تصنيف وإضافة ${addedCount} صنف تلقائياً (${catSummary})!`
+            : updatedCount > 0
+              ? `🟢 تم تحديث حالة ${updatedCount} صنف إلى متوفر في المخزون!`
+              : '🟢 جميع هذه الأصناف موجودة ومتوفرة بالفعل في مخزونكِ!'
+        );
+      };
+      if ($('#pantryAutoAddBtn')) $('#pantryAutoAddBtn').addEventListener('click', handleAutoCategorizePantry);
+      if ($('#pantryAutoInput')) {
+        $('#pantryAutoInput').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            handleAutoCategorizePantry();
+          }
+        });
+      }
+
+      // Pantry: Collapsible 1-Tap Quick-Fill Panel Toggle & Mode Switcher
+      if ($('#togglePantryQuickFillBtn') && $('#pantryQuickFillPanel')) {
+        $('#togglePantryQuickFillBtn').addEventListener('click', () => {
+          const panel = $('#pantryQuickFillPanel');
+          const btn = $('#togglePantryQuickFillBtn');
+          const isHidden = panel.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!isHidden));
+          btn.textContent = isHidden
+            ? '⚡ تعبئة سريعة للأصناف الشائعة 🔽'
+            : '⚡ تعبئة سريعة للأصناف الشائعة 🔼';
+          if (!isHidden) renderPantryQuickFill();
+        });
+      }
+      if ($('#pantryQuickFillModeGroup')) {
+        $('#pantryQuickFillModeGroup').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-qf-mode]');
+          if (!btn) return;
+          pantryQuickFillMode = btn.dataset.qfMode === 'grocery' ? 'grocery' : 'pantry';
+          renderPantryQuickFill();
+        });
+      }
+      if ($('#pantryQuickFillAccordion')) {
+        $('#pantryQuickFillAccordion').addEventListener('toggle', (e) => {
+          const det = e.target;
+          if (det && det.dataset && det.dataset.qfDetails) {
+            if (det.open) openQuickFillCats.add(det.dataset.qfDetails);
+            else openQuickFillCats.delete(det.dataset.qfDetails);
+          }
+        }, true);
+
+        $('#pantryQuickFillAccordion').addEventListener('click', (e) => {
+          const chip = e.target.closest('[data-qf-item]');
+          if (!chip) return;
+          const itemName = chip.dataset.qfItem;
+          const catId = chip.dataset.qfCat;
+          if (pantryQuickFillMode === 'grocery') {
+            const added = addGroceryUnique(itemName, true);
+            saveState();
+            renderKitchen();
+            if (e.clientX) burstSparkles(e.clientX, e.clientY);
+            showToast(added ? `🛒 تمت إضافة "${itemName}" إلى قائمة مقاضيكِ!` : `🛒 "${itemName}" موجود بالفعل في قائمة مقاضيكِ.`);
+          } else {
+            const catDef = PANTRY_AUTO_CATEGORIES.find((c) => c.id === catId) || classifyPantryItem(itemName);
+            const res = addItemToPantryByCategory(itemName, catDef);
+            saveState();
+            renderSourdoughPantry();
+            if (e.clientX) burstSparkles(e.clientX, e.clientY);
+            showToast(
+              res.added
+                ? `🟢 تمت إضافة "${itemName}" إلى ${res.catName}!`
+                : res.updated
+                  ? `🟢 تم تحديث "${itemName}" إلى متوفر!`
+                  : `🟢 "${itemName}" متوفر بالفعل في ${res.catName}.`
+            );
+          }
+        });
+      }
 
       // Pantry: Add New Category
       const addPantryCategory = (e) => {
@@ -14555,6 +20805,9 @@ window.AuraApp = (() => {
       $('#startPourTimerBtn').addEventListener('click', () => {
         if (pourTimerInterval) return;
         updatePourStageUI();
+        if (App.startFloatingTimer) {
+          App.startFloatingTimer('☕ تقطير القهوة (V60)', Math.max(1, 150 - pourSecondsElapsed), null, { category: 'cooking' });
+        }
         showToast('☕ بدأ مؤقت الصبّات — ابدئي بالترطيب (Bloom) بهدوء!');
         pourTimerInterval = setInterval(() => {
           pourSecondsElapsed++;
@@ -15132,10 +21385,251 @@ window.AuraApp = (() => {
         });
       }
     });
+
+    // Prep & Storage Guide + Mini Freezer Stock Bindings
+    if ($('#addPrepTipBtn')) {
+      $('#addPrepTipBtn').addEventListener('click', () => {
+        const inp = $('#newPrepTipInput');
+        const text = inp ? inp.value.trim() : '';
+        if (!text) return;
+        const g = ensurePrepStorageGuide();
+        g.customTips.unshift({ id: `pt-${Date.now()}`, text });
+        inp.value = '';
+        saveState();
+        renderPrepStorageGuide();
+        showToast('💡 تم حفظ نصيحة الحفظ بنجاح!');
+      });
+    }
+
+    if ($('#addPrepToGroceryBtn')) {
+      $('#addPrepToGroceryBtn').addEventListener('click', () => {
+        const inp = $('#newPrepTipInput');
+        const text = inp ? inp.value.trim() : '';
+        if (!text) return;
+        addToGroceries(text, 'mine');
+        inp.value = '';
+      });
+    }
+
+    if ($('#addFreezerItemBtn')) {
+      $('#addFreezerItemBtn').addEventListener('click', () => {
+        const name = ($('#freezerItemNameInput') && $('#freezerItemNameInput').value.trim()) || '';
+        const qty = ($('#freezerItemQtyInput') && $('#freezerItemQtyInput').value.trim()) || '1 حصة';
+        const date = ($('#freezerItemDateInput') && $('#freezerItemDateInput').value) || todayISO();
+        if (!name) return;
+        const g = ensurePrepStorageGuide();
+        g.freezerStock.unshift({ id: `frz-${Date.now()}`, name, qty, date });
+        if ($('#freezerItemNameInput')) $('#freezerItemNameInput').value = '';
+        if ($('#freezerItemQtyInput')) $('#freezerItemQtyInput').value = '';
+        saveState();
+        renderPrepStorageGuide();
+        showToast(`❄️ تم تسجيل "${name}" في سجل الفريزر!`);
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const grocBtn = e.target.closest('[data-prep-grocery-text]');
+      if (grocBtn) {
+        addToGroceries(grocBtn.dataset.prepGroceryText, 'mine');
+        return;
+      }
+
+      const delTipBtn = e.target.closest('[data-del-prep-tip]');
+      if (delTipBtn) {
+        const g = ensurePrepStorageGuide();
+        g.customTips = g.customTips.filter((x) => String(x.id) !== delTipBtn.dataset.delPrepTip);
+        saveState();
+        renderPrepStorageGuide();
+        return;
+      }
+
+      const editFrzBtn = e.target.closest('[data-edit-freezer-qty]');
+      if (editFrzBtn) {
+        const g = ensurePrepStorageGuide();
+        const item = g.freezerStock.find((x) => String(x.id) === editFrzBtn.dataset.editFreezerQty);
+        if (item) {
+          const nextQty = prompt(`✏️ عدّلي الكمية المتبقية لـ "${item.name}":`, item.qty || '');
+          if (nextQty !== null) {
+            item.qty = nextQty.trim() || 'نفد';
+            saveState();
+            renderPrepStorageGuide();
+            showToast(`❄️ تم تحديث كمية "${item.name}"!`);
+          }
+        }
+        return;
+      }
+
+      const delFrzBtn = e.target.closest('[data-del-freezer-item]');
+      if (delFrzBtn) {
+        const g = ensurePrepStorageGuide();
+        const idx = g.freezerStock.findIndex((x) => String(x.id) === delFrzBtn.dataset.delFreezerItem);
+        if (idx >= 0) {
+          const [removed] = g.freezerStock.splice(idx, 1);
+          saveState();
+          renderPrepStorageGuide();
+          showToast(`🗑️ تم حذف "${removed.name}" من الفريزر`, {
+            onUndo: () => {
+              g.freezerStock.splice(idx, 0, removed);
+              saveState();
+              renderPrepStorageGuide();
+            }
+          });
+        }
+      }
+    });
+
+    // =========================================================================
+    // Daily Calories & Macros Delegated Events (Synced across Kitchen & Fitness)
+    // =========================================================================
+    const logCalorieMeal = (name, calories, protein, evt) => {
+      const dc = ensureDailyCaloriesState();
+      const timeStr = new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+      dc.meals.unshift({
+        id: `meal-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        name: String(name || 'وجبة').trim(),
+        calories: Math.max(0, Math.round(Number(calories) || 0)),
+        protein: Math.max(0, Math.round(Number(protein) || 0)),
+        time: timeStr
+      });
+      saveState();
+      if (evt && evt.clientX) burstSparkles(evt.clientX, evt.clientY);
+      renderDailyCalories();
+    };
+
+    document.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-calories-card]');
+      if (!card) return;
+
+      if (e.target.closest('[data-cal-toggle-collapse]')) {
+        const dc = ensureDailyCaloriesState();
+        dc.collapsed = !dc.collapsed;
+        saveState();
+        renderDailyCalories();
+        return;
+      }
+
+      const presetBtn = e.target.closest('[data-cal-preset]');
+      if (presetBtn) {
+        const preset = QUICK_CALORIE_PRESETS.find((p) => p.key === presetBtn.dataset.calPreset);
+        if (preset) {
+          logCalorieMeal(preset.name, preset.calories, preset.protein, e);
+          showToast(`🔥 تم تسجيل ${preset.name} (+${preset.calories} سعرة • +${preset.protein} جم بروتين)`);
+        }
+        return;
+      }
+
+      if (e.target.closest('[data-cal-add-manual]')) {
+        const nameInp = card.querySelector('[data-cal-name]');
+        const kcalInp = card.querySelector('[data-cal-kcal]');
+        const protInp = card.querySelector('[data-cal-prot]');
+        const name = nameInp ? nameInp.value.trim() : '';
+        const kcal = kcalInp ? Number(kcalInp.value) : 0;
+        const prot = protInp ? Number(protInp.value) : 0;
+        if (!name && (!kcal || kcal <= 0)) {
+          showToast('🍽️ أدخلي اسم الوجبة أو عدد السعرات الحرارية.');
+          return;
+        }
+        logCalorieMeal(name || 'وجبة مخصصة', kcal, prot, e);
+        showToast(`🥗 تم تسجيل "${name || 'وجبة مخصصة'}" (${Math.round(kcal || 0)} سعرة)`);
+        return;
+      }
+
+      const delBtn = e.target.closest('[data-del-cal-meal]');
+      if (delBtn) {
+        const dc = ensureDailyCaloriesState();
+        const idx = dc.meals.findIndex((m) => String(m.id) === delBtn.dataset.delCalMeal);
+        if (idx >= 0) {
+          const [removed] = dc.meals.splice(idx, 1);
+          saveState();
+          renderDailyCalories();
+          showToast(`🗑️ تم حذف "${removed.name}"`, {
+            onUndo: () => {
+              dc.meals.splice(idx, 0, removed);
+              saveState();
+              renderDailyCalories();
+            }
+          });
+        }
+        return;
+      }
+
+      if (e.target.closest('[data-cal-save-goals]')) {
+        const calInput = card.querySelector('[data-cal-goal-input]');
+        const protInput = card.querySelector('[data-prot-goal-input]');
+        const nextCal = Math.max(800, Math.min(4000, Math.round(Number(calInput && calInput.value) || 1450)));
+        const nextProt = Math.max(30, Math.min(250, Math.round(Number(protInput && protInput.value) || 95)));
+        const dc = ensureDailyCaloriesState();
+        dc.calorieGoal = nextCal;
+        dc.proteinGoal = nextProt;
+        saveState();
+        renderDailyCalories();
+        showToast(`🎯 تم تحديث أهدافكِ: ${nextCal} سعرة و ${nextProt} جم بروتين يومياً!`);
+        return;
+      }
+
+      if (e.target.closest('[data-cal-reset-today]')) {
+        const dc = ensureDailyCaloriesState();
+        const backup = dc.meals.slice();
+        dc.meals = [];
+        saveState();
+        renderDailyCalories();
+        showToast('↺ تم تصفير وجبات اليوم', {
+          onUndo: () => {
+            dc.meals = backup;
+            saveState();
+            renderDailyCalories();
+          }
+        });
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      const card = e.target && e.target.closest && e.target.closest('[data-calories-card]');
+      if (!card) return;
+      if (e.target.matches('[data-cal-name], [data-cal-kcal], [data-cal-prot]')) {
+        e.preventDefault();
+        const addBtn = card.querySelector('[data-cal-add-manual]');
+        if (addBtn) addBtn.click();
+      }
+    });
+
+    // Food Wisdom Card Events
+    if ($('#foodWisdomCard')) {
+      $('#foodWisdomCard').addEventListener('click', (e) => {
+        if (e.target.closest('[data-fw-toggle-collapse]')) {
+          foodWisdomCollapsed = !foodWisdomCollapsed;
+          renderFoodWisdom();
+          return;
+        }
+        const fBtn = e.target.closest('[data-fw-filter]');
+        if (fBtn) {
+          foodWisdomFilter = fBtn.dataset.fwFilter || 'all';
+          renderFoodWisdom();
+        }
+      });
+
+      $('#foodWisdomCard').addEventListener('input', (e) => {
+        if (e.target && e.target.id === 'foodWisdomSearchInput') {
+          foodWisdomQuery = e.target.value || '';
+          const pos = e.target.selectionStart;
+          renderFoodWisdom();
+          const reFocused = $('#foodWisdomSearchInput');
+          if (reFocused) {
+            reFocused.focus();
+            try {
+              reFocused.setSelectionRange(pos, pos);
+            } catch {}
+          }
+        }
+      });
+    }
   };
 
   App.renderKitchen = renderKitchen;
   App.renderSourdoughPantry = renderSourdoughPantry;
+  App.renderDailyCalories = renderDailyCalories;
+  App.renderFoodWisdom = renderFoodWisdom;
   App.renderCoffee = renderCoffee;
 
   App.registerRenderer(renderKitchen);
@@ -15144,13 +21638,11 @@ window.AuraApp = (() => {
 })();
 ```
 
----
-
 ## 7. js/health-lifestyle.js
 
 - **المسار:** `js/health-lifestyle.js`
 - **الوصف:** الصحة والمكملات، اللياقة والمواعيد، الملابس والمكياج، الإلهام والأماكن، والمزامنة الصحية
-- **عدد الأسطر:** 2343 سطر | **الحجم:** 106.59 KB
+- **عدد الأسطر:** 3458 سطر | **الحجم:** 159.67 KB
 
 ```javascript
 /* ==========================================================================
@@ -15164,8 +21656,298 @@ window.AuraApp = (() => {
   const App = window.AuraApp;
   const { $, $$, escapeHtml, todayISO, daysUntil, saveState, showToast, burstSparkles, openModal, closeModal, defaultState, addToGroceries } = App;
   const renderAll = () => App.renderAll();
+  const SPECIALIST_STATUS_META = {
+    abundant: { label: '🟢 متوفر بكثرة', badgeClass: 'badge-mint' },
+    available: { label: '🟢 متوفر', badgeClass: 'badge-mint' },
+    half: { label: '🟡 نصف الكمية', badgeClass: 'badge-gold' },
+    low: { label: '🟡 قارب على النفاد', badgeClass: 'badge-peach' },
+    out: { label: '🔴 نفد', badgeClass: 'badge-rose' }
+  };
+
+  const ensureSpecialistStock = () => {
+    if (!App.state.health) App.state.health = defaultState().health;
+    if (!Array.isArray(App.state.health.specialistStock) || !App.state.health.specialistStock.length) {
+      App.state.health.specialistStock = defaultState().health.specialistStock.map((x) => ({ ...x }));
+    }
+    return App.state.health.specialistStock;
+  };
+
+  const renderSpecialistStock = () => {
+    const roots = $$('[data-specialist-stock-root]');
+    if (!roots.length) return;
+    const stock = ensureSpecialistStock();
+    $$('[data-specialist-count-badge]').forEach((b) => {
+      b.textContent = `${stock.length} منتجات`;
+    });
+
+    const html = `
+      <div class="specialist-stock-grid">
+        ${stock
+          .map((item) => {
+            const st = item.status || 'available';
+            const meta = SPECIALIST_STATUS_META[st] || SPECIALIST_STATUS_META.available;
+            return `
+            <div class="specialist-item-card status-${escapeHtml(st)}">
+              <div class="flex-between" style="align-items:flex-start; gap:8px;">
+                <div>
+                  <strong style="font-size:0.95rem;">🌿 ${escapeHtml(item.name)}</strong>
+                  <div class="text-muted" style="font-size:0.78rem; margin-top:2px;">⏰ ${escapeHtml(item.timing || 'حسب الخطة')}</div>
+                </div>
+                <div class="flex-gap">
+                  <select class="specialist-status-select" data-ss-status="${item.id}" aria-label="حالة المنتج">
+                    <option value="abundant" ${st === 'abundant' ? 'selected' : ''}>🟢 متوفر بكثرة</option>
+                    <option value="available" ${st === 'available' ? 'selected' : ''}>🟢 متوفر</option>
+                    <option value="half" ${st === 'half' ? 'selected' : ''}>🟡 نصف الكمية</option>
+                    <option value="low" ${st === 'low' ? 'selected' : ''}>🟡 قارب على النفاد</option>
+                    <option value="out" ${st === 'out' ? 'selected' : ''}>🔴 نفد</option>
+                  </select>
+                  <button type="button" class="btn btn-sm" data-ss-del="${item.id}" title="حذف المنتج">✕</button>
+                </div>
+              </div>
+              <div>
+                <label class="text-muted" style="font-size:0.75rem; display:block; margin-bottom:3px;">📦 الكمية المتبقية / الملاحظة:</label>
+                <input type="text" class="specialist-qty-input" data-ss-qty="${item.id}" value="${escapeHtml(item.qty || '')}" placeholder="مثلاً: 14 مغلف متبقي..." />
+              </div>
+              <div class="flex-between" style="gap:6px; margin-top:auto; flex-wrap:wrap;">
+                <span class="badge ${meta.badgeClass}">${meta.label}</span>
+                <div class="flex-gap" style="flex-wrap:wrap;">
+                  <button type="button" class="btn btn-sm btn-gold" data-ss-grocery="${item.id}" title="إضافة لقائمة المقاضي">🛒 أضف للمقاضي</button>
+                  <button type="button" class="btn btn-sm btn-sky" data-ss-routine="${item.id}">🔄 إدراج / استبدال في روتيني اليومي</button>
+                </div>
+              </div>
+            </div>`;
+          })
+          .join('')}
+      </div>
+      <div class="glass-card-inner">
+        <div class="mb-8"><strong>➕ إضافة منتج جديد لمستودع الرشاقة السعيدة</strong></div>
+        <div class="form-row">
+          <input type="text" data-ss-new-name placeholder="اسم المنتج (مثلاً: ألياف، شاي أخضر...)" style="flex:1.1 1 160px;" />
+          <input type="text" data-ss-new-qty placeholder="الكمية (مثلاً: كرتون واحد - 20 مغلف)" style="flex:1.1 1 160px;" />
+          <input type="text" data-ss-new-timing placeholder="التوقيت (مثلاً: قبل العشاء بنصف ساعة)" style="flex:1 1 150px;" />
+          <select data-ss-new-status style="flex:0.7 1 130px;">
+            <option value="abundant">🟢 متوفر بكثرة</option>
+            <option value="available" selected>🟢 متوفر</option>
+            <option value="half">🟡 نصف الكمية</option>
+            <option value="low">🟡 قارب على النفاد</option>
+            <option value="out">🔴 نفد</option>
+          </select>
+          <button type="button" class="btn btn-sm btn-mint" data-ss-add-btn style="flex:0 0 auto;">+ إضافة للمستودع</button>
+        </div>
+      </div>`;
+
+    roots.forEach((root) => {
+      root.innerHTML = html;
+    });
+  };
+
+  let activeReplaceProdId = null;
+  let lastVisitSummaryText = '';
+
+  const populateRoutineReplaceTargets = (phaseId) => {
+    const sel = $('#routineReplaceTargetSelect');
+    if (!sel) return;
+    const dr = App.state.dailyRoutine || { phases: [] };
+    const ph = (dr.phases || []).find((p) => p.id === phaseId) || (dr.phases || [])[0];
+    const tasks = (ph && ph.tasks) || [];
+    sel.innerHTML =
+      '<option value="__add__">➕ إضافة كمهمة جديدة في هذه المرحلة</option>' +
+      tasks.map((t) => `<option value="${escapeHtml(t.id)}">🔄 استبدال مكان: ${escapeHtml(t.text)}</option>`).join('');
+  };
+
+  const openRoutineReplaceModal = (prodId) => {
+    const stock = ensureSpecialistStock();
+    const prod = stock.find((x) => String(x.id) === String(prodId));
+    if (!prod) return;
+    activeReplaceProdId = prod.id;
+    if ($('#routineReplaceProdLabel')) {
+      $('#routineReplaceProdLabel').textContent = `المنتج: ${prod.name} (${prod.timing || 'حسب الخطة'})`;
+    }
+    const phaseSel = $('#routineReplacePhaseSelect');
+    const defaultPhase = prod.routinePhase || 'morning';
+    if (phaseSel) phaseSel.value = defaultPhase;
+    if ($('#routineReplaceTimeInput')) $('#routineReplaceTimeInput').value = '';
+    populateRoutineReplaceTargets(defaultPhase);
+    openModal('routineReplaceModal');
+  };
+
+  const buildFullVisitSummary = () => {
+    const stock = ensureSpecialistStock();
+    const abundant = stock.filter((x) => x.status === 'abundant' || x.status === 'available');
+    const needsAttention = stock.filter((x) => x.status === 'low' || x.status === 'out' || x.status === 'half');
+
+    const inbodyList = ((App.state.fitness && App.state.fitness.inbody) || [])
+      .slice()
+      .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    const latestIb = inbodyList[inbodyList.length - 1];
+    const waterMl = (App.state.kitchen && App.state.kitchen.waterMl) || 0;
+    const waterGoal = (App.state.kitchen && App.state.kitchen.waterGoalMl) || 2500;
+    const waterPct = Math.min(100, Math.round((waterMl / Math.max(200, waterGoal)) * 100));
+    const workouts = (App.state.fitness && App.state.fitness.workouts) || [];
+    const wDone = workouts.filter((w) => w.done).length;
+    const todaySteps = (App.state.fitness && App.state.fitness.dailySteps) || 0;
+    const todaySleep = (App.state.fitness && App.state.fitness.sleepHours) || 0;
+    const targetW = (App.state.profile && App.state.profile.targetWeight) || 55.4;
+
+    // Calculate Supabase 7-day average steps & sleep from healthHistory
+    const history = Array.isArray(App.state.fitness && App.state.fitness.healthHistory)
+      ? App.state.fitness.healthHistory
+      : [];
+    const validSteps = history.map((r) => Number(r.steps) || 0).filter((v) => v > 0);
+    const validSleep = history.map((r) => Number(r.sleep_hours) || 0).filter((v) => v > 0);
+    const avgSteps = validSteps.length
+      ? Math.round(validSteps.reduce((a, b) => a + b, 0) / validSteps.length)
+      : todaySteps;
+    const avgSleep = validSleep.length
+      ? Number((validSleep.reduce((a, b) => a + b, 0) / validSleep.length).toFixed(1))
+      : todaySleep;
+    const historyDaysCount = history.length;
+
+    const text =
+      `🩺 ملخص زيارة الأخصائية (${todayISO()}):\n\n` +
+      (latestIb
+        ? `⚖️ آخر قياس InBody (${latestIb.date}):\n` +
+          `• الوزن: ${latestIb.weight} كجم (الهدف: ${targetW} كجم)\n` +
+          `• الكتلة العضلية (SMM): ${latestIb.smm ?? '—'} كجم | الدهون: ${latestIb.fatMass ?? '—'} كجم (${latestIb.pbf ?? '—'}%)\n` +
+          `• BMI: ${latestIb.bmi ?? '—'} | الدهون الحشوية (VFL): ${latestIb.vfl ?? '—'} | الخصر: ${latestIb.waistCm ?? '—'} سم\n` +
+          (latestIb.specialistNote ? `• ملاحظة الأخصائية: ${latestIb.specialistNote}\n` : '') +
+          '\n'
+        : '⚖️ InBody: لم يُسجّل قياس بعد\n\n') +
+      `📊 متوسط النشاط والنوم${historyDaysCount ? ` (آخر ${historyDaysCount} أيام من Supabase)` : ' (اليوم)'}:\n` +
+      `• متوسط الخطوات: ${avgSteps.toLocaleString('en-US')} خطوة/يوم${todaySteps ? ` (اليوم: ${todaySteps.toLocaleString('en-US')})` : ''}\n` +
+      `• متوسط النوم: ${avgSleep} ساعة/يوم${todaySleep ? ` (اليوم: ${todaySleep} س)` : ''}\n` +
+      `• التزام الماء اليوم: ${waterMl} / ${waterGoal} مل (${waterPct}%)\n` +
+      `• التمارين المنجزة اليوم: ${wDone} / ${workouts.length}\n\n` +
+      `🌿 حالة منتجات الرشاقة السعيدة (${stock.length} منتجات):\n` +
+      `🟢 المتوفر:\n` +
+      (abundant.map((i) => `- ${i.name}: ${i.qty}`).join('\n') || '- لا يوجد') +
+      `\n🟡🔴 قارب على النفاد / نصف الكمية:\n` +
+      (needsAttention.map((i) => `- ${i.name}: ${i.qty}`).join('\n') || '- كل المنتجات متوفرة');
+
+    return {
+      stock,
+      abundant,
+      needsAttention,
+      latestIb,
+      waterMl,
+      waterGoal,
+      waterPct,
+      workouts,
+      wDone,
+      todaySteps,
+      todaySleep,
+      avgSteps,
+      avgSleep,
+      historyDaysCount,
+      targetW,
+      text
+    };
+  };
+
+  const openVisitSummaryModal = (mode = 'stock') => {
+    const stock = ensureSpecialistStock();
+    const abundant = stock.filter((x) => x.status === 'abundant' || x.status === 'available');
+    const needsAttention = stock.filter((x) => x.status === 'low' || x.status === 'out' || x.status === 'half');
+
+    const titleEl = $('#visitSummaryModalTitle');
+    const subEl = $('#visitSummaryModalSub');
+    const bodyEl = $('#visitSummaryModalBody');
+    if (!bodyEl) return;
+
+    if (mode === 'stock') {
+      if (titleEl) titleEl.textContent = '📋 ملخص المخزون لزيارة الأخصائية';
+      if (subEl) subEl.textContent = 'المتوفر بكثرة مقابل المنتجات التي قاربت على النفاد لتنسيق خطتكِ بذكاء';
+      bodyEl.innerHTML = `
+        <div class="visit-summary-grid">
+          <div class="visit-summary-box">
+            <h4>🟢 المتوفر والمتوفر بكثرة (${abundant.length})</h4>
+            <ul class="prep-guide-list">
+              ${
+                abundant.length
+                  ? abundant.map((i) => `<li><strong>${escapeHtml(i.name)}</strong>: ${escapeHtml(i.qty)} (${escapeHtml(i.timing)})</li>`).join('')
+                  : '<li>لا يوجد منتجات متوفرة حالياً</li>'
+              }
+            </ul>
+          </div>
+          <div class="visit-summary-box">
+            <h4>🟡🔴 الناقص / نصف الكمية / قارب على النفاد (${needsAttention.length})</h4>
+            <ul class="prep-guide-list">
+              ${
+                needsAttention.length
+                  ? needsAttention
+                      .map((i) => {
+                        const m = SPECIALIST_STATUS_META[i.status] || SPECIALIST_STATUS_META.low;
+                        return `<li><strong>${escapeHtml(i.name)}</strong> [${m.label}]: ${escapeHtml(i.qty)}</li>`;
+                      })
+                      .join('')
+                  : '<li>✨ كل المنتجات متوفرة بشكل ممتاز!</li>'
+              }
+            </ul>
+          </div>
+        </div>`;
+
+      lastVisitSummaryText =
+        `📋 ملخص مستودع الرشاقة السعيدة لزيارة الأخصائية (${todayISO()}):\n\n` +
+        `🟢 المتوفر:\n` +
+        (abundant.map((i) => `- ${i.name}: ${i.qty} (${i.timing})`).join('\n') || '- لا يوجد') +
+        `\n\n🟡🔴 الناقص / قارب على النفاد:\n` +
+        (needsAttention.map((i) => `- ${i.name}: ${i.qty}`).join('\n') || '- لا يوجد');
+    } else {
+      if (titleEl) titleEl.textContent = '🩺 وضع ملخص الزيارة الشامل للأخصائية';
+      if (subEl) subEl.textContent = 'يجمع آخر قياس InBody + متوسط الخطوات والنوم من Supabase + التزام الماء + مخزون منتجات الرشاقة السعيدة';
+
+      const s = buildFullVisitSummary();
+      const { latestIb, targetW, waterMl, waterGoal, waterPct, wDone, workouts, avgSteps, avgSleep, todaySteps, todaySleep, historyDaysCount } = s;
+
+      bodyEl.innerHTML = `
+        <div class="visit-summary-grid">
+          <div class="visit-summary-box">
+            <h4>⚖️ آخر قياس InBody (${latestIb ? escapeHtml(latestIb.date) : 'غير مسجل'})</h4>
+            ${
+              latestIb
+                ? `<ul class="prep-guide-list">
+                    <li>الوزن: <strong>${latestIb.weight} كجم</strong> (الهدف: ${targetW} كجم)</li>
+                    <li>الكتلة العضلية (SMM): <strong>${latestIb.smm ?? '—'} كجم</strong></li>
+                    <li>كتلة الدهون: <strong>${latestIb.fatMass ?? '—'} كجم</strong> (${latestIb.pbf ?? '—'}%)</li>
+                    <li>BMI: <strong>${latestIb.bmi ?? '—'}</strong> • الدهون الحشوية VFL: <strong>${latestIb.vfl ?? '—'}</strong></li>
+                    <li>محيط الخصر: <strong>${latestIb.waistCm ?? '—'} سم</strong> • النتيجة: <strong>${latestIb.totalScore ?? '—'}</strong></li>
+                    ${latestIb.specialistNote ? `<li>🩺 تعليق الأخصائية: <em>${escapeHtml(latestIb.specialistNote)}</em></li>` : ''}
+                  </ul>`
+                : '<p class="text-muted">لا يوجد قياس مسجل بعد</p>'
+            }
+          </div>
+          <div class="visit-summary-box">
+            <h4>💧 الالتزام بالماء والنشاط والنوم</h4>
+            <ul class="prep-guide-list">
+              <li>الماء اليوم: <strong>${waterMl} / ${waterGoal} مل (${waterPct}%)</strong></li>
+              <li>تمارين اليوم المنجزة: <strong>${wDone} / ${workouts.length}</strong></li>
+              <li>متوسط الخطوات${historyDaysCount ? ` (${historyDaysCount} أيام)` : ''}: <strong>${avgSteps.toLocaleString('ar-SA')} خطوة/يوم</strong>${todaySteps ? ` (اليوم: ${todaySteps.toLocaleString('ar-SA')})` : ''}</li>
+              <li>متوسط النوم${historyDaysCount ? ` (${historyDaysCount} أيام)` : ''}: <strong>${avgSleep} ساعة/يوم</strong>${todaySleep ? ` (اليوم: ${todaySleep} س)` : ''}</li>
+            </ul>
+          </div>
+          <div class="visit-summary-box">
+            <h4>🟢 المتوفر من المنتجات (${abundant.length})</h4>
+            <ul class="prep-guide-list">
+              ${abundant.map((i) => `<li><strong>${escapeHtml(i.name)}</strong>: ${escapeHtml(i.qty)}</li>`).join('') || '<li>لا يوجد</li>'}
+            </ul>
+          </div>
+          <div class="visit-summary-box">
+            <h4>🟡🔴 قارب على النفاد / نصف الكمية (${needsAttention.length})</h4>
+            <ul class="prep-guide-list">
+              ${needsAttention.map((i) => `<li><strong>${escapeHtml(i.name)}</strong>: ${escapeHtml(i.qty)}</li>`).join('') || '<li>كل المنتجات متوفرة</li>'}
+            </ul>
+          </div>
+        </div>`;
+
+      lastVisitSummaryText = s.text;
+    }
+
+    openModal('visitSummaryModal');
+  };
+
   const renderHealth = () => {
     const h = App.state.health;
+    renderSpecialistStock();
     $('#lastPeriodDate').value = h.lastPeriodDate || '';
     $('#cycleLengthInput').value = h.cycleLength || 28;
 
@@ -15229,7 +22011,8 @@ window.AuraApp = (() => {
           <strong>${escapeHtml(s.name)}</strong>
           <div class="text-muted">⏰ ${escapeHtml(s.timing)}</div>
         </div>
-        <div class="flex-gap">
+        <div class="flex-gap" style="flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-gold" data-supp-grocery="${s.id}" title="إضافة لقائمة المقاضي">🛒 أضف للمقاضي</button>
           <button type="button" class="btn btn-sm ${s.done ? 'btn-mint' : 'btn-gold'}" data-toggle-supp="${s.id}">
             ${s.done ? '✓ تم الاستخدام' : 'تم الاستخدام'}
           </button>
@@ -15259,6 +22042,59 @@ window.AuraApp = (() => {
       .join('');
 
     renderSkincareProtocol();
+    renderPregnancyPrep();
+  };
+
+  // =========================================================================
+  // Pregnancy Preparation & Medical Follow-up Plan
+  // =========================================================================
+  const ensurePregnancyPrepState = () => {
+    const def = defaultState().pregnancyPrep;
+    if (!App.state.pregnancyPrep || typeof App.state.pregnancyPrep !== 'object') {
+      App.state.pregnancyPrep = def;
+    }
+    const pp = App.state.pregnancyPrep;
+    if (!Array.isArray(pp.checklist)) pp.checklist = def.checklist;
+    if (typeof pp.medicalNotes !== 'string') pp.medicalNotes = '';
+    if (typeof pp.notesUpdatedAt !== 'string') pp.notesUpdatedAt = '';
+    return pp;
+  };
+
+  const renderPregnancyPrep = () => {
+    if (!$('#pregnancyPrepCard')) return;
+    const pp = ensurePregnancyPrepState();
+    const done = pp.checklist.filter((x) => x.done).length;
+    if ($('#pregnancyPrepBadge')) {
+      $('#pregnancyPrepBadge').textContent = `${done} / ${pp.checklist.length} خطوات`;
+    }
+    if ($('#pregPrepChecklist')) {
+      $('#pregPrepChecklist').innerHTML = pp.checklist.length
+        ? pp.checklist
+            .map(
+              (item) => `
+          <div class="check-item ${item.done ? 'checked' : ''}">
+            <div class="check-left" data-toggle-preg-item="${item.id}" style="align-items:flex-start;">
+              <span class="custom-check" style="margin-top:2px;">${item.done ? '✓' : ''}</span>
+              <span style="line-height:1.45;">${escapeHtml(item.text)}</span>
+            </div>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-sm" data-edit-preg-item="${item.id}" title="تعديل">✏️</button>
+              <button type="button" class="btn btn-sm" data-del-preg-item="${item.id}" title="حذف">✕</button>
+            </div>
+          </div>`
+            )
+            .join('')
+        : '<p class="text-muted">أضيفي خطوات الاستعداد والفحوصات الطبية لمتابعتها بوضوح 🌸</p>';
+    }
+    const notesEl = $('#pregPrepNotesInput');
+    if (notesEl && document.activeElement !== notesEl) {
+      notesEl.value = pp.medicalNotes || '';
+    }
+    if ($('#pregPrepNotesSavedAt')) {
+      $('#pregPrepNotesSavedAt').textContent = pp.notesUpdatedAt
+        ? `آخر حفظ: ${pp.notesUpdatedAt} 🔒`
+        : 'تُحفظ تلقائياً مع بياناتكِ بأمان 🔒';
+    }
   };
 
   // =========================================================================
@@ -15527,10 +22363,11 @@ window.AuraApp = (() => {
           </div>
         </div>
 
-        <div class="flex-between mt-8">
-          <button type="button" class="btn btn-sm ${appliedToday ? 'btn-mint' : 'btn-primary'}" style="width:100%;" data-skin-apply="${p.id}">
+        <div class="flex-between mt-8" style="gap:6px;">
+          <button type="button" class="btn btn-sm ${appliedToday ? 'btn-mint' : 'btn-primary'}" style="flex:1;" data-skin-apply="${p.id}">
             ${appliedToday ? '✓ تم التطبيق اليوم ✨' : 'تم التطبيق ✨'}
           </button>
+          <button type="button" class="btn btn-sm btn-gold" data-skin-grocery="${p.id}" title="إضافة لقائمة المقاضي">🛒 أضف للمقاضي</button>
         </div>
       </div>`;
       })
@@ -16165,15 +23002,18 @@ window.AuraApp = (() => {
   const renderFitness = () => {
     const f = App.state.fitness;
     $('#workoutsList').innerHTML = f.workouts
-      .map(
-        (w) => `
+      .map((w) => {
+        const minsMatch = String(w.name || '').match(/(\d+)\s*دقيق/);
+        const defaultMins = minsMatch ? Number(minsMatch[1]) : /وجه|رقبة|إطالة/.test(w.name) ? 5 : /مشي/.test(w.name) ? 10 : 15;
+        return `
       <div class="check-item ${w.done ? 'checked' : ''}">
         <div class="check-left" data-toggle-workout="${w.id}">
           <span class="custom-check">${w.done ? '✓' : ''}</span>
           <span class="check-text">${escapeHtml(w.name)}</span>
         </div>
-      </div>`
-      )
+        <button type="button" class="btn btn-sm btn-sky" data-start-workout-timer="${w.id}" data-workout-mins="${defaultMins}" title="تشغيل المؤقت العائم وملء الشاشة للتمرين">⏱️ ${defaultMins} د</button>
+      </div>`;
+      })
       .join('');
 
     $('#sleepHoursInput').value = f.sleepHours;
@@ -16221,6 +23061,10 @@ window.AuraApp = (() => {
           a.category === 'guests' && a.hospitalityType
             ? `<span class="badge badge-peach">🫖 ضيافة: ${escapeHtml(a.hospitalityType)}</span>`
             : '';
+        const costBadge =
+          Number(a.cost) > 0
+            ? `<span class="badge badge-gold">💰 ${Number(a.cost).toLocaleString('ar-SA')} ر.س</span>`
+            : '';
         return `
       <div class="appt-item cat-${a.category} span-4" style="flex-direction:column; align-items:stretch;">
         <div class="flex-between">
@@ -16228,9 +23072,10 @@ window.AuraApp = (() => {
           <span class="badge">${cd}</span>
         </div>
         <div class="flex-between mt-8">
-          <div class="flex-gap">
+          <div class="flex-gap" style="flex-wrap:wrap;">
             <span class="text-muted">📅 ${a.date}</span>
             ${hospBadge}
+            ${costBadge}
           </div>
           <div class="flex-gap">
             <button type="button" class="btn btn-sm btn-sky" data-export-ics="${a.id}" title="تنزيل ملف تقويم .ics للآيفون وجوجل">📅 أضف لتقويم الجوال</button>
@@ -16241,6 +23086,160 @@ window.AuraApp = (() => {
       </div>`;
       })
       .join('');
+    renderPeriodicHealthCare();
+  };
+
+  // =========================================================================
+  // Periodic Health Labs + Salon/Dental Care Budget (Synced in Health & Fitness)
+  // =========================================================================
+  const CARE_FREQ_OPTIONS = {
+    biweekly: { label: 'كل أسبوعين', factor: 2 },
+    monthly: { label: 'مرة بالشهر', factor: 1 },
+    bimonthly: { label: 'كل شهرين - حسب الحاجة', factor: 0.5 },
+    quarterly: { label: 'كل 3 أشهر', factor: 1 / 3 },
+    semiannual: { label: 'كل 6 أشهر', factor: 1 / 6 }
+  };
+
+  const ensurePeriodicHealthCareState = () => {
+    if (!App.state.health) App.state.health = defaultState().health;
+    if (!Array.isArray(App.state.health.periodicLabs) || !App.state.health.periodicLabs.length) {
+      App.state.health.periodicLabs = (defaultState().health.periodicLabs || []).map((x) => ({ ...x }));
+    }
+    if (!Array.isArray(App.state.health.periodicCareList) || !App.state.health.periodicCareList.length) {
+      App.state.health.periodicCareList = (defaultState().health.periodicCareList || []).map((x) => ({ ...x }));
+    }
+    return {
+      labs: App.state.health.periodicLabs,
+      care: App.state.health.periodicCareList
+    };
+  };
+
+  const shiftDateDays = (isoDate, deltaDays) => {
+    if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return todayISO();
+    const [y, m, d] = isoDate.split('-').map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d + deltaDays));
+    return dt.toISOString().slice(0, 10);
+  };
+
+  let pendingEventPrep = null;
+
+  const renderPeriodicHealthCare = () => {
+    const cards = $$('[data-periodic-health-card]');
+    if (!cards.length) return;
+    const { labs, care } = ensurePeriodicHealthCareState();
+
+    const monthlyCareTotal = Math.round(
+      care.reduce((sum, item) => {
+        const price = Math.max(0, Number(item.price) || 0);
+        const factor = Number(item.monthlyFactor) || (CARE_FREQ_OPTIONS[item.freqKey] && CARE_FREQ_OPTIONS[item.freqKey].factor) || 1;
+        return sum + price * factor;
+      }, 0)
+    );
+
+    const upcomingEventPrepCost = ((App.state.fitness && App.state.fitness.appointments) || [])
+      .filter((a) => a && Number(a.cost) > 0 && daysUntil(a.date) >= 0)
+      .reduce((sum, a) => sum + (Number(a.cost) || 0), 0);
+
+    const labsHtml = labs
+      .map(
+        (lab) => `
+      <div class="phc-item-row ${lab.done ? 'is-done' : ''}">
+        <div class="phc-item-main">
+          <button type="button" class="phc-check-btn ${lab.done ? 'checked' : ''}" data-toggle-plab="${escapeHtml(String(lab.id))}" title="تحديد كمكتمل">
+            ${lab.done ? '✓' : ''}
+          </button>
+          <div class="phc-item-text">
+            <strong>${escapeHtml(lab.name)}</strong>
+            <span class="text-muted" style="font-size:0.76rem;">🔄 ${escapeHtml(lab.freqLabel || 'دوري')}${lab.nextDate ? ` • 📅 ${escapeHtml(lab.nextDate)}` : ''}</span>
+          </div>
+        </div>
+        <div class="flex-gap" style="flex-wrap:wrap;">
+          <input type="date" class="phc-date-mini" data-plab-date="${escapeHtml(String(lab.id))}" value="${escapeHtml(lab.nextDate || '')}" title="موعد التحليل القادم" />
+          <button type="button" class="btn btn-sm btn-sky" data-schedule-plab="${escapeHtml(String(lab.id))}" title="إدراج في جدول المواعيد">📅 للمواعيد</button>
+          <button type="button" class="btn btn-sm" style="padding:3px 7px;" data-del-plab="${escapeHtml(String(lab.id))}" title="حذف">✕</button>
+        </div>
+      </div>`
+      )
+      .join('');
+
+    const careHtml = care
+      .map(
+        (item) => `
+      <div class="phc-item-row">
+        <div class="phc-item-main">
+          <div class="phc-item-text">
+            <strong>${escapeHtml(item.name)}</strong>
+            <span class="text-muted" style="font-size:0.76rem;">🔄 ${escapeHtml(item.freqLabel || '')}</span>
+          </div>
+        </div>
+        <div class="flex-gap" style="flex-wrap:wrap;">
+          <label class="phc-price-wrap" title="السعر بالريال السعودي">
+            <input type="number" class="phc-price-input" min="0" max="5000" step="10" data-pcare-price="${escapeHtml(String(item.id))}" value="${Number(item.price) || 0}" />
+            <span class="text-muted" style="font-size:0.76rem;">ر.س</span>
+          </label>
+          <button type="button" class="btn btn-sm btn-peach" data-schedule-pcare="${escapeHtml(String(item.id))}" title="جدولة موعد عناية في جدول المواعيد">📅 جدولة</button>
+          <button type="button" class="btn btn-sm" style="padding:3px 7px;" data-del-pcare="${escapeHtml(String(item.id))}" title="حذف">✕</button>
+        </div>
+      </div>`
+      )
+      .join('');
+
+    const html = `
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <div class="phc-emblem">🩺</div>
+          <div>
+            <h2 class="card-title">🩺💅 التحليل الدوري الصحي والعناية الدورية (المشغل والأسنان)</h2>
+            <p class="card-sub">متابعة تحاليلكِ الصحية الدورية + خدمات العناية بالأسعار ومدمجة مباشرة مع جدول المواعيد</p>
+          </div>
+        </div>
+        <div class="flex-gap" style="flex-wrap:wrap;">
+          <span class="badge badge-gold">💰 الميزانية الشهرية التقديرية: ${monthlyCareTotal.toLocaleString('ar-SA')} ر.س/شهر</span>
+          ${upcomingEventPrepCost > 0 ? `<span class="badge badge-peach">✨ تجهيزات مناسبات قادمة: ${upcomingEventPrepCost.toLocaleString('ar-SA')} ر.س</span>` : ''}
+        </div>
+      </div>
+
+      <div class="phc-two-col">
+        <!-- Part A: Periodic Health Labs -->
+        <div class="glass-card-inner phc-panel">
+          <div class="flex-between mb-10">
+            <strong>🩺 أ. التحاليل الصحية الدورية</strong>
+            <span class="badge badge-sky">${labs.length} متابعات</span>
+          </div>
+          <div class="phc-list mb-10">${labsHtml}</div>
+          <div class="phc-add-row">
+            <input type="text" data-new-plab-name placeholder="إضافة تحليل أو فحص دوري..." />
+            <input type="text" data-new-plab-freq placeholder="التكرار (مثلاً: كل 6 أشهر)" style="max-width:145px;" />
+            <button type="button" class="btn btn-sm btn-mint" data-add-plab>+ إضافة</button>
+          </div>
+        </div>
+
+        <!-- Part B: Periodic Care List with SAR Prices -->
+        <div class="glass-card-inner phc-panel">
+          <div class="flex-between mb-10" style="flex-wrap:wrap; gap:6px;">
+            <strong>💅 ب. العناية الدورية بالأسعار (مدمجة بالمواعيد)</strong>
+            <span class="badge badge-gold">≈ ${monthlyCareTotal.toLocaleString('ar-SA')} ر.س/شهر</span>
+          </div>
+          <div class="phc-list mb-10">${careHtml}</div>
+          <div class="phc-add-row">
+            <input type="text" data-new-pcare-name placeholder="خدمة عناية (مثلاً: تشقير، حمام مغربي)..." />
+            <input type="number" data-new-pcare-price min="0" max="5000" placeholder="السعر ر.س" style="max-width:95px;" />
+            <select data-new-pcare-freq style="max-width:130px;">
+              <option value="biweekly">كل أسبوعين</option>
+              <option value="monthly" selected>مرة بالشهر</option>
+              <option value="bimonthly">كل شهرين</option>
+              <option value="quarterly">كل 3 أشهر</option>
+              <option value="semiannual">كل 6 أشهر</option>
+            </select>
+            <button type="button" class="btn btn-sm btn-gold" data-add-pcare>+ إضافة</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    cards.forEach((card) => {
+      card.innerHTML = html;
+    });
   };
 
   let selectedShopRenewFilter = 'all';
@@ -16442,16 +23441,20 @@ window.AuraApp = (() => {
     const cfg = window.AuraSync.getCloudConfig() || {};
     const sb = App.state.supabaseConfig || {};
     const prof = App.state.profile || {};
+    const hasPin = /^\d{4}$/.test(String(App.state.privacyPin || ''));
+    const archiveCount = Array.isArray(App.state.dailyArchive) ? App.state.dailyArchive.length : 0;
     const statusText =
       st.mode === 'connected'
-        ? 'متصل بالسحابة ☁️'
+        ? 'متصل بسحابة Supabase ☁️'
         : st.mode === 'configured'
-        ? 'تم حفظ إعدادات Firebase (جاهز للتفعيل) ☁️'
-        : 'حفظ محلي نشط + بنية مهيأة للسحابة ✅';
+        ? 'تم حفظ إعدادات السحابة (جاهز للتفعيل) ☁️'
+        : 'حفظ محلي نشط + مزامنة سحابية جاهزة ✅';
     $('#syncStatusSummary').innerHTML = `
       <div class="flex-between mb-8"><strong>الحالة:</strong><span class="badge badge-mint">${statusText}</span></div>
-      <div class="text-muted">معرّف الجهاز: <code>${escapeHtml(st.deviceId)}</code> • الإصدار: v${st.schemaVersion}</div>
+      <div class="text-muted">معرّف الجهاز: <code>${escapeHtml(st.deviceId)}</code> • الإصدار: v${st.schemaVersion} • الأرشيف اليومي: ${archiveCount} يوم</div>
       <div class="text-muted mt-8">آخر حفظ محلي: ${st.lastLocalSave ? new Date(st.lastLocalSave).toLocaleString('ar-SA') : 'الآن'}</div>
+      <div class="text-muted mt-8">آخر مزامنة سحابية: ${st.lastCloudSync ? new Date(st.lastCloudSync).toLocaleString('ar-SA') : 'لم تتم بعد'}</div>
+      ${st.lastCloudError ? `<div class="text-muted mt-8" style="color:var(--accent-rose);">ملاحظة سحابية: ${escapeHtml(st.lastCloudError)}</div>` : ''}
     `;
     if ($('#firebaseProjectIdInput')) $('#firebaseProjectIdInput').value = cfg.projectId || '';
     if ($('#firebaseApiKeyInput')) $('#firebaseApiKeyInput').value = cfg.apiKey || '';
@@ -16460,6 +23463,15 @@ window.AuraApp = (() => {
     if ($('#syncProfileBirthDateInput')) $('#syncProfileBirthDateInput').value = prof.birthDate || '';
     if ($('#syncProfileHeightInput')) $('#syncProfileHeightInput').value = prof.heightCm || '';
     if ($('#syncProfileTargetWeightInput')) $('#syncProfileTargetWeightInput').value = prof.targetWeight || '';
+
+    // Privacy PIN UI state
+    if ($('#privacyPinStatusBadge')) {
+      $('#privacyPinStatusBadge').textContent = hasPin ? '🔒 مفعّل (4 أرقام)' : '🔓 غير مفعّل';
+      $('#privacyPinStatusBadge').className = `badge ${hasPin ? 'badge-mint' : 'badge-sky'}`;
+    }
+    if ($('#privacyPinInput')) $('#privacyPinInput').value = '';
+    if ($('#disablePrivacyPinBtn')) $('#disablePrivacyPinBtn').classList.toggle('hidden', !hasPin);
+    if ($('#lockAppNowBtn')) $('#lockAppNowBtn').classList.toggle('hidden', !hasPin);
   };
 
 
@@ -16894,7 +23906,58 @@ window.AuraApp = (() => {
       saveState();
       renderAll();
       showToast(category === 'guests' ? `🫖 تم تجهيز موعد الضيوف وقائمة المجلس (${hospitalityType})!` : '📅 تمت إضافة الموعد بنجاح!');
+
+      // Smart Event Prep Suggestion for happy events (🟡 مناسبة سعيدة / عيد / عزيمة)
+      const prepBanner = $('#smartEventPrepBanner');
+      if (prepBanner && category === 'event') {
+        const prepDate = shiftDateDays(date, -1);
+        pendingEventPrep = { title, eventDate: date, prepDate };
+        if ($('#smartEventPrepText')) {
+          $('#smartEventPrepText').textContent = `✨ مناسبة سعيدة (${title})! هل تودين تجهيز موعد (مشغل / أظافر / حنّاء) قبل المناسبة؟`;
+        }
+        if ($('#smartEventPrepDateBadge')) {
+          $('#smartEventPrepDateBadge').textContent = `📅 موعد التجهيز المقترح: ${prepDate}`;
+        }
+        prepBanner.classList.remove('hidden');
+      }
     });
+
+    if ($('#smartEventPrepBanner')) {
+      $('#smartEventPrepBanner').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-event-prep-opt]');
+        if (!btn) return;
+        const opt = btn.dataset.eventPrepOpt;
+        const banner = $('#smartEventPrepBanner');
+        if (opt === 'skip' || !pendingEventPrep) {
+          pendingEventPrep = null;
+          banner.classList.add('hidden');
+          return;
+        }
+        const PRESETS = {
+          nails: { label: '💅 تجهيز أظافر ومشغل', cost: 150, prep: ['عناية الأظافر', 'تصفيف الشعر / المشغل'] },
+          henna: { label: '🌿 نقش حنّاء للمناسبة', cost: 120, prep: ['حجز نقاشة الحنّاء', 'ترطيب اليدين قبل النقش'] },
+          full: { label: '✨ باقة تجهيز كاملة (مشغل + أظافر + حنّاء)', cost: 320, prep: ['عناية الأظافر والبديكير', 'نقش حنّاء', 'تصفيف الشعر والمشغل'] }
+        };
+        const chosen = PRESETS[opt];
+        if (chosen) {
+          App.state.fitness.appointments.push({
+            id: Date.now() + 1,
+            title: `${chosen.label} — قبل ${pendingEventPrep.title}`,
+            date: pendingEventPrep.prepDate,
+            category: 'event',
+            cost: chosen.cost,
+            prep: chosen.prep,
+            prepDone: chosen.prep.map(() => false)
+          });
+          saveState();
+          renderAll();
+          if (e.clientX) burstSparkles(e.clientX, e.clientY);
+          showToast(`✨ تمت جدولة "${chosen.label}" في ${pendingEventPrep.prepDate} وإدراج التكلفة (${chosen.cost} ر.س) في الميزانية!`);
+        }
+        pendingEventPrep = null;
+        banner.classList.add('hidden');
+      });
+    }
 
     // Cloud Sync, Supabase & Profile Modal
     $('#openSyncModalBtn').addEventListener('click', () => {
@@ -16936,6 +23999,82 @@ window.AuraApp = (() => {
       renderSyncModal();
       showToast('تم مسح إعدادات السحابة والعودة للإعدادات الافتراضية.');
     });
+
+    // Full Cloud Sync Now Button (`auraflow_backup` + `daily_health`)
+    if ($('#syncAllCloudNowBtn')) {
+      $('#syncAllCloudNowBtn').addEventListener('click', async () => {
+        const btn = $('#syncAllCloudNowBtn');
+        const origLabel = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = '⏳ جاري المزامنة...';
+        try {
+          let cloudRes = { ok: false, error: 'AuraSync غير متوفر' };
+          if (window.AuraSync && typeof window.AuraSync.syncAllWithSupabase === 'function') {
+            cloudRes = await window.AuraSync.syncAllWithSupabase(App.state, App.defaultState);
+          }
+          if (cloudRes && cloudRes.ok && cloudRes.direction === 'pulled' && cloudRes.state) {
+            App.state = cloudRes.state;
+            renderAll();
+          }
+          await fetchHealthFromSupabase(false);
+          renderSyncModal();
+          if (cloudRes && cloudRes.ok) {
+            showToast(
+              cloudRes.direction === 'pulled'
+                ? '☁️ تم جلب أحدث نسخة من السحابة ومزامنة صحتي بنجاح ✨'
+                : '☁️ تم حفظ كامل بياناتكِ في السحابة (auraflow_backup) ومزامنة صحتي بنجاح ✨'
+            );
+          } else {
+            showToast(`⚠️ تعذّرت المزامنة مع auraflow_backup: ${(cloudRes && cloudRes.error) || 'تحققي من الاتصال'}`);
+          }
+        } catch (err) {
+          showToast('⚠️ حدث خطأ أثناء المزامنة السحابية — تحققي من الاتصال.');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origLabel;
+        }
+      });
+    }
+
+    // Optional 4-Digit Privacy PIN Lock Controls
+    if ($('#savePrivacyPinBtn')) {
+      $('#savePrivacyPinBtn').addEventListener('click', () => {
+        const raw = ($('#privacyPinInput') && $('#privacyPinInput').value.trim()) || '';
+        if (!/^\d{4}$/.test(raw)) {
+          return showToast('🔒 يرجى إدخال 4 أرقام صحيحة لرمز الخصوصية (مثلاً: 1234)');
+        }
+        App.state.privacyPin = raw;
+        try {
+          sessionStorage.setItem('auraflow_pin_unlocked_v1', '1');
+        } catch {}
+        saveState();
+        renderSyncModal();
+        showToast('🔒✨ تم تفعيل وحفظ رمز الخصوصية (4 أرقام) بنجاح!');
+      });
+    }
+    if ($('#disablePrivacyPinBtn')) {
+      $('#disablePrivacyPinBtn').addEventListener('click', () => {
+        App.state.privacyPin = '';
+        saveState();
+        renderSyncModal();
+        showToast('🔓 تم إلغاء قفل الخصوصية.');
+      });
+    }
+    if ($('#lockAppNowBtn')) {
+      $('#lockAppNowBtn').addEventListener('click', () => {
+        closeModal('syncModal');
+        if (App.showPrivacyLock) App.showPrivacyLock(true);
+      });
+    }
+
+    if (window.AuraSync && typeof window.AuraSync.onStatusChange === 'function') {
+      window.AuraSync.onStatusChange((st) => {
+        const dot = $('#syncStatusDot');
+        if (dot) {
+          dot.classList.toggle('connected', st.mode === 'connected');
+        }
+      });
+    }
 
     // Personal Biometrics Save (Fitness Tab)
     if ($('#saveBiometricsBtn')) {
@@ -17215,6 +24354,15 @@ window.AuraApp = (() => {
           return;
         }
 
+        const skinGrocBtn = e.target.closest('[data-skin-grocery]');
+        if (skinGrocBtn) {
+          const prod = sp.products.find((p) => p.id === skinGrocBtn.dataset.skinGrocery);
+          if (prod && addToGroceries) {
+            addToGroceries(`${prod.name} (عناية بالبشرة)`, 'mine');
+          }
+          return;
+        }
+
         const delBtn = e.target.closest('[data-skin-del]');
         if (delBtn) {
           sp.products = sp.products.filter((p) => p.id !== delBtn.dataset.skinDel);
@@ -17251,23 +24399,55 @@ window.AuraApp = (() => {
       }
     });
 
+    if ($('#toggleOverviewWeeklyChartBtn') && $('#overviewWeeklyHealthWrap')) {
+      $('#toggleOverviewWeeklyChartBtn').addEventListener('click', () => {
+        const wrap = $('#overviewWeeklyHealthWrap');
+        const btn = $('#toggleOverviewWeeklyChartBtn');
+        const isHidden = wrap.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', String(!isHidden));
+        btn.textContent = isHidden
+          ? '📊 عرض الرسم البياني الأسبوعي 🔽'
+          : '📊 إخفاء الرسم البياني الأسبوعي 🔼';
+        if (!isHidden) {
+          renderWeeklyHealthChart();
+        }
+      });
+    }
+
 
     // Delegated Clicks for Health, Fitness, Wardrobe & Vault
     document.addEventListener('click', (e) => {
-      const t = e.target.closest('[data-toggle-bag], [data-del-bag], [data-del-outfit], [data-toggle-shoprenew], [data-del-shoprenew], [data-toggle-audit], [data-del-audit], [data-mood-day], [data-toggle-supp], [data-del-supp], [data-renew-item], [data-toggle-workout], [data-view-inbody], [data-edit-inbody], [data-del-inbody], [data-toggle-prep], [data-del-appt], [data-export-ics], [data-move-insp], [data-grocery-insp], [data-del-insp], [data-toggle-spot-verdict], [data-del-spot]');
+      const t = e.target.closest('[data-toggle-bag], [data-del-bag], [data-del-outfit], [data-toggle-shoprenew], [data-del-shoprenew], [data-toggle-audit], [data-del-audit], [data-mood-day], [data-toggle-supp], [data-supp-grocery], [data-del-supp], [data-renew-item], [data-toggle-workout], [data-start-workout-timer], [data-view-inbody], [data-edit-inbody], [data-del-inbody], [data-toggle-prep], [data-del-appt], [data-export-ics], [data-move-insp], [data-grocery-insp], [data-del-insp], [data-toggle-spot-verdict], [data-del-spot]');
       if (!t) return;
 
       if (t.dataset.moodDay) {
         editingMoodDay = t.dataset.moodDay;
         if ($('#moodModalTitle')) $('#moodModalTitle').textContent = `مزاج يوم ${editingMoodDay}`;
         openModal('moodModal');
+      } else if (t.dataset.suppGrocery) {
+        const s = App.state.health.supplements.find((x) => String(x.id) === t.dataset.suppGrocery);
+        if (s && addToGroceries) {
+          addToGroceries(`${s.name} (مكمل)`, 'mine');
+        }
       } else if (t.dataset.toggleSupp) {
         const s = App.state.health.supplements.find((x) => String(x.id) === t.dataset.toggleSupp);
         if (s) {
           s.done = !s.done;
           if (s.done) burstSparkles(e.clientX, e.clientY);
+          const isIronSupp = /حديد|iron/i.test(String(s.name || ''));
+          if (isIronSupp) {
+            if (s.done && App.triggerIronTakenCountdown) {
+              App.triggerIronTakenCountdown(s.name);
+            } else if (!s.done && App.clearIronCountdown) {
+              App.clearIronCountdown();
+            }
+          }
+          if (App.recordHabitCompletion) {
+            App.recordHabitCompletion(`supp-${s.id}`, s.name, s.done);
+          }
           saveState();
           renderHealth();
+          if (App.renderNextStepNow) App.renderNextStepNow();
         }
       } else if (t.dataset.delSupp) {
         const removed = App.state.health.supplements.find((x) => String(x.id) === t.dataset.delSupp);
@@ -17294,6 +24474,24 @@ window.AuraApp = (() => {
           saveState();
           renderHealth();
           if (App.renderKitchen) App.renderKitchen();
+        }
+      } else if (t.dataset.startWorkoutTimer) {
+        const w = App.state.fitness.workouts.find((x) => x.id === t.dataset.startWorkoutTimer);
+        if (w && App.startFloatingTimer) {
+          const mins = Math.max(1, Number(t.dataset.workoutMins) || 10);
+          App.startFloatingTimer(
+            `🧘‍♀️ ${w.name}`,
+            mins * 60,
+            () => {
+              w.done = true;
+              if (App.recordHabitCompletion) App.recordHabitCompletion(`workout-${w.id}`, w.name, true);
+              saveState();
+              renderFitness();
+              showToast(`🎉 أحسنتِ! أنهيتِ تمرين "${w.name}" بنجاح!`);
+            },
+            { category: 'workout' }
+          );
+          showToast(`⏱️ بدأ مؤقت التمرين (${mins} دقيقة) — اضغطي "🖥️ ملء الشاشة" من الشريط السفلي!`);
         }
       } else if (t.dataset.toggleWorkout) {
         const w = App.state.fitness.workouts.find((x) => x.id === t.dataset.toggleWorkout);
@@ -17478,7 +24676,416 @@ window.AuraApp = (() => {
         }
       }
     });
+
+    // Pregnancy Preparation & Medical Follow-up Events
+    const addPregPrepItem = () => {
+      const pp = ensurePregnancyPrepState();
+      const text = ($('#pregPrepItemInput') && $('#pregPrepItemInput').value.trim()) || '';
+      if (!text) return showToast('اكتبي الفحص أو الخطوة الطبية أولاً 🌸');
+      pp.checklist.push({ id: `pp-${Date.now()}`, text, done: false });
+      $('#pregPrepItemInput').value = '';
+      saveState();
+      renderPregnancyPrep();
+      showToast('🌸 تمت إضافة الخطوة الطبية إلى خطة الاستعداد للحمل');
+    };
+    if ($('#addPregPrepItemBtn')) $('#addPregPrepItemBtn').addEventListener('click', addPregPrepItem);
+    if ($('#pregPrepItemInput')) {
+      $('#pregPrepItemInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addPregPrepItem();
+        }
+      });
+    }
+
+    const savePregNotes = (silent = false) => {
+      const pp = ensurePregnancyPrepState();
+      pp.medicalNotes = ($('#pregPrepNotesInput') && $('#pregPrepNotesInput').value) || '';
+      pp.notesUpdatedAt = todayISO();
+      saveState();
+      if ($('#pregPrepNotesSavedAt')) {
+        $('#pregPrepNotesSavedAt').textContent = `آخر حفظ: ${pp.notesUpdatedAt} 🔒`;
+      }
+      if (!silent) showToast('📝 تم حفظ الملاحظات الطبية وتوصيات الطبيبة');
+    };
+    if ($('#savePregPrepNotesBtn')) $('#savePregPrepNotesBtn').addEventListener('click', () => savePregNotes(false));
+    if ($('#pregPrepNotesInput')) $('#pregPrepNotesInput').addEventListener('blur', () => savePregNotes(true));
+
+    document.addEventListener('click', (e) => {
+      const togglePreg = e.target.closest('[data-toggle-preg-item]');
+      if (togglePreg) {
+        const pp = ensurePregnancyPrepState();
+        const item = pp.checklist.find((x) => String(x.id) === String(togglePreg.dataset.togglePregItem));
+        if (item) {
+          item.done = !item.done;
+          if (item.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderPregnancyPrep();
+        }
+        return;
+      }
+      const editPreg = e.target.closest('[data-edit-preg-item]');
+      if (editPreg) {
+        const pp = ensurePregnancyPrepState();
+        const item = pp.checklist.find((x) => String(x.id) === String(editPreg.dataset.editPregItem));
+        if (!item) return;
+        const updated = window.prompt('تعديل الخطوة الطبية:', item.text);
+        if (updated && updated.trim()) {
+          item.text = updated.trim();
+          saveState();
+          renderPregnancyPrep();
+          showToast('✏️ تم تعديل الخطوة الطبية');
+        }
+        return;
+      }
+      const delPreg = e.target.closest('[data-del-preg-item]');
+      if (delPreg) {
+        const pp = ensurePregnancyPrepState();
+        const idx = pp.checklist.findIndex((x) => String(x.id) === String(delPreg.dataset.delPregItem));
+        if (idx === -1) return;
+        const removed = pp.checklist[idx];
+        pp.checklist.splice(idx, 1);
+        saveState();
+        renderPregnancyPrep();
+        showToast(`🗑️ تم حذف "${removed.text}"`, {
+          onUndo: () => {
+            pp.checklist.splice(idx, 0, removed);
+            saveState();
+            renderPregnancyPrep();
+          }
+        });
+      }
+
+      // Specialist Products Warehouse & Visit Summary Mode Actions
+      const openSummaryBtn = e.target.closest('[data-open-specialist-summary]');
+      if (openSummaryBtn) {
+        openVisitSummaryModal(openSummaryBtn.dataset.openSpecialistSummary || 'stock');
+        return;
+      }
+
+      const ssGrocBtn = e.target.closest('[data-ss-grocery]');
+      if (ssGrocBtn) {
+        const stock = ensureSpecialistStock();
+        const prod = stock.find((x) => String(x.id) === String(ssGrocBtn.dataset.ssGrocery));
+        if (prod && addToGroceries) {
+          addToGroceries(`${prod.name} (الرشاقة السعيدة)`, 'mine');
+        }
+        return;
+      }
+
+      const ssRoutineBtn = e.target.closest('[data-ss-routine]');
+      if (ssRoutineBtn) {
+        openRoutineReplaceModal(ssRoutineBtn.dataset.ssRoutine);
+        return;
+      }
+
+      const ssDelBtn = e.target.closest('[data-ss-del]');
+      if (ssDelBtn) {
+        const stock = ensureSpecialistStock();
+        const idx = stock.findIndex((x) => String(x.id) === String(ssDelBtn.dataset.ssDel));
+        if (idx >= 0) {
+          const [removed] = stock.splice(idx, 1);
+          saveState();
+          renderSpecialistStock();
+          showToast(`🗑️ تم حذف "${removed.name}" من المستودع`, {
+            onUndo: () => {
+              stock.splice(idx, 0, removed);
+              saveState();
+              renderSpecialistStock();
+            }
+          });
+        }
+        return;
+      }
+
+      const ssAddBtn = e.target.closest('[data-ss-add-btn]');
+      if (ssAddBtn) {
+        const container = ssAddBtn.closest('.specialist-stock-container');
+        if (!container) return;
+        const name = (container.querySelector('[data-ss-new-name]') && container.querySelector('[data-ss-new-name]').value.trim()) || '';
+        const qty = (container.querySelector('[data-ss-new-qty]') && container.querySelector('[data-ss-new-qty]').value.trim()) || 'متوفر';
+        const timing = (container.querySelector('[data-ss-new-timing]') && container.querySelector('[data-ss-new-timing]').value.trim()) || 'حسب الخطة';
+        const status = (container.querySelector('[data-ss-new-status]') && container.querySelector('[data-ss-new-status]').value) || 'available';
+        if (!name) return;
+        const stock = ensureSpecialistStock();
+        stock.push({
+          id: `ss-${Date.now()}`,
+          name,
+          qty,
+          timing,
+          status,
+          routinePhase: 'noon'
+        });
+        saveState();
+        renderSpecialistStock();
+        showToast(`🌿 تمت إضافة "${name}" إلى مستودع الرشاقة السعيدة!`);
+      }
+    });
+
+    // Specialist Stock Status & Quantity Changes (Synced across Health & Kitchen)
+    document.addEventListener('change', (e) => {
+      const statusSel = e.target.closest('[data-ss-status]');
+      if (statusSel) {
+        const stock = ensureSpecialistStock();
+        const item = stock.find((x) => String(x.id) === String(statusSel.dataset.ssStatus));
+        if (item) {
+          item.status = statusSel.value;
+          saveState();
+          renderSpecialistStock();
+          const m = SPECIALIST_STATUS_META[item.status] || SPECIALIST_STATUS_META.available;
+          showToast(`🌿 تم تحديث حالة "${item.name}" إلى: ${m.label}`);
+        }
+        return;
+      }
+
+      const qtyInp = e.target.closest('[data-ss-qty]');
+      if (qtyInp) {
+        const stock = ensureSpecialistStock();
+        const item = stock.find((x) => String(x.id) === String(qtyInp.dataset.ssQty));
+        if (item) {
+          item.qty = qtyInp.value.trim();
+          saveState();
+          renderSpecialistStock();
+          showToast(`📦 تم حفظ كمية "${item.name}"!`);
+        }
+      }
+    });
+
+    // Fitness Full Visit Summary Mode Button & Direct Copy Button
+    if ($('#openVisitSummaryBtn')) {
+      $('#openVisitSummaryBtn').addEventListener('click', () => openVisitSummaryModal('full'));
+    }
+
+    if ($('#copySpecialistVisitDirectBtn')) {
+      $('#copySpecialistVisitDirectBtn').addEventListener('click', async () => {
+        const summary = buildFullVisitSummary();
+        lastVisitSummaryText = summary.text;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(summary.text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = summary.text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          showToast('🩺 تم نسخ ملخص زيارة الأخصائية (InBody + متوسط الخطوات والنوم + الماء + المنتجات) بنجاح! 📋');
+        } catch {
+          openVisitSummaryModal('full');
+          showToast('📋 تم فتح ملخص الزيارة لنسخه مباشرة');
+        }
+      });
+    }
+
+    // Copy Visit Summary Button
+    if ($('#copyVisitSummaryBtn')) {
+      $('#copyVisitSummaryBtn').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(lastVisitSummaryText);
+          showToast('📋 تم نسخ ملخص الزيارة إلى الحافظة بنجاح!');
+        } catch {
+          showToast('📋 يمكنكِ تحديد النص ونسخه مباشرة');
+        }
+      });
+    }
+
+    // Routine Replace Modal Phase Change & Confirm
+    if ($('#routineReplacePhaseSelect')) {
+      $('#routineReplacePhaseSelect').addEventListener('change', (e) => {
+        populateRoutineReplaceTargets(e.target.value);
+      });
+    }
+
+    if ($('#confirmRoutineReplaceBtn')) {
+      $('#confirmRoutineReplaceBtn').addEventListener('click', () => {
+        const stock = ensureSpecialistStock();
+        const prod = stock.find((x) => String(x.id) === String(activeReplaceProdId));
+        if (!prod) return;
+        const phaseId = ($('#routineReplacePhaseSelect') && $('#routineReplacePhaseSelect').value) || 'morning';
+        const targetId = ($('#routineReplaceTargetSelect') && $('#routineReplaceTargetSelect').value) || '__add__';
+        const time = ($('#routineReplaceTimeInput') && $('#routineReplaceTimeInput').value.trim()) || '';
+
+        const dr = App.state.dailyRoutine;
+        if (!dr || !Array.isArray(dr.phases)) return;
+        const ph = dr.phases.find((p) => p.id === phaseId) || dr.phases[0];
+        if (!ph) return;
+        ph.tasks = ph.tasks || [];
+
+        const newText = `${prod.name} — ${prod.timing || 'حسب الخطة'} 🌿`;
+        if (targetId === '__add__') {
+          ph.tasks.push({
+            id: `dr-ss-${Date.now()}`,
+            text: newText,
+            time,
+            priority: 'essential',
+            fastingHint: newText,
+            done: false
+          });
+          showToast(`✨ تم إدراج "${prod.name}" في روتينكِ اليومي!`);
+        } else {
+          const existing = ph.tasks.find((t) => String(t.id) === String(targetId));
+          if (existing) {
+            existing.text = newText;
+            if (time) existing.time = time;
+            existing.priority = 'essential';
+            existing.fastingHint = newText;
+            existing.done = false;
+            showToast(`🔄 تم استبدال المهمة بـ "${prod.name}" في روتينكِ اليومي!`);
+          }
+        }
+        prod.routinePhase = phaseId;
+        saveState();
+        closeModal('routineReplaceModal');
+        renderAll();
+      });
+    }
+
+    // Periodic Health Labs & Care Budget Delegated Events
+    document.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-periodic-health-card]');
+      if (!card) return;
+      const { labs, care } = ensurePeriodicHealthCareState();
+
+      const toggleLab = e.target.closest('[data-toggle-plab]');
+      if (toggleLab) {
+        const lab = labs.find((l) => String(l.id) === toggleLab.dataset.togglePlab);
+        if (lab) {
+          lab.done = !lab.done;
+          saveState();
+          renderPeriodicHealthCare();
+        }
+        return;
+      }
+
+      const schedLab = e.target.closest('[data-schedule-plab]');
+      if (schedLab) {
+        const lab = labs.find((l) => String(l.id) === schedLab.dataset.schedulePlab);
+        if (lab) {
+          const targetDate = lab.nextDate || shiftDateDays(todayISO(), 7);
+          App.state.fitness.appointments.push({
+            id: Date.now(),
+            title: `🩺 ${lab.name}`,
+            date: targetDate,
+            category: 'medical',
+            prep: ['صيام حسب تعليمات المختبر إن لزم', 'إحضار الهوية / التأمين'],
+            prepDone: [false, false]
+          });
+          saveState();
+          renderAll();
+          showToast(`📅 تمت جدولة "${lab.name}" في جدول المواعيد بتاريخ ${targetDate}!`);
+        }
+        return;
+      }
+
+      const delLab = e.target.closest('[data-del-plab]');
+      if (delLab) {
+        App.state.health.periodicLabs = labs.filter((l) => String(l.id) !== delLab.dataset.delPlab);
+        saveState();
+        renderPeriodicHealthCare();
+        return;
+      }
+
+      if (e.target.closest('[data-add-plab]')) {
+        const nameInp = card.querySelector('[data-new-plab-name]');
+        const freqInp = card.querySelector('[data-new-plab-freq]');
+        const name = nameInp ? nameInp.value.trim() : '';
+        if (!name) return showToast('🩺 اكتبي اسم التحليل أو الفحص الدوري أولاً');
+        labs.push({
+          id: `lab-${Date.now()}`,
+          name,
+          freqLabel: (freqInp && freqInp.value.trim()) || 'دوري',
+          freqMonths: 3,
+          nextDate: '',
+          done: false
+        });
+        saveState();
+        renderPeriodicHealthCare();
+        showToast(`🩺 تمت إضافة "${name}" للتحاليل الدورية!`);
+        return;
+      }
+
+      const schedCare = e.target.closest('[data-schedule-pcare]');
+      if (schedCare) {
+        const item = care.find((c) => String(c.id) === schedCare.dataset.schedulePcare);
+        if (item) {
+          const targetDate = shiftDateDays(todayISO(), 3);
+          App.state.fitness.appointments.push({
+            id: Date.now(),
+            title: item.name,
+            date: targetDate,
+            category: 'event',
+            cost: Math.max(0, Number(item.price) || 0),
+            prep: [item.freqLabel || 'عناية دورية'],
+            prepDone: [false]
+          });
+          saveState();
+          renderAll();
+          showToast(`💅 تمت جدولة "${item.name}" في جدول المواعيد (${targetDate}) بتكلفة ${Number(item.price) || 0} ر.س!`);
+        }
+        return;
+      }
+
+      const delCare = e.target.closest('[data-del-pcare]');
+      if (delCare) {
+        App.state.health.periodicCareList = care.filter((c) => String(c.id) !== delCare.dataset.delPcare);
+        saveState();
+        renderPeriodicHealthCare();
+        return;
+      }
+
+      if (e.target.closest('[data-add-pcare]')) {
+        const nameInp = card.querySelector('[data-new-pcare-name]');
+        const priceInp = card.querySelector('[data-new-pcare-price]');
+        const freqSel = card.querySelector('[data-new-pcare-freq]');
+        const name = nameInp ? nameInp.value.trim() : '';
+        if (!name) return showToast('💅 اكتبي اسم خدمة العناية أولاً');
+        const freqKey = (freqSel && freqSel.value) || 'monthly';
+        const freqMeta = CARE_FREQ_OPTIONS[freqKey] || CARE_FREQ_OPTIONS.monthly;
+        care.push({
+          id: `care-${Date.now()}`,
+          name,
+          freqKey,
+          freqLabel: freqMeta.label,
+          monthlyFactor: freqMeta.factor,
+          price: Math.max(0, Number(priceInp && priceInp.value) || 0),
+          nextDate: ''
+        });
+        saveState();
+        renderPeriodicHealthCare();
+        showToast(`💅 تمت إضافة "${name}" وتحديث الميزانية الشهرية!`);
+      }
+    });
+
+    document.addEventListener('change', (e) => {
+      const card = e.target.closest('[data-periodic-health-card]');
+      if (!card) return;
+      const { labs, care } = ensurePeriodicHealthCareState();
+
+      if (e.target.dataset && e.target.dataset.plabDate) {
+        const lab = labs.find((l) => String(l.id) === e.target.dataset.plabDate);
+        if (lab) {
+          lab.nextDate = e.target.value || '';
+          saveState();
+          renderPeriodicHealthCare();
+        }
+        return;
+      }
+
+      if (e.target.dataset && e.target.dataset.pcarePrice) {
+        const item = care.find((c) => String(c.id) === e.target.dataset.pcarePrice);
+        if (item) {
+          item.price = Math.max(0, Number(e.target.value) || 0);
+          saveState();
+          renderPeriodicHealthCare();
+        }
+      }
+    });
   };
+
+  App.renderSpecialistStock = renderSpecialistStock;
+  App.renderPeriodicHealthCare = renderPeriodicHealthCare;
 
   App.renderHealth = renderHealth;
   App.renderSkincareProtocol = renderSkincareProtocol;
@@ -17498,13 +25105,11 @@ window.AuraApp = (() => {
 })();
 ```
 
----
-
 ## 8. spiritual-data.js
 
 - **المسار:** `spiritual-data.js`
 - **الوصف:** بيانات التقويم الهجري الثلاثي، الأدعية والزيارات والأذكار، المناسبات الدينية، وضوابط الفقه الجعفري في الطعام
-- **عدد الأسطر:** 809 سطر | **الحجم:** 80.01 KB
+- **عدد الأسطر:** 876 سطر | **الحجم:** 82.43 KB
 
 ```javascript
 /* ==========================================================================
@@ -18229,6 +25834,69 @@ window.AuraSpiritual = (() => {
     return list;
   };
 
+  // Calculate Moon Ecliptic Longitude (degrees 0..360) to detect Moon in Scorpio (210°-240°)
+  const getMoonEclipticLongitude = (date = new Date()) => {
+    const jd = date.getTime() / 86400000 + 2440587.5;
+    const d = jd - 2451545.0;
+    const rad = Math.PI / 180;
+    const L = (218.316 + 13.176396 * d) % 360;
+    const M = (134.963 + 13.064993 * d) % 360;
+    let lon = (L + 6.289 * Math.sin(M * rad)) % 360;
+    if (lon < 0) lon += 360;
+    return lon;
+  };
+
+  // Detect White Days (13-14-15), Moon in Scorpio, and Monthly Nahes Days
+  const NAHES_HIJRI_DAYS = [3, 5, 13, 16, 21, 24, 25];
+  const getLunarAlertsForDate = (jafariInfo, date = new Date()) => {
+    const alerts = [];
+    const day = Number(jafariInfo && jafariInfo.day) || 0;
+    const isWhiteDay = day >= 13 && day <= 15;
+    if (isWhiteDay) {
+      alerts.push({
+        id: 'white-days',
+        icon: '🌕',
+        label: `الأيام البيض (${day})`,
+        shortLabel: '🌕 الأيام البيض • يُستحب الصيام',
+        advice: 'يُستحب صيام الأيام البيض (13-14-15) والإكثار من الذكر والصدقة',
+        tone: 'mint'
+      });
+    }
+
+    const moonLon = getMoonEclipticLongitude(date);
+    const isMoonInScorpio = moonLon >= 210 && moonLon < 240;
+    if (isMoonInScorpio) {
+      alerts.push({
+        id: 'moon-scorpio',
+        icon: '🦂',
+        label: 'القمر في العقرب',
+        shortLabel: '🦂 القمر في العقرب • يُستحب الصدقة',
+        advice: 'القمر في برج العقرب — يُستحب إخراج صدقة لدفع النحس والبركة وتأجيل السفر أو البدء بأمور مصيرية',
+        tone: 'peach'
+      });
+    }
+
+    const isNahesDay = NAHES_HIJRI_DAYS.includes(day);
+    if (isNahesDay) {
+      alerts.push({
+        id: 'nahes-day',
+        icon: '🌿',
+        label: 'يوم نحس شهري',
+        shortLabel: '🌿 يوم صدقة (دفع النحس)',
+        advice: 'من الأيام التي يُستحب فيها إخراج الصدقة وقراءة المعوّذات لدفع النحس واستجلاب البركة',
+        tone: 'gold'
+      });
+    }
+
+    return {
+      isWhiteDay,
+      isMoonInScorpio,
+      isNahesDay,
+      moonLongitude: Math.round(moonLon * 10) / 10,
+      alerts
+    };
+  };
+
   const getDailyBundle = (date = new Date(), jafariOffset = -1) => {
     const gregorian = getGregorianDateInfo(date);
     const ummAlQura = getUmmAlQuraDateInfo(date);
@@ -18236,6 +25904,7 @@ window.AuraSpiritual = (() => {
     const weekly = WEEKLY_CONTENT[date.getDay()] || WEEKLY_CONTENT[0];
     const occasion = getOccasionForDate(jafari, date);
     const extraDeeds = getExtraDeedsForDate(jafari, date);
+    const lunarAlerts = getLunarAlertsForDate(jafari, date);
 
     return {
       gregorian,
@@ -18243,7 +25912,8 @@ window.AuraSpiritual = (() => {
       jafari,
       weekly,
       occasion,
-      extraDeeds
+      extraDeeds,
+      lunarAlerts
     };
   };
 
@@ -18311,6 +25981,7 @@ window.AuraSpiritual = (() => {
     getUmmAlQuraDateInfo,
     getJafariDateInfo,
     getDailyBundle,
+    getLunarAlertsForDate,
     EXTRA_TEXTS,
     JAFARI_FIQH_GEMINI_RULE,
     isFiqhHaramFood
@@ -18318,13 +25989,11 @@ window.AuraSpiritual = (() => {
 })();
 ```
 
----
-
 ## 9. sync.js
 
 - **المسار:** `sync.js`
 - **الوصف:** طبقة التخزين المحلي والمزامنة السحابية والترحيل الآمن للإعدادات وتصدير/استيراد JSON
-- **عدد الأسطر:** 490 سطر | **الحجم:** 19.65 KB
+- **عدد الأسطر:** 1021 سطر | **الحجم:** 43.81 KB
 
 ```javascript
 /* ==========================================================================
@@ -18339,7 +26008,15 @@ window.AuraSync = (() => {
   const STORAGE_KEY = 'auraflow_state_v2';
   const META_KEY = 'auraflow_sync_meta_v2';
   const CLOUD_CFG_KEY = 'auraflow_cloud_config_v1';
-  const SCHEMA_VERSION = 5;
+  const SCHEMA_VERSION = 7;
+  const DEFAULT_SUPABASE_URL = 'https://znpkpounwlsitjhrwfgm.supabase.co';
+  const DEFAULT_SUPABASE_KEY = 'sb_publishable_vmJdcvWGrl8hGdD-tkdRQA_vZHqIYCN';
+  const SUPABASE_BACKUP_TABLE = 'auraflow_backup';
+  const SUPABASE_BACKUP_ROW_ID = 'main';
+  const CLOUD_DEBOUNCE_MS = 3000;
+
+  let supabaseDebounceTimer = null;
+  let pendingCloudState = null;
 
   const getOrCreateDeviceId = () => {
     try {
@@ -18406,12 +26083,20 @@ window.AuraSync = (() => {
       'artStudio',
       'profile',
       'supabaseConfig',
-      'overviewWidgets'
+      'overviewWidgets',
+      'careerPath',
+      'husbandCorner',
+      'pregnancyPrep',
+      'collapsedCards'
     ].forEach((k) => {
       if (base[k] && parsed[k] && typeof parsed[k] === 'object') {
         merged[k] = { ...base[k], ...parsed[k] };
       }
     });
+
+    if (typeof merged.familyVisitMode !== 'boolean') {
+      merged.familyVisitMode = Boolean(base.familyVisitMode);
+    }
 
     if (!Array.isArray(merged.smartTasks)) {
       merged.smartTasks = base.smartTasks || [];
@@ -18501,8 +26186,34 @@ window.AuraSync = (() => {
       const parsedPantry = (parsed.kitchen && parsed.kitchen.pantry) || {};
       merged.kitchen.pantry = { ...base.kitchen.pantry, ...parsedPantry };
       if (!Array.isArray(merged.kitchen.pantry.categories) || !merged.kitchen.pantry.categories.length) {
-        merged.kitchen.pantry.categories = base.kitchen.pantry.categories;
+        merged.kitchen.pantry.categories = base.kitchen.pantry.categories.map((c) => ({
+          ...c,
+          items: Array.isArray(c.items) ? c.items.slice() : []
+        }));
+      } else {
+        merged.kitchen.pantry.categories = merged.kitchen.pantry.categories
+          .filter((c) => c && typeof c === 'object' && c.id && c.name)
+          .map((c) => ({
+            ...c,
+            items: Array.isArray(c.items) ? c.items : []
+          }));
       }
+    }
+
+    if (base.kitchen && base.kitchen.dailyCalories) {
+      const parsedCal = (parsed.kitchen && parsed.kitchen.dailyCalories) || {};
+      merged.kitchen.dailyCalories = {
+        ...base.kitchen.dailyCalories,
+        ...parsedCal,
+        calorieGoal: Number(parsedCal.calorieGoal) > 0 ? Number(parsedCal.calorieGoal) : base.kitchen.dailyCalories.calorieGoal,
+        proteinGoal: Number(parsedCal.proteinGoal) > 0 ? Number(parsedCal.proteinGoal) : base.kitchen.dailyCalories.proteinGoal,
+        lastDate: typeof parsedCal.lastDate === 'string' ? parsedCal.lastDate : (base.kitchen.dailyCalories.lastDate || ''),
+        collapsed: typeof parsedCal.collapsed === 'boolean' ? parsedCal.collapsed : Boolean(base.kitchen.dailyCalories.collapsed),
+        meals: Array.isArray(parsedCal.meals) ? parsedCal.meals : [],
+        historyByDay: (parsedCal.historyByDay && typeof parsedCal.historyByDay === 'object' && !Array.isArray(parsedCal.historyByDay))
+          ? parsedCal.historyByDay
+          : {}
+      };
     }
 
     // Ensure wardrobe arrays (including weekendBag) stay intact
@@ -18596,6 +26307,16 @@ window.AuraSync = (() => {
       merged.spiritual.prayersDoneByDay = {};
     }
 
+    // Ensure Health Periodic Labs & Periodic Care List stay intact
+    if (merged.health && base.health) {
+      if (!Array.isArray(merged.health.periodicLabs) || !merged.health.periodicLabs.length) {
+        merged.health.periodicLabs = (base.health.periodicLabs || []).map((x) => ({ ...x }));
+      }
+      if (!Array.isArray(merged.health.periodicCareList) || !merged.health.periodicCareList.length) {
+        merged.health.periodicCareList = (base.health.periodicCareList || []).map((x) => ({ ...x }));
+      }
+    }
+
     // Ensure Fitness 7-Day Health History, Planfit Workouts, Back Reach & Detailed InBody stay intact
     if (merged.fitness) {
       if (!Array.isArray(merged.fitness.healthHistory)) {
@@ -18608,17 +26329,27 @@ window.AuraSync = (() => {
       if (!validReachLevels.includes(merged.fitness.backReachLevel)) {
         merged.fitness.backReachLevel = 'start';
       }
-      // Upgrade legacy default workouts to Planfit 6-Week Shaping Plan + Face/Neck routine
+      // Upgrade workouts with Planfit Shaping Plan + Posture Correction + Pushup/Plank + Face/Neck routine (non-destructive)
+      const baseWorkouts = (base.fitness && base.fitness.workouts) || [];
       if (
         !Array.isArray(merged.fitness.workouts) ||
         !merged.fitness.workouts.length ||
         merged.fitness.workouts.some((w) => w && w.name === 'Yoga للمرونة والاسترخاء 🧘‍♀️')
       ) {
-        merged.fitness.workouts = (base.fitness && base.fitness.workouts) || [];
+        merged.fitness.workouts = baseWorkouts.map((bw) => ({ ...bw }));
+      } else if (!parsed.v36DataMigrated) {
+        const legacyDefaultIds = new Set(['w1', 'w-hip', 'w-birddog', 'w-ytw', 'w-doorway', 'w-shoulders', 'w-pushplank', 'w4', 'w5', 'w6']);
+        const doneById = new Map(merged.fitness.workouts.map((w) => [w && w.id, Boolean(w && w.done)]));
+        const customWorkouts = merged.fitness.workouts.filter((w) => w && !legacyDefaultIds.has(w.id));
+        merged.fitness.workouts = [
+          ...baseWorkouts.map((bw) => ({ ...bw, done: doneById.get(bw.id) || false })),
+          ...customWorkouts
+        ];
       }
-      // Preserve detailed InBody records & specialistNote; seed 2026-08-01 baseline if empty
+      // Preserve detailed InBody records & specialistNote; ensure 2026-08-01 baseline exists without removing manual records
+      const baseInbody = (base.fitness && base.fitness.inbody) || [];
       if (!Array.isArray(merged.fitness.inbody) || !merged.fitness.inbody.length) {
-        merged.fitness.inbody = (base.fitness && base.fitness.inbody) || [];
+        merged.fitness.inbody = baseInbody;
       } else {
         merged.fitness.inbody = merged.fitness.inbody.map((rec, idx) => ({
           ...rec,
@@ -18626,18 +26357,101 @@ window.AuraSync = (() => {
           specialistNote: typeof rec.specialistNote === 'string' ? rec.specialistNote : '',
           segmental: rec.segmental && typeof rec.segmental === 'object' ? { ...rec.segmental } : undefined
         }));
+        if (!parsed.v34DataSeeded && baseInbody.length) {
+          const hasBaseline = merged.fitness.inbody.some(
+            (r) => r && (r.id === 'ib-baseline-2026-08-01' || r.date === '2026-08-01')
+          );
+          if (!hasBaseline) {
+            merged.fitness.inbody.unshift({ ...baseInbody[0] });
+          }
+        }
       }
     }
 
-    // Ensure Therapeutic Skincare & Body Protocol structure stays intact
+    // Ensure Happy Fitness Specialist Stock (`health.specialistStock`) & Folic Acid Supplement stay intact
+    if (merged.health && base.health) {
+      if (!Array.isArray(merged.health.specialistStock) || !merged.health.specialistStock.length) {
+        merged.health.specialistStock = (base.health.specialistStock || []).map((x) => ({ ...x }));
+      }
+      if (!Array.isArray(merged.health.supplements)) {
+        merged.health.supplements = (base.health.supplements || []).map((s) => ({ ...s }));
+      } else if (!parsed.v39DataMigrated) {
+        const hasFolic = merged.health.supplements.some(
+          (s) => s && (s.id === 'supp-folic-acid' || String(s.name || '').includes('الفوليك'))
+        );
+        if (!hasFolic && Array.isArray(base.health.supplements) && base.health.supplements.length) {
+          merged.health.supplements.unshift({ ...base.health.supplements[0] });
+        }
+      }
+    }
+
+    // Ensure Therapeutic Skincare & Body Protocol structure stays intact (seed default products non-destructively)
     if (base.health && base.health.skincareProtocol) {
       const parsedSp = (parsed.health && parsed.health.skincareProtocol) || {};
       merged.health.skincareProtocol = { ...base.health.skincareProtocol, ...parsedSp };
       if (!Array.isArray(merged.health.skincareProtocol.plans) || !merged.health.skincareProtocol.plans.length) {
         merged.health.skincareProtocol.plans = base.health.skincareProtocol.plans;
       }
-      if (!Array.isArray(merged.health.skincareProtocol.products)) {
-        merged.health.skincareProtocol.products = base.health.skincareProtocol.products || [];
+      if (!Array.isArray(merged.health.skincareProtocol.products) || !merged.health.skincareProtocol.products.length) {
+        merged.health.skincareProtocol.products = (base.health.skincareProtocol.products || []).map((p) => ({ ...p }));
+      } else if (!parsed.v34DataSeeded) {
+        const existingSpIds = new Set(merged.health.skincareProtocol.products.map((p) => p && p.id));
+        (base.health.skincareProtocol.products || []).forEach((bp) => {
+          if (!existingSpIds.has(bp.id)) {
+            merged.health.skincareProtocol.products.push({ ...bp, appliedDates: [] });
+          }
+        });
+      }
+    }
+
+    // Ensure Kitchen Prep & Storage Guide + Freezer Stock (`kitchen.prepStorageGuide`) & Disliked Foods
+    if (merged.kitchen && base.kitchen) {
+      if (base.kitchen.prepStorageGuide) {
+        const parsedGuide = (parsed.kitchen && parsed.kitchen.prepStorageGuide) || {};
+        merged.kitchen.prepStorageGuide = {
+          ...base.kitchen.prepStorageGuide,
+          ...parsedGuide,
+          sections:
+            Array.isArray(parsedGuide.sections) && parsedGuide.sections.length
+              ? parsedGuide.sections
+              : base.kitchen.prepStorageGuide.sections,
+          quickSavers:
+            Array.isArray(parsedGuide.quickSavers) && parsedGuide.quickSavers.length
+              ? parsedGuide.quickSavers
+              : base.kitchen.prepStorageGuide.quickSavers,
+          customTips: Array.isArray(parsedGuide.customTips) ? parsedGuide.customTips : [],
+          freezerStock:
+            Array.isArray(parsedGuide.freezerStock) && parsedGuide.freezerStock.length
+              ? parsedGuide.freezerStock
+              : (base.kitchen.prepStorageGuide.freezerStock || []).map((f) => ({ ...f }))
+        };
+
+        // v36 migration: replace any air-fryer mentions with oven/pan method cleanly
+        if (!parsed.v36DataMigrated) {
+          const baseSectionsMap = new Map((base.kitchen.prepStorageGuide.sections || []).map((s) => [s.id, s]));
+          merged.kitchen.prepStorageGuide.sections = (merged.kitchen.prepStorageGuide.sections || []).map((sec) => {
+            const baseSec = baseSectionsMap.get(sec.id);
+            const hasAirFryer =
+              String(sec.title || '').includes('القلاية') ||
+              (Array.isArray(sec.tips) && sec.tips.some((t) => String(t || '').includes('القلاية')));
+            if (baseSec && (hasAirFryer || sec.id === 'ps-protein' || sec.id === 'ps-carbs')) {
+              return { ...baseSec, tips: [...baseSec.tips] };
+            }
+            return sec;
+          });
+          merged.kitchen.prepStorageGuide.quickSavers = (merged.kitchen.prepStorageGuide.quickSavers || []).map((qs) =>
+            String(qs || '').includes('القلاية')
+              ? 'تتبيل صدور الدجاج وتقسيمها لحصص فردية في الفريزر لتكون جاهزة للشوي في الفرن أو المقلاة خلال 15 دقيقة + غرف السلطة المقطعة مسبقاً 🥗'
+              : qs
+          );
+        }
+      }
+      if (!parsed.v34DataSeeded && merged.kitchen.pickyEater && Array.isArray(merged.kitchen.pickyEater.disliked)) {
+        ['الكبدة', 'الشبنت', 'البازلاء'].forEach((item) => {
+          if (!merged.kitchen.pickyEater.disliked.includes(item)) {
+            merged.kitchen.pickyEater.disliked.push(item);
+          }
+        });
       }
     }
 
@@ -18677,6 +26491,81 @@ window.AuraSync = (() => {
         weekly: Array.isArray(parsedReg.weekly) && parsedReg.weekly.length ? parsedReg.weekly : base.home.regularSchedule.weekly,
         periodic: Array.isArray(parsedReg.periodic) && parsedReg.periodic.length ? parsedReg.periodic : base.home.regularSchedule.periodic
       };
+
+      // v36 migration: upgrade default regularSchedule texts (including warm-water & lemon microwave) while keeping done flags & custom tasks
+      if (!parsed.v36DataMigrated) {
+        const upgradeRegGroup = (currentList, baseList, legacyIds) => {
+          const doneMap = new Map((currentList || []).map((t) => [t && t.id, Boolean(t && t.done)]));
+          const customItems = (currentList || []).filter((t) => t && !legacyIds.has(t.id));
+          return [
+            ...(baseList || []).map((bt) => ({ ...bt, done: doneMap.get(bt.id) || false })),
+            ...customItems
+          ];
+        };
+        merged.home.regularSchedule.daily = upgradeRegGroup(
+          merged.home.regularSchedule.daily,
+          base.home.regularSchedule.daily,
+          new Set(['reg-d1', 'reg-d2', 'reg-d3', 'reg-d4'])
+        );
+        merged.home.regularSchedule.weekly = upgradeRegGroup(
+          merged.home.regularSchedule.weekly,
+          base.home.regularSchedule.weekly,
+          new Set(['reg-w1', 'reg-w2', 'reg-w3', 'reg-w4', 'reg-w5', 'reg-w6', 'reg-w7'])
+        );
+        merged.home.regularSchedule.periodic = upgradeRegGroup(
+          merged.home.regularSchedule.periodic,
+          base.home.regularSchedule.periodic,
+          new Set(['reg-p1', 'reg-p2', 'reg-p3'])
+        );
+      }
+
+      // Ensure Apartment Cleaning Supplies Inventory (`home.cleaningSupplies`) stays intact
+      if (!Array.isArray(merged.home.cleaningSupplies) || (!merged.home.cleaningSupplies.length && !parsed.v36DataMigrated)) {
+        merged.home.cleaningSupplies = (base.home.cleaningSupplies || []).map((x) => ({ ...x }));
+      } else {
+        merged.home.cleaningSupplies = merged.home.cleaningSupplies.map((x, idx) => ({
+          id: (x && x.id) || `csup-${idx + 1}`,
+          name: String((x && x.name) || '').trim(),
+          status: x && (x.status === 'low' || x.status === 'out') ? x.status : 'available'
+        })).filter((x) => x.name);
+      }
+
+      // Ensure Moving Graduation & Archived Snapshot stay intact
+      if (typeof merged.home.movingGraduated !== 'boolean') {
+        merged.home.movingGraduated = false;
+      }
+      if (typeof merged.home.movingGraduatedDate !== 'string') {
+        merged.home.movingGraduatedDate = '';
+      }
+      if (merged.home.movingArchivedSnapshot !== null && typeof merged.home.movingArchivedSnapshot !== 'object') {
+        merged.home.movingArchivedSnapshot = null;
+      }
+
+      // Ensure Emergency Go-Bag (`home.goBag`) stays intact & seeded
+      if (!Array.isArray(merged.home.goBag) || (!merged.home.goBag.length && !parsed.v39DataMigrated)) {
+        merged.home.goBag = (base.home.goBag || []).map((x) => ({ ...x }));
+      } else {
+        merged.home.goBag = merged.home.goBag
+          .map((x, idx) => ({
+            id: (x && x.id) || `gb-${idx + 1}`,
+            text: String((x && x.text) || '').trim(),
+            done: Boolean(x && x.done)
+          }))
+          .filter((x) => x.text);
+      }
+    }
+
+    // Preserve `lastCleaned` date on every room task in `roomsSchedule`
+    if (Array.isArray(merged.roomsSchedule)) {
+      merged.roomsSchedule = merged.roomsSchedule.map((dayObj) => ({
+        ...dayObj,
+        tasks: Array.isArray(dayObj && dayObj.tasks)
+          ? dayObj.tasks.map((t) => ({
+              ...t,
+              lastCleaned: typeof (t && t.lastCleaned) === 'string' ? t.lastCleaned : ''
+            }))
+          : []
+      }));
     }
 
     // Ensure Flexible Daily Routine, Supplements & Medical Reminders (`dailyRoutine`) stay intact
@@ -18695,17 +26584,173 @@ window.AuraSync = (() => {
       if (!Array.isArray(merged.dailyRoutine.phases) || !merged.dailyRoutine.phases.length) {
         merged.dailyRoutine.phases = base.dailyRoutine.phases;
       } else {
-        merged.dailyRoutine.phases = merged.dailyRoutine.phases.map((ph, idx) => ({
-          ...(base.dailyRoutine.phases[idx] || {}),
-          ...ph,
-          tasks: Array.isArray(ph.tasks) ? ph.tasks : ((base.dailyRoutine.phases[idx] && base.dailyRoutine.phases[idx].tasks) || [])
-        }));
+        merged.dailyRoutine.phases = merged.dailyRoutine.phases.map((ph, idx) => {
+          const basePh = base.dailyRoutine.phases.find((bp) => bp.id === ph.id) || base.dailyRoutine.phases[idx] || {};
+          const baseTasks = Array.isArray(basePh.tasks) ? basePh.tasks : [];
+          const baseTaskMap = new Map(baseTasks.map((bt) => [bt.id, bt]));
+          let tasks = Array.isArray(ph.tasks)
+            ? ph.tasks.map((t) => {
+                const bt = baseTaskMap.get(t.id);
+                return {
+                  ...t,
+                  time: typeof t.time === 'string' ? t.time : (bt && bt.time) || '',
+                  priority:
+                    t.priority === 'essential' || t.priority === 'flexible'
+                      ? t.priority
+                      : (bt && bt.priority) || 'flexible',
+                  familyVisitHide: typeof t.familyVisitHide === 'boolean' ? t.familyVisitHide : Boolean(bt && bt.familyVisitHide)
+                };
+              })
+            : baseTasks.map((bt) => ({ ...bt }));
+
+          if (!parsed.v36DataMigrated) {
+            const existingIds = new Set(tasks.map((t) => t && t.id));
+            // Replace any air-fryer mention in dailyRoutine tasks and sync dr-m7 / dr-m6 metadata
+            tasks = tasks.map((t) => {
+              const bt = baseTaskMap.get(t.id);
+              const nextTask = { ...t };
+              if (String(nextTask.text || '').includes('القلاية')) {
+                nextTask.text = (bt && bt.text) || 'تتبيل صدور الدجاج وتقسيمها لحصص فردية في الفريزر لتكون جاهزة للشوي في الفرن أو المقلاة خلال 15 دقيقة + غرف السلطة المقطعة مسبقاً 🥗';
+              }
+              if (bt && (t.id === 'dr-m6' || t.id === 'dr-m7')) {
+                nextTask.familyVisitHide = true;
+                if (t.id === 'dr-m7' && t.text === 'إخراج البروتين من الفريزر لتجهيز الغداء/العشاء 🍗') {
+                  nextTask.text = bt.text;
+                }
+              }
+              return nextTask;
+            });
+            baseTasks.forEach((bt) => {
+              if (!existingIds.has(bt.id)) {
+                tasks.push({ ...bt });
+              }
+            });
+          }
+
+          return {
+            ...basePh,
+            ...ph,
+            tasks
+          };
+        });
       }
       if (!Array.isArray(merged.dailyRoutine.medicalReminders) || !merged.dailyRoutine.medicalReminders.length) {
         merged.dailyRoutine.medicalReminders = base.dailyRoutine.medicalReminders;
+      } else if (!parsed.v34DataSeeded) {
+        const existingMedIds = new Set(merged.dailyRoutine.medicalReminders.map((m) => m && m.id));
+        (base.dailyRoutine.medicalReminders || []).forEach((bm) => {
+          if (!existingMedIds.has(bm.id)) {
+            merged.dailyRoutine.medicalReminders.unshift({ ...bm });
+          }
+        });
       }
     }
 
+    // Ensure Career Path & Job Prep (`careerPath`) stays intact (seed defaults if empty)
+    if (base.careerPath) {
+      const parsedCp = (parsed.careerPath && typeof parsed.careerPath === 'object') ? parsed.careerPath : {};
+      merged.careerPath = { ...base.careerPath, ...parsedCp };
+      if (!merged.careerPath.targetRole || typeof merged.careerPath.targetRole !== 'string') {
+        merged.careerPath.targetRole = base.careerPath.targetRole || '';
+      }
+      if (!Array.isArray(merged.careerPath.skills) || (!merged.careerPath.skills.length && !parsed.v34DataSeeded)) {
+        merged.careerPath.skills = (base.careerPath.skills || []).map((s) => ({ ...s }));
+      } else if (!parsed.v36DataMigrated) {
+        const baseSkillMap = new Map((base.careerPath.skills || []).map((s) => [s.id, s]));
+        merged.careerPath.skills = merged.careerPath.skills.map((s) => {
+          const bs = baseSkillMap.get(s.id);
+          if (bs && (s.id === 'cs-lang' || s.id === 'cs-bi')) {
+            return { ...s, text: bs.text };
+          }
+          return s;
+        });
+      }
+      if (typeof merged.careerPath.learningStepsCount !== 'number') merged.careerPath.learningStepsCount = 0;
+      if (typeof merged.careerPath.lastLearningDate !== 'string') merged.careerPath.lastLearningDate = '';
+    }
+
+    // Ensure Mom's Store Assistance Tasks (`momStoreTasks`) stays intact (seed defaults if empty)
+    if (!Array.isArray(merged.momStoreTasks) || (!merged.momStoreTasks.length && !parsed.v34DataSeeded)) {
+      merged.momStoreTasks = Array.isArray(base.momStoreTasks) ? base.momStoreTasks.map((m) => ({ ...m })) : [];
+    } else if (!parsed.v36DataMigrated) {
+      const baseMomMap = new Map((base.momStoreTasks || []).map((m) => [m.id, m]));
+      merged.momStoreTasks = merged.momStoreTasks.map((m) => {
+        const bm = baseMomMap.get(m.id);
+        if (bm && (m.id === 'mom-2' || m.id === 'mom-4' || m.id === 'mom-5')) {
+          return { ...m, text: bm.text, category: bm.category };
+        }
+        return m;
+      });
+    }
+
+    // Ensure Husband Corner (`husbandCorner`) stays intact
+    if (base.husbandCorner) {
+      const parsedHc = (parsed.husbandCorner && typeof parsed.husbandCorner === 'object') ? parsed.husbandCorner : {};
+      merged.husbandCorner = { ...base.husbandCorner, ...parsedHc };
+      const parsedPrefs = (parsedHc.preferences && typeof parsedHc.preferences === 'object') ? parsedHc.preferences : {};
+      merged.husbandCorner.preferences = {
+        ...base.husbandCorner.preferences,
+        ...parsedPrefs
+      };
+      ['drink', 'food', 'sizes', 'loves'].forEach((pk) => {
+        if (typeof merged.husbandCorner.preferences[pk] !== 'string' || (!merged.husbandCorner.preferences[pk].trim() && !parsed.v34DataSeeded)) {
+          merged.husbandCorner.preferences[pk] = (base.husbandCorner.preferences && base.husbandCorner.preferences[pk]) || '';
+        }
+      });
+      if (!Array.isArray(merged.husbandCorner.weeklyTouches) || !merged.husbandCorner.weeklyTouches.length) {
+        merged.husbandCorner.weeklyTouches = base.husbandCorner.weeklyTouches;
+      }
+      if (!Array.isArray(merged.husbandCorner.occasions)) {
+        merged.husbandCorner.occasions = [];
+      }
+    }
+
+    // Ensure Pregnancy Preparation (`pregnancyPrep`) stays intact
+    if (base.pregnancyPrep) {
+      const parsedPp = (parsed.pregnancyPrep && typeof parsed.pregnancyPrep === 'object') ? parsed.pregnancyPrep : {};
+      merged.pregnancyPrep = { ...base.pregnancyPrep, ...parsedPp };
+      if (!Array.isArray(merged.pregnancyPrep.checklist) || !merged.pregnancyPrep.checklist.length) {
+        merged.pregnancyPrep.checklist = base.pregnancyPrep.checklist;
+      }
+      if (typeof merged.pregnancyPrep.medicalNotes !== 'string') {
+        merged.pregnancyPrep.medicalNotes = '';
+      }
+      if (typeof merged.pregnancyPrep.notesUpdatedAt !== 'string') {
+        merged.pregnancyPrep.notesUpdatedAt = '';
+      }
+    }
+
+    // Ensure End-of-Day Reviews array stays intact
+    if (!Array.isArray(merged.endOfDayReviews)) {
+      merged.endOfDayReviews = [];
+    }
+
+    // Ensure Smart Collapsible Cards State (`collapsedCards`) stays intact
+    if (!merged.collapsedCards || typeof merged.collapsedCards !== 'object' || Array.isArray(merged.collapsedCards)) {
+      merged.collapsedCards = { ...(base.collapsedCards || {}) };
+    }
+
+    // Ensure Optional 4-Digit Privacy PIN (`privacyPin`) stays intact
+    if (typeof merged.privacyPin !== 'string' || (merged.privacyPin !== '' && !/^\d{4}$/.test(merged.privacyPin))) {
+      merged.privacyPin = '';
+    }
+
+    // Ensure Auto Daily Reset fields (`lastActiveDate` & `dailyArchive`) stay intact
+    if (typeof merged.lastActiveDate !== 'string') {
+      merged.lastActiveDate = '';
+    }
+    if (!Array.isArray(merged.dailyArchive)) {
+      merged.dailyArchive = [];
+    }
+
+    // Ensure Late Wakeup Mode date (`lateWakeupDate`) stays intact
+    if (typeof merged.lateWakeupDate !== 'string') {
+      merged.lateWakeupDate = '';
+    }
+
+    merged.v34DataSeeded = true;
+    merged.v36DataMigrated = true;
+    merged.v39DataMigrated = true;
     return merged;
   };
 
@@ -18720,7 +26765,154 @@ window.AuraSync = (() => {
     }
   };
 
-  const saveLocal = (state) => {
+  const getSupabaseBackupEndpoint = (state) => {
+    const cfg = (state && state.supabaseConfig) || {};
+    const rawUrl = String(cfg.url || DEFAULT_SUPABASE_URL).trim().replace(/\/+$/, '');
+    const baseOrigin = rawUrl.includes('/rest/v1/') ? rawUrl.split('/rest/v1/')[0] : rawUrl;
+    const key = String(cfg.anonKey || DEFAULT_SUPABASE_KEY).trim();
+    if (!baseOrigin || !key) return null;
+    return {
+      endpoint: `${baseOrigin}/rest/v1/${SUPABASE_BACKUP_TABLE}`,
+      key
+    };
+  };
+
+  const pushToSupabaseBackup = async (state) => {
+    const ep = getSupabaseBackupEndpoint(state);
+    if (!ep) return { ok: false, error: 'Supabase غير مُعدّ' };
+    const nowIso = new Date().toISOString();
+    const payload = {
+      ...state,
+      _sync: {
+        schemaVersion: SCHEMA_VERSION,
+        updatedAt: nowIso,
+        deviceId
+      }
+    };
+    try {
+      const res = await fetch(`${ep.endpoint}?on_conflict=id`, {
+        method: 'POST',
+        headers: {
+          apikey: ep.key,
+          Authorization: `Bearer ${ep.key}`,
+          'Content-Type': 'application/json',
+          Prefer: 'resolution=merge-duplicates,return=minimal'
+        },
+        body: JSON.stringify({
+          id: SUPABASE_BACKUP_ROW_ID,
+          state_json: payload,
+          updated_at: nowIso,
+          device_id: deviceId
+        })
+      });
+      if (!res.ok) {
+        const errText = await res.text().catch(() => '');
+        throw new Error(`HTTP ${res.status}${errText ? `: ${errText.slice(0, 120)}` : ''}`);
+      }
+      const meta = getMeta();
+      localStorage.setItem(
+        META_KEY,
+        JSON.stringify({ ...meta, deviceId, lastCloudSync: nowIso, lastCloudError: '' })
+      );
+      notifyStatus(getStatus());
+      return { ok: true, updatedAt: nowIso };
+    } catch (err) {
+      const msg = (err && err.message) || 'تعذّر الحفظ السحابي';
+      const meta = getMeta();
+      try {
+        localStorage.setItem(META_KEY, JSON.stringify({ ...meta, lastCloudError: msg }));
+      } catch {}
+      notifyStatus(getStatus());
+      return { ok: false, error: msg };
+    }
+  };
+
+  const scheduleSupabasePush = (state) => {
+    pendingCloudState = state;
+    if (supabaseDebounceTimer) clearTimeout(supabaseDebounceTimer);
+    supabaseDebounceTimer = setTimeout(() => {
+      supabaseDebounceTimer = null;
+      const toPush = pendingCloudState;
+      pendingCloudState = null;
+      if (toPush) {
+        pushToSupabaseBackup(toPush).catch(() => {});
+      }
+    }, CLOUD_DEBOUNCE_MS);
+  };
+
+  const pullFromSupabaseBackup = async (defaultStateFactory, localState, options = {}) => {
+    const ep = getSupabaseBackupEndpoint(localState);
+    if (!ep) return { ok: false, direction: 'none', error: 'Supabase غير مُعدّ' };
+    try {
+      const url = `${ep.endpoint}?id=eq.${encodeURIComponent(SUPABASE_BACKUP_ROW_ID)}&select=id,state_json,updated_at,device_id&limit=1`;
+      const res = await fetch(url, {
+        method: 'GET',
+        cache: 'no-store',
+        headers: {
+          apikey: ep.key,
+          Authorization: `Bearer ${ep.key}`,
+          Accept: 'application/json'
+        }
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const rows = await res.json();
+      if (!Array.isArray(rows) || !rows.length || !rows[0] || !rows[0].state_json) {
+        return { ok: true, direction: 'empty', state: localState };
+      }
+      const row = rows[0];
+      const remoteState = typeof row.state_json === 'string' ? JSON.parse(row.state_json) : row.state_json;
+      const remoteUpdatedAt = row.updated_at || (remoteState && remoteState._sync && remoteState._sync.updatedAt) || '';
+      const meta = getMeta();
+      const localUpdatedAt =
+        (localState && localState._sync && localState._sync.updatedAt) || meta.lastLocalSave || '';
+
+      const remoteTs = remoteUpdatedAt ? new Date(remoteUpdatedAt).getTime() : 0;
+      const localTs = localUpdatedAt ? new Date(localUpdatedAt).getTime() : 0;
+
+      if (options.forcePull || (remoteTs > 0 && remoteTs > localTs + 1000)) {
+        const merged = mergeWithBase(remoteState, defaultStateFactory);
+        saveLocal(merged, { skipCloudPush: true });
+        const m = getMeta();
+        localStorage.setItem(
+          META_KEY,
+          JSON.stringify({
+            ...m,
+            deviceId,
+            lastLocalSave: remoteUpdatedAt || new Date().toISOString(),
+            lastCloudSync: new Date().toISOString(),
+            lastCloudError: ''
+          })
+        );
+        notifyStatus(getStatus());
+        return { ok: true, direction: 'pulled', state: merged, updatedAt: remoteUpdatedAt };
+      }
+
+      return { ok: true, direction: 'up-to-date', state: localState, updatedAt: remoteUpdatedAt };
+    } catch (err) {
+      const msg = (err && err.message) || 'تعذّر الجلب السحابي';
+      const meta = getMeta();
+      try {
+        localStorage.setItem(META_KEY, JSON.stringify({ ...meta, lastCloudError: msg }));
+      } catch {}
+      notifyStatus(getStatus());
+      return { ok: false, direction: 'error', error: msg };
+    }
+  };
+
+  const syncAllWithSupabase = async (localState, defaultStateFactory) => {
+    const pullRes = await pullFromSupabaseBackup(defaultStateFactory, localState, { forcePull: false });
+    if (!pullRes.ok) return pullRes;
+    if (pullRes.direction === 'pulled') {
+      return pullRes;
+    }
+    const pushRes = await pushToSupabaseBackup(localState);
+    if (!pushRes.ok) return { ok: false, direction: 'error', error: pushRes.error };
+    return { ok: true, direction: 'pushed', state: localState, updatedAt: pushRes.updatedAt };
+  };
+
+  const saveLocal = (state, options = {}) => {
     const nowIso = new Date().toISOString();
     const payload = {
       ...state,
@@ -18737,7 +26929,10 @@ window.AuraSync = (() => {
         META_KEY,
         JSON.stringify({ ...meta, deviceId, lastLocalSave: nowIso, schemaVersion: SCHEMA_VERSION })
       );
-      if (cloudAdapter && typeof cloudAdapter.push === 'function') {
+      if (!options.skipCloudPush) {
+        scheduleSupabasePush(payload);
+      }
+      if (cloudAdapter && typeof cloudAdapter.push === 'function' && !options.skipCloudPush) {
         cloudAdapter.push(payload).then(() => {
           const m = getMeta();
           localStorage.setItem(META_KEY, JSON.stringify({ ...m, lastCloudSync: nowIso }));
@@ -18790,11 +26985,12 @@ window.AuraSync = (() => {
     const meta = getMeta();
     const cfg = getCloudConfig();
     return {
-      mode: cloudAdapter ? 'connected' : cfg && cfg.projectId ? 'configured' : 'local-ready',
+      mode: cloudAdapter || meta.lastCloudSync ? 'connected' : cfg && cfg.projectId ? 'configured' : 'local-ready',
       deviceId,
       schemaVersion: SCHEMA_VERSION,
       lastLocalSave: meta.lastLocalSave || null,
       lastCloudSync: meta.lastCloudSync || null,
+      lastCloudError: meta.lastCloudError || '',
       projectId: cfg ? cfg.projectId : ''
     };
   };
@@ -18813,22 +27009,23 @@ window.AuraSync = (() => {
     getCloudConfig,
     saveCloudConfig,
     registerCloudAdapter,
+    pushToSupabaseBackup,
+    pullFromSupabaseBackup,
+    syncAllWithSupabase,
     getStatus,
     onStatusChange
   };
 })();
 ```
 
----
-
 ## 10. sw.js
 
 - **المسار:** `sw.js`
-- **الوصف:** ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v27)
-- **عدد الأسطر:** 57 سطر | **الحجم:** 1.46 KB
+- **الوصف:** ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v45)
+- **عدد الأسطر:** 58 سطر | **الحجم:** 1.46 KB
 
 ```javascript
-const CACHE_NAME = 'auraflow-cache-v27';
+const CACHE_NAME = 'auraflow-cache-v45';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -18887,13 +27084,11 @@ self.addEventListener('fetch', (event) => {
 });
 ```
 
----
-
 ## 11. manifest.json
 
 - **المسار:** `manifest.json`
 - **الوصف:** إعدادات تطبيق الويب التقدمي (PWA Manifest) والأيقونات
-- **عدد الأسطر:** 26 سطر | **الحجم:** 0.76 KB
+- **عدد الأسطر:** 27 سطر | **الحجم:** 0.76 KB
 
 ```json
 {
@@ -18923,5 +27118,3 @@ self.addEventListener('fetch', (event) => {
   ]
 }
 ```
-
----

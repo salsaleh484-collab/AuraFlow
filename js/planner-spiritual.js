@@ -79,10 +79,10 @@
     if ($('#overviewCatCardSub')) {
       $('#overviewCatCardSub').textContent = catArrived ? 'العناية اليومية والمنزل' : 'وضع التجهيز والاستعداد';
     }
-    if ($('#overviewToggleCatModeBtn')) {
-      $('#overviewToggleCatModeBtn').textContent = catArrived
-        ? '🐱 قطتي وصلت (تبديل للتجهيز)'
-        : '⏳ بانتظار استلام قطتي (تفعيل الوصول)';
+    const ovCatStatus = $('#overviewCatStatusBadge');
+    if (ovCatStatus) {
+      ovCatStatus.textContent = catArrived ? '🐱 وصلت' : '⏳ بانتظار الوصول';
+      ovCatStatus.className = `badge ${catArrived ? 'badge-mint' : 'badge-peach'}`;
     }
     const ovCatCd = $('#overviewCatCountdownBadge');
     if (ovCatCd) {
@@ -132,9 +132,6 @@
     const sleepVal = Number(App.state.fitness.sleepHours) || 0;
     if ($('#overviewHealthStepsVal')) {
       $('#overviewHealthStepsVal').textContent = `${stepsVal.toLocaleString('ar-SA')} خطوة`;
-    }
-    if ($('#overviewHealthWaterVal')) {
-      $('#overviewHealthWaterVal').textContent = wMl >= 1000 ? `${(wMl / 1000).toFixed(2)} لتر` : `${wMl} مل`;
     }
     if ($('#overviewHealthSleepVal')) {
       $('#overviewHealthSleepVal').textContent = `${sleepVal} ساعة`;
@@ -281,6 +278,8 @@
     const dr = App.state.dailyRoutine;
     if (dr.mode !== 'normal' && dr.mode !== 'fasting') dr.mode = 'normal';
     if (typeof dr.ironDay !== 'boolean') dr.ironDay = false;
+    if (dr.ironTakenAt === undefined) dr.ironTakenAt = null;
+    if (typeof dr.ironNotified !== 'boolean') dr.ironNotified = false;
     if (!Array.isArray(dr.phases) || !dr.phases.length) dr.phases = defDr.phases;
     if (!Array.isArray(dr.medicalReminders) || !dr.medicalReminders.length) {
       dr.medicalReminders = defDr.medicalReminders;
@@ -291,6 +290,8 @@
       dr.phases.forEach((ph) => {
         (ph.tasks || []).forEach((t) => { t.done = false; });
       });
+      dr.ironTakenAt = null;
+      dr.ironNotified = false;
       dr.lastDate = todayStr;
       saveState();
     } else if (!dr.lastDate) {
@@ -298,6 +299,275 @@
     }
     return dr;
   };
+
+  // ---- Monthly Habit Completion Log (used by Monthly Insights) ----
+  const recordHabitCompletion = (habitId, label, isDone) => {
+    if (!habitId) return;
+    if (!App.state.habitLog || typeof App.state.habitLog !== 'object') {
+      App.state.habitLog = {};
+    }
+    const today = todayISO();
+    if (!App.state.habitLog[today] || typeof App.state.habitLog[today] !== 'object') {
+      App.state.habitLog[today] = {};
+    }
+    if (isDone) {
+      App.state.habitLog[today][String(habitId)] = String(label || habitId).slice(0, 60);
+    } else {
+      delete App.state.habitLog[today][String(habitId)];
+    }
+  };
+  App.recordHabitCompletion = recordHabitCompletion;
+
+  // ---- 1-Tap Quick Habit Pills Definition ----
+  const QUICK_HABIT_PILLS = [
+    { id: 'dr-m2', phaseId: 'morning', label: '🪥 أسنان الصباح', habitLabel: 'تفريش الأسنان الصباحي 🪥' },
+    { id: 'dr-b3', phaseId: 'bedtime', label: '🪥 أسنان المساء', habitLabel: 'تفريش الأسنان المسائي 🪥' },
+    { id: 'dr-m4', phaseId: 'morning', label: '🕌 صلاة الفجر', habitLabel: 'صلاة الفجر 🕌', prayers: ['fajr'] },
+    { id: 'dr-n1', phaseId: 'noon', label: '☀️ صلاة الظهرين', habitLabel: 'صلاة الظهرين ☀️', prayers: ['dhuhr', 'asr'] },
+    { id: 'dr-e3', phaseId: 'evening', label: '🌙 صلاة العشاءين', habitLabel: 'صلاة العشاءين 🌙', prayers: ['maghrib', 'isha'] },
+    { id: 'dr-b5', phaseId: 'bedtime', label: '🔌🔒 أمان الليل', habitLabel: 'جولة أمان الليل 🔌🔒' }
+  ];
+
+  const findRoutineTaskById = (dr, taskId) => {
+    for (const ph of dr.phases || []) {
+      const found = (ph.tasks || []).find((t) => t.id === taskId);
+      if (found) return { phase: ph, task: found };
+    }
+    return null;
+  };
+
+  const renderQuickHabitPills = () => {
+    const bar = $('#quickHabitPillsBar');
+    if (!bar) return;
+    const dr = ensureDailyRoutineState();
+    let doneCount = 0;
+
+    bar.innerHTML = QUICK_HABIT_PILLS.map((pill) => {
+      const found = findRoutineTaskById(dr, pill.id);
+      const isDone = Boolean(found && found.task && found.task.done);
+      if (isDone) doneCount += 1;
+      return `
+        <button type="button" class="habit-pill-btn ${isDone ? 'done' : ''}" data-quick-habit="${pill.id}" aria-pressed="${isDone}">
+          <span class="habit-pill-check">${isDone ? '✓' : '○'}</span>
+          <span>${escapeHtml(pill.label)}</span>
+        </button>`;
+    }).join('');
+
+    if ($('#quickHabitPillsCount')) {
+      $('#quickHabitPillsCount').textContent = `${doneCount} / ${QUICK_HABIT_PILLS.length}`;
+    }
+  };
+
+  // ---- Iron & Coffee 2-Hour Conflict Engine + Smart Next Step Now ----
+  const IRON_LOCK_MS = 2 * 60 * 60 * 1000;
+  let ironCountdownInterval = null;
+
+  const formatHMS = (totalSec) => {
+    const s = Math.max(0, Math.floor(totalSec));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const sec = s % 60;
+    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+  };
+
+  const getIronLockRemainingMs = () => {
+    const dr = ensureDailyRoutineState();
+    if (!dr.ironTakenAt) return 0;
+    return Math.max(0, Number(dr.ironTakenAt) + IRON_LOCK_MS - Date.now());
+  };
+
+  const isIronLockActive = () => getIronLockRemainingMs() > 0;
+
+  const isCoffeeOrDairyTask = (text) => {
+    const s = String(text || '');
+    return /قهوة|مايكرو|كافيين|ألبان|حليب|لبن|زبادي|جبن|كابتشينو|لاتيه|ماتشا/i.test(s);
+  };
+
+  const updateIronCountdownUI = () => {
+    const strip = $('#ironCoffeeAlertStrip');
+    const dr = ensureDailyRoutineState();
+    if (!dr.ironTakenAt) {
+      if (strip) {
+        strip.classList.add('hidden');
+        strip.classList.remove('iron-ready');
+      }
+      if (ironCountdownInterval) {
+        clearInterval(ironCountdownInterval);
+        ironCountdownInterval = null;
+      }
+      return;
+    }
+
+    const remMs = Number(dr.ironTakenAt) + IRON_LOCK_MS - Date.now();
+    if (remMs > 0) {
+      if (strip) {
+        strip.classList.remove('hidden');
+        strip.classList.remove('iron-ready');
+      }
+      if ($('#ironCoffeeAlertIcon')) $('#ironCoffeeAlertIcon').textContent = '🩸⏳';
+      if ($('#ironCoffeeAlertTitle')) $('#ironCoffeeAlertTitle').textContent = 'تم أخذ حبة الحديد — تأجيل قهوة مايكرو والألبان';
+      if ($('#ironCoffeeAlertSub')) {
+        $('#ironCoffeeAlertSub').textContent = 'يُؤجّل اقتراح قهوة مايكرو ومنتجات الألبان تلقائياً لمدة ساعتين لضمان امتصاص الحديد';
+      }
+      if ($('#ironCoffeeCountdown')) $('#ironCoffeeCountdown').textContent = formatHMS(Math.ceil(remMs / 1000));
+    } else {
+      if (ironCountdownInterval) {
+        clearInterval(ironCountdownInterval);
+        ironCountdownInterval = null;
+      }
+      if (strip) {
+        strip.classList.remove('hidden');
+        strip.classList.add('iron-ready');
+      }
+      if ($('#ironCoffeeAlertIcon')) $('#ironCoffeeAlertIcon').textContent = '☕✨';
+      if ($('#ironCoffeeAlertTitle')) $('#ironCoffeeAlertTitle').textContent = 'انتهت الساعتان بعد حبة الحديد!';
+      if ($('#ironCoffeeAlertSub')) {
+        $('#ironCoffeeAlertSub').textContent = 'يمكنكِ الآن الاستمتاع بقهوة مايكرو أو الألبان بأمان 💛';
+      }
+      if ($('#ironCoffeeCountdown')) $('#ironCoffeeCountdown').textContent = '✓ جاهز الآن';
+      if (!dr.ironNotified) {
+        dr.ironNotified = true;
+        saveState();
+        burstSparkles();
+        showToast('☕✨ انتهت الساعتان بعد حبة الحديد! يمكنكِ الآن شرب قهوة مايكرو أو تناول الألبان بأمان 💛');
+        renderNextStepNow();
+      }
+    }
+  };
+
+  const syncIronCountdownTicker = () => {
+    updateIronCountdownUI();
+    if (isIronLockActive() && !ironCountdownInterval) {
+      ironCountdownInterval = setInterval(updateIronCountdownUI, 1000);
+    }
+  };
+
+  const triggerIronTakenCountdown = (sourceLabel = 'حبة الحديد') => {
+    const dr = ensureDailyRoutineState();
+    dr.ironDay = true;
+    dr.ironTakenAt = Date.now();
+    dr.ironNotified = false;
+    saveState();
+    syncIronCountdownTicker();
+    renderDailyRoutine();
+    renderNextStepNow();
+    showToast(`🩸⏳ تم تسجيل أخذ ${sourceLabel} — بدأ عدّاد ساعتين لتأجيل قهوة مايكرو والألبان!`);
+  };
+  App.triggerIronTakenCountdown = triggerIronTakenCountdown;
+
+  const clearIronCountdown = () => {
+    const dr = ensureDailyRoutineState();
+    dr.ironTakenAt = null;
+    dr.ironNotified = false;
+    if (ironCountdownInterval) {
+      clearInterval(ironCountdownInterval);
+      ironCountdownInterval = null;
+    }
+    saveState();
+    updateIronCountdownUI();
+    renderDailyRoutine();
+    renderNextStepNow();
+  };
+  App.clearIronCountdown = clearIronCountdown;
+
+  const renderNextStepNow = () => {
+    const bar = $('#nextStepNowBar');
+    if (!bar) return;
+    const dr = ensureDailyRoutineState();
+    const isFasting = dr.mode === 'fasting';
+    const now = new Date();
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+    const ironLock = isIronLockActive();
+
+    const isFamilyVisit = Boolean(App.state.familyVisitMode);
+    const parseTime = App.parseArabicTimeToMinutes || (() => null);
+    const candidates = [];
+    let deferredCoffeeCount = 0;
+
+    (dr.phases || []).forEach((ph) => {
+      const phTitle = isFasting && ph.fastingTitle ? ph.fastingTitle : ph.title;
+      (ph.tasks || []).forEach((t, idx) => {
+        if (t.done) return;
+        if (isFamilyVisit && (t.familyVisitHide || t.id === 'dr-m6' || t.id === 'dr-m7')) return;
+        const displayStr = isFasting && t.fastingHint ? t.fastingHint : t.text;
+        // During active 2-hour iron window, defer coffee/micro-coffee/dairy suggestions
+        if (ironLock && isCoffeeOrDairyTask(displayStr)) {
+          deferredCoffeeCount += 1;
+          return;
+        }
+        const mins = parseTime(t.time);
+        candidates.push({
+          phaseId: ph.id,
+          phaseTitle: phTitle,
+          task: t,
+          mins,
+          orderIdx: idx
+        });
+      });
+    });
+
+    const titleEl = $('#nextStepNowTitle');
+    const metaEl = $('#nextStepNowMeta');
+    const doneBtn = $('#nextStepDoneBtn');
+    const timerBtn = $('#nextStepTimerBtn');
+
+    syncIronCountdownTicker();
+
+    if (!candidates.length) {
+      App.currentNextStepRef = null;
+      if (deferredCoffeeCount > 0 && ironLock) {
+        if (titleEl) titleEl.textContent = '⏳ بانتظار انتهاء ساعتَي الحديد قبل قهوة مايكرو أو الألبان';
+        if (metaEl) metaEl.innerHTML = '<span class="badge badge-peach">🩸 مؤقت الحديد نشط</span>';
+      } else {
+        if (titleEl) titleEl.textContent = '🎉 أحسنتِ! أنجزتِ جميع خطوات روتينكِ اليومي بنجاح ✨';
+        if (metaEl) metaEl.innerHTML = '<span class="badge badge-mint">يوم مكتمل 100%</span>';
+      }
+      if (doneBtn) doneBtn.classList.add('hidden');
+      if (timerBtn) timerBtn.classList.add('hidden');
+      return;
+    }
+
+    const timed = candidates.filter((c) => c.mins !== null);
+    let chosen = null;
+    if (timed.length) {
+      const upcomingOrRecent = timed
+        .map((c) => ({ ...c, diff: c.mins - nowMin }))
+        .filter((c) => c.diff >= -90)
+        .sort((a, b) => a.diff - b.diff);
+      if (upcomingOrRecent.length) {
+        chosen = upcomingOrRecent[0];
+      } else {
+        chosen =
+          timed.find((c) => c.task.priority === 'essential') ||
+          timed.sort((a, b) => a.mins - b.mins)[0];
+      }
+    } else {
+      chosen = candidates.find((c) => c.task.priority === 'essential') || candidates[0];
+    }
+
+    App.currentNextStepRef = chosen;
+    const t = chosen.task;
+    let displayText = isFasting && t.fastingHint ? t.fastingHint : t.text;
+    if (t.isIronRule && !isFasting) {
+      displayText = dr.ironDay
+        ? '🩸 حبة الحديد على الريق (وتأجيل قهوة مايكرو والألبان ساعتين)'
+        : '☕ قهوة مايكرو ثم الفطور بعد 30 دقيقة';
+    }
+    const isEssential = t.priority === 'essential';
+
+    if (titleEl) titleEl.textContent = displayText;
+    if (metaEl) {
+      metaEl.innerHTML = `
+        <span class="badge badge-sky">${escapeHtml(chosen.phaseTitle)}</span>
+        ${t.time ? `<span class="badge badge-gold">🕒 ${escapeHtml(t.time)}</span>` : ''}
+        <span class="badge ${isEssential ? 'badge-peach' : 'badge-mint'}">${isEssential ? '⭐ أساسي لا يُؤجّل' : '🌿 مرن حسب الطاقة'}</span>
+        ${ironLock && deferredCoffeeCount > 0 ? '<span class="badge badge-peach">🩸 تم تأجيل القهوة ساعتين</span>' : ''}
+      `;
+    }
+    if (doneBtn) doneBtn.classList.remove('hidden');
+    if (timerBtn) timerBtn.classList.remove('hidden');
+  };
+  App.renderNextStepNow = renderNextStepNow;
 
   const startRoutineTwoMinTimer = (phaseId, taskId) => {
     if (routineTimerInterval && routineTimerTaskId === taskId) {
@@ -383,6 +653,13 @@
       ironBtn.classList.toggle('active-state', dr.ironDay);
       ironBtn.classList.toggle('btn-peach', dr.ironDay);
     }
+    const logIronBtn = $('#logIronTakenNowBtn');
+    if (logIronBtn) {
+      logIronBtn.classList.toggle('hidden', !dr.ironDay);
+      logIronBtn.textContent = isIronLockActive() ? '🩸⏳ عداد الحديد نشط' : '🩸 أخذت الحديد الآن';
+    }
+
+    renderQuickHabitPills();
 
     let total = 0;
     let done = 0;
@@ -412,8 +689,8 @@
                   const isEssential = t.priority === 'essential';
                   const timeStr = (t.time || '').trim();
                   return `
-                    <div class="routine-task-row draggable-row ${t.done ? 'checked' : ''} ${ironHighlight ? 'iron-highlight' : ''}" draggable="true" data-drag-phase="${ph.id}" data-drag-idx="${idx}">
-                      <span class="drag-handle" title="اسحبي لإعادة الترتيب">↕️</span>
+                    <div class="routine-task-row draggable-row ${t.done ? 'checked' : ''} ${ironHighlight ? 'iron-highlight' : ''}" draggable="true" data-drag-phase="${ph.id}" data-drag-idx="${idx}" data-task-id="${t.id}">
+                      <span class="drag-handle" title="اسحبي لإعادة الترتيب باللمس أو الماوس" aria-label="سحب لإعادة الترتيب">⠿</span>
                       <div class="routine-task-content" data-toggle-rtask="${ph.id}|${t.id}">
                         <span class="custom-check" style="margin-top:2px;">${t.done ? '✓' : ''}</span>
                         <div>
@@ -945,6 +1222,23 @@
     if (uqEl) uqEl.textContent = `${bundle.ummAlQura.weekday}، ${bundle.ummAlQura.formatted}`;
     if (jafEl) jafEl.textContent = bundle.jafari.formatted;
     if (offEl) offEl.textContent = offset > 0 ? `+${offset}` : String(offset);
+
+    // 1.5 Compact Lunar Indicators (White Days 13-14-15, Moon in Scorpio, Nahes Days)
+    const lunarEl = $('#jafariLunarIndicators');
+    if (lunarEl && bundle.lunarAlerts) {
+      const alerts = Array.isArray(bundle.lunarAlerts.alerts) ? bundle.lunarAlerts.alerts : [];
+      if (alerts.length) {
+        lunarEl.innerHTML = alerts
+          .map(
+            (a) =>
+              `<span class="lunar-indicator-pill lunar-tone-${a.tone}" title="${escapeHtml(a.advice)}">${escapeHtml(a.shortLabel)}</span>`
+          )
+          .join('');
+      } else {
+        lunarEl.innerHTML =
+          '<span class="lunar-indicator-pill lunar-tone-calm" title="اليوم ليس من الأيام البيض ولا القمر في العقرب ولا أيام النحس">✨ يوم هادئ فلكياً</span>';
+      }
+    }
 
     // 2. Occasion Visual State (joy | mourning | special | normal) + Birthday Priority
     const occ = bundle.occasion || { type: 'normal' };
@@ -2159,13 +2453,100 @@
       $('#routineIronDayToggle').addEventListener('click', () => {
         const dr = ensureDailyRoutineState();
         dr.ironDay = !dr.ironDay;
+        if (!dr.ironDay) {
+          dr.ironTakenAt = null;
+          dr.ironNotified = false;
+        }
         saveState();
         renderDailyRoutine();
+        renderNextStepNow();
         showToast(
           dr.ironDay
             ? '🩸 تم تفعيل يوم الحديد: حبة الحديد على الريق وتأجيل قهوة مايكرو والفطور ساعتين'
             : '☕ يوم عادي: قهوة مايكرو ثم الفطور بعد 30 دقيقة'
         );
+      });
+    }
+
+    if ($('#logIronTakenNowBtn')) {
+      $('#logIronTakenNowBtn').addEventListener('click', (e) => {
+        const dr = ensureDailyRoutineState();
+        const ironTaskRef = findRoutineTaskById(dr, 'dr-m5');
+        if (ironTaskRef && ironTaskRef.task) {
+          ironTaskRef.task.done = true;
+          recordHabitCompletion(ironTaskRef.task.id, 'حبة الحديد الصباحية 🩸', true);
+        }
+        burstSparkles(e.clientX, e.clientY);
+        triggerIronTakenCountdown('حبة الحديد الصباحية');
+      });
+    }
+
+    if ($('#clearIronTimerBtn')) {
+      $('#clearIronTimerBtn').addEventListener('click', () => {
+        clearIronCountdown();
+        showToast('تم إيقاف عدّاد تعارض الحديد والقهوة');
+      });
+    }
+
+    // 1-Tap Quick Habit Pills Handler
+    if ($('#quickHabitPillsBar')) {
+      $('#quickHabitPillsBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-quick-habit]');
+        if (!btn) return;
+        const pillId = btn.dataset.quickHabit;
+        const pillDef = QUICK_HABIT_PILLS.find((p) => p.id === pillId);
+        if (!pillDef) return;
+        const dr = ensureDailyRoutineState();
+        let found = findRoutineTaskById(dr, pillId);
+        if (!found) {
+          const targetPh = dr.phases.find((p) => p.id === pillDef.phaseId) || dr.phases[0];
+          if (targetPh) {
+            targetPh.tasks = targetPh.tasks || [];
+            const newTask = {
+              id: pillDef.id,
+              text: pillDef.habitLabel,
+              time: '',
+              priority: 'essential',
+              fastingHint: pillDef.habitLabel,
+              done: false
+            };
+            targetPh.tasks.push(newTask);
+            found = { phase: targetPh, task: newTask };
+          }
+        }
+        if (!found || !found.task) return;
+
+        found.task.done = !found.task.done;
+        const nextVal = found.task.done;
+        recordHabitCompletion(found.task.id, pillDef.habitLabel, nextVal);
+
+        // Sync with 5 Daily Prayers tracker if this pill represents prayers
+        if (Array.isArray(pillDef.prayers) && pillDef.prayers.length) {
+          ensureSpiritualState();
+          if (!App.state.spiritual.prayersDoneByDay || typeof App.state.spiritual.prayersDoneByDay !== 'object') {
+            App.state.spiritual.prayersDoneByDay = {};
+          }
+          const today = todayISO();
+          if (!App.state.spiritual.prayersDoneByDay[today]) App.state.spiritual.prayersDoneByDay[today] = {};
+          pillDef.prayers.forEach((pKey) => {
+            App.state.spiritual.prayersDoneByDay[today][pKey] = nextVal;
+          });
+        }
+
+        if (nextVal) {
+          App.state.weeklyPoints = Math.min(100, (App.state.weeklyPoints || 0) + 2);
+          burstSparkles(e.clientX, e.clientY);
+          showToast(`⚡✓ تم إنجاز ${pillDef.label} بلمسة واحدة!`);
+        } else {
+          App.state.weeklyPoints = Math.max(0, (App.state.weeklyPoints || 0) - 2);
+        }
+
+        saveState();
+        renderDailyRoutine();
+        renderPrayerTimes();
+        renderOverview();
+        renderNextStepNow();
+        if (App.renderFinance) App.renderFinance();
       });
     }
 
@@ -2175,14 +2556,21 @@
         dr.phases.forEach((ph) => {
           (ph.tasks || []).forEach((t) => { t.done = false; });
         });
+        dr.ironTakenAt = null;
+        dr.ironNotified = false;
         dr.lastDate = todayISO();
         if (routineTimerInterval) {
           clearInterval(routineTimerInterval);
           routineTimerInterval = null;
           routineTimerTaskId = null;
         }
+        if (ironCountdownInterval) {
+          clearInterval(ironCountdownInterval);
+          ironCountdownInterval = null;
+        }
         saveState();
         renderDailyRoutine();
+        renderNextStepNow();
         showToast('↺ تم تصفير مهام الروتين لبداية يوم جديد بهدوء ✨');
       });
     }
@@ -2276,16 +2664,24 @@
         const task = ph && (ph.tasks || []).find((t) => t.id === taskId);
         if (task) {
           task.done = !task.done;
+          recordHabitCompletion(task.id, task.text, task.done);
           if (task.done) {
             App.state.weeklyPoints = Math.min(100, (App.state.weeklyPoints || 0) + 2);
             burstSparkles(e.clientX, e.clientY);
+            if (task.isIronRule && dr.ironDay) {
+              triggerIronTakenCountdown('حبة الحديد الصباحية');
+            }
           } else {
             App.state.weeklyPoints = Math.max(0, (App.state.weeklyPoints || 0) - 2);
+            if (task.isIronRule && dr.ironDay) {
+              clearIronCountdown();
+            }
           }
           saveState();
           renderOverview();
           renderDailyRoutine();
-          if (App.renderNextStepNow) App.renderNextStepNow();
+          renderNextStepNow();
+          if (App.renderFinance) App.renderFinance();
         }
         return;
       }
@@ -2340,21 +2736,88 @@
       });
     }
 
-    // Drag-and-Drop Reordering for Daily Routine Tasks
+    // Reset Routine Order to Default (↺ إعادة الترتيب الافتراضي)
+    if ($('#resetRoutineOrderBtn')) {
+      $('#resetRoutineOrderBtn').addEventListener('click', () => {
+        const dr = ensureDailyRoutineState();
+        const defPhases = defaultState().dailyRoutine.phases;
+
+        // Collect all existing tasks by id to preserve done/time/priority edits
+        const existingById = new Map();
+        const customByPhase = new Map();
+        const defIds = new Set();
+        defPhases.forEach((p) => (p.tasks || []).forEach((t) => defIds.add(t.id)));
+
+        (dr.phases || []).forEach((ph) => {
+          (ph.tasks || []).forEach((t) => {
+            existingById.set(t.id, t);
+            if (!defIds.has(t.id)) {
+              if (!customByPhase.has(ph.id)) customByPhase.set(ph.id, []);
+              customByPhase.get(ph.id).push(t);
+            }
+          });
+        });
+
+        dr.phases = defPhases.map((defPh) => {
+          const orderedTasks = (defPh.tasks || []).map((defTask) => {
+            const cur = existingById.get(defTask.id);
+            return cur
+              ? { ...defTask, done: Boolean(cur.done), time: cur.time || defTask.time, priority: cur.priority || defTask.priority }
+              : { ...defTask };
+          });
+          const customs = customByPhase.get(defPh.id) || [];
+          return {
+            ...defPh,
+            tasks: [...orderedTasks, ...customs]
+          };
+        });
+
+        saveState();
+        renderDailyRoutine();
+        renderNextStepNow();
+        showToast('↺ تمت استعادة الترتيب الافتراضي لمهام الروتين اليومي ✨');
+      });
+    }
+
+    // Drag-and-Drop Reordering for Daily Routine Tasks (Desktop Mouse + iPad Touch)
     let dragState = null;
     const routineGridEl = $('#dailyRoutinePhasesGrid');
+    const performRoutineReorder = (fromPhaseId, fromTaskId, toPhaseId, toTaskId) => {
+      const dr = ensureDailyRoutineState();
+      const fromPh = dr.phases.find((p) => p.id === fromPhaseId);
+      const toPh = dr.phases.find((p) => p.id === toPhaseId);
+      if (!fromPh || !toPh || !Array.isArray(fromPh.tasks) || !Array.isArray(toPh.tasks)) return false;
+      const fromIdx = fromPh.tasks.findIndex((t) => String(t.id) === String(fromTaskId));
+      if (fromIdx < 0) return false;
+      const [moved] = fromPh.tasks.splice(fromIdx, 1);
+      if (!moved) return false;
+      if (toTaskId) {
+        const toIdx = toPh.tasks.findIndex((t) => String(t.id) === String(toTaskId));
+        if (toIdx >= 0) toPh.tasks.splice(toIdx, 0, moved);
+        else toPh.tasks.push(moved);
+      } else {
+        toPh.tasks.push(moved);
+      }
+      saveState();
+      renderDailyRoutine();
+      renderNextStepNow();
+      showToast('⠿ تم حفظ الترتيب الجديد للمهمة!');
+      return true;
+    };
+
     if (routineGridEl) {
       routineGridEl.addEventListener('dragstart', (e) => {
         const row = e.target.closest('.draggable-row');
         if (!row) return;
         dragState = {
           phaseId: row.dataset.dragPhase,
+          taskId: row.dataset.taskId,
           idx: Number(row.dataset.dragIdx)
         };
         row.classList.add('dragging');
         if (e.dataTransfer) {
           e.dataTransfer.effectAllowed = 'move';
-          e.dataTransfer.setData('text/plain', `${dragState.phaseId}:${dragState.idx}`);
+          e.dataTransfer.setData('text/plain', `${dragState.phaseId}:${dragState.taskId}`);
         }
       });
 
@@ -2376,19 +2839,9 @@
         if (!targetRow || !dragState) return;
         e.preventDefault();
         const targetPhaseId = targetRow.dataset.dragPhase;
-        const targetIdx = Number(targetRow.dataset.dragIdx);
-        const dr = ensureDailyRoutineState();
-        const fromPh = dr.phases.find((p) => p.id === dragState.phaseId);
-        const toPh = dr.phases.find((p) => p.id === targetPhaseId);
-        if (fromPh && toPh && Array.isArray(fromPh.tasks) && Array.isArray(toPh.tasks)) {
-          const [moved] = fromPh.tasks.splice(dragState.idx, 1);
-          if (moved) {
-            toPh.tasks.splice(targetIdx, 0, moved);
-            saveState();
-            renderDailyRoutine();
-            if (App.renderNextStepNow) App.renderNextStepNow();
-            showToast('↕️ تم حفظ الترتيب الجديد للمهمة!');
-          }
+        const targetTaskId = targetRow.dataset.taskId;
+        if (targetTaskId !== dragState.taskId) {
+          performRoutineReorder(dragState.phaseId, dragState.taskId, targetPhaseId, targetTaskId);
         }
         dragState = null;
       });
@@ -2399,6 +2852,60 @@
           el.classList.remove('dragging', 'drag-over');
         });
       });
+
+      // Touch-Friendly Drag & Drop on iPad / Mobile via ⠿ Handle
+      let touchDrag = null;
+      routineGridEl.addEventListener(
+        'touchstart',
+        (e) => {
+          const handle = e.target.closest('.drag-handle');
+          if (!handle) return;
+          const row = handle.closest('.draggable-row');
+          if (!row || !e.touches || !e.touches.length) return;
+          touchDrag = {
+            phaseId: row.dataset.dragPhase,
+            taskId: row.dataset.taskId,
+            sourceRow: row,
+            targetRow: null
+          };
+          row.classList.add('dragging');
+        },
+        { passive: true }
+      );
+
+      routineGridEl.addEventListener(
+        'touchmove',
+        (e) => {
+          if (!touchDrag || !e.touches || !e.touches.length) return;
+          e.preventDefault();
+          const touch = e.touches[0];
+          const elUnder = document.elementFromPoint(touch.clientX, touch.clientY);
+          const overRow = elUnder && elUnder.closest ? elUnder.closest('.draggable-row') : null;
+          routineGridEl.querySelectorAll('.drag-over').forEach((el) => el.classList.remove('drag-over'));
+          if (overRow && overRow !== touchDrag.sourceRow) {
+            overRow.classList.add('drag-over');
+            touchDrag.targetRow = overRow;
+          } else {
+            touchDrag.targetRow = null;
+          }
+        },
+        { passive: false }
+      );
+
+      const finishTouchDrag = () => {
+        if (!touchDrag) return;
+        const { phaseId, taskId, targetRow } = touchDrag;
+        routineGridEl.querySelectorAll('.dragging, .drag-over').forEach((el) => {
+          el.classList.remove('dragging', 'drag-over');
+        });
+        if (targetRow && targetRow.dataset.taskId !== taskId) {
+          performRoutineReorder(phaseId, taskId, targetRow.dataset.dragPhase, targetRow.dataset.taskId);
+        }
+        touchDrag = null;
+      };
+
+      routineGridEl.addEventListener('touchend', finishTouchDrag, { passive: true });
+      routineGridEl.addEventListener('touchcancel', finishTouchDrag, { passive: true });
     }
 
     // Delegated Clicks for Planner, Career, Ideas, Smart Tasks & Spiritual
@@ -2564,6 +3071,7 @@
   App.registerRenderer(renderPrayerTimes);
   App.registerRenderer(renderSmartTasks);
   App.registerRenderer(renderOverview);
+  App.registerRenderer(renderNextStepNow);
   App.registerRenderer(renderPlanner);
   App.registerRenderer(renderCareer);
   App.registerBinder(bindPlannerSpiritualEvents);

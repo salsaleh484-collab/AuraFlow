@@ -61,9 +61,12 @@
                 <label class="text-muted" style="font-size:0.75rem; display:block; margin-bottom:3px;">📦 الكمية المتبقية / الملاحظة:</label>
                 <input type="text" class="specialist-qty-input" data-ss-qty="${item.id}" value="${escapeHtml(item.qty || '')}" placeholder="مثلاً: 14 مغلف متبقي..." />
               </div>
-              <div class="flex-between" style="gap:6px; margin-top:auto;">
+              <div class="flex-between" style="gap:6px; margin-top:auto; flex-wrap:wrap;">
                 <span class="badge ${meta.badgeClass}">${meta.label}</span>
-                <button type="button" class="btn btn-sm btn-sky" data-ss-routine="${item.id}">🔄 إدراج / استبدال في روتيني اليومي</button>
+                <div class="flex-gap" style="flex-wrap:wrap;">
+                  <button type="button" class="btn btn-sm btn-gold" data-ss-grocery="${item.id}" title="إضافة لقائمة المقاضي">🛒 أضف للمقاضي</button>
+                  <button type="button" class="btn btn-sm btn-sky" data-ss-routine="${item.id}">🔄 إدراج / استبدال في روتيني اليومي</button>
+                </div>
               </div>
             </div>`;
           })
@@ -121,6 +124,79 @@
     openModal('routineReplaceModal');
   };
 
+  const buildFullVisitSummary = () => {
+    const stock = ensureSpecialistStock();
+    const abundant = stock.filter((x) => x.status === 'abundant' || x.status === 'available');
+    const needsAttention = stock.filter((x) => x.status === 'low' || x.status === 'out' || x.status === 'half');
+
+    const inbodyList = ((App.state.fitness && App.state.fitness.inbody) || [])
+      .slice()
+      .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    const latestIb = inbodyList[inbodyList.length - 1];
+    const waterMl = (App.state.kitchen && App.state.kitchen.waterMl) || 0;
+    const waterGoal = (App.state.kitchen && App.state.kitchen.waterGoalMl) || 2500;
+    const waterPct = Math.min(100, Math.round((waterMl / Math.max(200, waterGoal)) * 100));
+    const workouts = (App.state.fitness && App.state.fitness.workouts) || [];
+    const wDone = workouts.filter((w) => w.done).length;
+    const todaySteps = (App.state.fitness && App.state.fitness.dailySteps) || 0;
+    const todaySleep = (App.state.fitness && App.state.fitness.sleepHours) || 0;
+    const targetW = (App.state.profile && App.state.profile.targetWeight) || 55.4;
+
+    // Calculate Supabase 7-day average steps & sleep from healthHistory
+    const history = Array.isArray(App.state.fitness && App.state.fitness.healthHistory)
+      ? App.state.fitness.healthHistory
+      : [];
+    const validSteps = history.map((r) => Number(r.steps) || 0).filter((v) => v > 0);
+    const validSleep = history.map((r) => Number(r.sleep_hours) || 0).filter((v) => v > 0);
+    const avgSteps = validSteps.length
+      ? Math.round(validSteps.reduce((a, b) => a + b, 0) / validSteps.length)
+      : todaySteps;
+    const avgSleep = validSleep.length
+      ? Number((validSleep.reduce((a, b) => a + b, 0) / validSleep.length).toFixed(1))
+      : todaySleep;
+    const historyDaysCount = history.length;
+
+    const text =
+      `🩺 ملخص زيارة الأخصائية (${todayISO()}):\n\n` +
+      (latestIb
+        ? `⚖️ آخر قياس InBody (${latestIb.date}):\n` +
+          `• الوزن: ${latestIb.weight} كجم (الهدف: ${targetW} كجم)\n` +
+          `• الكتلة العضلية (SMM): ${latestIb.smm ?? '—'} كجم | الدهون: ${latestIb.fatMass ?? '—'} كجم (${latestIb.pbf ?? '—'}%)\n` +
+          `• BMI: ${latestIb.bmi ?? '—'} | الدهون الحشوية (VFL): ${latestIb.vfl ?? '—'} | الخصر: ${latestIb.waistCm ?? '—'} سم\n` +
+          (latestIb.specialistNote ? `• ملاحظة الأخصائية: ${latestIb.specialistNote}\n` : '') +
+          '\n'
+        : '⚖️ InBody: لم يُسجّل قياس بعد\n\n') +
+      `📊 متوسط النشاط والنوم${historyDaysCount ? ` (آخر ${historyDaysCount} أيام من Supabase)` : ' (اليوم)'}:\n` +
+      `• متوسط الخطوات: ${avgSteps.toLocaleString('en-US')} خطوة/يوم${todaySteps ? ` (اليوم: ${todaySteps.toLocaleString('en-US')})` : ''}\n` +
+      `• متوسط النوم: ${avgSleep} ساعة/يوم${todaySleep ? ` (اليوم: ${todaySleep} س)` : ''}\n` +
+      `• التزام الماء اليوم: ${waterMl} / ${waterGoal} مل (${waterPct}%)\n` +
+      `• التمارين المنجزة اليوم: ${wDone} / ${workouts.length}\n\n` +
+      `🌿 حالة منتجات الرشاقة السعيدة (${stock.length} منتجات):\n` +
+      `🟢 المتوفر:\n` +
+      (abundant.map((i) => `- ${i.name}: ${i.qty}`).join('\n') || '- لا يوجد') +
+      `\n🟡🔴 قارب على النفاد / نصف الكمية:\n` +
+      (needsAttention.map((i) => `- ${i.name}: ${i.qty}`).join('\n') || '- كل المنتجات متوفرة');
+
+    return {
+      stock,
+      abundant,
+      needsAttention,
+      latestIb,
+      waterMl,
+      waterGoal,
+      waterPct,
+      workouts,
+      wDone,
+      todaySteps,
+      todaySleep,
+      avgSteps,
+      avgSleep,
+      historyDaysCount,
+      targetW,
+      text
+    };
+  };
+
   const openVisitSummaryModal = (mode = 'stock') => {
     const stock = ensureSpecialistStock();
     const abundant = stock.filter((x) => x.status === 'abundant' || x.status === 'available');
@@ -171,20 +247,10 @@
         (needsAttention.map((i) => `- ${i.name}: ${i.qty}`).join('\n') || '- لا يوجد');
     } else {
       if (titleEl) titleEl.textContent = '🩺 وضع ملخص الزيارة الشامل للأخصائية';
-      if (subEl) subEl.textContent = 'يجمع آخر قياس InBody + التزام الماء + التمارين والخطوات + مخزون منتجات الرشاقة السعيدة';
+      if (subEl) subEl.textContent = 'يجمع آخر قياس InBody + متوسط الخطوات والنوم من Supabase + التزام الماء + مخزون منتجات الرشاقة السعيدة';
 
-      const inbodyList = ((App.state.fitness && App.state.fitness.inbody) || [])
-        .slice()
-        .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-      const latestIb = inbodyList[inbodyList.length - 1];
-      const waterMl = (App.state.kitchen && App.state.kitchen.waterMl) || 0;
-      const waterGoal = (App.state.kitchen && App.state.kitchen.waterGoalMl) || 2500;
-      const waterPct = Math.min(100, Math.round((waterMl / Math.max(200, waterGoal)) * 100));
-      const workouts = (App.state.fitness && App.state.fitness.workouts) || [];
-      const wDone = workouts.filter((w) => w.done).length;
-      const steps = (App.state.fitness && App.state.fitness.dailySteps) || 0;
-      const sleep = (App.state.fitness && App.state.fitness.sleepHours) || 0;
-      const targetW = (App.state.profile && App.state.profile.targetWeight) || 55.4;
+      const s = buildFullVisitSummary();
+      const { latestIb, targetW, waterMl, waterGoal, waterPct, wDone, workouts, avgSteps, avgSleep, todaySteps, todaySleep, historyDaysCount } = s;
 
       bodyEl.innerHTML = `
         <div class="visit-summary-grid">
@@ -204,12 +270,12 @@
             }
           </div>
           <div class="visit-summary-box">
-            <h4>💧 الالتزام بالماء والرياضة</h4>
+            <h4>💧 الالتزام بالماء والنشاط والنوم</h4>
             <ul class="prep-guide-list">
               <li>الماء اليوم: <strong>${waterMl} / ${waterGoal} مل (${waterPct}%)</strong></li>
               <li>تمارين اليوم المنجزة: <strong>${wDone} / ${workouts.length}</strong></li>
-              <li>الخطوات اليومية: <strong>${steps.toLocaleString('ar-SA')} خطوة</strong></li>
-              <li>ساعات النوم: <strong>${sleep} ساعة</strong></li>
+              <li>متوسط الخطوات${historyDaysCount ? ` (${historyDaysCount} أيام)` : ''}: <strong>${avgSteps.toLocaleString('ar-SA')} خطوة/يوم</strong>${todaySteps ? ` (اليوم: ${todaySteps.toLocaleString('ar-SA')})` : ''}</li>
+              <li>متوسط النوم${historyDaysCount ? ` (${historyDaysCount} أيام)` : ''}: <strong>${avgSleep} ساعة/يوم</strong>${todaySleep ? ` (اليوم: ${todaySleep} س)` : ''}</li>
             </ul>
           </div>
           <div class="visit-summary-box">
@@ -226,15 +292,7 @@
           </div>
         </div>`;
 
-      lastVisitSummaryText =
-        `🩺 ملخص زيارة الأخصائية (${todayISO()}):\n` +
-        (latestIb
-          ? `⚖️ InBody (${latestIb.date}): الوزن ${latestIb.weight} كجم | العضلات ${latestIb.smm} | الدهون ${latestIb.fatMass} كجم (${latestIb.pbf}%) | BMI ${latestIb.bmi} | VFL ${latestIb.vfl}\n`
-          : '') +
-        `💧 الماء اليوم: ${waterMl}/${waterGoal} مل (${waterPct}%)\n` +
-        `💪 التمارين: ${wDone}/${workouts.length} | الخطوات: ${steps} | النوم: ${sleep} س\n` +
-        `🟢 المتوفر: ${abundant.map((i) => `${i.name} (${i.qty})`).join('، ') || 'لا يوجد'}\n` +
-        `🟡🔴 قارب/ناقص: ${needsAttention.map((i) => `${i.name} (${i.qty})`).join('، ') || 'لا يوجد'}`;
+      lastVisitSummaryText = s.text;
     }
 
     openModal('visitSummaryModal');
@@ -306,7 +364,8 @@
           <strong>${escapeHtml(s.name)}</strong>
           <div class="text-muted">⏰ ${escapeHtml(s.timing)}</div>
         </div>
-        <div class="flex-gap">
+        <div class="flex-gap" style="flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-gold" data-supp-grocery="${s.id}" title="إضافة لقائمة المقاضي">🛒 أضف للمقاضي</button>
           <button type="button" class="btn btn-sm ${s.done ? 'btn-mint' : 'btn-gold'}" data-toggle-supp="${s.id}">
             ${s.done ? '✓ تم الاستخدام' : 'تم الاستخدام'}
           </button>
@@ -657,10 +716,11 @@
           </div>
         </div>
 
-        <div class="flex-between mt-8">
-          <button type="button" class="btn btn-sm ${appliedToday ? 'btn-mint' : 'btn-primary'}" style="width:100%;" data-skin-apply="${p.id}">
+        <div class="flex-between mt-8" style="gap:6px;">
+          <button type="button" class="btn btn-sm ${appliedToday ? 'btn-mint' : 'btn-primary'}" style="flex:1;" data-skin-apply="${p.id}">
             ${appliedToday ? '✓ تم التطبيق اليوم ✨' : 'تم التطبيق ✨'}
           </button>
+          <button type="button" class="btn btn-sm btn-gold" data-skin-grocery="${p.id}" title="إضافة لقائمة المقاضي">🛒 أضف للمقاضي</button>
         </div>
       </div>`;
       })
@@ -1295,15 +1355,18 @@
   const renderFitness = () => {
     const f = App.state.fitness;
     $('#workoutsList').innerHTML = f.workouts
-      .map(
-        (w) => `
+      .map((w) => {
+        const minsMatch = String(w.name || '').match(/(\d+)\s*دقيق/);
+        const defaultMins = minsMatch ? Number(minsMatch[1]) : /وجه|رقبة|إطالة/.test(w.name) ? 5 : /مشي/.test(w.name) ? 10 : 15;
+        return `
       <div class="check-item ${w.done ? 'checked' : ''}">
         <div class="check-left" data-toggle-workout="${w.id}">
           <span class="custom-check">${w.done ? '✓' : ''}</span>
           <span class="check-text">${escapeHtml(w.name)}</span>
         </div>
-      </div>`
-      )
+        <button type="button" class="btn btn-sm btn-sky" data-start-workout-timer="${w.id}" data-workout-mins="${defaultMins}" title="تشغيل المؤقت العائم وملء الشاشة للتمرين">⏱️ ${defaultMins} د</button>
+      </div>`;
+      })
       .join('');
 
     $('#sleepHoursInput').value = f.sleepHours;
@@ -1351,6 +1414,10 @@
           a.category === 'guests' && a.hospitalityType
             ? `<span class="badge badge-peach">🫖 ضيافة: ${escapeHtml(a.hospitalityType)}</span>`
             : '';
+        const costBadge =
+          Number(a.cost) > 0
+            ? `<span class="badge badge-gold">💰 ${Number(a.cost).toLocaleString('ar-SA')} ر.س</span>`
+            : '';
         return `
       <div class="appt-item cat-${a.category} span-4" style="flex-direction:column; align-items:stretch;">
         <div class="flex-between">
@@ -1358,9 +1425,10 @@
           <span class="badge">${cd}</span>
         </div>
         <div class="flex-between mt-8">
-          <div class="flex-gap">
+          <div class="flex-gap" style="flex-wrap:wrap;">
             <span class="text-muted">📅 ${a.date}</span>
             ${hospBadge}
+            ${costBadge}
           </div>
           <div class="flex-gap">
             <button type="button" class="btn btn-sm btn-sky" data-export-ics="${a.id}" title="تنزيل ملف تقويم .ics للآيفون وجوجل">📅 أضف لتقويم الجوال</button>
@@ -1371,6 +1439,160 @@
       </div>`;
       })
       .join('');
+    renderPeriodicHealthCare();
+  };
+
+  // =========================================================================
+  // Periodic Health Labs + Salon/Dental Care Budget (Synced in Health & Fitness)
+  // =========================================================================
+  const CARE_FREQ_OPTIONS = {
+    biweekly: { label: 'كل أسبوعين', factor: 2 },
+    monthly: { label: 'مرة بالشهر', factor: 1 },
+    bimonthly: { label: 'كل شهرين - حسب الحاجة', factor: 0.5 },
+    quarterly: { label: 'كل 3 أشهر', factor: 1 / 3 },
+    semiannual: { label: 'كل 6 أشهر', factor: 1 / 6 }
+  };
+
+  const ensurePeriodicHealthCareState = () => {
+    if (!App.state.health) App.state.health = defaultState().health;
+    if (!Array.isArray(App.state.health.periodicLabs) || !App.state.health.periodicLabs.length) {
+      App.state.health.periodicLabs = (defaultState().health.periodicLabs || []).map((x) => ({ ...x }));
+    }
+    if (!Array.isArray(App.state.health.periodicCareList) || !App.state.health.periodicCareList.length) {
+      App.state.health.periodicCareList = (defaultState().health.periodicCareList || []).map((x) => ({ ...x }));
+    }
+    return {
+      labs: App.state.health.periodicLabs,
+      care: App.state.health.periodicCareList
+    };
+  };
+
+  const shiftDateDays = (isoDate, deltaDays) => {
+    if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return todayISO();
+    const [y, m, d] = isoDate.split('-').map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d + deltaDays));
+    return dt.toISOString().slice(0, 10);
+  };
+
+  let pendingEventPrep = null;
+
+  const renderPeriodicHealthCare = () => {
+    const cards = $$('[data-periodic-health-card]');
+    if (!cards.length) return;
+    const { labs, care } = ensurePeriodicHealthCareState();
+
+    const monthlyCareTotal = Math.round(
+      care.reduce((sum, item) => {
+        const price = Math.max(0, Number(item.price) || 0);
+        const factor = Number(item.monthlyFactor) || (CARE_FREQ_OPTIONS[item.freqKey] && CARE_FREQ_OPTIONS[item.freqKey].factor) || 1;
+        return sum + price * factor;
+      }, 0)
+    );
+
+    const upcomingEventPrepCost = ((App.state.fitness && App.state.fitness.appointments) || [])
+      .filter((a) => a && Number(a.cost) > 0 && daysUntil(a.date) >= 0)
+      .reduce((sum, a) => sum + (Number(a.cost) || 0), 0);
+
+    const labsHtml = labs
+      .map(
+        (lab) => `
+      <div class="phc-item-row ${lab.done ? 'is-done' : ''}">
+        <div class="phc-item-main">
+          <button type="button" class="phc-check-btn ${lab.done ? 'checked' : ''}" data-toggle-plab="${escapeHtml(String(lab.id))}" title="تحديد كمكتمل">
+            ${lab.done ? '✓' : ''}
+          </button>
+          <div class="phc-item-text">
+            <strong>${escapeHtml(lab.name)}</strong>
+            <span class="text-muted" style="font-size:0.76rem;">🔄 ${escapeHtml(lab.freqLabel || 'دوري')}${lab.nextDate ? ` • 📅 ${escapeHtml(lab.nextDate)}` : ''}</span>
+          </div>
+        </div>
+        <div class="flex-gap" style="flex-wrap:wrap;">
+          <input type="date" class="phc-date-mini" data-plab-date="${escapeHtml(String(lab.id))}" value="${escapeHtml(lab.nextDate || '')}" title="موعد التحليل القادم" />
+          <button type="button" class="btn btn-sm btn-sky" data-schedule-plab="${escapeHtml(String(lab.id))}" title="إدراج في جدول المواعيد">📅 للمواعيد</button>
+          <button type="button" class="btn btn-sm" style="padding:3px 7px;" data-del-plab="${escapeHtml(String(lab.id))}" title="حذف">✕</button>
+        </div>
+      </div>`
+      )
+      .join('');
+
+    const careHtml = care
+      .map(
+        (item) => `
+      <div class="phc-item-row">
+        <div class="phc-item-main">
+          <div class="phc-item-text">
+            <strong>${escapeHtml(item.name)}</strong>
+            <span class="text-muted" style="font-size:0.76rem;">🔄 ${escapeHtml(item.freqLabel || '')}</span>
+          </div>
+        </div>
+        <div class="flex-gap" style="flex-wrap:wrap;">
+          <label class="phc-price-wrap" title="السعر بالريال السعودي">
+            <input type="number" class="phc-price-input" min="0" max="5000" step="10" data-pcare-price="${escapeHtml(String(item.id))}" value="${Number(item.price) || 0}" />
+            <span class="text-muted" style="font-size:0.76rem;">ر.س</span>
+          </label>
+          <button type="button" class="btn btn-sm btn-peach" data-schedule-pcare="${escapeHtml(String(item.id))}" title="جدولة موعد عناية في جدول المواعيد">📅 جدولة</button>
+          <button type="button" class="btn btn-sm" style="padding:3px 7px;" data-del-pcare="${escapeHtml(String(item.id))}" title="حذف">✕</button>
+        </div>
+      </div>`
+      )
+      .join('');
+
+    const html = `
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <div class="phc-emblem">🩺</div>
+          <div>
+            <h2 class="card-title">🩺💅 التحليل الدوري الصحي والعناية الدورية (المشغل والأسنان)</h2>
+            <p class="card-sub">متابعة تحاليلكِ الصحية الدورية + خدمات العناية بالأسعار ومدمجة مباشرة مع جدول المواعيد</p>
+          </div>
+        </div>
+        <div class="flex-gap" style="flex-wrap:wrap;">
+          <span class="badge badge-gold">💰 الميزانية الشهرية التقديرية: ${monthlyCareTotal.toLocaleString('ar-SA')} ر.س/شهر</span>
+          ${upcomingEventPrepCost > 0 ? `<span class="badge badge-peach">✨ تجهيزات مناسبات قادمة: ${upcomingEventPrepCost.toLocaleString('ar-SA')} ر.س</span>` : ''}
+        </div>
+      </div>
+
+      <div class="phc-two-col">
+        <!-- Part A: Periodic Health Labs -->
+        <div class="glass-card-inner phc-panel">
+          <div class="flex-between mb-10">
+            <strong>🩺 أ. التحاليل الصحية الدورية</strong>
+            <span class="badge badge-sky">${labs.length} متابعات</span>
+          </div>
+          <div class="phc-list mb-10">${labsHtml}</div>
+          <div class="phc-add-row">
+            <input type="text" data-new-plab-name placeholder="إضافة تحليل أو فحص دوري..." />
+            <input type="text" data-new-plab-freq placeholder="التكرار (مثلاً: كل 6 أشهر)" style="max-width:145px;" />
+            <button type="button" class="btn btn-sm btn-mint" data-add-plab>+ إضافة</button>
+          </div>
+        </div>
+
+        <!-- Part B: Periodic Care List with SAR Prices -->
+        <div class="glass-card-inner phc-panel">
+          <div class="flex-between mb-10" style="flex-wrap:wrap; gap:6px;">
+            <strong>💅 ب. العناية الدورية بالأسعار (مدمجة بالمواعيد)</strong>
+            <span class="badge badge-gold">≈ ${monthlyCareTotal.toLocaleString('ar-SA')} ر.س/شهر</span>
+          </div>
+          <div class="phc-list mb-10">${careHtml}</div>
+          <div class="phc-add-row">
+            <input type="text" data-new-pcare-name placeholder="خدمة عناية (مثلاً: تشقير، حمام مغربي)..." />
+            <input type="number" data-new-pcare-price min="0" max="5000" placeholder="السعر ر.س" style="max-width:95px;" />
+            <select data-new-pcare-freq style="max-width:130px;">
+              <option value="biweekly">كل أسبوعين</option>
+              <option value="monthly" selected>مرة بالشهر</option>
+              <option value="bimonthly">كل شهرين</option>
+              <option value="quarterly">كل 3 أشهر</option>
+              <option value="semiannual">كل 6 أشهر</option>
+            </select>
+            <button type="button" class="btn btn-sm btn-gold" data-add-pcare>+ إضافة</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    cards.forEach((card) => {
+      card.innerHTML = html;
+    });
   };
 
   let selectedShopRenewFilter = 'all';
@@ -1572,16 +1794,20 @@
     const cfg = window.AuraSync.getCloudConfig() || {};
     const sb = App.state.supabaseConfig || {};
     const prof = App.state.profile || {};
+    const hasPin = /^\d{4}$/.test(String(App.state.privacyPin || ''));
+    const archiveCount = Array.isArray(App.state.dailyArchive) ? App.state.dailyArchive.length : 0;
     const statusText =
       st.mode === 'connected'
-        ? 'متصل بالسحابة ☁️'
+        ? 'متصل بسحابة Supabase ☁️'
         : st.mode === 'configured'
-        ? 'تم حفظ إعدادات Firebase (جاهز للتفعيل) ☁️'
-        : 'حفظ محلي نشط + بنية مهيأة للسحابة ✅';
+        ? 'تم حفظ إعدادات السحابة (جاهز للتفعيل) ☁️'
+        : 'حفظ محلي نشط + مزامنة سحابية جاهزة ✅';
     $('#syncStatusSummary').innerHTML = `
       <div class="flex-between mb-8"><strong>الحالة:</strong><span class="badge badge-mint">${statusText}</span></div>
-      <div class="text-muted">معرّف الجهاز: <code>${escapeHtml(st.deviceId)}</code> • الإصدار: v${st.schemaVersion}</div>
+      <div class="text-muted">معرّف الجهاز: <code>${escapeHtml(st.deviceId)}</code> • الإصدار: v${st.schemaVersion} • الأرشيف اليومي: ${archiveCount} يوم</div>
       <div class="text-muted mt-8">آخر حفظ محلي: ${st.lastLocalSave ? new Date(st.lastLocalSave).toLocaleString('ar-SA') : 'الآن'}</div>
+      <div class="text-muted mt-8">آخر مزامنة سحابية: ${st.lastCloudSync ? new Date(st.lastCloudSync).toLocaleString('ar-SA') : 'لم تتم بعد'}</div>
+      ${st.lastCloudError ? `<div class="text-muted mt-8" style="color:var(--accent-rose);">ملاحظة سحابية: ${escapeHtml(st.lastCloudError)}</div>` : ''}
     `;
     if ($('#firebaseProjectIdInput')) $('#firebaseProjectIdInput').value = cfg.projectId || '';
     if ($('#firebaseApiKeyInput')) $('#firebaseApiKeyInput').value = cfg.apiKey || '';
@@ -1590,6 +1816,15 @@
     if ($('#syncProfileBirthDateInput')) $('#syncProfileBirthDateInput').value = prof.birthDate || '';
     if ($('#syncProfileHeightInput')) $('#syncProfileHeightInput').value = prof.heightCm || '';
     if ($('#syncProfileTargetWeightInput')) $('#syncProfileTargetWeightInput').value = prof.targetWeight || '';
+
+    // Privacy PIN UI state
+    if ($('#privacyPinStatusBadge')) {
+      $('#privacyPinStatusBadge').textContent = hasPin ? '🔒 مفعّل (4 أرقام)' : '🔓 غير مفعّل';
+      $('#privacyPinStatusBadge').className = `badge ${hasPin ? 'badge-mint' : 'badge-sky'}`;
+    }
+    if ($('#privacyPinInput')) $('#privacyPinInput').value = '';
+    if ($('#disablePrivacyPinBtn')) $('#disablePrivacyPinBtn').classList.toggle('hidden', !hasPin);
+    if ($('#lockAppNowBtn')) $('#lockAppNowBtn').classList.toggle('hidden', !hasPin);
   };
 
 
@@ -2024,7 +2259,58 @@
       saveState();
       renderAll();
       showToast(category === 'guests' ? `🫖 تم تجهيز موعد الضيوف وقائمة المجلس (${hospitalityType})!` : '📅 تمت إضافة الموعد بنجاح!');
+
+      // Smart Event Prep Suggestion for happy events (🟡 مناسبة سعيدة / عيد / عزيمة)
+      const prepBanner = $('#smartEventPrepBanner');
+      if (prepBanner && category === 'event') {
+        const prepDate = shiftDateDays(date, -1);
+        pendingEventPrep = { title, eventDate: date, prepDate };
+        if ($('#smartEventPrepText')) {
+          $('#smartEventPrepText').textContent = `✨ مناسبة سعيدة (${title})! هل تودين تجهيز موعد (مشغل / أظافر / حنّاء) قبل المناسبة؟`;
+        }
+        if ($('#smartEventPrepDateBadge')) {
+          $('#smartEventPrepDateBadge').textContent = `📅 موعد التجهيز المقترح: ${prepDate}`;
+        }
+        prepBanner.classList.remove('hidden');
+      }
     });
+
+    if ($('#smartEventPrepBanner')) {
+      $('#smartEventPrepBanner').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-event-prep-opt]');
+        if (!btn) return;
+        const opt = btn.dataset.eventPrepOpt;
+        const banner = $('#smartEventPrepBanner');
+        if (opt === 'skip' || !pendingEventPrep) {
+          pendingEventPrep = null;
+          banner.classList.add('hidden');
+          return;
+        }
+        const PRESETS = {
+          nails: { label: '💅 تجهيز أظافر ومشغل', cost: 150, prep: ['عناية الأظافر', 'تصفيف الشعر / المشغل'] },
+          henna: { label: '🌿 نقش حنّاء للمناسبة', cost: 120, prep: ['حجز نقاشة الحنّاء', 'ترطيب اليدين قبل النقش'] },
+          full: { label: '✨ باقة تجهيز كاملة (مشغل + أظافر + حنّاء)', cost: 320, prep: ['عناية الأظافر والبديكير', 'نقش حنّاء', 'تصفيف الشعر والمشغل'] }
+        };
+        const chosen = PRESETS[opt];
+        if (chosen) {
+          App.state.fitness.appointments.push({
+            id: Date.now() + 1,
+            title: `${chosen.label} — قبل ${pendingEventPrep.title}`,
+            date: pendingEventPrep.prepDate,
+            category: 'event',
+            cost: chosen.cost,
+            prep: chosen.prep,
+            prepDone: chosen.prep.map(() => false)
+          });
+          saveState();
+          renderAll();
+          if (e.clientX) burstSparkles(e.clientX, e.clientY);
+          showToast(`✨ تمت جدولة "${chosen.label}" في ${pendingEventPrep.prepDate} وإدراج التكلفة (${chosen.cost} ر.س) في الميزانية!`);
+        }
+        pendingEventPrep = null;
+        banner.classList.add('hidden');
+      });
+    }
 
     // Cloud Sync, Supabase & Profile Modal
     $('#openSyncModalBtn').addEventListener('click', () => {
@@ -2066,6 +2352,82 @@
       renderSyncModal();
       showToast('تم مسح إعدادات السحابة والعودة للإعدادات الافتراضية.');
     });
+
+    // Full Cloud Sync Now Button (`auraflow_backup` + `daily_health`)
+    if ($('#syncAllCloudNowBtn')) {
+      $('#syncAllCloudNowBtn').addEventListener('click', async () => {
+        const btn = $('#syncAllCloudNowBtn');
+        const origLabel = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = '⏳ جاري المزامنة...';
+        try {
+          let cloudRes = { ok: false, error: 'AuraSync غير متوفر' };
+          if (window.AuraSync && typeof window.AuraSync.syncAllWithSupabase === 'function') {
+            cloudRes = await window.AuraSync.syncAllWithSupabase(App.state, App.defaultState);
+          }
+          if (cloudRes && cloudRes.ok && cloudRes.direction === 'pulled' && cloudRes.state) {
+            App.state = cloudRes.state;
+            renderAll();
+          }
+          await fetchHealthFromSupabase(false);
+          renderSyncModal();
+          if (cloudRes && cloudRes.ok) {
+            showToast(
+              cloudRes.direction === 'pulled'
+                ? '☁️ تم جلب أحدث نسخة من السحابة ومزامنة صحتي بنجاح ✨'
+                : '☁️ تم حفظ كامل بياناتكِ في السحابة (auraflow_backup) ومزامنة صحتي بنجاح ✨'
+            );
+          } else {
+            showToast(`⚠️ تعذّرت المزامنة مع auraflow_backup: ${(cloudRes && cloudRes.error) || 'تحققي من الاتصال'}`);
+          }
+        } catch (err) {
+          showToast('⚠️ حدث خطأ أثناء المزامنة السحابية — تحققي من الاتصال.');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origLabel;
+        }
+      });
+    }
+
+    // Optional 4-Digit Privacy PIN Lock Controls
+    if ($('#savePrivacyPinBtn')) {
+      $('#savePrivacyPinBtn').addEventListener('click', () => {
+        const raw = ($('#privacyPinInput') && $('#privacyPinInput').value.trim()) || '';
+        if (!/^\d{4}$/.test(raw)) {
+          return showToast('🔒 يرجى إدخال 4 أرقام صحيحة لرمز الخصوصية (مثلاً: 1234)');
+        }
+        App.state.privacyPin = raw;
+        try {
+          sessionStorage.setItem('auraflow_pin_unlocked_v1', '1');
+        } catch {}
+        saveState();
+        renderSyncModal();
+        showToast('🔒✨ تم تفعيل وحفظ رمز الخصوصية (4 أرقام) بنجاح!');
+      });
+    }
+    if ($('#disablePrivacyPinBtn')) {
+      $('#disablePrivacyPinBtn').addEventListener('click', () => {
+        App.state.privacyPin = '';
+        saveState();
+        renderSyncModal();
+        showToast('🔓 تم إلغاء قفل الخصوصية.');
+      });
+    }
+    if ($('#lockAppNowBtn')) {
+      $('#lockAppNowBtn').addEventListener('click', () => {
+        closeModal('syncModal');
+        if (App.showPrivacyLock) App.showPrivacyLock(true);
+      });
+    }
+
+    if (window.AuraSync && typeof window.AuraSync.onStatusChange === 'function') {
+      window.AuraSync.onStatusChange((st) => {
+        const dot = $('#syncStatusDot');
+        if (dot) {
+          dot.classList.toggle('connected', st.mode === 'connected');
+        }
+      });
+    }
 
     // Personal Biometrics Save (Fitness Tab)
     if ($('#saveBiometricsBtn')) {
@@ -2345,6 +2707,15 @@
           return;
         }
 
+        const skinGrocBtn = e.target.closest('[data-skin-grocery]');
+        if (skinGrocBtn) {
+          const prod = sp.products.find((p) => p.id === skinGrocBtn.dataset.skinGrocery);
+          if (prod && addToGroceries) {
+            addToGroceries(`${prod.name} (عناية بالبشرة)`, 'mine');
+          }
+          return;
+        }
+
         const delBtn = e.target.closest('[data-skin-del]');
         if (delBtn) {
           sp.products = sp.products.filter((p) => p.id !== delBtn.dataset.skinDel);
@@ -2381,23 +2752,55 @@
       }
     });
 
+    if ($('#toggleOverviewWeeklyChartBtn') && $('#overviewWeeklyHealthWrap')) {
+      $('#toggleOverviewWeeklyChartBtn').addEventListener('click', () => {
+        const wrap = $('#overviewWeeklyHealthWrap');
+        const btn = $('#toggleOverviewWeeklyChartBtn');
+        const isHidden = wrap.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', String(!isHidden));
+        btn.textContent = isHidden
+          ? '📊 عرض الرسم البياني الأسبوعي 🔽'
+          : '📊 إخفاء الرسم البياني الأسبوعي 🔼';
+        if (!isHidden) {
+          renderWeeklyHealthChart();
+        }
+      });
+    }
+
 
     // Delegated Clicks for Health, Fitness, Wardrobe & Vault
     document.addEventListener('click', (e) => {
-      const t = e.target.closest('[data-toggle-bag], [data-del-bag], [data-del-outfit], [data-toggle-shoprenew], [data-del-shoprenew], [data-toggle-audit], [data-del-audit], [data-mood-day], [data-toggle-supp], [data-del-supp], [data-renew-item], [data-toggle-workout], [data-view-inbody], [data-edit-inbody], [data-del-inbody], [data-toggle-prep], [data-del-appt], [data-export-ics], [data-move-insp], [data-grocery-insp], [data-del-insp], [data-toggle-spot-verdict], [data-del-spot]');
+      const t = e.target.closest('[data-toggle-bag], [data-del-bag], [data-del-outfit], [data-toggle-shoprenew], [data-del-shoprenew], [data-toggle-audit], [data-del-audit], [data-mood-day], [data-toggle-supp], [data-supp-grocery], [data-del-supp], [data-renew-item], [data-toggle-workout], [data-start-workout-timer], [data-view-inbody], [data-edit-inbody], [data-del-inbody], [data-toggle-prep], [data-del-appt], [data-export-ics], [data-move-insp], [data-grocery-insp], [data-del-insp], [data-toggle-spot-verdict], [data-del-spot]');
       if (!t) return;
 
       if (t.dataset.moodDay) {
         editingMoodDay = t.dataset.moodDay;
         if ($('#moodModalTitle')) $('#moodModalTitle').textContent = `مزاج يوم ${editingMoodDay}`;
         openModal('moodModal');
+      } else if (t.dataset.suppGrocery) {
+        const s = App.state.health.supplements.find((x) => String(x.id) === t.dataset.suppGrocery);
+        if (s && addToGroceries) {
+          addToGroceries(`${s.name} (مكمل)`, 'mine');
+        }
       } else if (t.dataset.toggleSupp) {
         const s = App.state.health.supplements.find((x) => String(x.id) === t.dataset.toggleSupp);
         if (s) {
           s.done = !s.done;
           if (s.done) burstSparkles(e.clientX, e.clientY);
+          const isIronSupp = /حديد|iron/i.test(String(s.name || ''));
+          if (isIronSupp) {
+            if (s.done && App.triggerIronTakenCountdown) {
+              App.triggerIronTakenCountdown(s.name);
+            } else if (!s.done && App.clearIronCountdown) {
+              App.clearIronCountdown();
+            }
+          }
+          if (App.recordHabitCompletion) {
+            App.recordHabitCompletion(`supp-${s.id}`, s.name, s.done);
+          }
           saveState();
           renderHealth();
+          if (App.renderNextStepNow) App.renderNextStepNow();
         }
       } else if (t.dataset.delSupp) {
         const removed = App.state.health.supplements.find((x) => String(x.id) === t.dataset.delSupp);
@@ -2424,6 +2827,24 @@
           saveState();
           renderHealth();
           if (App.renderKitchen) App.renderKitchen();
+        }
+      } else if (t.dataset.startWorkoutTimer) {
+        const w = App.state.fitness.workouts.find((x) => x.id === t.dataset.startWorkoutTimer);
+        if (w && App.startFloatingTimer) {
+          const mins = Math.max(1, Number(t.dataset.workoutMins) || 10);
+          App.startFloatingTimer(
+            `🧘‍♀️ ${w.name}`,
+            mins * 60,
+            () => {
+              w.done = true;
+              if (App.recordHabitCompletion) App.recordHabitCompletion(`workout-${w.id}`, w.name, true);
+              saveState();
+              renderFitness();
+              showToast(`🎉 أحسنتِ! أنهيتِ تمرين "${w.name}" بنجاح!`);
+            },
+            { category: 'workout' }
+          );
+          showToast(`⏱️ بدأ مؤقت التمرين (${mins} دقيقة) — اضغطي "🖥️ ملء الشاشة" من الشريط السفلي!`);
         }
       } else if (t.dataset.toggleWorkout) {
         const w = App.state.fitness.workouts.find((x) => x.id === t.dataset.toggleWorkout);
@@ -2695,6 +3116,16 @@
         return;
       }
 
+      const ssGrocBtn = e.target.closest('[data-ss-grocery]');
+      if (ssGrocBtn) {
+        const stock = ensureSpecialistStock();
+        const prod = stock.find((x) => String(x.id) === String(ssGrocBtn.dataset.ssGrocery));
+        if (prod && addToGroceries) {
+          addToGroceries(`${prod.name} (الرشاقة السعيدة)`, 'mine');
+        }
+        return;
+      }
+
       const ssRoutineBtn = e.target.closest('[data-ss-routine]');
       if (ssRoutineBtn) {
         openRoutineReplaceModal(ssRoutineBtn.dataset.ssRoutine);
@@ -2773,9 +3204,32 @@
       }
     });
 
-    // Fitness Full Visit Summary Mode Button
+    // Fitness Full Visit Summary Mode Button & Direct Copy Button
     if ($('#openVisitSummaryBtn')) {
       $('#openVisitSummaryBtn').addEventListener('click', () => openVisitSummaryModal('full'));
+    }
+
+    if ($('#copySpecialistVisitDirectBtn')) {
+      $('#copySpecialistVisitDirectBtn').addEventListener('click', async () => {
+        const summary = buildFullVisitSummary();
+        lastVisitSummaryText = summary.text;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(summary.text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = summary.text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          showToast('🩺 تم نسخ ملخص زيارة الأخصائية (InBody + متوسط الخطوات والنوم + الماء + المنتجات) بنجاح! 📋');
+        } catch {
+          openVisitSummaryModal('full');
+          showToast('📋 تم فتح ملخص الزيارة لنسخه مباشرة');
+        }
+      });
     }
 
     // Copy Visit Summary Button
@@ -2840,9 +3294,151 @@
         renderAll();
       });
     }
+
+    // Periodic Health Labs & Care Budget Delegated Events
+    document.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-periodic-health-card]');
+      if (!card) return;
+      const { labs, care } = ensurePeriodicHealthCareState();
+
+      const toggleLab = e.target.closest('[data-toggle-plab]');
+      if (toggleLab) {
+        const lab = labs.find((l) => String(l.id) === toggleLab.dataset.togglePlab);
+        if (lab) {
+          lab.done = !lab.done;
+          saveState();
+          renderPeriodicHealthCare();
+        }
+        return;
+      }
+
+      const schedLab = e.target.closest('[data-schedule-plab]');
+      if (schedLab) {
+        const lab = labs.find((l) => String(l.id) === schedLab.dataset.schedulePlab);
+        if (lab) {
+          const targetDate = lab.nextDate || shiftDateDays(todayISO(), 7);
+          App.state.fitness.appointments.push({
+            id: Date.now(),
+            title: `🩺 ${lab.name}`,
+            date: targetDate,
+            category: 'medical',
+            prep: ['صيام حسب تعليمات المختبر إن لزم', 'إحضار الهوية / التأمين'],
+            prepDone: [false, false]
+          });
+          saveState();
+          renderAll();
+          showToast(`📅 تمت جدولة "${lab.name}" في جدول المواعيد بتاريخ ${targetDate}!`);
+        }
+        return;
+      }
+
+      const delLab = e.target.closest('[data-del-plab]');
+      if (delLab) {
+        App.state.health.periodicLabs = labs.filter((l) => String(l.id) !== delLab.dataset.delPlab);
+        saveState();
+        renderPeriodicHealthCare();
+        return;
+      }
+
+      if (e.target.closest('[data-add-plab]')) {
+        const nameInp = card.querySelector('[data-new-plab-name]');
+        const freqInp = card.querySelector('[data-new-plab-freq]');
+        const name = nameInp ? nameInp.value.trim() : '';
+        if (!name) return showToast('🩺 اكتبي اسم التحليل أو الفحص الدوري أولاً');
+        labs.push({
+          id: `lab-${Date.now()}`,
+          name,
+          freqLabel: (freqInp && freqInp.value.trim()) || 'دوري',
+          freqMonths: 3,
+          nextDate: '',
+          done: false
+        });
+        saveState();
+        renderPeriodicHealthCare();
+        showToast(`🩺 تمت إضافة "${name}" للتحاليل الدورية!`);
+        return;
+      }
+
+      const schedCare = e.target.closest('[data-schedule-pcare]');
+      if (schedCare) {
+        const item = care.find((c) => String(c.id) === schedCare.dataset.schedulePcare);
+        if (item) {
+          const targetDate = shiftDateDays(todayISO(), 3);
+          App.state.fitness.appointments.push({
+            id: Date.now(),
+            title: item.name,
+            date: targetDate,
+            category: 'event',
+            cost: Math.max(0, Number(item.price) || 0),
+            prep: [item.freqLabel || 'عناية دورية'],
+            prepDone: [false]
+          });
+          saveState();
+          renderAll();
+          showToast(`💅 تمت جدولة "${item.name}" في جدول المواعيد (${targetDate}) بتكلفة ${Number(item.price) || 0} ر.س!`);
+        }
+        return;
+      }
+
+      const delCare = e.target.closest('[data-del-pcare]');
+      if (delCare) {
+        App.state.health.periodicCareList = care.filter((c) => String(c.id) !== delCare.dataset.delPcare);
+        saveState();
+        renderPeriodicHealthCare();
+        return;
+      }
+
+      if (e.target.closest('[data-add-pcare]')) {
+        const nameInp = card.querySelector('[data-new-pcare-name]');
+        const priceInp = card.querySelector('[data-new-pcare-price]');
+        const freqSel = card.querySelector('[data-new-pcare-freq]');
+        const name = nameInp ? nameInp.value.trim() : '';
+        if (!name) return showToast('💅 اكتبي اسم خدمة العناية أولاً');
+        const freqKey = (freqSel && freqSel.value) || 'monthly';
+        const freqMeta = CARE_FREQ_OPTIONS[freqKey] || CARE_FREQ_OPTIONS.monthly;
+        care.push({
+          id: `care-${Date.now()}`,
+          name,
+          freqKey,
+          freqLabel: freqMeta.label,
+          monthlyFactor: freqMeta.factor,
+          price: Math.max(0, Number(priceInp && priceInp.value) || 0),
+          nextDate: ''
+        });
+        saveState();
+        renderPeriodicHealthCare();
+        showToast(`💅 تمت إضافة "${name}" وتحديث الميزانية الشهرية!`);
+      }
+    });
+
+    document.addEventListener('change', (e) => {
+      const card = e.target.closest('[data-periodic-health-card]');
+      if (!card) return;
+      const { labs, care } = ensurePeriodicHealthCareState();
+
+      if (e.target.dataset && e.target.dataset.plabDate) {
+        const lab = labs.find((l) => String(l.id) === e.target.dataset.plabDate);
+        if (lab) {
+          lab.nextDate = e.target.value || '';
+          saveState();
+          renderPeriodicHealthCare();
+        }
+        return;
+      }
+
+      if (e.target.dataset && e.target.dataset.pcarePrice) {
+        const item = care.find((c) => String(c.id) === e.target.dataset.pcarePrice);
+        if (item) {
+          item.price = Math.max(0, Number(e.target.value) || 0);
+          saveState();
+          renderPeriodicHealthCare();
+        }
+      }
+    });
   };
 
   App.renderSpecialistStock = renderSpecialistStock;
+  App.renderPeriodicHealthCare = renderPeriodicHealthCare;
 
   App.renderHealth = renderHealth;
   App.renderSkincareProtocol = renderSkincareProtocol;

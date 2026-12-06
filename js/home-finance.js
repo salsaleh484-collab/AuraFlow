@@ -32,7 +32,55 @@
     if (!Array.isArray(h.cleaningSupplies)) {
       h.cleaningSupplies = (defHome.cleaningSupplies || []).map((x) => ({ ...x }));
     }
+    if (!Array.isArray(h.goBag)) {
+      h.goBag = (defHome.goBag || []).map((x) => ({ ...x }));
+    }
+    if (typeof h.movingGraduated !== 'boolean') {
+      h.movingGraduated = false;
+    }
+    if (typeof h.movingGraduatedDate !== 'string') {
+      h.movingGraduatedDate = '';
+    }
     return h;
+  };
+
+  const formatDaysSinceCleaned = (isoDate) => {
+    if (!isoDate) return { label: 'لم يُسجّل بعد', cls: 'badge-sky', style: 'opacity:0.75;' };
+    const start = new Date(`${isoDate}T00:00:00`);
+    const now = new Date(`${todayISO()}T00:00:00`);
+    if (isNaN(start.getTime())) return { label: 'لم يُسجّل بعد', cls: 'badge-sky', style: 'opacity:0.75;' };
+    const diffDays = Math.max(0, Math.round((now - start) / (1000 * 60 * 60 * 24)));
+    if (diffDays === 0) return { label: '✨ اليوم', cls: 'badge-mint', style: '' };
+    if (diffDays === 1) return { label: 'منذ يوم واحد', cls: 'badge-mint', style: '' };
+    if (diffDays === 2) return { label: 'منذ يومين', cls: 'badge-sky', style: '' };
+    if (diffDays <= 6) return { label: `منذ ${diffDays} أيام`, cls: 'badge-sky', style: '' };
+    return { label: `منذ ${diffDays} يوم ⏰`, cls: 'badge-peach', style: '' };
+  };
+
+  const renderGoBag = () => {
+    const listEl = $('#goBagList');
+    if (!listEl) return;
+    const h = ensureHomeCleaningState();
+    const bag = h.goBag || [];
+    const done = bag.filter((x) => x.done).length;
+    if ($('#goBagCountBadge')) {
+      $('#goBagCountBadge').textContent = `${done} / ${bag.length} جاهز`;
+      $('#goBagCountBadge').className = `badge ${done === bag.length && bag.length > 0 ? 'badge-mint' : 'badge-gold'}`;
+    }
+    listEl.innerHTML = bag.length
+      ? bag
+          .map(
+            (item) => `
+          <div class="check-item ${item.done ? 'checked' : ''}">
+            <div class="check-left" data-toggle-gobag="${escapeHtml(item.id)}">
+              <span class="custom-check">${item.done ? '✓' : ''}</span>
+              <span class="check-text">${escapeHtml(item.text)}</span>
+            </div>
+            <button type="button" class="btn btn-sm" data-del-gobag="${escapeHtml(item.id)}" title="حذف">✕</button>
+          </div>`
+          )
+          .join('')
+      : '<p class="text-muted">الشنطة فارغة — أضيفي أساسيات الخروج السريع 👜</p>';
   };
 
   const CLEANING_SUPPLY_STATUS_META = {
@@ -136,6 +184,20 @@
     if (!body) return;
     const h = ensureHomeCleaningState();
     const isMoving = h.cleaningMode === 'moving';
+    const isGraduated = Boolean(h.movingGraduated);
+
+    const gradBtn = $('#graduateMovingBtn');
+    const settledBanner = $('#movingSettledBanner');
+    const settledDateEl = $('#movingSettledDateText');
+    const segWrap = $('#cleaningModeSegmentedWrap');
+    if (gradBtn) gradBtn.classList.toggle('hidden', isGraduated);
+    if (settledBanner) settledBanner.classList.toggle('hidden', !isGraduated);
+    if (settledDateEl && isGraduated) {
+      settledDateEl.textContent = h.movingGraduatedDate
+        ? `تم الانتقال والاستقرار بحمد الله بتاريخ ${h.movingGraduatedDate} — مهام النقل المؤقتة محفوظة في الأرشيف والوضع الدائم والعناية بالقطة مفعّلان ✨`
+        : 'تم الانتقال والاستقرار بحمد الله — مهام النقل المؤقتة محفوظة في الأرشيف والوضع الدائم والعناية بالقطة مفعّلان ✨';
+    }
+    if (segWrap) segWrap.classList.toggle('hidden', isGraduated && !isMoving);
 
     if ($('#cleaningModeMovingBtn')) $('#cleaningModeMovingBtn').classList.toggle('active', isMoving);
     if ($('#cleaningModeRegularBtn')) $('#cleaningModeRegularBtn').classList.toggle('active', !isMoving);
@@ -234,6 +296,7 @@
   const renderHome = () => {
     renderDualCleaningCard();
     renderCleaningSupplies();
+    renderGoBag();
     const catArrived = Boolean(App.state.catArrived);
     if (!Array.isArray(App.state.catPrepChecklist)) {
       App.state.catPrepChecklist = defaultState().catPrepChecklist;
@@ -324,15 +387,17 @@
         </div>
         <div class="check-list">
           ${dayObj.tasks
-            .map(
-              (t) => `
-            <div class="check-item ${t.done ? 'checked' : ''}" style="padding:7px 9px;">
-              <div class="check-left" data-toggle-room="${dayObj.dayIndex}:${t.id}">
+            .map((t) => {
+              const cleanMeta = formatDaysSinceCleaned(t.lastCleaned);
+              return `
+            <div class="check-item ${t.done ? 'checked' : ''}" style="padding:7px 9px; gap:6px;">
+              <div class="check-left" data-toggle-room="${dayObj.dayIndex}:${t.id}" style="flex:1; min-width:0;">
                 <span class="custom-check">${t.done ? '✓' : ''}</span>
                 <span class="check-text" style="font-size:0.84rem;">${escapeHtml(t.text)}</span>
               </div>
-            </div>`
-            )
+              <span class="badge ${cleanMeta.cls}" style="font-size:0.7rem; white-space:nowrap; ${cleanMeta.style}" title="${t.lastCleaned ? `آخر تنظيف: ${t.lastCleaned}` : 'اضغطي لتسجيل تنظيف اليوم'}">${cleanMeta.label}</span>
+            </div>`;
+            })
             .join('')}
         </div>
       </div>`
@@ -514,7 +579,152 @@
     return 'spend-7';
   };
 
+  const renderMonthlyInsights = () => {
+    if (!$('#monthlyInsightsCard')) return;
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth() + 1;
+    const monthPrefix = `${year}-${String(month).padStart(2, '0')}-`;
+
+    let monthLabel = `${year}/${month}`;
+    try {
+      monthLabel = new Intl.DateTimeFormat('ar-SA', { month: 'long', year: 'numeric' }).format(now);
+    } catch {
+      // fallback
+    }
+    if ($('#monthlyInsightsMonthBadge')) {
+      $('#monthlyInsightsMonthBadge').textContent = `🗓️ ${monthLabel}`;
+    }
+
+    // 1. Most Consistent Habit this Month
+    const habitCounts = new Map();
+    const bumpHabit = (label) => {
+      const clean = String(label || '').trim();
+      if (!clean) return;
+      habitCounts.set(clean, (habitCounts.get(clean) || 0) + 1);
+    };
+
+    const habitLog = (App.state && App.state.habitLog) || {};
+    Object.keys(habitLog).forEach((iso) => {
+      if (!iso.startsWith(monthPrefix)) return;
+      const dayMap = habitLog[iso] || {};
+      Object.values(dayMap).forEach((lbl) => bumpHabit(lbl));
+    });
+
+    const prayerNames = {
+      fajr: 'صلاة الفجر 🕌',
+      dhuhr: 'صلاة الظهر ☀️',
+      asr: 'صلاة العصر 🌤️',
+      maghrib: 'صلاة المغرب 🌇',
+      isha: 'صلاة العشاء 🌙'
+    };
+    const prayersByDay = (App.state.spiritual && App.state.spiritual.prayersDoneByDay) || {};
+    Object.keys(prayersByDay).forEach((iso) => {
+      if (!iso.startsWith(monthPrefix)) return;
+      const pDay = prayersByDay[iso] || {};
+      Object.keys(pDay).forEach((pKey) => {
+        if (pDay[pKey] && prayerNames[pKey]) bumpHabit(prayerNames[pKey]);
+      });
+    });
+
+    // Fallback to today's completed routine tasks if monthly log is still empty
+    if (habitCounts.size === 0 && App.state.dailyRoutine && Array.isArray(App.state.dailyRoutine.phases)) {
+      App.state.dailyRoutine.phases.forEach((ph) => {
+        (ph.tasks || []).forEach((t) => {
+          if (t.done) bumpHabit(t.text);
+        });
+      });
+    }
+
+    let topHabit = '';
+    let topCount = 0;
+    habitCounts.forEach((cnt, lbl) => {
+      if (cnt > topCount) {
+        topCount = cnt;
+        topHabit = lbl;
+      }
+    });
+
+    if ($('#insightTopHabitVal')) {
+      $('#insightTopHabitVal').textContent = topHabit || 'لم تُسجّل عادات بعد';
+    }
+    if ($('#insightTopHabitSub')) {
+      $('#insightTopHabitSub').textContent = topCount > 0
+        ? `التزمتِ بها ${topCount} ${topCount === 1 ? 'مرة' : 'مرات'} هذا الشهر ✨`
+        : 'أنجزي أي مهمة من روتينكِ اليومي لتظهر هنا 🌿';
+    }
+
+    // 2. No-Spend Days this Month
+    const spendingByDay = (App.state.finance && App.state.finance.spendingByDay) || {};
+    let noSpendDays = 0;
+    let loggedDays = 0;
+    Object.keys(spendingByDay).forEach((iso) => {
+      if (!iso.startsWith(monthPrefix)) return;
+      const val = Number(spendingByDay[iso]);
+      if (!Number.isNaN(val)) {
+        loggedDays += 1;
+        if (val === 0) noSpendDays += 1;
+      }
+    });
+
+    if ($('#insightNoSpendVal')) {
+      $('#insightNoSpendVal').textContent = `${noSpendDays} يوم`;
+    }
+    if ($('#insightNoSpendSub')) {
+      if (loggedDays > 0) {
+        const pct = Math.round((noSpendDays / loggedDays) * 100);
+        $('#insightNoSpendSub').textContent = `من أصل ${loggedDays} يوم مسجّل (${pct}% التزام مالي) 💚`;
+      } else {
+        $('#insightNoSpendSub').textContent = 'سجّلي أيام عدم الصرف (0 ر.س) في تقويم المصاريف أدناه 🌿';
+      }
+    }
+
+    // 3. Weight Change from InBody
+    const inbody = ((App.state.fitness && App.state.fitness.inbody) || [])
+      .filter((r) => r && r.weight !== undefined && r.weight !== null && !Number.isNaN(Number(r.weight)))
+      .slice()
+      .sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+
+    const monthInbody = inbody.filter((r) => String(r.date || '').startsWith(monthPrefix));
+    const valEl = $('#insightWeightDeltaVal');
+    const subEl = $('#insightWeightDeltaSub');
+
+    if (valEl && subEl) {
+      let baseRec = null;
+      let latestRec = null;
+      let scopeText = '';
+
+      if (monthInbody.length >= 2) {
+        baseRec = monthInbody[0];
+        latestRec = monthInbody[monthInbody.length - 1];
+        scopeText = `خلال هذا الشهر (${baseRec.weight} ← ${latestRec.weight} كجم)`;
+      } else if (inbody.length >= 2) {
+        baseRec = inbody[inbody.length - 2];
+        latestRec = inbody[inbody.length - 1];
+        scopeText = `مقارنة بآخر قياسين (${baseRec.weight} ← ${latestRec.weight} كجم)`;
+      }
+
+      if (baseRec && latestRec) {
+        const delta = Math.round((Number(latestRec.weight) - Number(baseRec.weight)) * 10) / 10;
+        const sign = delta > 0 ? '+' : '';
+        valEl.textContent = `${sign}${delta} كجم`;
+        valEl.classList.toggle('text-mint', delta < 0);
+        valEl.classList.toggle('text-gold', delta === 0);
+        subEl.textContent = scopeText;
+      } else if (inbody.length === 1) {
+        valEl.textContent = `${inbody[0].weight} كجم`;
+        valEl.classList.remove('text-mint');
+        subEl.textContent = `آخر قياس مسجّل (${inbody[0].date || 'حديثاً'}) — أضيفي قياساً جديداً للمقارنة`;
+      } else {
+        valEl.textContent = '--';
+        valEl.classList.remove('text-mint');
+        subEl.textContent = 'سجّلي قياسات InBody من قسم اللياقة لمتابعة التغيّر';
+      }
+    }
+  };
+
   const renderFinance = () => {
+    renderMonthlyInsights();
     const f = App.state.finance;
     $('#pctEssentials').value = f.pctEssentials;
     $('#pctSavings').value = f.pctSavings;
@@ -985,9 +1195,6 @@
     if ($('#catModeArrivedBtn')) {
       $('#catModeArrivedBtn').addEventListener('click', (e) => setCatArrivedMode(true, e));
     }
-    if ($('#overviewToggleCatModeBtn')) {
-      $('#overviewToggleCatModeBtn').addEventListener('click', (e) => setCatArrivedMode(!App.state.catArrived, e));
-    }
     if ($('#catExpectedDateInput')) {
       $('#catExpectedDateInput').addEventListener('change', (e) => {
         App.state.catExpectedDate = e.target.value || '';
@@ -1070,7 +1277,10 @@
         const task = dayObj && dayObj.tasks.find((x) => x.id === rId);
         if (task) {
           task.done = !task.done;
-          if (task.done) burstSparkles(e.clientX, e.clientY);
+          if (task.done) {
+            task.lastCleaned = todayISO();
+            burstSparkles(e.clientX, e.clientY);
+          }
           saveState();
           renderHome();
         }
@@ -1427,10 +1637,144 @@
         }
       });
     }
+
+    // One-Click Move Graduation ("🎉 تم الانتقال والاستقرار بحمد الله")
+    if ($('#graduateMovingBtn')) {
+      $('#graduateMovingBtn').addEventListener('click', (e) => {
+        const h = ensureHomeCleaningState();
+        const prevState = {
+          cleaningMode: h.cleaningMode,
+          movingGraduated: h.movingGraduated,
+          movingGraduatedDate: h.movingGraduatedDate,
+          movingArchivedSnapshot: h.movingArchivedSnapshot,
+          catArrived: App.state.catArrived,
+          catPrepMode: App.state.catPrepMode
+        };
+
+        h.movingArchivedSnapshot = {
+          archivedAt: todayISO(),
+          movingPhases: JSON.parse(JSON.stringify(h.movingPhases || [])),
+          movingPacking: JSON.parse(JSON.stringify(h.movingPacking || []))
+        };
+        h.movingGraduated = true;
+        h.movingGraduatedDate = todayISO();
+        h.cleaningMode = 'regular';
+        App.state.catArrived = true;
+        App.state.catPrepMode = false;
+
+        if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+        saveState();
+        renderAll();
+        showToast('🎉 ألف مبارك الانتقال والاستقرار بحمد الله! تم أرشفة مهام النقل وتفعيل الوضع الدائم للشقة والعناية اليومية بالقطة 🏡🐱', {
+          onUndo: () => {
+            h.cleaningMode = prevState.cleaningMode;
+            h.movingGraduated = prevState.movingGraduated;
+            h.movingGraduatedDate = prevState.movingGraduatedDate;
+            h.movingArchivedSnapshot = prevState.movingArchivedSnapshot;
+            App.state.catArrived = prevState.catArrived;
+            App.state.catPrepMode = prevState.catPrepMode;
+            saveState();
+            renderAll();
+            showToast('↩️ تم التراجع عن أرشفة مهام الانتقال');
+          }
+        });
+      });
+    }
+
+    if ($('#restoreMovingModeBtn')) {
+      $('#restoreMovingModeBtn').addEventListener('click', () => {
+        const h = ensureHomeCleaningState();
+        h.cleaningMode = h.cleaningMode === 'moving' ? 'regular' : 'moving';
+        saveState();
+        renderHome();
+      });
+    }
+
+    // Emergency Go-Bag ("👜 حقيبة الطوارئ / شنطة الخروج")
+    const addGoBagItem = (e) => {
+      const inp = $('#newGoBagInput');
+      const text = inp ? inp.value.trim() : '';
+      if (!text) return showToast('أدخلي اسم الغرض أولاً 👜');
+      const h = ensureHomeCleaningState();
+      h.goBag.push({ id: `gb-${Date.now()}`, text, done: false });
+      if (inp) inp.value = '';
+      if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      saveState();
+      renderGoBag();
+      if (App.renderCollapsedCards) App.renderCollapsedCards();
+    };
+    if ($('#addGoBagBtn')) $('#addGoBagBtn').addEventListener('click', addGoBagItem);
+    if ($('#newGoBagInput')) {
+      $('#newGoBagInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addGoBagItem(e);
+        }
+      });
+    }
+
+    if ($('#resetGoBagBtn')) {
+      $('#resetGoBagBtn').addEventListener('click', () => {
+        const h = ensureHomeCleaningState();
+        const prevDone = h.goBag.map((x) => ({ id: x.id, done: x.done }));
+        h.goBag.forEach((x) => { x.done = false; });
+        saveState();
+        renderGoBag();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast('↺ تم تصفير شنطة الخروج لتجهيزها للخروج القادم 👜', {
+          onUndo: () => {
+            prevDone.forEach((p) => {
+              const found = h.goBag.find((x) => x.id === p.id);
+              if (found) found.done = p.done;
+            });
+            saveState();
+            renderGoBag();
+            if (App.renderCollapsedCards) App.renderCollapsedCards();
+          }
+        });
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const toggleBag = e.target.closest('[data-toggle-gobag]');
+      if (toggleBag) {
+        const h = ensureHomeCleaningState();
+        const item = h.goBag.find((x) => String(x.id) === String(toggleBag.dataset.toggleGobag));
+        if (item) {
+          item.done = !item.done;
+          if (item.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderGoBag();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+        }
+        return;
+      }
+
+      const delBag = e.target.closest('[data-del-gobag]');
+      if (delBag) {
+        const h = ensureHomeCleaningState();
+        const idx = h.goBag.findIndex((x) => String(x.id) === String(delBag.dataset.delGobag));
+        if (idx >= 0) {
+          const [removed] = h.goBag.splice(idx, 1);
+          saveState();
+          renderGoBag();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(`🗑️ تم حذف "${removed.text}" من شنطة الخروج`, {
+            onUndo: () => {
+              h.goBag.splice(idx, 0, removed);
+              saveState();
+              renderGoBag();
+              if (App.renderCollapsedCards) App.renderCollapsedCards();
+            }
+          });
+        }
+      }
+    });
   };
 
   App.renderHome = renderHome;
   App.renderFinance = renderFinance;
+  App.renderMonthlyInsights = renderMonthlyInsights;
 
   App.registerRenderer(renderHome);
   App.registerRenderer(renderFinance);

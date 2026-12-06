@@ -171,27 +171,45 @@
         { el: $('#overviewCatCard'), badge: $('#overviewCatDoneBadge'), done: catDone }
       ];
 
-      const anchorCard = activeGrid.querySelector('.focus-secondary') || null;
-      let completedCount = 0;
+      const firstStaticChild = Array.from(activeGrid.children).find((c) => !c.hasAttribute('data-dynamic-card')) || null;
+      const remainingActive = [];
+      const completedCards = [];
 
       dynamicMap.forEach(({ el, badge, done }) => {
         if (!el) return;
         if (badge) badge.classList.toggle('hidden', !done);
         el.classList.toggle('overview-card-completed', done);
         if (done) {
-          completedCount++;
+          completedCards.push(el);
           if (el.parentElement !== completedGrid) {
             completedGrid.appendChild(el);
           }
-        } else if (el.parentElement !== activeGrid) {
-          if (anchorCard && anchorCard.parentElement === activeGrid) {
-            activeGrid.insertBefore(el, anchorCard);
-          } else {
-            activeGrid.appendChild(el);
+        } else {
+          if (!el.classList.contains('hidden')) {
+            remainingActive.push(el);
+          }
+          if (el.parentElement !== activeGrid) {
+            if (firstStaticChild && firstStaticChild.parentElement === activeGrid) {
+              activeGrid.insertBefore(el, firstStaticChild);
+            } else {
+              activeGrid.prepend(el);
+            }
           }
         }
       });
 
+      const applyDynamicSpan = (cards) => {
+        const spanClass = cards.length === 1 ? 'span-12' : cards.length === 2 ? 'span-6' : 'span-4';
+        cards.forEach((card) => {
+          card.classList.remove('span-3', 'span-4', 'span-5', 'span-6', 'span-12');
+          card.classList.add(spanClass);
+        });
+      };
+
+      applyDynamicSpan(remainingActive);
+      applyDynamicSpan(completedCards);
+
+      const completedCount = completedCards.length;
       completedSection.classList.toggle('hidden', completedCount === 0);
       if ($('#overviewCompletedCountText')) {
         $('#overviewCompletedCountText').textContent = `${completedCount} بطاقات مكتملة اليوم ✨`;
@@ -756,7 +774,11 @@
                 ${m.note ? `<div class="text-muted" style="font-size:0.78rem; margin-top:2px;">${escapeHtml(m.note)}</div>` : ''}
               </div>
             </div>
-            <span class="badge ${m.done ? 'badge-mint' : 'badge-gold'}">${m.done ? 'تم ✓' : 'ثابت 📌'}</span>
+            <div class="flex-gap" style="flex-shrink:0;">
+              <span class="badge ${m.done ? 'badge-mint' : 'badge-gold'}">${m.done ? 'تم ✓' : 'ثابت 📌'}</span>
+              <button type="button" class="btn btn-icon btn-sm" data-edit-med="${m.id}" title="تعديل التذكير">✏️</button>
+              <button type="button" class="btn btn-icon btn-sm" data-del-med="${m.id}" title="حذف التذكير">✕</button>
+            </div>
           </div>`
         )
         .join('');
@@ -764,6 +786,7 @@
   };
 
   const renderPlanner = () => {
+    renderWeeklySchedulePreview();
     renderDailyRoutine();
     const grid = $('#coreGoalsGrid');
     grid.innerHTML = App.state.coreGoals
@@ -776,9 +799,12 @@
             <strong>${escapeHtml(g.title)}</strong>
             <p class="text-muted" style="margin-top:3px;">${escapeHtml(g.normalDesc)}</p>
           </div>
-          <button type="button" class="btn btn-sm ${g.done ? 'btn-mint' : ''}" data-toggle-goal="${g.id}">
-            ${g.done ? '✓ أُنجز' : 'إتمام'}
-          </button>
+          <div class="flex-gap" style="flex-shrink:0;">
+            <button type="button" class="btn btn-icon btn-sm" data-edit-goal="${g.id}" title="تعديل الهدف">✏️</button>
+            <button type="button" class="btn btn-sm ${g.done ? 'btn-mint' : ''}" data-toggle-goal="${g.id}">
+              ${g.done ? '✓ أُنجز' : 'إتمام'}
+            </button>
+          </div>
         </div>
 
         <div class="text-muted" style="font-size:0.78rem; padding:6px 10px; border-radius:10px; background:var(--glass-bg-soft);">
@@ -1479,6 +1505,256 @@
     return { dayIndex: bestDay, dayName, load: bestLoad, reason };
   };
 
+  const isSmartTaskDueOnDate = (task, targetDate = new Date()) => {
+    const y = targetDate.getFullYear();
+    const m = String(targetDate.getMonth() + 1).padStart(2, '0');
+    const day = String(targetDate.getDate()).padStart(2, '0');
+    const targetStr = `${y}-${m}-${day}`;
+    const dow = targetDate.getDay();
+    const dom = targetDate.getDate();
+
+    switch (task.recurrence) {
+      case 'daily':
+        return true;
+      case 'every2days': {
+        if (!task.startDate) return true;
+        const start = new Date(task.startDate + 'T00:00:00');
+        const cur = new Date(targetStr + 'T00:00:00');
+        const diffDays = Math.round((cur - start) / 86400000);
+        return diffDays >= 0 && diffDays % 2 === 0;
+      }
+      case 'weekly':
+      case 'smart':
+        return dow === Number(task.weekDay);
+      case 'monthly':
+        return dom === Number(task.monthDay);
+      case 'once':
+      default: {
+        const doneAny = task.completedDates && Object.keys(task.completedDates).length > 0;
+        if (doneAny && !(task.completedDates && task.completedDates[targetStr])) return false;
+        if (targetStr === todayISO()) {
+          return !task.startDate || task.startDate <= targetStr;
+        }
+        return task.startDate === targetStr;
+      }
+    }
+  };
+
+  let selectedWeeklyPreviewDay = new Date().getDay();
+
+  const renderWeeklySchedulePreview = (selectedDayIndex) => {
+    const daysBar = $('#weeklyPreviewDaysBar');
+    const body = $('#weeklyDayPreviewBody');
+    if (!daysBar || !body) return;
+
+    const now = new Date();
+    const todayDow = now.getDay();
+    if (selectedDayIndex !== undefined && selectedDayIndex !== null && !Number.isNaN(Number(selectedDayIndex))) {
+      selectedWeeklyPreviewDay = Math.max(0, Math.min(6, Number(selectedDayIndex)));
+    }
+    const dayIdx = selectedWeeklyPreviewDay;
+
+    const weekdays = (window.AuraSpiritual && window.AuraSpiritual.ARABIC_WEEKDAYS) || [
+      'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'
+    ];
+    const husbandSet = new Set((App.state.husbandDays || [5, 6]).map(Number));
+
+    const getDateForDow = (dIdx) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + (dIdx - todayDow));
+    const toLocalISO = (d) =>
+      `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+    // Render 7-day interactive bar
+    daysBar.innerHTML = weekdays
+      .map((name, i) => {
+        const dObj = getDateForDow(i);
+        const isToday = i === todayDow;
+        const isActive = i === dayIdx;
+        const isHusband = husbandSet.has(i);
+        return `
+          <button
+            type="button"
+            class="week-day-pill ${isActive ? 'active' : ''} ${isToday ? 'is-today' : ''} ${isHusband ? 'is-husband-day' : ''}"
+            data-preview-day-idx="${i}"
+            role="tab"
+            aria-selected="${isActive ? 'true' : 'false'}"
+          >
+            <span class="week-day-name">${name}</span>
+            <span class="week-day-meta">
+              <span>${dObj.getDate()}/${dObj.getMonth() + 1}</span>
+              ${isToday ? '<span class="week-today-dot" title="اليوم">• اليوم</span>' : ''}
+              ${isHusband ? '<span class="week-husband-tag" title="يوم تواجد زوجي / ويكند">🤍</span>' : ''}
+            </span>
+          </button>`;
+      })
+      .join('');
+
+    const backBtn = $('#weeklyPreviewBackTodayBtn');
+    if (backBtn) backBtn.classList.toggle('hidden', dayIdx === todayDow);
+
+    const scheduleBtn = $('#weeklyPreviewScheduleTaskBtn');
+    if (scheduleBtn) {
+      scheduleBtn.dataset.previewDay = String(dayIdx);
+      scheduleBtn.textContent = `+ جدولة مهمة ليوم ${weekdays[dayIdx]}`;
+    }
+
+    const targetDate = getDateForDow(dayIdx);
+    const targetISO = toLocalISO(targetDate);
+    const isToday = dayIdx === todayDow;
+    const dayName = weekdays[dayIdx];
+    const altDayName = dayName.replace('إ', 'ا');
+
+    let formattedDate = targetISO;
+    try {
+      formattedDate = new Intl.DateTimeFormat('ar-SA', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      }).format(targetDate);
+    } catch {}
+
+    // 1. Day Status
+    const isHusbandDay = husbandSet.has(dayIdx) || (isToday && App.state.weekMode === 'husband');
+    const isRestDay = dayIdx === 5 || (isToday && App.state.restDay);
+    const statusBadges = [];
+    if (isHusbandDay) statusBadges.push('<span class="badge badge-peach">🤍 يوم تواجد زوجي / ويكند</span>');
+    if (isRestDay) statusBadges.push('<span class="badge badge-mint">🌿 يوم راحة من التنظيف الثقيل</span>');
+    if (!isHusbandDay && !isRestDay) statusBadges.push('<span class="badge badge-gold">✨ يوم إنجاز</span>');
+
+    const statusDesc = isHusbandDay
+      ? 'يوم هادئ للويكند والتواجد العائلي — تُخفّف فيه مهام العمل والتنظيف الثقيل.'
+      : isRestDay
+        ? 'راحة لطيفة ومستحقة من التنظيف الثقيل لاستعادة نشاطكِ بهدوء.'
+        : 'يوم مناسب للتركيز على الأهداف والمهام المجدولة بخطوات هادئة ومنظمة.';
+
+    // 2. Scheduled Cleaning Tasks (regularSchedule.weekly + roomsSchedule)
+    const cleaningItems = [];
+    const weeklyClean = (App.state.home && App.state.home.regularSchedule && App.state.home.regularSchedule.weekly) || [];
+    weeklyClean.forEach((task) => {
+      const freq = String(task.frequency || '');
+      if (freq.includes(dayName) || freq.includes(altDayName)) {
+        cleaningItems.push({
+          text: task.text,
+          duration: task.duration || '',
+          source: task.isRestDay ? '🌿 راحة أسبوعية' : '✨ جدول الشقة'
+        });
+      }
+    });
+
+    const roomDay = (App.state.roomsSchedule || []).find((r) => Number(r.dayIndex) === dayIdx);
+    if (roomDay && Array.isArray(roomDay.tasks)) {
+      roomDay.tasks.forEach((rt) => {
+        cleaningItems.push({
+          text: rt.text,
+          duration: 'جدول الغرف',
+          source: '🏡 تنظيف الغرف'
+        });
+      });
+    }
+
+    // 3. Smart Recurring Tasks due on targetDate
+    const dueSmartTasks = (App.state.smartTasks || []).filter((t) => isSmartTaskDueOnDate(t, targetDate));
+
+    // 4. Appointments & Husband Corner Occasions on targetISO
+    const dayAppointments = ((App.state.fitness && App.state.fitness.appointments) || []).filter(
+      (a) => a.date === targetISO
+    );
+    const dayOccasions = ((App.state.husbandCorner && App.state.husbandCorner.occasions) || []).filter(
+      (o) => o.date === targetISO
+    );
+
+    const apptIcons = { medical: '🏥', exam: '📘', personal: '🌸', guests: '🏡', other: '📌' };
+    const eventsHtml = [
+      ...dayAppointments.map(
+        (a) => `
+          <div class="week-preview-item">
+            <span class="week-preview-item-text">${apptIcons[a.category] || '📅'} ${escapeHtml(a.title)}</span>
+            <span class="badge badge-sky">موعد</span>
+          </div>`
+      ),
+      ...dayOccasions.map(
+        (o) => `
+          <div class="week-preview-item">
+            <span class="week-preview-item-text">🎉 ${escapeHtml(o.title)}${o.note ? ` — <span class="text-muted">${escapeHtml(o.note)}</span>` : ''}</span>
+            <span class="badge badge-peach">مناسبة 🤍</span>
+          </div>`
+      )
+    ].join('');
+
+    body.innerHTML = `
+      <div class="week-preview-grid">
+        <!-- 1. Day Status -->
+        <div class="glass-card-inner week-preview-box">
+          <div class="week-preview-box-head">
+            <strong>📌 حالة اليوم</strong>
+            <span class="badge">${isToday ? 'اليوم الحالي' : dayName}</span>
+          </div>
+          <div class="week-preview-date-str">${escapeHtml(formattedDate)}</div>
+          <div class="flex-gap mt-4" style="flex-wrap:wrap;">${statusBadges.join('')}</div>
+          <p class="text-muted mt-8" style="font-size:0.8rem; line-height:1.5;">${statusDesc}</p>
+        </div>
+
+        <!-- 2. Scheduled Cleaning Tasks -->
+        <div class="glass-card-inner week-preview-box">
+          <div class="week-preview-box-head">
+            <strong>🧹 مهام التنظيف المجدولة</strong>
+            <span class="badge badge-mint">${cleaningItems.length}</span>
+          </div>
+          <div class="week-preview-list">
+            ${
+              cleaningItems.length
+                ? cleaningItems
+                    .map(
+                      (c) => `
+                <div class="week-preview-item">
+                  <span class="week-preview-item-text">${escapeHtml(c.text)}</span>
+                  ${c.duration ? `<span class="badge badge-sky">⏱️ ${escapeHtml(c.duration)}</span>` : ''}
+                </div>`
+                    )
+                    .join('')
+                : '<p class="text-muted week-preview-empty">لا توجد مهام تنظيف مجدولة لهذا اليوم 🌿</p>'
+            }
+          </div>
+        </div>
+
+        <!-- 3. Smart Recurring Tasks -->
+        <div class="glass-card-inner week-preview-box">
+          <div class="week-preview-box-head">
+            <strong>🔄 المهام المتكررة والذكية</strong>
+            <span class="badge badge-plum">${dueSmartTasks.length}</span>
+          </div>
+          <div class="week-preview-list">
+            ${
+              dueSmartTasks.length
+                ? dueSmartTasks
+                    .map((task) => {
+                      const sec = SECTION_META[task.section] || SECTION_META.general;
+                      return `
+                <div class="week-preview-item">
+                  <span class="week-preview-item-text">${escapeHtml(task.title)}</span>
+                  <span class="badge ${sec.badgeClass}">${sec.icon} ${sec.label}</span>
+                </div>`;
+                    })
+                    .join('')
+                : '<p class="text-muted week-preview-empty">لا توجد مهام ذكية مستحقة في هذا اليوم ✨</p>'
+            }
+          </div>
+        </div>
+
+        <!-- 4. Appointments & Occasions -->
+        <div class="glass-card-inner week-preview-box">
+          <div class="week-preview-box-head">
+            <strong>📅 المواعيد والمناسبات</strong>
+            <span class="badge badge-peach">${dayAppointments.length + dayOccasions.length}</span>
+          </div>
+          <div class="week-preview-list">
+            ${eventsHtml || '<p class="text-muted week-preview-empty">لا توجد مواعيد أو مناسبات مسجّلة في هذا التاريخ 🕊️</p>'}
+          </div>
+        </div>
+      </div>
+    `;
+  };
+
   const isSmartTaskDueToday = (task, now = new Date()) => {
     const todayStr = todayISO();
     const dow = now.getDay();
@@ -2161,6 +2437,7 @@
         saveState();
         closeModal('smartTaskModal');
         renderSmartTasks();
+        renderWeeklySchedulePreview();
         burstSparkles(e.clientX, e.clientY);
 
         if (recurrence === 'smart') {
@@ -2703,8 +2980,75 @@
           saveState();
           renderDailyRoutine();
         }
+        return;
+      }
+
+      const editMedBtn = e.target.closest('[data-edit-med]');
+      if (editMedBtn) {
+        const dr = ensureDailyRoutineState();
+        const med = (dr.medicalReminders || []).find((m) => m.id === editMedBtn.dataset.editMed);
+        if (med) {
+          const newText = prompt('تعديل نص التذكير الطبي:', med.text || '');
+          if (newText === null) return;
+          const cleanText = newText.trim();
+          if (!cleanText) return;
+          const newNote = prompt('تعديل الملاحظة (اختياري):', med.note || '');
+          med.text = cleanText;
+          if (newNote !== null) med.note = newNote.trim();
+          saveState();
+          renderDailyRoutine();
+          showToast('✏️ تم تحديث التذكير الطبي بنجاح ✨');
+        }
+        return;
+      }
+
+      const delMedBtn = e.target.closest('[data-del-med]');
+      if (delMedBtn) {
+        const dr = ensureDailyRoutineState();
+        const list = dr.medicalReminders || [];
+        const removed = list.find((m) => m.id === delMedBtn.dataset.delMed);
+        if (!removed) return;
+        const idx = list.indexOf(removed);
+        dr.medicalReminders = list.filter((m) => m.id !== delMedBtn.dataset.delMed);
+        saveState();
+        renderDailyRoutine();
+        showToast(`🗑️ تم حذف التذكير "${removed.text}"`, {
+          onUndo: () => {
+            dr.medicalReminders.splice(idx, 0, removed);
+            saveState();
+            renderDailyRoutine();
+            showToast('↩️ تمت استعادة التذكير الطبي ✨');
+          }
+        });
       }
     });
+
+    // Add New Pinned Medical Reminder
+    if ($('#addMedReminderBtn')) {
+      $('#addMedReminderBtn').addEventListener('click', (e) => {
+        const text = ($('#newMedReminderInput') && $('#newMedReminderInput').value.trim()) || '';
+        const note = ($('#newMedReminderNoteInput') && $('#newMedReminderNoteInput').value.trim()) || '';
+        if (!text) {
+          showToast('اكتبي نص التذكير الطبي أولاً 🩺');
+          return;
+        }
+        const dr = ensureDailyRoutineState();
+        if (!Array.isArray(dr.medicalReminders)) dr.medicalReminders = [];
+        dr.medicalReminders.push({
+          id: 'med-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          icon: '🩺',
+          text,
+          note: note || 'تذكير طبي ثابت',
+          done: false
+        });
+        if ($('#newMedReminderInput')) $('#newMedReminderInput').value = '';
+        if ($('#newMedReminderNoteInput')) $('#newMedReminderNoteInput').value = '';
+        saveState();
+        renderDailyRoutine();
+        burstSparkles(e.clientX, e.clientY);
+        showToast('🩺 تم تثبيت التذكير الطبي بنجاح ✨');
+      });
+    }
 
     // Add New Routine Task (with Optional Time & Priority)
     if ($('#addRoutineTaskBtn')) {
@@ -2910,8 +3254,28 @@
 
     // Delegated Clicks for Planner, Career, Ideas, Smart Tasks & Spiritual
     document.addEventListener('click', (e) => {
-      const t = e.target.closest('[data-toggle-goal], [data-start-timer], [data-course-step], [data-del-course], [data-del-idea], [data-toggle-moved], [data-del-moved], [data-read-extra], [data-open-smart-task], [data-toggle-st], [data-del-st], [data-toggle-hday], [data-st-filter]');
+      const t = e.target.closest('[data-toggle-goal], [data-edit-goal], [data-start-timer], [data-course-step], [data-del-course], [data-del-idea], [data-toggle-moved], [data-del-moved], [data-read-extra], [data-preview-day-idx], #weeklyPreviewBackTodayBtn, #weeklyPreviewScheduleTaskBtn, [data-open-smart-task], [data-toggle-st], [data-del-st], [data-toggle-hday], [data-st-filter]');
       if (!t) return;
+
+      if (t.dataset.editGoal) {
+        const g = App.state.coreGoals.find((x) => x.id === t.dataset.editGoal);
+        if (g) {
+          const newTitle = prompt('تعديل عنوان الهدف:', g.title || '');
+          if (newTitle === null) return;
+          const cleanTitle = newTitle.trim();
+          if (!cleanTitle) return;
+          const newDesc = prompt('تعديل وصف الهدف (النسخة العادية):', g.normalDesc || '');
+          const newMinsStr = prompt('تعديل المدة بالدقائق (مثلاً 15 أو 20):', String(g.normalMin || 15));
+          g.title = cleanTitle;
+          if (newDesc !== null && newDesc.trim()) g.normalDesc = newDesc.trim();
+          const parsedMins = Number(newMinsStr);
+          if (Number.isFinite(parsedMins) && parsedMins > 0) g.normalMin = Math.round(parsedMins);
+          saveState();
+          renderAll();
+          showToast(`✏️ تم تحديث الهدف "${g.title}" بنجاح ✨`);
+        }
+        return;
+      }
 
       if (t.dataset.toggleGoal) {
         const g = App.state.coreGoals.find((x) => x.id === t.dataset.toggleGoal);
@@ -2997,6 +3361,19 @@
       } else if (t.dataset.readExtra) {
         const extra = window.AuraSpiritual && window.AuraSpiritual.EXTRA_TEXTS && window.AuraSpiritual.EXTRA_TEXTS[t.dataset.readExtra];
         if (extra) openSpiritualReader(extra.title, extra.source, extra.fullText);
+      } else if (t.dataset.previewDayIdx !== undefined) {
+        renderWeeklySchedulePreview(Number(t.dataset.previewDayIdx));
+      } else if (t.id === 'weeklyPreviewBackTodayBtn') {
+        renderWeeklySchedulePreview(new Date().getDay());
+      } else if (t.id === 'weeklyPreviewScheduleTaskBtn') {
+        const dIdx = t.dataset.previewDay !== undefined ? t.dataset.previewDay : String(selectedWeeklyPreviewDay);
+        if ($('#smartTaskTitleInput')) $('#smartTaskTitleInput').value = '';
+        if ($('#smartTaskSectionSelect')) $('#smartTaskSectionSelect').value = 'general';
+        if ($('#smartTaskRecurrenceSelect')) $('#smartTaskRecurrenceSelect').value = 'weekly';
+        if ($('#smartTaskWeekDaySelect')) $('#smartTaskWeekDaySelect').value = String(dIdx);
+        updateSmartAutoPreviewUI();
+        openModal('smartTaskModal');
+        setTimeout(() => { if ($('#smartTaskTitleInput')) $('#smartTaskTitleInput').focus(); }, 60);
       } else if (t.dataset.openSmartTask) {
         const sec = t.dataset.openSmartTask;
         if ($('#smartTaskSectionSelect')) $('#smartTaskSectionSelect').value = sec;
@@ -3029,11 +3406,13 @@
         App.state.smartTasks = list.filter((x) => String(x.id) !== t.dataset.delSt);
         saveState();
         renderSmartTasks();
+        renderWeeklySchedulePreview();
         showToast(`🗑️ تم حذف المهمة "${removed.title}"`, {
           onUndo: () => {
             App.state.smartTasks.splice(idx, 0, removed);
             saveState();
             renderSmartTasks();
+            renderWeeklySchedulePreview();
             showToast('↩️ تمت استعادة المهمة المتكررة ✨');
           }
         });
@@ -3046,6 +3425,7 @@
         App.state.husbandDays = Array.from(set).sort((a, b) => a - b);
         saveState();
         renderSmartTasks();
+        renderWeeklySchedulePreview();
         updateSmartAutoPreviewUI();
         showToast('🤍 تم تحديث أيام تواجد زوجك للجدولة الذكية');
       } else if (t.dataset.stFilter) {
@@ -3060,6 +3440,7 @@
 
   App.renderOverview = renderOverview;
   App.renderPlanner = renderPlanner;
+  App.renderWeeklySchedulePreview = renderWeeklySchedulePreview;
   App.renderCareer = renderCareer;
   App.renderArtStudio = renderArtStudio;
   App.renderSpiritualAndDates = renderSpiritualAndDates;

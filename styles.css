@@ -1,6 +1,6 @@
 /* ==========================================================================
    AuraFlow — Liquid Glass & Bento Grid Personal Dashboard (RTL Arabic)
-   Dual Themes: Pastel Panda & Pearl (Default) | Midnight Victorian Glass
+   Dual Themes: Pastel Panda & Pearl (Default) | Dark Pastel Glass
    ========================================================================== */
 
 :root {
@@ -79,64 +79,65 @@
   --spend-7: #E8B4C8;
 }
 
-/* ---- MIDNIGHT VICTORIAN GLASS (Dark Theme) ---- */
+/* ---- DARK PASTEL GLASS (Dark Theme + Legacy Victorian Alias) ---- */
+[data-theme="dark-pastel"],
 [data-theme="victorian"] {
-  --bg-base: #0F1E2E;
+  --bg-base: #161522;
   --bg-mesh:
-    radial-gradient(circle at 15% 12%, rgba(26, 17, 34, 0.92) 0%, transparent 48%),
-    radial-gradient(circle at 86% 18%, rgba(16, 42, 36, 0.90) 0%, transparent 50%),
-    radial-gradient(circle at 75% 84%, rgba(15, 30, 46, 0.95) 0%, transparent 52%),
-    radial-gradient(circle at 20% 82%, rgba(36, 20, 48, 0.82) 0%, transparent 48%),
-    linear-gradient(145deg, #0D1927 0%, #102A24 48%, #1A1122 100%);
+    radial-gradient(circle at 14% 12%, rgba(201, 184, 255, 0.14) 0%, transparent 46%),
+    radial-gradient(circle at 86% 16%, rgba(152, 226, 206, 0.12) 0%, transparent 48%),
+    radial-gradient(circle at 78% 84%, rgba(244, 184, 200, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 18% 84%, rgba(248, 200, 168, 0.11) 0%, transparent 48%),
+    linear-gradient(145deg, #161522 0%, #1C1A2D 50%, #141320 100%);
 
-  --glass-bg: rgba(18, 32, 46, 0.64);
-  --glass-bg-strong: rgba(20, 36, 52, 0.82);
-  --glass-bg-soft: rgba(24, 42, 58, 0.42);
-  --glass-border: rgba(212, 175, 55, 0.36);
-  --glass-border-strong: rgba(212, 175, 55, 0.68);
-  --glass-specular: inset 0 1.5px 0 rgba(246, 224, 156, 0.28), inset 0 -1px 0 rgba(212, 175, 55, 0.16);
-  --glass-shadow: 0 14px 40px -10px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(212, 175, 55, 0.08);
-  --glass-shadow-hover: 0 20px 48px -10px rgba(0, 0, 0, 0.65), 0 0 22px -6px rgba(212, 175, 55, 0.24);
+  --glass-bg: rgba(34, 32, 52, 0.68);
+  --glass-bg-strong: rgba(40, 38, 62, 0.84);
+  --glass-bg-soft: rgba(46, 43, 68, 0.46);
+  --glass-border: rgba(201, 184, 255, 0.24);
+  --glass-border-strong: rgba(244, 184, 200, 0.48);
+  --glass-specular: inset 0 1.5px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(201, 184, 255, 0.12);
+  --glass-shadow: 0 14px 40px -10px rgba(8, 7, 16, 0.56), 0 0 0 1px rgba(201, 184, 255, 0.08);
+  --glass-shadow-hover: 0 20px 48px -10px rgba(8, 7, 16, 0.66), 0 0 24px -6px rgba(201, 184, 255, 0.22);
 
-  --text-primary: #F5EFE2;
-  --text-secondary: #CFC5B4;
-  --text-muted: #989088;
+  --text-primary: #F4F1FA;
+  --text-secondary: #CFC9DF;
+  --text-muted: #9D96B2;
 
-  --gold: #D4AF37;
-  --gold-soft: rgba(212, 175, 55, 0.18);
-  --accent-peach: #E8A594;
-  --accent-peach-soft: rgba(232, 165, 148, 0.18);
-  --accent-mint: #5EC2A8;
-  --accent-mint-soft: rgba(94, 194, 168, 0.16);
-  --accent-sky: #7EB3E2;
-  --accent-sky-soft: rgba(126, 179, 226, 0.18);
-  --accent-plum: #C29BE0;
-  --accent-plum-soft: rgba(194, 155, 224, 0.18);
-  --accent-rose: #E58DA0;
-  --accent-rose-soft: rgba(229, 141, 160, 0.18);
+  --gold: #C9B8FF;
+  --gold-soft: rgba(201, 184, 255, 0.18);
+  --accent-peach: #F8C8A8;
+  --accent-peach-soft: rgba(248, 200, 168, 0.18);
+  --accent-mint: #98E2CE;
+  --accent-mint-soft: rgba(152, 226, 206, 0.16);
+  --accent-sky: #A6D2F7;
+  --accent-sky-soft: rgba(166, 210, 247, 0.18);
+  --accent-plum: #C9B8FF;
+  --accent-plum-soft: rgba(201, 184, 255, 0.18);
+  --accent-rose: #F4B8C8;
+  --accent-rose-soft: rgba(244, 184, 200, 0.18);
 
-  --input-bg: rgba(11, 22, 34, 0.72);
-  --input-border: rgba(212, 175, 55, 0.34);
-  --pill-bg: rgba(16, 30, 44, 0.65);
-  --pill-active-bg: linear-gradient(135deg, rgba(212, 175, 55, 0.30) 0%, rgba(16, 42, 36, 0.75) 100%);
-  --pill-active-text: #F9E6AC;
+  --input-bg: rgba(22, 21, 34, 0.74);
+  --input-border: rgba(201, 184, 255, 0.28);
+  --pill-bg: rgba(34, 32, 52, 0.68);
+  --pill-active-bg: linear-gradient(135deg, rgba(201, 184, 255, 0.28) 0%, rgba(244, 184, 200, 0.22) 100%);
+  --pill-active-text: #FAF7FF;
 
-  --water-bg: linear-gradient(180deg, rgba(15, 36, 56, 0.72) 0%, rgba(16, 42, 52, 0.62) 100%);
-  --water-wave-1: rgba(74, 154, 196, 0.65);
-  --water-wave-2: rgba(68, 168, 154, 0.52);
+  --water-bg: linear-gradient(180deg, rgba(28, 42, 66, 0.72) 0%, rgba(26, 48, 58, 0.62) 100%);
+  --water-wave-1: rgba(152, 226, 206, 0.52);
+  --water-wave-2: rgba(166, 210, 247, 0.48);
 
-  --filigree-opacity: 0.14;
-  --ornament-color: rgba(212, 175, 55, 0.52);
+  --filigree-opacity: 0;
+  --ornament-color: rgba(201, 184, 255, 0.32);
 
-  /* Spending brackets (Victorian) */
-  --spend-0: rgba(94, 194, 168, 0.34);
-  --spend-1: rgba(126, 179, 226, 0.30);
-  --spend-2: rgba(132, 196, 138, 0.28);
-  --spend-3: rgba(212, 175, 55, 0.32);
-  --spend-4: rgba(232, 154, 110, 0.34);
-  --spend-5: rgba(230, 126, 116, 0.38);
-  --spend-6: rgba(214, 102, 134, 0.42);
-  --spend-7: rgba(178, 86, 146, 0.48);
+  /* Spending brackets (Dark Pastel) */
+  --spend-0: rgba(152, 226, 206, 0.30);
+  --spend-1: rgba(166, 210, 247, 0.28);
+  --spend-2: rgba(178, 228, 186, 0.28);
+  --spend-3: rgba(248, 224, 168, 0.30);
+  --spend-4: rgba(248, 200, 168, 0.32);
+  --spend-5: rgba(246, 182, 182, 0.36);
+  --spend-6: rgba(244, 184, 200, 0.40);
+  --spend-7: rgba(201, 184, 255, 0.42);
 }
 
 /* ==========================================================================
@@ -166,16 +167,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Victorian Botanical Filigree Background Layer */
+/* Victorian Botanical Filigree Background Layer (disabled in Dark Pastel) */
 .victorian-filigree {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: var(--filigree-opacity);
-  transition: opacity 480ms ease;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-width='0.9'%3E%3Cpath d='M110 10 C130 40 130 70 110 110 C90 70 90 40 110 10 Z'/%3E%3Cpath d='M110 210 C130 180 130 150 110 110 C90 150 90 180 110 210 Z'/%3E%3Cpath d='M10 110 C40 90 70 90 110 110 C70 130 40 130 10 110 Z'/%3E%3Cpath d='M210 110 C180 90 150 90 110 110 C150 130 180 130 210 110 Z'/%3E%3Ccircle cx='110' cy='110' r='16'/%3E%3Ccircle cx='110' cy='110' r='4' fill='%23D4AF37'/%3E%3Cpath d='M36 36 Q65 45 72 72 Q45 65 36 36 Z'/%3E%3Cpath d='M184 36 Q155 45 148 72 Q175 65 184 36 Z'/%3E%3Cpath d='M36 184 Q65 175 72 148 Q45 155 36 184 Z'/%3E%3Cpath d='M184 184 Q155 175 148 148 Q175 155 184 184 Z'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 220px 220px;
+  display: none;
 }
 
 /* Ambient Liquid Orbs */
@@ -243,18 +237,7 @@ body {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
-/* Victorian Corner Filigree Accent on Featured Cards */
-[data-theme="victorian"] .glass-card.featured::before,
-[data-theme="victorian"] .glass-card.featured::after {
-  content: '✦';
-  position: absolute;
-  color: var(--gold);
-  opacity: 0.55;
-  font-size: 11px;
-  pointer-events: none;
-}
-[data-theme="victorian"] .glass-card.featured::before { top: 10px; right: 12px; }
-[data-theme="victorian"] .glass-card.featured::after { bottom: 10px; left: 12px; }
+/* Clean Dark Pastel Featured Cards (no corner filigree ornaments) */
 
 /* ==========================================================================
    Smart Header
@@ -262,9 +245,9 @@ body {
 .smart-header {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-bottom: 18px;
-  padding: 16px 20px;
+  gap: 9px;
+  margin-bottom: 12px;
+  padding: 11px 15px;
 }
 
 .header-top-row {
@@ -272,7 +255,7 @@ body {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 8px;
 }
 
 .brand-wrap {
@@ -319,8 +302,8 @@ body {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px;
-  padding-top: 12px;
+  gap: 7px;
+  padding-top: 8px;
   border-top: 1px solid var(--glass-border);
 }
 
@@ -328,7 +311,7 @@ body {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 /* Segmented Toggle */
@@ -551,6 +534,20 @@ body {
 .span-5  { grid-column: span 5; }
 .span-4  { grid-column: span 4; }
 .span-3  { grid-column: span 3; }
+
+/* Equal-width top 3 daily progress cards in Overview + dynamic expansion */
+#overviewActiveGrid > [data-dynamic-card],
+#overviewCompletedGrid > [data-dynamic-card] {
+  grid-column: span 4;
+}
+#overviewActiveGrid > [data-dynamic-card].span-6,
+#overviewCompletedGrid > [data-dynamic-card].span-6 {
+  grid-column: span 6;
+}
+#overviewActiveGrid > [data-dynamic-card].span-12,
+#overviewCompletedGrid > [data-dynamic-card].span-12 {
+  grid-column: span 12;
+}
 
 /* Card Headers */
 .card-head {
@@ -1127,6 +1124,11 @@ input:focus, select:focus, textarea:focus {
   box-shadow: 0 12px 28px rgba(200, 159, 60, 0.42);
 }
 
+body.on-overview-tab .fab-idea {
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* ==========================================================================
    Modals & Toasts
    ========================================================================== */
@@ -1477,8 +1479,9 @@ body.husband-mode .husband-only {
   font-weight: 700;
 }
 
+[data-theme="dark-pastel"] .picky-sorter-cat-pill.active,
 [data-theme="victorian"] .picky-sorter-cat-pill.active {
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.28) 0%, rgba(24, 42, 58, 0.88) 100%);
+  background: linear-gradient(135deg, rgba(201, 184, 255, 0.28) 0%, rgba(244, 184, 200, 0.24) 100%);
   color: var(--text-primary);
 }
 
@@ -2483,6 +2486,14 @@ body.focus-mode .focus-secondary {
   .span-8, .span-7, .span-6, .span-5, .span-4, .span-3 {
     grid-column: span 6;
   }
+  #overviewActiveGrid > [data-dynamic-card],
+  #overviewCompletedGrid > [data-dynamic-card] {
+    grid-column: span 6;
+  }
+  #overviewActiveGrid > [data-dynamic-card].span-12,
+  #overviewCompletedGrid > [data-dynamic-card].span-12 {
+    grid-column: span 12;
+  }
   .room-days-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2500,10 +2511,16 @@ body.focus-mode .focus-secondary {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 767px) {
   html { font-size: 14px; }
   .app-shell { padding: 12px 12px 110px; }
   .span-12, .span-8, .span-7, .span-6, .span-5, .span-4, .span-3 {
+    grid-column: span 12;
+  }
+  #overviewActiveGrid > [data-dynamic-card],
+  #overviewCompletedGrid > [data-dynamic-card],
+  #overviewActiveGrid > [data-dynamic-card].span-6,
+  #overviewCompletedGrid > [data-dynamic-card].span-6 {
     grid-column: span 12;
   }
   .goal-grid {
@@ -2545,15 +2562,38 @@ body.focus-mode .focus-secondary {
   .pour-stages-grid {
     grid-template-columns: 1fr;
   }
-  .fab-idea {
-    bottom: 16px;
-    left: 14px;
-    padding: 6px 11px;
-    font-size: 0.74rem;
-  }
   .header-top-row {
     flex-direction: column;
     align-items: flex-start;
+  }
+  .header-controls-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+    padding-top: 8px;
+    padding-bottom: 2px;
+  }
+  .header-controls-row::-webkit-scrollbar {
+    display: none;
+  }
+  .control-group {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 6px;
+  }
+  .control-group::-webkit-scrollbar {
+    display: none;
+  }
+  .header-controls-row .segmented-control,
+  .header-controls-row .btn,
+  .header-controls-row .seg-btn,
+  .control-group > span {
+    flex-shrink: 0;
+    white-space: nowrap;
   }
   .water-cups-grid {
     grid-template-columns: repeat(4, 1fr);
@@ -2567,18 +2607,18 @@ body.focus-mode .focus-secondary {
 .triple-date-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin: 14px 0 12px;
+  gap: 7px;
+  margin: 2px 0;
 }
 
 .date-pill {
   background: var(--glass-bg-soft);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
-  padding: 10px 14px;
+  padding: 6px 10px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
   transition: border-color var(--trans-fast), transform var(--trans-fast), background var(--trans-fast);
 }
@@ -2663,8 +2703,8 @@ body.focus-mode .focus-secondary {
 
 /* Daily Religious Occasion Card (Directly below the Calendar) */
 .header-occasion-card {
-  margin: 0 0 12px;
-  padding: 10px 14px;
+  margin: 0;
+  padding: 8px 12px;
   border-radius: var(--radius-md);
   background: var(--glass-bg-soft);
   border: 1px solid var(--glass-border);
@@ -2726,32 +2766,40 @@ body.focus-mode .focus-secondary {
 
 /* Tone: Joy (فرح) */
 .header-occasion-card[data-occasion-tone="joy"] {
-  border-color: var(--gold);
-  border-right: 3px solid var(--gold);
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.16) 0%, var(--glass-bg-soft) 100%);
+  border-color: rgba(226, 169, 59, 0.78);
+  border-right: 3px solid #E2A93B;
+  background: linear-gradient(135deg, rgba(226, 169, 59, 0.18) 0%, rgba(255, 141, 168, 0.14) 55%, rgba(82, 201, 166, 0.14) 100%);
+  box-shadow: 0 8px 26px -6px rgba(226, 169, 59, 0.28), 0 0 18px -4px rgba(255, 141, 168, 0.20);
 }
 
 .header-occasion-card[data-occasion-tone="joy"] .header-occasion-tone-badge {
-  background: var(--gold-soft);
-  color: var(--gold);
-  border-color: rgba(200, 159, 60, 0.45);
+  background: rgba(226, 169, 59, 0.20);
+  color: #E2A93B;
+  border-color: rgba(226, 169, 59, 0.55);
 }
 
-/* Tone: Mourning (عزاء) */
+/* Tone: Mourning (عزاء حسيني) */
 .header-occasion-card[data-occasion-tone="mourning"] {
-  border-color: rgba(120, 134, 156, 0.45);
-  border-right: 3px solid #6F7F96;
-  background: linear-gradient(135deg, rgba(84, 96, 118, 0.14) 0%, var(--glass-bg-soft) 100%);
+  border-color: rgba(168, 50, 62, 0.58);
+  border-right: 3px solid #A8323E;
+  background: linear-gradient(135deg, rgba(122, 28, 36, 0.34) 0%, rgba(17, 16, 21, 0.82) 60%, rgba(26, 51, 42, 0.36) 100%);
+  color: #ECE8F0;
 }
 
+[data-theme="dark-pastel"] .header-occasion-card[data-occasion-tone="mourning"],
 [data-theme="victorian"] .header-occasion-card[data-occasion-tone="mourning"] {
-  background: linear-gradient(135deg, rgba(40, 50, 68, 0.42) 0%, var(--glass-bg-soft) 100%);
+  background: linear-gradient(135deg, rgba(122, 28, 36, 0.38) 0%, rgba(17, 16, 21, 0.86) 60%, rgba(26, 51, 42, 0.40) 100%);
+}
+
+.header-occasion-card[data-occasion-tone="mourning"] .header-occasion-title,
+.header-occasion-card[data-occasion-tone="mourning"] .header-occasion-msg {
+  color: #ECE8F0;
 }
 
 .header-occasion-card[data-occasion-tone="mourning"] .header-occasion-tone-badge {
-  background: rgba(111, 127, 150, 0.18);
-  color: var(--text-primary);
-  border-color: rgba(111, 127, 150, 0.4);
+  background: rgba(122, 28, 36, 0.42);
+  color: #ECE8F0;
+  border-color: rgba(168, 50, 62, 0.58);
 }
 
 /* Tone: Fasting / White Days (مستحب الصيام) */
@@ -2780,13 +2828,9 @@ body.focus-mode .focus-secondary {
   border-color: rgba(107, 182, 232, 0.4);
 }
 
-/* Tone: Normal (يوم عادي) */
+/* Tone: Normal (يوم عادي — مخفية تلقائياً لتوفير المساحة الرأسية) */
 .header-occasion-card[data-occasion-tone="normal"] {
-  padding: 8px 14px;
-}
-
-.header-occasion-card[data-occasion-tone="normal"] .header-occasion-msg {
-  display: none;
+  display: none !important;
 }
 
 /* ==========================================================================
@@ -2861,10 +2905,11 @@ body.focus-mode .focus-secondary {
   white-space: nowrap;
 }
 
+[data-theme="dark-pastel"] .fiqh-haram-badge,
 [data-theme="victorian"] .fiqh-haram-badge {
-  background: rgba(217, 107, 107, 0.22);
-  color: #F6A5A5;
-  border-color: rgba(246, 165, 165, 0.4);
+  background: rgba(244, 184, 200, 0.20);
+  color: #F4B8C8;
+  border-color: rgba(244, 184, 200, 0.45);
 }
 
 .picky-sorter-row-haram {
@@ -2931,54 +2976,59 @@ body.focus-mode .focus-secondary {
   margin: 0;
 }
 
-/* State 1: Joy / Birthdays / Eids (Golden Celebratory Touch) */
+/* State 1: Joy / Birthdays / Eids (Bright Celebratory Glow) */
 .spiritual-card[data-occasion="joy"] {
-  border-color: rgba(212, 175, 55, 0.72);
+  border-color: rgba(226, 169, 59, 0.82);
   box-shadow:
-    0 14px 40px -10px rgba(212, 175, 55, 0.24),
-    0 0 24px -6px rgba(212, 175, 55, 0.28),
+    0 14px 40px -10px rgba(226, 169, 59, 0.28),
+    0 0 26px -6px rgba(255, 141, 168, 0.24),
+    0 0 18px -6px rgba(82, 201, 166, 0.20),
     var(--glass-specular);
 }
 
 .spiritual-card[data-occasion="joy"] .spiritual-occasion-banner {
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.22) 0%, rgba(252, 238, 212, 0.36) 100%);
-  border-color: rgba(212, 175, 55, 0.58);
+  background: linear-gradient(135deg, rgba(226, 169, 59, 0.24) 0%, rgba(255, 141, 168, 0.20) 52%, rgba(82, 201, 166, 0.20) 100%);
+  border-color: rgba(226, 169, 59, 0.65);
 }
 
+[data-theme="dark-pastel"] .spiritual-card[data-occasion="joy"] .spiritual-occasion-banner,
 [data-theme="victorian"] .spiritual-card[data-occasion="joy"] .spiritual-occasion-banner {
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.24) 0%, rgba(44, 34, 16, 0.55) 100%);
+  background: linear-gradient(135deg, rgba(226, 169, 59, 0.26) 0%, rgba(255, 141, 168, 0.18) 55%, rgba(82, 201, 166, 0.18) 100%);
 }
 
-/* State 2: Mourning / Martyrdoms (Calm, Dignified, Suppresses Celebratory Animations) */
+/* State 2: Mourning / Martyrdoms (Husayni Symbolic Palette, Calm & Dignified) */
 .spiritual-card[data-occasion="mourning"] {
-  border-color: rgba(120, 126, 138, 0.45);
-  background: linear-gradient(155deg, rgba(235, 236, 240, 0.72) 0%, rgba(224, 226, 232, 0.62) 100%);
+  border-color: rgba(168, 50, 62, 0.52);
+  background: linear-gradient(155deg, rgba(22, 18, 25, 0.88) 0%, rgba(17, 16, 21, 0.90) 60%, rgba(26, 51, 42, 0.45) 100%);
+  color: #ECE8F0;
 }
 
+[data-theme="dark-pastel"] .spiritual-card[data-occasion="mourning"],
 [data-theme="victorian"] .spiritual-card[data-occasion="mourning"] {
-  background: linear-gradient(155deg, rgba(20, 24, 32, 0.78) 0%, rgba(28, 32, 42, 0.72) 100%);
-  border-color: rgba(160, 168, 182, 0.32);
+  background: linear-gradient(155deg, rgba(22, 18, 25, 0.90) 0%, rgba(17, 16, 21, 0.92) 60%, rgba(26, 51, 42, 0.48) 100%);
+  border-color: rgba(168, 50, 62, 0.56);
 }
 
 .spiritual-card[data-occasion="mourning"] .spiritual-emblem {
-  background: rgba(90, 96, 108, 0.16);
-  border-color: rgba(120, 126, 138, 0.35);
+  background: rgba(122, 28, 36, 0.34);
+  border-color: rgba(168, 50, 62, 0.52);
 }
 
 .spiritual-card[data-occasion="mourning"] .spiritual-occasion-banner {
-  background: rgba(70, 74, 84, 0.12);
-  border-color: rgba(110, 116, 128, 0.38);
+  background: linear-gradient(135deg, rgba(122, 28, 36, 0.36) 0%, rgba(26, 51, 42, 0.42) 100%);
+  border-color: rgba(168, 50, 62, 0.54);
 }
 
+[data-theme="dark-pastel"] .spiritual-card[data-occasion="mourning"] .spiritual-occasion-banner,
 [data-theme="victorian"] .spiritual-card[data-occasion="mourning"] .spiritual-occasion-banner {
-  background: rgba(12, 14, 20, 0.55);
-  border-color: rgba(160, 168, 182, 0.28);
+  background: linear-gradient(135deg, rgba(122, 28, 36, 0.42) 0%, rgba(26, 51, 42, 0.46) 100%);
+  border-color: rgba(168, 50, 62, 0.58);
 }
 
 /* Global calm mode on mourning days: pause ambient floating orbs & hide sparkles */
 html[data-occasion-mood="mourning"] .orb {
   animation-play-state: paused !important;
-  opacity: 0.18;
+  opacity: 0.22;
 }
 
 html[data-occasion-mood="mourning"] .sparkle-particle {
@@ -3790,7 +3840,26 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
 
 /* Quick Search Modal (Ctrl+K) */
 .quick-search-box {
-  max-width: 580px;
+  max-width: 600px;
+}
+
+.quick-search-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.quick-search-filter-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.quick-search-filter-bar .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .quick-search-results {
@@ -3906,7 +3975,7 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
   }
 
   .fab-idea {
-    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
     left: 12px;
     padding: 6px 11px;
     font-size: 0.74rem;
@@ -4032,13 +4101,65 @@ html[data-atmosphere="warm"] .orb-2 {
 }
 
 /* ==========================================================================
-   Global Religious Occasion Moods (Mourning Priority & Joy Glow)
+   Global Religious Occasion Moods (Husayni Mourning Palette & Bright Joy Glow)
    Note: Never apply filter to html/body so position:fixed stays anchored!
    ========================================================================== */
-html[data-occasion-mood="mourning"] .app-shell,
-html[data-occasion-mood="mourning"] .ambient-orbs {
-  filter: grayscale(88%) contrast(1.04);
-  transition: filter 0.45s ease;
+
+/* ---- 1. SHIA RELIGIOUS MOURNING DAYS (لوحة الألوان الرمزية للعزاء الحسيني) ---- */
+html[data-occasion-mood="mourning"],
+html[data-occasion-mood="mourning"][data-theme="dark-pastel"],
+html[data-occasion-mood="mourning"][data-theme="victorian"] {
+  --bg-base: #111015;
+  --bg-mesh:
+    radial-gradient(circle at 15% 14%, rgba(122, 28, 36, 0.32) 0%, transparent 48%),
+    radial-gradient(circle at 86% 18%, rgba(26, 51, 42, 0.34) 0%, transparent 50%),
+    radial-gradient(circle at 76% 84%, rgba(168, 50, 62, 0.20) 0%, transparent 52%),
+    radial-gradient(circle at 18% 86%, rgba(26, 51, 42, 0.28) 0%, transparent 48%),
+    linear-gradient(145deg, #111015 0%, #161219 52%, #0D0C10 100%);
+
+  --glass-bg: rgba(23, 21, 28, 0.78);
+  --glass-bg-strong: rgba(29, 26, 35, 0.90);
+  --glass-bg-soft: rgba(34, 29, 39, 0.56);
+  --glass-border: rgba(168, 50, 62, 0.34);
+  --glass-border-strong: rgba(168, 50, 62, 0.62);
+  --glass-specular: inset 0 1px 0 rgba(236, 232, 240, 0.10), inset 0 -1px 0 rgba(122, 28, 36, 0.24);
+  --glass-shadow: 0 14px 40px -10px rgba(0, 0, 0, 0.74), 0 0 0 1px rgba(122, 28, 36, 0.18);
+  --glass-shadow-hover: 0 18px 46px -10px rgba(0, 0, 0, 0.82), 0 0 22px -6px rgba(168, 50, 62, 0.32);
+
+  --text-primary: #ECE8F0;
+  --text-secondary: #C6C0CE;
+  --text-muted: #948D9E;
+
+  --gold: #A8323E;
+  --gold-soft: rgba(122, 28, 36, 0.28);
+  --accent-rose: #A8323E;
+  --accent-rose-soft: rgba(168, 50, 62, 0.22);
+  --accent-peach: #9E3843;
+  --accent-peach-soft: rgba(122, 28, 36, 0.22);
+  --accent-mint: #4A826D;
+  --accent-mint-soft: rgba(26, 51, 42, 0.62);
+  --accent-sky: #8392A3;
+  --accent-sky-soft: rgba(26, 51, 42, 0.40);
+  --accent-plum: #9A7D92;
+  --accent-plum-soft: rgba(122, 28, 36, 0.22);
+
+  --input-bg: rgba(17, 16, 21, 0.86);
+  --input-border: rgba(168, 50, 62, 0.38);
+  --pill-bg: rgba(25, 22, 31, 0.76);
+  --pill-active-bg: linear-gradient(135deg, rgba(122, 28, 36, 0.68) 0%, rgba(26, 51, 42, 0.68) 100%);
+  --pill-active-text: #ECE8F0;
+}
+
+html[data-occasion-mood="mourning"] .orb-1 {
+  background: rgba(122, 28, 36, 0.45);
+}
+
+html[data-occasion-mood="mourning"] .orb-2 {
+  background: rgba(26, 51, 42, 0.52);
+}
+
+html[data-occasion-mood="mourning"] .orb-3 {
+  background: rgba(168, 50, 62, 0.32);
 }
 
 html[data-occasion-mood="mourning"] .frost-snow-layer,
@@ -4046,12 +4167,59 @@ html[data-occasion-mood="mourning"] .birthday-greeting-card {
   display: none !important;
 }
 
+/* ---- 2. RELIGIOUS JOY DAYS (أيام الفرح والمناسبات السعيدة) ---- */
+html[data-occasion-mood="joy"] {
+  --bg-mesh:
+    radial-gradient(circle at 14% 12%, rgba(226, 169, 59, 0.26) 0%, transparent 46%),
+    radial-gradient(circle at 86% 14%, rgba(255, 141, 168, 0.24) 0%, transparent 48%),
+    radial-gradient(circle at 76% 84%, rgba(82, 201, 166, 0.24) 0%, transparent 50%),
+    radial-gradient(circle at 18% 84%, rgba(226, 169, 59, 0.20) 0%, transparent 48%),
+    linear-gradient(135deg, #FFFDF7 0%, #FFF7EE 50%, #F2FBF7 100%);
+  --gold: #E2A93B;
+  --gold-soft: rgba(226, 169, 59, 0.22);
+  --accent-rose: #FF8DA8;
+  --accent-rose-soft: rgba(255, 141, 168, 0.22);
+  --accent-mint: #52C9A6;
+  --accent-mint-soft: rgba(82, 201, 166, 0.22);
+}
+
+html[data-occasion-mood="joy"][data-theme="dark-pastel"],
+html[data-occasion-mood="joy"][data-theme="victorian"] {
+  --bg-mesh:
+    radial-gradient(circle at 14% 12%, rgba(226, 169, 59, 0.24) 0%, transparent 48%),
+    radial-gradient(circle at 86% 16%, rgba(255, 141, 168, 0.20) 0%, transparent 48%),
+    radial-gradient(circle at 78% 84%, rgba(82, 201, 166, 0.20) 0%, transparent 50%),
+    radial-gradient(circle at 18% 84%, rgba(226, 169, 59, 0.16) 0%, transparent 48%),
+    linear-gradient(145deg, #181624 0%, #201A2C 50%, #151722 100%);
+}
+
+html[data-occasion-mood="joy"] .orb-1 {
+  background: rgba(226, 169, 59, 0.42);
+}
+
+html[data-occasion-mood="joy"] .orb-2 {
+  background: rgba(255, 141, 168, 0.36);
+}
+
+html[data-occasion-mood="joy"] .orb-3 {
+  background: rgba(82, 201, 166, 0.36);
+}
+
 html[data-occasion-mood="joy"] .glass-card.featured {
   position: relative;
-  border-color: rgba(212, 175, 55, 0.88) !important;
+  border-color: rgba(226, 169, 59, 0.88) !important;
   box-shadow:
-    0 12px 34px rgba(212, 175, 55, 0.22),
-    inset 0 0 20px rgba(246, 216, 120, 0.16);
+    0 12px 36px -6px rgba(226, 169, 59, 0.28),
+    0 0 24px -6px rgba(255, 141, 168, 0.22),
+    inset 0 0 20px rgba(226, 169, 59, 0.16);
+}
+
+html[data-occasion-mood="joy"] .header-occasion-card {
+  border-color: rgba(226, 169, 59, 0.90) !important;
+  box-shadow:
+    0 10px 30px -6px rgba(226, 169, 59, 0.30),
+    0 0 22px -4px rgba(255, 141, 168, 0.24),
+    inset 0 0 18px rgba(82, 201, 166, 0.14);
 }
 
 html[data-occasion-mood="joy"] .glass-card.featured::before {
@@ -4060,9 +4228,9 @@ html[data-occasion-mood="joy"] .glass-card.featured::before {
   top: 8px;
   left: 12px;
   font-size: 0.92rem;
-  color: rgba(212, 175, 55, 0.85);
+  color: rgba(226, 169, 59, 0.92);
   pointer-events: none;
-  text-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
+  text-shadow: 0 0 10px rgba(226, 169, 59, 0.78);
 }
 
 
@@ -4968,9 +5136,10 @@ body.family-visit-mode .family-visit-hide {
   box-shadow: 0 8px 24px rgba(232, 154, 135, 0.16);
 }
 
+[data-theme="dark-pastel"] .mode-banner.family-visit-banner,
 [data-theme="victorian"] .mode-banner.family-visit-banner {
-  background: linear-gradient(135deg, rgba(138, 72, 92, 0.42), rgba(146, 92, 76, 0.38));
-  border: 1px solid rgba(236, 174, 162, 0.45);
+  background: linear-gradient(135deg, rgba(244, 184, 200, 0.20), rgba(248, 200, 168, 0.18));
+  border: 1px solid rgba(244, 184, 200, 0.45);
 }
 
 .cleaning-supplies-grid {
@@ -5024,9 +5193,10 @@ body.family-visit-mode .family-visit-hide {
   box-shadow: 0 8px 24px rgba(132, 178, 224, 0.16);
 }
 
+[data-theme="dark-pastel"] .mode-banner.late-wakeup-banner,
 [data-theme="victorian"] .mode-banner.late-wakeup-banner {
-  background: linear-gradient(135deg, rgba(64, 96, 140, 0.44), rgba(92, 74, 134, 0.42));
-  border: 1px solid rgba(154, 192, 236, 0.42);
+  background: linear-gradient(135deg, rgba(166, 210, 247, 0.20), rgba(201, 184, 255, 0.22));
+  border: 1px solid rgba(201, 184, 255, 0.42);
 }
 
 .privacy-lock-overlay {
@@ -5043,8 +5213,9 @@ body.family-visit-mode .family-visit-hide {
   animation: fadeIn 220ms ease;
 }
 
+[data-theme="dark-pastel"] .privacy-lock-overlay,
 [data-theme="victorian"] .privacy-lock-overlay {
-  background: rgba(11, 22, 34, 0.84);
+  background: rgba(22, 21, 34, 0.84);
 }
 
 .privacy-lock-overlay.hidden {
@@ -5181,9 +5352,10 @@ body.family-visit-mode .family-visit-hide {
   -webkit-backdrop-filter: blur(14px);
 }
 
+[data-theme="dark-pastel"] .iron-coffee-alert-strip,
 [data-theme="victorian"] .iron-coffee-alert-strip {
-  background: linear-gradient(135deg, rgba(164, 78, 72, 0.34), rgba(132, 86, 62, 0.3));
-  border-color: rgba(238, 162, 148, 0.44);
+  background: linear-gradient(135deg, rgba(244, 184, 200, 0.20), rgba(248, 200, 168, 0.18));
+  border-color: rgba(244, 184, 200, 0.45);
 }
 
 .iron-coffee-alert-strip.iron-ready {
@@ -5294,9 +5466,10 @@ body.family-visit-mode .family-visit-hide {
   box-shadow: 0 4px 14px rgba(90, 170, 140, 0.18);
 }
 
+[data-theme="dark-pastel"] .habit-pill-btn.done,
 [data-theme="victorian"] .habit-pill-btn.done {
-  background: linear-gradient(135deg, rgba(56, 126, 102, 0.45), rgba(76, 152, 126, 0.32));
-  border-color: rgba(128, 212, 182, 0.55);
+  background: linear-gradient(135deg, rgba(152, 226, 206, 0.24), rgba(152, 226, 206, 0.14));
+  border-color: rgba(152, 226, 206, 0.55);
 }
 
 .habit-pill-check {
@@ -5863,5 +6036,442 @@ body.family-visit-mode .family-visit-hide {
   .phc-two-col,
   .fw-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Weekly Schedule Preview Card (مستعرض جداول الأسبوع: الأحد – السبت)
+   ========================================================================== */
+.week-preview-days-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 2px 2px 12px;
+}
+
+.week-preview-days-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.week-day-pill {
+  flex: 1 0 auto;
+  min-width: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-soft);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: transform var(--trans-fast), background var(--trans-fast), border-color var(--trans-fast), box-shadow var(--trans-fast), color var(--trans-fast);
+}
+
+.week-day-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--glass-border-strong);
+  color: var(--text-primary);
+}
+
+.week-day-pill.is-today {
+  border-color: rgba(200, 159, 60, 0.55);
+  box-shadow: inset 0 0 0 1px var(--gold-soft);
+}
+
+.week-day-pill.active {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  border-color: var(--gold);
+  box-shadow: 0 6px 18px -6px var(--gold-soft), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.week-day-pill.is-husband-day:not(.active) {
+  background: linear-gradient(135deg, var(--accent-peach-soft) 0%, var(--glass-bg-soft) 100%);
+  border-color: rgba(232, 154, 135, 0.36);
+}
+
+.week-day-name {
+  font-size: 0.86rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.week-day-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  opacity: 0.86;
+  white-space: nowrap;
+}
+
+.week-today-dot {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.week-husband-tag {
+  font-size: 0.74rem;
+  line-height: 1;
+}
+
+.week-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.week-preview-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+}
+
+.week-preview-box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.week-preview-date-str {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.week-preview-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.week-preview-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.week-preview-item-text {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-primary);
+}
+
+.week-preview-empty {
+  font-size: 0.8rem;
+  padding: 6px 2px;
+}
+
+@media (max-width: 767px) {
+  .week-preview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .week-day-pill {
+    min-width: 78px;
+    padding: 7px 10px;
+  }
+}
+
+/* ==========================================================================
+   Unified 3 Interactive Recipe Books (Open-Book Spread Design)
+   ========================================================================== */
+.recipe-books-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+
+.recipe-books-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.recipe-book-tab {
+  flex: 1 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-soft);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--trans-fast);
+}
+
+.recipe-book-tab:hover {
+  border-color: var(--glass-border-strong);
+  color: var(--text-primary);
+}
+
+.recipe-book-tab.active {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  border-color: var(--gold);
+  box-shadow: 0 6px 18px -6px var(--gold-soft), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.recipe-book-cats {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.open-book-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) 12px minmax(0, 1fr);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--glass-border-strong);
+  background: var(--glass-bg-soft);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+  min-height: 290px;
+}
+
+.open-book-page {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.open-book-page-right {
+  background: linear-gradient(270deg, var(--glass-bg) 0%, var(--glass-bg-soft) 100%);
+}
+
+.open-book-page-left {
+  background: linear-gradient(90deg, var(--glass-bg) 0%, var(--glass-bg-soft) 100%);
+}
+
+.open-book-spine {
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.08) 0%, rgba(200, 159, 60, 0.22) 50%, rgba(0, 0, 0, 0.08) 100%);
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.14);
+}
+
+.open-book-page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--glass-border-strong);
+}
+
+.open-book-recipe-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.open-book-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.open-book-sec-label {
+  font-size: 0.86rem;
+  color: var(--gold);
+}
+
+.open-book-ing-list {
+  margin: 0;
+  padding: 0 18px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 5px 14px;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.open-book-steps {
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.open-book-margin-textarea {
+  flex: 1;
+  min-height: 155px;
+  resize: vertical;
+  line-height: 1.65;
+  background: var(--input-bg);
+}
+
+.open-book-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.open-book-pager .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.open-book-empty {
+  text-align: center;
+  padding: 28px 18px;
+}
+
+/* ==========================================================================
+   Smart Tea & Herbal Pharmacy (صيدلية الشاي والأعشاب الذكية)
+   ========================================================================== */
+.herb-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.herb-filter-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.herb-cond-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-soft);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.herb-cond-check input {
+  width: auto;
+}
+
+.herb-pharmacy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.herb-item-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  transition: transform var(--trans-fast), border-color var(--trans-fast), opacity var(--trans-fast);
+}
+
+.herb-item-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--glass-border-strong);
+}
+
+.herb-item-card.is-unavailable {
+  opacity: 0.72;
+}
+
+.herb-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.herb-item-name {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.herb-item-benefits {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin: 0;
+  flex: 1;
+}
+
+.herb-cond-badges {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.herb-safety-pill {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.herb-safety-safe {
+  background: var(--accent-mint-soft);
+  color: var(--text-primary);
+  border-color: rgba(90, 168, 151, 0.45);
+}
+
+.herb-safety-caution {
+  background: var(--gold-soft);
+  color: var(--text-primary);
+  border-color: rgba(212, 175, 55, 0.48);
+}
+
+.herb-safety-avoid {
+  background: var(--accent-rose-soft);
+  color: var(--text-primary);
+  border-color: rgba(217, 119, 138, 0.52);
+}
+
+.herb-item-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--glass-border);
+}
+
+@media (max-width: 820px) {
+  .open-book-spread {
+    grid-template-columns: 1fr;
+  }
+
+  .open-book-spine {
+    height: 8px;
+    width: 100%;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(200, 159, 60, 0.22) 50%, rgba(0, 0, 0, 0.08) 100%);
   }
 }

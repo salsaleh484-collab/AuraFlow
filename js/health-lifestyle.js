@@ -298,6 +298,9 @@
     openModal('visitSummaryModal');
   };
 
+  let cycleViewYear = new Date().getFullYear();
+  let cycleViewMonth = new Date().getMonth();
+
   const renderHealth = () => {
     const h = App.state.health;
     renderSpecialistStock();
@@ -322,12 +325,20 @@
       $('#fertilitySummaryBox').innerHTML = '<span>حدّدي تاريخ آخر دورة لحساب أيام التبويض والخصوبة 🌸</span>';
     }
 
-    // Cycle calendar for current month
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = now.getMonth();
+    // Cycle calendar for selected month
+    const year = cycleViewYear;
+    const month = cycleViewMonth;
     const firstDay = new Date(year, month, 1).getDay();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
+    if ($('#cycleMonthLabel')) {
+      try {
+        $('#cycleMonthLabel').textContent = new Intl.DateTimeFormat('ar-SA', { month: 'long', year: 'numeric' }).format(
+          new Date(year, month, 1)
+        );
+      } catch {
+        $('#cycleMonthLabel').textContent = `${year}-${String(month + 1).padStart(2, '0')}`;
+      }
+    }
     const dayNames = ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
 
     let html = dayNames.map((d) => `<div class="cal-day-head">${d}</div>`).join('');
@@ -1364,7 +1375,11 @@
           <span class="custom-check">${w.done ? '✓' : ''}</span>
           <span class="check-text">${escapeHtml(w.name)}</span>
         </div>
-        <button type="button" class="btn btn-sm btn-sky" data-start-workout-timer="${w.id}" data-workout-mins="${defaultMins}" title="تشغيل المؤقت العائم وملء الشاشة للتمرين">⏱️ ${defaultMins} د</button>
+        <div class="flex-gap" style="flex-shrink:0;">
+          <button type="button" class="btn btn-sm btn-sky" data-start-workout-timer="${w.id}" data-workout-mins="${defaultMins}" title="تشغيل المؤقت العائم وملء الشاشة للتمرين">⏱️ ${defaultMins} د</button>
+          <button type="button" class="btn btn-icon btn-sm" data-edit-workout="${w.id}" title="تعديل التمرين">✏️</button>
+          <button type="button" class="btn btn-icon btn-sm" data-del-workout="${w.id}" title="حذف التمرين">✕</button>
+        </div>
       </div>`;
       })
       .join('');
@@ -1432,6 +1447,7 @@
           </div>
           <div class="flex-gap">
             <button type="button" class="btn btn-sm btn-sky" data-export-ics="${a.id}" title="تنزيل ملف تقويم .ics للآيفون وجوجل">📅 أضف لتقويم الجوال</button>
+            <button type="button" class="btn btn-icon btn-sm" data-edit-appt="${a.id}" title="تعديل الموعد">✏️</button>
             <button type="button" class="btn btn-sm" data-del-appt="${a.id}">حذف</button>
           </div>
         </div>
@@ -1794,7 +1810,9 @@
     const cfg = window.AuraSync.getCloudConfig() || {};
     const sb = App.state.supabaseConfig || {};
     const prof = App.state.profile || {};
-    const hasPin = /^\d{4}$/.test(String(App.state.privacyPin || ''));
+    const hasPin = App.isPrivacyPinConfigured
+      ? App.isPrivacyPinConfigured(App.state.privacyPin)
+      : /^\d{4}$/.test(String(App.state.privacyPin || ''));
     const archiveCount = Array.isArray(App.state.dailyArchive) ? App.state.dailyArchive.length : 0;
     const statusText =
       st.mode === 'connected'
@@ -1809,6 +1827,9 @@
       <div class="text-muted mt-8">آخر مزامنة سحابية: ${st.lastCloudSync ? new Date(st.lastCloudSync).toLocaleString('ar-SA') : 'لم تتم بعد'}</div>
       ${st.lastCloudError ? `<div class="text-muted mt-8" style="color:var(--accent-rose);">ملاحظة سحابية: ${escapeHtml(st.lastCloudError)}</div>` : ''}
     `;
+    if ($('#cloudSyncKeyInput') && window.AuraSync && typeof window.AuraSync.getCloudSyncKey === 'function') {
+      $('#cloudSyncKeyInput').value = window.AuraSync.getCloudSyncKey();
+    }
     if ($('#firebaseProjectIdInput')) $('#firebaseProjectIdInput').value = cfg.projectId || '';
     if ($('#firebaseApiKeyInput')) $('#firebaseApiKeyInput').value = cfg.apiKey || '';
     if ($('#supabaseUrlInput')) $('#supabaseUrlInput').value = sb.url || '';
@@ -1965,6 +1986,46 @@
       saveState();
       renderHealth();
     });
+
+    if ($('#cyclePrevMonthBtn')) {
+      $('#cyclePrevMonthBtn').addEventListener('click', () => {
+        cycleViewMonth -= 1;
+        if (cycleViewMonth < 0) {
+          cycleViewMonth = 11;
+          cycleViewYear -= 1;
+        }
+        renderHealth();
+      });
+    }
+    if ($('#cycleNextMonthBtn')) {
+      $('#cycleNextMonthBtn').addEventListener('click', () => {
+        cycleViewMonth += 1;
+        if (cycleViewMonth > 11) {
+          cycleViewMonth = 0;
+          cycleViewYear += 1;
+        }
+        renderHealth();
+      });
+    }
+
+    // Add New Workout
+    if ($('#addWorkoutBtn')) {
+      $('#addWorkoutBtn').addEventListener('click', (e) => {
+        const name = ($('#newWorkoutInput') && $('#newWorkoutInput').value.trim()) || '';
+        if (!name) return showToast('اكتبي اسم التمرين أولاً 💪');
+        if (!Array.isArray(App.state.fitness.workouts)) App.state.fitness.workouts = [];
+        App.state.fitness.workouts.push({
+          id: 'w-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          name,
+          done: false
+        });
+        if ($('#newWorkoutInput')) $('#newWorkoutInput').value = '';
+        saveState();
+        renderFitness();
+        burstSparkles(e.clientX, e.clientY);
+        showToast('💪 تمت إضافة التمرين بنجاح ✨');
+      });
+    }
 
     let editingMoodDay = null;
     $$('.mood-pick').forEach((btn) => {
@@ -2389,20 +2450,53 @@
       });
     }
 
-    // Optional 4-Digit Privacy PIN Lock Controls
+    // Private Cloud Sync Key Controls (iPad <-> iPhone)
+    if ($('#copyCloudSyncKeyBtn')) {
+      $('#copyCloudSyncKeyBtn').addEventListener('click', async () => {
+        const keyVal = ($('#cloudSyncKeyInput') && $('#cloudSyncKeyInput').value.trim()) || (window.AuraSync && window.AuraSync.getCloudSyncKey ? window.AuraSync.getCloudSyncKey() : '');
+        if (!keyVal) return;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(keyVal);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = keyVal;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          showToast('📋 تم نسخ معرّف المزامنة السحابي الخاص — الصقيه في جهازكِ الآخر ✨');
+        } catch {
+          showToast('انسخي المعرّف يدوياً من الحقل 🔑');
+        }
+      });
+    }
+    if ($('#saveCloudSyncKeyBtn')) {
+      $('#saveCloudSyncKeyBtn').addEventListener('click', () => {
+        if (!window.AuraSync || typeof window.AuraSync.setCloudSyncKey !== 'function') return;
+        const raw = ($('#cloudSyncKeyInput') && $('#cloudSyncKeyInput').value.trim()) || '';
+        const res = window.AuraSync.setCloudSyncKey(raw);
+        if (!res.ok) return showToast(`⚠️ ${res.error}`);
+        renderSyncModal();
+        showToast('🔑✨ تم حفظ معرّف المزامنة السحابي الخاص بنجاح — يمكنكِ الضغط على «مزامنة الكل الآن» ☁️');
+      });
+    }
+
+    // Optional 4-Digit Privacy PIN Lock Controls (Hashed with SHA-256)
     if ($('#savePrivacyPinBtn')) {
-      $('#savePrivacyPinBtn').addEventListener('click', () => {
+      $('#savePrivacyPinBtn').addEventListener('click', async () => {
         const raw = ($('#privacyPinInput') && $('#privacyPinInput').value.trim()) || '';
         if (!/^\d{4}$/.test(raw)) {
           return showToast('🔒 يرجى إدخال 4 أرقام صحيحة لرمز الخصوصية (مثلاً: 1234)');
         }
-        App.state.privacyPin = raw;
+        App.state.privacyPin = App.hashPrivacyPin ? await App.hashPrivacyPin(raw) : raw;
         try {
           sessionStorage.setItem('auraflow_pin_unlocked_v1', '1');
         } catch {}
         saveState();
         renderSyncModal();
-        showToast('🔒✨ تم تفعيل وحفظ رمز الخصوصية (4 أرقام) بنجاح!');
+        showToast('🔒✨ تم تفعيل وحفظ رمز الخصوصية بصيغة مشفّرة بنجاح!');
       });
     }
     if ($('#disablePrivacyPinBtn')) {
@@ -2770,8 +2864,69 @@
 
     // Delegated Clicks for Health, Fitness, Wardrobe & Vault
     document.addEventListener('click', (e) => {
-      const t = e.target.closest('[data-toggle-bag], [data-del-bag], [data-del-outfit], [data-toggle-shoprenew], [data-del-shoprenew], [data-toggle-audit], [data-del-audit], [data-mood-day], [data-toggle-supp], [data-supp-grocery], [data-del-supp], [data-renew-item], [data-toggle-workout], [data-start-workout-timer], [data-view-inbody], [data-edit-inbody], [data-del-inbody], [data-toggle-prep], [data-del-appt], [data-export-ics], [data-move-insp], [data-grocery-insp], [data-del-insp], [data-toggle-spot-verdict], [data-del-spot]');
+      const t = e.target.closest('[data-toggle-bag], [data-del-bag], [data-del-outfit], [data-toggle-shoprenew], [data-del-shoprenew], [data-toggle-audit], [data-del-audit], [data-mood-day], [data-toggle-supp], [data-supp-grocery], [data-del-supp], [data-renew-item], [data-toggle-workout], [data-edit-workout], [data-del-workout], [data-start-workout-timer], [data-view-inbody], [data-edit-inbody], [data-del-inbody], [data-toggle-prep], [data-edit-appt], [data-del-appt], [data-export-ics], [data-move-insp], [data-grocery-insp], [data-del-insp], [data-toggle-spot-verdict], [data-del-spot]');
       if (!t) return;
+
+      if (t.dataset.editWorkout) {
+        const w = (App.state.fitness.workouts || []).find((x) => String(x.id) === t.dataset.editWorkout);
+        if (w) {
+          const updated = prompt('تعديل اسم التمرين:', w.name || '');
+          if (updated === null || !updated.trim()) return;
+          w.name = updated.trim();
+          saveState();
+          renderFitness();
+          showToast('✏️ تم تعديل التمرين بنجاح ✨');
+        }
+        return;
+      }
+      if (t.dataset.delWorkout) {
+        const list = App.state.fitness.workouts || [];
+        const removed = list.find((x) => String(x.id) === t.dataset.delWorkout);
+        if (!removed) return;
+        const idx = list.indexOf(removed);
+        App.state.fitness.workouts = list.filter((x) => String(x.id) !== t.dataset.delWorkout);
+        saveState();
+        renderFitness();
+        showToast(`🗑️ تم حذف التمرين "${removed.name}"`, {
+          onUndo: () => {
+            App.state.fitness.workouts.splice(idx, 0, removed);
+            saveState();
+            renderFitness();
+            showToast('↩️ تمت استعادة التمرين ✨');
+          }
+        });
+        return;
+      }
+      if (t.dataset.editAppt) {
+        const a = (App.state.fitness.appointments || []).find((x) => String(x.id) === t.dataset.editAppt);
+        if (a) {
+          const newTitle = prompt('تعديل عنوان الموعد:', a.title || '');
+          if (newTitle === null || !newTitle.trim()) return;
+          const newDate = prompt('تعديل تاريخ الموعد (YYYY-MM-DD):', a.date || todayISO());
+          const newPrepStr = prompt(
+            'تعديل تجهيزات الموعد (افصليها بفاصلة):',
+            Array.isArray(a.prep) ? a.prep.join('، ') : ''
+          );
+          a.title = newTitle.trim();
+          if (newDate !== null && /^\d{4}-\d{2}-\d{2}$/.test(newDate.trim())) {
+            a.date = newDate.trim();
+          }
+          if (newPrepStr !== null) {
+            const parts = newPrepStr
+              .split(/[،,]+/)
+              .map((s) => s.trim())
+              .filter(Boolean);
+            const oldDoneMap = new Map();
+            (a.prep || []).forEach((p, idx) => oldDoneMap.set(p, Boolean(a.prepDone && a.prepDone[idx])));
+            a.prep = parts;
+            a.prepDone = parts.map((p) => Boolean(oldDoneMap.get(p)));
+          }
+          saveState();
+          renderAll();
+          showToast(`✏️ تم تعديل موعد "${a.title}" بنجاح ✨`);
+        }
+        return;
+      }
 
       if (t.dataset.moodDay) {
         editingMoodDay = t.dataset.moodDay;

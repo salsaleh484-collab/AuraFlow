@@ -359,6 +359,10 @@
           <span class="custom-check">${item.done ? '✓' : ''}</span>
           <span class="check-text">${escapeHtml(item.text)}</span>
         </div>
+        <div class="flex-gap" style="flex-shrink:0;">
+          <button type="button" class="btn btn-icon btn-sm" data-edit-cat="${item.id}" title="تعديل المهمة">✏️</button>
+          <button type="button" class="btn btn-icon btn-sm" data-del-cat="${item.id}" title="حذف المهمة">✕</button>
+        </div>
       </div>`
       )
       .join('');
@@ -743,12 +747,15 @@
     $('#homeWalletLog').innerHTML = f.homeWalletLog
       .slice()
       .reverse()
-      .slice(0, 8)
+      .slice(0, 12)
       .map(
         (item) => `
       <div class="check-item">
         <span>${item.type === 'add' ? '➕' : item.type === 'gift' ? '🎁' : '➖'} ${escapeHtml(item.note)}</span>
-        <strong class="${item.type === 'deduct' ? '' : 'text-gold'}">${item.amount} ر.س</strong>
+        <div class="flex-gap" style="flex-shrink:0;">
+          <strong class="${item.type === 'deduct' ? '' : 'text-gold'}">${item.amount} ر.س</strong>
+          <button type="button" class="btn btn-icon btn-sm" data-del-hlog="${item.id}" title="حذف العملية">✕</button>
+        </div>
       </div>`
       )
       .join('');
@@ -916,6 +923,49 @@
     $('#addHomeFundBtn').addEventListener('click', () => handleHomeWallet('add'));
     $('#deductHomeFundBtn').addEventListener('click', () => handleHomeWallet('deduct'));
     $('#giftToTreatBtn').addEventListener('click', () => handleHomeWallet('gift'));
+
+    // Finance: Wallet 1 Quick Deduct (Treat / Essentials)
+    const handleWallet1Deduct = (bucket) => {
+      const amount = Number($('#wallet1DeductInput') && $('#wallet1DeductInput').value);
+      if (!amount || amount <= 0) return showToast('أدخلي مبلغ الخصم أولاً 💸');
+      const note = ($('#wallet1DeductNoteInput') && $('#wallet1DeductNoteInput').value.trim()) || (bucket === 'treat' ? 'مشتريات دلع' : 'أساسيات والقطة');
+      if (bucket === 'treat') {
+        App.state.finance.treatBalance = Math.max(0, (Number(App.state.finance.treatBalance) || 0) - amount);
+      } else {
+        App.state.finance.essentialsBalance = Math.max(0, (Number(App.state.finance.essentialsBalance) || 0) - amount);
+      }
+      if ($('#wallet1DeductInput')) $('#wallet1DeductInput').value = '';
+      if ($('#wallet1DeductNoteInput')) $('#wallet1DeductNoteInput').value = '';
+      saveState();
+      renderAll();
+      showToast(
+        bucket === 'treat'
+          ? `🎀 تم خصم ${amount} ر.س (${note}) من صندوق الدلع`
+          : `🐱 تم خصم ${amount} ر.س (${note}) من رصيد الأساسيات والقطة`
+      );
+    };
+    if ($('#deductTreatBtn')) $('#deductTreatBtn').addEventListener('click', () => handleWallet1Deduct('treat'));
+    if ($('#deductEssentialsBtn')) $('#deductEssentialsBtn').addEventListener('click', () => handleWallet1Deduct('essentials'));
+
+    // Add New Daily Cat Task
+    if ($('#addDailyCatTaskBtn')) {
+      $('#addDailyCatTaskBtn').addEventListener('click', (e) => {
+        const text = ($('#newDailyCatTaskInput') && $('#newDailyCatTaskInput').value.trim()) || '';
+        if (!text) return showToast('اكتبي اسم المهمة اليومية للقطة أولاً 🐱');
+        if (!Array.isArray(App.state.dailyCatHome)) App.state.dailyCatHome = [];
+        App.state.dailyCatHome.push({
+          id: 'cat-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          text,
+          done: false
+        });
+        if ($('#newDailyCatTaskInput')) $('#newDailyCatTaskInput').value = '';
+        saveState();
+        if (App.renderOverview) App.renderOverview();
+        renderHome();
+        burstSparkles(e.clientX, e.clientY);
+        showToast('🐱 تمت إضافة مهمة عناية يومية جديدة ✨');
+      });
+    }
 
     // Finance: 72-Hour Impulse Box
     $('#addImpulseBtn').addEventListener('click', () => {
@@ -1259,8 +1309,74 @@
 
     // Delegated Clicks for Home, Cat, Rooms, Plants, Fish & Finance
     document.addEventListener('click', (e) => {
-      const t = e.target.closest('[data-toggle-cat], [data-toggle-room], [data-del-catinv], [data-spend-day], [data-del-impulse], [data-toggle-tamara], [data-del-tamara], [data-water-plant], [data-fert-plant], [data-grocery-plant], [data-del-plant], [data-feed-fish], [data-water-fish], [data-filter-fish], [data-grocery-fish], [data-del-fish]');
+      const t = e.target.closest('[data-toggle-cat], [data-edit-cat], [data-del-cat], [data-del-hlog], [data-toggle-room], [data-del-catinv], [data-spend-day], [data-del-impulse], [data-toggle-tamara], [data-del-tamara], [data-water-plant], [data-fert-plant], [data-grocery-plant], [data-del-plant], [data-feed-fish], [data-water-fish], [data-filter-fish], [data-grocery-fish], [data-del-fish]');
       if (!t) return;
+
+      if (t.dataset.editCat) {
+        const item = App.state.dailyCatHome.find((x) => x.id === t.dataset.editCat);
+        if (item) {
+          const updated = prompt('تعديل مهمة العناية اليومية للقطة:', item.text || '');
+          if (updated === null || !updated.trim()) return;
+          item.text = updated.trim();
+          saveState();
+          if (App.renderOverview) App.renderOverview();
+          renderHome();
+          showToast('✏️ تم تعديل المهمة بنجاح ✨');
+        }
+        return;
+      }
+      if (t.dataset.delCat) {
+        const list = App.state.dailyCatHome || [];
+        const removed = list.find((x) => x.id === t.dataset.delCat);
+        if (!removed) return;
+        const idx = list.indexOf(removed);
+        App.state.dailyCatHome = list.filter((x) => x.id !== t.dataset.delCat);
+        saveState();
+        if (App.renderOverview) App.renderOverview();
+        renderHome();
+        showToast(`🗑️ تم حذف المهمة "${removed.text}"`, {
+          onUndo: () => {
+            App.state.dailyCatHome.splice(idx, 0, removed);
+            saveState();
+            if (App.renderOverview) App.renderOverview();
+            renderHome();
+            showToast('↩️ تمت استعادة المهمة ✨');
+          }
+        });
+        return;
+      }
+      if (t.dataset.delHlog) {
+        const log = App.state.finance.homeWalletLog || [];
+        const removed = log.find((x) => String(x.id) === t.dataset.delHlog);
+        if (!removed) return;
+        const idx = log.indexOf(removed);
+        App.state.finance.homeWalletLog = log.filter((x) => String(x.id) !== t.dataset.delHlog);
+        if (removed.type === 'add') {
+          App.state.finance.homeWalletBalance = Math.max(0, (Number(App.state.finance.homeWalletBalance) || 0) - Number(removed.amount || 0));
+        } else if (removed.type === 'deduct') {
+          App.state.finance.homeWalletBalance = (Number(App.state.finance.homeWalletBalance) || 0) + Number(removed.amount || 0);
+        } else if (removed.type === 'gift') {
+          App.state.finance.treatBalance = Math.max(0, (Number(App.state.finance.treatBalance) || 0) - Number(removed.amount || 0));
+        }
+        saveState();
+        renderAll();
+        showToast(`🗑️ تم حذف العملية "${removed.note}"`, {
+          onUndo: () => {
+            App.state.finance.homeWalletLog.splice(idx, 0, removed);
+            if (removed.type === 'add') {
+              App.state.finance.homeWalletBalance += Number(removed.amount || 0);
+            } else if (removed.type === 'deduct') {
+              App.state.finance.homeWalletBalance = Math.max(0, App.state.finance.homeWalletBalance - Number(removed.amount || 0));
+            } else if (removed.type === 'gift') {
+              App.state.finance.treatBalance += Number(removed.amount || 0);
+            }
+            saveState();
+            renderAll();
+            showToast('↩️ تمت استعادة العملية بنجاح ✨');
+          }
+        });
+        return;
+      }
 
       if (t.dataset.toggleCat) {
         const item = App.state.dailyCatHome.find((x) => x.id === t.dataset.toggleCat);

@@ -21,7 +21,7 @@ window.AuraApp = (() => {
   };
 
   const defaultState = () => ({
-    theme: 'pastel', // 'pastel' | 'victorian'
+    theme: 'pastel', // 'pastel' | 'dark-pastel'
     atmosphere: 'auto', // 'auto' | 'frost' | 'spring' | 'warm'
     weekMode: 'achievement', // 'achievement' | 'husband'
     energy: 'medium', // 'low' | 'medium' | 'high'
@@ -454,6 +454,12 @@ window.AuraApp = (() => {
         collapsed: false,
         meals: [],
         historyByDay: {}
+      },
+      recipeBooks: {
+        migrated: false,
+        meals: [],
+        desserts: [],
+        drinks: []
       }
     },
 
@@ -682,7 +688,73 @@ window.AuraApp = (() => {
             appliedDates: []
           }
         ]
-      }
+      },
+      herbalPharmacy: [
+        {
+          id: 'herb-chamomile',
+          name: 'البابونج 🌼',
+          benefits: 'يهدّئ الأعصاب ويساعد على النوم العميق، يخفف تقلصات الدورة والانتفاخ، ولطيف جداً على البشرة.',
+          conditions: ['sleep', 'digestion', 'period'],
+          safety: 'safe',
+          available: true
+        },
+        {
+          id: 'herb-mint',
+          name: 'النعناع 🌿',
+          benefits: 'يريح القولون ويخفف الغازات والانتفاخ، وينعش التنفس والتركيز بهدوء.',
+          conditions: ['digestion', 'focus', 'cold'],
+          safety: 'safe',
+          available: true
+        },
+        {
+          id: 'herb-anise',
+          name: 'اليانسون ⭐',
+          benefits: 'يهدّئ المغص والغازات وآلام الدورة الشهرية، ويساعد على الاسترخاء قبل النوم.',
+          conditions: ['digestion', 'period', 'sleep'],
+          safety: 'safe',
+          available: true
+        },
+        {
+          id: 'herb-ginger',
+          name: 'الزنجبيل 🫚',
+          benefits: 'يدعم المناعة ويدفئ الجسم وقت الزكام ويخفف الغثيان — يُستخدم بكمية معتدلة.',
+          conditions: ['cold', 'digestion', 'period', 'focus'],
+          safety: 'caution',
+          available: true
+        },
+        {
+          id: 'herb-cinnamon',
+          name: 'القرفة 🪵',
+          benefits: 'تدفئ الجسم وتخفف تقلصات الدورة وتدعم توازن السكر — يُنصح بتجنبها وقت تهيّج الأرتيكاريا.',
+          conditions: ['period', 'focus', 'cold'],
+          safety: 'avoid',
+          available: true
+        },
+        {
+          id: 'herb-sage',
+          name: 'الميرمية 🍃',
+          benefits: 'تدعم التوازن الهرموني وتخفف تقلصات الدورة وتهدّئ اضطراب المعدة.',
+          conditions: ['period', 'digestion', 'focus'],
+          safety: 'safe',
+          available: true
+        },
+        {
+          id: 'herb-vida',
+          name: 'شاي فيدا 🍵',
+          benefits: 'من مستودع الرشاقة السعيدة — يخفف الانتفاخ ويدعم الهضم المريح بعد الوجبات.',
+          conditions: ['digestion', 'focus'],
+          safety: 'safe',
+          available: true
+        },
+        {
+          id: 'herb-cardamom',
+          name: 'الهيل 🌱',
+          benefits: 'يحسّن الهضم وينعش المزاج والتركيز مع القهوة أو الشاي — يُستخدم باعتدال وقت الحساسية.',
+          conditions: ['digestion', 'focus', 'cold'],
+          safety: 'caution',
+          available: true
+        }
+      ]
     },
 
     // Art & DIY Crafts Studio (Passion Revival)
@@ -1083,12 +1155,15 @@ window.AuraApp = (() => {
   App.fetchAhsaWeather = fetchAhsaWeather;
 
   const applyTheme = () => {
-    document.documentElement.setAttribute('data-theme', App.state.theme);
-    const isVic = App.state.theme === 'victorian';
-    if ($('#themeToggleIcon')) $('#themeToggleIcon').textContent = isVic ? '🌙' : '☀️';
-    if ($('#themeToggleLabel')) $('#themeToggleLabel').textContent = isVic ? 'ليلي فيكتوري' : 'نهاري باستيل';
+    if (App.state.theme === 'victorian') {
+      App.state.theme = 'dark-pastel';
+    }
+    const isDark = App.state.theme === 'dark-pastel';
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark-pastel' : 'pastel');
+    if ($('#themeToggleIcon')) $('#themeToggleIcon').textContent = isDark ? '🌙' : '☀️';
+    if ($('#themeToggleLabel')) $('#themeToggleLabel').textContent = isDark ? 'دارك باستيل' : 'نهاري باستيل';
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', isVic ? '#0F1E2E' : '#FDFBF7');
+    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#161522' : '#FDFBF7');
   };
   App.applyTheme = applyTheme;
 
@@ -1164,6 +1239,7 @@ window.AuraApp = (() => {
   const switchTab = (tabName) => {
     $$('.nav-tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === tabName));
     $$('.section-view').forEach((s) => s.classList.toggle('active', s.id === `tab-${tabName}`));
+    document.body.classList.toggle('on-overview-tab', tabName === 'overview');
 
     // Sync Mobile Bottom Nav active state
     $$('#mobileBottomNav [data-mobile-tab]').forEach((b) => {
@@ -1307,24 +1383,48 @@ window.AuraApp = (() => {
   // =========================================================================
   // Global Quick Search (Ctrl+K / Top Bar Search Button)
   // =========================================================================
+  let currentQuickSearchFilter = 'all';
+
   const buildSearchIndex = () => {
     const s = App.state;
     const results = [];
+    const statusLabel = (st) => {
+      if (st === 'out') return '🔴 نفد';
+      if (st === 'low' || st === 'half') return '🟡 قارب';
+      return '🟢 متوفر';
+    };
 
-    // 1. Quick Ideas
-    (s.ideas || []).forEach((idea) => {
-      results.push({
-        type: 'فكرة سريعة 💡',
-        title: idea.text,
-        sub: `التصنيف: ${idea.category || 'عام'}`,
-        tab: 'overview',
-        searchText: `${idea.text} ${idea.category || ''}`.toLowerCase()
+    // ---- GROUP 1: TASKS & ROUTINE (مهام وروتين) ----
+    // Daily Routine Tasks with times
+    ((s.dailyRoutine && s.dailyRoutine.phases) || []).forEach((ph) => {
+      (ph.tasks || []).forEach((t) => {
+        results.push({
+          group: 'tasks',
+          type: 'روتين يومي 🌸',
+          title: t.text,
+          sub: `${ph.title || 'الروتين'}${t.time ? ' • ⏰ ' + t.time : ''}`,
+          tab: 'planner',
+          searchText: `${t.text} ${t.time || ''} ${ph.title || ''} روتين يومي`.toLowerCase()
+        });
       });
     });
 
-    // 2. Core Goals (including Candle Store)
+    // Pinned Medical Reminders
+    ((s.dailyRoutine && s.dailyRoutine.medicalReminders) || []).forEach((mr) => {
+      results.push({
+        group: 'tasks',
+        type: 'تذكير طبي 🩺',
+        title: mr.text,
+        sub: mr.note || 'تذكير طبي مثبت',
+        tab: 'planner',
+        searchText: `${mr.text} ${mr.note || ''} طبي تذكير`.toLowerCase()
+      });
+    });
+
+    // Core Goals (including Candle Store)
     (s.coreGoals || []).forEach((g) => {
       results.push({
+        group: 'tasks',
         type: 'هدف يومي 🎯',
         title: g.title,
         sub: g.normalDesc || '',
@@ -1333,9 +1433,10 @@ window.AuraApp = (() => {
       });
     });
 
-    // 3. Smart Tasks & Daily Moved Tasks
+    // Smart Tasks & Daily Moved Tasks
     (s.smartTasks || []).forEach((t) => {
       results.push({
+        group: 'tasks',
         type: 'مهمة متكررة 🔄',
         title: t.title,
         sub: `القسم: ${t.section || 'عام'}`,
@@ -1345,6 +1446,7 @@ window.AuraApp = (() => {
     });
     (s.dailyMovedTasks || []).forEach((t) => {
       results.push({
+        group: 'tasks',
         type: 'مهمة اليوم ⚡',
         title: t.title,
         sub: t.category || 'المخطط اليومي',
@@ -1353,9 +1455,22 @@ window.AuraApp = (() => {
       });
     });
 
-    // 4. Cat & Home Tasks
+    // Quick Ideas
+    (s.ideas || []).forEach((idea) => {
+      results.push({
+        group: 'tasks',
+        type: 'فكرة سريعة 💡',
+        title: idea.text,
+        sub: `التصنيف: ${idea.category || 'عام'}`,
+        tab: 'overview',
+        searchText: `${idea.text} ${idea.category || ''}`.toLowerCase()
+      });
+    });
+
+    // Cat Prep & Daily Cat Tasks
     (s.catPrepChecklist || []).forEach((c) => {
       results.push({
+        group: 'tasks',
         type: 'تجهيز القطة 🐱',
         title: c.text,
         sub: 'البيت والطبيعة',
@@ -1363,64 +1478,226 @@ window.AuraApp = (() => {
         searchText: `${c.text} قطة تجهيز`.toLowerCase()
       });
     });
-
-    // 5. Recipes (Favorite Dishes, Sourdough Recipes, Coffee & Tea Recipes)
-    ((s.kitchen && s.kitchen.favDishes) || []).forEach((dish) => {
+    (s.dailyCatHome || []).forEach((c) => {
       results.push({
-        type: 'طبق مفضل 🍽️',
-        title: dish,
-        sub: 'المطبخ والماء',
-        tab: 'kitchen',
-        searchText: `${dish} مطبخ وصفة`.toLowerCase()
-      });
-    });
-    ((s.kitchen && s.kitchen.sourdough && s.kitchen.sourdough.recipes) || []).forEach((r) => {
-      results.push({
-        type: 'وصفة ساوردو / بروتين 🍞',
-        title: r.name,
-        sub: r.ingredients || r.notes || 'المطبخ',
-        tab: 'kitchen',
-        searchText: `${r.name} ${r.ingredients || ''} ${r.notes || ''}`.toLowerCase()
-      });
-    });
-    ((s.coffeeTea && s.coffeeTea.recipes) || []).forEach((r) => {
-      results.push({
-        type: 'وصفة قهوة / شاي ☕',
-        title: r.name,
-        sub: `${r.type || ''} ${r.notes || ''}`.trim(),
-        tab: 'coffee',
-        searchText: `${r.name} ${r.type || ''} ${r.notes || ''}`.toLowerCase()
+        group: 'tasks',
+        type: 'عناية القطة والبيت 🐱',
+        title: c.text,
+        sub: 'البيت والطبيعة',
+        tab: 'home',
+        searchText: `${c.text} قطة بيت يومي`.toLowerCase()
       });
     });
 
-    // 6. Saved Places & Inspirations
-    (s.spots || []).forEach((sp) => {
+    // Cleaning Supplies & Status
+    ((s.home && s.home.cleaningSupplies) || []).forEach((sup) => {
+      const stTxt = statusLabel(sup.status);
       results.push({
-        type: 'مكان محفوظ 📍',
-        title: sp.name,
-        sub: `${sp.type || ''} ${sp.favOrder ? '• ' + sp.favOrder : ''}`.trim(),
-        tab: 'vault',
-        searchText: `${sp.name} ${sp.type || ''} ${sp.favOrder || ''} ${sp.notes || ''}`.toLowerCase()
-      });
-    });
-    (s.inspirations || []).forEach((insp) => {
-      results.push({
-        type: 'إلهام محفوظ ✨',
-        title: insp.title,
-        sub: insp.category || 'خزنة الإلهام',
-        tab: 'vault',
-        searchText: `${insp.title} ${insp.category || ''}`.toLowerCase()
+        group: 'tasks',
+        type: 'منظفات الشقة 🧴',
+        title: sup.name,
+        sub: `الحالة: ${stTxt}`,
+        tab: 'home',
+        searchText: `${sup.name} ${stTxt} منظفات تنظيف شقة`.toLowerCase()
       });
     });
 
-    // 7. Appointments
+    // Appointments
     ((s.fitness && s.fitness.appointments) || []).forEach((a) => {
       results.push({
+        group: 'tasks',
         type: 'موعد 📅',
         title: a.title,
         sub: a.date || '',
         tab: 'fitness',
-        searchText: `${a.title} ${a.date || ''}`.toLowerCase()
+        searchText: `${a.title} ${a.date || ''} موعد`.toLowerCase()
+      });
+    });
+
+    // ---- GROUP 2: KITCHEN & PANTRY (مطبخ ومخزون) ----
+    // Pantry Categories & Items with Status
+    ((s.kitchen && s.kitchen.pantry && s.kitchen.pantry.categories) || []).forEach((cat) => {
+      (cat.items || []).forEach((it) => {
+        const stTxt = statusLabel(it.status);
+        results.push({
+          group: 'kitchen',
+          type: 'مخزون المطبخ 🫙',
+          title: it.name,
+          sub: `${cat.name || 'المطبخ'} • ${stTxt}`,
+          tab: 'kitchen',
+          searchText: `${it.name} ${cat.name || ''} ${stTxt} مخزون مطبخ`.toLowerCase()
+        });
+      });
+    });
+
+    // Freezer Stock
+    ((s.kitchen && s.kitchen.prepStorageGuide && s.kitchen.prepStorageGuide.freezerStock) || []).forEach((frz) => {
+      results.push({
+        group: 'kitchen',
+        type: 'الفريزر 🧊',
+        title: frz.name,
+        sub: `${frz.qty || ''}${frz.date ? ' • ' + frz.date : ''}`.trim() || 'ملصق الفريزر',
+        tab: 'kitchen',
+        searchText: `${frz.name} ${frz.qty || ''} فريزر مخزون`.toLowerCase()
+      });
+    });
+
+    // Groceries List
+    ((s.kitchen && s.kitchen.groceries) || []).forEach((g) => {
+      results.push({
+        group: 'kitchen',
+        type: 'مقاضي 🛒',
+        title: g.text,
+        sub: g.done ? '✓ تم الشراء' : g.owner === 'husband' ? 'قائمة زوجي' : 'قائمة مقاضيي',
+        tab: 'kitchen',
+        searchText: `${g.text} مقاضي مشتريات`.toLowerCase()
+      });
+    });
+
+    // Favorite Dishes
+    ((s.kitchen && s.kitchen.favDishes) || []).forEach((dish) => {
+      results.push({
+        group: 'kitchen',
+        type: 'طبق مفضل 🍽️',
+        title: dish,
+        sub: 'المطبخ والماء',
+        tab: 'kitchen',
+        searchText: `${dish} مطبخ طبق وصفة`.toLowerCase()
+      });
+    });
+
+    // ---- GROUP 3: HEALTH & FITNESS (صحة وأعشاب) ----
+    // Daily Workouts
+    ((s.fitness && s.fitness.workouts) || []).forEach((w) => {
+      results.push({
+        group: 'health',
+        type: 'تمرين يومي 💪',
+        title: w.name,
+        sub: w.done ? '✓ منجز اليوم' : 'اللياقة والتمارين',
+        tab: 'fitness',
+        searchText: `${w.name} تمرين لياقة رياضة`.toLowerCase()
+      });
+    });
+
+    // Specialist Stock (7 Happy Slimming Products)
+    ((s.health && s.health.specialistStock) || []).forEach((sp) => {
+      results.push({
+        group: 'health',
+        type: 'الرشاقة السعيدة 🌿',
+        title: sp.name,
+        sub: `${sp.qty || ''}${sp.timing ? ' • ' + sp.timing : ''}`.trim(),
+        tab: 'health',
+        searchText: `${sp.name} ${sp.qty || ''} ${sp.timing || ''} اعشاب رشاقة أخصائية`.toLowerCase()
+      });
+    });
+
+    // Supplements
+    ((s.health && s.health.supplements) || []).forEach((sup) => {
+      results.push({
+        group: 'health',
+        type: 'مكمل غذائي 💊',
+        title: sup.name,
+        sub: sup.timing || 'الصحة والمكملات',
+        tab: 'health',
+        searchText: `${sup.name} ${sup.timing || ''} مكمل فيتامين صحة`.toLowerCase()
+      });
+    });
+
+    // Skincare Protocol Products
+    ((s.health && s.health.skincareProtocol && s.health.skincareProtocol.products) || []).forEach((p) => {
+      results.push({
+        group: 'health',
+        type: 'عناية بالبشرة 🧴',
+        title: p.name,
+        sub: `${p.type || 'منتج عناية'}${p.timing ? ' • ' + p.timing : ''}`,
+        tab: 'health',
+        searchText: `${p.name} ${p.type || ''} ${p.timing || ''} بشرة عناية`.toLowerCase()
+      });
+    });
+
+    // Herbal Pharmacy (صيدلية الشاي والأعشاب)
+    const safetyLabels = {
+      safe: '🟢 آمن للأرتيكاريا',
+      caution: '🟡 يُستخدم باعتدال',
+      avoid: '🔴 يُتجنب وقت تهيّج الأرتيكاريا'
+    };
+    ((s.health && s.health.herbalPharmacy) || []).forEach((h) => {
+      const sLabel = safetyLabels[h.safety] || safetyLabels.safe;
+      const availLabel = h.available ? '🟢 متوفر' : '⚪ غير متوفر';
+      results.push({
+        group: 'health',
+        type: 'صيدلية الأعشاب 🍵',
+        title: h.name,
+        sub: `${sLabel} • ${availLabel}${h.benefits ? ' • ' + h.benefits : ''}`,
+        tab: 'coffee',
+        searchText: `${h.name} ${h.benefits || ''} ${(h.conditions || []).join(' ')} ${sLabel} ${availLabel} شاي عشبة اعشاب أرتيكاريا`.toLowerCase()
+      });
+    });
+
+    // ---- GROUP 4: RECIPES & PLACES (وصفات وأماكن) ----
+    // Interactive 3 Recipe Books (كتبي التفاعلية الثلاثة)
+    const bookMeta = [
+      { key: 'meals', label: 'كتاب الوجبات 📖' },
+      { key: 'desserts', label: 'كتاب الحلويات 🍰' },
+      { key: 'drinks', label: 'كتاب المشروبات ☕' }
+    ];
+    if (s.kitchen && s.kitchen.recipeBooks) {
+      bookMeta.forEach(({ key, label }) => {
+        (s.kitchen.recipeBooks[key] || []).forEach((r) => {
+          results.push({
+            group: 'vault',
+            type: label,
+            title: r.title || r.name || 'وصفة',
+            sub: `${r.category || ''}${r.ingredients ? ' • ' + r.ingredients : ''}`.trim(),
+            tab: 'kitchen',
+            searchText: `${r.title || ''} ${r.category || ''} ${r.ingredients || ''} ${r.steps || ''} ${r.notes || ''} كتاب وصفة`.toLowerCase()
+          });
+        });
+      });
+    }
+    // Sourdough & Protein Recipes
+    ((s.kitchen && s.kitchen.sourdough && s.kitchen.sourdough.recipes) || []).forEach((r) => {
+      results.push({
+        group: 'vault',
+        type: 'وصفة ساوردو / بروتين 🍞',
+        title: r.name,
+        sub: r.ingredients || r.notes || 'المطبخ',
+        tab: 'kitchen',
+        searchText: `${r.name} ${r.ingredients || ''} ${r.notes || ''} ساوردو بروتين وصفة`.toLowerCase()
+      });
+    });
+
+    // Coffee & Tea Recipes
+    ((s.coffeeTea && s.coffeeTea.recipes) || []).forEach((r) => {
+      results.push({
+        group: 'vault',
+        type: 'وصفة قهوة / شاي ☕',
+        title: r.name,
+        sub: `${r.type || ''} ${r.notes || ''}`.trim(),
+        tab: 'coffee',
+        searchText: `${r.name} ${r.type || ''} ${r.notes || ''} قهوة شاي وصفة`.toLowerCase()
+      });
+    });
+
+    // Saved Places & Inspirations
+    (s.spots || []).forEach((sp) => {
+      results.push({
+        group: 'vault',
+        type: 'مكان محفوظ 📍',
+        title: sp.name,
+        sub: `${sp.type || ''} ${sp.favOrder ? '• ' + sp.favOrder : ''}`.trim(),
+        tab: 'vault',
+        searchText: `${sp.name} ${sp.type || ''} ${sp.favOrder || ''} ${sp.notes || ''} مكان`.toLowerCase()
+      });
+    });
+    (s.inspirations || []).forEach((insp) => {
+      results.push({
+        group: 'vault',
+        type: 'إلهام محفوظ ✨',
+        title: insp.title,
+        sub: insp.category || 'خزنة الإلهام',
+        tab: 'vault',
+        searchText: `${insp.title} ${insp.category || ''} إلهام`.toLowerCase()
       });
     });
 
@@ -1432,10 +1709,16 @@ window.AuraApp = (() => {
     if (!box) return;
     const q = String(query || '').trim().toLowerCase();
     const index = buildSearchIndex();
-    const matches = q ? index.filter((item) => item.searchText.includes(q)).slice(0, 20) : index.slice(0, 10);
+    const filteredByGroup =
+      currentQuickSearchFilter === 'all'
+        ? index
+        : index.filter((item) => item.group === currentQuickSearchFilter);
+    const matches = q
+      ? filteredByGroup.filter((item) => item.searchText.includes(q)).slice(0, 30)
+      : filteredByGroup.slice(0, 15);
 
     if (!matches.length) {
-      box.innerHTML = `<div class="glass-card-inner text-muted" style="text-align:center; padding:18px;">لا توجد نتائج مطابقة لـ "${escapeHtml(query)}" 🔍</div>`;
+      box.innerHTML = `<div class="glass-card-inner text-muted" style="text-align:center; padding:18px;">لا توجد نتائج مطابقة ${q ? `لـ "${escapeHtml(query)}"` : 'في هذا القسم حالياً'} 🔍</div>`;
       return;
     }
 
@@ -1454,6 +1737,10 @@ window.AuraApp = (() => {
   };
 
   const openQuickSearch = () => {
+    currentQuickSearchFilter = 'all';
+    $$('#quickSearchFilterBar [data-qs-filter]').forEach((b) =>
+      b.classList.toggle('active-state', b.dataset.qsFilter === 'all')
+    );
     openModal('quickSearchModal');
     const inp = $('#quickSearchInput');
     if (inp) {
@@ -2390,13 +2677,14 @@ window.AuraApp = (() => {
       });
     }
 
-    // Dual Theme Switcher
+    // Dual Theme Switcher (Pastel / Dark Pastel)
     if ($('#themeToggleBtn')) {
       $('#themeToggleBtn').addEventListener('click', () => {
-        App.state.theme = App.state.theme === 'pastel' ? 'victorian' : 'pastel';
+        const isDark = App.state.theme === 'dark-pastel' || App.state.theme === 'victorian';
+        App.state.theme = isDark ? 'pastel' : 'dark-pastel';
         saveState();
         applyTheme();
-        showToast(App.state.theme === 'victorian' ? '🌙 تم تفعيل الوضع الليلي الفيكتوري' : '☀️ تم تفعيل الوضع النهاري الباستيل');
+        showToast(App.state.theme === 'dark-pastel' ? '🌙 تم تفعيل مظهر دارك باستيل' : '☀️ تم تفعيل المظهر النهاري الباستيل');
       });
     }
 
@@ -2428,6 +2716,17 @@ window.AuraApp = (() => {
         if ($('#mobileMoreSheet')) $('#mobileMoreSheet').classList.remove('open');
       }
     });
+    if ($('#quickSearchFilterBar')) {
+      $('#quickSearchFilterBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-qs-filter]');
+        if (!btn) return;
+        currentQuickSearchFilter = btn.dataset.qsFilter || 'all';
+        $$('#quickSearchFilterBar [data-qs-filter]').forEach((b) =>
+          b.classList.toggle('active-state', b.dataset.qsFilter === currentQuickSearchFilter)
+        );
+        renderQuickSearchResults($('#quickSearchInput') ? $('#quickSearchInput').value : '');
+      });
+    }
     if ($('#quickSearchInput')) {
       $('#quickSearchInput').addEventListener('input', (e) => {
         renderQuickSearchResults(e.target.value);
@@ -3016,6 +3315,7 @@ window.AuraApp = (() => {
     }
     coreGoals.forEach((g) => { g.done = false; });
     catTasks.forEach((c) => { c.done = false; });
+    workouts.forEach((w) => { w.done = false; });
     phases.forEach((ph) => {
       (ph.tasks || []).forEach((t) => {
         t.done = false;
@@ -3047,10 +3347,69 @@ window.AuraApp = (() => {
     });
   };
 
+  const isPrivacyPinConfigured = (storedPin = App.state.privacyPin) => {
+    const p = String(storedPin || '');
+    return /^\d{4}$/.test(p) || /^sha256:[a-f0-9]{64}$/i.test(p) || /^h1:[a-z0-9]+$/i.test(p);
+  };
+  App.isPrivacyPinConfigured = isPrivacyPinConfigured;
+
+  const fallbackHashPin = (rawPin) => {
+    const salted = `AuraFlow::PIN::${rawPin}::v46`;
+    let h1 = 0x811c9dc5;
+    let h2 = 0x9e3779b9;
+    for (let i = 0; i < salted.length; i++) {
+      const ch = salted.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 0x01000193);
+      h2 = Math.imul(h2 ^ (ch + i), 0x85ebca6b);
+    }
+    return 'h1:' + (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
+  };
+
+  const hashPrivacyPin = async (rawPin) => {
+    const clean = String(rawPin || '').trim();
+    if (!/^\d{4}$/.test(clean)) return '';
+    try {
+      if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
+        const data = new TextEncoder().encode(`AuraFlow::PIN::${clean}::v46`);
+        const digest = await window.crypto.subtle.digest('SHA-256', data);
+        const hex = Array.from(new Uint8Array(digest))
+          .map((b) => b.toString(16).padStart(2, '0'))
+          .join('');
+        return `sha256:${hex}`;
+      }
+    } catch {}
+    return fallbackHashPin(clean);
+  };
+  App.hashPrivacyPin = hashPrivacyPin;
+
+  const verifyPrivacyPin = async (entered4Digits, storedPin = App.state.privacyPin) => {
+    const target = String(storedPin || '');
+    if (!target) return true;
+    // Backward compatibility with legacy plain-text 4-digit PINs (auto-upgrade to hash on match)
+    if (/^\d{4}$/.test(target)) {
+      if (entered4Digits === target) {
+        try {
+          App.state.privacyPin = await hashPrivacyPin(entered4Digits);
+          saveState();
+        } catch {}
+        return true;
+      }
+      return false;
+    }
+    if (/^sha256:/i.test(target)) {
+      const hashed = await hashPrivacyPin(entered4Digits);
+      return hashed.toLowerCase() === target.toLowerCase();
+    }
+    if (/^h1:/i.test(target)) {
+      return fallbackHashPin(entered4Digits) === target;
+    }
+    return false;
+  };
+  App.verifyPrivacyPin = verifyPrivacyPin;
+
   const showPrivacyLock = (forceLock = false) => {
-    const pin = String(App.state.privacyPin || '');
     const overlay = $('#privacyLockOverlay');
-    if (!overlay || !/^\d{4}$/.test(pin)) return;
+    if (!overlay || !isPrivacyPinConfigured(App.state.privacyPin)) return;
     if (!forceLock) {
       try {
         if (sessionStorage.getItem(PIN_SESSION_KEY) === '1') return;
@@ -3067,7 +3426,7 @@ window.AuraApp = (() => {
   };
   App.showPrivacyLock = showPrivacyLock;
 
-  const handlePinDigitInput = (digit) => {
+  const handlePinDigitInput = async (digit) => {
     const overlay = $('#privacyLockOverlay');
     if (!overlay || overlay.classList.contains('hidden')) return;
     if (!/^\d$/.test(digit) || enteredPinBuffer.length >= 4) return;
@@ -3076,8 +3435,9 @@ window.AuraApp = (() => {
     if ($('#pinErrorMsg')) $('#pinErrorMsg').textContent = '';
 
     if (enteredPinBuffer.length === 4) {
-      const targetPin = String(App.state.privacyPin || '');
-      if (enteredPinBuffer === targetPin) {
+      const attempt = enteredPinBuffer;
+      const ok = await verifyPrivacyPin(attempt, App.state.privacyPin);
+      if (ok) {
         try {
           sessionStorage.setItem(PIN_SESSION_KEY, '1');
         } catch {}
@@ -3172,6 +3532,9 @@ window.AuraApp = (() => {
     } catch (err) {
       console.warn('Initial renderAll error:', err);
     }
+
+    const tabName = $('.section-view.active')?.id?.replace(/^tab-/, '') || 'overview';
+    document.body.classList.toggle('on-overview-tab', tabName === 'overview');
 
     // Show optional 4-digit Privacy PIN Lock Screen if enabled
     try {

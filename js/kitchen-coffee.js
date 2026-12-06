@@ -1017,7 +1017,9 @@
       });
     });
     const grocerySet = new Set(
-      ((App.state.kitchen && App.state.kitchen.groceriesMine) || []).map((g) => normalizeFoodKey(g.text))
+      ((App.state.kitchen && App.state.kitchen.groceries) || [])
+        .filter((g) => !g.done)
+        .map((g) => normalizeFoodKey(g.text))
     );
 
     $$('#pantryQuickFillModeGroup [data-qf-mode]').forEach((b) => {
@@ -3517,15 +3519,753 @@
         }
       });
     }
+
+    // =========================================================================
+    // 1. Unified 3 Interactive Recipe Books Events
+    // =========================================================================
+    if ($('#recipeBooksTabs')) {
+      $('#recipeBooksTabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-book-key]');
+        if (!btn) return;
+        activeRecipeBookKey = btn.dataset.bookKey || 'meals';
+        activeRecipeBookCat = 'all';
+        activeRecipeBookPage = 0;
+        renderRecipeBooks();
+      });
+    }
+
+    if ($('#recipeBookCatPills')) {
+      $('#recipeBookCatPills').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-book-cat]');
+        if (!btn) return;
+        activeRecipeBookCat = btn.dataset.bookCat || 'all';
+        activeRecipeBookPage = 0;
+        renderRecipeBooks();
+      });
+    }
+
+    if ($('#openAddBookRecipeBtn')) {
+      $('#openAddBookRecipeBtn').addEventListener('click', () => openBookRecipeForm(null));
+    }
+    if ($('#closeBookRecipeFormBtn')) {
+      $('#closeBookRecipeFormBtn').addEventListener('click', closeBookRecipeForm);
+    }
+    if ($('#cancelBookRecipeFormBtn')) {
+      $('#cancelBookRecipeFormBtn').addEventListener('click', closeBookRecipeForm);
+    }
+
+    if ($('#saveBookRecipeBtn')) {
+      $('#saveBookRecipeBtn').addEventListener('click', (e) => {
+        const title = ($('#bookRecipeTitleInput')?.value || '').trim();
+        if (!title) {
+          showToast('اكتبي اسم الوصفة أولاً 📖');
+          return;
+        }
+        const books = ensureRecipeBooksState();
+        const list = books[activeRecipeBookKey] || [];
+        const editId = ($('#bookRecipeEditId')?.value || '').trim();
+        const payload = {
+          title,
+          category: $('#bookRecipeCatSelect')?.value || RECIPE_BOOKS_CONFIG[activeRecipeBookKey].categories[0],
+          prepTime: ($('#bookRecipeTimeInput')?.value || '').trim(),
+          ingredients: ($('#bookRecipeIngredientsInput')?.value || '').trim(),
+          steps: ($('#bookRecipeStepsInput')?.value || '').trim(),
+          notes: ($('#bookRecipeNotesInput')?.value || '').trim()
+        };
+
+        if (editId) {
+          const existing = list.find((r) => String(r.id) === editId);
+          if (existing) {
+            Object.assign(existing, payload);
+            showToast(`✏️ تم تحديث وصفة "${title}" بنجاح ✨`);
+          }
+        } else {
+          list.unshift({
+            id: 'rb-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+            ...payload,
+            createdAt: todayISO()
+          });
+          activeRecipeBookPage = 0;
+          burstSparkles(e.clientX, e.clientY);
+          showToast(`📖 تمت إضافة "${title}" إلى ${RECIPE_BOOKS_CONFIG[activeRecipeBookKey].title} ✨`);
+        }
+
+        books[activeRecipeBookKey] = list;
+        saveState();
+        closeBookRecipeForm();
+        renderRecipeBooks();
+      });
+    }
+
+    if ($('#bookPrevPageBtn')) {
+      $('#bookPrevPageBtn').addEventListener('click', () => {
+        if (activeRecipeBookPage > 0) {
+          activeRecipeBookPage--;
+          renderRecipeBooks();
+        }
+      });
+    }
+    if ($('#bookNextPageBtn')) {
+      $('#bookNextPageBtn').addEventListener('click', () => {
+        activeRecipeBookPage++;
+        renderRecipeBooks();
+      });
+    }
+
+    if ($('#openBookSpreadContainer')) {
+      $('#openBookSpreadContainer').addEventListener('click', (e) => {
+        const editBtn = e.target.closest('[data-book-edit]');
+        if (editBtn) {
+          const books = ensureRecipeBooksState();
+          const rec = (books[activeRecipeBookKey] || []).find((r) => String(r.id) === editBtn.dataset.bookEdit);
+          if (rec) openBookRecipeForm(rec);
+          return;
+        }
+
+        const grocBtn = e.target.closest('[data-book-groceries]');
+        if (grocBtn) {
+          const books = ensureRecipeBooksState();
+          const rec = (books[activeRecipeBookKey] || []).find((r) => String(r.id) === grocBtn.dataset.bookGroceries);
+          if (!rec || !rec.ingredients) {
+            showToast('أضيفي مكونات لهذه الوصفة أولاً لإرسالها للمقاضي 🛒');
+            return;
+          }
+          const parts = rec.ingredients
+            .split(/[،,\n]+/)
+            .map((s) => s.trim())
+            .filter(Boolean);
+          let added = 0;
+          parts.forEach((item) => {
+            if (addGroceryUnique) {
+              if (addGroceryUnique(item, 'mine')) added++;
+            } else {
+              addToGroceries(item, 'mine');
+              added++;
+            }
+          });
+          burstSparkles(e.clientX, e.clientY);
+          showToast(
+            added > 0
+              ? `🛒 تمت إضافة ${added} مكون من "${rec.title}" إلى قائمة المقاضي ✨`
+              : `✅ جميع مكونات "${rec.title}" موجودة بالفعل في قائمة المقاضي`
+          );
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-book-del]');
+        if (delBtn) {
+          const books = ensureRecipeBooksState();
+          const list = books[activeRecipeBookKey] || [];
+          const removed = list.find((r) => String(r.id) === delBtn.dataset.bookDel);
+          if (!removed) return;
+          const idx = list.indexOf(removed);
+          books[activeRecipeBookKey] = list.filter((r) => String(r.id) !== delBtn.dataset.bookDel);
+          saveState();
+          renderRecipeBooks();
+          showToast(`🗑️ تم حذف وصفة "${removed.title}"`, {
+            onUndo: () => {
+              books[activeRecipeBookKey].splice(idx, 0, removed);
+              saveState();
+              renderRecipeBooks();
+              showToast('↩️ تمت استعادة الوصفة ✨');
+            }
+          });
+          return;
+        }
+
+        const saveMarginBtn = e.target.closest('[data-book-save-notes]');
+        if (saveMarginBtn) {
+          const books = ensureRecipeBooksState();
+          const rec = (books[activeRecipeBookKey] || []).find((r) => String(r.id) === saveMarginBtn.dataset.bookSaveNotes);
+          const ta = $('#openBookMarginNotesInput');
+          if (rec && ta) {
+            rec.notes = ta.value.trim();
+            saveState();
+            showToast('📝 تم حفظ ملاحظاتكِ الشخصية في هامش الصفحة ✨');
+          }
+        }
+      });
+    }
+
+    // Shortcut buttons to open a specific book from anywhere (Sourdough / Coffee tab)
+    document.addEventListener('click', (e) => {
+      const jumpBtn = e.target.closest('[data-open-recipe-book]');
+      if (!jumpBtn) return;
+      activeRecipeBookKey = jumpBtn.dataset.openRecipeBook || 'meals';
+      activeRecipeBookCat = 'all';
+      activeRecipeBookPage = 0;
+      if (App.switchTab) App.switchTab('kitchen');
+      renderRecipeBooks();
+      setTimeout(() => {
+        const card = $('#recipeBooksCard');
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    });
+
+    // =========================================================================
+    // 2. Smart Tea & Herbal Pharmacy Events
+    // =========================================================================
+    if ($('#herbConditionFilterBar')) {
+      $('#herbConditionFilterBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-herb-filter]');
+        if (!btn) return;
+        activeHerbFilter = btn.dataset.herbFilter || 'all';
+        renderHerbalPharmacy();
+      });
+    }
+
+    if ($('#suggestSafeHerbBtn')) {
+      $('#suggestSafeHerbBtn').addEventListener('click', (e) => {
+        const herbs = ensureHerbalPharmacyState();
+        const pool = herbs.filter((h) => h.available && h.safety === 'safe');
+        const banner = $('#herbSuggestionBanner');
+        if (!pool.length) {
+          showToast('لا توجد أعشاب متوفرة وآمنة للأرتيكاريا حالياً — فعّلي التوفر من البطاقات 🌿');
+          return;
+        }
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        if (banner) {
+          banner.classList.remove('hidden');
+          banner.innerHTML = `
+            <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong>🎲 اقتراح الصيدلية الآمن لكِ الآن: ${escapeHtml(pick.name)}</strong>
+                <div class="text-muted" style="font-size:0.84rem; margin-top:2px;">🟢 آمن للأرتيكاريا • ${escapeHtml(pick.benefits || '')}</div>
+              </div>
+              <button type="button" class="btn btn-sm btn-gold" data-steep-herb="${escapeHtml(pick.name)}">⏱️ نقع 4 دقائق</button>
+            </div>`;
+        }
+        burstSparkles(e.clientX, e.clientY);
+        showToast(`🍵 اقتراح آمن ومريح: ${pick.name}`);
+      });
+    }
+
+    if ($('#startHerbSteepTimerBtn')) {
+      $('#startHerbSteepTimerBtn').addEventListener('click', () => startHerbSteepTimer('الشاي والأعشاب'));
+    }
+
+    if ($('#toggleAddHerbFormBtn')) {
+      $('#toggleAddHerbFormBtn').addEventListener('click', () => openHerbForm(null));
+    }
+    if ($('#closeHerbFormBtn')) {
+      $('#closeHerbFormBtn').addEventListener('click', closeHerbForm);
+    }
+    if ($('#cancelHerbFormBtn')) {
+      $('#cancelHerbFormBtn').addEventListener('click', closeHerbForm);
+    }
+
+    if ($('#saveHerbBtn')) {
+      $('#saveHerbBtn').addEventListener('click', (e) => {
+        const name = ($('#herbNameInput')?.value || '').trim();
+        if (!name) {
+          showToast('اكتبي اسم الشاي أو العشبة أولاً 🍵');
+          return;
+        }
+        const herbs = ensureHerbalPharmacyState();
+        const editId = ($('#herbEditId')?.value || '').trim();
+        const conditions = Array.from($$('#herbConditionCheckboxes input[type="checkbox"]:checked')).map((cb) => cb.value);
+        const payload = {
+          name,
+          safety: $('#herbSafetySelect')?.value || 'safe',
+          available: ($('#herbAvailSelect')?.value || 'true') === 'true',
+          benefits: ($('#herbBenefitsInput')?.value || '').trim(),
+          conditions
+        };
+
+        if (editId) {
+          const existing = herbs.find((h) => String(h.id) === editId);
+          if (existing) {
+            Object.assign(existing, payload);
+            showToast(`✏️ تم تحديث "${name}" في الصيدلية ✨`);
+          }
+        } else {
+          herbs.unshift({
+            id: 'herb-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+            ...payload
+          });
+          burstSparkles(e.clientX, e.clientY);
+          showToast(`🌿 تمت إضافة "${name}" إلى صيدلية الأعشاب ✨`);
+        }
+
+        saveState();
+        closeHerbForm();
+        renderHerbalPharmacy();
+      });
+    }
+
+    if ($('#herbalPharmacyCard')) {
+      $('#herbalPharmacyCard').addEventListener('click', (e) => {
+        const steepBtn = e.target.closest('[data-steep-herb]');
+        if (steepBtn) {
+          startHerbSteepTimer(steepBtn.dataset.steepHerb);
+          return;
+        }
+
+        const availBtn = e.target.closest('[data-herb-toggle-avail]');
+        if (availBtn) {
+          const herbs = ensureHerbalPharmacyState();
+          const h = herbs.find((x) => String(x.id) === availBtn.dataset.herbToggleAvail);
+          if (h) {
+            h.available = !h.available;
+            saveState();
+            renderHerbalPharmacy();
+            showToast(h.available ? `🟢 تم تحديد "${h.name}" كمتوفر` : `⚪ تم تحديد "${h.name}" كغير متوفر`);
+          }
+          return;
+        }
+
+        const editBtn = e.target.closest('[data-herb-edit]');
+        if (editBtn) {
+          const herbs = ensureHerbalPharmacyState();
+          const h = herbs.find((x) => String(x.id) === editBtn.dataset.herbEdit);
+          if (h) openHerbForm(h);
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-herb-del]');
+        if (delBtn) {
+          const herbs = ensureHerbalPharmacyState();
+          const removed = herbs.find((x) => String(x.id) === delBtn.dataset.herbDel);
+          if (!removed) return;
+          const idx = herbs.indexOf(removed);
+          App.state.health.herbalPharmacy = herbs.filter((x) => String(x.id) !== delBtn.dataset.herbDel);
+          saveState();
+          renderHerbalPharmacy();
+          showToast(`🗑️ تم حذف "${removed.name}"`, {
+            onUndo: () => {
+              App.state.health.herbalPharmacy.splice(idx, 0, removed);
+              saveState();
+              renderHerbalPharmacy();
+              showToast('↩️ تمت استعادة العشبة ✨');
+            }
+          });
+        }
+      });
+    }
+  };
+
+  // =========================================================================
+  // 1. Unified 3 Interactive Recipe Books (Open-Book Spread Renderer & Migration)
+  // =========================================================================
+  const RECIPE_BOOKS_CONFIG = {
+    meals: {
+      title: '📖 كتاب الوجبات الرئيسية',
+      categories: ['فطور', 'غداء', 'عشاء', 'وجبات 5 دقائق', 'ساوردو']
+    },
+    desserts: {
+      title: '🍰 كتاب الحلويات والسناك',
+      categories: ['حلى صحي', 'وصفات بروتين', 'فائض الساوردو', 'سناك سريع']
+    },
+    drinks: {
+      title: '☕ كتاب القهوة والمشروبات',
+      categories: ['ديتوكس', 'خليط أعشاب', 'قهوة مقطرة', 'شاي', 'مشروبات باردة']
+    }
+  };
+
+  let activeRecipeBookKey = 'meals';
+  let activeRecipeBookCat = 'all';
+  let activeRecipeBookPage = 0;
+
+  const ensureRecipeBooksState = () => {
+    if (!App.state.kitchen) App.state.kitchen = defaultState().kitchen;
+    if (!App.state.kitchen.recipeBooks || typeof App.state.kitchen.recipeBooks !== 'object') {
+      App.state.kitchen.recipeBooks = { migrated: false, meals: [], desserts: [], drinks: [] };
+    }
+    const rb = App.state.kitchen.recipeBooks;
+    if (!Array.isArray(rb.meals)) rb.meals = [];
+    if (!Array.isArray(rb.desserts)) rb.desserts = [];
+    if (!Array.isArray(rb.drinks)) rb.drinks = [];
+
+    // One-time safe migration of legacy recipes without losing any saved items
+    if (!rb.migrated) {
+      let changed = false;
+      const existingTitles = new Set(
+        [...rb.meals, ...rb.desserts, ...rb.drinks].map((r) => String(r.title || '').trim().toLowerCase())
+      );
+
+      // Migrate sourdough & protein recipes
+      const legacySd = (App.state.kitchen.sourdough && App.state.kitchen.sourdough.recipes) || [];
+      legacySd.forEach((r) => {
+        const title = String(r.name || r.title || '').trim();
+        if (!title || existingTitles.has(title.toLowerCase())) return;
+        existingTitles.add(title.toLowerCase());
+        const tag = String(r.tag || '');
+        const isDessert = tag.includes('فائض') || tag.includes('حلى') || tag.includes('بروتين');
+        const targetBook = isDessert ? rb.desserts : rb.meals;
+        const cat = tag.includes('فائض')
+          ? 'فائض الساوردو'
+          : tag.includes('حلى')
+            ? 'حلى صحي'
+            : tag.includes('بروتين')
+              ? 'وصفات بروتين'
+              : 'ساوردو';
+        targetBook.push({
+          id: 'rb-mig-sd-' + (r.id || Date.now() + Math.random()),
+          title,
+          category: cat,
+          ingredients: r.ingredients || '',
+          steps: r.steps || '',
+          notes: r.notes || (tag ? `مرحّلة من: ${tag}` : ''),
+          prepTime: r.prepTime || '',
+          createdAt: todayISO()
+        });
+        changed = true;
+      });
+
+      // Migrate coffee & tea recipes
+      const legacyCoffee = (App.state.coffeeTea && App.state.coffeeTea.recipes) || [];
+      legacyCoffee.forEach((r) => {
+        const title = String(r.name || r.title || '').trim();
+        if (!title || existingTitles.has(title.toLowerCase())) return;
+        existingTitles.add(title.toLowerCase());
+        const rType = String(r.type || '');
+        const cat = rType.includes('شاي')
+          ? 'شاي'
+          : rType.includes('بارد')
+            ? 'مشروبات باردة'
+            : 'قهوة مقطرة';
+        rb.drinks.push({
+          id: 'rb-mig-ct-' + (r.id || Date.now() + Math.random()),
+          title,
+          category: cat,
+          ingredients: r.notes || '',
+          steps: r.temp ? `درجة الحرارة المفضلة: ${r.temp}°C` : '',
+          notes: r.rating ? `التقييم: ${'★'.repeat(r.rating)}` : '',
+          prepTime: '',
+          createdAt: todayISO()
+        });
+        changed = true;
+      });
+
+      // Migrate favorite dishes strings
+      const legacyFavs = App.state.kitchen.favDishes || [];
+      legacyFavs.forEach((dish) => {
+        const title = String(dish || '').trim();
+        if (!title || existingTitles.has(title.toLowerCase())) return;
+        existingTitles.add(title.toLowerCase());
+        rb.meals.push({
+          id: 'rb-mig-fav-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          title,
+          category: 'غداء',
+          ingredients: '',
+          steps: '',
+          notes: 'مرحّلة من أرشيف أطباقنا المفضلة ❤️',
+          prepTime: '',
+          createdAt: todayISO()
+        });
+        changed = true;
+      });
+
+      rb.migrated = true;
+      if (changed) saveState();
+    }
+    return rb;
+  };
+
+  const openBookRecipeForm = (recipe = null) => {
+    const wrap = $('#recipeBookFormWrap');
+    if (!wrap) return;
+    const cfg = RECIPE_BOOKS_CONFIG[activeRecipeBookKey] || RECIPE_BOOKS_CONFIG.meals;
+    const catSel = $('#bookRecipeCatSelect');
+    if (catSel) {
+      catSel.innerHTML = cfg.categories.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+    }
+    $('#recipeBookFormTitle').textContent = recipe ? `✏️ تعديل وصفة: ${recipe.title}` : `➕ إضافة وصفة جديدة إلى ${cfg.title}`;
+    $('#bookRecipeEditId').value = recipe ? String(recipe.id) : '';
+    $('#bookRecipeTitleInput').value = recipe ? recipe.title || '' : '';
+    if (catSel) catSel.value = recipe && recipe.category ? recipe.category : cfg.categories[0];
+    $('#bookRecipeTimeInput').value = recipe ? recipe.prepTime || '' : '';
+    $('#bookRecipeIngredientsInput').value = recipe ? recipe.ingredients || '' : '';
+    $('#bookRecipeStepsInput').value = recipe ? recipe.steps || '' : '';
+    $('#bookRecipeNotesInput').value = recipe ? recipe.notes || '' : '';
+    wrap.classList.remove('hidden');
+    setTimeout(() => { if ($('#bookRecipeTitleInput')) $('#bookRecipeTitleInput').focus(); }, 40);
+  };
+
+  const closeBookRecipeForm = () => {
+    const wrap = $('#recipeBookFormWrap');
+    if (wrap) wrap.classList.add('hidden');
+    if ($('#bookRecipeEditId')) $('#bookRecipeEditId').value = '';
+  };
+
+  const renderRecipeBooks = () => {
+    const spreadBox = $('#openBookSpreadContainer');
+    if (!spreadBox) return;
+
+    const books = ensureRecipeBooksState();
+    if ($('#bookCountMeals')) $('#bookCountMeals').textContent = String(books.meals.length);
+    if ($('#bookCountDesserts')) $('#bookCountDesserts').textContent = String(books.desserts.length);
+    if ($('#bookCountDrinks')) $('#bookCountDrinks').textContent = String(books.drinks.length);
+
+    $$('#recipeBooksTabs [data-book-key]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.bookKey === activeRecipeBookKey);
+    });
+
+    const cfg = RECIPE_BOOKS_CONFIG[activeRecipeBookKey] || RECIPE_BOOKS_CONFIG.meals;
+    const catBar = $('#recipeBookCatPills');
+    if (catBar) {
+      catBar.innerHTML = [
+        `<button type="button" class="btn btn-sm ${activeRecipeBookCat === 'all' ? 'active-state' : ''}" data-book-cat="all">الكل ✨</button>`,
+        ...cfg.categories.map(
+          (cat) =>
+            `<button type="button" class="btn btn-sm ${activeRecipeBookCat === cat ? 'active-state' : ''}" data-book-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`
+        )
+      ].join('');
+    }
+
+    const allInBook = books[activeRecipeBookKey] || [];
+    const filtered =
+      activeRecipeBookCat === 'all'
+        ? allInBook
+        : allInBook.filter((r) => r.category === activeRecipeBookCat);
+
+    const total = filtered.length;
+    if (activeRecipeBookPage >= total) activeRecipeBookPage = Math.max(0, total - 1);
+    if (activeRecipeBookPage < 0) activeRecipeBookPage = 0;
+
+    const prevBtn = $('#bookPrevPageBtn');
+    const nextBtn = $('#bookNextPageBtn');
+    const indicator = $('#bookPageIndicator');
+
+    if (indicator) {
+      indicator.textContent = total ? `صفحة ${activeRecipeBookPage + 1} من ${total}` : 'لا توجد صفحات بعد';
+    }
+    if (prevBtn) prevBtn.disabled = activeRecipeBookPage <= 0;
+    if (nextBtn) nextBtn.disabled = activeRecipeBookPage >= total - 1 || total === 0;
+
+    if (!total) {
+      spreadBox.innerHTML = `
+        <div class="open-book-empty glass-card-inner">
+          <div style="font-size:2rem; margin-bottom:6px;">📖✨</div>
+          <strong>${cfg.title} فارغ في هذا التصنيف حالياً</strong>
+          <p class="text-muted mt-4">اضغطي على «+ إضافة وصفة جديدة» لتدوين أول وصفة بأسلوب الكتاب المفتوح!</p>
+        </div>`;
+      return;
+    }
+
+    const rec = filtered[activeRecipeBookPage];
+    const ingList = String(rec.ingredients || '')
+      .split(/[،,\n]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    spreadBox.innerHTML = `
+      <div class="open-book-spread">
+        <!-- Right Page: Recipe Ingredients & Steps -->
+        <div class="open-book-page open-book-page-right">
+          <div class="open-book-page-head">
+            <div>
+              <div class="flex-gap mb-4" style="flex-wrap:wrap;">
+                <span class="badge badge-gold">${escapeHtml(rec.category || cfg.categories[0])}</span>
+                ${rec.prepTime ? `<span class="badge badge-sky">⏱️ ${escapeHtml(rec.prepTime)}</span>` : ''}
+              </div>
+              <h3 class="open-book-recipe-title">${escapeHtml(rec.title)}</h3>
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-mint" data-book-groceries="${escapeHtml(rec.id)}" title="إرسال المكونات إلى قائمة المقاضي">🛒 أضف المكونات للمقاضي</button>
+              <button type="button" class="btn btn-sm" data-book-edit="${escapeHtml(rec.id)}" title="تعديل الوصفة">✏️ تعديل</button>
+              <button type="button" class="btn btn-icon btn-sm" data-book-del="${escapeHtml(rec.id)}" title="حذف الوصفة">✕</button>
+            </div>
+          </div>
+
+          <div class="open-book-section">
+            <strong class="open-book-sec-label">🧺 المكونات</strong>
+            ${
+              ingList.length
+                ? `<ul class="open-book-ing-list">${ingList.map((i) => `<li>${escapeHtml(i)}</li>`).join('')}</ul>`
+                : '<p class="text-muted">لم تُسجّل مكونات بعد — اضغطي ✏️ لإضافتها.</p>'
+            }
+          </div>
+
+          <div class="open-book-section">
+            <strong class="open-book-sec-label">👩‍🍳 طريقة التحضير</strong>
+            <div class="open-book-steps">${
+              rec.steps
+                ? escapeHtml(rec.steps).replace(/\n/g, '<br/>')
+                : '<span class="text-muted">لم تُسجّل خطوات التحضير بعد — يمكنكِ إضافتها عبر زر التعديل ✏️.</span>'
+            }</div>
+          </div>
+        </div>
+
+        <!-- Book Spine Divider -->
+        <div class="open-book-spine" aria-hidden="true"></div>
+
+        <!-- Left Margin Page: Personal Notes & Tweaks -->
+        <div class="open-book-page open-book-page-left">
+          <div class="flex-between mb-8">
+            <strong class="open-book-sec-label">📝 هامش الملاحظات والتعديلات الشخصية</strong>
+            <button type="button" class="btn btn-sm btn-gold" data-book-save-notes="${escapeHtml(rec.id)}">💾 حفظ الهامش</button>
+          </div>
+          <textarea
+            id="openBookMarginNotesInput"
+            class="open-book-margin-textarea"
+            rows="7"
+            placeholder="دوّني تعديلاتكِ الخاصة هنا (مثلاً: تقليل السكر، إضافة قرفة، رأي زوجي في الطعم...)"
+          >${escapeHtml(rec.notes || '')}</textarea>
+          <div class="text-muted mt-8" style="font-size:0.76rem;">
+            ✨ يُحفظ هامش الصفحة تلقائياً ضمن نسختكِ الاحتياطية والمزامنة السحابية.
+          </div>
+        </div>
+      </div>
+    `;
+  };
+
+  // =========================================================================
+  // 2. Smart Tea & Herbal Pharmacy (صيدلية الشاي والأعشاب الذكية)
+  // =========================================================================
+  const HERB_CONDITION_META = {
+    period: { label: '🌸 الدورة الشهرية', badge: 'badge-rose' },
+    cold: { label: '🤧 الزكام والمناعة', badge: 'badge-sky' },
+    digestion: { label: '🫃 الهضم والانتفاخ', badge: 'badge-mint' },
+    sleep: { label: '🌙 الاسترخاء والنوم', badge: 'badge-plum' },
+    focus: { label: '⚡ النشاط والتركيز', badge: 'badge-gold' }
+  };
+
+  const HERB_SAFETY_META = {
+    safe: { label: '🟢 آمن للأرتيكاريا', cls: 'herb-safety-safe' },
+    caution: { label: '🟡 يُستخدم باعتدال/بحذر', cls: 'herb-safety-caution' },
+    avoid: { label: '🔴 يُتجنب وقت تهيّج الأرتيكاريا', cls: 'herb-safety-avoid' }
+  };
+
+  let activeHerbFilter = 'all';
+
+  const ensureHerbalPharmacyState = () => {
+    if (!App.state.health) App.state.health = defaultState().health;
+    if (!Array.isArray(App.state.health.herbalPharmacy) || !App.state.health.herbalPharmacy.length) {
+      App.state.health.herbalPharmacy = defaultState().health.herbalPharmacy.map((h) => ({
+        ...h,
+        conditions: Array.isArray(h.conditions) ? h.conditions.slice() : []
+      }));
+    }
+    return App.state.health.herbalPharmacy;
+  };
+
+  const playGentleSteepChime = () => {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      [523.25, 659.25, 783.99].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        const start = ctx.currentTime + i * 0.16;
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.exponentialRampToValueAtTime(0.14, start + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.55);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.58);
+      });
+    } catch {}
+  };
+
+  const startHerbSteepTimer = (herbLabel = 'الشاي والأعشاب') => {
+    if (App.startFloatingTimer) {
+      App.startFloatingTimer(
+        `🍵 نقع ${herbLabel} (4 دقائق)`,
+        240,
+        () => {
+          playGentleSteepChime();
+          showToast(`🍵✨ انتهى وقت نقع ${herbLabel} (4 دقائق) — كوبكِ جاهز بالعافية!`);
+        },
+        { category: 'cooking' }
+      );
+      showToast(`⏱️ بدأ مؤقت نقع ${herbLabel} لمدة 4 دقائق 🍵`);
+    }
+  };
+
+  const openHerbForm = (herb = null) => {
+    const wrap = $('#herbFormWrap');
+    if (!wrap) return;
+    $('#herbFormTitle').textContent = herb ? `✏️ تعديل: ${herb.name}` : '➕ إضافة عشبة أو شاي جديد';
+    $('#herbEditId').value = herb ? String(herb.id) : '';
+    $('#herbNameInput').value = herb ? herb.name || '' : '';
+    $('#herbSafetySelect').value = herb ? herb.safety || 'safe' : 'safe';
+    $('#herbAvailSelect').value = herb ? String(Boolean(herb.available)) : 'true';
+    $('#herbBenefitsInput').value = herb ? herb.benefits || '' : '';
+    const condSet = new Set((herb && herb.conditions) || []);
+    $$('#herbConditionCheckboxes input[type="checkbox"]').forEach((cb) => {
+      cb.checked = condSet.has(cb.value);
+    });
+    wrap.classList.remove('hidden');
+    setTimeout(() => { if ($('#herbNameInput')) $('#herbNameInput').focus(); }, 40);
+  };
+
+  const closeHerbForm = () => {
+    const wrap = $('#herbFormWrap');
+    if (wrap) wrap.classList.add('hidden');
+    if ($('#herbEditId')) $('#herbEditId').value = '';
+  };
+
+  const renderHerbalPharmacy = () => {
+    const grid = $('#herbalPharmacyGrid');
+    if (!grid) return;
+
+    const herbs = ensureHerbalPharmacyState();
+    $$('#herbConditionFilterBar [data-herb-filter]').forEach((b) => {
+      b.classList.toggle('active-state', b.dataset.herbFilter === activeHerbFilter);
+    });
+
+    const filtered =
+      activeHerbFilter === 'all'
+        ? herbs
+        : herbs.filter((h) => Array.isArray(h.conditions) && h.conditions.includes(activeHerbFilter));
+
+    if (!filtered.length) {
+      grid.innerHTML = '<div class="glass-card-inner text-muted" style="grid-column:1/-1; text-align:center; padding:16px;">لا توجد أعشاب مطابقة لهذه الحالة حالياً — يمكنكِ إضافة عشبة جديدة 🌿</div>';
+      return;
+    }
+
+    grid.innerHTML = filtered
+      .map((h) => {
+        const sMeta = HERB_SAFETY_META[h.safety] || HERB_SAFETY_META.safe;
+        const condBadges = (h.conditions || [])
+          .map((c) => {
+            const cm = HERB_CONDITION_META[c];
+            return cm ? `<span class="badge ${cm.badge}">${cm.label}</span>` : '';
+          })
+          .join('');
+        return `
+          <div class="glass-card-inner herb-item-card ${h.available ? 'is-available' : 'is-unavailable'}">
+            <div class="herb-item-head">
+              <strong class="herb-item-name">${escapeHtml(h.name)}</strong>
+              <div class="flex-gap">
+                <button type="button" class="btn btn-icon btn-sm" data-herb-edit="${escapeHtml(h.id)}" title="تعديل">✏️</button>
+                <button type="button" class="btn btn-icon btn-sm" data-herb-del="${escapeHtml(h.id)}" title="حذف">✕</button>
+              </div>
+            </div>
+
+            <p class="herb-item-benefits">${escapeHtml(h.benefits || 'عشبة طبيعية مفيدة.')}</p>
+
+            ${condBadges ? `<div class="flex-gap herb-cond-badges">${condBadges}</div>` : ''}
+
+            <div class="herb-safety-pill ${sMeta.cls}">${sMeta.label}</div>
+
+            <div class="herb-item-footer">
+              <button type="button" class="btn btn-sm ${h.available ? 'btn-mint' : ''}" data-herb-toggle-avail="${escapeHtml(h.id)}">
+                ${h.available ? '🟢 متوفر عندي' : '⚪ غير متوفر'}
+              </button>
+              <button type="button" class="btn btn-sm btn-gold" data-steep-herb="${escapeHtml(h.name)}">⏱️ نقع 4 د</button>
+            </div>
+          </div>`;
+      })
+      .join('');
   };
 
   App.renderKitchen = renderKitchen;
   App.renderSourdoughPantry = renderSourdoughPantry;
   App.renderDailyCalories = renderDailyCalories;
   App.renderFoodWisdom = renderFoodWisdom;
+  App.renderRecipeBooks = renderRecipeBooks;
+  App.renderHerbalPharmacy = renderHerbalPharmacy;
   App.renderCoffee = renderCoffee;
 
   App.registerRenderer(renderKitchen);
+  App.registerRenderer(renderRecipeBooks);
+  App.registerRenderer(renderHerbalPharmacy);
   App.registerRenderer(renderCoffee);
   App.registerBinder(bindKitchenCoffeeEvents);
 })();

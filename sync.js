@@ -10,12 +10,46 @@ window.AuraSync = (() => {
   const STORAGE_KEY = 'auraflow_state_v2';
   const META_KEY = 'auraflow_sync_meta_v2';
   const CLOUD_CFG_KEY = 'auraflow_cloud_config_v1';
+  const CLOUD_SYNC_KEY_STORAGE = 'auraflow_cloud_sync_key_v1';
   const SCHEMA_VERSION = 7;
   const DEFAULT_SUPABASE_URL = 'https://znpkpounwlsitjhrwfgm.supabase.co';
   const DEFAULT_SUPABASE_KEY = 'sb_publishable_vmJdcvWGrl8hGdD-tkdRQA_vZHqIYCN';
   const SUPABASE_BACKUP_TABLE = 'auraflow_backup';
-  const SUPABASE_BACKUP_ROW_ID = 'main';
   const CLOUD_DEBOUNCE_MS = 3000;
+
+  const generatePrivateSyncKey = () => {
+    try {
+      if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+        const bytes = new Uint8Array(9);
+        window.crypto.getRandomValues(bytes);
+        return 'af-key-' + Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+      }
+    } catch {}
+    return 'af-key-' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+  };
+
+  const getCloudSyncKey = () => {
+    try {
+      const saved = (localStorage.getItem(CLOUD_SYNC_KEY_STORAGE) || '').trim();
+      if (saved && saved.length >= 6) return saved;
+      const generated = generatePrivateSyncKey();
+      localStorage.setItem(CLOUD_SYNC_KEY_STORAGE, generated);
+      return generated;
+    } catch {
+      return 'af-key-local';
+    }
+  };
+
+  const setCloudSyncKey = (rawKey) => {
+    const clean = String(rawKey || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+    if (!clean || clean.length < 6) return { ok: false, error: 'يجب أن يكون معرّف المزامنة 6 أحرف/أرقام على الأقل' };
+    try {
+      localStorage.setItem(CLOUD_SYNC_KEY_STORAGE, clean);
+      return { ok: true, key: clean };
+    } catch {
+      return { ok: false, error: 'تعذّر حفظ معرّف المزامنة محلياً' };
+    }
+  };
 
   let supabaseDebounceTimer = null;
   let pendingCloudState = null;
@@ -228,6 +262,29 @@ window.AuraSync = (() => {
     // Ensure Coffee & Tea and Home Nature arrays stay intact
     if (base.coffeeTea && !Array.isArray(merged.coffeeTea.recipes)) {
       merged.coffeeTea.recipes = base.coffeeTea.recipes;
+    }
+
+    // Ensure Interactive 3 Recipe Books (kitchen.recipeBooks) stay intact across backups & cloud sync
+    if (base.kitchen && base.kitchen.recipeBooks) {
+      const parsedBooks = (parsed.kitchen && parsed.kitchen.recipeBooks) || {};
+      merged.kitchen.recipeBooks = {
+        migrated: Boolean(parsedBooks.migrated),
+        meals: Array.isArray(parsedBooks.meals) ? parsedBooks.meals : [],
+        desserts: Array.isArray(parsedBooks.desserts) ? parsedBooks.desserts : [],
+        drinks: Array.isArray(parsedBooks.drinks) ? parsedBooks.drinks : []
+      };
+    }
+
+    // Ensure Herbal Pharmacy (health.herbalPharmacy) stays intact across backups & cloud sync
+    if (base.health && Array.isArray(base.health.herbalPharmacy)) {
+      const parsedHerbs = parsed.health && parsed.health.herbalPharmacy;
+      merged.health.herbalPharmacy =
+        Array.isArray(parsedHerbs) && parsedHerbs.length
+          ? parsedHerbs
+          : base.health.herbalPharmacy.map((h) => ({
+              ...h,
+              conditions: Array.isArray(h.conditions) ? h.conditions.slice() : []
+            }));
     }
     if (base.homeNature) {
       if (!Array.isArray(merged.homeNature.plants)) merged.homeNature.plants = base.homeNature.plants;
@@ -732,8 +789,14 @@ window.AuraSync = (() => {
       merged.collapsedCards = { ...(base.collapsedCards || {}) };
     }
 
-    // Ensure Optional 4-Digit Privacy PIN (`privacyPin`) stays intact
-    if (typeof merged.privacyPin !== 'string' || (merged.privacyPin !== '' && !/^\d{4}$/.test(merged.privacyPin))) {
+    // Ensure Optional 4-Digit Privacy PIN (`privacyPin`) stays intact (supports hashed & legacy 4-digit)
+    const pinStr = typeof merged.privacyPin === 'string' ? merged.privacyPin : '';
+    const isValidPin =
+      pinStr === '' ||
+      /^\d{4}$/.test(pinStr) ||
+      /^sha256:[a-f0-9]{64}$/i.test(pinStr) ||
+      /^h1:[a-z0-9]+$/i.test(pinStr);
+    if (!isValidPin) {
       merged.privacyPin = '';
     }
 
@@ -801,7 +864,7 @@ window.AuraSync = (() => {
           Prefer: 'resolution=merge-duplicates,return=minimal'
         },
         body: JSON.stringify({
-          id: SUPABASE_BACKUP_ROW_ID,
+          id: getCloudSyncKey(),
           state_json: payload,
           updated_at: nowIso,
           device_id: deviceId
@@ -846,7 +909,7 @@ window.AuraSync = (() => {
     const ep = getSupabaseBackupEndpoint(localState);
     if (!ep) return { ok: false, direction: 'none', error: 'Supabase غير مُعدّ' };
     try {
-      const url = `${ep.endpoint}?id=eq.${encodeURIComponent(SUPABASE_BACKUP_ROW_ID)}&select=id,state_json,updated_at,device_id&limit=1`;
+      const url = `${ep.endpoint}?id=eq.${encodeURIComponent(getCloudSyncKey())}&select=id,state_json,updated_at,device_id&limit=1`;
       const res = await fetch(url, {
         method: 'GET',
         cache: 'no-store',
@@ -1010,6 +1073,8 @@ window.AuraSync = (() => {
     importBackupJSON,
     getCloudConfig,
     saveCloudConfig,
+    getCloudSyncKey,
+    setCloudSyncKey,
     registerCloudAdapter,
     pushToSupabaseBackup,
     pullFromSupabaseBackup,

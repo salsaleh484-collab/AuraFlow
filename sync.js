@@ -745,17 +745,34 @@ window.AuraSync = (() => {
       if (!['all', 'owned', 'wishlist', 'recommended'].includes(merged.health.skincareProtocol.activeStatusFilter)) {
         merged.health.skincareProtocol.activeStatusFilter = 'all';
       }
+      if (typeof merged.health.skincareProtocol.activeAreaFilter !== 'string' || !merged.health.skincareProtocol.activeAreaFilter) {
+        merged.health.skincareProtocol.activeAreaFilter = 'all';
+      }
+      if (!Array.isArray(merged.health.skincareProtocol.customTargetAreas)) {
+        merged.health.skincareProtocol.customTargetAreas = [];
+      } else {
+        merged.health.skincareProtocol.customTargetAreas = merged.health.skincareProtocol.customTargetAreas
+          .map((a) => String(a || '').trim())
+          .filter(Boolean);
+      }
       if (!Array.isArray(merged.health.skincareProtocol.inciInboxPending)) {
         merged.health.skincareProtocol.inciInboxPending = [];
       }
-      // Ensure every product has valid v59 status & optional fields without losing existing items
+      // Ensure every product has valid v59/v60 status, targetAreas[] (with legacy targetArea compatibility) & optional fields
       merged.health.skincareProtocol.products = (merged.health.skincareProtocol.products || []).map((p) => {
         if (!p || typeof p !== 'object') return p;
+        let areas = [];
+        if (Array.isArray(p.targetAreas)) {
+          areas = p.targetAreas.map((a) => String(a || '').trim()).filter(Boolean);
+        } else if (typeof p.targetArea === 'string' && p.targetArea.trim()) {
+          areas = [p.targetArea.trim()];
+        }
         return {
           ...p,
           status: ['owned', 'wishlist', 'recommended'].includes(p.status) ? p.status : 'owned',
           recommendedFor: typeof p.recommendedFor === 'string' ? p.recommendedFor : '',
           treatmentCategory: typeof p.treatmentCategory === 'string' ? p.treatmentCategory : '',
+          targetAreas: areas,
           url: typeof p.url === 'string' ? p.url : ''
         };
       });

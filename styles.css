@@ -9013,10 +9013,10 @@ body.focus-mode .unified-date-bar {
    Overview Top Command Strip & Balanced Bento Grid Alignment
    ========================================================================== */
 .overview-top-command-strip {
-  display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  gap: 12px;
+  display: flex;
   align-items: stretch;
+  gap: 10px;
+  flex-wrap: nowrap;
 }
 
 .overview-top-command-strip > .glass-card {
@@ -9026,7 +9026,12 @@ body.focus-mode .unified-date-bar {
   justify-content: center;
 }
 
-.next-prayer-strip-inner {
+.overview-top-command-strip #nextStepNowBar {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.overview-top-command-strip #nextStepNowBar .next-step-top-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -9034,11 +9039,55 @@ body.focus-mode .unified-date-bar {
   flex-wrap: wrap;
 }
 
-.next-prayer-info {
+.overview-top-command-strip #nextStepNowBar .next-step-now-main {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 260px;
   min-width: 0;
+  flex-wrap: wrap;
+}
+
+.overview-top-command-strip #nextStepNowBar .next-step-text-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.overview-top-command-strip #nextPrayerStrip {
+  flex: 0 0 auto;
+  width: auto;
+  max-width: 260px;
+  padding: 10px 14px;
+}
+
+.next-prayer-strip-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.next-prayer-strip-inner strong {
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.prayer-goto-icon-btn {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.88rem;
+  line-height: 1;
 }
 
 .overview-bento-grid {
@@ -9058,7 +9107,11 @@ body.focus-mode .unified-date-bar {
 
 @media (max-width: 960px) {
   .overview-top-command-strip {
-    grid-template-columns: 1fr;
+    flex-direction: column;
+  }
+  .overview-top-command-strip #nextPrayerStrip {
+    max-width: 100%;
+    width: 100%;
   }
 }
 
@@ -9220,4 +9273,59 @@ body.focus-mode .unified-date-bar {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
+}
+
+/* v60: Multi-Target Areas Filter & Inline Multi-Select Editor */
+.skincare-area-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+}
+
+.skin-area-chip {
+  font-size: 0.73rem;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(145, 195, 224, 0.16);
+  border: 1px solid rgba(115, 170, 205, 0.38);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.skin-multi-editor {
+  margin-top: 8px;
+  padding: 10px 11px;
+  border-radius: 13px;
+  border: 1px dashed var(--gold);
+  background: rgba(255, 250, 240, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+[data-theme="dark-pastel"] .skin-multi-editor {
+  background: rgba(44, 39, 54, 0.72);
+}
+
+.skin-editor-chips {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.skin-editor-chip-btn {
+  font-size: 0.73rem !important;
+  padding: 3px 9px !important;
+}
+
+.skin-editor-chip-btn.is-selected {
+  background: var(--gold) !important;
+  color: #fffdf8 !important;
+  border-color: var(--gold) !important;
 }

@@ -814,6 +814,51 @@
     return detectProductTreatmentCategory(`${(p && p.name) || ''} ${(p && p.ingredients) || ''}`);
   };
 
+  // v60: 13 Comprehensive Target Areas + Custom Free Area + Multi-Area Auto-Detector
+  const TARGET_AREA_LIST = [
+    { key: 'face', label: '🧖‍♀️ الوجه كامل', rx: /(face|facial|وجه|بشرة الوجه|غسول وجه|واقي شمس|سيروم للوجه)/i },
+    { key: 'neck_chest', label: '🧣 الرقبة والصدر', rx: /(neck|chest|décollet|decollet|رقبة|صدر)/i },
+    { key: 'eye', label: '👁️ محيط العين والهالات', rx: /(eye\s*cream|under\s*eye|dark\s*circle|محيط العين|تحت العين|هالات|عين)/i },
+    { key: 'lashes_brows', label: '👁️‍🗨️ الرموش والحواجب', rx: /(lash|brow|eyelash|eyebrow|castor|رموش|حواجب|خروع)/i },
+    { key: 'lips', label: '👄 الشفاه', rx: /(lip\b|lips|lip\s*balm|شفاه|شفايف)/i },
+    { key: 'oral_teeth', label: '🦷 الأسنان والعناية بالفم', rx: /(tooth|teeth|toothpaste|mouth|oral|أسنان|اسنان|معجون|غسول فم|فم)/i },
+    { key: 'hands_nails', label: '🖐️ اليدين والأظافر', rx: /(hand|hands|nail|nails|cuticle|يدين|اليد|أظافر|اظافر)/i },
+    { key: 'feet_heels', label: '🦶 القدمين والكعبين', rx: /(foot|feet|heel|heels|pedicure|قدم|كعب|بديكير)/i },
+    { key: 'body', label: '🧴 الجسم بالكامل', rx: /(body|stretch\s*mark|جسم|تمدد|لوشن جسم|زيت جسم|مقشر جسم|حروق|جروح)/i },
+    { key: 'underarms', label: '🌿 الإبطين ومزيلات العرق', rx: /(deodorant|antiperspirant|underarm|armpit|مزيل عرق|ديودرنت|إبط|ابط)/i },
+    { key: 'sensitive_zones', label: '🌸 المناطق الحساسة / الركب والأكواع', rx: /(intimate|bikini|knee|elbow|مناطق حساسة|مناطق داكنة|ركب|أكواع|اكواع|بكيني)/i },
+    { key: 'hair_strands', label: '💇‍♀️ خصلات الشعر والأطراف', rx: /(hair|shampoo|conditioner|keratin|شعر|أطراف|اطراف|بلسم|شامبو)/i },
+    { key: 'scalp', label: '🌱 فروة الرأس', rx: /(scalp|dandruff|rosemary|فروة|قشرة|إكليل الجبل)/i }
+  ];
+
+  const TARGET_AREA_MAP = Object.fromEntries(TARGET_AREA_LIST.map((a) => [a.key, a.label]));
+
+  const getTargetAreaLabel = (key) => TARGET_AREA_MAP[key] || `🏷️ ${key}`;
+
+  const detectProductTargetAreas = (productText) => {
+    const t = String(productText || '').trim();
+    if (!t) return ['face'];
+    const hits = [];
+    TARGET_AREA_LIST.forEach((area) => {
+      if (area.rx.test(t)) hits.push(area.key);
+    });
+    return hits.length ? hits : ['face'];
+  };
+  App.detectProductTargetAreas = detectProductTargetAreas;
+
+  const getProductTargetAreas = (p) => {
+    if (!p) return ['face'];
+    if (Array.isArray(p.targetAreas) && p.targetAreas.length) {
+      return p.targetAreas.filter(Boolean);
+    }
+    if (typeof p.targetArea === 'string' && p.targetArea.trim()) {
+      return [p.targetArea.trim()];
+    }
+    return detectProductTargetAreas(`${p.name || ''} ${p.ingredients || ''}`);
+  };
+
+  let editingSkinAreaProdId = null;
+
   const SKINCARE_GOAL_GUIDE = [
     // الوجه والعيون والشفاه (1–6)
     {
@@ -1069,6 +1114,12 @@
     }
     if (!['all', 'owned', 'wishlist', 'recommended'].includes(sp.activeStatusFilter)) {
       sp.activeStatusFilter = 'all';
+    }
+    if (typeof sp.activeAreaFilter !== 'string' || !sp.activeAreaFilter) {
+      sp.activeAreaFilter = 'all';
+    }
+    if (!Array.isArray(sp.customTargetAreas)) {
+      sp.customTargetAreas = [];
     }
     if (!Array.isArray(sp.inciInboxPending)) {
       sp.inciInboxPending = [];
@@ -1466,6 +1517,7 @@
       .map((item) => {
         const treatKey = getProductTreatmentKey(item);
         const treatMeta = TREATMENT_CATEGORY_META[treatKey] || TREATMENT_CATEGORY_META.general;
+        const areas = getProductTargetAreas(item);
         const safeUrl = sanitizeExternalUrl(item.url);
         return `
       <div class="inci-inbox-item" data-inci-item-id="${escapeHtml(String(item.id))}">
@@ -1474,6 +1526,7 @@
             <strong>📱 ${escapeHtml(item.name)}</strong>
             ${safeUrl ? ` <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="padding:2px 8px; font-size:0.72rem;">🔗 رابط INCI</a>` : ''}
             <div class="flex-gap mt-4" style="flex-wrap:wrap;">
+              ${areas.map((ak) => `<span class="skin-area-chip">${escapeHtml(getTargetAreaLabel(ak))}</span>`).join('')}
               <button type="button" class="badge ${treatMeta.badgeClass} skin-treatment-pill-btn" data-inci-cycle-treat="${escapeHtml(String(item.id))}" title="اضغطي لتعديل الهدف العلاجي">🧠 ${treatMeta.label}</button>
               ${item.date ? `<span class="text-muted" style="font-size:0.74rem;">📅 ${escapeHtml(item.date)}</span>` : ''}
             </div>
@@ -1564,6 +1617,23 @@
       `;
     }
 
+    // Render Multi-Target Area Filter Bar (13 Areas + Custom Areas)
+    const areaBar = $('#skincareAreaFilterBar');
+    if (areaBar) {
+      const allAreaEntries = [
+        ...TARGET_AREA_LIST,
+        ...(sp.customTargetAreas || []).map((ca) => ({ key: ca, label: `🏷️ ${ca}` }))
+      ];
+      areaBar.innerHTML =
+        `<button type="button" class="btn btn-sm ${sp.activeAreaFilter === 'all' ? 'active-state' : ''}" data-skin-area-filter="all">✨ كل المناطق (${sp.products.length})</button>` +
+        allAreaEntries
+          .map((a) => {
+            const cnt = sp.products.filter((p) => getProductTargetAreas(p).includes(a.key)).length;
+            return `<button type="button" class="btn btn-sm ${sp.activeAreaFilter === a.key ? 'active-state' : ''}" data-skin-area-filter="${escapeHtml(a.key)}">${escapeHtml(a.label)}${cnt > 0 ? ` (${cnt})` : ''}</button>`;
+          })
+          .join('');
+    }
+
     // Smart Conflict Analysis (owned products)
     const { warnings, conflictIds } = analyzeSkincareConflicts(
       sp.products.filter((p) => normalizeProductStatus(p.status) === 'owned')
@@ -1587,20 +1657,26 @@
       }
     }
 
-    // Render products grid (filtered by Plan + Ownership Status)
+    // Render products grid (filtered by Plan + Ownership Status + Multi-Target Area)
     const listEl = $('#skincareProductsList');
     if (!listEl) return;
 
     const filtered = sp.products.filter((p) => {
       const planOk = sp.activePlanFilter === 'all' || p.planId === sp.activePlanFilter;
       const stOk = sp.activeStatusFilter === 'all' || normalizeProductStatus(p.status) === sp.activeStatusFilter;
-      return planOk && stOk;
+      const areaOk = sp.activeAreaFilter === 'all' || getProductTargetAreas(p).includes(sp.activeAreaFilter);
+      return planOk && stOk && areaOk;
     });
     if (!filtered.length) {
       listEl.innerHTML =
         '<div class="span-12"><p class="text-muted">لا توجد منتجات في هذا التصنيف حالياً — أضيفي منتجاً جديداً أو بدّلي الفلتر أعلاه ✨🧴</p></div>';
       return;
     }
+
+    const allEditorAreas = [
+      ...TARGET_AREA_LIST,
+      ...(sp.customTargetAreas || []).map((ca) => ({ key: ca, label: `🏷️ ${ca}` }))
+    ];
 
     listEl.innerHTML = filtered
       .map((p) => {
@@ -1618,7 +1694,42 @@
         const statusMeta = SKINCARE_STATUS_META[statusKey] || SKINCARE_STATUS_META.owned;
         const treatKey = getProductTreatmentKey(p);
         const treatMeta = TREATMENT_CATEGORY_META[treatKey] || TREATMENT_CATEGORY_META.general;
+        const areas = getProductTargetAreas(p);
+        const isEditingAreas = editingSkinAreaProdId === p.id;
         const safeUrl = sanitizeExternalUrl(p.url);
+
+        const editorBlock = isEditingAreas
+          ? `
+        <div class="skin-multi-editor">
+          <div class="flex-between" style="gap:6px;">
+            <strong style="font-size:0.78rem;">🎯 اختاري منطقة واحدة أو أكثر لهذا المنتج:</strong>
+            <button type="button" class="btn btn-sm btn-mint" data-skin-close-editor="${p.id}">✓ تم</button>
+          </div>
+          <div class="skin-editor-chips">
+            ${allEditorAreas
+              .map((a) => {
+                const sel = areas.includes(a.key);
+                return `<button type="button" class="btn btn-sm skin-editor-chip-btn ${sel ? 'is-selected' : ''}" data-skin-toggle-area="${p.id}|${escapeHtml(a.key)}">${escapeHtml(a.label)}</button>`;
+              })
+              .join('')}
+          </div>
+          <div class="form-row" style="gap:6px;">
+            <input type="text" placeholder="➕ منطقة أخرى مخصصة (مثلاً: الظهر، الكتفين...)" data-skin-custom-area-input="${p.id}" style="font-size:0.78rem;" />
+            <button type="button" class="btn btn-sm btn-gold" style="flex:0 0 auto;" data-skin-add-custom-area="${p.id}">+ إضافة منطقة</button>
+          </div>
+          <div>
+            <div class="text-muted mb-4" style="font-size:0.75rem;">🧠 الهدف العلاجي:</div>
+            <div class="skin-editor-chips">
+              ${Object.entries(TREATMENT_CATEGORY_META)
+                .map(
+                  ([tk, tm]) =>
+                    `<button type="button" class="btn btn-sm skin-editor-chip-btn ${treatKey === tk ? 'is-selected' : ''}" data-skin-set-treat="${p.id}|${tk}">${tm.label}</button>`
+                )
+                .join('')}
+            </div>
+          </div>
+        </div>`
+          : '';
 
         const routineBlock =
           statusKey === 'owned'
@@ -1668,16 +1779,23 @@
             <div class="flex-gap mt-4" style="flex-wrap:wrap;">
               <button type="button" class="badge ${statusMeta.badgeClass} skin-status-pill-btn" data-skin-cycle-status="${p.id}" title="اضغطي لتبديل حالة الامتلاك">${statusMeta.label}</button>
               <button type="button" class="badge ${treatMeta.badgeClass} skin-treatment-pill-btn" data-skin-cycle-treat="${p.id}" title="اضغطي لتغيير الهدف العلاجي">${treatMeta.label}</button>
-              <span class="badge badge-sky">${escapeHtml(p.type || 'سيروم 💧')}</span>
-              <span class="badge badge-gold">${meta.label}</span>
-              <span class="badge badge-plum">${ingLabel}</span>
               <button type="button" class="badge ${uMeta.badgeClass} urticaria-badge-btn" data-skin-cycle-urticaria="${p.id}" title="اضغطي لتغيير مستوى الأمان">${uMeta.label}</button>
               ${hasConflict ? '<span class="badge badge-peach">⚠️ راجعي التنبيه</span>' : ''}
             </div>
-            ${plan ? `<div class="text-muted mt-4" style="font-size:0.78rem;">🎯 ${escapeHtml(plan.title)}</div>` : ''}
+            <div class="flex-gap mt-4" style="flex-wrap:wrap;">
+              ${areas.map((ak) => `<span class="skin-area-chip">${escapeHtml(getTargetAreaLabel(ak))}</span>`).join('')}
+              <button type="button" class="btn btn-sm" style="padding:1px 8px; font-size:0.72rem;" data-skin-edit-areas="${p.id}">+ / ✎ تعديل المناطق والهدف</button>
+            </div>
+            <div class="flex-gap mt-4" style="flex-wrap:wrap;">
+              <span class="badge badge-sky" style="font-size:0.72rem;">${escapeHtml(p.type || 'سيروم 💧')}</span>
+              <span class="badge badge-gold" style="font-size:0.72rem;">${meta.label}</span>
+              <span class="badge badge-plum" style="font-size:0.72rem;">${ingLabel}</span>
+            </div>
+            ${plan ? `<div class="text-muted mt-4" style="font-size:0.76rem;">🎯 ${escapeHtml(plan.title)}</div>` : ''}
           </div>
           <button type="button" class="btn btn-sm" data-skin-del="${p.id}" title="حذف المنتج">✕</button>
         </div>
+        ${editorBlock}
         ${routineBlock}
       </div>`;
       })
@@ -3078,6 +3196,7 @@
         const dest = String(row.destination || 'inbox').trim().toLowerCase();
         const rawSafety = String(row.safety || 'auto').trim().toLowerCase();
         const detectedTreat = detectProductTreatmentCategory(`${productName} ${rawIngredients}`);
+        const detectedAreas = detectProductTargetAreas(`${productName} ${rawIngredients}`);
 
         if (dest === 'inbox' || rawSafety === 'auto' || !rawSafety) {
           const alreadyPending = sp.inciInboxPending.some(
@@ -3090,6 +3209,7 @@
               url: productUrl,
               ingredients: rawIngredients,
               treatmentCategory: detectedTreat,
+              targetAreas: detectedAreas,
               date: todayISO()
             });
           }
@@ -3131,6 +3251,7 @@
               status: statusVal,
               recommendedFor: String(row.recommended_for || ''),
               treatmentCategory: detectedTreat,
+              targetAreas: detectedAreas,
               url: productUrl,
               urticariaSafety: safetyVal,
               safety: safetyVal,
@@ -4334,6 +4455,7 @@
           status,
           recommendedFor,
           treatmentCategory,
+          targetAreas: detectProductTargetAreas(name),
           urticariaSafety,
           appliedDates: []
         });
@@ -4353,6 +4475,18 @@
         if (!btn) return;
         const sp = ensureSkincareProtocol();
         sp.activeStatusFilter = btn.dataset.skinStatusFilter || 'all';
+        saveState();
+        renderSkincareProtocol();
+      });
+    }
+
+    // v60: Multi-Target Area Quick Filter Bar
+    if ($('#skincareAreaFilterBar')) {
+      $('#skincareAreaFilterBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-skin-area-filter]');
+        if (!btn) return;
+        const sp = ensureSkincareProtocol();
+        sp.activeAreaFilter = btn.dataset.skinAreaFilter || 'all';
         saveState();
         renderSkincareProtocol();
       });
@@ -4424,6 +4558,7 @@
             status: normalizeProductStatus(nextStatus),
             recommendedFor: recFor,
             treatmentCategory: treatKey,
+            targetAreas: getProductTargetAreas(item),
             url: item.url || '',
             urticariaSafety: nextSafety || 'safe_both',
             safety: nextSafety || 'safe_both',
@@ -4530,6 +4665,73 @@
               saveState();
               renderSkincareProtocol();
             }
+          }
+          return;
+        }
+
+        const editAreasBtn = e.target.closest('[data-skin-edit-areas]');
+        if (editAreasBtn) {
+          const pid = editAreasBtn.dataset.skinEditAreas;
+          editingSkinAreaProdId = editingSkinAreaProdId === pid ? null : pid;
+          renderSkincareProtocol();
+          return;
+        }
+
+        const closeEditorBtn = e.target.closest('[data-skin-close-editor]');
+        if (closeEditorBtn) {
+          editingSkinAreaProdId = null;
+          renderSkincareProtocol();
+          return;
+        }
+
+        const toggleAreaBtn = e.target.closest('[data-skin-toggle-area]');
+        if (toggleAreaBtn) {
+          const [pid, areaKey] = String(toggleAreaBtn.dataset.skinToggleArea || '').split('|');
+          const prod = sp.products.find((p) => p.id === pid);
+          if (prod && areaKey) {
+            const current = getProductTargetAreas(prod).slice();
+            const idx = current.indexOf(areaKey);
+            if (idx >= 0) {
+              if (current.length > 1) current.splice(idx, 1);
+              else showToast('اختاري منطقة واحدة على الأقل للمنتج 🎯');
+            } else {
+              current.push(areaKey);
+            }
+            prod.targetAreas = current;
+            saveState();
+            renderSkincareProtocol();
+          }
+          return;
+        }
+
+        const addCustomAreaBtn = e.target.closest('[data-skin-add-custom-area]');
+        if (addCustomAreaBtn) {
+          const pid = addCustomAreaBtn.dataset.skinAddCustomArea;
+          const prod = sp.products.find((p) => p.id === pid);
+          const inp = document.querySelector(`[data-skin-custom-area-input="${CSS.escape(String(pid))}"]`);
+          const val = inp ? inp.value.trim() : '';
+          if (!val) return showToast('اكتبي اسم المنطقة المخصصة أولاً 🏷️');
+          if (!sp.customTargetAreas.includes(val)) sp.customTargetAreas.push(val);
+          if (prod) {
+            const current = getProductTargetAreas(prod).slice();
+            if (!current.includes(val)) current.push(val);
+            prod.targetAreas = current;
+          }
+          saveState();
+          renderSkincareProtocol();
+          showToast(`🎯 تمت إضافة المنطقة المخصصة "${val}"`);
+          return;
+        }
+
+        const setTreatBtn = e.target.closest('[data-skin-set-treat]');
+        if (setTreatBtn) {
+          const [pid, tk] = String(setTreatBtn.dataset.skinSetTreat || '').split('|');
+          const prod = sp.products.find((p) => p.id === pid);
+          if (prod && TREATMENT_CATEGORY_META[tk]) {
+            prod.treatmentCategory = tk;
+            saveState();
+            renderSkincareProtocol();
+            showToast(`🧠 تم تحديث الهدف العلاجي إلى: ${TREATMENT_CATEGORY_META[tk].label}`);
           }
           return;
         }

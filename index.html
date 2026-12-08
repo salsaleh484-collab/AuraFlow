@@ -265,19 +265,19 @@
 
     <!-- ==================== TAB 0: BENTO OVERVIEW ==================== -->
     <section class="section-view active" id="tab-overview">
-      <!-- 1. Top Command Strip: Next Step Now (Right) + Next Prayer Countdown (Left) -->
+      <!-- 1. Top Command Strip: Wide Next Step Now (Right) + Compact Next Prayer Pill (Left) -->
       <div class="overview-top-command-strip mb-12">
         <article class="next-step-now-bar glass-card featured" id="nextStepNowBar" aria-live="polite">
           <div class="next-step-top-row">
             <div class="next-step-now-main">
-              <span class="next-step-badge">⚡ الخطوة القادمة الآن</span>
+              <span class="next-step-badge">⚡ الخطوة القادمة:</span>
               <div class="next-step-text-wrap">
                 <strong id="nextStepNowTitle">جاري تحديد خطوتكِ القادمة...</strong>
                 <div class="next-step-meta" id="nextStepNowMeta"></div>
               </div>
             </div>
             <div class="next-step-actions">
-              <button type="button" class="btn btn-sm btn-mint" id="nextStepDoneBtn">✓ إنجاز الآن</button>
+              <button type="button" class="btn btn-sm btn-mint" id="nextStepDoneBtn">✓ إنجاز</button>
               <button type="button" class="btn btn-sm btn-sky" id="nextStepTimerBtn" title="تشغيل مؤقت تركيز 5 دقائق لهذه الخطوة">⏱️ 5 د</button>
               <button type="button" class="btn btn-sm" data-goto="planner" title="الانتقال إلى روتيني اليومي">الروتين ←</button>
             </div>
@@ -297,14 +297,11 @@
           </div>
         </article>
 
-        <!-- Smart Compact Spiritual Strip (Next Prayer Countdown) -->
+        <!-- Compact Next Prayer Countdown Pill -->
         <article class="glass-card featured overview-spiritual-strip" id="nextPrayerStrip" data-overview-widget="spiritualStrip">
           <div class="next-prayer-strip-inner">
-            <div class="next-prayer-info">
-              <span class="badge badge-mint" style="font-size:0.72rem;">🕌 الصلاة القادمة</span>
-              <strong id="overviewNextPrayerText">🕌 جاري حساب الصلاة القادمة...</strong>
-            </div>
-            <button type="button" class="btn btn-sm btn-mint" data-goto="planner">مخططي وروحي ←</button>
+            <strong id="overviewNextPrayerText">🕌 جاري الحساب...</strong>
+            <button type="button" class="btn btn-sm btn-mint prayer-goto-icon-btn" data-goto="planner" title="الانتقال إلى مخططي وروحي" aria-label="الانتقال إلى مخططي وروحي">←</button>
           </div>
         </article>
       </div>
@@ -3974,7 +3971,10 @@
           </div>
 
           <!-- Skincare Ownership Status Quick Filter -->
-          <div class="skincare-status-filter-bar mb-12" id="skincareStatusFilterBar" role="group" aria-label="تصفية منتجات العناية حسب حالة الامتلاك"></div>
+          <div class="skincare-status-filter-bar mb-8" id="skincareStatusFilterBar" role="group" aria-label="تصفية منتجات العناية حسب حالة الامتلاك"></div>
+
+          <!-- Skincare Multi-Target Area Quick Filter (13 Areas + Custom) -->
+          <div class="skincare-area-filter-bar mb-12" id="skincareAreaFilterBar" role="group" aria-label="تصفية منتجات العناية حسب المنطقة المستهدفة"></div>
 
           <!-- Therapeutic Products List -->
           <div id="skincareProductsList" class="bento-grid skincare-products-grid"></div>

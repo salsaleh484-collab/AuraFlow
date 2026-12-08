@@ -1,26 +1,26 @@
 # الكود المصدري الكامل لمشروع AuraFlow
 
-يحتوي هذا الملف المرجعي الموحّد على **الكود المصدري الكامل والمحدّث** لجميع ملفات مشروع **AuraFlow** بصيغته الحية الحالية (الإصدار **v59** / `SCHEMA_VERSION = 15`) بعد جميع الترقيات والتعديلات (بما في ذلك ترقية v59: استبدال إرسال منتجات العناية إلى المقاضي بتصنيف حالات امتلاك المنتج (`owned`: متوفر عندي، `wishlist`: أخطط للشراء، `recommended`: يُنصح به لـ...) مع فلتر سريع بينها، وإنشاء دالة التصنيف العلاجي التلقائي `detectProductTreatmentCategory(productText)` بـ 6 فئات علاجية مع إمكانية التعديل اليدوي بضغطة زر، ودعم الاستقبال الفوري من اختصار **INCI Beauty** (`destination: "inbox"`، `safety: "auto"`) عبر صندوق المراجعة السريع `#inciInboxReviewBox` بأزرار قرار تجمع الحالة والأمان بضغطة واحدة، بالإضافة إلى جميع ترقيات v58 وv57 السابقة، وتحديث الكاش إلى `auraflow-cache-v59`) دون أي اختصار أو حذف.
+يحتوي هذا الملف المرجعي الموحّد على **الكود المصدري الكامل والمحدّث** لجميع ملفات مشروع **AuraFlow** بصيغته الحية الحالية (الإصدار **v60** / `SCHEMA_VERSION = 15`) بعد جميع الترقيات والتعديلات (بما في ذلك ترقية v60: تصغير كبسولة الصلاة `#nextPrayerStrip` بعرض مدمج (`flex: 0 0 auto; max-width: 260px`) وزر أيقونة مختصر (`←`) وتوسيع شريط **«⚡ الخطوة القادمة الآن»** (`#nextStepNowBar`) في سطر واحد نظيف، ودعم **تعدد المناطق المستهدفة (`targetAreas: []`)** بـ 13 منطقة شاملة + منطقة مخصصة حرة مع التوافق التلقائي مع `targetArea` القديمة، ودالة الاكتشاف التلقائي المتعدد `detectProductTargetAreas(productText)` بجانب `detectProductTreatmentCategory(productText)`، وشريط فلتر المناطق الذكي `#skincareAreaFilterBar` الذي يعرض المنتجات المخصصة ومتعددة الاستخدامات، ومحرر مدمج **«+ / ✎ تعديل المناطق والهدف»** على كل بطاقة منتج، وتحديث الكاش إلى `auraflow-cache-v60`) دون أي اختصار أو حذف.
 
 - **عدد ملفات الكود المضمّنة:** 11 ملفاً
-- **إجمالي عدد الأسطر:** 42790 سطر
-- **الحجم الإجمالي للأكواد:** 1889.1 كيلوبايت (حوالي 1889 كيلوبايت)
+- **إجمالي عدد الأسطر:** 43119 سطر
+- **الحجم الإجمالي للأكواد:** 1902.9 كيلوبايت (حوالي 1903 كيلوبايت)
 - **ملاحظة:** الملفات الرسومية الثنائية (`icon-192.png`، `icon-512.png`، `icon-light.png`) وملف إعدادات Git (`.gitattributes`) غير مضمّنة كنص برمجي.
 
 ## فهرس المحتويات
 
 | # | اسم الملف ومساره | الوصف | عدد الأسطر | الحجم |
 |---:|---|---|---:|---:|
-| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق (ترقية v59: إضافة صندوق مراجعة منتجات INCI الواردة #inciInboxReviewBox، فلتر حالات امتلاك منتجات العناية #skincareStatusFilterBar (متوفر عندي / أخطط للشراء / يُنصح به لـ...)، وخيارات الهدف العلاجي التلقائي/اليدوي، مع جميع ترقيات v58 وv57 السابقة) | 5443 | 343.13 KB |
-| 2 | [`styles.css`](#2-stylescss) | تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات v59: صندوق مراجعة INCI الواردة .inci-inbox-review-box وفلتر حالات الامتلاك .skincare-status-filter-bar وبطاقة التوصية .skin-rec-for-note، بالإضافة إلى تنسيقات v58 وv57 | 9224 | 203.38 KB |
-| 3 | [`js/core.js`](#3-jscorejs) | النواة الأساسية للتطبيق، الحالة الافتراضية v59 (إضافة skincareProtocol.activeStatusFilter وinciInboxPending بجانب urticariaTriggers وeczemaTriggers وavoidedProducts وحالة صندوق البيبي babyFoundBox) | 4170 | 187.96 KB |
+| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق (ترقية v60: تصغير كبسولة الصلاة #nextPrayerStrip بزر أيقونة مختصر وتوسيع شريط «⚡ الخطوة القادمة الآن» #nextStepNowBar في سطر واحد نظيف، وإضافة شريط فلتر المناطق المستهدفة المتعددة #skincareAreaFilterBar بـ 13 منطقة + مخصصة، مع جميع ترقيات v59 وv58 وv57 السابقة) | 5443 | 343.29 KB |
+| 2 | [`styles.css`](#2-stylescss) | تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات v60: تخطيط flex مرن للشريط المزدوج (توسيع #nextStepNowBar وتصغير #nextPrayerStrip بعرض مدمج max-width: 260px)، وتنسيقات شريط فلتر المناطق الـ 13 ومحرر المناطق المتعددة .skin-multi-editor | 9332 | 205.52 KB |
+| 3 | [`js/core.js`](#3-jscorejs) | النواة الأساسية للتطبيق، الحالة الافتراضية v60 (إضافة skincareProtocol.activeAreaFilter وcustomTargetAreas بجانب activeStatusFilter وinciInboxPending وurticariaTriggers/eczemaTriggers/avoidedProducts وحالة صندوق البيبي babyFoundBox) | 4172 | 188.02 KB |
 | 4 | [`js/planner-spiritual.js`](#4-jsplanner-spiritualjs) | المخطط اليومي والأسبوعي، نظام أكاديميتي ومسارات التطوير، ربط شريط التواريخ الموحد والمؤشر الفلكي #moonScorpioBadge و#eveningSummaryCard الحي، مواقيت صلاة الأحساء، والتقويم الهجري الجعفري (-1 يوم) | 4255 | 193.08 KB |
 | 5 | [`js/home-finance.js`](#5-jshome-financejs) | إدارة البيت، العناية بالقطة والطبيعة، المحفظة المزدوجة، بطاقة ميزانية البيت ودخل زوجي (مع الربط المشروط لحصالة صندوق البيبي داخل المخصصات الدورية)، وتقرير التقدم الشهري | 3417 | 156.54 KB |
 | 6 | [`js/kitchen-coffee.js`](#6-jskitchen-coffeejs) | المطبخ، جداول الوجبات، منظّم خطة الأخصائي والتجهيز المسبق، مكتبتي التفاعلية، فاحص المكونات الذكي المزدوج ضد مهيّجات الأرتيكاريا والإكزيما كلٌ على حدة، وعرض شارات الأمان في قائمة المقاضي | 7400 | 345.65 KB |
-| 7 | [`js/health-lifestyle.js`](#7-jshealth-lifestylejs) | الصحة والمكملات، ترقية v59: تصنيف حالات امتلاك منتجات العناية (owned / wishlist / recommended مع خانة لمن يُنصح به) وفلتر سريع بينها، دالة detectProductTreatmentCategory للتصنيف العلاجي التلقائي بـ 6 فئات مع التعديل اليدوي، وصندوق مراجعة INCI Beauty الفوري (destination: inbox / safety: auto) بأزرار قرار سريعة بضغطة واحدة، بالإضافة إلى فصل مهيّجات الأرتيكاريا والإكزيما وصندوق البيبي | 6148 | 290.78 KB |
+| 7 | [`js/health-lifestyle.js`](#7-jshealth-lifestylejs) | الصحة والمكملات، ترقية v60: دعم تعدد المناطق المستهدفة targetAreas[] بـ 13 منطقة شاملة + منطقة مخصصة حرة، دالة الاكتشاف التلقائي المتعدد detectProductTargetAreas بجانب detectProductTreatmentCategory في INCI Beauty والإضافة اليدوية، شريط تصفية ذكي يضم المنتجات متعددة الاستخدامات، ومحرر مدمج «+ / ✎ تعديل المناطق والهدف» على كل بطاقة منتج | 6350 | 301.36 KB |
 | 8 | [`spiritual-data.js`](#8-spiritual-datajs) | بيانات التقويم الهجري الثلاثي، الأدعية والزيارات والأذكار، السور القصيرة، الدليل الفقهي الجعفري المختصر، والمناسبات الدينية | 959 | 90.07 KB |
-| 9 | [`sync.js`](#9-syncjs) | طبقة التخزين المحلي (SCHEMA_VERSION = 15)، حفظ ومزامنة وترحيل حقول v59 في skincareProtocol (status، recommendedFor، treatmentCategory، url، activeStatusFilter، inciInboxPending) وurticariaTriggers/eczemaTriggers/avoidedProducts وhealth.babyFoundBox بأمان دون حذف أي بيانات سابقة | 1688 | 76.31 KB |
-| 10 | [`sw.js`](#10-swjs) | ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v59) | 59 | 1.48 KB |
+| 9 | [`sync.js`](#9-syncjs) | طبقة التخزين المحلي (SCHEMA_VERSION = 15)، حفظ ومزامنة وترحيل targetAreas[] (مع التوافق التلقائي مع targetArea المفردة القديمة) وactiveAreaFilter وcustomTargetAreas وجميع حقول skincareProtocol وhealth.babyFoundBox بأمان دون حذف أي بيانات سابقة | 1705 | 77.18 KB |
+| 10 | [`sw.js`](#10-swjs) | ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v60) | 59 | 1.48 KB |
 | 11 | [`manifest.json`](#11-manifestjson) | إعدادات تطبيق الويب التقدمي (PWA Manifest) والأيقونات | 27 | 0.76 KB |
 
 ---
@@ -28,8 +28,8 @@
 ## 1. index.html
 
 - **المسار:** `index.html`
-- **الوصف:** الهيكل الرئيسي وواجهات التطبيق (ترقية v59: إضافة صندوق مراجعة منتجات INCI الواردة #inciInboxReviewBox، فلتر حالات امتلاك منتجات العناية #skincareStatusFilterBar (متوفر عندي / أخطط للشراء / يُنصح به لـ...)، وخيارات الهدف العلاجي التلقائي/اليدوي، مع جميع ترقيات v58 وv57 السابقة)
-- **عدد الأسطر:** 5443 سطر | **الحجم:** 343.13 KB
+- **الوصف:** الهيكل الرئيسي وواجهات التطبيق (ترقية v60: تصغير كبسولة الصلاة #nextPrayerStrip بزر أيقونة مختصر وتوسيع شريط «⚡ الخطوة القادمة الآن» #nextStepNowBar في سطر واحد نظيف، وإضافة شريط فلتر المناطق المستهدفة المتعددة #skincareAreaFilterBar بـ 13 منطقة + مخصصة، مع جميع ترقيات v59 وv58 وv57 السابقة)
+- **عدد الأسطر:** 5443 سطر | **الحجم:** 343.29 KB
 
 ```html
 <!DOCTYPE html>
@@ -299,19 +299,19 @@
 
     <!-- ==================== TAB 0: BENTO OVERVIEW ==================== -->
     <section class="section-view active" id="tab-overview">
-      <!-- 1. Top Command Strip: Next Step Now (Right) + Next Prayer Countdown (Left) -->
+      <!-- 1. Top Command Strip: Wide Next Step Now (Right) + Compact Next Prayer Pill (Left) -->
       <div class="overview-top-command-strip mb-12">
         <article class="next-step-now-bar glass-card featured" id="nextStepNowBar" aria-live="polite">
           <div class="next-step-top-row">
             <div class="next-step-now-main">
-              <span class="next-step-badge">⚡ الخطوة القادمة الآن</span>
+              <span class="next-step-badge">⚡ الخطوة القادمة:</span>
               <div class="next-step-text-wrap">
                 <strong id="nextStepNowTitle">جاري تحديد خطوتكِ القادمة...</strong>
                 <div class="next-step-meta" id="nextStepNowMeta"></div>
               </div>
             </div>
             <div class="next-step-actions">
-              <button type="button" class="btn btn-sm btn-mint" id="nextStepDoneBtn">✓ إنجاز الآن</button>
+              <button type="button" class="btn btn-sm btn-mint" id="nextStepDoneBtn">✓ إنجاز</button>
               <button type="button" class="btn btn-sm btn-sky" id="nextStepTimerBtn" title="تشغيل مؤقت تركيز 5 دقائق لهذه الخطوة">⏱️ 5 د</button>
               <button type="button" class="btn btn-sm" data-goto="planner" title="الانتقال إلى روتيني اليومي">الروتين ←</button>
             </div>
@@ -331,14 +331,11 @@
           </div>
         </article>
 
-        <!-- Smart Compact Spiritual Strip (Next Prayer Countdown) -->
+        <!-- Compact Next Prayer Countdown Pill -->
         <article class="glass-card featured overview-spiritual-strip" id="nextPrayerStrip" data-overview-widget="spiritualStrip">
           <div class="next-prayer-strip-inner">
-            <div class="next-prayer-info">
-              <span class="badge badge-mint" style="font-size:0.72rem;">🕌 الصلاة القادمة</span>
-              <strong id="overviewNextPrayerText">🕌 جاري حساب الصلاة القادمة...</strong>
-            </div>
-            <button type="button" class="btn btn-sm btn-mint" data-goto="planner">مخططي وروحي ←</button>
+            <strong id="overviewNextPrayerText">🕌 جاري الحساب...</strong>
+            <button type="button" class="btn btn-sm btn-mint prayer-goto-icon-btn" data-goto="planner" title="الانتقال إلى مخططي وروحي" aria-label="الانتقال إلى مخططي وروحي">←</button>
           </div>
         </article>
       </div>
@@ -4008,7 +4005,10 @@
           </div>
 
           <!-- Skincare Ownership Status Quick Filter -->
-          <div class="skincare-status-filter-bar mb-12" id="skincareStatusFilterBar" role="group" aria-label="تصفية منتجات العناية حسب حالة الامتلاك"></div>
+          <div class="skincare-status-filter-bar mb-8" id="skincareStatusFilterBar" role="group" aria-label="تصفية منتجات العناية حسب حالة الامتلاك"></div>
+
+          <!-- Skincare Multi-Target Area Quick Filter (13 Areas + Custom) -->
+          <div class="skincare-area-filter-bar mb-12" id="skincareAreaFilterBar" role="group" aria-label="تصفية منتجات العناية حسب المنطقة المستهدفة"></div>
 
           <!-- Therapeutic Products List -->
           <div id="skincareProductsList" class="bento-grid skincare-products-grid"></div>
@@ -5482,8 +5482,8 @@
 ## 2. styles.css
 
 - **المسار:** `styles.css`
-- **الوصف:** تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات v59: صندوق مراجعة INCI الواردة .inci-inbox-review-box وفلتر حالات الامتلاك .skincare-status-filter-bar وبطاقة التوصية .skin-rec-for-note، بالإضافة إلى تنسيقات v58 وv57
-- **عدد الأسطر:** 9224 سطر | **الحجم:** 203.38 KB
+- **الوصف:** تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات v60: تخطيط flex مرن للشريط المزدوج (توسيع #nextStepNowBar وتصغير #nextPrayerStrip بعرض مدمج max-width: 260px)، وتنسيقات شريط فلتر المناطق الـ 13 ومحرر المناطق المتعددة .skin-multi-editor
+- **عدد الأسطر:** 9332 سطر | **الحجم:** 205.52 KB
 
 ```css
 /* ==========================================================================
@@ -14501,10 +14501,10 @@ body.focus-mode .unified-date-bar {
    Overview Top Command Strip & Balanced Bento Grid Alignment
    ========================================================================== */
 .overview-top-command-strip {
-  display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  gap: 12px;
+  display: flex;
   align-items: stretch;
+  gap: 10px;
+  flex-wrap: nowrap;
 }
 
 .overview-top-command-strip > .glass-card {
@@ -14514,7 +14514,12 @@ body.focus-mode .unified-date-bar {
   justify-content: center;
 }
 
-.next-prayer-strip-inner {
+.overview-top-command-strip #nextStepNowBar {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.overview-top-command-strip #nextStepNowBar .next-step-top-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -14522,11 +14527,55 @@ body.focus-mode .unified-date-bar {
   flex-wrap: wrap;
 }
 
-.next-prayer-info {
+.overview-top-command-strip #nextStepNowBar .next-step-now-main {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 260px;
   min-width: 0;
+  flex-wrap: wrap;
+}
+
+.overview-top-command-strip #nextStepNowBar .next-step-text-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.overview-top-command-strip #nextPrayerStrip {
+  flex: 0 0 auto;
+  width: auto;
+  max-width: 260px;
+  padding: 10px 14px;
+}
+
+.next-prayer-strip-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.next-prayer-strip-inner strong {
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.prayer-goto-icon-btn {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.88rem;
+  line-height: 1;
 }
 
 .overview-bento-grid {
@@ -14546,7 +14595,11 @@ body.focus-mode .unified-date-bar {
 
 @media (max-width: 960px) {
   .overview-top-command-strip {
-    grid-template-columns: 1fr;
+    flex-direction: column;
+  }
+  .overview-top-command-strip #nextPrayerStrip {
+    max-width: 100%;
+    width: 100%;
   }
 }
 
@@ -14710,6 +14763,61 @@ body.focus-mode .unified-date-bar {
   gap: 6px;
 }
 
+/* v60: Multi-Target Areas Filter & Inline Multi-Select Editor */
+.skincare-area-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+}
+
+.skin-area-chip {
+  font-size: 0.73rem;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(145, 195, 224, 0.16);
+  border: 1px solid rgba(115, 170, 205, 0.38);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.skin-multi-editor {
+  margin-top: 8px;
+  padding: 10px 11px;
+  border-radius: 13px;
+  border: 1px dashed var(--gold);
+  background: rgba(255, 250, 240, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+[data-theme="dark-pastel"] .skin-multi-editor {
+  background: rgba(44, 39, 54, 0.72);
+}
+
+.skin-editor-chips {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.skin-editor-chip-btn {
+  font-size: 0.73rem !important;
+  padding: 3px 9px !important;
+}
+
+.skin-editor-chip-btn.is-selected {
+  background: var(--gold) !important;
+  color: #fffdf8 !important;
+  border-color: var(--gold) !important;
+}
+
 ```
 
 ---
@@ -14717,8 +14825,8 @@ body.focus-mode .unified-date-bar {
 ## 3. js/core.js
 
 - **المسار:** `js/core.js`
-- **الوصف:** النواة الأساسية للتطبيق، الحالة الافتراضية v59 (إضافة skincareProtocol.activeStatusFilter وinciInboxPending بجانب urticariaTriggers وeczemaTriggers وavoidedProducts وحالة صندوق البيبي babyFoundBox)
-- **عدد الأسطر:** 4170 سطر | **الحجم:** 187.96 KB
+- **الوصف:** النواة الأساسية للتطبيق، الحالة الافتراضية v60 (إضافة skincareProtocol.activeAreaFilter وcustomTargetAreas بجانب activeStatusFilter وinciInboxPending وurticariaTriggers/eczemaTriggers/avoidedProducts وحالة صندوق البيبي babyFoundBox)
+- **عدد الأسطر:** 4172 سطر | **الحجم:** 188.02 KB
 
 ```javascript
 /* ==========================================================================
@@ -15460,6 +15568,8 @@ window.AuraApp = (() => {
       skincareProtocol: {
         activePlanFilter: 'all',
         activeStatusFilter: 'all',
+        activeAreaFilter: 'all',
+        customTargetAreas: [],
         inciInboxPending: [],
         urticariaTriggers: [
           'العطور القوية (Fragrance/Parfum)',
@@ -34003,8 +34113,8 @@ window.AuraApp = (() => {
 ## 7. js/health-lifestyle.js
 
 - **المسار:** `js/health-lifestyle.js`
-- **الوصف:** الصحة والمكملات، ترقية v59: تصنيف حالات امتلاك منتجات العناية (owned / wishlist / recommended مع خانة لمن يُنصح به) وفلتر سريع بينها، دالة detectProductTreatmentCategory للتصنيف العلاجي التلقائي بـ 6 فئات مع التعديل اليدوي، وصندوق مراجعة INCI Beauty الفوري (destination: inbox / safety: auto) بأزرار قرار سريعة بضغطة واحدة، بالإضافة إلى فصل مهيّجات الأرتيكاريا والإكزيما وصندوق البيبي
-- **عدد الأسطر:** 6148 سطر | **الحجم:** 290.78 KB
+- **الوصف:** الصحة والمكملات، ترقية v60: دعم تعدد المناطق المستهدفة targetAreas[] بـ 13 منطقة شاملة + منطقة مخصصة حرة، دالة الاكتشاف التلقائي المتعدد detectProductTargetAreas بجانب detectProductTreatmentCategory في INCI Beauty والإضافة اليدوية، شريط تصفية ذكي يضم المنتجات متعددة الاستخدامات، ومحرر مدمج «+ / ✎ تعديل المناطق والهدف» على كل بطاقة منتج
+- **عدد الأسطر:** 6350 سطر | **الحجم:** 301.36 KB
 
 ```javascript
 /* ==========================================================================
@@ -34823,6 +34933,51 @@ window.AuraApp = (() => {
     return detectProductTreatmentCategory(`${(p && p.name) || ''} ${(p && p.ingredients) || ''}`);
   };
 
+  // v60: 13 Comprehensive Target Areas + Custom Free Area + Multi-Area Auto-Detector
+  const TARGET_AREA_LIST = [
+    { key: 'face', label: '🧖‍♀️ الوجه كامل', rx: /(face|facial|وجه|بشرة الوجه|غسول وجه|واقي شمس|سيروم للوجه)/i },
+    { key: 'neck_chest', label: '🧣 الرقبة والصدر', rx: /(neck|chest|décollet|decollet|رقبة|صدر)/i },
+    { key: 'eye', label: '👁️ محيط العين والهالات', rx: /(eye\s*cream|under\s*eye|dark\s*circle|محيط العين|تحت العين|هالات|عين)/i },
+    { key: 'lashes_brows', label: '👁️‍🗨️ الرموش والحواجب', rx: /(lash|brow|eyelash|eyebrow|castor|رموش|حواجب|خروع)/i },
+    { key: 'lips', label: '👄 الشفاه', rx: /(lip\b|lips|lip\s*balm|شفاه|شفايف)/i },
+    { key: 'oral_teeth', label: '🦷 الأسنان والعناية بالفم', rx: /(tooth|teeth|toothpaste|mouth|oral|أسنان|اسنان|معجون|غسول فم|فم)/i },
+    { key: 'hands_nails', label: '🖐️ اليدين والأظافر', rx: /(hand|hands|nail|nails|cuticle|يدين|اليد|أظافر|اظافر)/i },
+    { key: 'feet_heels', label: '🦶 القدمين والكعبين', rx: /(foot|feet|heel|heels|pedicure|قدم|كعب|بديكير)/i },
+    { key: 'body', label: '🧴 الجسم بالكامل', rx: /(body|stretch\s*mark|جسم|تمدد|لوشن جسم|زيت جسم|مقشر جسم|حروق|جروح)/i },
+    { key: 'underarms', label: '🌿 الإبطين ومزيلات العرق', rx: /(deodorant|antiperspirant|underarm|armpit|مزيل عرق|ديودرنت|إبط|ابط)/i },
+    { key: 'sensitive_zones', label: '🌸 المناطق الحساسة / الركب والأكواع', rx: /(intimate|bikini|knee|elbow|مناطق حساسة|مناطق داكنة|ركب|أكواع|اكواع|بكيني)/i },
+    { key: 'hair_strands', label: '💇‍♀️ خصلات الشعر والأطراف', rx: /(hair|shampoo|conditioner|keratin|شعر|أطراف|اطراف|بلسم|شامبو)/i },
+    { key: 'scalp', label: '🌱 فروة الرأس', rx: /(scalp|dandruff|rosemary|فروة|قشرة|إكليل الجبل)/i }
+  ];
+
+  const TARGET_AREA_MAP = Object.fromEntries(TARGET_AREA_LIST.map((a) => [a.key, a.label]));
+
+  const getTargetAreaLabel = (key) => TARGET_AREA_MAP[key] || `🏷️ ${key}`;
+
+  const detectProductTargetAreas = (productText) => {
+    const t = String(productText || '').trim();
+    if (!t) return ['face'];
+    const hits = [];
+    TARGET_AREA_LIST.forEach((area) => {
+      if (area.rx.test(t)) hits.push(area.key);
+    });
+    return hits.length ? hits : ['face'];
+  };
+  App.detectProductTargetAreas = detectProductTargetAreas;
+
+  const getProductTargetAreas = (p) => {
+    if (!p) return ['face'];
+    if (Array.isArray(p.targetAreas) && p.targetAreas.length) {
+      return p.targetAreas.filter(Boolean);
+    }
+    if (typeof p.targetArea === 'string' && p.targetArea.trim()) {
+      return [p.targetArea.trim()];
+    }
+    return detectProductTargetAreas(`${p.name || ''} ${p.ingredients || ''}`);
+  };
+
+  let editingSkinAreaProdId = null;
+
   const SKINCARE_GOAL_GUIDE = [
     // الوجه والعيون والشفاه (1–6)
     {
@@ -35078,6 +35233,12 @@ window.AuraApp = (() => {
     }
     if (!['all', 'owned', 'wishlist', 'recommended'].includes(sp.activeStatusFilter)) {
       sp.activeStatusFilter = 'all';
+    }
+    if (typeof sp.activeAreaFilter !== 'string' || !sp.activeAreaFilter) {
+      sp.activeAreaFilter = 'all';
+    }
+    if (!Array.isArray(sp.customTargetAreas)) {
+      sp.customTargetAreas = [];
     }
     if (!Array.isArray(sp.inciInboxPending)) {
       sp.inciInboxPending = [];
@@ -35475,6 +35636,7 @@ window.AuraApp = (() => {
       .map((item) => {
         const treatKey = getProductTreatmentKey(item);
         const treatMeta = TREATMENT_CATEGORY_META[treatKey] || TREATMENT_CATEGORY_META.general;
+        const areas = getProductTargetAreas(item);
         const safeUrl = sanitizeExternalUrl(item.url);
         return `
       <div class="inci-inbox-item" data-inci-item-id="${escapeHtml(String(item.id))}">
@@ -35483,6 +35645,7 @@ window.AuraApp = (() => {
             <strong>📱 ${escapeHtml(item.name)}</strong>
             ${safeUrl ? ` <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="padding:2px 8px; font-size:0.72rem;">🔗 رابط INCI</a>` : ''}
             <div class="flex-gap mt-4" style="flex-wrap:wrap;">
+              ${areas.map((ak) => `<span class="skin-area-chip">${escapeHtml(getTargetAreaLabel(ak))}</span>`).join('')}
               <button type="button" class="badge ${treatMeta.badgeClass} skin-treatment-pill-btn" data-inci-cycle-treat="${escapeHtml(String(item.id))}" title="اضغطي لتعديل الهدف العلاجي">🧠 ${treatMeta.label}</button>
               ${item.date ? `<span class="text-muted" style="font-size:0.74rem;">📅 ${escapeHtml(item.date)}</span>` : ''}
             </div>
@@ -35573,6 +35736,23 @@ window.AuraApp = (() => {
       `;
     }
 
+    // Render Multi-Target Area Filter Bar (13 Areas + Custom Areas)
+    const areaBar = $('#skincareAreaFilterBar');
+    if (areaBar) {
+      const allAreaEntries = [
+        ...TARGET_AREA_LIST,
+        ...(sp.customTargetAreas || []).map((ca) => ({ key: ca, label: `🏷️ ${ca}` }))
+      ];
+      areaBar.innerHTML =
+        `<button type="button" class="btn btn-sm ${sp.activeAreaFilter === 'all' ? 'active-state' : ''}" data-skin-area-filter="all">✨ كل المناطق (${sp.products.length})</button>` +
+        allAreaEntries
+          .map((a) => {
+            const cnt = sp.products.filter((p) => getProductTargetAreas(p).includes(a.key)).length;
+            return `<button type="button" class="btn btn-sm ${sp.activeAreaFilter === a.key ? 'active-state' : ''}" data-skin-area-filter="${escapeHtml(a.key)}">${escapeHtml(a.label)}${cnt > 0 ? ` (${cnt})` : ''}</button>`;
+          })
+          .join('');
+    }
+
     // Smart Conflict Analysis (owned products)
     const { warnings, conflictIds } = analyzeSkincareConflicts(
       sp.products.filter((p) => normalizeProductStatus(p.status) === 'owned')
@@ -35596,20 +35776,26 @@ window.AuraApp = (() => {
       }
     }
 
-    // Render products grid (filtered by Plan + Ownership Status)
+    // Render products grid (filtered by Plan + Ownership Status + Multi-Target Area)
     const listEl = $('#skincareProductsList');
     if (!listEl) return;
 
     const filtered = sp.products.filter((p) => {
       const planOk = sp.activePlanFilter === 'all' || p.planId === sp.activePlanFilter;
       const stOk = sp.activeStatusFilter === 'all' || normalizeProductStatus(p.status) === sp.activeStatusFilter;
-      return planOk && stOk;
+      const areaOk = sp.activeAreaFilter === 'all' || getProductTargetAreas(p).includes(sp.activeAreaFilter);
+      return planOk && stOk && areaOk;
     });
     if (!filtered.length) {
       listEl.innerHTML =
         '<div class="span-12"><p class="text-muted">لا توجد منتجات في هذا التصنيف حالياً — أضيفي منتجاً جديداً أو بدّلي الفلتر أعلاه ✨🧴</p></div>';
       return;
     }
+
+    const allEditorAreas = [
+      ...TARGET_AREA_LIST,
+      ...(sp.customTargetAreas || []).map((ca) => ({ key: ca, label: `🏷️ ${ca}` }))
+    ];
 
     listEl.innerHTML = filtered
       .map((p) => {
@@ -35627,7 +35813,42 @@ window.AuraApp = (() => {
         const statusMeta = SKINCARE_STATUS_META[statusKey] || SKINCARE_STATUS_META.owned;
         const treatKey = getProductTreatmentKey(p);
         const treatMeta = TREATMENT_CATEGORY_META[treatKey] || TREATMENT_CATEGORY_META.general;
+        const areas = getProductTargetAreas(p);
+        const isEditingAreas = editingSkinAreaProdId === p.id;
         const safeUrl = sanitizeExternalUrl(p.url);
+
+        const editorBlock = isEditingAreas
+          ? `
+        <div class="skin-multi-editor">
+          <div class="flex-between" style="gap:6px;">
+            <strong style="font-size:0.78rem;">🎯 اختاري منطقة واحدة أو أكثر لهذا المنتج:</strong>
+            <button type="button" class="btn btn-sm btn-mint" data-skin-close-editor="${p.id}">✓ تم</button>
+          </div>
+          <div class="skin-editor-chips">
+            ${allEditorAreas
+              .map((a) => {
+                const sel = areas.includes(a.key);
+                return `<button type="button" class="btn btn-sm skin-editor-chip-btn ${sel ? 'is-selected' : ''}" data-skin-toggle-area="${p.id}|${escapeHtml(a.key)}">${escapeHtml(a.label)}</button>`;
+              })
+              .join('')}
+          </div>
+          <div class="form-row" style="gap:6px;">
+            <input type="text" placeholder="➕ منطقة أخرى مخصصة (مثلاً: الظهر، الكتفين...)" data-skin-custom-area-input="${p.id}" style="font-size:0.78rem;" />
+            <button type="button" class="btn btn-sm btn-gold" style="flex:0 0 auto;" data-skin-add-custom-area="${p.id}">+ إضافة منطقة</button>
+          </div>
+          <div>
+            <div class="text-muted mb-4" style="font-size:0.75rem;">🧠 الهدف العلاجي:</div>
+            <div class="skin-editor-chips">
+              ${Object.entries(TREATMENT_CATEGORY_META)
+                .map(
+                  ([tk, tm]) =>
+                    `<button type="button" class="btn btn-sm skin-editor-chip-btn ${treatKey === tk ? 'is-selected' : ''}" data-skin-set-treat="${p.id}|${tk}">${tm.label}</button>`
+                )
+                .join('')}
+            </div>
+          </div>
+        </div>`
+          : '';
 
         const routineBlock =
           statusKey === 'owned'
@@ -35677,16 +35898,23 @@ window.AuraApp = (() => {
             <div class="flex-gap mt-4" style="flex-wrap:wrap;">
               <button type="button" class="badge ${statusMeta.badgeClass} skin-status-pill-btn" data-skin-cycle-status="${p.id}" title="اضغطي لتبديل حالة الامتلاك">${statusMeta.label}</button>
               <button type="button" class="badge ${treatMeta.badgeClass} skin-treatment-pill-btn" data-skin-cycle-treat="${p.id}" title="اضغطي لتغيير الهدف العلاجي">${treatMeta.label}</button>
-              <span class="badge badge-sky">${escapeHtml(p.type || 'سيروم 💧')}</span>
-              <span class="badge badge-gold">${meta.label}</span>
-              <span class="badge badge-plum">${ingLabel}</span>
               <button type="button" class="badge ${uMeta.badgeClass} urticaria-badge-btn" data-skin-cycle-urticaria="${p.id}" title="اضغطي لتغيير مستوى الأمان">${uMeta.label}</button>
               ${hasConflict ? '<span class="badge badge-peach">⚠️ راجعي التنبيه</span>' : ''}
             </div>
-            ${plan ? `<div class="text-muted mt-4" style="font-size:0.78rem;">🎯 ${escapeHtml(plan.title)}</div>` : ''}
+            <div class="flex-gap mt-4" style="flex-wrap:wrap;">
+              ${areas.map((ak) => `<span class="skin-area-chip">${escapeHtml(getTargetAreaLabel(ak))}</span>`).join('')}
+              <button type="button" class="btn btn-sm" style="padding:1px 8px; font-size:0.72rem;" data-skin-edit-areas="${p.id}">+ / ✎ تعديل المناطق والهدف</button>
+            </div>
+            <div class="flex-gap mt-4" style="flex-wrap:wrap;">
+              <span class="badge badge-sky" style="font-size:0.72rem;">${escapeHtml(p.type || 'سيروم 💧')}</span>
+              <span class="badge badge-gold" style="font-size:0.72rem;">${meta.label}</span>
+              <span class="badge badge-plum" style="font-size:0.72rem;">${ingLabel}</span>
+            </div>
+            ${plan ? `<div class="text-muted mt-4" style="font-size:0.76rem;">🎯 ${escapeHtml(plan.title)}</div>` : ''}
           </div>
           <button type="button" class="btn btn-sm" data-skin-del="${p.id}" title="حذف المنتج">✕</button>
         </div>
+        ${editorBlock}
         ${routineBlock}
       </div>`;
       })
@@ -37087,6 +37315,7 @@ window.AuraApp = (() => {
         const dest = String(row.destination || 'inbox').trim().toLowerCase();
         const rawSafety = String(row.safety || 'auto').trim().toLowerCase();
         const detectedTreat = detectProductTreatmentCategory(`${productName} ${rawIngredients}`);
+        const detectedAreas = detectProductTargetAreas(`${productName} ${rawIngredients}`);
 
         if (dest === 'inbox' || rawSafety === 'auto' || !rawSafety) {
           const alreadyPending = sp.inciInboxPending.some(
@@ -37099,6 +37328,7 @@ window.AuraApp = (() => {
               url: productUrl,
               ingredients: rawIngredients,
               treatmentCategory: detectedTreat,
+              targetAreas: detectedAreas,
               date: todayISO()
             });
           }
@@ -37140,6 +37370,7 @@ window.AuraApp = (() => {
               status: statusVal,
               recommendedFor: String(row.recommended_for || ''),
               treatmentCategory: detectedTreat,
+              targetAreas: detectedAreas,
               url: productUrl,
               urticariaSafety: safetyVal,
               safety: safetyVal,
@@ -38343,6 +38574,7 @@ window.AuraApp = (() => {
           status,
           recommendedFor,
           treatmentCategory,
+          targetAreas: detectProductTargetAreas(name),
           urticariaSafety,
           appliedDates: []
         });
@@ -38362,6 +38594,18 @@ window.AuraApp = (() => {
         if (!btn) return;
         const sp = ensureSkincareProtocol();
         sp.activeStatusFilter = btn.dataset.skinStatusFilter || 'all';
+        saveState();
+        renderSkincareProtocol();
+      });
+    }
+
+    // v60: Multi-Target Area Quick Filter Bar
+    if ($('#skincareAreaFilterBar')) {
+      $('#skincareAreaFilterBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-skin-area-filter]');
+        if (!btn) return;
+        const sp = ensureSkincareProtocol();
+        sp.activeAreaFilter = btn.dataset.skinAreaFilter || 'all';
         saveState();
         renderSkincareProtocol();
       });
@@ -38433,6 +38677,7 @@ window.AuraApp = (() => {
             status: normalizeProductStatus(nextStatus),
             recommendedFor: recFor,
             treatmentCategory: treatKey,
+            targetAreas: getProductTargetAreas(item),
             url: item.url || '',
             urticariaSafety: nextSafety || 'safe_both',
             safety: nextSafety || 'safe_both',
@@ -38539,6 +38784,73 @@ window.AuraApp = (() => {
               saveState();
               renderSkincareProtocol();
             }
+          }
+          return;
+        }
+
+        const editAreasBtn = e.target.closest('[data-skin-edit-areas]');
+        if (editAreasBtn) {
+          const pid = editAreasBtn.dataset.skinEditAreas;
+          editingSkinAreaProdId = editingSkinAreaProdId === pid ? null : pid;
+          renderSkincareProtocol();
+          return;
+        }
+
+        const closeEditorBtn = e.target.closest('[data-skin-close-editor]');
+        if (closeEditorBtn) {
+          editingSkinAreaProdId = null;
+          renderSkincareProtocol();
+          return;
+        }
+
+        const toggleAreaBtn = e.target.closest('[data-skin-toggle-area]');
+        if (toggleAreaBtn) {
+          const [pid, areaKey] = String(toggleAreaBtn.dataset.skinToggleArea || '').split('|');
+          const prod = sp.products.find((p) => p.id === pid);
+          if (prod && areaKey) {
+            const current = getProductTargetAreas(prod).slice();
+            const idx = current.indexOf(areaKey);
+            if (idx >= 0) {
+              if (current.length > 1) current.splice(idx, 1);
+              else showToast('اختاري منطقة واحدة على الأقل للمنتج 🎯');
+            } else {
+              current.push(areaKey);
+            }
+            prod.targetAreas = current;
+            saveState();
+            renderSkincareProtocol();
+          }
+          return;
+        }
+
+        const addCustomAreaBtn = e.target.closest('[data-skin-add-custom-area]');
+        if (addCustomAreaBtn) {
+          const pid = addCustomAreaBtn.dataset.skinAddCustomArea;
+          const prod = sp.products.find((p) => p.id === pid);
+          const inp = document.querySelector(`[data-skin-custom-area-input="${CSS.escape(String(pid))}"]`);
+          const val = inp ? inp.value.trim() : '';
+          if (!val) return showToast('اكتبي اسم المنطقة المخصصة أولاً 🏷️');
+          if (!sp.customTargetAreas.includes(val)) sp.customTargetAreas.push(val);
+          if (prod) {
+            const current = getProductTargetAreas(prod).slice();
+            if (!current.includes(val)) current.push(val);
+            prod.targetAreas = current;
+          }
+          saveState();
+          renderSkincareProtocol();
+          showToast(`🎯 تمت إضافة المنطقة المخصصة "${val}"`);
+          return;
+        }
+
+        const setTreatBtn = e.target.closest('[data-skin-set-treat]');
+        if (setTreatBtn) {
+          const [pid, tk] = String(setTreatBtn.dataset.skinSetTreat || '').split('|');
+          const prod = sp.products.find((p) => p.id === pid);
+          if (prod && TREATMENT_CATEGORY_META[tk]) {
+            prod.treatmentCategory = tk;
+            saveState();
+            renderSkincareProtocol();
+            showToast(`🧠 تم تحديث الهدف العلاجي إلى: ${TREATMENT_CATEGORY_META[tk].label}`);
           }
           return;
         }
@@ -41132,8 +41444,8 @@ window.AuraSpiritual = (() => {
 ## 9. sync.js
 
 - **المسار:** `sync.js`
-- **الوصف:** طبقة التخزين المحلي (SCHEMA_VERSION = 15)، حفظ ومزامنة وترحيل حقول v59 في skincareProtocol (status، recommendedFor، treatmentCategory، url، activeStatusFilter، inciInboxPending) وurticariaTriggers/eczemaTriggers/avoidedProducts وhealth.babyFoundBox بأمان دون حذف أي بيانات سابقة
-- **عدد الأسطر:** 1688 سطر | **الحجم:** 76.31 KB
+- **الوصف:** طبقة التخزين المحلي (SCHEMA_VERSION = 15)، حفظ ومزامنة وترحيل targetAreas[] (مع التوافق التلقائي مع targetArea المفردة القديمة) وactiveAreaFilter وcustomTargetAreas وجميع حقول skincareProtocol وhealth.babyFoundBox بأمان دون حذف أي بيانات سابقة
+- **عدد الأسطر:** 1705 سطر | **الحجم:** 77.18 KB
 
 ```javascript
 /* ==========================================================================
@@ -41883,17 +42195,34 @@ window.AuraSync = (() => {
       if (!['all', 'owned', 'wishlist', 'recommended'].includes(merged.health.skincareProtocol.activeStatusFilter)) {
         merged.health.skincareProtocol.activeStatusFilter = 'all';
       }
+      if (typeof merged.health.skincareProtocol.activeAreaFilter !== 'string' || !merged.health.skincareProtocol.activeAreaFilter) {
+        merged.health.skincareProtocol.activeAreaFilter = 'all';
+      }
+      if (!Array.isArray(merged.health.skincareProtocol.customTargetAreas)) {
+        merged.health.skincareProtocol.customTargetAreas = [];
+      } else {
+        merged.health.skincareProtocol.customTargetAreas = merged.health.skincareProtocol.customTargetAreas
+          .map((a) => String(a || '').trim())
+          .filter(Boolean);
+      }
       if (!Array.isArray(merged.health.skincareProtocol.inciInboxPending)) {
         merged.health.skincareProtocol.inciInboxPending = [];
       }
-      // Ensure every product has valid v59 status & optional fields without losing existing items
+      // Ensure every product has valid v59/v60 status, targetAreas[] (with legacy targetArea compatibility) & optional fields
       merged.health.skincareProtocol.products = (merged.health.skincareProtocol.products || []).map((p) => {
         if (!p || typeof p !== 'object') return p;
+        let areas = [];
+        if (Array.isArray(p.targetAreas)) {
+          areas = p.targetAreas.map((a) => String(a || '').trim()).filter(Boolean);
+        } else if (typeof p.targetArea === 'string' && p.targetArea.trim()) {
+          areas = [p.targetArea.trim()];
+        }
         return {
           ...p,
           status: ['owned', 'wishlist', 'recommended'].includes(p.status) ? p.status : 'owned',
           recommendedFor: typeof p.recommendedFor === 'string' ? p.recommendedFor : '',
           treatmentCategory: typeof p.treatmentCategory === 'string' ? p.treatmentCategory : '',
+          targetAreas: areas,
           url: typeof p.url === 'string' ? p.url : ''
         };
       });
@@ -42831,11 +43160,11 @@ window.AuraSync = (() => {
 ## 10. sw.js
 
 - **المسار:** `sw.js`
-- **الوصف:** ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v59)
+- **الوصف:** ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v60)
 - **عدد الأسطر:** 59 سطر | **الحجم:** 1.48 KB
 
 ```javascript
-const CACHE_NAME = 'auraflow-cache-v59';
+const CACHE_NAME = 'auraflow-cache-v60';
 const STATIC_ASSETS = [
   './',
   './index.html',

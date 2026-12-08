@@ -737,6 +737,8 @@ window.AuraApp = (() => {
       skincareProtocol: {
         activePlanFilter: 'all',
         activeStatusFilter: 'all',
+        activeAreaFilter: 'all',
+        customTargetAreas: [],
         inciInboxPending: [],
         urticariaTriggers: [
           'العطور القوية (Fragrance/Parfum)',

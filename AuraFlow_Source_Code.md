@@ -1,26 +1,26 @@
 # الكود المصدري الكامل لمشروع AuraFlow
 
-يحتوي هذا الملف المرجعي الموحّد على **الكود المصدري الكامل والمحدّث** لجميع ملفات مشروع **AuraFlow** بصيغته الحية الحالية (الإصدار **v50** / `SCHEMA_VERSION = 9`) بعد جميع الترقيات والتعديلات (بما في ذلك إكمال واجهة «المكتبة الدينية» `App.renderReligiousLibrary` بأرففها الأربعة: مفاتيح الجنان، القرآن الكريم مع عدّاد التكرار، الرسالة الفقهية المختصرة، ورف الإشارة المرجعية وكتبي الخاصة مع رفع ملفات PDF محلياً في عارض مدمج + الروابط السحابية المتزامنة ومتتبع الصفحات والملاحظات، و`auraflow-cache-v50`) دون أي اختصار أو حذف.
+يحتوي هذا الملف المرجعي الموحّد على **الكود المصدري الكامل والمحدّث** لجميع ملفات مشروع **AuraFlow** بصيغته الحية الحالية (الإصدار **v53** / `SCHEMA_VERSION = 11`) بعد جميع الترقيات والتعديلات (بما في ذلك ترقية v53: بطاقة **«🏡💳 الميزانية الشهرية الشاملة للأسرة»** `#householdBudgetCard` في أعلى تبويب `💰 ماليتي` بهيكل البيانات `state.finance.householdBudget` المحفوظ والمرحّل في `sync.js`، شريط الملخص المالي الفوري ذي المؤشرات الخمسة بالريال السعودي، قسم الحد المقترح للترفيه والمصروف الشخصي لكلينا مع زر الاقتراح التلقائي، قسم الفواتير والالتزامات الثابتة مع التشطيب وتعديل المبالغ، قسم المخصصات الدورية الشامل لمخصص طلبية القطة الكبرى كل 4 أشهر وربط تسجيل الطلبية بـ `catInventory` مع الربط الحي بميزانية العناية الدورية `periodicCareList`، قسم أظرف مصروف البيت المشترك المربوط تلقائياً بسجل المحفظة الثانية `homeWalletLog`، زر التصفير الشهري الذكي الذي يحافظ على رصيد ادخار القطة، دعم الطيّ الذكي مع ملخص حي في `COLLAPSIBLE_CARD_IDS`، و`auraflow-cache-v53`) دون أي اختصار أو حذف.
 
 - **عدد ملفات الكود المضمّنة:** 11 ملفاً
-- **إجمالي عدد الأسطر:** 34293 سطر
-- **الحجم الإجمالي للأكواد:** 1505.97 كيلوبايت (حوالي 1506 كيلوبايت)
+- **إجمالي عدد الأسطر:** 38328 سطر
+- **الحجم الإجمالي للأكواد:** 1693.5 كيلوبايت (حوالي 1693 كيلوبايت)
 - **ملاحظة:** الملفات الرسومية الثنائية (`icon-192.png`، `icon-512.png`، `icon-light.png`) وملف إعدادات Git (`.gitattributes`) غير مضمّنة كنص برمجي.
 
 ## فهرس المحتويات
 
 | # | اسم الملف ومساره | الوصف | عدد الأسطر | الحجم |
 |---:|---|---|---:|---:|
-| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق (مكتبتي بـ 4 كتب بما فيها المكتبة الدينية والأرفف الأربعة، وضع التركيز 2.0، استعادة اللقطات، وتقرير التقدم الشهري) | 4609 | 279.73 KB |
-| 2 | [`styles.css`](#2-stylescss) | تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، تنسيقات المكتبة الدينية وعارض PDF المدمج وبطاقات كتبي الخاصة | 7170 | 163.02 KB |
-| 3 | [`js/core.js`](#3-jscorejs) | النواة الأساسية للتطبيق، الحالة الافتراضية (بما فيها customBooks وreadingBookmark وreligiousFontPct)، الأرشفة اليومية، وضع التركيز، وربط Gemini | 3902 | 171.63 KB |
+| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق (ترقية v53: بطاقة الميزانية الشهرية الشاملة للأسرة #householdBudgetCard في أعلى تبويب ماليتي بشريط المؤشرات الخمسة الفورية، حد الترفيه الشخصي الحر لكلينا، الفواتير الثابتة، المخصصات الدورية وطلبية القطة كل 4 أشهر والربط بالعناية الدورية، وأظرف مصروف البيت المشترك) | 5046 | 311.31 KB |
+| 2 | [`styles.css`](#2-stylescss) | تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات بطاقة الميزانية الشهرية الشاملة للأسرة v53 (شريط المؤشرات، بطاقات الترفيه الشخصي، أشرطة تقدم المخصصات والأظرف، والاستجابة لجميع الشاشات) | 7880 | 176.24 KB |
+| 3 | [`js/core.js`](#3-jscorejs) | النواة الأساسية للتطبيق، الحالة الافتراضية v53 (بما فيها finance.householdBudget)، إضافة #householdBudgetCard إلى COLLAPSIBLE_CARD_IDS مع ملخص حي عند الطيّ، البحث الشامل، الأرشفة اليومية، وضع التركيز، وربط Google AI | 4010 | 178.52 KB |
 | 4 | [`js/planner-spiritual.js`](#4-jsplanner-spiritualjs) | المخطط اليومي والأسبوعي، المسار وSTEP، مواقيت صلاة الأحساء، التقويم الهجري الجعفري (-1 يوم)، وبطاقة المناسبات | 3466 | 151.61 KB |
-| 5 | [`js/home-finance.js`](#5-jshome-financejs) | إدارة البيت، العناية بالقطة والطبيعة، المحفظة المزدوجة، وبطاقة تقرير التقدم الشهري وكاشف المشاكل وأنماط التعثر | 2314 | 103.64 KB |
-| 6 | [`js/kitchen-coffee.js`](#6-jskitchen-coffeejs) | المطبخ، جداول الوجبات، مكتبتي (3 كتب وصفات + المكتبة الدينية الكاملة App.renderReligiousLibrary + رفع PDF محلي وروابط الكتب الخاصة)، بصمتي، السعرات، الساوردو، والمشتريات | 5949 | 274.68 KB |
-| 7 | [`js/health-lifestyle.js`](#7-jshealth-lifestylejs) | الصحة والمكملات، الربط ثنائي الاتجاه مع INCI Beauty، اللياقة والمواعيد، نافذة المزامنة واستعادة اللقطات التلقائية، الملابس والمكياج | 4514 | 211.57 KB |
+| 5 | [`js/home-finance.js`](#5-jshome-financejs) | إدارة البيت، العناية بالقطة والطبيعة، المحفظة المزدوجة، بطاقة الميزانية الشهرية الشاملة للأسرة v53 (حساب المؤشرات الفورية، الاقتراح التلقائي لحد الترفيه الشخصي، الفواتير الثابتة، المخصصات الدورية وربط طلبية القطة بـ catInventory، ربط أظرف الصرف بـ homeWalletLog، التصفير الشهري الذكي)، وتقرير التقدم الشهري وكاشف المشاكل | 3058 | 138.41 KB |
+| 6 | [`js/kitchen-coffee.js`](#6-jskitchen-coffeejs) | المطبخ، جداول الوجبات، منظّم خطة الأخصائي والتجهيز المسبق (وتيرة التجهيز، مستويات الطبخ، بصمة زوجي، موزّع تنويع البروتين والشوربات، حساب الصافي وإضافة للمقاضي، توليد خطوات يوم التجهيز، وتحليل صورة الخطة بالـ AI والاستيراد التلقائي من الحافظة)، مكتبتي التفاعلية، السعرات، والساوردو | 7367 | 343.07 KB |
+| 7 | [`js/health-lifestyle.js`](#7-jshealth-lifestylejs) | الصحة والمكملات، سجل InBody وأرشيف خططي الغذائية وقياسات InBody الموحد وتصدير HTML، قائمة العناية الدورية المربوطة حياً ببطاقة الميزانية الشهرية الشاملة v53، مختبر العناية الطبيعية، اللياقة، والمزامنة | 5022 | 238.03 KB |
 | 8 | [`spiritual-data.js`](#8-spiritual-datajs) | بيانات التقويم الهجري الثلاثي، الأدعية والزيارات والأذكار، السور القصيرة، الدليل الفقهي الجعفري المختصر، والمناسبات الدينية | 959 | 90.07 KB |
-| 9 | [`sync.js`](#9-syncjs) | طبقة التخزين المحلي (SCHEMA_VERSION v9)، حفظ ومزامنة customBooks وreadingBookmark وreligiousFontPct، اللقطات التلقائية، وتصدير/استيراد JSON | 1324 | 57.80 KB |
-| 10 | [`sw.js`](#10-swjs) | ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v50) | 59 | 1.48 KB |
+| 9 | [`sync.js`](#9-syncjs) | طبقة التخزين المحلي (SCHEMA_VERSION v11)، حفظ ومزامنة وترحيل finance.householdBudget دون مساس بأي بيانات سابقة، اللقطات التلقائية، وتصدير/استيراد JSON | 1434 | 63.99 KB |
+| 10 | [`sw.js`](#10-swjs) | ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v53) | 59 | 1.48 KB |
 | 11 | [`manifest.json`](#11-manifestjson) | إعدادات تطبيق الويب التقدمي (PWA Manifest) والأيقونات | 27 | 0.76 KB |
 
 ---
@@ -28,8 +28,8 @@
 ## 1. index.html
 
 - **المسار:** `index.html`
-- **الوصف:** الهيكل الرئيسي وواجهات التطبيق (مكتبتي بـ 4 كتب بما فيها المكتبة الدينية والأرفف الأربعة، وضع التركيز 2.0، استعادة اللقطات، وتقرير التقدم الشهري)
-- **عدد الأسطر:** 4609 سطر | **الحجم:** 279.73 KB
+- **الوصف:** الهيكل الرئيسي وواجهات التطبيق (ترقية v53: بطاقة الميزانية الشهرية الشاملة للأسرة #householdBudgetCard في أعلى تبويب ماليتي بشريط المؤشرات الخمسة الفورية، حد الترفيه الشخصي الحر لكلينا، الفواتير الثابتة، المخصصات الدورية وطلبية القطة كل 4 أشهر والربط بالعناية الدورية، وأظرف مصروف البيت المشترك)
+- **عدد الأسطر:** 5046 سطر | **الحجم:** 311.31 KB
 
 ```html
 <!DOCTYPE html>
@@ -1625,6 +1625,176 @@
     <!-- ==================== TAB 4: FINANCIAL ADVISOR & DUAL WALLET ==================== -->
     <section class="section-view" id="tab-finance">
       <div class="bento-grid">
+        <!-- Comprehensive Household Monthly Budget Card (🏡💳 الميزانية الشهرية الشاملة للأسرة) -->
+        <article class="glass-card featured span-12 household-budget-card" id="householdBudgetCard">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="hb-emblem">🏡</div>
+              <div>
+                <h2 class="card-title">🏡💳 الميزانية الشهرية الشاملة للأسرة</h2>
+                <p class="card-sub">رؤية هادئة وموحّدة لدخل البيت، الفواتير الثابتة، مخصص طلبية القطة كل 4 أشهر، العناية الدورية، أظرف المصروف، والحد الشخصي الحر لكلينا 🤍</p>
+              </div>
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <span class="badge badge-sky" id="hbMonthLabelBadge">🗓️ الشهر الحالي</span>
+              <button type="button" class="btn btn-sm btn-gold" id="hbNewMonthResetBtn" title="تصفير سداد الفواتير ومصروف الأظرف مع الإبقاء على رصيد ادخار القطة">↺ بداية شهر جديد</button>
+            </div>
+          </div>
+
+          <!-- Smart New-Month Reminder Banner -->
+          <div class="hb-new-month-banner hidden mb-12" id="hbNewMonthBanner">
+            <span>✨ بدأ شهر جديد! يمكنكِ الضغط على <strong>«↺ بداية شهر جديد»</strong> لتصفير حالة سداد الفواتير ومصروف الأظرف، مع الإبقاء الكامل على رصيد ادخار طلبية القطة 🐱</span>
+            <button type="button" class="btn btn-sm btn-gold" id="hbBannerResetBtn">↺ تصفير الشهر الآن</button>
+          </div>
+
+          <!-- 1. Top Financial Summary Strip (5 Instant KPIs in SAR) -->
+          <div class="hb-kpi-grid mb-12" id="hbKpiGrid">
+            <div class="glass-card-inner hb-kpi-tile hb-kpi-income">
+              <span class="text-muted hb-kpi-label">💰 إجمالي الدخل المشترك</span>
+              <div class="hb-income-input-wrap">
+                <input type="number" id="hbMonthlyIncomeInput" min="0" step="100" placeholder="0" aria-label="إجمالي الدخل الشهري المشترك بالريال" />
+                <span class="text-muted">ر.س</span>
+              </div>
+              <span class="hb-kpi-sub">قابل للتعديل الفوري</span>
+            </div>
+
+            <div class="glass-card-inner hb-kpi-tile">
+              <span class="text-muted hb-kpi-label">📋 الالتزامات والفواتير الثابتة</span>
+              <strong class="hb-kpi-val" id="hbFixedBillsTotalVal">0 ر.س</strong>
+              <span class="hb-kpi-sub" id="hbFixedBillsSub">تم سداد 0 من 0</span>
+            </div>
+
+            <div class="glass-card-inner hb-kpi-tile">
+              <span class="text-muted hb-kpi-label">🐱💅 المخصصات الدورية</span>
+              <strong class="hb-kpi-val" id="hbPeriodicTotalVal">0 ر.س</strong>
+              <span class="hb-kpi-sub" id="hbPeriodicBreakdownSub">القطة + العناية الدورية</span>
+            </div>
+
+            <div class="glass-card-inner hb-kpi-tile">
+              <span class="text-muted hb-kpi-label">🗂️🤍 سقوف البيت + الحد الشخصي</span>
+              <strong class="hb-kpi-val" id="hbEnvelopesAndPersonalVal">0 ر.س</strong>
+              <span class="hb-kpi-sub" id="hbEnvelopesAndPersonalSub">الأظرف + ترفيهنا الشخصي</span>
+            </div>
+
+            <div class="glass-card-inner hb-kpi-tile hb-kpi-surplus" id="hbSurplusTile">
+              <span class="text-muted hb-kpi-label">✨ الفائض الحر للادخار والاستثمار</span>
+              <strong class="hb-kpi-val" id="hbFreeSurplusVal">0 ر.س</strong>
+              <span class="badge badge-mint" id="hbFreeSurplusBadge">جاهز للادخار ✨</span>
+            </div>
+          </div>
+
+          <!-- 2. Special Section: Personal Fun Allowance (Fair & Pressure-Free) -->
+          <div class="glass-card-inner hb-personal-section mb-12">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong style="font-size:0.96rem;">🤍✨ الحد المقترح للترفيه والمصروف الشخصي (لكلٍ منّا)</strong>
+                <div class="text-muted" style="font-size:0.79rem;">مساحة حرة لكلٍ منّا بدون أي سؤال أو تأنيب — بعد حسم التزامات البيت والادخار 🤍</div>
+              </div>
+              <div class="flex-gap" style="flex-wrap:wrap; align-items:center;">
+                <label class="hb-pct-pill" title="النسبة المقترحة لكل فرد">
+                  <span class="text-muted">النسبة:</span>
+                  <input type="number" id="hbPersonalPctInput" min="1" max="40" step="1" value="10" />
+                  <span class="text-muted">%</span>
+                </label>
+                <button type="button" class="btn btn-sm btn-gold" id="hbAutoSuggestPersonalBtn">✨ اقتراح تلقائي (<span id="hbSuggestPctLabel">10</span>% من الدخل/الفائض)</button>
+              </div>
+            </div>
+
+            <div class="hb-personal-grid">
+              <div class="hb-personal-card hb-personal-wife">
+                <div class="flex-between mb-6">
+                  <strong>🌸 حدّي الشهري الشخصي</strong>
+                  <span class="badge badge-peach">ترفيهي الحر</span>
+                </div>
+                <div class="hb-inline-amount">
+                  <input type="number" id="hbWifeLimitInput" min="0" step="50" value="500" aria-label="حدي الشهري الشخصي" />
+                  <span class="text-muted">ر.س / شهر</span>
+                </div>
+              </div>
+
+              <div class="hb-personal-card hb-personal-husband">
+                <div class="flex-between mb-6">
+                  <strong>👔 حد زوجي الشهري الشخصي</strong>
+                  <span class="badge badge-sky">ترفيهه الحر</span>
+                </div>
+                <div class="hb-inline-amount">
+                  <input type="number" id="hbHusbandLimitInput" min="0" step="50" value="500" aria-label="حد زوجي الشهري الشخصي" />
+                  <span class="text-muted">ر.س / شهر</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sections 1 & 2 Grid: Fixed Bills + Sinking Funds -->
+          <div class="hb-two-col mb-12">
+            <!-- Section 1: Fixed Bills & Monthly Commitments -->
+            <div class="glass-card-inner hb-section">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+                <div>
+                  <strong style="font-size:0.95rem;">📋 الفواتير والالتزامات الثابتة (أول يوم من الشهر)</strong>
+                  <div class="text-muted" style="font-size:0.78rem;">تشطيب فوري عند السداد مع إمكانية تعديل المبلغ مباشرة</div>
+                </div>
+                <span class="badge badge-sky" id="hbBillsProgressBadge">تم سداد 0 من 0 (المتبقي: 0 ر.س)</span>
+              </div>
+
+              <div id="hbFixedBillsList" class="check-list mb-10"></div>
+
+              <div class="hb-add-row">
+                <input type="text" id="hbNewBillNameInput" placeholder="التزام ثابت جديد (مثلاً: اشتراك نادي...)" />
+                <input type="number" id="hbNewBillAmountInput" min="0" step="10" placeholder="المبلغ (ر.س)" class="hb-mini-num" />
+                <button type="button" class="btn btn-sm btn-primary" id="hbAddBillBtn">+ إضافة</button>
+              </div>
+            </div>
+
+            <!-- Section 2: Periodic Sinking Funds (Cat 4-Month Order + Periodic Care Link) -->
+            <div class="glass-card-inner hb-section">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+                <div>
+                  <strong style="font-size:0.95rem;">🐱📦 المخصصات الدورية (طلبية القطة كل 4 أشهر + أهداف دورية)</strong>
+                  <div class="text-muted" style="font-size:0.78rem;">تجنيب حصة شهرية هادئة حتى تكون الطلبية الكبرى جاهزة كاش</div>
+                </div>
+                <span class="badge badge-plum" id="hbSinkingMonthlyBadge">حصة الشهر: 0 ر.س</span>
+              </div>
+
+              <div class="hb-care-link-strip mb-10" id="hbPeriodicCareLinkStrip">
+                <div>
+                  <strong>💅 ميزانية العناية الدورية (مربوطة تلقائياً من تبويب صحتي)</strong>
+                  <div class="text-muted" style="font-size:0.76rem;" id="hbPeriodicCareLinkSub">تُحتسب تلقائياً من قائمة العناية الدورية</div>
+                </div>
+                <span class="badge badge-peach" id="hbPeriodicCareLinkBadge">0 ر.س / شهر</span>
+              </div>
+
+              <div id="hbSinkingFundsList" class="hb-sinking-list mb-10"></div>
+
+              <div class="hb-add-row hb-add-sf-row">
+                <input type="text" id="hbNewSfNameInput" placeholder="مخصص دوري جديد (مثلاً: صيانة سيارة، هدايا عيد...)" />
+                <input type="number" id="hbNewSfTargetInput" min="1" step="50" placeholder="التكلفة (ر.س)" class="hb-mini-num" />
+                <input type="number" id="hbNewSfMonthsInput" min="1" max="36" value="4" placeholder="أشهر" class="hb-micro-num" title="كل كم شهر؟" />
+                <button type="button" class="btn btn-sm btn-primary" id="hbAddSfBtn">+ مخصص</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 3: Shared Household Envelopes -->
+          <div class="glass-card-inner hb-section">
+            <div class="flex-between mb-10" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong style="font-size:0.96rem;">🗂️ أظرف مصروف البيت المشترك (سقف كل بند)</strong>
+                <div class="text-muted" style="font-size:0.78rem;">أي صرف تسجّلينه هنا يُخصم تلقائياً ويُضاف لسجل <strong>المحفظة الثانية (مصروف البيت)</strong> لتبقى الأرقام مترابطة ✨</div>
+              </div>
+              <span class="badge badge-gold" id="hbEnvelopesSummaryBadge">المصروف: 0 / السقف: 0 ر.س</span>
+            </div>
+
+            <div id="hbEnvelopesList" class="hb-envelopes-grid mb-10"></div>
+
+            <div class="hb-add-row">
+              <input type="text" id="hbNewEnvNameInput" placeholder="ظرف بيت جديد (مثلاً: قهوة البيت، صيدلية...)" />
+              <input type="number" id="hbNewEnvLimitInput" min="0" step="50" placeholder="السقف الشهري (ر.س)" class="hb-mini-num" />
+              <button type="button" class="btn btn-sm btn-primary" id="hbAddEnvBtn">+ إضافة ظرف</button>
+            </div>
+          </div>
+        </article>
+
         <!-- Monthly Progress & Smart Diagnostics Card (📊 تقرير التقدم الشهري والتحليل الذكي) -->
         <article class="glass-card featured span-12 monthly-insights-card" id="monthlyInsightsCard">
           <div class="card-head monthly-report-head">
@@ -1945,6 +2115,187 @@
           </div>
 
           <div id="groceryList" class="check-list" style="max-height:260px; overflow-y:auto;"></div>
+        </article>
+
+        <!-- v52: Specialist Meal Prep Planner (Mine & Husband) + Protein/Soup Variety + AI Image Plan Import -->
+        <article class="glass-card featured span-12 family-visit-hide" id="mealPrepPlannerCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🍱 منظّم خطة الأخصائي والتجهيز المسبق (لي ولزوجي)</h2>
+              <p class="card-sub">تنويع البروتين والشوربات بالجرام • مستويات الطبخ • بصمة زوجي • تحليل صورة الخطة والاستيراد التلقائي</p>
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <div class="segmented-control" id="mpPersonSwitchGroup" role="group" aria-label="اختيار صاحب الخطة">
+                <button type="button" class="seg-btn" data-mp-person="mine">👩 خطتي</button>
+                <button type="button" class="seg-btn active" data-mp-person="husband">👨 خطة زوجي</button>
+              </div>
+              <button type="button" class="btn btn-sm btn-lilac" id="gotoUnifiedPlansFromKitchenBtn" title="الانتقال إلى أرشيف خططي وقياسات InBody الموحد">📂 أرشيف خططي وInBody</button>
+            </div>
+          </div>
+
+          <!-- 1. Flexible Prep Settings: Cadence & Prep Level -->
+          <div class="mp-settings-grid mb-12">
+            <div class="glass-card-inner">
+              <div class="mp-section-label">📅 وتيرة التجهيز المسبق</div>
+              <div class="mp-pills-stack" id="mpCadenceGroup">
+                <button type="button" class="mp-option-btn active" data-mp-cadence="full">📦 دفعة واحدة (السبت للأسبوع كامل — 5 أيام)</button>
+                <button type="button" class="mp-option-btn" data-mp-cadence="split">🔁 دفعتين (السبت 3 أيام + وسط الأسبوع يومين)</button>
+              </div>
+            </div>
+            <div class="glass-card-inner">
+              <div class="mp-section-label">🔥 مستوى التحضير والطبخ (Prep Level)</div>
+              <div class="mp-pills-stack" id="mpPrepLevelGroup">
+                <button type="button" class="mp-option-btn" data-mp-level="full_cook">🍱 طبخ كامل (تسخين فقط Ready-to-Heat)</button>
+                <button type="button" class="mp-option-btn active" data-mp-level="half">🍳 نصف طبخة (سلق/تعصيج/شوي أولي لاختصار الوقت)</button>
+                <button type="button" class="mp-option-btn" data-mp-level="season_only">🔪 تنظيف وتتبيل وتقسيم بالجرام فقط (والطبخ عليه لاحقاً)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Specialist Plan Grams Specs + Husband Food Fingerprint -->
+          <div class="mp-two-col mb-12">
+            <div class="glass-card-inner">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+                <strong id="mpSpecsHeading">⚖️ مواصفات خطة الأخصائي لزوجي (بالجرامات للوجبة الواحدة)</strong>
+                <button type="button" class="btn btn-sm btn-gold" id="saveMpSpecsBtn">💾 حفظ المواصفات</button>
+              </div>
+              <div class="mp-specs-grid mb-8">
+                <div>
+                  <label class="text-muted" for="mpSpecProtein">🍗 البروتين (جم)</label>
+                  <input type="number" id="mpSpecProtein" min="0" step="5" placeholder="مثلاً: 180" class="mt-4" />
+                </div>
+                <div>
+                  <label class="text-muted" for="mpSpecCarb">🍚 الكارب / النشويات (جم)</label>
+                  <input type="number" id="mpSpecCarb" min="0" step="5" placeholder="مثلاً: 150" class="mt-4" />
+                </div>
+                <div>
+                  <label class="text-muted" for="mpSpecVeggies">🥗 الخضار / السلطة</label>
+                  <input type="text" id="mpSpecVeggies" placeholder="سلطة خضراء مقطعة..." class="mt-4" />
+                </div>
+                <div>
+                  <label class="text-muted" for="mpSpecSoup">🍲 الشوربة / الإضافات</label>
+                  <input type="text" id="mpSpecSoup" placeholder="شوربة عدس / دجاج وخضار..." class="mt-4" />
+                </div>
+              </div>
+              <div>
+                <label class="text-muted" for="mpSpecNotes">📝 ملاحظات الأخصائي على الخطة</label>
+                <input type="text" id="mpSpecNotes" placeholder="مثلاً: بدون قلي، زيت زيتون ملعقة صغيرة، تقليل الصوديوم..." class="mt-4" />
+              </div>
+            </div>
+
+            <!-- Husband Food Fingerprint -->
+            <div class="glass-card-inner" id="husbandFingerprintBox">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+                <strong>🧬 بصمة زوجي الغذائية (تُرسل تلقائياً للـ AI)</strong>
+                <span class="badge badge-sky">مرجع دائم لزوجي</span>
+              </div>
+              <div class="form-row mb-8">
+                <input type="text" id="husbandFpItemInput" placeholder="أضيفي صنفاً (مثلاً: سلمون، كزبرة، باذنجان مشوي)..." />
+                <select id="husbandFpCategorySelect" style="flex:0.75 1 135px;">
+                  <option value="loved">😍 يحب ويفضّل</option>
+                  <option value="disliked">🚫 يكره / ممنوع</option>
+                  <option value="conditional">🟡 يتقبل بطريقة معينة</option>
+                </select>
+                <button type="button" class="btn btn-sm btn-mint" id="addHusbandFpBtn" style="flex:0 0 auto;">+ إضافة</button>
+              </div>
+              <div id="husbandFingerprintLists" class="mp-fp-lists"></div>
+            </div>
+          </div>
+
+          <!-- 3. Weekly Meal, Protein & Soup Variety Distributor -->
+          <div class="glass-card-inner mb-12">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong id="mpDistributorHeading">🔄 موزّع تنويع الوجبات والبروتين والشوربات للأسبوع (خطة زوجي)</strong>
+                <div class="text-muted" style="font-size:0.78rem;">قسّمي الأسبوع على عدة أصناف بروتين وشوربات وكارب وسيتم حساب الكمية الصافية الإجمالية تلقائياً</div>
+              </div>
+              <div class="flex-gap" style="flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-mint" id="addMealPrepToGroceriesBtn">🛒 أضف احتياجات التجهيز للمقاضي</button>
+                <button type="button" class="btn btn-sm btn-gold" id="generatePrepStepsBtn">📋 توليد قائمة خطوات يوم التجهيز</button>
+                <button type="button" class="btn btn-sm btn-sky" id="syncPrepToMealScheduleBtn">📝 ترحيل لجدول الوجبات</button>
+              </div>
+            </div>
+
+            <!-- Quick Preset Chips -->
+            <div class="mp-quick-presets mb-8" id="mpQuickPresets">
+              <span class="text-muted" style="font-size:0.76rem;">إضافة سريعة:</span>
+              <button type="button" class="badge badge-peach mp-preset-chip" data-mp-preset="protein|صدور دجاج|ليمون وأعشاب|3">+ صدور دجاج</button>
+              <button type="button" class="badge badge-peach mp-preset-chip" data-mp-preset="protein|لحم مفروم/ستيك|بهارات مشاوي|2">+ لحم مفروم/ستيك</button>
+              <button type="button" class="badge badge-sky mp-preset-chip" data-mp-preset="protein|سمك سلمون/فيليه|ثوم وزيت زيتون|2">+ سمك سلمون/فيليه</button>
+              <button type="button" class="badge badge-sky mp-preset-chip" data-mp-preset="protein|روبيان|كيجن وليمون|2">+ روبيان</button>
+              <button type="button" class="badge badge-gold mp-preset-chip" data-mp-preset="soup|شوربة عدس|كمون وليمون|3">+ شوربة عدس</button>
+              <button type="button" class="badge badge-gold mp-preset-chip" data-mp-preset="soup|شوربة دجاج وخضار|أعشاب خفيفة|3">+ شوربة دجاج وخضار</button>
+              <button type="button" class="badge badge-gold mp-preset-chip" data-mp-preset="soup|شوربة قرع|زنجبيل وكريمة خفيفة|2">+ شوربة قرع</button>
+              <button type="button" class="badge badge-mint mp-preset-chip" data-mp-preset="carb|أرز بسمتي|بالهيل والزعفران|3">+ أرز بسمتي</button>
+              <button type="button" class="badge badge-mint mp-preset-chip" data-mp-preset="carb|بطاطا مشوية|إكليل الجبل وبابريكا|2">+ بطاطا مشوية</button>
+              <button type="button" class="badge badge-mint mp-preset-chip" data-mp-preset="salad|سلطة خضراء مقطعة|صوص منفصل|5">+ سلطة مقطعة</button>
+            </div>
+
+            <!-- Add Custom Item Form -->
+            <div class="mp-add-item-grid mb-10">
+              <select id="mpItemKind">
+                <option value="protein">🍗 بروتين</option>
+                <option value="soup">🍲 شوربة</option>
+                <option value="carb">🍚 كارب/نشويات</option>
+                <option value="salad">🥗 سلطة/خضار</option>
+              </select>
+              <input type="text" id="mpItemName" list="mpItemSuggestions" placeholder="الصنف (صدور دجاج، شوربة عدس...)" />
+              <datalist id="mpItemSuggestions">
+                <option value="صدور دجاج"></option>
+                <option value="لحم مفروم/ستيك"></option>
+                <option value="سمك سلمون/فيليه"></option>
+                <option value="روبيان"></option>
+                <option value="بيض مسلوق/شكشوكة"></option>
+                <option value="شوربة عدس"></option>
+                <option value="شوربة دجاج وخضار"></option>
+                <option value="شوربة قرع"></option>
+                <option value="أرز بسمتي"></option>
+                <option value="بطاطا مشوية"></option>
+                <option value="سلطة مقطعة"></option>
+              </datalist>
+              <input type="text" id="mpItemMarinade" placeholder="التتبيلة / التحضير (مثلاً: تكا، ليمون وأعشاب)" />
+              <input type="number" id="mpItemCount" min="1" max="14" value="2" placeholder="العلب" title="عدد العلب/الحصص" />
+              <input type="number" id="mpItemGrams" min="10" step="10" value="150" placeholder="جم/علبة" title="الجرام لكل علبة" />
+              <button type="button" class="btn btn-sm btn-primary" id="addMpItemBtn">+ إضافة</button>
+            </div>
+
+            <!-- Distributed Items List -->
+            <div id="mpWeeklyItemsList" class="mp-items-list mb-10"></div>
+
+            <!-- Auto-Calculated Net Totals Summary -->
+            <div id="mpTotalsSummaryBox" class="mp-totals-box"></div>
+
+            <!-- Generated Prep Day Steps Checklist -->
+            <div id="mpPrepStepsContainer" class="mt-10 hidden"></div>
+          </div>
+
+          <!-- 4. Smart AI Image Plan Analyzer (NotebookLM / Google AI Mode) + Auto Import -->
+          <div class="glass-card-inner mp-ai-bridge-box">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong>📸🤖 الربط الذكي مع صورة الخطة (النوت بوك / Google AI Mode) والاستيراد التلقائي</strong>
+                <div class="text-muted" style="font-size:0.78rem;">انسخي البرومبت المهيأ وارفعي صورة خطة الأخصائي في Gemini أو NotebookLM، ثم استوردي الرد هنا بضغطة زر!</div>
+              </div>
+              <div class="flex-gap" style="flex-wrap:wrap;">
+                <select id="aiPlanTargetPersonSelect" style="width:auto; min-width:115px;">
+                  <option value="husband">👨 لزوجي</option>
+                  <option value="mine">👩 لي</option>
+                </select>
+                <button type="button" class="btn btn-sm btn-gold" id="analyzePlanImageAiBtn">📸 تحليل صورة خطتي أو خطة زوجي (AI / النوت بوك)</button>
+                <button type="button" class="btn btn-sm btn-mint" id="importAiMealPlanBtn">📥 استيراد الوجبات والكميات من الحافظة</button>
+                <button type="button" class="btn btn-sm" id="toggleAiPlanPasteBtn" title="لصق رد الذكاء الاصطناعي يدوياً">📋 لصق يدوي</button>
+              </div>
+            </div>
+
+            <div id="aiPlanPastePanel" class="hidden mt-8">
+              <label class="text-muted" for="aiPlanPasteTextarea" style="display:block; margin-bottom:4px;">الصقي رد الذكاء الاصطناعي الذي يحتوي على قالب <code>[AURAFLOW_PLAN]</code> (أو قائمة الوجبات والكميات):</label>
+              <textarea id="aiPlanPasteTextarea" rows="5" placeholder="[AURAFLOW_PLAN]&#10;PERSON: husband&#10;PREP_LEVEL: half&#10;CADENCE: full&#10;ITEMS:&#10;- protein | صدور دجاج | ليمون وأعشاب | 3 | 180&#10;- protein | سمك سلمون | ثوم وزيت زيتون | 2 | 180&#10;- soup | شوربة عدس | كمون | 3 | 250&#10;[/AURAFLOW_PLAN]"></textarea>
+              <div class="flex-gap mt-8">
+                <button type="button" class="btn btn-sm btn-primary" id="confirmPasteAiPlanBtn">⚡ استيراد وتوزيع الخطة الآن</button>
+                <button type="button" class="btn btn-sm" id="clearPasteAiPlanBtn">مسح</button>
+              </div>
+            </div>
+          </div>
         </article>
 
         <!-- Smart Hydration Tracker (ml / L + Custom Presets) -->
@@ -2554,9 +2905,10 @@
             <div class="form-row mb-8">
               <input type="text" id="kqRecipeTitleInput" placeholder="اسم الوصفة (مثلاً: ساندويتش ساوردو باللبنة، بانكيك بروتين، لاتيه مثلج...)" />
               <select id="kqRecipeBookSelect" style="flex:0.75 1 165px;" title="في أي كتاب تُحفظ؟">
-                <option value="meals">📖 كتاب الوجبات الرئيسية</option>
-                <option value="desserts">🍰 كتاب الحلويات والسناك</option>
-                <option value="drinks">☕ كتاب القهوة والمشروبات</option>
+                <option value="meals">📖 وجباتي</option>
+                <option value="desserts">🍰 حلاي</option>
+                <option value="drinks">☕ مشروباتي</option>
+                <option value="diyCare">🧴 خلطاتي وعطوري</option>
               </select>
               <select id="kqRecipeCatSelect" style="flex:0.65 1 145px;" title="التصنيف"></select>
               <select id="kqRecipeStyleSelect" style="flex:0.55 1 130px;" title="طريقة التحضير">
@@ -2886,7 +3238,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4.5: MY LIBRARY (مكتبتي — 4 Open-Book Interactive Books) ==================== -->
+    <!-- ==================== TAB 4.5: MY LIBRARY (مكتبتي — 5 Open-Book Interactive Books) ==================== -->
     <section class="section-view" id="tab-library">
       <div class="bento-grid">
         <article class="glass-card featured span-12 recipe-books-card" id="recipeBooksCard">
@@ -2895,33 +3247,38 @@
               <div class="skincare-emblem">📚</div>
               <div>
                 <h2 class="card-title">📚 مكتبتي التفاعلية (Open Book Glass Spread)</h2>
-                <p class="card-sub">كتبكِ الأربعة في مكان واحد هادئ — 3 كتب وصفات بصفحتين + المكتبة الدينية والأدعية والقرآن الكريم</p>
+                <p class="card-sub">كتبكِ الخمسة في مكان واحد هادئ — 4 كتب تفاعلية للوصفات والخلطات مع فاحص التوافق وضبط الكميات + المكتبة الدينية والأدعية</p>
               </div>
             </div>
             <div class="flex-gap" style="flex-wrap:wrap;" id="libraryRecipeActions">
               <button type="button" class="btn btn-sm btn-plum" id="aiSuggestBookRecipeBtn">📖✨ اقتراح وصفة جديدة من مخزوني</button>
+              <button type="button" class="btn btn-sm btn-sky" id="aiAnalyzeRecipeLinkBtn">🤖🔗 تحليل رابط وصفة بالـ AI</button>
               <button type="button" class="btn btn-sm btn-gold" id="openAddBookRecipeBtn">+ إضافة وصفة جديدة</button>
             </div>
           </div>
 
-          <!-- 4 Interactive Books Switcher -->
-          <div class="recipe-books-tabs mb-12" id="recipeBooksTabs" role="tablist" aria-label="كتب مكتبتي الأربعة">
-            <button type="button" class="recipe-book-tab active" data-book-key="meals">📖 كتاب الوجبات الرئيسية <span class="badge" id="bookCountMeals">0</span></button>
-            <button type="button" class="recipe-book-tab" data-book-key="desserts">🍰 كتاب الحلويات والسناك <span class="badge" id="bookCountDesserts">0</span></button>
-            <button type="button" class="recipe-book-tab" data-book-key="drinks">☕ كتاب القهوة والمشروبات <span class="badge" id="bookCountDrinks">0</span></button>
-            <button type="button" class="recipe-book-tab" data-book-key="religious">🕌📖 المكتبة الدينية والأدعية <span class="badge badge-mint">مرجعي</span></button>
+          <!-- 5 Interactive Books Switcher -->
+          <div class="recipe-books-tabs mb-12" id="recipeBooksTabs" role="tablist" aria-label="كتب مكتبتي الخمسة">
+            <button type="button" class="recipe-book-tab active" data-book-key="meals">📖 وجباتي <span class="badge" id="bookCountMeals">0</span></button>
+            <button type="button" class="recipe-book-tab" data-book-key="desserts">🍰 حلاي <span class="badge" id="bookCountDesserts">0</span></button>
+            <button type="button" class="recipe-book-tab" data-book-key="drinks">☕ مشروباتي <span class="badge" id="bookCountDrinks">0</span></button>
+            <button type="button" class="recipe-book-tab" data-book-key="diyCare">🧴 خلطاتي وعطوري <span class="badge" id="bookCountDiyCare">0</span></button>
+            <button type="button" class="recipe-book-tab" data-book-key="religious">🕌 ديني وأدعيتي <span class="badge badge-mint">مرجعي</span></button>
           </div>
 
-          <!-- ====== WORKSPACE A: 3 RECIPE BOOKS (OPEN-BOOK SPREAD) ====== -->
+          <!-- ====== WORKSPACE A: 4 RECIPE & DIY BOOKS (OPEN-BOOK SPREAD) ====== -->
           <div id="recipeBooksWorkspace">
             <!-- Active Book Category Pills -->
             <div class="recipe-book-cats mb-12" id="recipeBookCatPills"></div>
 
             <!-- Inline Add / Edit Recipe Drawer -->
             <div class="glass-card-inner recipe-book-form hidden mb-12" id="recipeBookFormWrap">
-              <div class="flex-between mb-8">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
                 <strong id="recipeBookFormTitle">➕ إضافة وصفة جديدة</strong>
-                <button type="button" class="btn btn-icon btn-sm" id="closeBookRecipeFormBtn">✕</button>
+                <div class="flex-gap">
+                  <button type="button" class="btn btn-sm btn-sky" id="pasteBookRecipeFromClipboardBtn">📋 لصق وتعبئة من الحافظة</button>
+                  <button type="button" class="btn btn-icon btn-sm" id="closeBookRecipeFormBtn">✕</button>
+                </div>
               </div>
               <input type="hidden" id="bookRecipeEditId" value="" />
               <div class="form-row mb-8">
@@ -2932,6 +3289,9 @@
                   <option value="normal">😋 عادية</option>
                 </select>
                 <input type="text" id="bookRecipeTimeInput" placeholder="المدة (مثلاً: 15 دقيقة)" style="flex:0 0 135px;" />
+              </div>
+              <div class="mb-8">
+                <input type="url" id="bookRecipeVideoInput" placeholder="رابط الفيديو المرجعي (تيك توك / يوتيوب - اختياري)..." />
               </div>
               <div class="mb-8">
                 <label class="text-muted">المكونات (افصليها بفاصلة أو سطر جديد — تُضاف للمقاضي بضغطة زر 🛒)</label>
@@ -3267,7 +3627,8 @@
                 <p class="card-sub">احفظي خلطاتكِ الطبيعية الآمنة للبشرة والشعر والأظافر مع رابط الفيديو المرجعي وإضافة المكونات للمقاضي بضغطة واحدة</p>
               </div>
             </div>
-            <div class="flex-gap">
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-gold" data-open-recipe-book="diyCare">🧴 فتح خلطاتي وعطوري ←</button>
               <span class="badge badge-mint" id="diyBeautyLabCountBadge">2 وصفة محفوظة</span>
             </div>
           </div>
@@ -3735,6 +4096,64 @@
 
           <!-- Saved InBody Records History -->
           <div id="inbodyRecordsList" class="inbody-records-list"></div>
+
+          <!-- v52: Unified Specialist Nutrition Plans & InBody Archive -->
+          <div class="unified-plans-section mt-14" id="unifiedPlansArchiveSection">
+            <div class="flex-between mb-10" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <h3 class="card-title" style="font-size:1.05rem;">📂 أرشيف خططي الغذائية وقياسات InBody الموحد</h3>
+                <p class="card-sub">احفظي كل خطة من الأخصائية واربطيها تلقائياً بقياس InBody لنفس الزيارة في خط زمني واحد</p>
+              </div>
+              <div class="flex-gap" style="flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-primary" id="toggleAddSpecialistPlanBtn">➕ حفظ خطة أخصائية جديدة</button>
+                <button type="button" class="btn btn-sm btn-sky" id="openUnifiedPlansModalBtn">🔍 النافذة الموحدة</button>
+                <button type="button" class="btn btn-sm btn-gold" id="exportUnifiedHealthFileBtn">⬇️ تصدير ملف خططي وقياسات InBody الموحد</button>
+              </div>
+            </div>
+
+            <!-- Add / Edit Specialist Plan Form -->
+            <div class="glass-card-inner hidden mb-12" id="specialistPlanFormPanel">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+                <strong id="specialistPlanFormHeading">📝 إضافة خطة غذائية من الأخصائية</strong>
+                <button type="button" class="btn btn-sm btn-mint" id="pullPlanFromMealPrepBtn" title="تعبئة الحصص والوجبات تلقائياً من منظّم التجهيز المسبق">✨ جلب من منظّم خطتي</button>
+              </div>
+              <div class="inbody-inputs-grid mb-8">
+                <div style="grid-column: span 2;">
+                  <label class="text-muted" for="spPlanTitle">🏷️ عنوان الخطة / المرحلة</label>
+                  <input type="text" id="spPlanTitle" class="mt-4" placeholder="مثلاً: المرحلة الأولى — رفع البروتين وتنشيف لطيف" />
+                </div>
+                <div>
+                  <label class="text-muted" for="spPlanDate">📅 تاريخ الزيارة</label>
+                  <input type="date" id="spPlanDate" class="mt-4" />
+                </div>
+                <div>
+                  <label class="text-muted" for="spPlanLinkedInbody">📈 ربط بقياس InBody</label>
+                  <select id="spPlanLinkedInbody" class="mt-4">
+                    <option value="auto">ربط تلقائي (نفس التاريخ أو أحدث قياس)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="mb-8">
+                <label class="text-muted" for="spPlanPortions">⚖️ تفاصيل الحصص بالجرام (البروتين، الكارب، الخضار، الشوربة)</label>
+                <input type="text" id="spPlanPortions" class="mt-4" placeholder="مثلاً: بروتين 120 جم • كارب 100 جم • سلطة خضراء • شوربة عدس" />
+              </div>
+              <div class="mb-8">
+                <label class="text-muted" for="spPlanMeals">🍽️ الوجبات والشوربات المقترحة في هذه الخطة</label>
+                <textarea id="spPlanMeals" rows="3" class="mt-4" placeholder="تفاصيل الفطور، الغداء، العشاء، السناكات، والشوربات..."></textarea>
+              </div>
+              <div class="mb-10">
+                <label class="text-muted" for="spPlanNotes">🩺 ملاحظات وتوصيات الأخصائية</label>
+                <textarea id="spPlanNotes" rows="2" class="mt-4" placeholder="ملاحظات الأخصائية حول النزول، الماء، المكملات، أو التعديلات..."></textarea>
+              </div>
+              <div class="flex-gap">
+                <button type="button" class="btn btn-sm btn-primary" id="saveSpecialistPlanBtn">💾 حفظ الخطة في الأرشيف الموحد</button>
+                <button type="button" class="btn btn-sm" id="cancelEditSpecialistPlanBtn">إلغاء</button>
+              </div>
+            </div>
+
+            <!-- Unified Timeline -->
+            <div id="unifiedPlansTimeline" class="unified-timeline"></div>
+          </div>
         </article>
 
         <!-- Weekly 7-Day Health Trends SVG Chart (Supabase) -->
@@ -4370,6 +4789,24 @@
     </div>
   </div>
 
+  <!-- v52: Unified Specialist Nutrition Plans & InBody Modal -->
+  <div class="modal-backdrop" id="unifiedPlansAndInbodyModal">
+    <div class="modal-box inbody-report-modal-box">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title">📂 ملف خططي الغذائية وقياسات InBody الموحد</h3>
+          <p class="card-sub">السجل الزمني الكامل لخطط الأخصائية مقرونة بتطور قياسات InBody من أول زيارة حتى اليوم</p>
+        </div>
+        <div class="flex-gap">
+          <button type="button" class="btn btn-sm btn-gold" id="exportUnifiedHealthFileModalBtn">⬇️ تصدير HTML جاهز للطباعة / PDF</button>
+          <button type="button" class="btn btn-icon btn-sm" data-close-modal="unifiedPlansAndInbodyModal">✕</button>
+        </div>
+      </div>
+      <div id="unifiedPlansModalSummary" class="mb-12"></div>
+      <div id="unifiedPlansModalBody" class="unified-timeline"></div>
+    </div>
+  </div>
+
   <!-- Overview Customize Modal -->
   <div class="modal-backdrop" id="overviewCustomizeModal">
     <div class="modal-box">
@@ -4647,8 +5084,8 @@
 ## 2. styles.css
 
 - **المسار:** `styles.css`
-- **الوصف:** تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، تنسيقات المكتبة الدينية وعارض PDF المدمج وبطاقات كتبي الخاصة
-- **عدد الأسطر:** 7170 سطر | **الحجم:** 163.02 KB
+- **الوصف:** تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات بطاقة الميزانية الشهرية الشاملة للأسرة v53 (شريط المؤشرات، بطاقات الترفيه الشخصي، أشرطة تقدم المخصصات والأظرف، والاستجابة لجميع الشاشات)
+- **عدد الأسطر:** 7880 سطر | **الحجم:** 176.24 KB
 
 ```css
 /* ==========================================================================
@@ -11020,14 +11457,14 @@ body.family-visit-mode .family-visit-hide {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 10px 16px;
+  gap: 6px;
+  padding: 9px 13px;
   border-radius: var(--radius-md);
   border: 1px solid var(--glass-border);
   background: var(--glass-bg-soft);
   color: var(--text-secondary);
   font-family: var(--font-sans);
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
@@ -11152,6 +11589,85 @@ body.family-visit-mode .family-visit-hide {
 .open-book-empty {
   text-align: center;
   padding: 28px 18px;
+}
+
+/* Smart Ingredient Safety Checker & Batch Scaler (v51) */
+.recipe-safety-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  margin-bottom: 6px;
+}
+
+.recipe-safety-warn {
+  background: rgba(217, 119, 6, 0.12);
+  border: 1px solid rgba(217, 119, 6, 0.38);
+  color: var(--text-primary);
+}
+
+.recipe-safety-warn strong {
+  color: #b45309;
+}
+
+[data-theme="dark-pastel"] .recipe-safety-warn strong {
+  color: #fbbf24;
+}
+
+.recipe-safety-safe {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: var(--mint, #059669);
+  font-size: 0.79rem;
+  font-weight: 700;
+  width: fit-content;
+  margin-bottom: 4px;
+}
+
+.recipe-scaler-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 4px 0 6px;
+}
+
+.recipe-scaler-label {
+  font-size: 0.77rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.recipe-scaler-btn {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-soft);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--trans-fast);
+}
+
+.recipe-scaler-btn:hover {
+  border-color: var(--gold);
+  color: var(--text-primary);
+}
+
+.recipe-scaler-btn.active {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  border-color: var(--gold);
 }
 
 /* ==========================================================================
@@ -11820,6 +12336,637 @@ body.family-visit-mode .family-visit-hide {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================================
+   v52: Specialist Meal Prep Planner & Unified Plans + InBody Archive
+   ========================================================================= */
+.mp-settings-grid,
+.mp-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mp-section-label {
+  font-weight: 700;
+  font-size: 0.88rem;
+  margin-bottom: 8px;
+}
+
+.mp-pills-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mp-option-btn {
+  width: 100%;
+  text-align: right;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.mp-option-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent-gold, #d9a05b);
+}
+
+.mp-option-btn.active {
+  background: linear-gradient(135deg, rgba(168, 139, 250, 0.2), rgba(244, 184, 146, 0.22));
+  border-color: var(--accent-gold, #d9a05b);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.mp-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mp-fp-lists {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mp-fp-group-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.mp-fp-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mp-fp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+}
+
+.mp-fp-pill button {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.78rem;
+  padding: 0;
+  opacity: 0.8;
+}
+
+.mp-quick-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.mp-preset-chip {
+  cursor: pointer;
+  border: 1px solid var(--glass-border);
+  transition: transform 0.15s ease;
+}
+
+.mp-preset-chip:hover {
+  transform: translateY(-1px);
+}
+
+.mp-add-item-grid {
+  display: grid;
+  grid-template-columns: 120px 1.3fr 1.2fr 80px 95px auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.mp-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mp-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+}
+
+.mp-item-main,
+.mp-item-controls,
+.mp-qty-stepper {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mp-totals-box {
+  padding: 12px 14px;
+  border-radius: var(--radius-md, 14px);
+  background: linear-gradient(135deg, rgba(168, 224, 198, 0.14), rgba(246, 206, 152, 0.14));
+  border: 1px solid var(--glass-border);
+}
+
+.mp-totals-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.mp-totals-equation {
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.7;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--glass-bg);
+  border: 1px dashed var(--glass-border);
+}
+
+.mp-split-hint {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.mp-ai-bridge-box {
+  border: 1px dashed var(--accent-gold, #d9a05b);
+}
+
+/* Unified Nutrition Plans & InBody Archive Timeline */
+.unified-plans-section {
+  border-top: 1px solid var(--glass-border);
+  padding-top: 14px;
+}
+
+.unified-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 18px;
+  border-right: 2px solid var(--glass-border);
+}
+
+.unified-timeline-item {
+  position: relative;
+}
+
+.unified-timeline-dot {
+  position: absolute;
+  right: -25px;
+  top: 14px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent-gold, #d9a05b);
+  border: 2px solid var(--glass-bg);
+  box-shadow: 0 0 0 3px rgba(217, 160, 91, 0.22);
+}
+
+.unified-timeline-item.is-inbody-only .unified-timeline-dot {
+  background: #7cb9e8;
+  box-shadow: 0 0 0 3px rgba(124, 185, 232, 0.22);
+}
+
+.unified-timeline-card {
+  padding: 12px 14px;
+  border-radius: var(--radius-md, 14px);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+}
+
+.unified-plan-portions,
+.unified-plan-meals {
+  font-size: 0.84rem;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid var(--glass-border);
+}
+
+[data-theme="dark-pastel"] .unified-plan-portions,
+[data-theme="dark-pastel"] .unified-plan-meals {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.unified-inbody-strip {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--glass-border);
+}
+
+.mt-14 {
+  margin-top: 14px;
+}
+
+@media (max-width: 900px) {
+  .mp-settings-grid,
+  .mp-two-col {
+    grid-template-columns: 1fr;
+  }
+  .mp-add-item-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .mp-specs-grid,
+  .mp-add-item-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   v53: Comprehensive Household Monthly Budget Card (#householdBudgetCard)
+   ========================================================================== */
+.household-budget-card .hb-emblem {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, rgba(143, 198, 173, 0.28), rgba(217, 160, 91, 0.28));
+  border: 1px solid var(--glass-border);
+}
+
+.hb-new-month-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: var(--radius-md, 14px);
+  background: rgba(217, 160, 91, 0.14);
+  border: 1px dashed rgba(217, 160, 91, 0.55);
+  font-size: 0.85rem;
+}
+
+.hb-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.hb-kpi-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  justify-content: space-between;
+}
+
+.hb-kpi-label {
+  font-size: 0.77rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.hb-kpi-val {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.hb-kpi-sub {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.hb-income-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hb-income-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 10px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  border-radius: var(--radius-sm, 10px);
+}
+
+.hb-kpi-surplus.is-positive {
+  border-color: rgba(114, 189, 157, 0.55);
+  background: rgba(114, 189, 157, 0.1);
+}
+
+.hb-kpi-surplus.is-negative {
+  border-color: rgba(232, 134, 148, 0.6);
+  background: rgba(232, 134, 148, 0.12);
+}
+
+.hb-personal-section {
+  background: linear-gradient(135deg, rgba(247, 214, 224, 0.18), rgba(196, 223, 246, 0.18));
+}
+
+[data-theme="dark-pastel"] .hb-personal-section {
+  background: linear-gradient(135deg, rgba(242, 172, 160, 0.08), rgba(124, 185, 232, 0.08));
+}
+
+.hb-pct-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  font-size: 0.78rem;
+}
+
+.hb-pct-pill input {
+  width: 46px;
+  padding: 2px 4px;
+  text-align: center;
+  font-weight: 700;
+  border: none;
+  background: transparent;
+}
+
+.hb-personal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.hb-personal-card {
+  padding: 12px 14px;
+  border-radius: var(--radius-md, 14px);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+}
+
+.hb-inline-amount {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hb-inline-amount input {
+  flex: 1;
+  min-width: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 7px 10px;
+}
+
+.hb-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hb-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.hb-bill-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm, 10px);
+  background: rgba(255, 255, 255, 0.36);
+  border: 1px solid var(--glass-border);
+}
+
+[data-theme="dark-pastel"] .hb-bill-row {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.hb-bill-row.checked {
+  opacity: 0.78;
+  border-color: rgba(114, 189, 157, 0.5);
+}
+
+.hb-bill-amount-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.hb-bill-amount-input {
+  width: 88px;
+  padding: 4px 8px;
+  font-weight: 700;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.hb-care-link-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm, 10px);
+  background: rgba(242, 172, 160, 0.14);
+  border: 1px solid rgba(242, 172, 160, 0.35);
+  font-size: 0.83rem;
+}
+
+.hb-sinking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hb-sf-card {
+  padding: 12px;
+  border-radius: var(--radius-md, 14px);
+  background: rgba(255, 255, 255, 0.38);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+[data-theme="dark-pastel"] .hb-sf-card {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.hb-sf-card.is-ready {
+  border-color: rgba(114, 189, 157, 0.65);
+  box-shadow: 0 0 0 2px rgba(114, 189, 157, 0.14);
+}
+
+.hb-sf-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+}
+
+.hb-sf-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hb-sf-field input {
+  width: 78px;
+  padding: 4px 7px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.hb-sf-field input.hb-sf-months-input {
+  width: 56px;
+}
+
+.hb-envelopes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.hb-env-card {
+  padding: 12px;
+  border-radius: var(--radius-md, 14px);
+  background: rgba(255, 255, 255, 0.38);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+[data-theme="dark-pastel"] .hb-env-card {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.hb-env-card.is-warning {
+  border-color: rgba(217, 160, 91, 0.65);
+}
+
+.hb-env-card.is-over {
+  border-color: rgba(232, 134, 148, 0.72);
+  background: rgba(232, 134, 148, 0.08);
+}
+
+.hb-env-card .progress-fill.is-warning {
+  background: linear-gradient(90deg, #e7b56b, #d99345);
+}
+
+.hb-env-card .progress-fill.is-over {
+  background: linear-gradient(90deg, #e88694, #d45d72);
+}
+
+.hb-env-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.hb-env-limit-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+}
+
+.hb-env-limit-input {
+  width: 78px;
+  padding: 4px 7px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.hb-env-spend-input {
+  width: 82px;
+  padding: 5px 8px;
+  font-size: 0.83rem;
+}
+
+.hb-add-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.hb-add-row input[type="text"] {
+  flex: 1 1 170px;
+  min-width: 0;
+}
+
+.hb-mini-num {
+  width: 112px;
+  flex: 0 0 auto;
+}
+
+.hb-micro-num {
+  width: 72px;
+  flex: 0 0 auto;
+}
+
+.mb-6 {
+  margin-bottom: 6px;
+}
+
+.mb-10 {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 1100px) {
+  .hb-kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .hb-two-col,
+  .hb-envelopes-grid,
+  .hb-personal-grid {
+    grid-template-columns: 1fr;
+  }
+  .hb-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .hb-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
 ```
 
 ---
@@ -11827,8 +12974,8 @@ body.family-visit-mode .family-visit-hide {
 ## 3. js/core.js
 
 - **المسار:** `js/core.js`
-- **الوصف:** النواة الأساسية للتطبيق، الحالة الافتراضية (بما فيها customBooks وreadingBookmark وreligiousFontPct)، الأرشفة اليومية، وضع التركيز، وربط Gemini
-- **عدد الأسطر:** 3902 سطر | **الحجم:** 171.63 KB
+- **الوصف:** النواة الأساسية للتطبيق، الحالة الافتراضية v53 (بما فيها finance.householdBudget)، إضافة #householdBudgetCard إلى COLLAPSIBLE_CARD_IDS مع ملخص حي عند الطيّ، البحث الشامل، الأرشفة اليومية، وضع التركيز، وربط Google AI
+- **عدد الأسطر:** 4010 سطر | **الحجم:** 178.52 KB
 
 ```javascript
 /* ==========================================================================
@@ -12170,7 +13317,38 @@ window.AuraApp = (() => {
       homeWalletLog: [],
       spendingByDay: {},
       impulseBox: [],
-      reverseTamara: []
+      reverseTamara: [],
+      householdBudget: {
+        monthlyIncome: 0, // إجمالي الدخل الشهري المشترك (ر.س)
+        lastResetMonth: '', // YYYY-MM للتصفير الشهري الذكي
+        personalFunAllowance: {
+          suggestedPct: 10, // النسبة المقترحة لكل فرد من الفائض/الدخل (قابلة للتعديل)
+          wifeLimit: 500, // الحد الشهري المقترح لترفيهكِ ومصروفكِ الشخصي (ر.س)
+          husbandLimit: 500 // الحد الشهري المقترح لترفيه ومصروف زوجكِ الشخصي (ر.س)
+        },
+        fixedBills: [
+          { id: 'fb-rent', name: '🏠 الإيجار / القسط السكني', amount: 0, paid: false },
+          { id: 'fb-elec', name: '⚡ فاتورة الكهرباء والماء', amount: 0, paid: false },
+          { id: 'fb-net', name: '🌐 الإنترنت وباقات الجوال', amount: 0, paid: false },
+          { id: 'fb-charity', name: '🌿 الصدقة الشهرية', amount: 0, paid: false },
+          { id: 'fb-emergency', name: '🛡️ صندوق طوارئ وصيانة البيت', amount: 0, paid: false }
+        ],
+        sinkingFunds: [
+          {
+            id: 'sf-cat4m',
+            name: '🐱📦 طلبية القطة الكبرى (أكل ورمل)',
+            cycleMonths: 4, // كل 4 أشهر
+            targetAmount: 600, // إجمالي تكلفة الطلبية بالريال
+            savedAmount: 0 // المبلغ المجمّع حالياً للطلبية القادمة
+          }
+        ],
+        envelopes: [
+          { id: 'env-groceries', name: '🥗 المقاضي والسوبرماركت', limit: 1500, spent: 0 },
+          { id: 'env-cleaning', name: '🧴 منظفات الشقة ومستلزمات طارئة', limit: 300, spent: 0 },
+          { id: 'env-outing', name: '☕🍽️ المطاعم والترفيه المشترك (معاً)', limit: 800, spent: 0 },
+          { id: 'env-guests', name: '🫖🎁 الضيافة والمناسبات', limit: 400, spent: 0 }
+        ]
+      }
     },
 
     // Kitchen, Dessert, Smart Hydration & Groceries
@@ -12294,9 +13472,50 @@ window.AuraApp = (() => {
       },
       recipeBooks: {
         migrated: false,
+        diyMigrated: false,
         meals: [],
         desserts: [],
-        drinks: []
+        drinks: [],
+        diyCare: []
+      },
+      mealPrepPlanner: {
+        activePerson: 'husband', // 'mine' | 'husband'
+        cadence: 'full', // 'full' | 'split'
+        prepLevel: 'half', // 'full_cook' | 'half' | 'season_only'
+        mySpecs: {
+          proteinGrams: 120,
+          carbGrams: 100,
+          veggiesNote: 'سلطة خضراء مقطعة + خضار مشوية',
+          soupExtras: 'شوربة عدس / شوربة خضار',
+          notes: ''
+        },
+        husbandSpecs: {
+          proteinGrams: 180,
+          carbGrams: 150,
+          veggiesNote: 'سلطة خضراء مقطعة بعلبة منفصلة',
+          soupExtras: 'شوربة دجاج وخضار / شوربة عدس',
+          notes: ''
+        },
+        husbandFoodFingerprint: {
+          loved: ['صدور دجاج مشوية', 'رز بسمتي', 'سلمون مشوي'],
+          disliked: [],
+          conditional: []
+        },
+        weeklyPrepPlan: {
+          mine: [
+            { id: 'mp-m-1', kind: 'protein', item: 'صدور دجاج', marinade: 'ليمون وأعشاب', count: 3, gramsPerBox: 120 },
+            { id: 'mp-m-2', kind: 'protein', item: 'سمك سلمون/فيليه', marinade: 'ثوم وزيت زيتون', count: 2, gramsPerBox: 120 },
+            { id: 'mp-m-3', kind: 'soup', item: 'شوربة عدس', marinade: 'كمون وليمون', count: 3, gramsPerBox: 250 },
+            { id: 'mp-m-4', kind: 'carb', item: 'أرز بسمتي', marinade: 'بالهيل', count: 3, gramsPerBox: 100 }
+          ],
+          husband: [
+            { id: 'mp-h-1', kind: 'protein', item: 'صدور دجاج', marinade: 'بابريكا مدخنة وأعشاب', count: 3, gramsPerBox: 180 },
+            { id: 'mp-h-2', kind: 'protein', item: 'لحم مفروم/ستيك', marinade: 'بهارات مشاوي وفلفل أسود', count: 2, gramsPerBox: 180 },
+            { id: 'mp-h-3', kind: 'soup', item: 'شوربة دجاج وخضار', marinade: 'أعشاب خفيفة', count: 3, gramsPerBox: 300 },
+            { id: 'mp-h-4', kind: 'carb', item: 'أرز بسمتي', marinade: 'مطبوخ بالبخار', count: 5, gramsPerBox: 150 }
+          ]
+        },
+        prepStepsChecklist: []
       }
     },
 
@@ -12591,7 +13810,8 @@ window.AuraApp = (() => {
           safety: 'caution',
           available: true
         }
-      ]
+      ],
+      specialistPlansArchive: []
     },
 
     // Art & DIY Crafts Studio (Passion Revival)
@@ -13487,11 +14707,12 @@ window.AuraApp = (() => {
     });
 
     // ---- GROUP 4: RECIPES & PLACES (وصفات وأماكن) ----
-    // Interactive 3 Recipe Books (كتبي التفاعلية الثلاثة)
+    // Interactive 4 Recipe & DIY Books (كتبي التفاعلية)
     const bookMeta = [
-      { key: 'meals', label: 'كتاب الوجبات 📖' },
-      { key: 'desserts', label: 'كتاب الحلويات 🍰' },
-      { key: 'drinks', label: 'كتاب المشروبات ☕' }
+      { key: 'meals', label: 'وجباتي 📖' },
+      { key: 'desserts', label: 'حلاي 🍰' },
+      { key: 'drinks', label: 'مشروباتي ☕' },
+      { key: 'diyCare', label: 'خلطاتي وعطوري 🧴' }
     ];
     if (s.kitchen && s.kitchen.recipeBooks) {
       bookMeta.forEach(({ key, label }) => {
@@ -13501,8 +14722,8 @@ window.AuraApp = (() => {
             type: label,
             title: r.title || r.name || 'وصفة',
             sub: `${r.category || ''}${r.ingredients ? ' • ' + r.ingredients : ''}`.trim(),
-            tab: 'kitchen',
-            searchText: `${r.title || ''} ${r.category || ''} ${r.ingredients || ''} ${r.steps || ''} ${r.notes || ''} كتاب وصفة`.toLowerCase()
+            tab: 'library',
+            searchText: `${r.title || ''} ${r.category || ''} ${r.ingredients || ''} ${r.steps || ''} ${r.notes || ''} كتاب وصفة خلطات عطور`.toLowerCase()
           });
         });
       });
@@ -13948,7 +15169,8 @@ window.AuraApp = (() => {
     'prepStorageGuideCard',
     'pregnancyPrepCard',
     'husbandCornerCard',
-    'goBagCard'
+    'goBagCard',
+    'householdBudgetCard'
   ];
 
   const ensureCollapsedCardsState = () => {
@@ -14231,6 +15453,39 @@ window.AuraApp = (() => {
         <div class="fold-summary-main">
           <span class="badge ${done === bag.length && bag.length > 0 ? 'badge-mint' : 'badge-gold'}">👜 جاهز: ${done} / ${bag.length}</span>
           <span class="fold-summary-text">حقيبة الطوارئ / شنطة الخروج (مضاد الهيستامين، شاحن الآيباد، مرطب اليدين، مغلفات الرشاقة)</span>
+        </div>`;
+    }
+
+    if (cardId === 'householdBudgetCard') {
+      const hb = (App.state.finance && App.state.finance.householdBudget) || defaultState().finance.householdBudget;
+      const income = Math.max(0, Number(hb.monthlyIncome) || 0);
+      const bills = Array.isArray(hb.fixedBills) ? hb.fixedBills : [];
+      const billsTotal = bills.reduce((s, b) => s + Math.max(0, Number(b && b.amount) || 0), 0);
+      const billsPaid = bills.filter((b) => b && b.paid).length;
+      const funds = Array.isArray(hb.sinkingFunds) ? hb.sinkingFunds : [];
+      const sinkingMonthly = funds.reduce(
+        (s, sf) => s + Math.round(Math.max(0, Number(sf && sf.targetAmount) || 0) / Math.max(1, Number(sf && sf.cycleMonths) || 1)),
+        0
+      );
+      const careList = (App.state.health && Array.isArray(App.state.health.periodicCareList)) ? App.state.health.periodicCareList : [];
+      const careMonthly = Math.round(
+        careList.reduce((s, c) => s + Math.max(0, Number(c && c.price) || 0) * (Number(c && c.monthlyFactor) || 1), 0)
+      );
+      const envs = Array.isArray(hb.envelopes) ? hb.envelopes : [];
+      const envLimit = envs.reduce((s, e) => s + Math.max(0, Number(e && e.limit) || 0), 0);
+      const envSpent = envs.reduce((s, e) => s + Math.max(0, Number(e && e.spent) || 0), 0);
+      const pfa = hb.personalFunAllowance || { wifeLimit: 0, husbandLimit: 0 };
+      const personalTotal = Math.max(0, Number(pfa.wifeLimit) || 0) + Math.max(0, Number(pfa.husbandLimit) || 0);
+      const surplus = Math.round(income - billsTotal - (sinkingMonthly + careMonthly) - envLimit - personalTotal);
+      const catFund = funds.find((sf) => sf && (sf.id === 'sf-cat4m' || String(sf.name || '').includes('القطة'))) || funds[0];
+      const catTxt = catFund ? `🐱 القطة: ${Number(catFund.savedAmount || 0).toLocaleString('ar-SA')}/${Number(catFund.targetAmount || 0).toLocaleString('ar-SA')} ر.س` : '';
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-gold">💰 الدخل: ${income.toLocaleString('ar-SA')} ر.س</span>
+          <span class="badge badge-sky">📋 فواتير: ${billsPaid}/${bills.length}</span>
+          ${catTxt ? `<span class="badge badge-plum">${catTxt}</span>` : ''}
+          <span class="badge ${surplus >= 0 ? 'badge-mint' : 'badge-rose'}">${surplus >= 0 ? '✨ الفائض الحر' : '⚠️ العجز'}: ${surplus.toLocaleString('ar-SA')} ر.س</span>
+          <span class="fold-summary-text">صرف الأظرف: ${envSpent.toLocaleString('ar-SA')} / ${envLimit.toLocaleString('ar-SA')} ر.س</span>
         </div>`;
     }
 
@@ -19216,8 +20471,8 @@ window.AuraApp = (() => {
 ## 5. js/home-finance.js
 
 - **المسار:** `js/home-finance.js`
-- **الوصف:** إدارة البيت، العناية بالقطة والطبيعة، المحفظة المزدوجة، وبطاقة تقرير التقدم الشهري وكاشف المشاكل وأنماط التعثر
-- **عدد الأسطر:** 2314 سطر | **الحجم:** 103.64 KB
+- **الوصف:** إدارة البيت، العناية بالقطة والطبيعة، المحفظة المزدوجة، بطاقة الميزانية الشهرية الشاملة للأسرة v53 (حساب المؤشرات الفورية، الاقتراح التلقائي لحد الترفيه الشخصي، الفواتير الثابتة، المخصصات الدورية وربط طلبية القطة بـ catInventory، ربط أظرف الصرف بـ homeWalletLog، التصفير الشهري الذكي)، وتقرير التقدم الشهري وكاشف المشاكل
+- **عدد الأسطر:** 3058 سطر | **الحجم:** 138.41 KB
 
 ```javascript
 /* ==========================================================================
@@ -20302,7 +21557,332 @@ window.AuraApp = (() => {
     }
   };
 
+  // =========================================================================
+  // v53: Comprehensive Household Monthly Budget (`state.finance.householdBudget`)
+  // =========================================================================
+  const ensureHouseholdBudgetState = () => {
+    if (!App.state.finance || typeof App.state.finance !== 'object') {
+      App.state.finance = defaultState().finance;
+    }
+    const defHb = defaultState().finance.householdBudget;
+    if (!App.state.finance.householdBudget || typeof App.state.finance.householdBudget !== 'object') {
+      App.state.finance.householdBudget = JSON.parse(JSON.stringify(defHb));
+    }
+    const hb = App.state.finance.householdBudget;
+    if (typeof hb.monthlyIncome !== 'number' || Number.isNaN(hb.monthlyIncome)) {
+      hb.monthlyIncome = Math.max(0, Number(hb.monthlyIncome) || 0);
+    }
+    if (typeof hb.lastResetMonth !== 'string' || !hb.lastResetMonth) {
+      hb.lastResetMonth = todayISO().slice(0, 7);
+    }
+    if (!hb.personalFunAllowance || typeof hb.personalFunAllowance !== 'object') {
+      hb.personalFunAllowance = { ...defHb.personalFunAllowance };
+    }
+    if (typeof hb.personalFunAllowance.suggestedPct !== 'number' || Number.isNaN(hb.personalFunAllowance.suggestedPct)) {
+      hb.personalFunAllowance.suggestedPct = 10;
+    }
+    if (typeof hb.personalFunAllowance.wifeLimit !== 'number' || Number.isNaN(hb.personalFunAllowance.wifeLimit)) {
+      hb.personalFunAllowance.wifeLimit = 500;
+    }
+    if (typeof hb.personalFunAllowance.husbandLimit !== 'number' || Number.isNaN(hb.personalFunAllowance.husbandLimit)) {
+      hb.personalFunAllowance.husbandLimit = 500;
+    }
+    if (!Array.isArray(hb.fixedBills)) {
+      hb.fixedBills = defHb.fixedBills.map((b) => ({ ...b }));
+    }
+    if (!Array.isArray(hb.sinkingFunds)) {
+      hb.sinkingFunds = defHb.sinkingFunds.map((sf) => ({ ...sf }));
+    }
+    if (!Array.isArray(hb.envelopes)) {
+      hb.envelopes = defHb.envelopes.map((env) => ({ ...env }));
+    }
+    return hb;
+  };
+
+  const getPeriodicCareMonthlyTotal = () => {
+    const careList = (App.state.health && Array.isArray(App.state.health.periodicCareList))
+      ? App.state.health.periodicCareList
+      : [];
+    const factorMap = { weekly: 4, biweekly: 2, monthly: 1, bimonthly: 0.5, quarterly: 0.33, semiannual: 0.17, yearly: 0.08 };
+    const total = Math.round(
+      careList.reduce((sum, item) => {
+        if (!item) return sum;
+        const price = Math.max(0, Number(item.price) || 0);
+        const factor = Number(item.monthlyFactor) || factorMap[item.freqKey] || 1;
+        return sum + price * factor;
+      }, 0)
+    );
+    return { total, count: careList.length };
+  };
+
+  const computeHouseholdBudgetMetrics = () => {
+    const hb = ensureHouseholdBudgetState();
+    const income = Math.max(0, Number(hb.monthlyIncome) || 0);
+    const bills = hb.fixedBills || [];
+    const billsTotal = bills.reduce((s, b) => s + Math.max(0, Number(b.amount) || 0), 0);
+    const billsPaidCount = bills.filter((b) => Boolean(b.paid)).length;
+    const billsRemainingAmount = bills
+      .filter((b) => !b.paid)
+      .reduce((s, b) => s + Math.max(0, Number(b.amount) || 0), 0);
+
+    const funds = hb.sinkingFunds || [];
+    const sinkingMonthlyTotal = funds.reduce((s, sf) => {
+      const target = Math.max(0, Number(sf.targetAmount) || 0);
+      const months = Math.max(1, parseInt(sf.cycleMonths, 10) || 1);
+      return s + Math.round(target / months);
+    }, 0);
+
+    const periodicCare = getPeriodicCareMonthlyTotal();
+    const periodicTotal = sinkingMonthlyTotal + periodicCare.total;
+
+    const envs = hb.envelopes || [];
+    const envelopesLimitTotal = envs.reduce((s, e) => s + Math.max(0, Number(e.limit) || 0), 0);
+    const envelopesSpentTotal = envs.reduce((s, e) => s + Math.max(0, Number(e.spent) || 0), 0);
+
+    const wifeLimit = Math.max(0, Number(hb.personalFunAllowance.wifeLimit) || 0);
+    const husbandLimit = Math.max(0, Number(hb.personalFunAllowance.husbandLimit) || 0);
+    const personalTotal = wifeLimit + husbandLimit;
+    const envelopesAndPersonalTotal = envelopesLimitTotal + personalTotal;
+
+    const surplusBeforePersonal = Math.round(income - billsTotal - periodicTotal - envelopesLimitTotal);
+    const freeSurplus = Math.round(income - billsTotal - periodicTotal - envelopesLimitTotal - personalTotal);
+
+    return {
+      hb,
+      income,
+      billsTotal,
+      billsPaidCount,
+      billsTotalCount: bills.length,
+      billsRemainingAmount,
+      sinkingMonthlyTotal,
+      periodicCare,
+      periodicTotal,
+      envelopesLimitTotal,
+      envelopesSpentTotal,
+      wifeLimit,
+      husbandLimit,
+      personalTotal,
+      envelopesAndPersonalTotal,
+      surplusBeforePersonal,
+      freeSurplus
+    };
+  };
+
+  const updateHouseholdBudgetKpis = () => {
+    if (!$('#householdBudgetCard')) return;
+    const m = computeHouseholdBudgetMetrics();
+    const fmt = (n) => `${Math.round(n).toLocaleString('ar-SA')} ر.س`;
+
+    if ($('#hbFixedBillsTotalVal')) $('#hbFixedBillsTotalVal').textContent = fmt(m.billsTotal);
+    if ($('#hbFixedBillsSub')) {
+      $('#hbFixedBillsSub').textContent = `تم سداد ${m.billsPaidCount} من ${m.billsTotalCount} • متبقي ${Math.round(m.billsRemainingAmount).toLocaleString('ar-SA')} ر.س`;
+    }
+
+    if ($('#hbPeriodicTotalVal')) $('#hbPeriodicTotalVal').textContent = fmt(m.periodicTotal);
+    if ($('#hbPeriodicBreakdownSub')) {
+      $('#hbPeriodicBreakdownSub').textContent = `مخصصات: ${Math.round(m.sinkingMonthlyTotal).toLocaleString('ar-SA')} + عناية: ${Math.round(m.periodicCare.total).toLocaleString('ar-SA')} ر.س`;
+    }
+
+    if ($('#hbEnvelopesAndPersonalVal')) $('#hbEnvelopesAndPersonalVal').textContent = fmt(m.envelopesAndPersonalTotal);
+    if ($('#hbEnvelopesAndPersonalSub')) {
+      $('#hbEnvelopesAndPersonalSub').textContent = `أظرف: ${Math.round(m.envelopesLimitTotal).toLocaleString('ar-SA')} + شخصي: ${Math.round(m.personalTotal).toLocaleString('ar-SA')} ر.س`;
+    }
+
+    if ($('#hbFreeSurplusVal')) $('#hbFreeSurplusVal').textContent = fmt(m.freeSurplus);
+    const surplusTile = $('#hbSurplusTile');
+    const surplusBadge = $('#hbFreeSurplusBadge');
+    if (surplusTile) {
+      surplusTile.classList.toggle('is-positive', m.freeSurplus >= 0);
+      surplusTile.classList.toggle('is-negative', m.freeSurplus < 0);
+    }
+    if (surplusBadge) {
+      if (m.income === 0) {
+        surplusBadge.className = 'badge badge-sky';
+        surplusBadge.textContent = 'أدخلي الدخل لحساب الفائض ✨';
+      } else if (m.freeSurplus >= 0) {
+        surplusBadge.className = 'badge badge-mint';
+        surplusBadge.textContent = 'فائض إيجابي للادخار ✨';
+      } else {
+        surplusBadge.className = 'badge badge-rose';
+        surplusBadge.textContent = `تجاوز الدخل بـ ${Math.abs(m.freeSurplus).toLocaleString('ar-SA')} ر.س 🤍`;
+      }
+    }
+
+    if ($('#hbBillsProgressBadge')) {
+      $('#hbBillsProgressBadge').textContent = `تم سداد ${m.billsPaidCount} من ${m.billsTotalCount} التزامات (المتبقي للسداد: ${Math.round(m.billsRemainingAmount).toLocaleString('ar-SA')} ر.س)`;
+      $('#hbBillsProgressBadge').className = `badge ${m.billsPaidCount === m.billsTotalCount && m.billsTotalCount > 0 ? 'badge-mint' : 'badge-sky'}`;
+    }
+
+    if ($('#hbSinkingMonthlyBadge')) {
+      $('#hbSinkingMonthlyBadge').textContent = `حصة الشهر: ${Math.round(m.sinkingMonthlyTotal).toLocaleString('ar-SA')} ر.س`;
+    }
+    if ($('#hbPeriodicCareLinkBadge')) {
+      $('#hbPeriodicCareLinkBadge').textContent = `${Math.round(m.periodicCare.total).toLocaleString('ar-SA')} ر.س / شهر`;
+    }
+    if ($('#hbPeriodicCareLinkSub')) {
+      $('#hbPeriodicCareLinkSub').textContent = m.periodicCare.count > 0
+        ? `محسوبة تلقائياً من ${m.periodicCare.count} بنود في قائمة العناية الدورية`
+        : 'لا توجد بنود عناية دورية مسجلة حالياً في تبويب صحتي';
+    }
+    if ($('#hbEnvelopesSummaryBadge')) {
+      $('#hbEnvelopesSummaryBadge').textContent = `المصروف: ${Math.round(m.envelopesSpentTotal).toLocaleString('ar-SA')} / السقف: ${Math.round(m.envelopesLimitTotal).toLocaleString('ar-SA')} ر.س`;
+    }
+  };
+
+  const renderHouseholdBudget = () => {
+    if (!$('#householdBudgetCard')) return;
+    const m = computeHouseholdBudgetMetrics();
+    const hb = m.hb;
+    const currentYM = todayISO().slice(0, 7);
+
+    // Month label & smart new-month reminder
+    let monthLabel = currentYM;
+    try {
+      monthLabel = new Intl.DateTimeFormat('ar-SA', { month: 'long', year: 'numeric' }).format(new Date());
+    } catch {}
+    if ($('#hbMonthLabelBadge')) $('#hbMonthLabelBadge').textContent = `🗓️ ${monthLabel}`;
+    if ($('#hbNewMonthBanner')) {
+      const isNewMonthPending = Boolean(hb.lastResetMonth && hb.lastResetMonth !== currentYM);
+      $('#hbNewMonthBanner').classList.toggle('hidden', !isNewMonthPending);
+    }
+
+    // Sync top & personal inputs only if not actively focused
+    const setIdleVal = (sel, val) => {
+      const el = $(sel);
+      if (el && document.activeElement !== el) el.value = val;
+    };
+    setIdleVal('#hbMonthlyIncomeInput', hb.monthlyIncome || '');
+    setIdleVal('#hbPersonalPctInput', hb.personalFunAllowance.suggestedPct);
+    if ($('#hbSuggestPctLabel')) $('#hbSuggestPctLabel').textContent = hb.personalFunAllowance.suggestedPct;
+    setIdleVal('#hbWifeLimitInput', hb.personalFunAllowance.wifeLimit);
+    setIdleVal('#hbHusbandLimitInput', hb.personalFunAllowance.husbandLimit);
+
+    updateHouseholdBudgetKpis();
+
+    // Section 1: Fixed Bills
+    const billsEl = $('#hbFixedBillsList');
+    if (billsEl) {
+      const bills = hb.fixedBills || [];
+      billsEl.innerHTML = bills.length
+        ? bills
+            .map(
+              (b) => `
+          <div class="hb-bill-row ${b.paid ? 'checked' : ''}">
+            <div class="check-left" data-hb-toggle-bill="${escapeHtml(String(b.id))}" style="flex:1; min-width:0;">
+              <span class="custom-check">${b.paid ? '✓' : ''}</span>
+              <span class="check-text">${escapeHtml(b.name)}</span>
+            </div>
+            <div class="hb-bill-amount-wrap">
+              <input type="number" class="hb-bill-amount-input" min="0" step="10" value="${Number(b.amount) || 0}" data-hb-bill-amount="${escapeHtml(String(b.id))}" aria-label="مبلغ ${escapeHtml(b.name)}" />
+              <span class="text-muted" style="font-size:0.75rem;">ر.س</span>
+              <button type="button" class="btn btn-sm" data-hb-del-bill="${escapeHtml(String(b.id))}" title="حذف الالتزام">✕</button>
+            </div>
+          </div>`
+            )
+            .join('')
+        : '<p class="text-muted">لا توجد التزامات ثابتة مسجلة — أضيفي أول التزام من الأسفل 📋</p>';
+    }
+
+    // Section 2: Periodic Sinking Funds (Cat 4-month order + custom)
+    const sfEl = $('#hbSinkingFundsList');
+    if (sfEl) {
+      const funds = hb.sinkingFunds || [];
+      sfEl.innerHTML = funds.length
+        ? funds
+            .map((sf) => {
+              const target = Math.max(0, Number(sf.targetAmount) || 0);
+              const months = Math.max(1, parseInt(sf.cycleMonths, 10) || 4);
+              const saved = Math.max(0, Number(sf.savedAmount) || 0);
+              const monthlyShare = Math.round(target / months);
+              const pct = target > 0 ? Math.min(100, Math.round((saved / target) * 100)) : 0;
+              const isReady = target > 0 && saved >= target;
+              return `
+          <div class="hb-sf-card ${isReady ? 'is-ready' : ''}">
+            <div class="flex-between" style="gap:8px;">
+              <strong style="font-size:0.9rem;">${escapeHtml(sf.name)}</strong>
+              <div class="flex-gap" style="flex-shrink:0;">
+                <span class="badge ${isReady ? 'badge-mint' : 'badge-plum'}">${isReady ? '🎉 جاهزة للطلب!' : `حصة الشهر: ${monthlyShare.toLocaleString('ar-SA')} ر.س`}</span>
+                <button type="button" class="btn btn-sm" data-hb-del-sf="${escapeHtml(String(sf.id))}" title="حذف المخصص">✕</button>
+              </div>
+            </div>
+            <div class="hb-sf-controls">
+              <label class="hb-sf-field">
+                <span class="text-muted">تكلفة الطلبية:</span>
+                <input type="number" min="0" step="25" value="${target}" data-hb-sf-target="${escapeHtml(String(sf.id))}" />
+                <span class="text-muted">ر.س</span>
+              </label>
+              <label class="hb-sf-field">
+                <span class="text-muted">كل</span>
+                <input type="number" class="hb-sf-months-input" min="1" max="36" value="${months}" data-hb-sf-months="${escapeHtml(String(sf.id))}" />
+                <span class="text-muted">أشهر</span>
+              </label>
+            </div>
+            <div>
+              <div class="flex-between mb-6" style="font-size:0.8rem;">
+                <span class="text-muted">المجمّع حالياً: <strong class="text-gold">${saved.toLocaleString('ar-SA')}</strong> / ${target.toLocaleString('ar-SA')} ر.س</span>
+                <strong>${pct}%</strong>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-mint" data-hb-sf-save="${escapeHtml(String(sf.id))}">+ تجنيب حصة الشهر (${monthlyShare.toLocaleString('ar-SA')} ر.س)</button>
+              <button type="button" class="btn btn-sm btn-sky" data-hb-sf-order="${escapeHtml(String(sf.id))}">🔄 تم طلب الطلبية (تصفير للدورة القادمة)</button>
+            </div>
+          </div>`;
+            })
+            .join('')
+        : '<p class="text-muted">لا توجد مخصصات دورية بعد — أضيفي طلبية القطة أو أي هدف دوري 🐱📦</p>';
+    }
+
+    // Section 3: Shared Household Envelopes
+    const envEl = $('#hbEnvelopesList');
+    if (envEl) {
+      const envs = hb.envelopes || [];
+      envEl.innerHTML = envs.length
+        ? envs
+            .map((env) => {
+              const limit = Math.max(0, Number(env.limit) || 0);
+              const spent = Math.max(0, Number(env.spent) || 0);
+              const pct = limit > 0 ? Math.min(100, Math.round((spent / limit) * 100)) : (spent > 0 ? 100 : 0);
+              const remaining = limit - spent;
+              const isOver = limit > 0 ? spent > limit : spent > 0;
+              const isWarn = !isOver && limit > 0 && pct >= 80;
+              const stateCls = isOver ? 'is-over' : isWarn ? 'is-warning' : '';
+              return `
+          <div class="hb-env-card ${stateCls}">
+            <div class="flex-between" style="gap:6px;">
+              <strong style="font-size:0.9rem;">${escapeHtml(env.name)}</strong>
+              <div class="flex-gap" style="flex-shrink:0;">
+                <span class="badge ${isOver ? 'badge-rose' : isWarn ? 'badge-gold' : 'badge-mint'}">
+                  ${isOver ? `تجاوز بـ ${Math.abs(remaining).toLocaleString('ar-SA')} ر.س` : `متبقي ${remaining.toLocaleString('ar-SA')} ر.س`}
+                </span>
+                <button type="button" class="btn btn-sm" data-hb-del-env="${escapeHtml(String(env.id))}" title="حذف الظرف">✕</button>
+              </div>
+            </div>
+            <div>
+              <div class="flex-between mb-6" style="font-size:0.8rem;">
+                <span class="text-muted">المصروف: <strong>${spent.toLocaleString('ar-SA')}</strong> / السقف: <strong>${limit.toLocaleString('ar-SA')}</strong> ر.س</span>
+                <strong>${pct}%</strong>
+              </div>
+              <div class="progress-track"><div class="progress-fill ${stateCls}" style="width:${pct}%"></div></div>
+            </div>
+            <div class="hb-env-actions">
+              <label class="hb-env-limit-wrap" title="تعديل السقف الشهري">
+                <span class="text-muted">السقف:</span>
+                <input type="number" class="hb-env-limit-input" min="0" step="50" value="${limit}" data-hb-env-limit="${escapeHtml(String(env.id))}" />
+              </label>
+              <input type="number" class="hb-env-spend-input" min="1" step="5" placeholder="مبلغ" data-hb-env-spend-input="${escapeHtml(String(env.id))}" aria-label="مبلغ الصرف لـ ${escapeHtml(env.name)}" />
+              <button type="button" class="btn btn-sm btn-peach" data-hb-env-spend="${escapeHtml(String(env.id))}">+ تسجيل صرف</button>
+            </div>
+          </div>`;
+            })
+            .join('')
+        : '<p class="text-muted">لا توجد أظرف مصروف بعد — أضيفي أول ظرف من الأسفل 🗂️</p>';
+    }
+  };
+
   const renderFinance = () => {
+    renderHouseholdBudget();
     renderMonthlyInsights();
     const f = App.state.finance;
     $('#pctEssentials').value = f.pctEssentials;
@@ -20446,6 +22026,424 @@ window.AuraApp = (() => {
       saveState();
       renderHome();
       showToast('🐱 تم تحديث مخزون قطتكِ الصغيرة!');
+    });
+
+    // ---- v53: Comprehensive Household Monthly Budget Events ----
+    if ($('#hbMonthlyIncomeInput')) {
+      $('#hbMonthlyIncomeInput').addEventListener('input', (e) => {
+        const hb = ensureHouseholdBudgetState();
+        hb.monthlyIncome = Math.max(0, Number(e.target.value) || 0);
+        saveState();
+        updateHouseholdBudgetKpis();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+      });
+    }
+
+    if ($('#hbPersonalPctInput')) {
+      $('#hbPersonalPctInput').addEventListener('input', (e) => {
+        const hb = ensureHouseholdBudgetState();
+        const pct = Math.max(1, Math.min(40, Number(e.target.value) || 10));
+        hb.personalFunAllowance.suggestedPct = pct;
+        if ($('#hbSuggestPctLabel')) $('#hbSuggestPctLabel').textContent = pct;
+        saveState();
+      });
+    }
+
+    if ($('#hbWifeLimitInput')) {
+      $('#hbWifeLimitInput').addEventListener('input', (e) => {
+        const hb = ensureHouseholdBudgetState();
+        hb.personalFunAllowance.wifeLimit = Math.max(0, Number(e.target.value) || 0);
+        saveState();
+        updateHouseholdBudgetKpis();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+      });
+    }
+
+    if ($('#hbHusbandLimitInput')) {
+      $('#hbHusbandLimitInput').addEventListener('input', (e) => {
+        const hb = ensureHouseholdBudgetState();
+        hb.personalFunAllowance.husbandLimit = Math.max(0, Number(e.target.value) || 0);
+        saveState();
+        updateHouseholdBudgetKpis();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+      });
+    }
+
+    if ($('#hbAutoSuggestPersonalBtn')) {
+      $('#hbAutoSuggestPersonalBtn').addEventListener('click', (e) => {
+        const m = computeHouseholdBudgetMetrics();
+        if (m.income <= 0) {
+          if ($('#hbMonthlyIncomeInput')) $('#hbMonthlyIncomeInput').focus();
+          return showToast('أدخلي إجمالي الدخل الشهري المشترك أولاً لاقتراح الحد المناسب 🤍');
+        }
+        const pct = Math.max(1, Math.min(40, Number(m.hb.personalFunAllowance.suggestedPct) || 10));
+        const baseAmount = m.surplusBeforePersonal > 0 ? m.surplusBeforePersonal : m.income;
+        const suggested = Math.max(50, Math.round((baseAmount * (pct / 100)) / 10) * 10);
+        m.hb.personalFunAllowance.wifeLimit = suggested;
+        m.hb.personalFunAllowance.husbandLimit = suggested;
+        saveState();
+        burstSparkles(e.clientX, e.clientY);
+        renderHouseholdBudget();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast(`🤍✨ تم ضبط الحد الشخصي العادل لكلٍ منكما على ${suggested.toLocaleString('ar-SA')} ر.س (${pct}%)`);
+      });
+    }
+
+    // Add Fixed Bill
+    const addFixedBill = (e) => {
+      const nameEl = $('#hbNewBillNameInput');
+      const amtEl = $('#hbNewBillAmountInput');
+      const name = nameEl ? nameEl.value.trim() : '';
+      if (!name) return showToast('اكتبي اسم الالتزام الثابت أولاً 📋');
+      const amount = Math.max(0, Number(amtEl && amtEl.value) || 0);
+      const hb = ensureHouseholdBudgetState();
+      hb.fixedBills.push({ id: `fb-${Date.now()}`, name, amount, paid: false });
+      if (nameEl) nameEl.value = '';
+      if (amtEl) amtEl.value = '';
+      if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      saveState();
+      renderHouseholdBudget();
+      if (App.renderCollapsedCards) App.renderCollapsedCards();
+      showToast(`📋 تمت إضافة "${name}" إلى الفواتير الثابتة`);
+    };
+    if ($('#hbAddBillBtn')) $('#hbAddBillBtn').addEventListener('click', addFixedBill);
+    if ($('#hbNewBillNameInput')) {
+      $('#hbNewBillNameInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); addFixedBill(e); }
+      });
+    }
+
+    // Add Sinking Fund
+    const addSinkingFund = (e) => {
+      const nameEl = $('#hbNewSfNameInput');
+      const targetEl = $('#hbNewSfTargetInput');
+      const monthsEl = $('#hbNewSfMonthsInput');
+      const name = nameEl ? nameEl.value.trim() : '';
+      const targetAmount = Math.max(0, Number(targetEl && targetEl.value) || 0);
+      const cycleMonths = Math.max(1, parseInt(monthsEl && monthsEl.value, 10) || 4);
+      if (!name || targetAmount <= 0) return showToast('أدخلي اسم المخصص الدوري وتكلفته بالريال 🐱📦');
+      const hb = ensureHouseholdBudgetState();
+      hb.sinkingFunds.push({
+        id: `sf-${Date.now()}`,
+        name,
+        cycleMonths,
+        targetAmount,
+        savedAmount: 0
+      });
+      if (nameEl) nameEl.value = '';
+      if (targetEl) targetEl.value = '';
+      if (monthsEl) monthsEl.value = '4';
+      if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      saveState();
+      renderHouseholdBudget();
+      if (App.renderCollapsedCards) App.renderCollapsedCards();
+      showToast(`📦 تمت إضافة المخصص الدوري "${name}" (كل ${cycleMonths} أشهر)`);
+    };
+    if ($('#hbAddSfBtn')) $('#hbAddSfBtn').addEventListener('click', addSinkingFund);
+
+    // Add Household Envelope
+    const addEnvelope = (e) => {
+      const nameEl = $('#hbNewEnvNameInput');
+      const limitEl = $('#hbNewEnvLimitInput');
+      const name = nameEl ? nameEl.value.trim() : '';
+      if (!name) return showToast('اكتبي اسم ظرف المصروف أولاً 🗂️');
+      const limit = Math.max(0, Number(limitEl && limitEl.value) || 0);
+      const hb = ensureHouseholdBudgetState();
+      hb.envelopes.push({ id: `env-${Date.now()}`, name, limit, spent: 0 });
+      if (nameEl) nameEl.value = '';
+      if (limitEl) limitEl.value = '';
+      if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      saveState();
+      renderHouseholdBudget();
+      if (App.renderCollapsedCards) App.renderCollapsedCards();
+      showToast(`🗂️ تمت إضافة ظرف "${name}" بسقف ${limit.toLocaleString('ar-SA')} ر.س`);
+    };
+    if ($('#hbAddEnvBtn')) $('#hbAddEnvBtn').addEventListener('click', addEnvelope);
+    if ($('#hbNewEnvNameInput')) {
+      $('#hbNewEnvNameInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); addEnvelope(e); }
+      });
+    }
+
+    // Smart New-Month Reset (resets bills paid & envelopes spent, preserves sinkingFunds!)
+    const resetHouseholdNewMonth = (e) => {
+      const hb = ensureHouseholdBudgetState();
+      const prevSnapshot = {
+        lastResetMonth: hb.lastResetMonth,
+        billsPaid: hb.fixedBills.map((b) => ({ id: b.id, paid: b.paid })),
+        envSpent: hb.envelopes.map((env) => ({ id: env.id, spent: env.spent }))
+      };
+      hb.fixedBills.forEach((b) => { b.paid = false; });
+      hb.envelopes.forEach((env) => { env.spent = 0; });
+      hb.lastResetMonth = todayISO().slice(0, 7);
+      if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      saveState();
+      renderHouseholdBudget();
+      if (App.renderCollapsedCards) App.renderCollapsedCards();
+      showToast('↺ تم تصفير الفواتير والأظرف لبداية شهر جديد مع الحفاظ على رصيد ادخار القطة 🐱✨', {
+        onUndo: () => {
+          hb.lastResetMonth = prevSnapshot.lastResetMonth;
+          prevSnapshot.billsPaid.forEach((p) => {
+            const found = hb.fixedBills.find((b) => b.id === p.id);
+            if (found) found.paid = p.paid;
+          });
+          prevSnapshot.envSpent.forEach((p) => {
+            const found = hb.envelopes.find((env) => env.id === p.id);
+            if (found) found.spent = p.spent;
+          });
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast('↩️ تم التراجع عن تصفير الشهر');
+        }
+      });
+    };
+    if ($('#hbNewMonthResetBtn')) $('#hbNewMonthResetBtn').addEventListener('click', resetHouseholdNewMonth);
+    if ($('#hbBannerResetBtn')) $('#hbBannerResetBtn').addEventListener('click', resetHouseholdNewMonth);
+
+    // Delegated Clicks inside #householdBudgetCard
+    document.addEventListener('click', (e) => {
+      const hbCard = e.target.closest('#householdBudgetCard');
+      if (!hbCard) return;
+      const hb = ensureHouseholdBudgetState();
+
+      const toggleBill = e.target.closest('[data-hb-toggle-bill]');
+      if (toggleBill) {
+        const bill = hb.fixedBills.find((b) => String(b.id) === String(toggleBill.dataset.hbToggleBill));
+        if (bill) {
+          bill.paid = !bill.paid;
+          if (bill.paid) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+        }
+        return;
+      }
+
+      const delBill = e.target.closest('[data-hb-del-bill]');
+      if (delBill) {
+        const idx = hb.fixedBills.findIndex((b) => String(b.id) === String(delBill.dataset.hbDelBill));
+        if (idx >= 0) {
+          const [removed] = hb.fixedBills.splice(idx, 1);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(`🗑️ تم حذف الالتزام "${removed.name}"`, {
+            onUndo: () => {
+              hb.fixedBills.splice(idx, 0, removed);
+              saveState();
+              renderHouseholdBudget();
+              if (App.renderCollapsedCards) App.renderCollapsedCards();
+            }
+          });
+        }
+        return;
+      }
+
+      const saveSf = e.target.closest('[data-hb-sf-save]');
+      if (saveSf) {
+        const sf = hb.sinkingFunds.find((x) => String(x.id) === String(saveSf.dataset.hbSfSave));
+        if (sf) {
+          const prevSaved = Number(sf.savedAmount) || 0;
+          const share = Math.round(Math.max(0, Number(sf.targetAmount) || 0) / Math.max(1, parseInt(sf.cycleMonths, 10) || 4));
+          if (share <= 0) return showToast('حدّدي تكلفة الطلبية أولاً لحساب حصة الشهر');
+          sf.savedAmount = prevSaved + share;
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(`✨ تم تجنيب ${share.toLocaleString('ar-SA')} ر.س لـ "${sf.name}"`, {
+            onUndo: () => {
+              sf.savedAmount = prevSaved;
+              saveState();
+              renderHouseholdBudget();
+              if (App.renderCollapsedCards) App.renderCollapsedCards();
+            }
+          });
+        }
+        return;
+      }
+
+      const orderSf = e.target.closest('[data-hb-sf-order]');
+      if (orderSf) {
+        const sf = hb.sinkingFunds.find((x) => String(x.id) === String(orderSf.dataset.hbSfOrder));
+        if (sf) {
+          const prevSaved = Number(sf.savedAmount) || 0;
+          sf.savedAmount = 0;
+          const isCatOrder = sf.id === 'sf-cat4m' || String(sf.name || '').includes('القطة') || String(sf.name || '').includes('قطة');
+          let catInvEntryId = null;
+          if (isCatOrder) {
+            if (!Array.isArray(App.state.catInventory)) App.state.catInventory = [];
+            catInvEntryId = Date.now();
+            App.state.catInventory.unshift({
+              id: catInvEntryId,
+              name: `${sf.name}`,
+              date: todayISO(),
+              note: `طلبية دورية كل ${sf.cycleMonths} أشهر (${Number(sf.targetAmount || 0).toLocaleString('ar-SA')} ر.س)`
+            });
+          }
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHouseholdBudget();
+          if (isCatOrder) renderHome();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(
+            isCatOrder
+              ? `🐱📦 تم تسجيل الطلبية في سجل القطة (تبويب بيتي وقطتي) وتصفير العداد للدورة القادمة!`
+              : `🔄 تم تصفير "${sf.name}" للدورة القادمة بنجاح!`,
+            {
+              onUndo: () => {
+                sf.savedAmount = prevSaved;
+                if (catInvEntryId && Array.isArray(App.state.catInventory)) {
+                  App.state.catInventory = App.state.catInventory.filter((i) => i.id !== catInvEntryId);
+                }
+                saveState();
+                renderHouseholdBudget();
+                if (isCatOrder) renderHome();
+                if (App.renderCollapsedCards) App.renderCollapsedCards();
+              }
+            }
+          );
+        }
+        return;
+      }
+
+      const delSf = e.target.closest('[data-hb-del-sf]');
+      if (delSf) {
+        const idx = hb.sinkingFunds.findIndex((x) => String(x.id) === String(delSf.dataset.hbDelSf));
+        if (idx >= 0) {
+          const [removed] = hb.sinkingFunds.splice(idx, 1);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(`🗑️ تم حذف المخصص "${removed.name}"`, {
+            onUndo: () => {
+              hb.sinkingFunds.splice(idx, 0, removed);
+              saveState();
+              renderHouseholdBudget();
+              if (App.renderCollapsedCards) App.renderCollapsedCards();
+            }
+          });
+        }
+        return;
+      }
+
+      const spendEnvBtn = e.target.closest('[data-hb-env-spend]');
+      if (spendEnvBtn) {
+        const envId = spendEnvBtn.dataset.hbEnvSpend;
+        const env = hb.envelopes.find((x) => String(x.id) === String(envId));
+        if (!env) return;
+        const card = spendEnvBtn.closest('.hb-env-card');
+        const amtInput = card ? card.querySelector(`[data-hb-env-spend-input="${CSS.escape(String(envId))}"]`) : null;
+        let amount = amtInput ? Number(amtInput.value) : 0;
+        if (!amount || amount <= 0) {
+          const entered = window.prompt(`تسجيل صرف في ظرف "${env.name}" (بالريال السعودي):`, '');
+          if (entered === null) return;
+          amount = Number(entered);
+        }
+        if (!amount || amount <= 0 || Number.isNaN(amount)) {
+          return showToast('أدخلي مبلغ صرف صحيح بالريال 💸');
+        }
+        const prevEnvSpent = Number(env.spent) || 0;
+        const prevWalletBal = Number(App.state.finance.homeWalletBalance) || 0;
+        env.spent = prevEnvSpent + amount;
+        App.state.finance.homeWalletBalance = Math.max(0, prevWalletBal - amount);
+        if (!Array.isArray(App.state.finance.homeWalletLog)) App.state.finance.homeWalletLog = [];
+        const logEntryId = Date.now();
+        App.state.finance.homeWalletLog.push({
+          id: logEntryId,
+          type: 'deduct',
+          amount,
+          note: `${env.name}`,
+          date: todayISO()
+        });
+        if (amtInput) amtInput.value = '';
+        saveState();
+        renderFinance();
+        if (App.renderOverview) App.renderOverview();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast(`🗂️ تم تسجيل صرف ${amount.toLocaleString('ar-SA')} ر.س في "${env.name}" وربطه بالمحفظة الثانية ✨`, {
+          onUndo: () => {
+            env.spent = prevEnvSpent;
+            App.state.finance.homeWalletBalance = prevWalletBal;
+            App.state.finance.homeWalletLog = (App.state.finance.homeWalletLog || []).filter((l) => l.id !== logEntryId);
+            saveState();
+            renderFinance();
+            if (App.renderOverview) App.renderOverview();
+            if (App.renderCollapsedCards) App.renderCollapsedCards();
+          }
+        });
+        return;
+      }
+
+      const delEnv = e.target.closest('[data-hb-del-env]');
+      if (delEnv) {
+        const idx = hb.envelopes.findIndex((x) => String(x.id) === String(delEnv.dataset.hbDelEnv));
+        if (idx >= 0) {
+          const [removed] = hb.envelopes.splice(idx, 1);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(`🗑️ تم حذف ظرف "${removed.name}"`, {
+            onUndo: () => {
+              hb.envelopes.splice(idx, 0, removed);
+              saveState();
+              renderHouseholdBudget();
+              if (App.renderCollapsedCards) App.renderCollapsedCards();
+            }
+          });
+        }
+      }
+    });
+
+    // Delegated Changes inside #householdBudgetCard (inline bill amounts, sinking targets/months, envelope limits)
+    document.addEventListener('change', (e) => {
+      const hbCard = e.target.closest('#householdBudgetCard');
+      if (!hbCard) return;
+      const hb = ensureHouseholdBudgetState();
+
+      if (e.target.dataset && e.target.dataset.hbBillAmount) {
+        const bill = hb.fixedBills.find((b) => String(b.id) === String(e.target.dataset.hbBillAmount));
+        if (bill) {
+          bill.amount = Math.max(0, Number(e.target.value) || 0);
+          saveState();
+          updateHouseholdBudgetKpis();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+        }
+        return;
+      }
+
+      if (e.target.dataset && e.target.dataset.hbSfTarget) {
+        const sf = hb.sinkingFunds.find((x) => String(x.id) === String(e.target.dataset.hbSfTarget));
+        if (sf) {
+          sf.targetAmount = Math.max(0, Number(e.target.value) || 0);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+        }
+        return;
+      }
+
+      if (e.target.dataset && e.target.dataset.hbSfMonths) {
+        const sf = hb.sinkingFunds.find((x) => String(x.id) === String(e.target.dataset.hbSfMonths));
+        if (sf) {
+          sf.cycleMonths = Math.max(1, parseInt(e.target.value, 10) || 4);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+        }
+        return;
+      }
+
+      if (e.target.dataset && e.target.dataset.hbEnvLimit) {
+        const env = hb.envelopes.find((x) => String(x.id) === String(e.target.dataset.hbEnvLimit));
+        if (env) {
+          env.limit = Math.max(0, Number(e.target.value) || 0);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+        }
+      }
     });
 
     // Finance: Wallet 1 Splitter
@@ -21528,6 +23526,7 @@ window.AuraApp = (() => {
 
   App.renderHome = renderHome;
   App.renderFinance = renderFinance;
+  App.renderHouseholdBudget = renderHouseholdBudget;
   App.renderMonthlyInsights = renderMonthlyInsights;
 
   App.registerRenderer(renderHome);
@@ -21541,8 +23540,8 @@ window.AuraApp = (() => {
 ## 6. js/kitchen-coffee.js
 
 - **المسار:** `js/kitchen-coffee.js`
-- **الوصف:** المطبخ، جداول الوجبات، مكتبتي (3 كتب وصفات + المكتبة الدينية الكاملة App.renderReligiousLibrary + رفع PDF محلي وروابط الكتب الخاصة)، بصمتي، السعرات، الساوردو، والمشتريات
-- **عدد الأسطر:** 5949 سطر | **الحجم:** 274.68 KB
+- **الوصف:** المطبخ، جداول الوجبات، منظّم خطة الأخصائي والتجهيز المسبق (وتيرة التجهيز، مستويات الطبخ، بصمة زوجي، موزّع تنويع البروتين والشوربات، حساب الصافي وإضافة للمقاضي، توليد خطوات يوم التجهيز، وتحليل صورة الخطة بالـ AI والاستيراد التلقائي من الحافظة)، مكتبتي التفاعلية، السعرات، والساوردو
+- **عدد الأسطر:** 7367 سطر | **الحجم:** 343.07 KB
 
 ```javascript
 /* ==========================================================================
@@ -21925,6 +23924,7 @@ window.AuraApp = (() => {
   const renderKitchen = () => {
     const k = App.state.kitchen;
     renderPrepStorageGuide();
+    if (typeof renderMealPrepPlanner === 'function') renderMealPrepPlanner();
     $$('[data-mealprep]').forEach((b) => b.classList.toggle('active', b.dataset.mealprep === k.mealPrepMode));
     const mealStyle = k.mealStyleMode === 'flexible' ? 'flexible' : 'healthy';
     $$('[data-mealstyle]').forEach((b) => b.classList.toggle('active', b.dataset.mealstyle === mealStyle));
@@ -23347,6 +25347,9 @@ window.AuraApp = (() => {
     $$('[data-mealprep]').forEach((btn) => {
       btn.addEventListener('click', () => {
         App.state.kitchen.mealPrepMode = btn.dataset.mealprep;
+        if (App.state.kitchen.mealPrepPlanner) {
+          App.state.kitchen.mealPrepPlanner.cadence = btn.dataset.mealprep === 'split' ? 'split' : 'full';
+        }
         saveState();
         renderKitchen();
       });
@@ -25124,6 +27127,17 @@ window.AuraApp = (() => {
     if ($('#openAddBookRecipeBtn')) {
       $('#openAddBookRecipeBtn').addEventListener('click', () => openBookRecipeForm(null));
     }
+    if ($('#aiAnalyzeRecipeLinkBtn')) {
+      $('#aiAnalyzeRecipeLinkBtn').addEventListener('click', (e) => {
+        if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+        triggerAiRecipeLinkAnalysis();
+      });
+    }
+    if ($('#pasteBookRecipeFromClipboardBtn')) {
+      $('#pasteBookRecipeFromClipboardBtn').addEventListener('click', (e) => {
+        pasteBookRecipeFromClipboard(e);
+      });
+    }
     if ($('#closeBookRecipeFormBtn')) {
       $('#closeBookRecipeFormBtn').addEventListener('click', closeBookRecipeForm);
     }
@@ -25146,6 +27160,7 @@ window.AuraApp = (() => {
           category: $('#bookRecipeCatSelect')?.value || RECIPE_BOOKS_CONFIG[activeRecipeBookKey].categories[0],
           prepStyle: ($('#bookRecipeStyleSelect')?.value === 'normal') ? 'normal' : 'healthy',
           prepTime: ($('#bookRecipeTimeInput')?.value || '').trim(),
+          videoUrl: ($('#bookRecipeVideoInput')?.value || '').trim(),
           ingredients: ($('#bookRecipeIngredientsInput')?.value || '').trim(),
           steps: ($('#bookRecipeStepsInput')?.value || '').trim(),
           notes: ($('#bookRecipeNotesInput')?.value || '').trim()
@@ -25203,6 +27218,17 @@ window.AuraApp = (() => {
           return;
         }
 
+        const scaleBtn = e.target.closest('[data-book-scale]');
+        if (scaleBtn) {
+          const recId = scaleBtn.dataset.bookScaleRec;
+          const factor = parseFloat(scaleBtn.dataset.bookScale);
+          if (recId && !Number.isNaN(factor) && factor > 0) {
+            activeRecipeScaleMap[recId] = factor;
+            renderRecipeBooks();
+          }
+          return;
+        }
+
         const editBtn = e.target.closest('[data-book-edit]');
         if (editBtn) {
           const books = ensureRecipeBooksState();
@@ -25216,6 +27242,7 @@ window.AuraApp = (() => {
           const books = ensureRecipeBooksState();
           const rec = (books[activeRecipeBookKey] || []).find((r) => String(r.id) === grocBtn.dataset.bookGroceries);
           const vKey = rec ? (activeRecipeVariantMap[rec.id] || 'original') : 'original';
+          const scaleFactor = rec ? (activeRecipeScaleMap[rec.id] || 1) : 1;
           const activeIng =
             rec && vKey !== 'original' && rec.variants && rec.variants[vKey] && rec.variants[vKey].ingredients
               ? rec.variants[vKey].ingredients
@@ -25227,7 +27254,8 @@ window.AuraApp = (() => {
           const parts = activeIng
             .split(/[،,\n]+/)
             .map((s) => s.trim())
-            .filter(Boolean);
+            .filter(Boolean)
+            .map((item) => scaleIngredientLine(item, scaleFactor));
           let added = 0;
           parts.forEach((item) => {
             if (addGroceryUnique) {
@@ -25238,9 +27266,10 @@ window.AuraApp = (() => {
             }
           });
           burstSparkles(e.clientX, e.clientY);
+          const scaleSuffix = scaleFactor !== 1 ? ` (كمية ×${scaleFactor})` : '';
           showToast(
             added > 0
-              ? `🛒 تمت إضافة ${added} مكون من "${rec.title}" إلى قائمة المقاضي ✨`
+              ? `🛒 تمت إضافة ${added} مكون من "${rec.title}"${scaleSuffix} إلى قائمة المقاضي ✨`
               : `✅ جميع مكونات "${rec.title}" موجودة بالفعل في قائمة المقاضي`
           );
           return;
@@ -25520,36 +27549,86 @@ window.AuraApp = (() => {
   };
 
   // =========================================================================
-  // 1. Unified 3 Interactive Recipe Books (Open-Book Spread Renderer & Migration)
+  // 1. Unified Interactive Recipe & DIY Books (Open-Book Spread Renderer & v51)
   // =========================================================================
   const RECIPE_BOOKS_CONFIG = {
     meals: {
-      title: '📖 كتاب الوجبات الرئيسية',
+      title: '📖 وجباتي',
       categories: ['فطور', 'غداء', 'عشاء', 'وجبات 5 دقائق', 'ساوردو']
     },
     desserts: {
-      title: '🍰 كتاب الحلويات والسناك',
+      title: '🍰 حلاي',
       categories: ['حلى صحي', 'وصفات بروتين', 'فائض الساوردو', 'سناك سريع']
     },
     drinks: {
-      title: '☕ كتاب القهوة والمشروبات',
+      title: '☕ مشروباتي',
       categories: ['ديتوكس', 'خليط أعشاب', 'قهوة مقطرة', 'شاي', 'مشروبات باردة']
+    },
+    diyCare: {
+      title: '🧴 خلطاتي وعطوري (DIY)',
+      categories: ['ماسكات البشرة', 'خلطات الجسم والترطيب', 'ماسكات الشعر والفروة', 'عناية الأظافر والشفاه', 'عطور ومعطرات منزلية', 'مقشرات لطيفة']
     }
+  };
+
+  const DEFAULT_DIY_MIGRATION_FALLBACK = [
+    {
+      id: 'diy-winter-body-oil',
+      name: 'زيت الجسم الشتوي للترطيب العميق والحريري (آمن للأرتيكاريا)',
+      category: 'زيت جسم',
+      videoUrl: '',
+      ingredients: [
+        'زيت اللوز الحلو النقي (نصف كوب)',
+        'زيت الجوجوبا الطبيعي (ربع كوب)',
+        'فيتامين E - توكوفيرول (كبسولتان)',
+        'زبدة شيا خام غير معطرة (ملعقة اختيارية)'
+      ],
+      steps:
+        'اخلطي زيت اللوز الحلو مع زيت الجوجوبا ومحتوى كبسولتي فيتامين E في عبوة زجاجية داكنة محكمة الإغلاق. يُطبّق مباشرة على بشرة رطبة بعد الاستحمام الدافئ لحبس الترطيب ومنح الجسم نعومة حريرية بدون أي عطور مهيّجة.',
+      urticariaNote: 'خالٍ تماماً من العطور الصناعية والزيوت العطرية المركّزة — اختبري نقطة صغيرة على الساعد قبل الاستخدام الكامل.'
+    },
+    {
+      id: 'diy-nails-jojoba-oil',
+      name: 'زيت تقوية الأظافر واليدين بالجوجوبا وفيتامين E',
+      category: 'عناية أظافر',
+      videoUrl: '',
+      ingredients: [
+        'زيت الجوجوبا النقي (ملعقتان كبيرتان)',
+        'زيت اللوز الحلو النقي (ملعقة صغيرة)',
+        'زيت فيتامين E (كبسولتان)'
+      ],
+      steps:
+        'امزجي زيت الجوجوبا مع زيت اللوز الحلو وزيت فيتامين E في عبوة بفرشاة أو قطّارة نظيفة. دلّكي قطرة واحدة حول كل ظفر والجلد المحيط به واليدين يومياً قبل النوم لتقوية الأظافر ومنع الجفاف والتكسر.',
+      urticariaNote: 'زيوت حاملة نقية ولطيفة جداً على البشرة الحساسة وخالية من العطور.'
+    }
+  ];
+
+  const mapDiyCategoryToBookCat = (rawCat) => {
+    const c = String(rawCat || '').trim();
+    if (RECIPE_BOOKS_CONFIG.diyCare.categories.includes(c)) return c;
+    if (c.includes('جسم') || c.includes('ترطيب')) return 'خلطات الجسم والترطيب';
+    if (c.includes('مقشر')) return 'مقشرات لطيفة';
+    if (c.includes('شعر') || c.includes('فروة')) return 'ماسكات الشعر والفروة';
+    if (c.includes('أظافر') || c.includes('شفاه') || c.includes('يد')) return 'عناية الأظافر والشفاه';
+    if (c.includes('عطر') || c.includes('معطر')) return 'عطور ومعطرات منزلية';
+    if (c.includes('بشرة') || c.includes('وجه') || c.includes('ماسك')) return 'ماسكات البشرة';
+    return 'خلطات الجسم والترطيب';
   };
 
   let activeRecipeBookKey = 'meals';
   let activeRecipeBookCat = 'all';
   let activeRecipeBookPage = 0;
+  let lastAnalyzedRecipeUrl = '';
 
   const ensureRecipeBooksState = () => {
     if (!App.state.kitchen) App.state.kitchen = defaultState().kitchen;
     if (!App.state.kitchen.recipeBooks || typeof App.state.kitchen.recipeBooks !== 'object') {
-      App.state.kitchen.recipeBooks = { migrated: false, meals: [], desserts: [], drinks: [] };
+      App.state.kitchen.recipeBooks = { migrated: false, diyMigrated: false, meals: [], desserts: [], drinks: [], diyCare: [] };
     }
     const rb = App.state.kitchen.recipeBooks;
     if (!Array.isArray(rb.meals)) rb.meals = [];
     if (!Array.isArray(rb.desserts)) rb.desserts = [];
     if (!Array.isArray(rb.drinks)) rb.drinks = [];
+    if (!Array.isArray(rb.diyCare)) rb.diyCare = [];
 
     // One-time safe migration of legacy recipes without losing any saved items
     if (!rb.migrated) {
@@ -25634,7 +27713,505 @@ window.AuraApp = (() => {
       rb.migrated = true;
       if (changed) saveState();
     }
+
+    // One-time safe migration of DIY Beauty Lab recipes into diyCare book
+    if (!rb.diyMigrated) {
+      const sourceDiy =
+        App.state.health && Array.isArray(App.state.health.diyBeautyLab) && App.state.health.diyBeautyLab.length
+          ? App.state.health.diyBeautyLab
+          : DEFAULT_DIY_MIGRATION_FALLBACK;
+      const existingDiyTitles = new Set(
+        rb.diyCare.map((r) => String(r.title || '').trim().toLowerCase())
+      );
+      sourceDiy.forEach((r) => {
+        const title = String(r.name || r.title || '').trim();
+        if (!title || existingDiyTitles.has(title.toLowerCase())) return;
+        existingDiyTitles.add(title.toLowerCase());
+        const ingText = Array.isArray(r.ingredients)
+          ? r.ingredients.map((x) => String(x || '').trim()).filter(Boolean).join('\n')
+          : String(r.ingredients || '').trim();
+        const urticariaText = String(r.urticariaNote || '').trim();
+        const noteText = urticariaText
+          ? `🛡️ تنبيه الأرتيكاريا: ${urticariaText}`
+          : '🛡️ يُفضّل اختبار الخلطة على جزء صغير من الجلد (Patch Test) لمدة 24 ساعة قبل الاستخدام الكامل.';
+        rb.diyCare.push({
+          id: 'rb-mig-diy-' + (r.id || Date.now() + Math.random().toString(36).slice(2, 5)),
+          title,
+          category: mapDiyCategoryToBookCat(r.category),
+          prepStyle: 'healthy',
+          prepTime: '',
+          videoUrl: String(r.videoUrl || '').trim(),
+          ingredients: ingText,
+          steps: String(r.steps || '').trim(),
+          notes: noteText,
+          createdAt: todayISO()
+        });
+      });
+      rb.diyMigrated = true;
+      saveState();
+    }
+
     return rb;
+  };
+
+  // =========================================================================
+  // 1.B Smart Ingredient Safety Checker, Batch Scaler & AI Link Analyzer (v51)
+  // =========================================================================
+  const DIY_IRRITANT_RULES = [
+    {
+      label: 'الليمون المركز',
+      keywords: ['عصير ليمون', 'عصير الليمون', 'ليمون', 'lemon'],
+      negations: ['بدون ليمون', 'خالٍ من الليمون', 'خالي من الليمون'],
+      suggestion: 'ماء الورد النقي أو جل الألوفيرا المهدئ'
+    },
+    {
+      label: 'بيكربونات الصوديوم',
+      keywords: ['بيكربونات الصوديوم', 'بيكربونات', 'صودا الخبز', 'baking soda', 'sodium bicarbonate'],
+      negations: ['بدون بيكربونات'],
+      suggestion: 'الشوفان المطحون الناعم أو الطين الأبيض اللطيف'
+    },
+    {
+      label: 'الزيوت العطرية المركّزة',
+      keywords: ['زيت عطري', 'زيوت عطرية', 'الزيوت العطرية', 'essential oil', 'الزيت العطري'],
+      negations: ['خالٍ من الزيوت العطرية', 'خالي من الزيوت العطرية', 'بدون زيوت عطرية', 'بدون زيت عطري'],
+      suggestion: 'زيت الجوجوبا أو زيت اللوز الحلو النقي'
+    },
+    {
+      label: 'العطور الصناعية',
+      keywords: ['عطر', 'عطور', 'معطر', 'معطرة', 'fragrance', 'parfum', 'perfume'],
+      negations: ['غير معطر', 'غير معطرة', 'بدون عطر', 'بدون عطور', 'خالٍ من العطور', 'خالي من العطور', 'خالية من العطور', 'fragrance-free', 'unscented'],
+      suggestion: 'زيت الجوجوبا أو ماء الورد النقي الطبيعي'
+    },
+    {
+      label: 'الكحول المجفف',
+      keywords: ['كحول', 'إيثانول', 'alcohol', 'ethanol', 'denat'],
+      negations: ['بدون كحول', 'خالٍ من الكحول', 'خالي من الكحول', 'alcohol-free'],
+      suggestion: 'ماء الورد النقي أو الجلسرين النباتي'
+    },
+    {
+      label: 'القرفة',
+      keywords: ['قرفة', 'القرفة', 'دارسين', 'cinnamon'],
+      negations: ['بدون قرفة'],
+      suggestion: 'زيت اللوز الحلو أو الشوفان المهدئ'
+    },
+    {
+      label: 'النعناع الفلفلي',
+      keywords: ['نعناع فلفلي', 'زيت النعناع', 'peppermint', 'menthol', 'منثول'],
+      negations: ['بدون نعناع'],
+      suggestion: 'ماء الورد النقي أو منقوع البابونج البارد'
+    },
+    {
+      label: 'المقشرات القاسية',
+      keywords: ['مقشر قاسي', 'ملح خشن', 'سكر خشن', 'قشر الجوز', 'walnut scrub'],
+      negations: ['مقشر لطيف', 'بدون مقشرات قاسية'],
+      suggestion: 'الشوفان المطحون الناعم مع زيت اللوز الحلو'
+    }
+  ];
+
+  const checkRecipeIngredientsCompatibility = (ingredientsText, bookKey) => {
+    const raw = String(ingredientsText || '').trim();
+    if (!raw) return { safe: true, issues: [] };
+
+    const lines = raw
+      .split(/[،,\n]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const fullLower = raw.toLowerCase();
+    const issues = [];
+    const seenKeys = new Set();
+
+    const addIssue = (ingredient, reason, suggestion) => {
+      const k = `${ingredient.toLowerCase()}|${reason}`;
+      if (seenKeys.has(k)) return;
+      seenKeys.add(k);
+      issues.push({ ingredient, reason, suggestion });
+    };
+
+    const spTriggers =
+      (App.state.health &&
+        App.state.health.skincareProtocol &&
+        Array.isArray(App.state.health.skincareProtocol.urticariaTriggers) &&
+        App.state.health.skincareProtocol.urticariaTriggers.length)
+        ? App.state.health.skincareProtocol.urticariaTriggers
+        : ['العطور القوية (Fragrance/Parfum)', 'الكحول المجفف', 'المقشرات القاسية'];
+
+    // 1. Check user's urticaria triggers across all books (especially diyCare)
+    spTriggers.forEach((trig) => {
+      const trigStr = String(trig || '').trim();
+      if (!trigStr) return;
+      const trigLower = trigStr.toLowerCase();
+      // Extract clean core tokens (ignore short connectors and parentheses)
+      const tokens = trigLower
+        .replace(/[()\/،,]/g, ' ')
+        .split(/\s+/)
+        .map((t) => t.replace(/^ال/, '').trim())
+        .filter((t) => t.length >= 3 && !['القوية', 'المجفف', 'القاسية', 'قوية', 'مجفف', 'قاسية'].includes(t));
+
+      lines.forEach((line) => {
+        const lineLower = line.toLowerCase();
+        const isNegated =
+          lineLower.includes('غير معطر') ||
+          lineLower.includes('بدون عطر') ||
+          lineLower.includes('خالٍ من العطور') ||
+          lineLower.includes('خالي من العطور') ||
+          lineLower.includes('خالية من العطور') ||
+          lineLower.includes('بدون كحول') ||
+          lineLower.includes('خالٍ من الكحول') ||
+          lineLower.includes('خالي من الكحول') ||
+          lineLower.includes('fragrance-free') ||
+          lineLower.includes('alcohol-free');
+        if (isNegated) return;
+
+        const matched =
+          lineLower.includes(trigLower) ||
+          tokens.some((tok) => lineLower.includes(tok));
+        if (matched) {
+          addIssue(
+            trigStr,
+            'مسجّل ضمن مهيّجات الأرتيكاريا لديكِ',
+            bookKey === 'diyCare' ? 'زيت الجوجوبا أو زيت اللوز الحلو أو ماء الورد النقي' : 'استبدليه بمكون لطيف وآمن لبشرتكِ وجسمكِ'
+          );
+        }
+      });
+    });
+
+    // 2. Check common DIY care & perfume irritants
+    if (bookKey === 'diyCare') {
+      DIY_IRRITANT_RULES.forEach((rule) => {
+        lines.forEach((line) => {
+          const lineLower = line.toLowerCase();
+          if (rule.negations.some((neg) => lineLower.includes(neg))) return;
+          if (rule.keywords.some((kw) => lineLower.includes(kw))) {
+            addIssue(rule.label, 'قد يسبب تهيّجاً للبشرة الحساسة أو الأرتيكاريا', rule.suggestion);
+          }
+        });
+      });
+    }
+
+    // 3. For food books (meals, desserts, drinks): check Ja'fari Fiqh + Picky Eater (disliked & sensitive)
+    if (bookKey === 'meals' || bookKey === 'desserts' || bookKey === 'drinks') {
+      lines.forEach((line) => {
+        const fiqhRes = checkFiqhHaram(line);
+        if (fiqhRes && fiqhRes.isHaram) {
+          addIssue(
+            line,
+            `ممنوع فقهياً (${fiqhRes.reason || 'وفق الضوابط الجعفرية'})`,
+            'استبدليه بمكون حلال ومناسب مثل الدجاج أو اللحم الحلال أو سمك ذي فلس'
+          );
+        }
+      });
+
+      const picky = (App.state.kitchen && App.state.kitchen.pickyEater) || {};
+      const disliked = Array.isArray(picky.disliked) ? picky.disliked : [];
+      const sensitive = Array.isArray(picky.sensitive) ? picky.sensitive : [];
+
+      sensitive.forEach((item) => {
+        const norm = normalizeFoodKey(item);
+        if (norm && norm.length >= 2 && fullLower.includes(norm)) {
+          addIssue(item, 'مسجّل في قائمة الأطعمة المسببة للحساسية في بصمتكِ', 'تجنّبيه أو استبدليه ببديل آمن من مفضلاتكِ');
+        }
+      });
+
+      disliked.forEach((item) => {
+        const norm = normalizeFoodKey(item);
+        if (norm && norm.length >= 2 && fullLower.includes(norm)) {
+          addIssue(item, 'مسجّل في قائمة الأطعمة غير المفضلة في بصمتكِ', 'يمكن حذفه أو استبداله بمكون تحبّينه');
+        }
+      });
+    }
+
+    return {
+      safe: issues.length === 0,
+      issues
+    };
+  };
+
+  // Batch Scaler helpers (×0.5 | ×1 | ×2 | ×3)
+  const RECIPE_SCALE_OPTIONS = [
+    { factor: 0.5, label: '×0.5 (تجربة صغيرة)' },
+    { factor: 1, label: '×1 (الأصلية)' },
+    { factor: 2, label: '×2 (مضاعفة)' },
+    { factor: 3, label: '×3 (كمية شهرية)' }
+  ];
+  const activeRecipeScaleMap = {};
+
+  const toWesternDigits = (str) =>
+    String(str || '')
+      .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+      .replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+      .replace(/٫/g, '.');
+
+  const formatScaledNumber = (val) => {
+    if (!Number.isFinite(val)) return '';
+    const rounded = Math.round(val * 100) / 100;
+    const fracMap = { 0.25: '¼', 0.5: '½', 0.75: '¾' };
+    if (fracMap[rounded]) return fracMap[rounded];
+    return String(Number(rounded.toFixed(2)));
+  };
+
+  const scaleIngredientLine = (line, factor) => {
+    const raw = String(line || '');
+    if (!raw || !factor || factor === 1) return raw;
+
+    const normalized = toWesternDigits(raw)
+      .replace(/½/g, ' 1/2 ')
+      .replace(/¼/g, ' 1/4 ')
+      .replace(/¾/g, ' 3/4 ')
+      .replace(/⅓/g, ' 1/3 ')
+      .replace(/⅔/g, ' 2/3 ')
+      .replace(/\s+/g, ' ');
+
+    let replacedNumeric = false;
+    let scaled = normalized.replace(
+      /(\d+)\s+(\d+)\s*\/\s*(\d+)|(\d+)\s*\/\s*(\d+)|(\d+(?:\.\d+)?)/g,
+      (match, mWhole, mNum, mDen, fNum, fDen, plainNum) => {
+        replacedNumeric = true;
+        let value = 0;
+        if (mWhole !== undefined) {
+          const den = parseFloat(mDen);
+          value = den ? parseFloat(mWhole) + parseFloat(mNum) / den : parseFloat(mWhole);
+        } else if (fNum !== undefined) {
+          const den = parseFloat(fDen);
+          value = den ? parseFloat(fNum) / den : parseFloat(fNum);
+        } else {
+          value = parseFloat(plainNum);
+        }
+        return formatScaledNumber(value * factor);
+      }
+    );
+
+    // If no explicit digits were found, scale common Arabic textual measures
+    if (!replacedNumeric) {
+      const wordReplacements = [
+        { re: /نصف\s+(كوب|ملعقة|لتر)/g, base: 0.5 },
+        { re: /ربع\s+(كوب|ملعقة|لتر)/g, base: 0.25 },
+        { re: /ثلاثة أرباع\s+(كوب|ملعقة|لتر)/g, base: 0.75 },
+        { re: /(ملعقتان|ملعقتين)(\s+كبيرتان|\s+صغيرتان|\s+كبيرة|\s+صغيرة)?/g, base: 2, unit: 'ملعقة' },
+        { re: /(كبسولتان|كبسولتين)/g, base: 2, unit: 'كبسولة' },
+        { re: /(كوبان|كوبين)/g, base: 2, unit: 'كوب' }
+      ];
+      for (const rule of wordReplacements) {
+        if (rule.re.test(scaled)) {
+          scaled = scaled.replace(rule.re, (_m, g1, g2) => {
+            const qty = formatScaledNumber(rule.base * factor);
+            if (rule.unit) return `${qty} ${rule.unit}${g2 ? g2.replace(/تان$/, 'ة') : ''}`;
+            return `${qty} ${g1}`;
+          });
+          break;
+        }
+      }
+    }
+
+    return scaled.trim();
+  };
+
+  const triggerAiRecipeLinkAnalysis = () => {
+    const rawInput = window.prompt(
+      '🤖🔗 الصقي رابط الفيديو أو الوصفة (TikTok / YouTube / Instagram / موقع) أو نص الوصفة لتحليلها وتكييفها بالـ AI:'
+    );
+    if (!rawInput || !rawInput.trim()) return;
+    const cleaned = rawInput.trim();
+    if (/^https?:\/\//i.test(cleaned)) {
+      lastAnalyzedRecipeUrl = cleaned;
+    }
+
+    const isDiy = activeRecipeBookKey === 'diyCare';
+    const cfg = RECIPE_BOOKS_CONFIG[activeRecipeBookKey] || RECIPE_BOOKS_CONFIG.meals;
+    let promptText = '';
+
+    if (isDiy) {
+      const triggers =
+        (App.state.health &&
+          App.state.health.skincareProtocol &&
+          Array.isArray(App.state.health.skincareProtocol.urticariaTriggers) &&
+          App.state.health.skincareProtocol.urticariaTriggers.length)
+          ? App.state.health.skincareProtocol.urticariaTriggers
+          : ['العطور القوية (Fragrance/Parfum)', 'الكحول المجفف', 'المقشرات القاسية'];
+
+      promptText = [
+        `أنتِ خبيرة عناية طبيعية وتركيبات منزلية آمنة (DIY) لكتاب «${cfg.title}».`,
+        `حلّلي رابط الوصفة أو النص التالي واستخرجي المكونات والخطوات بدقة:`,
+        cleaned,
+        ``,
+        `🛡️ شروط الأمان ومهيّجات الأرتيكاريا لديّ (يجب فحص كل مكون ضدها):`,
+        triggers.join('، '),
+        ``,
+        `المطلوب:`,
+        `1. استخراج المكونات بالمقادير الواضحة والخطوات من الرابط أو النص.`,
+        `2. فحص كل مكون ضد الأرتيكاريا والبشرة الحساسة، واستبدال أي مكون مهيّج ببديل آمن (مثل زيت الجوجوبا، زيت اللوز الحلو، ماء الورد النقي، الألوفيرا).`,
+        `3. تنسيق الإجابة بالعناوين التالية تماماً لسهولة النسخ واللصق في تطبيقي:`,
+        `اسم الوصفة: [الاسم]`,
+        `المكونات:`,
+        `- [المكون والمقدار]`,
+        `الطريقة:`,
+        `1. [الخطوة]`,
+        `ملاحظات الأمان:`,
+        `[ملخص الأمان والبدائل المقترحة وتنبيه اختبار الحساسية]`
+      ].join('\n');
+    } else {
+      const fiqhRule =
+        (window.AuraSpiritual && window.AuraSpiritual.JAFARI_FIQH_GEMINI_RULE) ||
+        'الالتزام بالضوابط الفقهية الجعفرية في الأطعمة (حلال، سمك ذو فلس، بدون محاريات أو لحم خنزير أو كحول).';
+      const picky = (App.state.kitchen && App.state.kitchen.pickyEater) || {};
+      const disliked = Array.isArray(picky.disliked) && picky.disliked.length ? picky.disliked.join('، ') : 'لا يوجد';
+      const sensitive = Array.isArray(picky.sensitive) && picky.sensitive.length ? picky.sensitive.join('، ') : 'لا يوجد';
+      const conditional = Array.isArray(picky.conditional) && picky.conditional.length ? picky.conditional.join('، ') : 'لا يوجد';
+      const pantryAvail = ((App.state.kitchen && App.state.kitchen.pantry) || [])
+        .filter((p) => p && p.status !== 'out' && p.name)
+        .slice(0, 35)
+        .map((p) => p.name)
+        .join('، ') || 'غير محدد';
+
+      promptText = [
+        `أنتِ شيف ذكية ومساعدة طبخ لكتاب «${cfg.title}».`,
+        `حلّلي رابط الوصفة أو النص التالي واستخرجي الوصفة وعدّليها لتناسب ذوقي وشروطي:`,
+        cleaned,
+        ``,
+        `⚖️ الضوابط الفقهية الجعفرية:`,
+        fiqhRule,
+        ``,
+        `🍽️ بصمتي في الأكل:`,
+        `- لا أحبها (تجنّبيها): ${disliked}`,
+        `- تسبب لي حساسية (ممنوعة): ${sensitive}`,
+        `- أتناولها بشروط: ${conditional}`,
+        ``,
+        `🧺 أبرز المتوفر في مخزوني حالياً:`,
+        pantryAvail,
+        ``,
+        `المطلوب تنسيق النتيجة بالعناوين التالية تماماً لسهولة النسخ واللصق في تطبيقي:`,
+        `اسم الوصفة: [الاسم]`,
+        `المكونات:`,
+        `- [المكون والمقدار]`,
+        `الطريقة:`,
+        `1. [الخطوة]`,
+        `ملاحظات الأمان:`,
+        `[التعديلات المقترحة لتناسب بصمتي والضوابط والمخزون]`
+      ].join('\n');
+    }
+
+    if (typeof App.triggerGoogleAI === 'function') {
+      App.triggerGoogleAI(promptText, isDiy ? 'تحليل رابط خلطة DIY بالـ AI' : 'تحليل وتكييف رابط وصفة بالـ AI');
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(promptText).then(() => {
+        showToast('📋 تم نسخ طلب تحليل الوصفة — الصقيه في Google AI Mode ✨');
+      });
+    }
+  };
+
+  const parseRecipeTextForForm = (rawText) => {
+    const cleanText = String(rawText || '').replace(/\r\n/g, '\n').trim();
+    if (!cleanText) return null;
+
+    const stripMd = (s) => String(s || '').replace(/^[\s#*•\-–—]+/, '').replace(/\*\*/g, '').trim();
+    const lines = cleanText.split('\n');
+
+    let title = '';
+    const ingLines = [];
+    const stepLines = [];
+    const noteLines = [];
+    let detectedUrl = '';
+    let section = 'none';
+
+    lines.forEach((rawLine) => {
+      const line = rawLine.trim();
+      if (!line) return;
+      const urlMatch = line.match(/https?:\/\/[^\s)]+/i);
+      if (urlMatch && !detectedUrl) detectedUrl = urlMatch[0];
+
+      const plain = line.replace(/\*\*/g, '').replace(/^#+\s*/, '').trim();
+
+      if (/^(اسم الوصفة|عنوان الوصفة|الوصفة|العنوان)\s*[:：]/i.test(plain)) {
+        const val = plain.replace(/^(اسم الوصفة|عنوان الوصفة|الوصفة|العنوان)\s*[:：]\s*/i, '').trim();
+        if (val) title = val;
+        section = 'title';
+        return;
+      }
+      if (/^(المكونات|المقادير|المكونات المعدّلة|المكونات الآمنة)\s*[:：]?/i.test(plain)) {
+        const rest = plain.replace(/^(المكونات|المقادير|المكونات المعدّلة|المكونات الآمنة)\s*[:：]?\s*/i, '').trim();
+        if (rest) ingLines.push(stripMd(rest));
+        section = 'ingredients';
+        return;
+      }
+      if (/^(الطريقة|طريقة التحضير|خطوات التحضير|الخطوات|طريقة الاستخدام)\s*[:：]?/i.test(plain)) {
+        const rest = plain.replace(/^(الطريقة|طريقة التحضير|خطوات التحضير|الخطوات|طريقة الاستخدام)\s*[:：]?\s*/i, '').trim();
+        if (rest) stepLines.push(rest);
+        section = 'steps';
+        return;
+      }
+      if (/^(ملاحظات الأمان|ملاحظات|هامش الملاحظات|تنبيه الأرتيكاريا|ملاحظات وتعديلات|البدائل الآمنة)\s*[:：]?/i.test(plain)) {
+        const rest = plain.replace(/^(ملاحظات الأمان|ملاحظات|هامش الملاحظات|تنبيه الأرتيكاريا|ملاحظات وتعديلات|البدائل الآمنة)\s*[:：]?\s*/i, '').trim();
+        if (rest) noteLines.push(stripMd(rest));
+        section = 'notes';
+        return;
+      }
+
+      if (section === 'ingredients') {
+        ingLines.push(stripMd(line));
+      } else if (section === 'steps') {
+        stepLines.push(line.replace(/\*\*/g, '').trim());
+      } else if (section === 'notes') {
+        noteLines.push(stripMd(line));
+      } else if (!title && !/^https?:\/\//i.test(plain)) {
+        title = stripMd(plain);
+      }
+    });
+
+    return {
+      title,
+      ingredients: ingLines.join('\n'),
+      steps: stepLines.join('\n'),
+      notes: noteLines.join('\n'),
+      videoUrl: detectedUrl
+    };
+  };
+
+  const pasteBookRecipeFromClipboard = async (e) => {
+    let text = '';
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
+        text = await navigator.clipboard.readText();
+      }
+    } catch {}
+    if (!text || !text.trim()) {
+      const manual = window.prompt('📋 الصقي نص الوصفة المنسوخ من الذكاء الاصطناعي هنا لتعبئة الحقول تلقائياً:');
+      if (!manual || !manual.trim()) return;
+      text = manual;
+    }
+
+    const parsed = parseRecipeTextForForm(text);
+    if (!parsed) {
+      showToast('لم يُعثر على نص وصفة صالح في الحافظة 📋');
+      return;
+    }
+
+    let filledCount = 0;
+    if (parsed.title && $('#bookRecipeTitleInput')) {
+      $('#bookRecipeTitleInput').value = parsed.title;
+      filledCount++;
+    }
+    if (parsed.ingredients && $('#bookRecipeIngredientsInput')) {
+      $('#bookRecipeIngredientsInput').value = parsed.ingredients;
+      filledCount++;
+    }
+    if (parsed.steps && $('#bookRecipeStepsInput')) {
+      $('#bookRecipeStepsInput').value = parsed.steps;
+      filledCount++;
+    }
+    if (parsed.notes && $('#bookRecipeNotesInput')) {
+      $('#bookRecipeNotesInput').value = parsed.notes;
+      filledCount++;
+    }
+    const videoToUse = parsed.videoUrl || lastAnalyzedRecipeUrl;
+    if (videoToUse && $('#bookRecipeVideoInput') && !$('#bookRecipeVideoInput').value.trim()) {
+      $('#bookRecipeVideoInput').value = videoToUse;
+    }
+
+    if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+    showToast(
+      filledCount > 0
+        ? `📋✨ تم توزيع وتعبئة ${filledCount} حقول من الحافظة تلقائياً! راجعيها واضغطي حفظ.`
+        : '📋 تم لصق النص — يرجى التأكد من تنسيق العناوين (اسم الوصفة، المكونات، الطريقة).'
+    );
   };
 
   const openBookRecipeForm = (recipe = null) => {
@@ -25653,6 +28230,9 @@ window.AuraApp = (() => {
       $('#bookRecipeStyleSelect').value = recipe && recipe.prepStyle === 'normal' ? 'normal' : 'healthy';
     }
     $('#bookRecipeTimeInput').value = recipe ? recipe.prepTime || '' : '';
+    if ($('#bookRecipeVideoInput')) {
+      $('#bookRecipeVideoInput').value = recipe ? recipe.videoUrl || '' : (lastAnalyzedRecipeUrl || '');
+    }
     $('#bookRecipeIngredientsInput').value = recipe ? recipe.ingredients || '' : '';
     $('#bookRecipeStepsInput').value = recipe ? recipe.steps || '' : '';
     $('#bookRecipeNotesInput').value = recipe ? recipe.notes || '' : '';
@@ -25682,6 +28262,7 @@ window.AuraApp = (() => {
     if ($('#bookCountMeals')) $('#bookCountMeals').textContent = String(books.meals.length);
     if ($('#bookCountDesserts')) $('#bookCountDesserts').textContent = String(books.desserts.length);
     if ($('#bookCountDrinks')) $('#bookCountDrinks').textContent = String(books.drinks.length);
+    if ($('#bookCountDiyCare')) $('#bookCountDiyCare').textContent = String(books.diyCare.length);
 
     $$('#recipeBooksTabs [data-book-key]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.bookKey === activeRecipeBookKey);
@@ -25733,13 +28314,14 @@ window.AuraApp = (() => {
         <div class="open-book-empty glass-card-inner">
           <div style="font-size:2rem; margin-bottom:6px;">📖✨</div>
           <strong>${cfg.title} فارغ في هذا التصنيف حالياً</strong>
-          <p class="text-muted mt-4">اضغطي على «+ إضافة وصفة جديدة» لتدوين أول وصفة بأسلوب الكتاب المفتوح!</p>
+          <p class="text-muted mt-4">اضغطي على «+ إضافة وصفة جديدة» أو «🤖🔗 تحليل رابط وصفة بالـ AI» لتدوين أول وصفة بأسلوب الكتاب المفتوح!</p>
         </div>`;
       return;
     }
 
     const rec = filtered[activeRecipeBookPage];
     const activeVariant = activeRecipeVariantMap[rec.id] || 'original';
+    const activeScale = activeRecipeScaleMap[rec.id] || 1;
     const variantData = activeVariant !== 'original' && rec.variants && rec.variants[activeVariant]
       ? rec.variants[activeVariant]
       : { ingredients: '', notes: '' };
@@ -25757,6 +28339,40 @@ window.AuraApp = (() => {
       .split(/[،,\n]+/)
       .map((s) => s.trim())
       .filter(Boolean);
+
+    const scaledIngList = ingList.map((item) => scaleIngredientLine(item, activeScale));
+
+    // Smart Ingredient Safety Checker
+    const safetyCheck = checkRecipeIngredientsCompatibility(effectiveIngredients, activeRecipeBookKey);
+    const safetyBannerHtml = !ingList.length
+      ? ''
+      : safetyCheck.safe
+        ? `<div class="recipe-safety-safe">🟢 جميع المكونات متوافقة وآمنة لكِ ✨</div>`
+        : `<div class="recipe-safety-banner recipe-safety-warn" role="alert">
+            <span>⚠️</span>
+            <div>
+              <strong>تنبيه توافق المكونات:</strong>
+              تم رصد ${safetyCheck.issues.map((i) => `<strong>${escapeHtml(i.ingredient)}</strong>`).join('، ')} — قد يسبب تهيّجاً للأرتيكاريا أو لا يناسب بصمتكِ.
+              <div style="margin-top:4px; font-size:0.79rem;">
+                ${safetyCheck.issues
+                  .map((i) => `<div>• <strong>${escapeHtml(i.ingredient)}:</strong> ${escapeHtml(i.reason)} — 💡 <em>البديل الآمن: ${escapeHtml(i.suggestion)}</em></div>`)
+                  .join('')}
+              </div>
+            </div>
+          </div>`;
+
+    // Batch Scaler Controls
+    const scalerBarHtml = ingList.length
+      ? `<div class="recipe-scaler-bar" role="group" aria-label="ضبط الكميات">
+          <span class="recipe-scaler-label">⚖️ ضبط الكمية:</span>
+          ${RECIPE_SCALE_OPTIONS.map(
+            (opt) =>
+              `<button type="button" class="recipe-scaler-btn ${activeScale === opt.factor ? 'active' : ''}" data-book-scale="${opt.factor}" data-book-scale-rec="${escapeHtml(rec.id)}">${escapeHtml(opt.label)}</button>`
+          ).join('')}
+        </div>`
+      : '';
+
+    const safeVideoUrl = rec.videoUrl && /^https?:\/\//i.test(String(rec.videoUrl).trim()) ? String(rec.videoUrl).trim() : '';
 
     const variantSwitcherHtml = `
       <div class="flex-gap mb-12 recipe-variant-switcher" role="tablist" aria-label="تعدد أذواق الوصفة" style="flex-wrap:wrap;">
@@ -25781,10 +28397,12 @@ window.AuraApp = (() => {
                 <span class="badge badge-gold">${escapeHtml(rec.category || cfg.categories[0])}</span>
                 <span class="badge ${rec.prepStyle === 'normal' ? 'badge-plum' : 'badge-mint'}">${rec.prepStyle === 'normal' ? '😋 عادية' : '🥗 صحية'}</span>
                 ${rec.prepTime ? `<span class="badge badge-sky">⏱️ ${escapeHtml(rec.prepTime)}</span>` : ''}
+                ${activeScale !== 1 ? `<span class="badge badge-plum">⚖️ ×${activeScale}</span>` : ''}
               </div>
               <h3 class="open-book-recipe-title">${escapeHtml(rec.title)}</h3>
             </div>
             <div class="flex-gap" style="flex-wrap:wrap;">
+              ${safeVideoUrl ? `<a href="${escapeHtml(safeVideoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-sky" title="فتح الفيديو المرجعي">🎬 الفيديو المرجعي ↗</a>` : ''}
               <button type="button" class="btn btn-sm btn-mint" data-book-groceries="${escapeHtml(rec.id)}" title="إرسال المكونات إلى قائمة المقاضي">🛒 أضف المكونات للمقاضي</button>
               <button type="button" class="btn btn-sm" data-book-edit="${escapeHtml(rec.id)}" title="تعديل الوصفة">✏️ تعديل</button>
               <button type="button" class="btn btn-icon btn-sm" data-book-del="${escapeHtml(rec.id)}" title="حذف الوصفة">✕</button>
@@ -25795,9 +28413,11 @@ window.AuraApp = (() => {
 
           <div class="open-book-section">
             <strong class="open-book-sec-label">🧺 المكونات (${escapeHtml(activeVariantMeta.label)})</strong>
+            ${safetyBannerHtml}
+            ${scalerBarHtml}
             ${
-              ingList.length
-                ? `<ul class="open-book-ing-list">${ingList.map((i) => `<li>${escapeHtml(i)}</li>`).join('')}</ul>`
+              scaledIngList.length
+                ? `<ul class="open-book-ing-list">${scaledIngList.map((i) => `<li>${escapeHtml(i)}</li>`).join('')}</ul>`
                 : '<p class="text-muted">لم تُسجّل مكونات بعد — اضغطي ✏️ لإضافتها.</p>'
             }
             ${
@@ -27474,7 +30094,803 @@ window.AuraApp = (() => {
     }
   };
 
+  // =========================================================================
+  // v52: Specialist Meal Prep Planner (Mine & Husband) + AI Image Plan Import
+  // =========================================================================
+  const MP_KIND_META = {
+    protein: { icon: '🍗', label: 'بروتين', badge: 'badge-peach' },
+    soup: { icon: '🍲', label: 'شوربة', badge: 'badge-gold' },
+    carb: { icon: '🍚', label: 'كارب/نشويات', badge: 'badge-mint' },
+    salad: { icon: '🥗', label: 'سلطة/خضار', badge: 'badge-sky' }
+  };
+
+  const MP_LEVEL_LABELS = {
+    full_cook: '🍱 طبخ كامل (تسخين فقط Ready-to-Heat)',
+    half: '🍳 نصف طبخة (سلق/تعصيج/شوي أولي)',
+    season_only: '🔪 تنظيف وتتبيل وتقسيم بالجرام فقط'
+  };
+
+  const MP_CADENCE_LABELS = {
+    full: '📦 دفعة واحدة (السبت للأسبوع كامل — 5 أيام)',
+    split: '🔁 دفعتين (السبت 3 أيام + وسط الأسبوع يومين)'
+  };
+
+  const ensureMealPrepPlannerState = () => {
+    const k = App.state.kitchen;
+    if (!k.mealPrepPlanner || typeof k.mealPrepPlanner !== 'object') {
+      k.mealPrepPlanner = {
+        activePerson: 'husband',
+        cadence: k.mealPrepMode === 'split' ? 'split' : 'full',
+        prepLevel: 'half',
+        mySpecs: { proteinGrams: 120, carbGrams: 100, veggiesNote: 'سلطة خضراء مقطعة + خضار مشوية', soupExtras: 'شوربة عدس / خضار', notes: '' },
+        husbandSpecs: { proteinGrams: 180, carbGrams: 150, veggiesNote: 'سلطة خضراء مقطعة بعلبة منفصلة', soupExtras: 'شوربة دجاج وخضار / عدس', notes: '' },
+        husbandFoodFingerprint: { loved: ['صدور دجاج مشوية', 'رز بسمتي', 'سلمون مشوي'], disliked: [], conditional: [] },
+        weeklyPrepPlan: { mine: [], husband: [] },
+        prepStepsChecklist: []
+      };
+    }
+    const mp = k.mealPrepPlanner;
+    mp.activePerson = mp.activePerson === 'mine' ? 'mine' : 'husband';
+    mp.cadence = mp.cadence === 'split' ? 'split' : 'full';
+    if (!['full_cook', 'half', 'season_only'].includes(mp.prepLevel)) mp.prepLevel = 'half';
+    if (!mp.mySpecs || typeof mp.mySpecs !== 'object') mp.mySpecs = { proteinGrams: 120, carbGrams: 100, veggiesNote: '', soupExtras: '', notes: '' };
+    if (!mp.husbandSpecs || typeof mp.husbandSpecs !== 'object') mp.husbandSpecs = { proteinGrams: 180, carbGrams: 150, veggiesNote: '', soupExtras: '', notes: '' };
+    if (!mp.husbandFoodFingerprint || typeof mp.husbandFoodFingerprint !== 'object') {
+      mp.husbandFoodFingerprint = { loved: [], disliked: [], conditional: [] };
+    }
+    ['loved', 'disliked', 'conditional'].forEach((listKey) => {
+      if (!Array.isArray(mp.husbandFoodFingerprint[listKey])) mp.husbandFoodFingerprint[listKey] = [];
+    });
+    if (!mp.weeklyPrepPlan || typeof mp.weeklyPrepPlan !== 'object') mp.weeklyPrepPlan = { mine: [], husband: [] };
+    if (!Array.isArray(mp.weeklyPrepPlan.mine)) mp.weeklyPrepPlan.mine = [];
+    if (!Array.isArray(mp.weeklyPrepPlan.husband)) mp.weeklyPrepPlan.husband = [];
+    if (!Array.isArray(mp.prepStepsChecklist)) mp.prepStepsChecklist = [];
+    return mp;
+  };
+
+  const renderMealPrepPlanner = () => {
+    if (!$('#mealPrepPlannerCard')) return;
+    const mp = ensureMealPrepPlannerState();
+    const person = mp.activePerson;
+    const isHusband = person === 'husband';
+    const specs = isHusband ? mp.husbandSpecs : mp.mySpecs;
+    const items = mp.weeklyPrepPlan[person] || [];
+
+    // Toggle active buttons
+    $$('[data-mp-person]').forEach((b) => b.classList.toggle('active', b.dataset.mpPerson === person));
+    $$('[data-mp-cadence]').forEach((b) => b.classList.toggle('active', b.dataset.mpCadence === mp.cadence));
+    $$('[data-mp-level]').forEach((b) => b.classList.toggle('active', b.dataset.mpLevel === mp.prepLevel));
+
+    if ($('#aiPlanTargetPersonSelect') && document.activeElement !== $('#aiPlanTargetPersonSelect')) {
+      $('#aiPlanTargetPersonSelect').value = person;
+    }
+
+    // Specs Heading & Inputs (skip overwriting while user is typing in that field)
+    if ($('#mpSpecsHeading')) {
+      $('#mpSpecsHeading').textContent = isHusband
+        ? '⚖️ مواصفات خطة الأخصائي لزوجي (بالجرامات للوجبة الواحدة)'
+        : '⚖️ مواصفات خطتي من الأخصائية (بالجرامات للوجبة الواحدة)';
+    }
+    if ($('#mpDistributorHeading')) {
+      $('#mpDistributorHeading').textContent = isHusband
+        ? '🔄 موزّع تنويع الوجبات والبروتين والشوربات للأسبوع (خطة زوجي)'
+        : '🔄 موزّع تنويع الوجبات والبروتين والشوربات للأسبوع (خطتي)';
+    }
+
+    const syncVal = (sel, val) => {
+      const el = $(sel);
+      if (el && document.activeElement !== el) el.value = val ?? '';
+    };
+    syncVal('#mpSpecProtein', specs.proteinGrams ?? '');
+    syncVal('#mpSpecCarb', specs.carbGrams ?? '');
+    syncVal('#mpSpecVeggies', specs.veggiesNote ?? '');
+    syncVal('#mpSpecSoup', specs.soupExtras ?? '');
+    syncVal('#mpSpecNotes', specs.notes ?? '');
+
+    // Husband Food Fingerprint
+    const fpContainer = $('#husbandFingerprintLists');
+    if (fpContainer) {
+      const fp = mp.husbandFoodFingerprint;
+      const fpGroups = [
+        { key: 'loved', label: '😍 يحب ويفضّل', badge: 'badge-mint' },
+        { key: 'disliked', label: '🚫 يكره / ممنوع', badge: 'badge-rose' },
+        { key: 'conditional', label: '🟡 يتقبل بطريقة معينة', badge: 'badge-gold' }
+      ];
+      fpContainer.innerHTML = fpGroups
+        .map((g) => {
+          const list = fp[g.key] || [];
+          return `
+            <div class="mp-fp-group">
+              <div class="mp-fp-group-title">${g.label} (${list.length})</div>
+              <div class="mp-fp-pills">
+                ${
+                  list.length
+                    ? list
+                        .map(
+                          (item, idx) => `
+                          <span class="badge ${g.badge} mp-fp-pill">
+                            ${escapeHtml(item)}
+                            <button type="button" data-del-hfp="${g.key}:${idx}" title="حذف">✕</button>
+                          </span>`
+                        )
+                        .join('')
+                    : '<span class="text-muted" style="font-size:0.75rem;">لا يوجد بعد</span>'
+                }
+              </div>
+            </div>`;
+        })
+        .join('');
+    }
+
+    // Weekly Prep Items List
+    const listEl = $('#mpWeeklyItemsList');
+    if (listEl) {
+      if (!items.length) {
+        listEl.innerHTML = '<p class="text-muted">لم تضيفي أصنافاً للتوزيع بعد — استخدمي الإضافة السريعة أعلاه أو استوردي الخطة من الذكاء الاصطناعي ✨</p>';
+      } else {
+        listEl.innerHTML = items
+          .map((it) => {
+            const meta = MP_KIND_META[it.kind] || MP_KIND_META.protein;
+            const count = Math.max(1, Number(it.count) || 1);
+            const grams = Math.max(0, Number(it.gramsPerBox) || 0);
+            const totalG = count * grams;
+            const totalLabel = totalG >= 1000 ? `${(totalG / 1000).toFixed(2).replace(/\.00$/, '')} كجم` : `${totalG} جم`;
+            return `
+              <div class="mp-item-row">
+                <div class="mp-item-main">
+                  <span class="badge ${meta.badge}">${meta.icon} ${meta.label}</span>
+                  <strong>${escapeHtml(it.item)}</strong>
+                  ${it.marinade ? `<span class="text-muted" style="font-size:0.78rem;">• ${escapeHtml(it.marinade)}</span>` : ''}
+                </div>
+                <div class="mp-item-controls">
+                  <div class="mp-qty-stepper">
+                    <button type="button" class="btn btn-sm" data-mp-dec="${escapeHtml(it.id)}">−</button>
+                    <span><strong>${count}</strong> علبة × ${grams} جم = <strong class="text-gold">${totalLabel}</strong></span>
+                    <button type="button" class="btn btn-sm" data-mp-inc="${escapeHtml(it.id)}">+</button>
+                  </div>
+                  <button type="button" class="btn btn-sm" data-mp-del="${escapeHtml(it.id)}" title="حذف الصنف">✕</button>
+                </div>
+              </div>`;
+          })
+          .join('');
+      }
+    }
+
+    // Auto-Calculated Net Totals Summary Box
+    const totalsEl = $('#mpTotalsSummaryBox');
+    if (totalsEl) {
+      if (!items.length) {
+        totalsEl.innerHTML = '<span class="text-muted">سيظهر هنا ملخص الكميات الصافية الإجمالية تلقائياً عند إضافة الأصناف.</span>';
+      } else {
+        const parts = items.map((it) => {
+          const count = Math.max(1, Number(it.count) || 1);
+          const grams = Math.max(0, Number(it.gramsPerBox) || 0);
+          const totalG = count * grams;
+          return `${count} علبة ${it.item} × ${grams} جم = ${totalG} جم`;
+        });
+        const totalProteinG = items
+          .filter((i) => i.kind === 'protein')
+          .reduce((acc, i) => acc + (Number(i.count) || 1) * (Number(i.gramsPerBox) || 0), 0);
+        const totalSoupBoxes = items
+          .filter((i) => i.kind === 'soup')
+          .reduce((acc, i) => acc + (Number(i.count) || 1), 0);
+        const totalCarbG = items
+          .filter((i) => i.kind === 'carb')
+          .reduce((acc, i) => acc + (Number(i.count) || 1) * (Number(i.gramsPerBox) || 0), 0);
+        const splitHint =
+          mp.cadence === 'split'
+            ? '<div class="mp-split-hint">🔁 نظام الدفعتين مفعّل: جهّزي ~60% (3 أيام) يوم السبت + ~40% (يومين) وسط الأسبوع لحفظ الطزاجة.</div>'
+            : '<div class="mp-split-hint">📦 نظام الدفعة الواحدة مفعّل: تجهيز كامل يوم السبت لـ 5 أيام (احفظي علب اليوم 4 و5 في الفريزر أو أبرد رف).</div>';
+
+        totalsEl.innerHTML = `
+          <div class="mp-totals-header">
+            <strong>📊 صافي احتياجات التجهيز المسبق (${isHusband ? 'خطة زوجي' : 'خطتي'}):</strong>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <span class="badge badge-peach">🍗 إجمالي البروتين: ${totalProteinG >= 1000 ? `${(totalProteinG / 1000).toFixed(2)} كجم` : `${totalProteinG} جم`}</span>
+              ${totalCarbG > 0 ? `<span class="badge badge-mint">🍚 إجمالي الكارب: ${totalCarbG >= 1000 ? `${(totalCarbG / 1000).toFixed(2)} كجم` : `${totalCarbG} جم`}</span>` : ''}
+              ${totalSoupBoxes > 0 ? `<span class="badge badge-gold">🍲 علب الشوربة: ${totalSoupBoxes} علب</span>` : ''}
+              <span class="badge badge-sky">${MP_LEVEL_LABELS[mp.prepLevel]}</span>
+            </div>
+          </div>
+          <div class="mp-totals-equation">${escapeHtml(parts.join(' + '))}</div>
+          ${splitHint}
+        `;
+      }
+    }
+
+    // Prep Steps Checklist
+    const stepsEl = $('#mpPrepStepsContainer');
+    if (stepsEl) {
+      const steps = mp.prepStepsChecklist || [];
+      if (!steps.length) {
+        stepsEl.classList.add('hidden');
+        stepsEl.innerHTML = '';
+      } else {
+        stepsEl.classList.remove('hidden');
+        const doneCount = steps.filter((s) => s.done).length;
+        stepsEl.innerHTML = `
+          <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+            <strong>📋 قائمة خطوات يوم التجهيز (${doneCount}/${steps.length})</strong>
+            <button type="button" class="btn btn-sm" id="clearMpStepsBtn">مسح الخطوات</button>
+          </div>
+          <div class="check-list">
+            ${steps
+              .map(
+                (st) => `
+                <div class="check-item ${st.done ? 'checked' : ''}">
+                  <div class="check-left" data-toggle-mp-step="${escapeHtml(st.id)}">
+                    <span class="custom-check">${st.done ? '✓' : ''}</span>
+                    <span class="check-text">${escapeHtml(st.text)}</span>
+                  </div>
+                </div>`
+              )
+              .join('')}
+          </div>`;
+      }
+    }
+  };
+
+  const addMealPrepToGroceries = () => {
+    const mp = ensureMealPrepPlannerState();
+    const person = mp.activePerson;
+    const items = mp.weeklyPrepPlan[person] || [];
+    if (!items.length) {
+      showToast('⚠️ أضيفي أصنافاً إلى موزّع الأسبوع أولاً ثم اضغطي إضافة للمقاضي.');
+      return;
+    }
+    let added = 0;
+    const existingLower = new Set((App.state.kitchen.groceries || []).map((g) => String(g.text || '').trim().toLowerCase()));
+    items.forEach((it) => {
+      const count = Math.max(1, Number(it.count) || 1);
+      const grams = Math.max(0, Number(it.gramsPerBox) || 0);
+      const totalG = count * grams;
+      const totalStr = totalG >= 1000 ? `${(totalG / 1000).toFixed(2).replace(/\.00$/, '')} كجم` : `${totalG} جم`;
+      const label = `${it.item} (${totalStr} — ${count} علب${it.marinade ? ` • ${it.marinade}` : ''})`;
+      if (!existingLower.has(label.toLowerCase())) {
+        App.state.kitchen.groceries.unshift({
+          id: uid(),
+          text: label,
+          owner: person === 'husband' ? 'husband' : 'mine',
+          done: false
+        });
+        existingLower.add(label.toLowerCase());
+        added++;
+      }
+    });
+    saveState();
+    renderKitchen();
+    burstSparkles();
+    showToast(
+      added > 0
+        ? `🛒 تم إضافة ${added} صنف من احتياجات التجهيز إلى قائمة المشتريات (${person === 'husband' ? 'مشتريات زوجي' : 'مشترياتي'})!`
+        : '✅ جميع أصناف التجهيز موجودة بالفعل في قائمة المشتريات.'
+    );
+  };
+
+  const generatePrepDaySteps = () => {
+    const mp = ensureMealPrepPlannerState();
+    const person = mp.activePerson;
+    const items = mp.weeklyPrepPlan[person] || [];
+    const specs = person === 'husband' ? mp.husbandSpecs : mp.mySpecs;
+    const personLabel = person === 'husband' ? 'زوجي' : 'لي';
+    if (!items.length) {
+      showToast('⚠️ أضيفي أصنافاً في الموزّع أولاً لتوليد خطوات يوم التجهيز.');
+      return;
+    }
+
+    const steps = [];
+    const pushStep = (text) => steps.push({ id: uid(), text, done: false });
+
+    pushStep(`تجهيز الميزان الإلكتروني وعلب الحفظ الزجاجية (${mp.cadence === 'split' ? 'دفعة السبت لـ 3 أيام أولاً' : 'دفعة السبت لـ 5 أيام كاملة'}) — خطة ${personLabel}`);
+
+    const proteins = items.filter((i) => i.kind === 'protein');
+    const soups = items.filter((i) => i.kind === 'soup');
+    const carbs = items.filter((i) => i.kind === 'carb');
+    const salads = items.filter((i) => i.kind === 'salad');
+
+    if (proteins.length) {
+      proteins.forEach((p) => {
+        const totalG = (Number(p.count) || 1) * (Number(p.gramsPerBox) || 0);
+        const marin = p.marinade ? `بتتبيلة (${p.marinade})` : 'بالتتبيلة المفضلة';
+        if (mp.prepLevel === 'season_only') {
+          pushStep(`🔪 تنظيف وتقطيع ${p.item} (${totalG} جم)، تتبيله ${marin}، وتقسيمه في ${p.count} أكياس/علب (${p.gramsPerBox} جم لكل علبة) جاهزاً للطبخ لاحقاً.`);
+        } else if (mp.prepLevel === 'half') {
+          pushStep(`🍳 تتبيل ${p.item} (${totalG} جم) ${marin} ثم طبخه نصف طبخة (سلق/تعصيج/شوي أولي) وتقسيمه إلى ${p.count} علب (${p.gramsPerBox} جم).`);
+        } else {
+          pushStep(`🍱 تتبيل وطبخ ${p.item} (${totalG} جم) ${marin} بالكامل وتبريده ثم توزيعه في ${p.count} علب جاهزة للتسخين (${p.gramsPerBox} جم).`);
+        }
+      });
+    }
+
+    if (soups.length) {
+      soups.forEach((s) => {
+        pushStep(`🍲 طبخ ${s.item} (${s.count} علب × ${s.gramsPerBox} جم${s.marinade ? ` • ${s.marinade}` : ''}) وتركها تبرد تماماً قبل الإغلاق.`);
+      });
+    }
+
+    if (carbs.length) {
+      carbs.forEach((c) => {
+        const totalG = (Number(c.count) || 1) * (Number(c.gramsPerBox) || 0);
+        pushStep(`🍚 تحضير ${c.item} (${totalG} جم إجمالي) وتوزيعه بالميزان في ${c.count} علب (${c.gramsPerBox} جم لكل علبة).`);
+      });
+    }
+
+    if (salads.length || specs.veggiesNote) {
+      const vegText = salads.length
+        ? salads.map((v) => `${v.item} (${v.count} علب)`).join(' + ')
+        : specs.veggiesNote;
+      pushStep(`🥗 غسل وتجفيف وتقطيع الخضار والسلطة (${vegText}) وحفظها بعلب مبطنة بمنديل ورقي مع فصل الصوص.`);
+    }
+
+    pushStep(
+      mp.cadence === 'split'
+        ? '❄️ ترتيب علب الـ 3 أيام الأولى بالثلاجة وتذكير لتجهيز الدفعة الثانية (يومين) وسط الأسبوع.'
+        : '❄️ ترتيب علب أيام (الأحد–الثلاثاء) بالثلاجة، وحفظ علب (الأربعاء–الخميس) بأبرد رف أو بالفريزر.'
+    );
+
+    mp.prepStepsChecklist = steps;
+    saveState();
+    renderMealPrepPlanner();
+    burstSparkles();
+    showToast(`📋 تم توليد ${steps.length} خطوات عملية ليوم التجهيز!`);
+  };
+
+  const syncPrepToMealSchedule = () => {
+    const mp = ensureMealPrepPlannerState();
+    const person = mp.activePerson;
+    const items = mp.weeklyPrepPlan[person] || [];
+    if (!items.length) {
+      showToast('⚠️ لا توجد أصناف في الموزّع لترحيلها.');
+      return;
+    }
+    const summaryLines = [
+      `[${MP_CADENCE_LABELS[mp.cadence]} | ${MP_LEVEL_LABELS[mp.prepLevel]}]`,
+      ...items.map((it) => `• ${it.item}${it.marinade ? ` (${it.marinade})` : ''}: ${it.count} علب × ${it.gramsPerBox} جم`)
+    ].join('\n');
+
+    if (person === 'husband') {
+      App.state.kitchen.husbandMeals = summaryLines;
+      App.state.kitchen.lastUpdatedHusband = todayISO();
+    } else {
+      App.state.kitchen.myMeals = summaryLines;
+      App.state.kitchen.lastUpdatedMy = todayISO();
+    }
+    saveState();
+    renderKitchen();
+    showToast(`📝 تم ترحيل التوزيع إلى ${person === 'husband' ? 'جدول وجبات زوجي' : 'جدول وجباتي'}!`);
+  };
+
+  const buildAiPlanImagePrompt = (targetPerson) => {
+    const mp = ensureMealPrepPlannerState();
+    const isHusband = targetPerson === 'husband';
+    const specs = isHusband ? mp.husbandSpecs : mp.mySpecs;
+    const pe = (App.state.kitchen && App.state.kitchen.pickyEater) || {};
+    const hfp = mp.husbandFoodFingerprint || { loved: [], disliked: [], conditional: [] };
+    const fiqhRule =
+      (window.AuraSpiritual && window.AuraSpiritual.JAFARI_FIQH_GEMINI_RULE) ||
+      'الالتزام التام بأحكام الفقه الجعفري في الطعام: يُسمح من البحريات بالأسماك ذات الفلس والروبيان فقط، ويُمنع الحبار والسلطعون والمحار والطحال والكلى والجيلاتين غير النباتي والفانيليا الكحولية.';
+
+    const fingerprintBlock = isHusband
+      ? [
+          `- 😍 يحب ويفضّل: ${(hfp.loved || []).join('، ') || 'غير محدد'}`,
+          `- 🚫 يكره / ممنوع: ${(hfp.disliked || []).join('، ') || 'لا يوجد'}`,
+          `- 🟡 يتقبل بطريقة معينة: ${(hfp.conditional || []).join('، ') || 'لا يوجد'}`
+        ].join('\n')
+      : [
+          `- 😍 أحب وأفضّل: ${(pe.loved || []).join('، ') || 'غير محدد'}`,
+          `- 🚫 أكره / أتجنب: ${(pe.disliked || []).join('، ') || 'لا يوجد'}`,
+          `- ⚠️ حساسية / أرتيكاريا (ممنوع): ${(pe.sensitive || []).join('، ') || 'لا يوجد'}`,
+          `- 🟡 أتقبّل بطريقة معينة: ${(pe.conditional || []).join('، ') || 'لا يوجد'}`
+        ].join('\n');
+
+    return [
+      `سأرفع لك الآن صورة خطة الأخصائي الغذائية (${isHusband ? 'خطة زوجي' : 'خطتي الشخصية'}) في Gemini أو NotebookLM.`,
+      `المطلوب منك قراءة الجرامات والحصص في الصورة بدقة، ثم اقتراح جدول تجهيز مسبق (Meal Prep) متنوّع لـ 5 أيام عمل يضم عدة مصادر بروتين متنوعة (دجاج، لحم، سمك بفلس أو روبيان...) مع شوربات وسلطات وكارب متوافقة مع:`,
+      `1) البصمة الغذائية لـ (${isHusband ? 'زوجي' : 'لي'}):`,
+      fingerprintBlock,
+      `2) الضوابط الفقهية الجعفرية: ${fiqhRule}`,
+      `3) إعدادات التجهيز الحالية: ${MP_CADENCE_LABELS[mp.cadence]} | مستوى الطبخ: ${MP_LEVEL_LABELS[mp.prepLevel]}`,
+      `4) مواصفات الحصص الحالية (عدّلها حسب الصورة): بروتين ${specs.proteinGrams || 150} جم، كارب ${specs.carbGrams || 120} جم، خضار: ${specs.veggiesNote || 'سلطة'}، شوربة: ${specs.soupExtras || 'شوربة صحية'}.`,
+      ``,
+      `مهم جداً: في نهاية ردك، ولّد قالب الاستيراد المنسق التالي حرفياً (بدون تغيير أسماء المفاتيح) حتى أستورده تلقائياً في تطبيق AuraFlow:`,
+      `[AURAFLOW_PLAN]`,
+      `PERSON: ${isHusband ? 'husband' : 'mine'}`,
+      `PREP_LEVEL: ${mp.prepLevel}`,
+      `CADENCE: ${mp.cadence}`,
+      `PROTEIN_G: ${specs.proteinGrams || 150}`,
+      `CARB_G: ${specs.carbGrams || 120}`,
+      `VEGGIES: سلطة خضراء مقطعة`,
+      `SOUP_EXTRAS: شوربة عدس أو خضار`,
+      `ITEMS:`,
+      `- protein | اسم البروتين | التتبيلة | عدد العلب | الجرام للعلبة`,
+      `- soup | اسم الشوربة | الإضافة أو النكهة | عدد العلب | الجرام للعلبة`,
+      `- carb | اسم الكارب | طريقة التحضير | عدد العلب | الجرام للعلبة`,
+      `- salad | اسم السلطة أو الخضار | التتبيلة/الصوص | عدد العلب | الجرام للعلبة`,
+      `[/AURAFLOW_PLAN]`
+    ].join('\n');
+  };
+
+  const parseAndImportAiMealPlan = (rawText) => {
+    const text = String(rawText || '').trim();
+    if (!text) {
+      showToast('⚠️ النص فارغ! انسخي رد الذكاء الاصطناعي أولاً أو الصقيه في المربع.');
+      return false;
+    }
+
+    const mp = ensureMealPrepPlannerState();
+    const blockMatch = text.match(/\[AURAFLOW_PLAN\]([\s\S]*?)\[\/AURAFLOW_PLAN\]/i);
+    const body = blockMatch ? blockMatch[1].trim() : text;
+
+    // Detect person
+    let targetPerson = ($('#aiPlanTargetPersonSelect') && $('#aiPlanTargetPersonSelect').value) || mp.activePerson;
+    const personMatch = body.match(/PERSON\s*:\s*(mine|husband|لي|لزوجي|زوجي)/i);
+    if (personMatch) {
+      const pVal = personMatch[1].toLowerCase();
+      targetPerson = pVal === 'mine' || pVal === 'لي' ? 'mine' : 'husband';
+    }
+
+    // Detect prep level
+    const levelMatch = body.match(/PREP_LEVEL\s*:\s*(full_cook|half|season_only)/i);
+    if (levelMatch) mp.prepLevel = levelMatch[1].toLowerCase();
+
+    // Detect cadence
+    const cadenceMatch = body.match(/CADENCE\s*:\s*(full|split)/i);
+    if (cadenceMatch) {
+      mp.cadence = cadenceMatch[1].toLowerCase();
+      App.state.kitchen.mealPrepMode = mp.cadence;
+    }
+
+    const specs = targetPerson === 'husband' ? mp.husbandSpecs : mp.mySpecs;
+    const protGMatch = body.match(/PROTEIN_G\s*:\s*(\d+)/i);
+    if (protGMatch) specs.proteinGrams = Number(protGMatch[1]);
+    const carbGMatch = body.match(/CARB_G\s*:\s*(\d+)/i);
+    if (carbGMatch) specs.carbGrams = Number(carbGMatch[1]);
+    const vegMatch = body.match(/VEGGIES\s*:\s*([^\n]+)/i);
+    if (vegMatch) specs.veggiesNote = vegMatch[1].trim();
+    const soupMatch = body.match(/SOUP_EXTRAS\s*:\s*([^\n]+)/i);
+    if (soupMatch) specs.soupExtras = soupMatch[1].trim();
+
+    // Parse pipe-delimited items first
+    const importedItems = [];
+    const lines = body.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+
+    lines.forEach((line) => {
+      if (line.includes('|')) {
+        const cleaned = line.replace(/^[-*•\d.)\s]+/, '').trim();
+        const cols = cleaned.split('|').map((c) => c.trim());
+        if (cols.length >= 2) {
+          let rawKind = cols[0].toLowerCase();
+          let kind = 'protein';
+          if (rawKind.includes('soup') || rawKind.includes('شورب')) kind = 'soup';
+          else if (rawKind.includes('carb') || rawKind.includes('كارب') || rawKind.includes('رز') || rawKind.includes('بطاط')) kind = 'carb';
+          else if (rawKind.includes('salad') || rawKind.includes('سلط') || rawKind.includes('خضار')) kind = 'salad';
+          else if (rawKind.includes('protein') || rawKind.includes('بروتين')) kind = 'protein';
+
+          const itemName = cols[1] || cols[0];
+          const marinade = cols[2] || '';
+          const count = Math.max(1, parseInt(cols[3], 10) || 2);
+          const defaultG = kind === 'protein' ? (specs.proteinGrams || 150) : kind === 'carb' ? (specs.carbGrams || 120) : kind === 'soup' ? 250 : 150;
+          const gramsPerBox = Math.max(10, parseInt(cols[4], 10) || defaultG);
+
+          if (itemName && !/اسم البروتين|اسم الشوربة|اسم الكارب/i.test(itemName)) {
+            importedItems.push({ id: uid(), kind, item: itemName, marinade, count, gramsPerBox });
+          }
+        }
+      }
+    });
+
+    // Fallback parser for general Arabic AI text (e.g. "- 3 علب صدور دجاج × 180 جم")
+    if (!importedItems.length) {
+      lines.forEach((line) => {
+        if (/^(PERSON|PREP_LEVEL|CADENCE|PROTEIN_G|CARB_G|VEGGIES|SOUP_EXTRAS|ITEMS)/i.test(line)) return;
+        const m = line.match(/[-*•]?\s*(\d+)?\s*(?:علب(?:ة|ه)?|حص(?:ة|ص|ه)|وجب(?:ة|ات))?\s*([^\d×x|]+?)(?:\s*[×x]\s*(\d+)\s*(?:جم|غ|g)?)?$/i);
+        if (m && m[2] && m[2].trim().length >= 3) {
+          const itemName = m[2].trim().replace(/[:\-–]+$/, '').trim();
+          const lower = itemName.toLowerCase();
+          let kind = 'protein';
+          if (/شورب|عدس|قرع/.test(lower)) kind = 'soup';
+          else if (/رز|أرز|بطاط|شوفان|باستا|معكرون|كينوا|خبز/.test(lower)) kind = 'carb';
+          else if (/سلط|خضار|تبول|فتوش/.test(lower)) kind = 'salad';
+          const count = Math.max(1, parseInt(m[1], 10) || 2);
+          const defaultG = kind === 'protein' ? (specs.proteinGrams || 150) : kind === 'carb' ? (specs.carbGrams || 120) : 250;
+          const gramsPerBox = Math.max(10, parseInt(m[3], 10) || defaultG);
+          importedItems.push({ id: uid(), kind, item: itemName, marinade: '', count, gramsPerBox });
+        }
+      });
+    }
+
+    if (!importedItems.length) {
+      showToast('⚠️ لم أجد أصنافاً بصيغة [AURAFLOW_PLAN] — جرّبي لصق الرد يدوياً وتأكدي من وجود السطور.');
+      return false;
+    }
+
+    mp.activePerson = targetPerson;
+    mp.weeklyPrepPlan[targetPerson] = importedItems;
+    syncPrepToMealSchedule();
+    saveState();
+    renderKitchen();
+    burstSparkles();
+    showToast(`📥 تم استيراد ${importedItems.length} أصناف وتوزيعها تلقائياً في خطة ${targetPerson === 'husband' ? 'زوجي' : 'خطتي'} وحساب صافي الكميات!`);
+    return true;
+  };
+
+  const bindMealPrepPlannerEvents = () => {
+    const card = $('#mealPrepPlannerCard');
+    if (!card) return;
+
+    // Shortcut to Unified Plans & InBody Archive in Health tab
+    if ($('#gotoUnifiedPlansFromKitchenBtn')) {
+      $('#gotoUnifiedPlansFromKitchenBtn').addEventListener('click', () => {
+        if (App.switchTab) App.switchTab('health');
+        setTimeout(() => {
+          const inbodyCard = $('#inbodyCard');
+          if (inbodyCard && inbodyCard.classList.contains('is-folded')) {
+            const toggleBtn = inbodyCard.querySelector('[data-fold-card]');
+            if (toggleBtn) toggleBtn.click();
+          }
+          const sec = $('#unifiedPlansArchiveSection');
+          if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+      });
+    }
+
+    // Person Switcher
+    $$('[data-mp-person]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mp = ensureMealPrepPlannerState();
+        mp.activePerson = btn.dataset.mpPerson === 'mine' ? 'mine' : 'husband';
+        saveState();
+        renderMealPrepPlanner();
+      });
+    });
+
+    // Cadence Switcher (synced with kitchen.mealPrepMode)
+    $$('[data-mp-cadence]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mp = ensureMealPrepPlannerState();
+        mp.cadence = btn.dataset.mpCadence === 'split' ? 'split' : 'full';
+        App.state.kitchen.mealPrepMode = mp.cadence;
+        saveState();
+        renderKitchen();
+        showToast(mp.cadence === 'split' ? '🔁 تم اختيار وتيرة الدفعتين (السبت + وسط الأسبوع)' : '📦 تم اختيار وتيرة الدفعة الواحدة (السبت للأسبوع كامل)');
+      });
+    });
+
+    // Prep Level Switcher
+    $$('[data-mp-level]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mp = ensureMealPrepPlannerState();
+        if (['full_cook', 'half', 'season_only'].includes(btn.dataset.mpLevel)) {
+          mp.prepLevel = btn.dataset.mpLevel;
+          saveState();
+          renderMealPrepPlanner();
+          showToast(`🔥 مستوى التحضير: ${MP_LEVEL_LABELS[mp.prepLevel]}`);
+        }
+      });
+    });
+
+    // Save Specialist Grams Specs
+    if ($('#saveMpSpecsBtn')) {
+      $('#saveMpSpecsBtn').addEventListener('click', () => {
+        const mp = ensureMealPrepPlannerState();
+        const specs = mp.activePerson === 'husband' ? mp.husbandSpecs : mp.mySpecs;
+        specs.proteinGrams = Math.max(0, Number($('#mpSpecProtein').value) || 0);
+        specs.carbGrams = Math.max(0, Number($('#mpSpecCarb').value) || 0);
+        specs.veggiesNote = ($('#mpSpecVeggies').value || '').trim();
+        specs.soupExtras = ($('#mpSpecSoup').value || '').trim();
+        specs.notes = ($('#mpSpecNotes').value || '').trim();
+        saveState();
+        renderMealPrepPlanner();
+        showToast('💾 تم حفظ مواصفات خطة الأخصائي بالجرامات!');
+      });
+    }
+
+    // Husband Food Fingerprint Add & Delete
+    const addHusbandFp = () => {
+      const inp = $('#husbandFpItemInput');
+      const catSel = $('#husbandFpCategorySelect');
+      if (!inp || !catSel) return;
+      const val = inp.value.trim();
+      const cat = catSel.value;
+      if (!val || !['loved', 'disliked', 'conditional'].includes(cat)) return;
+      const mp = ensureMealPrepPlannerState();
+      if (!mp.husbandFoodFingerprint[cat].includes(val)) {
+        mp.husbandFoodFingerprint[cat].push(val);
+      }
+      inp.value = '';
+      saveState();
+      renderMealPrepPlanner();
+      showToast('🧬 تم تحديث بصمة زوجي الغذائية!');
+    };
+    if ($('#addHusbandFpBtn')) $('#addHusbandFpBtn').addEventListener('click', addHusbandFp);
+    if ($('#husbandFpItemInput')) {
+      $('#husbandFpItemInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addHusbandFp();
+        }
+      });
+    }
+
+    // Auto-fill grams when changing item kind
+    if ($('#mpItemKind')) {
+      $('#mpItemKind').addEventListener('change', () => {
+        const mp = ensureMealPrepPlannerState();
+        const specs = mp.activePerson === 'husband' ? mp.husbandSpecs : mp.mySpecs;
+        const kind = $('#mpItemKind').value;
+        if ($('#mpItemGrams')) {
+          $('#mpItemGrams').value =
+            kind === 'protein' ? (specs.proteinGrams || 150) : kind === 'carb' ? (specs.carbGrams || 120) : kind === 'soup' ? 250 : 150;
+        }
+      });
+    }
+
+    // Add Custom Weekly Prep Item
+    if ($('#addMpItemBtn')) {
+      $('#addMpItemBtn').addEventListener('click', () => {
+        const mp = ensureMealPrepPlannerState();
+        const kind = ($('#mpItemKind') && $('#mpItemKind').value) || 'protein';
+        const item = ($('#mpItemName') && $('#mpItemName').value.trim()) || '';
+        const marinade = ($('#mpItemMarinade') && $('#mpItemMarinade').value.trim()) || '';
+        const count = Math.max(1, parseInt($('#mpItemCount') && $('#mpItemCount').value, 10) || 1);
+        const gramsPerBox = Math.max(10, parseInt($('#mpItemGrams') && $('#mpItemGrams').value, 10) || 150);
+        if (!item) {
+          showToast('⚠️ اكتبي اسم الصنف أولاً (مثلاً: صدور دجاج أو شوربة عدس).');
+          return;
+        }
+        mp.weeklyPrepPlan[mp.activePerson].push({ id: uid(), kind, item, marinade, count, gramsPerBox });
+        if ($('#mpItemName')) $('#mpItemName').value = '';
+        if ($('#mpItemMarinade')) $('#mpItemMarinade').value = '';
+        saveState();
+        renderMealPrepPlanner();
+      });
+    }
+
+    // Action Buttons: Groceries, Steps, Sync Schedule
+    if ($('#addMealPrepToGroceriesBtn')) $('#addMealPrepToGroceriesBtn').addEventListener('click', addMealPrepToGroceries);
+    if ($('#generatePrepStepsBtn')) $('#generatePrepStepsBtn').addEventListener('click', generatePrepDaySteps);
+    if ($('#syncPrepToMealScheduleBtn')) $('#syncPrepToMealScheduleBtn').addEventListener('click', syncPrepToMealSchedule);
+
+    // AI Image Plan Analysis & Auto-Import
+    if ($('#analyzePlanImageAiBtn')) {
+      $('#analyzePlanImageAiBtn').addEventListener('click', () => {
+        const target = ($('#aiPlanTargetPersonSelect') && $('#aiPlanTargetPersonSelect').value) || ensureMealPrepPlannerState().activePerson;
+        const prompt = buildAiPlanImagePrompt(target);
+        if (App.triggerGoogleAI) {
+          App.triggerGoogleAI(prompt, `تحليل صورة خطة ${target === 'husband' ? 'زوجي' : 'الأخصائية'} وتجهيز قالب الاستيراد`);
+        }
+      });
+    }
+
+    if ($('#importAiMealPlanBtn')) {
+      $('#importAiMealPlanBtn').addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.readText) {
+            const clip = await navigator.clipboard.readText();
+            if (clip && clip.trim()) {
+              const ok = parseAndImportAiMealPlan(clip);
+              if (ok) return;
+            }
+          }
+        } catch {
+          // Clipboard permission denied — open manual paste box
+        }
+        if ($('#aiPlanPastePanel')) {
+          $('#aiPlanPastePanel').classList.remove('hidden');
+          if ($('#aiPlanPasteTextarea')) $('#aiPlanPasteTextarea').focus();
+          showToast('📋 الصقي رد الذكاء الاصطناعي في المربع بالأسفل واضغطي «استيراد وتوزيع الخطة».');
+        }
+      });
+    }
+
+    if ($('#toggleAiPlanPasteBtn')) {
+      $('#toggleAiPlanPasteBtn').addEventListener('click', () => {
+        if ($('#aiPlanPastePanel')) $('#aiPlanPastePanel').classList.toggle('hidden');
+      });
+    }
+    if ($('#confirmPasteAiPlanBtn')) {
+      $('#confirmPasteAiPlanBtn').addEventListener('click', () => {
+        const raw = $('#aiPlanPasteTextarea') ? $('#aiPlanPasteTextarea').value : '';
+        if (parseAndImportAiMealPlan(raw)) {
+          if ($('#aiPlanPasteTextarea')) $('#aiPlanPasteTextarea').value = '';
+          if ($('#aiPlanPastePanel')) $('#aiPlanPastePanel').classList.add('hidden');
+        }
+      });
+    }
+    if ($('#clearPasteAiPlanBtn')) {
+      $('#clearPasteAiPlanBtn').addEventListener('click', () => {
+        if ($('#aiPlanPasteTextarea')) $('#aiPlanPasteTextarea').value = '';
+      });
+    }
+
+    // Delegated clicks inside mealPrepPlannerCard
+    card.addEventListener('click', (e) => {
+      const mp = ensureMealPrepPlannerState();
+      const t = e.target;
+
+      // Delete husband fingerprint item
+      const delFp = t.closest('[data-del-hfp]');
+      if (delFp) {
+        const [cat, idxStr] = delFp.dataset.delHfp.split(':');
+        const idx = Number(idxStr);
+        if (mp.husbandFoodFingerprint[cat] && !Number.isNaN(idx)) {
+          mp.husbandFoodFingerprint[cat].splice(idx, 1);
+          saveState();
+          renderMealPrepPlanner();
+        }
+        return;
+      }
+
+      // Quick Preset Chip
+      const presetBtn = t.closest('[data-mp-preset]');
+      if (presetBtn) {
+        const [kind, item, marinade, countStr] = presetBtn.dataset.mpPreset.split('|');
+        const specs = mp.activePerson === 'husband' ? mp.husbandSpecs : mp.mySpecs;
+        const gramsPerBox =
+          kind === 'protein' ? (specs.proteinGrams || 150) : kind === 'carb' ? (specs.carbGrams || 120) : kind === 'soup' ? 250 : 150;
+        mp.weeklyPrepPlan[mp.activePerson].push({
+          id: uid(),
+          kind,
+          item,
+          marinade: marinade || '',
+          count: Math.max(1, Number(countStr) || 2),
+          gramsPerBox
+        });
+        saveState();
+        renderMealPrepPlanner();
+        return;
+      }
+
+      // Increment / Decrement / Delete weekly item
+      const incBtn = t.closest('[data-mp-inc]');
+      if (incBtn) {
+        const found = mp.weeklyPrepPlan[mp.activePerson].find((i) => String(i.id) === incBtn.dataset.mpInc);
+        if (found) {
+          found.count = Math.min(20, (Number(found.count) || 1) + 1);
+          saveState();
+          renderMealPrepPlanner();
+        }
+        return;
+      }
+      const decBtn = t.closest('[data-mp-dec]');
+      if (decBtn) {
+        const found = mp.weeklyPrepPlan[mp.activePerson].find((i) => String(i.id) === decBtn.dataset.mpDec);
+        if (found) {
+          found.count = Math.max(1, (Number(found.count) || 1) - 1);
+          saveState();
+          renderMealPrepPlanner();
+        }
+        return;
+      }
+      const delBtn = t.closest('[data-mp-del]');
+      if (delBtn) {
+        mp.weeklyPrepPlan[mp.activePerson] = mp.weeklyPrepPlan[mp.activePerson].filter((i) => String(i.id) !== delBtn.dataset.mpDel);
+        saveState();
+        renderMealPrepPlanner();
+        return;
+      }
+
+      // Toggle prep step
+      const stepToggle = t.closest('[data-toggle-mp-step]');
+      if (stepToggle) {
+        const st = mp.prepStepsChecklist.find((s) => String(s.id) === stepToggle.dataset.toggleMpStep);
+        if (st) {
+          st.done = !st.done;
+          saveState();
+          renderMealPrepPlanner();
+        }
+        return;
+      }
+      if (t.closest('#clearMpStepsBtn')) {
+        mp.prepStepsChecklist = [];
+        saveState();
+        renderMealPrepPlanner();
+      }
+    });
+  };
+
   App.renderKitchen = renderKitchen;
+  App.renderMealPrepPlanner = renderMealPrepPlanner;
   App.renderShopping = renderShopping;
   App.renderSourdoughPantry = renderSourdoughPantry;
   App.renderDailyCalories = renderDailyCalories;
@@ -27491,6 +30907,7 @@ window.AuraApp = (() => {
   App.registerRenderer(renderHerbalPharmacy);
   App.registerRenderer(renderCoffee);
   App.registerBinder(bindKitchenCoffeeEvents);
+  App.registerBinder(bindMealPrepPlannerEvents);
   App.registerBinder(bindShoppingEvents);
   App.registerBinder(bindReligiousLibraryEvents);
 })();
@@ -27501,8 +30918,8 @@ window.AuraApp = (() => {
 ## 7. js/health-lifestyle.js
 
 - **المسار:** `js/health-lifestyle.js`
-- **الوصف:** الصحة والمكملات، الربط ثنائي الاتجاه مع INCI Beauty، اللياقة والمواعيد، نافذة المزامنة واستعادة اللقطات التلقائية، الملابس والمكياج
-- **عدد الأسطر:** 4514 سطر | **الحجم:** 211.57 KB
+- **الوصف:** الصحة والمكملات، سجل InBody وأرشيف خططي الغذائية وقياسات InBody الموحد وتصدير HTML، قائمة العناية الدورية المربوطة حياً ببطاقة الميزانية الشهرية الشاملة v53، مختبر العناية الطبيعية، اللياقة، والمزامنة
+- **عدد الأسطر:** 5022 سطر | **الحجم:** 238.03 KB
 
 ```javascript
 /* ==========================================================================
@@ -29386,6 +32803,7 @@ window.AuraApp = (() => {
     renderInbodyChart();
     renderInbodyComparison();
     renderInbodyRecordsList();
+    if (typeof renderUnifiedPlansArchive === 'function') renderUnifiedPlansArchive();
     renderWeeklyHealthChart();
 
     // Appointments
@@ -31947,6 +35365,8 @@ window.AuraApp = (() => {
         App.state.health.periodicCareList = care.filter((c) => String(c.id) !== delCare.dataset.delPcare);
         saveState();
         renderPeriodicHealthCare();
+        if (App.renderHouseholdBudget) App.renderHouseholdBudget();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
         return;
       }
 
@@ -31969,6 +35389,8 @@ window.AuraApp = (() => {
         });
         saveState();
         renderPeriodicHealthCare();
+        if (App.renderHouseholdBudget) App.renderHouseholdBudget();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
         showToast(`💅 تمت إضافة "${name}" وتحديث الميزانية الشهرية!`);
       }
     });
@@ -31994,13 +35416,515 @@ window.AuraApp = (() => {
           item.price = Math.max(0, Number(e.target.value) || 0);
           saveState();
           renderPeriodicHealthCare();
+          if (App.renderHouseholdBudget) App.renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
         }
       }
     });
   };
 
+  // =========================================================================
+  // v52: Unified Specialist Nutrition Plans & InBody Archive + HTML Export
+  // =========================================================================
+  let editingSpecialistPlanId = null;
+
+  const ensureSpecialistPlansArchive = () => {
+    if (!App.state.health) App.state.health = {};
+    if (!Array.isArray(App.state.health.specialistPlansArchive)) {
+      App.state.health.specialistPlansArchive = [];
+    }
+    return App.state.health.specialistPlansArchive;
+  };
+
+  const findLinkedInbodyForPlan = (plan) => {
+    const records = (App.state.fitness && Array.isArray(App.state.fitness.inbody)) ? App.state.fitness.inbody : [];
+    if (!records.length) return { rec: null, idx: -1 };
+    if (plan.linkedInbodyId && plan.linkedInbodyId !== 'auto') {
+      const idx = records.findIndex((r) => String(r.id) === String(plan.linkedInbodyId));
+      if (idx !== -1) return { rec: records[idx], idx };
+    }
+    // Exact date match
+    if (plan.date) {
+      const exactIdx = records.findIndex((r) => r.date === plan.date);
+      if (exactIdx !== -1) return { rec: records[exactIdx], idx: exactIdx };
+      // Closest record on or before plan.date
+      const sorted = records
+        .map((rec, idx) => ({ rec, idx }))
+        .filter((x) => x.rec.date)
+        .sort((a, b) => String(a.rec.date).localeCompare(String(b.rec.date)));
+      const onOrBefore = sorted.filter((x) => x.rec.date <= plan.date);
+      if (onOrBefore.length) return onOrBefore[onOrBefore.length - 1];
+    }
+    return { rec: records[records.length - 1], idx: records.length - 1 };
+  };
+
+  const buildUnifiedTimelineCardsHtml = (inModal = false) => {
+    const plans = ensureSpecialistPlansArchive();
+    const inbodyRecords = (App.state.fitness && Array.isArray(App.state.fitness.inbody)) ? App.state.fitness.inbody : [];
+
+    if (!plans.length && !inbodyRecords.length) {
+      return '<p class="text-muted">لا توجد خطط أخصائية أو قياسات InBody محفوظة بعد. اضغطي «➕ حفظ خطة أخصائية جديدة» للبدء ✨</p>';
+    }
+
+    // Build chronological entries: saved plans (with linked InBody) + any InBody records not yet attached to a plan
+    const linkedInbodyIds = new Set();
+    const entries = plans.map((plan) => {
+      const linked = findLinkedInbodyForPlan(plan);
+      if (linked.rec && linked.rec.id) linkedInbodyIds.add(String(linked.rec.id));
+      return {
+        type: 'plan',
+        sortDate: plan.date || (linked.rec && linked.rec.date) || '0000-00-00',
+        plan,
+        inbody: linked.rec,
+        inbodyIdx: linked.idx
+      };
+    });
+
+    inbodyRecords.forEach((rec, idx) => {
+      if (!linkedInbodyIds.has(String(rec.id))) {
+        entries.push({
+          type: 'inbody_only',
+          sortDate: rec.date || '0000-00-00',
+          plan: null,
+          inbody: rec,
+          inbodyIdx: idx
+        });
+      }
+    });
+
+    entries.sort((a, b) => String(b.sortDate).localeCompare(String(a.sortDate)));
+
+    return entries
+      .map((entry) => {
+        const rec = entry.inbody;
+        const plan = entry.plan;
+        const bmiVal = rec ? (rec.bmi || computeAutoBmi(rec.weight) || '--') : '--';
+
+        const inbodyBlock = rec
+          ? `
+            <div class="unified-inbody-strip">
+              <div class="flex-between mb-6" style="flex-wrap:wrap; gap:6px;">
+                <span class="badge badge-sky">📈 قياس InBody (${escapeHtml(rec.date || '--')})</span>
+                ${
+                  entry.inbodyIdx >= 0
+                    ? `<button type="button" class="btn btn-sm btn-gold" data-view-inbody="${entry.inbodyIdx}">عرض التقرير الكامل 📄</button>`
+                    : ''
+                }
+              </div>
+              <div class="inbody-metrics-pills">
+                <span class="inbody-metric-pill">⚖️ الوزن: <strong>${rec.weight ?? '--'} kg</strong></span>
+                <span class="inbody-metric-pill">🔥 الدهون: <strong>${rec.fatMass ?? '--'} kg</strong> (${rec.pbf ?? '--'}%)</span>
+                <span class="inbody-metric-pill">💪 العضلات: <strong>${rec.smm ?? '--'} kg</strong></span>
+                <span class="inbody-metric-pill">📊 BMI: <strong>${bmiVal}</strong></span>
+                ${rec.waistCm ? `<span class="inbody-metric-pill">📐 البطن: <strong>${rec.waistCm} سم</strong></span>` : ''}
+                ${rec.vfl ? `<span class="inbody-metric-pill">🎯 الحشوية: <strong>${rec.vfl}</strong></span>` : ''}
+                ${rec.totalScore ? `<span class="inbody-metric-pill">⭐ النتيجة: <strong>${rec.totalScore}/100</strong></span>` : ''}
+              </div>
+              ${rec.specialistNote && !plan ? `<div class="inbody-specialist-card mt-8"><strong>🩺 ملاحظة الأخصائية:</strong> ${escapeHtml(rec.specialistNote)}</div>` : ''}
+            </div>`
+          : '';
+
+        if (entry.type === 'inbody_only') {
+          return `
+            <div class="unified-timeline-item is-inbody-only">
+              <div class="unified-timeline-dot"></div>
+              <div class="unified-timeline-card">
+                <div class="flex-between mb-6" style="flex-wrap:wrap; gap:6px;">
+                  <strong>📅 زيارة قياس InBody — ${escapeHtml(rec.date || '--')}</strong>
+                  <span class="badge badge-lilac">قياس بدون خطة مربوطة بعد</span>
+                </div>
+                ${inbodyBlock}
+              </div>
+            </div>`;
+        }
+
+        return `
+          <div class="unified-timeline-item">
+            <div class="unified-timeline-dot"></div>
+            <div class="unified-timeline-card">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+                <div>
+                  <strong>🥗 ${escapeHtml(plan.title || 'خطة غذائية من الأخصائية')}</strong>
+                  <div class="text-muted" style="font-size:0.78rem;">📅 تاريخ الزيارة: ${escapeHtml(plan.date || '--')}</div>
+                </div>
+                ${
+                  !inModal
+                    ? `<div class="flex-gap">
+                        <button type="button" class="btn btn-sm" data-edit-sp-plan="${escapeHtml(plan.id)}" title="تعديل الخطة">✏️</button>
+                        <button type="button" class="btn btn-sm" data-del-sp-plan="${escapeHtml(plan.id)}" title="حذف الخطة">✕</button>
+                      </div>`
+                    : ''
+                }
+              </div>
+              ${plan.portionsSummary ? `<div class="unified-plan-portions mb-8"><strong>⚖️ الحصص:</strong> ${escapeHtml(plan.portionsSummary)}</div>` : ''}
+              ${plan.mealsAndSoups ? `<div class="unified-plan-meals mb-8"><strong>🍽️ الوجبات والشوربات:</strong><div class="mt-4" style="white-space:pre-line;">${escapeHtml(plan.mealsAndSoups)}</div></div>` : ''}
+              ${plan.specialistNotes ? `<div class="inbody-specialist-card mb-8"><strong>🩺 ملاحظات الأخصائية:</strong> ${escapeHtml(plan.specialistNotes)}</div>` : ''}
+              ${inbodyBlock}
+            </div>
+          </div>`;
+      })
+      .join('');
+  };
+
+  const renderUnifiedPlansArchive = () => {
+    const timelineEl = $('#unifiedPlansTimeline');
+    if (!timelineEl) return;
+
+    // Populate linked InBody select dropdown
+    const sel = $('#spPlanLinkedInbody');
+    if (sel) {
+      const currentVal = sel.value || 'auto';
+      const records = (App.state.fitness && Array.isArray(App.state.fitness.inbody)) ? App.state.fitness.inbody : [];
+      sel.innerHTML =
+        '<option value="auto">ربط تلقائي (نفس التاريخ أو أحدث قياس)</option>' +
+        records
+          .slice()
+          .reverse()
+          .map(
+            (r) =>
+              `<option value="${escapeHtml(r.id)}">${escapeHtml(r.date || '--')} — الوزن ${r.weight ?? '--'} kg • دهون ${r.pbf ?? '--'}%</option>`
+          )
+          .join('');
+      if ([...sel.options].some((o) => o.value === currentVal)) sel.value = currentVal;
+    }
+
+    timelineEl.innerHTML = buildUnifiedTimelineCardsHtml(false);
+  };
+
+  const openUnifiedPlansAndInbodyModal = () => {
+    const plans = ensureSpecialistPlansArchive();
+    const records = (App.state.fitness && Array.isArray(App.state.fitness.inbody)) ? App.state.fitness.inbody : [];
+    const first = records[0];
+    const latest = records[records.length - 1];
+    const wDiff = first && latest && first.weight && latest.weight ? (latest.weight - first.weight).toFixed(1) : null;
+    const fDiff = first && latest && first.fatMass && latest.fatMass ? (latest.fatMass - first.fatMass).toFixed(1) : null;
+    const mDiff = first && latest && first.smm && latest.smm ? (latest.smm - first.smm).toFixed(1) : null;
+
+    if ($('#unifiedPlansModalSummary')) {
+      $('#unifiedPlansModalSummary').innerHTML = `
+        <div class="inbody-report-grid">
+          <div class="inbody-report-tile"><span class="text-muted">📂 الخطط المحفوظة</span><strong>${plans.length}</strong></div>
+          <div class="inbody-report-tile"><span class="text-muted">📈 قياسات InBody</span><strong>${records.length}</strong></div>
+          <div class="inbody-report-tile"><span class="text-muted">⚖️ التغيّر في الوزن</span><strong>${wDiff !== null ? `${Number(wDiff) > 0 ? '+' : ''}${wDiff} kg` : '--'}</strong></div>
+          <div class="inbody-report-tile"><span class="text-muted">🔥 التغيّر في الدهون</span><strong>${fDiff !== null ? `${Number(fDiff) > 0 ? '+' : ''}${fDiff} kg` : '--'}</strong></div>
+          <div class="inbody-report-tile"><span class="text-muted">💪 التغيّر في العضلات</span><strong>${mDiff !== null ? `${Number(mDiff) > 0 ? '+' : ''}${mDiff} kg` : '--'}</strong></div>
+        </div>`;
+    }
+    if ($('#unifiedPlansModalBody')) {
+      $('#unifiedPlansModalBody').innerHTML = buildUnifiedTimelineCardsHtml(true);
+    }
+    openModal('unifiedPlansAndInbodyModal');
+  };
+
+  const exportUnifiedHealthFile = () => {
+    const plans = ensureSpecialistPlansArchive();
+    const records = (App.state.fitness && Array.isArray(App.state.fitness.inbody)) ? App.state.fitness.inbody : [];
+    const profile = App.state.profile || {};
+    const exportDate = todayISO();
+    const first = records[0];
+    const latest = records[records.length - 1];
+    const wDiff = first && latest && first.weight && latest.weight ? (latest.weight - first.weight).toFixed(1) : '--';
+    const fDiff = first && latest && first.fatMass && latest.fatMass ? (latest.fatMass - first.fatMass).toFixed(1) : '--';
+    const mDiff = first && latest && first.smm && latest.smm ? (latest.smm - first.smm).toFixed(1) : '--';
+
+    const timelineRows = plans
+      .slice()
+      .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
+      .map((plan) => {
+        const linked = findLinkedInbodyForPlan(plan).rec;
+        return `
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>🥗 ${escapeHtml(plan.title || 'خطة غذائية من الأخصائية')}</h3>
+                <div class="muted">📅 تاريخ الزيارة: ${escapeHtml(plan.date || '--')}</div>
+              </div>
+              ${linked ? `<span class="pill">📈 InBody ${escapeHtml(linked.date || '')} • الوزن: ${linked.weight ?? '--'} kg</span>` : ''}
+            </div>
+            ${plan.portionsSummary ? `<p><strong>⚖️ الحصص بالجرام:</strong> ${escapeHtml(plan.portionsSummary)}</p>` : ''}
+            ${plan.mealsAndSoups ? `<div class="box"><strong>🍽️ الوجبات والشوربات:</strong><pre>${escapeHtml(plan.mealsAndSoups)}</pre></div>` : ''}
+            ${plan.specialistNotes ? `<div class="note"><strong>🩺 ملاحظات الأخصائية:</strong> ${escapeHtml(plan.specialistNotes)}</div>` : ''}
+            ${
+              linked
+                ? `<div class="metrics">
+                    <span>⚖️ الوزن: <b>${linked.weight ?? '--'} kg</b></span>
+                    <span>🔥 الدهون: <b>${linked.fatMass ?? '--'} kg (${linked.pbf ?? '--'}%)</b></span>
+                    <span>💪 العضلات: <b>${linked.smm ?? '--'} kg</b></span>
+                    <span>📊 BMI: <b>${linked.bmi || computeAutoBmi(linked.weight) || '--'}</b></span>
+                    ${linked.waistCm ? `<span>📐 محيط البطن: <b>${linked.waistCm} سم</b></span>` : ''}
+                    ${linked.vfl ? `<span>🎯 الدهون الحشوية: <b>${linked.vfl}</b></span>` : ''}
+                    ${linked.totalScore ? `<span>⭐ النتيجة: <b>${linked.totalScore}/100</b></span>` : ''}
+                  </div>`
+                : ''
+            }
+          </div>`;
+      })
+      .join('');
+
+    const inbodyTableRows = records
+      .map(
+        (r) => `
+          <tr>
+            <td>${escapeHtml(r.date || '--')}</td>
+            <td>${r.weight ?? '--'}</td>
+            <td>${r.fatMass ?? '--'}</td>
+            <td>${r.pbf ?? '--'}%</td>
+            <td>${r.smm ?? '--'}</td>
+            <td>${r.bmi || computeAutoBmi(r.weight) || '--'}</td>
+            <td>${r.vfl ?? '--'}</td>
+            <td>${r.waistCm ?? '--'}</td>
+            <td>${r.totalScore ?? '--'}</td>
+            <td>${escapeHtml(r.specialistNote || '—')}</td>
+          </tr>`
+      )
+      .join('');
+
+    const htmlDoc = `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ملف خططي الغذائية وقياسات InBody الموحد — AuraFlow</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+    body { font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif; background: #FDFBF7; color: #2E2938; margin: 0; padding: 24px; line-height: 1.7; }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .hero { background: linear-gradient(135deg, #FFF5EC, #F3EDFF); border: 1px solid #E8DFEE; border-radius: 18px; padding: 22px 24px; margin-bottom: 20px; }
+    .hero h1 { margin: 0 0 6px; font-size: 1.5rem; color: #3D2C4D; }
+    .muted { color: #6E657D; font-size: 0.9rem; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0 24px; }
+    .stat { background: #FFFFFF; border: 1px solid #EAE4F0; border-radius: 12px; padding: 12px; text-align: center; }
+    .stat b { display: block; font-size: 1.2rem; color: #3D2C4D; margin-top: 4px; }
+    .section-title { font-size: 1.15rem; color: #3D2C4D; margin: 24px 0 12px; border-bottom: 2px solid #EDE6F5; padding-bottom: 6px; }
+    .card { background: #FFFFFF; border: 1px solid #EAE4F0; border-radius: 14px; padding: 16px; margin-bottom: 14px; page-break-inside: avoid; }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .card-head h3 { margin: 0; font-size: 1.05rem; }
+    .pill { background: #EEF6FF; color: #255C99; border-radius: 999px; padding: 4px 12px; font-size: 0.82rem; font-weight: 700; }
+    .box { background: #FAF8FC; border-radius: 10px; padding: 10px 12px; margin: 8px 0; }
+    .box pre { margin: 6px 0 0; font-family: inherit; white-space: pre-wrap; }
+    .note { background: #FFF8EB; border-right: 4px solid #E6A94D; border-radius: 8px; padding: 8px 12px; margin: 8px 0; }
+    .metrics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .metrics span { background: #F5F2FA; border-radius: 8px; padding: 4px 10px; font-size: 0.84rem; }
+    table { width: 100%; border-collapse: collapse; background: #FFF; border-radius: 12px; overflow: hidden; font-size: 0.85rem; }
+    th, td { border: 1px solid #EAE4F0; padding: 8px 10px; text-align: center; }
+    th { background: #F4EFFA; color: #3D2C4D; }
+    .print-btn { background: #6D5BD0; color: #fff; border: none; border-radius: 10px; padding: 8px 16px; font-family: inherit; font-weight: 700; cursor: pointer; }
+    @media print { body { background: #FFF; padding: 0; } .no-print { display: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h1>📂 ملف خططي الغذائية وقياسات InBody الموحد</h1>
+          <div class="muted">تصدير من AuraFlow v52 بتاريخ ${escapeHtml(exportDate)} • الطول: ${profile.heightCm || 153} سم • الوزن الهدف: ${profile.targetWeight || 55.4} كجم</div>
+        </div>
+        <button class="print-btn no-print" onclick="window.print()">🖨️ طباعة / حفظ كـ PDF</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="muted">📂 عدد الخطط</span><b>${plans.length}</b></div>
+      <div class="stat"><span class="muted">📈 قياسات InBody</span><b>${records.length}</b></div>
+      <div class="stat"><span class="muted">⚖️ التغيّر بالوزن</span><b>${wDiff !== '--' ? `${Number(wDiff) > 0 ? '+' : ''}${wDiff} kg` : '--'}</b></div>
+      <div class="stat"><span class="muted">🔥 التغيّر بالدهون</span><b>${fDiff !== '--' ? `${Number(fDiff) > 0 ? '+' : ''}${fDiff} kg` : '--'}</b></div>
+      <div class="stat"><span class="muted">💪 التغيّر بالعضلات</span><b>${mDiff !== '--' ? `${Number(mDiff) > 0 ? '+' : ''}${mDiff} kg` : '--'}</b></div>
+    </div>
+
+    <h2 class="section-title">🗓️ السجل الزمني لخطط الأخصائية مقرونة بنتائج InBody</h2>
+    ${timelineRows || '<p class="muted">لا توجد خطط غذائية محفوظة في الأرشيف بعد.</p>'}
+
+    <h2 class="section-title">📊 جدول تطوّر جميع قياسات InBody (من أول زيارة حتى اليوم)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>التاريخ</th><th>الوزن (kg)</th><th>الدهون (kg)</th><th>PBF%</th><th>العضلات (kg)</th><th>BMI</th><th>VFL</th><th>البطن (سم)</th><th>النتيجة</th><th>تعليق الأخصائية</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${inbodyTableRows || '<tr><td colspan="10">لا توجد قياسات مسجلة بعد</td></tr>'}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>`;
+
+    const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `AuraFlow-Unified-Plans-InBody-${exportDate}.html`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    burstSparkles();
+    showToast('⬇️ تم تصدير ملف خططي وقياسات InBody الموحد (HTML جاهز للطباعة أو الحفظ كـ PDF)!');
+  };
+
+  const bindUnifiedPlansArchiveEvents = () => {
+    const sec = $('#unifiedPlansArchiveSection');
+    if (!sec) return;
+
+    const resetPlanForm = () => {
+      editingSpecialistPlanId = null;
+      if ($('#specialistPlanFormHeading')) $('#specialistPlanFormHeading').textContent = '📝 إضافة خطة غذائية من الأخصائية';
+      if ($('#spPlanTitle')) $('#spPlanTitle').value = '';
+      if ($('#spPlanDate')) $('#spPlanDate').value = todayISO();
+      if ($('#spPlanLinkedInbody')) $('#spPlanLinkedInbody').value = 'auto';
+      if ($('#spPlanPortions')) $('#spPlanPortions').value = '';
+      if ($('#spPlanMeals')) $('#spPlanMeals').value = '';
+      if ($('#spPlanNotes')) $('#spPlanNotes').value = '';
+      if ($('#specialistPlanFormPanel')) $('#specialistPlanFormPanel').classList.add('hidden');
+    };
+
+    if ($('#toggleAddSpecialistPlanBtn')) {
+      $('#toggleAddSpecialistPlanBtn').addEventListener('click', () => {
+        const panel = $('#specialistPlanFormPanel');
+        if (!panel) return;
+        const willOpen = panel.classList.contains('hidden');
+        if (willOpen) {
+          resetPlanForm();
+          panel.classList.remove('hidden');
+          if ($('#spPlanTitle')) $('#spPlanTitle').focus();
+        } else {
+          resetPlanForm();
+        }
+      });
+    }
+
+    if ($('#cancelEditSpecialistPlanBtn')) {
+      $('#cancelEditSpecialistPlanBtn').addEventListener('click', resetPlanForm);
+    }
+
+    if ($('#pullPlanFromMealPrepBtn')) {
+      $('#pullPlanFromMealPrepBtn').addEventListener('click', () => {
+        const mp = App.state.kitchen && App.state.kitchen.mealPrepPlanner;
+        if (!mp) {
+          showToast('⚠️ لم يتم تعبئة منظّم خطتي بعد.');
+          return;
+        }
+        const specs = mp.mySpecs || {};
+        const items = (mp.weeklyPrepPlan && mp.weeklyPrepPlan.mine) || [];
+        if ($('#spPlanPortions')) {
+          $('#spPlanPortions').value = `بروتين ${specs.proteinGrams || 120} جم • كارب ${specs.carbGrams || 100} جم • خضار: ${specs.veggiesNote || 'سلطة'} • شوربة: ${specs.soupExtras || 'شوربة صحية'}`;
+        }
+        if ($('#spPlanMeals')) {
+          $('#spPlanMeals').value = items.length
+            ? items.map((i) => `• ${i.item}${i.marinade ? ` (${i.marinade})` : ''}: ${i.count} علب × ${i.gramsPerBox} جم`).join('\n')
+            : (App.state.kitchen.myMeals || '');
+        }
+        if ($('#spPlanNotes') && specs.notes && !$('#spPlanNotes').value) {
+          $('#spPlanNotes').value = specs.notes;
+        }
+        showToast('✨ تم جلب تفاصيل خطتكِ من منظّم التجهيز المسبق!');
+      });
+    }
+
+    if ($('#saveSpecialistPlanBtn')) {
+      $('#saveSpecialistPlanBtn').addEventListener('click', () => {
+        const title = ($('#spPlanTitle') && $('#spPlanTitle').value.trim()) || '';
+        const date = ($('#spPlanDate') && $('#spPlanDate').value) || todayISO();
+        const linkedInbodyId = ($('#spPlanLinkedInbody') && $('#spPlanLinkedInbody').value) || 'auto';
+        const portionsSummary = ($('#spPlanPortions') && $('#spPlanPortions').value.trim()) || '';
+        const mealsAndSoups = ($('#spPlanMeals') && $('#spPlanMeals').value.trim()) || '';
+        const specialistNotes = ($('#spPlanNotes') && $('#spPlanNotes').value.trim()) || '';
+
+        if (!title && !portionsSummary && !mealsAndSoups) {
+          showToast('⚠️ اكتبي عنوان الخطة أو تفاصيل الحصص أولاً.');
+          return;
+        }
+
+        const archive = ensureSpecialistPlansArchive();
+        if (editingSpecialistPlanId) {
+          const existing = archive.find((p) => String(p.id) === String(editingSpecialistPlanId));
+          if (existing) {
+            existing.title = title || 'خطة غذائية من الأخصائية';
+            existing.date = date;
+            existing.linkedInbodyId = linkedInbodyId;
+            existing.portionsSummary = portionsSummary;
+            existing.mealsAndSoups = mealsAndSoups;
+            existing.specialistNotes = specialistNotes;
+          }
+          showToast('💾 تم تحديث الخطة الغذائية في الأرشيف الموحد!');
+        } else {
+          archive.push({
+            id: uid(),
+            title: title || `خطة زيارة ${date}`,
+            date,
+            linkedInbodyId,
+            portionsSummary,
+            mealsAndSoups,
+            specialistNotes
+          });
+          showToast('📂 تم حفظ الخطة وربطها بقياس InBody في الأرشيف الموحد!');
+        }
+
+        saveState();
+        resetPlanForm();
+        renderUnifiedPlansArchive();
+        burstSparkles();
+      });
+    }
+
+    if ($('#openUnifiedPlansModalBtn')) {
+      $('#openUnifiedPlansModalBtn').addEventListener('click', openUnifiedPlansAndInbodyModal);
+    }
+    if ($('#exportUnifiedHealthFileBtn')) {
+      $('#exportUnifiedHealthFileBtn').addEventListener('click', exportUnifiedHealthFile);
+    }
+    if ($('#exportUnifiedHealthFileModalBtn')) {
+      $('#exportUnifiedHealthFileModalBtn').addEventListener('click', exportUnifiedHealthFile);
+    }
+
+    // Delegated clicks for Edit / Delete plan inside Timeline
+    sec.addEventListener('click', (e) => {
+      const editBtn = e.target.closest('[data-edit-sp-plan]');
+      if (editBtn) {
+        const archive = ensureSpecialistPlansArchive();
+        const plan = archive.find((p) => String(p.id) === editBtn.dataset.editSpPlan);
+        if (!plan) return;
+        editingSpecialistPlanId = plan.id;
+        if ($('#specialistPlanFormHeading')) $('#specialistPlanFormHeading').textContent = '✏️ تعديل الخطة الغذائية المحفوظة';
+        if ($('#spPlanTitle')) $('#spPlanTitle').value = plan.title || '';
+        if ($('#spPlanDate')) $('#spPlanDate').value = plan.date || todayISO();
+        if ($('#spPlanLinkedInbody')) $('#spPlanLinkedInbody').value = plan.linkedInbodyId || 'auto';
+        if ($('#spPlanPortions')) $('#spPlanPortions').value = plan.portionsSummary || '';
+        if ($('#spPlanMeals')) $('#spPlanMeals').value = plan.mealsAndSoups || '';
+        if ($('#spPlanNotes')) $('#spPlanNotes').value = plan.specialistNotes || '';
+        if ($('#specialistPlanFormPanel')) $('#specialistPlanFormPanel').classList.remove('hidden');
+        return;
+      }
+
+      const delBtn = e.target.closest('[data-del-sp-plan]');
+      if (delBtn) {
+        const archive = ensureSpecialistPlansArchive();
+        const idx = archive.findIndex((p) => String(p.id) === delBtn.dataset.delSpPlan);
+        if (idx !== -1) {
+          archive.splice(idx, 1);
+          saveState();
+          renderUnifiedPlansArchive();
+          showToast('🗑️ تم حذف الخطة من الأرشيف.');
+        }
+      }
+    });
+
+    // Allow clicking "عرض التقرير الكامل" inside the Unified Modal too
+    if ($('#unifiedPlansModalBody')) {
+      $('#unifiedPlansModalBody').addEventListener('click', (e) => {
+        const viewBtn = e.target.closest('[data-view-inbody]');
+        if (viewBtn) {
+          openInbodyReportModal(Number(viewBtn.dataset.viewInbody));
+        }
+      });
+    }
+  };
+
   App.renderSpecialistStock = renderSpecialistStock;
   App.renderPeriodicHealthCare = renderPeriodicHealthCare;
+  App.renderUnifiedPlansArchive = renderUnifiedPlansArchive;
+  App.exportUnifiedHealthFile = exportUnifiedHealthFile;
 
   App.renderHealth = renderHealth;
   App.renderSkincareProtocol = renderSkincareProtocol;
@@ -32018,6 +35942,7 @@ window.AuraApp = (() => {
   App.registerRenderer(renderWardrobe);
   App.registerRenderer(renderVault);
   App.registerBinder(bindHealthLifestyleEvents);
+  App.registerBinder(bindUnifiedPlansArchiveEvents);
 })();
 ```
 
@@ -32995,8 +36920,8 @@ window.AuraSpiritual = (() => {
 ## 9. sync.js
 
 - **المسار:** `sync.js`
-- **الوصف:** طبقة التخزين المحلي (SCHEMA_VERSION v9)، حفظ ومزامنة customBooks وreadingBookmark وreligiousFontPct، اللقطات التلقائية، وتصدير/استيراد JSON
-- **عدد الأسطر:** 1324 سطر | **الحجم:** 57.80 KB
+- **الوصف:** طبقة التخزين المحلي (SCHEMA_VERSION v11)، حفظ ومزامنة وترحيل finance.householdBudget دون مساس بأي بيانات سابقة، اللقطات التلقائية، وتصدير/استيراد JSON
+- **عدد الأسطر:** 1434 سطر | **الحجم:** 63.99 KB
 
 ```javascript
 /* ==========================================================================
@@ -33015,7 +36940,7 @@ window.AuraSync = (() => {
   const SNAPSHOTS_KEY = 'auraflow_auto_snapshots_v1';
   const MAX_SNAPSHOTS = 5;
   const SNAPSHOT_INTERVAL_MS = 6 * 60 * 60 * 1000; // 6 hours
-  const SCHEMA_VERSION = 9;
+  const SCHEMA_VERSION = 11;
   const DEFAULT_SUPABASE_URL = '';
   const DEFAULT_SUPABASE_KEY = '';
   const SUPABASE_BACKUP_TABLE = 'auraflow_backup';
@@ -33210,6 +37135,57 @@ window.AuraSync = (() => {
       merged.finance.reverseTamara = base.finance.reverseTamara;
     }
 
+    // Ensure Comprehensive Household Monthly Budget (`finance.householdBudget`) stays intact across backups & cloud sync (v53 / SCHEMA v11)
+    if (base.finance && base.finance.householdBudget) {
+      const baseHb = base.finance.householdBudget;
+      const parsedHb = (parsed.finance && parsed.finance.householdBudget && typeof parsed.finance.householdBudget === 'object')
+        ? parsed.finance.householdBudget
+        : {};
+      const parsedPfa = (parsedHb.personalFunAllowance && typeof parsedHb.personalFunAllowance === 'object')
+        ? parsedHb.personalFunAllowance
+        : {};
+      merged.finance.householdBudget = {
+        monthlyIncome: Math.max(0, Number(parsedHb.monthlyIncome) || 0),
+        lastResetMonth: typeof parsedHb.lastResetMonth === 'string' ? parsedHb.lastResetMonth : (baseHb.lastResetMonth || ''),
+        personalFunAllowance: {
+          suggestedPct: Math.max(0, Math.min(50, Number(parsedPfa.suggestedPct !== undefined ? parsedPfa.suggestedPct : baseHb.personalFunAllowance.suggestedPct) || 0)),
+          wifeLimit: Math.max(0, Number(parsedPfa.wifeLimit !== undefined ? parsedPfa.wifeLimit : baseHb.personalFunAllowance.wifeLimit) || 0),
+          husbandLimit: Math.max(0, Number(parsedPfa.husbandLimit !== undefined ? parsedPfa.husbandLimit : baseHb.personalFunAllowance.husbandLimit) || 0)
+        },
+        fixedBills: Array.isArray(parsedHb.fixedBills)
+          ? parsedHb.fixedBills
+              .filter((b) => b && typeof b === 'object' && String(b.name || '').trim())
+              .map((b, idx) => ({
+                id: b.id || `fb-${idx + 1}`,
+                name: String(b.name || '').trim(),
+                amount: Math.max(0, Number(b.amount) || 0),
+                paid: Boolean(b.paid)
+              }))
+          : baseHb.fixedBills.map((b) => ({ ...b })),
+        sinkingFunds: Array.isArray(parsedHb.sinkingFunds)
+          ? parsedHb.sinkingFunds
+              .filter((sf) => sf && typeof sf === 'object' && String(sf.name || '').trim())
+              .map((sf, idx) => ({
+                id: sf.id || `sf-${idx + 1}`,
+                name: String(sf.name || '').trim(),
+                cycleMonths: Math.max(1, parseInt(sf.cycleMonths, 10) || 4),
+                targetAmount: Math.max(0, Number(sf.targetAmount) || 0),
+                savedAmount: Math.max(0, Number(sf.savedAmount) || 0)
+              }))
+          : baseHb.sinkingFunds.map((sf) => ({ ...sf })),
+        envelopes: Array.isArray(parsedHb.envelopes)
+          ? parsedHb.envelopes
+              .filter((env) => env && typeof env === 'object' && String(env.name || '').trim())
+              .map((env, idx) => ({
+                id: env.id || `env-${idx + 1}`,
+                name: String(env.name || '').trim(),
+                limit: Math.max(0, Number(env.limit) || 0),
+                spent: Math.max(0, Number(env.spent) || 0)
+              }))
+          : baseHb.envelopes.map((env) => ({ ...env }))
+      };
+    }
+
     // Ensure nested Picky Eater profile lists & collapse state stay intact across older backups
     if (base.kitchen && base.kitchen.pickyEater) {
       const parsedPicky = (parsed.kitchen && parsed.kitchen.pickyEater) || {};
@@ -33298,14 +37274,51 @@ window.AuraSync = (() => {
       merged.coffeeTea.recipes = base.coffeeTea.recipes;
     }
 
-    // Ensure Interactive 3 Recipe Books (kitchen.recipeBooks) stay intact across backups & cloud sync
+    // Ensure Interactive Recipe & DIY Books (kitchen.recipeBooks) stay intact across backups & cloud sync
     if (base.kitchen && base.kitchen.recipeBooks) {
       const parsedBooks = (parsed.kitchen && parsed.kitchen.recipeBooks) || {};
       merged.kitchen.recipeBooks = {
         migrated: Boolean(parsedBooks.migrated),
+        diyMigrated: Boolean(parsedBooks.diyMigrated),
         meals: Array.isArray(parsedBooks.meals) ? parsedBooks.meals : [],
         desserts: Array.isArray(parsedBooks.desserts) ? parsedBooks.desserts : [],
-        drinks: Array.isArray(parsedBooks.drinks) ? parsedBooks.drinks : []
+        drinks: Array.isArray(parsedBooks.drinks) ? parsedBooks.drinks : [],
+        diyCare: Array.isArray(parsedBooks.diyCare) ? parsedBooks.diyCare : []
+      };
+    }
+
+    // Ensure Meal Prep Planner (kitchen.mealPrepPlanner) stays intact across backups & cloud sync (v52 / SCHEMA v10)
+    if (base.kitchen && base.kitchen.mealPrepPlanner) {
+      const baseMp = base.kitchen.mealPrepPlanner;
+      const parsedMp = (parsed.kitchen && parsed.kitchen.mealPrepPlanner) || {};
+      const parsedFp = (parsedMp.husbandFoodFingerprint && typeof parsedMp.husbandFoodFingerprint === 'object')
+        ? parsedMp.husbandFoodFingerprint
+        : {};
+      const parsedPlan = (parsedMp.weeklyPrepPlan && typeof parsedMp.weeklyPrepPlan === 'object')
+        ? parsedMp.weeklyPrepPlan
+        : {};
+      merged.kitchen.mealPrepPlanner = {
+        activePerson: parsedMp.activePerson === 'mine' ? 'mine' : 'husband',
+        cadence: parsedMp.cadence === 'split' ? 'split' : 'full',
+        prepLevel: ['full_cook', 'half', 'season_only'].includes(parsedMp.prepLevel) ? parsedMp.prepLevel : (baseMp.prepLevel || 'half'),
+        mySpecs: {
+          ...baseMp.mySpecs,
+          ...((parsedMp.mySpecs && typeof parsedMp.mySpecs === 'object') ? parsedMp.mySpecs : {})
+        },
+        husbandSpecs: {
+          ...baseMp.husbandSpecs,
+          ...((parsedMp.husbandSpecs && typeof parsedMp.husbandSpecs === 'object') ? parsedMp.husbandSpecs : {})
+        },
+        husbandFoodFingerprint: {
+          loved: Array.isArray(parsedFp.loved) ? parsedFp.loved : (baseMp.husbandFoodFingerprint.loved || []).slice(),
+          disliked: Array.isArray(parsedFp.disliked) ? parsedFp.disliked : (baseMp.husbandFoodFingerprint.disliked || []).slice(),
+          conditional: Array.isArray(parsedFp.conditional) ? parsedFp.conditional : (baseMp.husbandFoodFingerprint.conditional || []).slice()
+        },
+        weeklyPrepPlan: {
+          mine: Array.isArray(parsedPlan.mine) ? parsedPlan.mine : (baseMp.weeklyPrepPlan.mine || []).map((x) => ({ ...x })),
+          husband: Array.isArray(parsedPlan.husband) ? parsedPlan.husband : (baseMp.weeklyPrepPlan.husband || []).map((x) => ({ ...x }))
+        },
+        prepStepsChecklist: Array.isArray(parsedMp.prepStepsChecklist) ? parsedMp.prepStepsChecklist : []
       };
     }
 
@@ -33319,6 +37332,12 @@ window.AuraSync = (() => {
               ...h,
               conditions: Array.isArray(h.conditions) ? h.conditions.slice() : []
             }));
+    }
+
+    // Ensure Unified Specialist Plans Archive (health.specialistPlansArchive) stays intact across backups & cloud sync (v52 / SCHEMA v10)
+    if (base.health && Array.isArray(base.health.specialistPlansArchive)) {
+      const parsedArchive = parsed.health && parsed.health.specialistPlansArchive;
+      merged.health.specialistPlansArchive = Array.isArray(parsedArchive) ? parsedArchive : [];
     }
     if (base.homeNature) {
       if (!Array.isArray(merged.homeNature.plants)) merged.homeNature.plants = base.homeNature.plants;
@@ -33938,10 +37957,26 @@ window.AuraSync = (() => {
     if (st.fitness && Array.isArray(st.fitness.inbody)) score += st.fitness.inbody.length * 3;
     if (st.fitness && Array.isArray(st.fitness.appointments)) score += st.fitness.appointments.length * 2;
     if (Array.isArray(st.appointments)) score += st.appointments.length * 2;
-    if (st.kitchen && Array.isArray(st.kitchen.recipeBooks)) score += st.kitchen.recipeBooks.length;
+    if (st.kitchen && st.kitchen.recipeBooks) {
+      if (Array.isArray(st.kitchen.recipeBooks)) {
+        score += st.kitchen.recipeBooks.length;
+      } else if (typeof st.kitchen.recipeBooks === 'object') {
+        ['meals', 'desserts', 'drinks', 'diyCare'].forEach((k) => {
+          if (Array.isArray(st.kitchen.recipeBooks[k])) score += st.kitchen.recipeBooks[k].length;
+        });
+      }
+    }
     if (st.kitchen && Array.isArray(st.kitchen.pantry)) score += st.kitchen.pantry.length;
     if (st.kitchen && Number(st.kitchen.waterMl) > 0) score += 2;
     if (st.finance && Array.isArray(st.finance.transactions)) score += st.finance.transactions.length * 2;
+    if (st.finance && st.finance.householdBudget && typeof st.finance.householdBudget === 'object') {
+      if (Number(st.finance.householdBudget.monthlyIncome) > 0) score += 3;
+      if (Array.isArray(st.finance.householdBudget.sinkingFunds)) {
+        st.finance.householdBudget.sinkingFunds.forEach((sf) => {
+          if (sf && Number(sf.savedAmount) > 0) score += 2;
+        });
+      }
+    }
     if (st.finance && st.finance.spendingByDay && typeof st.finance.spendingByDay === 'object') {
       score += Object.keys(st.finance.spendingByDay).length * 2;
     }
@@ -34329,11 +38364,11 @@ window.AuraSync = (() => {
 ## 10. sw.js
 
 - **المسار:** `sw.js`
-- **الوصف:** ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v50)
+- **الوصف:** ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v53)
 - **عدد الأسطر:** 59 سطر | **الحجم:** 1.48 KB
 
 ```javascript
-const CACHE_NAME = 'auraflow-cache-v50';
+const CACHE_NAME = 'auraflow-cache-v53';
 const STATIC_ASSETS = [
   './',
   './index.html',

@@ -378,6 +378,7 @@
   const renderKitchen = () => {
     const k = App.state.kitchen;
     renderPrepStorageGuide();
+    if (typeof renderMealPrepPlanner === 'function') renderMealPrepPlanner();
     $$('[data-mealprep]').forEach((b) => b.classList.toggle('active', b.dataset.mealprep === k.mealPrepMode));
     const mealStyle = k.mealStyleMode === 'flexible' ? 'flexible' : 'healthy';
     $$('[data-mealstyle]').forEach((b) => b.classList.toggle('active', b.dataset.mealstyle === mealStyle));
@@ -1800,6 +1801,9 @@
     $$('[data-mealprep]').forEach((btn) => {
       btn.addEventListener('click', () => {
         App.state.kitchen.mealPrepMode = btn.dataset.mealprep;
+        if (App.state.kitchen.mealPrepPlanner) {
+          App.state.kitchen.mealPrepPlanner.cadence = btn.dataset.mealprep === 'split' ? 'split' : 'full';
+        }
         saveState();
         renderKitchen();
       });
@@ -3577,6 +3581,17 @@
     if ($('#openAddBookRecipeBtn')) {
       $('#openAddBookRecipeBtn').addEventListener('click', () => openBookRecipeForm(null));
     }
+    if ($('#aiAnalyzeRecipeLinkBtn')) {
+      $('#aiAnalyzeRecipeLinkBtn').addEventListener('click', (e) => {
+        if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+        triggerAiRecipeLinkAnalysis();
+      });
+    }
+    if ($('#pasteBookRecipeFromClipboardBtn')) {
+      $('#pasteBookRecipeFromClipboardBtn').addEventListener('click', (e) => {
+        pasteBookRecipeFromClipboard(e);
+      });
+    }
     if ($('#closeBookRecipeFormBtn')) {
       $('#closeBookRecipeFormBtn').addEventListener('click', closeBookRecipeForm);
     }
@@ -3599,6 +3614,7 @@
           category: $('#bookRecipeCatSelect')?.value || RECIPE_BOOKS_CONFIG[activeRecipeBookKey].categories[0],
           prepStyle: ($('#bookRecipeStyleSelect')?.value === 'normal') ? 'normal' : 'healthy',
           prepTime: ($('#bookRecipeTimeInput')?.value || '').trim(),
+          videoUrl: ($('#bookRecipeVideoInput')?.value || '').trim(),
           ingredients: ($('#bookRecipeIngredientsInput')?.value || '').trim(),
           steps: ($('#bookRecipeStepsInput')?.value || '').trim(),
           notes: ($('#bookRecipeNotesInput')?.value || '').trim()
@@ -3656,6 +3672,17 @@
           return;
         }
 
+        const scaleBtn = e.target.closest('[data-book-scale]');
+        if (scaleBtn) {
+          const recId = scaleBtn.dataset.bookScaleRec;
+          const factor = parseFloat(scaleBtn.dataset.bookScale);
+          if (recId && !Number.isNaN(factor) && factor > 0) {
+            activeRecipeScaleMap[recId] = factor;
+            renderRecipeBooks();
+          }
+          return;
+        }
+
         const editBtn = e.target.closest('[data-book-edit]');
         if (editBtn) {
           const books = ensureRecipeBooksState();
@@ -3669,6 +3696,7 @@
           const books = ensureRecipeBooksState();
           const rec = (books[activeRecipeBookKey] || []).find((r) => String(r.id) === grocBtn.dataset.bookGroceries);
           const vKey = rec ? (activeRecipeVariantMap[rec.id] || 'original') : 'original';
+          const scaleFactor = rec ? (activeRecipeScaleMap[rec.id] || 1) : 1;
           const activeIng =
             rec && vKey !== 'original' && rec.variants && rec.variants[vKey] && rec.variants[vKey].ingredients
               ? rec.variants[vKey].ingredients
@@ -3680,7 +3708,8 @@
           const parts = activeIng
             .split(/[،,\n]+/)
             .map((s) => s.trim())
-            .filter(Boolean);
+            .filter(Boolean)
+            .map((item) => scaleIngredientLine(item, scaleFactor));
           let added = 0;
           parts.forEach((item) => {
             if (addGroceryUnique) {
@@ -3691,9 +3720,10 @@
             }
           });
           burstSparkles(e.clientX, e.clientY);
+          const scaleSuffix = scaleFactor !== 1 ? ` (كمية ×${scaleFactor})` : '';
           showToast(
             added > 0
-              ? `🛒 تمت إضافة ${added} مكون من "${rec.title}" إلى قائمة المقاضي ✨`
+              ? `🛒 تمت إضافة ${added} مكون من "${rec.title}"${scaleSuffix} إلى قائمة المقاضي ✨`
               : `✅ جميع مكونات "${rec.title}" موجودة بالفعل في قائمة المقاضي`
           );
           return;
@@ -3973,36 +4003,86 @@
   };
 
   // =========================================================================
-  // 1. Unified 3 Interactive Recipe Books (Open-Book Spread Renderer & Migration)
+  // 1. Unified Interactive Recipe & DIY Books (Open-Book Spread Renderer & v51)
   // =========================================================================
   const RECIPE_BOOKS_CONFIG = {
     meals: {
-      title: '📖 كتاب الوجبات الرئيسية',
+      title: '📖 وجباتي',
       categories: ['فطور', 'غداء', 'عشاء', 'وجبات 5 دقائق', 'ساوردو']
     },
     desserts: {
-      title: '🍰 كتاب الحلويات والسناك',
+      title: '🍰 حلاي',
       categories: ['حلى صحي', 'وصفات بروتين', 'فائض الساوردو', 'سناك سريع']
     },
     drinks: {
-      title: '☕ كتاب القهوة والمشروبات',
+      title: '☕ مشروباتي',
       categories: ['ديتوكس', 'خليط أعشاب', 'قهوة مقطرة', 'شاي', 'مشروبات باردة']
+    },
+    diyCare: {
+      title: '🧴 خلطاتي وعطوري (DIY)',
+      categories: ['ماسكات البشرة', 'خلطات الجسم والترطيب', 'ماسكات الشعر والفروة', 'عناية الأظافر والشفاه', 'عطور ومعطرات منزلية', 'مقشرات لطيفة']
     }
+  };
+
+  const DEFAULT_DIY_MIGRATION_FALLBACK = [
+    {
+      id: 'diy-winter-body-oil',
+      name: 'زيت الجسم الشتوي للترطيب العميق والحريري (آمن للأرتيكاريا)',
+      category: 'زيت جسم',
+      videoUrl: '',
+      ingredients: [
+        'زيت اللوز الحلو النقي (نصف كوب)',
+        'زيت الجوجوبا الطبيعي (ربع كوب)',
+        'فيتامين E - توكوفيرول (كبسولتان)',
+        'زبدة شيا خام غير معطرة (ملعقة اختيارية)'
+      ],
+      steps:
+        'اخلطي زيت اللوز الحلو مع زيت الجوجوبا ومحتوى كبسولتي فيتامين E في عبوة زجاجية داكنة محكمة الإغلاق. يُطبّق مباشرة على بشرة رطبة بعد الاستحمام الدافئ لحبس الترطيب ومنح الجسم نعومة حريرية بدون أي عطور مهيّجة.',
+      urticariaNote: 'خالٍ تماماً من العطور الصناعية والزيوت العطرية المركّزة — اختبري نقطة صغيرة على الساعد قبل الاستخدام الكامل.'
+    },
+    {
+      id: 'diy-nails-jojoba-oil',
+      name: 'زيت تقوية الأظافر واليدين بالجوجوبا وفيتامين E',
+      category: 'عناية أظافر',
+      videoUrl: '',
+      ingredients: [
+        'زيت الجوجوبا النقي (ملعقتان كبيرتان)',
+        'زيت اللوز الحلو النقي (ملعقة صغيرة)',
+        'زيت فيتامين E (كبسولتان)'
+      ],
+      steps:
+        'امزجي زيت الجوجوبا مع زيت اللوز الحلو وزيت فيتامين E في عبوة بفرشاة أو قطّارة نظيفة. دلّكي قطرة واحدة حول كل ظفر والجلد المحيط به واليدين يومياً قبل النوم لتقوية الأظافر ومنع الجفاف والتكسر.',
+      urticariaNote: 'زيوت حاملة نقية ولطيفة جداً على البشرة الحساسة وخالية من العطور.'
+    }
+  ];
+
+  const mapDiyCategoryToBookCat = (rawCat) => {
+    const c = String(rawCat || '').trim();
+    if (RECIPE_BOOKS_CONFIG.diyCare.categories.includes(c)) return c;
+    if (c.includes('جسم') || c.includes('ترطيب')) return 'خلطات الجسم والترطيب';
+    if (c.includes('مقشر')) return 'مقشرات لطيفة';
+    if (c.includes('شعر') || c.includes('فروة')) return 'ماسكات الشعر والفروة';
+    if (c.includes('أظافر') || c.includes('شفاه') || c.includes('يد')) return 'عناية الأظافر والشفاه';
+    if (c.includes('عطر') || c.includes('معطر')) return 'عطور ومعطرات منزلية';
+    if (c.includes('بشرة') || c.includes('وجه') || c.includes('ماسك')) return 'ماسكات البشرة';
+    return 'خلطات الجسم والترطيب';
   };
 
   let activeRecipeBookKey = 'meals';
   let activeRecipeBookCat = 'all';
   let activeRecipeBookPage = 0;
+  let lastAnalyzedRecipeUrl = '';
 
   const ensureRecipeBooksState = () => {
     if (!App.state.kitchen) App.state.kitchen = defaultState().kitchen;
     if (!App.state.kitchen.recipeBooks || typeof App.state.kitchen.recipeBooks !== 'object') {
-      App.state.kitchen.recipeBooks = { migrated: false, meals: [], desserts: [], drinks: [] };
+      App.state.kitchen.recipeBooks = { migrated: false, diyMigrated: false, meals: [], desserts: [], drinks: [], diyCare: [] };
     }
     const rb = App.state.kitchen.recipeBooks;
     if (!Array.isArray(rb.meals)) rb.meals = [];
     if (!Array.isArray(rb.desserts)) rb.desserts = [];
     if (!Array.isArray(rb.drinks)) rb.drinks = [];
+    if (!Array.isArray(rb.diyCare)) rb.diyCare = [];
 
     // One-time safe migration of legacy recipes without losing any saved items
     if (!rb.migrated) {
@@ -4087,7 +4167,505 @@
       rb.migrated = true;
       if (changed) saveState();
     }
+
+    // One-time safe migration of DIY Beauty Lab recipes into diyCare book
+    if (!rb.diyMigrated) {
+      const sourceDiy =
+        App.state.health && Array.isArray(App.state.health.diyBeautyLab) && App.state.health.diyBeautyLab.length
+          ? App.state.health.diyBeautyLab
+          : DEFAULT_DIY_MIGRATION_FALLBACK;
+      const existingDiyTitles = new Set(
+        rb.diyCare.map((r) => String(r.title || '').trim().toLowerCase())
+      );
+      sourceDiy.forEach((r) => {
+        const title = String(r.name || r.title || '').trim();
+        if (!title || existingDiyTitles.has(title.toLowerCase())) return;
+        existingDiyTitles.add(title.toLowerCase());
+        const ingText = Array.isArray(r.ingredients)
+          ? r.ingredients.map((x) => String(x || '').trim()).filter(Boolean).join('\n')
+          : String(r.ingredients || '').trim();
+        const urticariaText = String(r.urticariaNote || '').trim();
+        const noteText = urticariaText
+          ? `🛡️ تنبيه الأرتيكاريا: ${urticariaText}`
+          : '🛡️ يُفضّل اختبار الخلطة على جزء صغير من الجلد (Patch Test) لمدة 24 ساعة قبل الاستخدام الكامل.';
+        rb.diyCare.push({
+          id: 'rb-mig-diy-' + (r.id || Date.now() + Math.random().toString(36).slice(2, 5)),
+          title,
+          category: mapDiyCategoryToBookCat(r.category),
+          prepStyle: 'healthy',
+          prepTime: '',
+          videoUrl: String(r.videoUrl || '').trim(),
+          ingredients: ingText,
+          steps: String(r.steps || '').trim(),
+          notes: noteText,
+          createdAt: todayISO()
+        });
+      });
+      rb.diyMigrated = true;
+      saveState();
+    }
+
     return rb;
+  };
+
+  // =========================================================================
+  // 1.B Smart Ingredient Safety Checker, Batch Scaler & AI Link Analyzer (v51)
+  // =========================================================================
+  const DIY_IRRITANT_RULES = [
+    {
+      label: 'الليمون المركز',
+      keywords: ['عصير ليمون', 'عصير الليمون', 'ليمون', 'lemon'],
+      negations: ['بدون ليمون', 'خالٍ من الليمون', 'خالي من الليمون'],
+      suggestion: 'ماء الورد النقي أو جل الألوفيرا المهدئ'
+    },
+    {
+      label: 'بيكربونات الصوديوم',
+      keywords: ['بيكربونات الصوديوم', 'بيكربونات', 'صودا الخبز', 'baking soda', 'sodium bicarbonate'],
+      negations: ['بدون بيكربونات'],
+      suggestion: 'الشوفان المطحون الناعم أو الطين الأبيض اللطيف'
+    },
+    {
+      label: 'الزيوت العطرية المركّزة',
+      keywords: ['زيت عطري', 'زيوت عطرية', 'الزيوت العطرية', 'essential oil', 'الزيت العطري'],
+      negations: ['خالٍ من الزيوت العطرية', 'خالي من الزيوت العطرية', 'بدون زيوت عطرية', 'بدون زيت عطري'],
+      suggestion: 'زيت الجوجوبا أو زيت اللوز الحلو النقي'
+    },
+    {
+      label: 'العطور الصناعية',
+      keywords: ['عطر', 'عطور', 'معطر', 'معطرة', 'fragrance', 'parfum', 'perfume'],
+      negations: ['غير معطر', 'غير معطرة', 'بدون عطر', 'بدون عطور', 'خالٍ من العطور', 'خالي من العطور', 'خالية من العطور', 'fragrance-free', 'unscented'],
+      suggestion: 'زيت الجوجوبا أو ماء الورد النقي الطبيعي'
+    },
+    {
+      label: 'الكحول المجفف',
+      keywords: ['كحول', 'إيثانول', 'alcohol', 'ethanol', 'denat'],
+      negations: ['بدون كحول', 'خالٍ من الكحول', 'خالي من الكحول', 'alcohol-free'],
+      suggestion: 'ماء الورد النقي أو الجلسرين النباتي'
+    },
+    {
+      label: 'القرفة',
+      keywords: ['قرفة', 'القرفة', 'دارسين', 'cinnamon'],
+      negations: ['بدون قرفة'],
+      suggestion: 'زيت اللوز الحلو أو الشوفان المهدئ'
+    },
+    {
+      label: 'النعناع الفلفلي',
+      keywords: ['نعناع فلفلي', 'زيت النعناع', 'peppermint', 'menthol', 'منثول'],
+      negations: ['بدون نعناع'],
+      suggestion: 'ماء الورد النقي أو منقوع البابونج البارد'
+    },
+    {
+      label: 'المقشرات القاسية',
+      keywords: ['مقشر قاسي', 'ملح خشن', 'سكر خشن', 'قشر الجوز', 'walnut scrub'],
+      negations: ['مقشر لطيف', 'بدون مقشرات قاسية'],
+      suggestion: 'الشوفان المطحون الناعم مع زيت اللوز الحلو'
+    }
+  ];
+
+  const checkRecipeIngredientsCompatibility = (ingredientsText, bookKey) => {
+    const raw = String(ingredientsText || '').trim();
+    if (!raw) return { safe: true, issues: [] };
+
+    const lines = raw
+      .split(/[،,\n]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const fullLower = raw.toLowerCase();
+    const issues = [];
+    const seenKeys = new Set();
+
+    const addIssue = (ingredient, reason, suggestion) => {
+      const k = `${ingredient.toLowerCase()}|${reason}`;
+      if (seenKeys.has(k)) return;
+      seenKeys.add(k);
+      issues.push({ ingredient, reason, suggestion });
+    };
+
+    const spTriggers =
+      (App.state.health &&
+        App.state.health.skincareProtocol &&
+        Array.isArray(App.state.health.skincareProtocol.urticariaTriggers) &&
+        App.state.health.skincareProtocol.urticariaTriggers.length)
+        ? App.state.health.skincareProtocol.urticariaTriggers
+        : ['العطور القوية (Fragrance/Parfum)', 'الكحول المجفف', 'المقشرات القاسية'];
+
+    // 1. Check user's urticaria triggers across all books (especially diyCare)
+    spTriggers.forEach((trig) => {
+      const trigStr = String(trig || '').trim();
+      if (!trigStr) return;
+      const trigLower = trigStr.toLowerCase();
+      // Extract clean core tokens (ignore short connectors and parentheses)
+      const tokens = trigLower
+        .replace(/[()\/،,]/g, ' ')
+        .split(/\s+/)
+        .map((t) => t.replace(/^ال/, '').trim())
+        .filter((t) => t.length >= 3 && !['القوية', 'المجفف', 'القاسية', 'قوية', 'مجفف', 'قاسية'].includes(t));
+
+      lines.forEach((line) => {
+        const lineLower = line.toLowerCase();
+        const isNegated =
+          lineLower.includes('غير معطر') ||
+          lineLower.includes('بدون عطر') ||
+          lineLower.includes('خالٍ من العطور') ||
+          lineLower.includes('خالي من العطور') ||
+          lineLower.includes('خالية من العطور') ||
+          lineLower.includes('بدون كحول') ||
+          lineLower.includes('خالٍ من الكحول') ||
+          lineLower.includes('خالي من الكحول') ||
+          lineLower.includes('fragrance-free') ||
+          lineLower.includes('alcohol-free');
+        if (isNegated) return;
+
+        const matched =
+          lineLower.includes(trigLower) ||
+          tokens.some((tok) => lineLower.includes(tok));
+        if (matched) {
+          addIssue(
+            trigStr,
+            'مسجّل ضمن مهيّجات الأرتيكاريا لديكِ',
+            bookKey === 'diyCare' ? 'زيت الجوجوبا أو زيت اللوز الحلو أو ماء الورد النقي' : 'استبدليه بمكون لطيف وآمن لبشرتكِ وجسمكِ'
+          );
+        }
+      });
+    });
+
+    // 2. Check common DIY care & perfume irritants
+    if (bookKey === 'diyCare') {
+      DIY_IRRITANT_RULES.forEach((rule) => {
+        lines.forEach((line) => {
+          const lineLower = line.toLowerCase();
+          if (rule.negations.some((neg) => lineLower.includes(neg))) return;
+          if (rule.keywords.some((kw) => lineLower.includes(kw))) {
+            addIssue(rule.label, 'قد يسبب تهيّجاً للبشرة الحساسة أو الأرتيكاريا', rule.suggestion);
+          }
+        });
+      });
+    }
+
+    // 3. For food books (meals, desserts, drinks): check Ja'fari Fiqh + Picky Eater (disliked & sensitive)
+    if (bookKey === 'meals' || bookKey === 'desserts' || bookKey === 'drinks') {
+      lines.forEach((line) => {
+        const fiqhRes = checkFiqhHaram(line);
+        if (fiqhRes && fiqhRes.isHaram) {
+          addIssue(
+            line,
+            `ممنوع فقهياً (${fiqhRes.reason || 'وفق الضوابط الجعفرية'})`,
+            'استبدليه بمكون حلال ومناسب مثل الدجاج أو اللحم الحلال أو سمك ذي فلس'
+          );
+        }
+      });
+
+      const picky = (App.state.kitchen && App.state.kitchen.pickyEater) || {};
+      const disliked = Array.isArray(picky.disliked) ? picky.disliked : [];
+      const sensitive = Array.isArray(picky.sensitive) ? picky.sensitive : [];
+
+      sensitive.forEach((item) => {
+        const norm = normalizeFoodKey(item);
+        if (norm && norm.length >= 2 && fullLower.includes(norm)) {
+          addIssue(item, 'مسجّل في قائمة الأطعمة المسببة للحساسية في بصمتكِ', 'تجنّبيه أو استبدليه ببديل آمن من مفضلاتكِ');
+        }
+      });
+
+      disliked.forEach((item) => {
+        const norm = normalizeFoodKey(item);
+        if (norm && norm.length >= 2 && fullLower.includes(norm)) {
+          addIssue(item, 'مسجّل في قائمة الأطعمة غير المفضلة في بصمتكِ', 'يمكن حذفه أو استبداله بمكون تحبّينه');
+        }
+      });
+    }
+
+    return {
+      safe: issues.length === 0,
+      issues
+    };
+  };
+
+  // Batch Scaler helpers (×0.5 | ×1 | ×2 | ×3)
+  const RECIPE_SCALE_OPTIONS = [
+    { factor: 0.5, label: '×0.5 (تجربة صغيرة)' },
+    { factor: 1, label: '×1 (الأصلية)' },
+    { factor: 2, label: '×2 (مضاعفة)' },
+    { factor: 3, label: '×3 (كمية شهرية)' }
+  ];
+  const activeRecipeScaleMap = {};
+
+  const toWesternDigits = (str) =>
+    String(str || '')
+      .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+      .replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+      .replace(/٫/g, '.');
+
+  const formatScaledNumber = (val) => {
+    if (!Number.isFinite(val)) return '';
+    const rounded = Math.round(val * 100) / 100;
+    const fracMap = { 0.25: '¼', 0.5: '½', 0.75: '¾' };
+    if (fracMap[rounded]) return fracMap[rounded];
+    return String(Number(rounded.toFixed(2)));
+  };
+
+  const scaleIngredientLine = (line, factor) => {
+    const raw = String(line || '');
+    if (!raw || !factor || factor === 1) return raw;
+
+    const normalized = toWesternDigits(raw)
+      .replace(/½/g, ' 1/2 ')
+      .replace(/¼/g, ' 1/4 ')
+      .replace(/¾/g, ' 3/4 ')
+      .replace(/⅓/g, ' 1/3 ')
+      .replace(/⅔/g, ' 2/3 ')
+      .replace(/\s+/g, ' ');
+
+    let replacedNumeric = false;
+    let scaled = normalized.replace(
+      /(\d+)\s+(\d+)\s*\/\s*(\d+)|(\d+)\s*\/\s*(\d+)|(\d+(?:\.\d+)?)/g,
+      (match, mWhole, mNum, mDen, fNum, fDen, plainNum) => {
+        replacedNumeric = true;
+        let value = 0;
+        if (mWhole !== undefined) {
+          const den = parseFloat(mDen);
+          value = den ? parseFloat(mWhole) + parseFloat(mNum) / den : parseFloat(mWhole);
+        } else if (fNum !== undefined) {
+          const den = parseFloat(fDen);
+          value = den ? parseFloat(fNum) / den : parseFloat(fNum);
+        } else {
+          value = parseFloat(plainNum);
+        }
+        return formatScaledNumber(value * factor);
+      }
+    );
+
+    // If no explicit digits were found, scale common Arabic textual measures
+    if (!replacedNumeric) {
+      const wordReplacements = [
+        { re: /نصف\s+(كوب|ملعقة|لتر)/g, base: 0.5 },
+        { re: /ربع\s+(كوب|ملعقة|لتر)/g, base: 0.25 },
+        { re: /ثلاثة أرباع\s+(كوب|ملعقة|لتر)/g, base: 0.75 },
+        { re: /(ملعقتان|ملعقتين)(\s+كبيرتان|\s+صغيرتان|\s+كبيرة|\s+صغيرة)?/g, base: 2, unit: 'ملعقة' },
+        { re: /(كبسولتان|كبسولتين)/g, base: 2, unit: 'كبسولة' },
+        { re: /(كوبان|كوبين)/g, base: 2, unit: 'كوب' }
+      ];
+      for (const rule of wordReplacements) {
+        if (rule.re.test(scaled)) {
+          scaled = scaled.replace(rule.re, (_m, g1, g2) => {
+            const qty = formatScaledNumber(rule.base * factor);
+            if (rule.unit) return `${qty} ${rule.unit}${g2 ? g2.replace(/تان$/, 'ة') : ''}`;
+            return `${qty} ${g1}`;
+          });
+          break;
+        }
+      }
+    }
+
+    return scaled.trim();
+  };
+
+  const triggerAiRecipeLinkAnalysis = () => {
+    const rawInput = window.prompt(
+      '🤖🔗 الصقي رابط الفيديو أو الوصفة (TikTok / YouTube / Instagram / موقع) أو نص الوصفة لتحليلها وتكييفها بالـ AI:'
+    );
+    if (!rawInput || !rawInput.trim()) return;
+    const cleaned = rawInput.trim();
+    if (/^https?:\/\//i.test(cleaned)) {
+      lastAnalyzedRecipeUrl = cleaned;
+    }
+
+    const isDiy = activeRecipeBookKey === 'diyCare';
+    const cfg = RECIPE_BOOKS_CONFIG[activeRecipeBookKey] || RECIPE_BOOKS_CONFIG.meals;
+    let promptText = '';
+
+    if (isDiy) {
+      const triggers =
+        (App.state.health &&
+          App.state.health.skincareProtocol &&
+          Array.isArray(App.state.health.skincareProtocol.urticariaTriggers) &&
+          App.state.health.skincareProtocol.urticariaTriggers.length)
+          ? App.state.health.skincareProtocol.urticariaTriggers
+          : ['العطور القوية (Fragrance/Parfum)', 'الكحول المجفف', 'المقشرات القاسية'];
+
+      promptText = [
+        `أنتِ خبيرة عناية طبيعية وتركيبات منزلية آمنة (DIY) لكتاب «${cfg.title}».`,
+        `حلّلي رابط الوصفة أو النص التالي واستخرجي المكونات والخطوات بدقة:`,
+        cleaned,
+        ``,
+        `🛡️ شروط الأمان ومهيّجات الأرتيكاريا لديّ (يجب فحص كل مكون ضدها):`,
+        triggers.join('، '),
+        ``,
+        `المطلوب:`,
+        `1. استخراج المكونات بالمقادير الواضحة والخطوات من الرابط أو النص.`,
+        `2. فحص كل مكون ضد الأرتيكاريا والبشرة الحساسة، واستبدال أي مكون مهيّج ببديل آمن (مثل زيت الجوجوبا، زيت اللوز الحلو، ماء الورد النقي، الألوفيرا).`,
+        `3. تنسيق الإجابة بالعناوين التالية تماماً لسهولة النسخ واللصق في تطبيقي:`,
+        `اسم الوصفة: [الاسم]`,
+        `المكونات:`,
+        `- [المكون والمقدار]`,
+        `الطريقة:`,
+        `1. [الخطوة]`,
+        `ملاحظات الأمان:`,
+        `[ملخص الأمان والبدائل المقترحة وتنبيه اختبار الحساسية]`
+      ].join('\n');
+    } else {
+      const fiqhRule =
+        (window.AuraSpiritual && window.AuraSpiritual.JAFARI_FIQH_GEMINI_RULE) ||
+        'الالتزام بالضوابط الفقهية الجعفرية في الأطعمة (حلال، سمك ذو فلس، بدون محاريات أو لحم خنزير أو كحول).';
+      const picky = (App.state.kitchen && App.state.kitchen.pickyEater) || {};
+      const disliked = Array.isArray(picky.disliked) && picky.disliked.length ? picky.disliked.join('، ') : 'لا يوجد';
+      const sensitive = Array.isArray(picky.sensitive) && picky.sensitive.length ? picky.sensitive.join('، ') : 'لا يوجد';
+      const conditional = Array.isArray(picky.conditional) && picky.conditional.length ? picky.conditional.join('، ') : 'لا يوجد';
+      const pantryAvail = ((App.state.kitchen && App.state.kitchen.pantry) || [])
+        .filter((p) => p && p.status !== 'out' && p.name)
+        .slice(0, 35)
+        .map((p) => p.name)
+        .join('، ') || 'غير محدد';
+
+      promptText = [
+        `أنتِ شيف ذكية ومساعدة طبخ لكتاب «${cfg.title}».`,
+        `حلّلي رابط الوصفة أو النص التالي واستخرجي الوصفة وعدّليها لتناسب ذوقي وشروطي:`,
+        cleaned,
+        ``,
+        `⚖️ الضوابط الفقهية الجعفرية:`,
+        fiqhRule,
+        ``,
+        `🍽️ بصمتي في الأكل:`,
+        `- لا أحبها (تجنّبيها): ${disliked}`,
+        `- تسبب لي حساسية (ممنوعة): ${sensitive}`,
+        `- أتناولها بشروط: ${conditional}`,
+        ``,
+        `🧺 أبرز المتوفر في مخزوني حالياً:`,
+        pantryAvail,
+        ``,
+        `المطلوب تنسيق النتيجة بالعناوين التالية تماماً لسهولة النسخ واللصق في تطبيقي:`,
+        `اسم الوصفة: [الاسم]`,
+        `المكونات:`,
+        `- [المكون والمقدار]`,
+        `الطريقة:`,
+        `1. [الخطوة]`,
+        `ملاحظات الأمان:`,
+        `[التعديلات المقترحة لتناسب بصمتي والضوابط والمخزون]`
+      ].join('\n');
+    }
+
+    if (typeof App.triggerGoogleAI === 'function') {
+      App.triggerGoogleAI(promptText, isDiy ? 'تحليل رابط خلطة DIY بالـ AI' : 'تحليل وتكييف رابط وصفة بالـ AI');
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(promptText).then(() => {
+        showToast('📋 تم نسخ طلب تحليل الوصفة — الصقيه في Google AI Mode ✨');
+      });
+    }
+  };
+
+  const parseRecipeTextForForm = (rawText) => {
+    const cleanText = String(rawText || '').replace(/\r\n/g, '\n').trim();
+    if (!cleanText) return null;
+
+    const stripMd = (s) => String(s || '').replace(/^[\s#*•\-–—]+/, '').replace(/\*\*/g, '').trim();
+    const lines = cleanText.split('\n');
+
+    let title = '';
+    const ingLines = [];
+    const stepLines = [];
+    const noteLines = [];
+    let detectedUrl = '';
+    let section = 'none';
+
+    lines.forEach((rawLine) => {
+      const line = rawLine.trim();
+      if (!line) return;
+      const urlMatch = line.match(/https?:\/\/[^\s)]+/i);
+      if (urlMatch && !detectedUrl) detectedUrl = urlMatch[0];
+
+      const plain = line.replace(/\*\*/g, '').replace(/^#+\s*/, '').trim();
+
+      if (/^(اسم الوصفة|عنوان الوصفة|الوصفة|العنوان)\s*[:：]/i.test(plain)) {
+        const val = plain.replace(/^(اسم الوصفة|عنوان الوصفة|الوصفة|العنوان)\s*[:：]\s*/i, '').trim();
+        if (val) title = val;
+        section = 'title';
+        return;
+      }
+      if (/^(المكونات|المقادير|المكونات المعدّلة|المكونات الآمنة)\s*[:：]?/i.test(plain)) {
+        const rest = plain.replace(/^(المكونات|المقادير|المكونات المعدّلة|المكونات الآمنة)\s*[:：]?\s*/i, '').trim();
+        if (rest) ingLines.push(stripMd(rest));
+        section = 'ingredients';
+        return;
+      }
+      if (/^(الطريقة|طريقة التحضير|خطوات التحضير|الخطوات|طريقة الاستخدام)\s*[:：]?/i.test(plain)) {
+        const rest = plain.replace(/^(الطريقة|طريقة التحضير|خطوات التحضير|الخطوات|طريقة الاستخدام)\s*[:：]?\s*/i, '').trim();
+        if (rest) stepLines.push(rest);
+        section = 'steps';
+        return;
+      }
+      if (/^(ملاحظات الأمان|ملاحظات|هامش الملاحظات|تنبيه الأرتيكاريا|ملاحظات وتعديلات|البدائل الآمنة)\s*[:：]?/i.test(plain)) {
+        const rest = plain.replace(/^(ملاحظات الأمان|ملاحظات|هامش الملاحظات|تنبيه الأرتيكاريا|ملاحظات وتعديلات|البدائل الآمنة)\s*[:：]?\s*/i, '').trim();
+        if (rest) noteLines.push(stripMd(rest));
+        section = 'notes';
+        return;
+      }
+
+      if (section === 'ingredients') {
+        ingLines.push(stripMd(line));
+      } else if (section === 'steps') {
+        stepLines.push(line.replace(/\*\*/g, '').trim());
+      } else if (section === 'notes') {
+        noteLines.push(stripMd(line));
+      } else if (!title && !/^https?:\/\//i.test(plain)) {
+        title = stripMd(plain);
+      }
+    });
+
+    return {
+      title,
+      ingredients: ingLines.join('\n'),
+      steps: stepLines.join('\n'),
+      notes: noteLines.join('\n'),
+      videoUrl: detectedUrl
+    };
+  };
+
+  const pasteBookRecipeFromClipboard = async (e) => {
+    let text = '';
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
+        text = await navigator.clipboard.readText();
+      }
+    } catch {}
+    if (!text || !text.trim()) {
+      const manual = window.prompt('📋 الصقي نص الوصفة المنسوخ من الذكاء الاصطناعي هنا لتعبئة الحقول تلقائياً:');
+      if (!manual || !manual.trim()) return;
+      text = manual;
+    }
+
+    const parsed = parseRecipeTextForForm(text);
+    if (!parsed) {
+      showToast('لم يُعثر على نص وصفة صالح في الحافظة 📋');
+      return;
+    }
+
+    let filledCount = 0;
+    if (parsed.title && $('#bookRecipeTitleInput')) {
+      $('#bookRecipeTitleInput').value = parsed.title;
+      filledCount++;
+    }
+    if (parsed.ingredients && $('#bookRecipeIngredientsInput')) {
+      $('#bookRecipeIngredientsInput').value = parsed.ingredients;
+      filledCount++;
+    }
+    if (parsed.steps && $('#bookRecipeStepsInput')) {
+      $('#bookRecipeStepsInput').value = parsed.steps;
+      filledCount++;
+    }
+    if (parsed.notes && $('#bookRecipeNotesInput')) {
+      $('#bookRecipeNotesInput').value = parsed.notes;
+      filledCount++;
+    }
+    const videoToUse = parsed.videoUrl || lastAnalyzedRecipeUrl;
+    if (videoToUse && $('#bookRecipeVideoInput') && !$('#bookRecipeVideoInput').value.trim()) {
+      $('#bookRecipeVideoInput').value = videoToUse;
+    }
+
+    if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+    showToast(
+      filledCount > 0
+        ? `📋✨ تم توزيع وتعبئة ${filledCount} حقول من الحافظة تلقائياً! راجعيها واضغطي حفظ.`
+        : '📋 تم لصق النص — يرجى التأكد من تنسيق العناوين (اسم الوصفة، المكونات، الطريقة).'
+    );
   };
 
   const openBookRecipeForm = (recipe = null) => {
@@ -4106,6 +4684,9 @@
       $('#bookRecipeStyleSelect').value = recipe && recipe.prepStyle === 'normal' ? 'normal' : 'healthy';
     }
     $('#bookRecipeTimeInput').value = recipe ? recipe.prepTime || '' : '';
+    if ($('#bookRecipeVideoInput')) {
+      $('#bookRecipeVideoInput').value = recipe ? recipe.videoUrl || '' : (lastAnalyzedRecipeUrl || '');
+    }
     $('#bookRecipeIngredientsInput').value = recipe ? recipe.ingredients || '' : '';
     $('#bookRecipeStepsInput').value = recipe ? recipe.steps || '' : '';
     $('#bookRecipeNotesInput').value = recipe ? recipe.notes || '' : '';
@@ -4135,6 +4716,7 @@
     if ($('#bookCountMeals')) $('#bookCountMeals').textContent = String(books.meals.length);
     if ($('#bookCountDesserts')) $('#bookCountDesserts').textContent = String(books.desserts.length);
     if ($('#bookCountDrinks')) $('#bookCountDrinks').textContent = String(books.drinks.length);
+    if ($('#bookCountDiyCare')) $('#bookCountDiyCare').textContent = String(books.diyCare.length);
 
     $$('#recipeBooksTabs [data-book-key]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.bookKey === activeRecipeBookKey);
@@ -4186,13 +4768,14 @@
         <div class="open-book-empty glass-card-inner">
           <div style="font-size:2rem; margin-bottom:6px;">📖✨</div>
           <strong>${cfg.title} فارغ في هذا التصنيف حالياً</strong>
-          <p class="text-muted mt-4">اضغطي على «+ إضافة وصفة جديدة» لتدوين أول وصفة بأسلوب الكتاب المفتوح!</p>
+          <p class="text-muted mt-4">اضغطي على «+ إضافة وصفة جديدة» أو «🤖🔗 تحليل رابط وصفة بالـ AI» لتدوين أول وصفة بأسلوب الكتاب المفتوح!</p>
         </div>`;
       return;
     }
 
     const rec = filtered[activeRecipeBookPage];
     const activeVariant = activeRecipeVariantMap[rec.id] || 'original';
+    const activeScale = activeRecipeScaleMap[rec.id] || 1;
     const variantData = activeVariant !== 'original' && rec.variants && rec.variants[activeVariant]
       ? rec.variants[activeVariant]
       : { ingredients: '', notes: '' };
@@ -4210,6 +4793,40 @@
       .split(/[،,\n]+/)
       .map((s) => s.trim())
       .filter(Boolean);
+
+    const scaledIngList = ingList.map((item) => scaleIngredientLine(item, activeScale));
+
+    // Smart Ingredient Safety Checker
+    const safetyCheck = checkRecipeIngredientsCompatibility(effectiveIngredients, activeRecipeBookKey);
+    const safetyBannerHtml = !ingList.length
+      ? ''
+      : safetyCheck.safe
+        ? `<div class="recipe-safety-safe">🟢 جميع المكونات متوافقة وآمنة لكِ ✨</div>`
+        : `<div class="recipe-safety-banner recipe-safety-warn" role="alert">
+            <span>⚠️</span>
+            <div>
+              <strong>تنبيه توافق المكونات:</strong>
+              تم رصد ${safetyCheck.issues.map((i) => `<strong>${escapeHtml(i.ingredient)}</strong>`).join('، ')} — قد يسبب تهيّجاً للأرتيكاريا أو لا يناسب بصمتكِ.
+              <div style="margin-top:4px; font-size:0.79rem;">
+                ${safetyCheck.issues
+                  .map((i) => `<div>• <strong>${escapeHtml(i.ingredient)}:</strong> ${escapeHtml(i.reason)} — 💡 <em>البديل الآمن: ${escapeHtml(i.suggestion)}</em></div>`)
+                  .join('')}
+              </div>
+            </div>
+          </div>`;
+
+    // Batch Scaler Controls
+    const scalerBarHtml = ingList.length
+      ? `<div class="recipe-scaler-bar" role="group" aria-label="ضبط الكميات">
+          <span class="recipe-scaler-label">⚖️ ضبط الكمية:</span>
+          ${RECIPE_SCALE_OPTIONS.map(
+            (opt) =>
+              `<button type="button" class="recipe-scaler-btn ${activeScale === opt.factor ? 'active' : ''}" data-book-scale="${opt.factor}" data-book-scale-rec="${escapeHtml(rec.id)}">${escapeHtml(opt.label)}</button>`
+          ).join('')}
+        </div>`
+      : '';
+
+    const safeVideoUrl = rec.videoUrl && /^https?:\/\//i.test(String(rec.videoUrl).trim()) ? String(rec.videoUrl).trim() : '';
 
     const variantSwitcherHtml = `
       <div class="flex-gap mb-12 recipe-variant-switcher" role="tablist" aria-label="تعدد أذواق الوصفة" style="flex-wrap:wrap;">
@@ -4234,10 +4851,12 @@
                 <span class="badge badge-gold">${escapeHtml(rec.category || cfg.categories[0])}</span>
                 <span class="badge ${rec.prepStyle === 'normal' ? 'badge-plum' : 'badge-mint'}">${rec.prepStyle === 'normal' ? '😋 عادية' : '🥗 صحية'}</span>
                 ${rec.prepTime ? `<span class="badge badge-sky">⏱️ ${escapeHtml(rec.prepTime)}</span>` : ''}
+                ${activeScale !== 1 ? `<span class="badge badge-plum">⚖️ ×${activeScale}</span>` : ''}
               </div>
               <h3 class="open-book-recipe-title">${escapeHtml(rec.title)}</h3>
             </div>
             <div class="flex-gap" style="flex-wrap:wrap;">
+              ${safeVideoUrl ? `<a href="${escapeHtml(safeVideoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-sky" title="فتح الفيديو المرجعي">🎬 الفيديو المرجعي ↗</a>` : ''}
               <button type="button" class="btn btn-sm btn-mint" data-book-groceries="${escapeHtml(rec.id)}" title="إرسال المكونات إلى قائمة المقاضي">🛒 أضف المكونات للمقاضي</button>
               <button type="button" class="btn btn-sm" data-book-edit="${escapeHtml(rec.id)}" title="تعديل الوصفة">✏️ تعديل</button>
               <button type="button" class="btn btn-icon btn-sm" data-book-del="${escapeHtml(rec.id)}" title="حذف الوصفة">✕</button>
@@ -4248,9 +4867,11 @@
 
           <div class="open-book-section">
             <strong class="open-book-sec-label">🧺 المكونات (${escapeHtml(activeVariantMeta.label)})</strong>
+            ${safetyBannerHtml}
+            ${scalerBarHtml}
             ${
-              ingList.length
-                ? `<ul class="open-book-ing-list">${ingList.map((i) => `<li>${escapeHtml(i)}</li>`).join('')}</ul>`
+              scaledIngList.length
+                ? `<ul class="open-book-ing-list">${scaledIngList.map((i) => `<li>${escapeHtml(i)}</li>`).join('')}</ul>`
                 : '<p class="text-muted">لم تُسجّل مكونات بعد — اضغطي ✏️ لإضافتها.</p>'
             }
             ${
@@ -5927,7 +6548,803 @@
     }
   };
 
+  // =========================================================================
+  // v52: Specialist Meal Prep Planner (Mine & Husband) + AI Image Plan Import
+  // =========================================================================
+  const MP_KIND_META = {
+    protein: { icon: '🍗', label: 'بروتين', badge: 'badge-peach' },
+    soup: { icon: '🍲', label: 'شوربة', badge: 'badge-gold' },
+    carb: { icon: '🍚', label: 'كارب/نشويات', badge: 'badge-mint' },
+    salad: { icon: '🥗', label: 'سلطة/خضار', badge: 'badge-sky' }
+  };
+
+  const MP_LEVEL_LABELS = {
+    full_cook: '🍱 طبخ كامل (تسخين فقط Ready-to-Heat)',
+    half: '🍳 نصف طبخة (سلق/تعصيج/شوي أولي)',
+    season_only: '🔪 تنظيف وتتبيل وتقسيم بالجرام فقط'
+  };
+
+  const MP_CADENCE_LABELS = {
+    full: '📦 دفعة واحدة (السبت للأسبوع كامل — 5 أيام)',
+    split: '🔁 دفعتين (السبت 3 أيام + وسط الأسبوع يومين)'
+  };
+
+  const ensureMealPrepPlannerState = () => {
+    const k = App.state.kitchen;
+    if (!k.mealPrepPlanner || typeof k.mealPrepPlanner !== 'object') {
+      k.mealPrepPlanner = {
+        activePerson: 'husband',
+        cadence: k.mealPrepMode === 'split' ? 'split' : 'full',
+        prepLevel: 'half',
+        mySpecs: { proteinGrams: 120, carbGrams: 100, veggiesNote: 'سلطة خضراء مقطعة + خضار مشوية', soupExtras: 'شوربة عدس / خضار', notes: '' },
+        husbandSpecs: { proteinGrams: 180, carbGrams: 150, veggiesNote: 'سلطة خضراء مقطعة بعلبة منفصلة', soupExtras: 'شوربة دجاج وخضار / عدس', notes: '' },
+        husbandFoodFingerprint: { loved: ['صدور دجاج مشوية', 'رز بسمتي', 'سلمون مشوي'], disliked: [], conditional: [] },
+        weeklyPrepPlan: { mine: [], husband: [] },
+        prepStepsChecklist: []
+      };
+    }
+    const mp = k.mealPrepPlanner;
+    mp.activePerson = mp.activePerson === 'mine' ? 'mine' : 'husband';
+    mp.cadence = mp.cadence === 'split' ? 'split' : 'full';
+    if (!['full_cook', 'half', 'season_only'].includes(mp.prepLevel)) mp.prepLevel = 'half';
+    if (!mp.mySpecs || typeof mp.mySpecs !== 'object') mp.mySpecs = { proteinGrams: 120, carbGrams: 100, veggiesNote: '', soupExtras: '', notes: '' };
+    if (!mp.husbandSpecs || typeof mp.husbandSpecs !== 'object') mp.husbandSpecs = { proteinGrams: 180, carbGrams: 150, veggiesNote: '', soupExtras: '', notes: '' };
+    if (!mp.husbandFoodFingerprint || typeof mp.husbandFoodFingerprint !== 'object') {
+      mp.husbandFoodFingerprint = { loved: [], disliked: [], conditional: [] };
+    }
+    ['loved', 'disliked', 'conditional'].forEach((listKey) => {
+      if (!Array.isArray(mp.husbandFoodFingerprint[listKey])) mp.husbandFoodFingerprint[listKey] = [];
+    });
+    if (!mp.weeklyPrepPlan || typeof mp.weeklyPrepPlan !== 'object') mp.weeklyPrepPlan = { mine: [], husband: [] };
+    if (!Array.isArray(mp.weeklyPrepPlan.mine)) mp.weeklyPrepPlan.mine = [];
+    if (!Array.isArray(mp.weeklyPrepPlan.husband)) mp.weeklyPrepPlan.husband = [];
+    if (!Array.isArray(mp.prepStepsChecklist)) mp.prepStepsChecklist = [];
+    return mp;
+  };
+
+  const renderMealPrepPlanner = () => {
+    if (!$('#mealPrepPlannerCard')) return;
+    const mp = ensureMealPrepPlannerState();
+    const person = mp.activePerson;
+    const isHusband = person === 'husband';
+    const specs = isHusband ? mp.husbandSpecs : mp.mySpecs;
+    const items = mp.weeklyPrepPlan[person] || [];
+
+    // Toggle active buttons
+    $$('[data-mp-person]').forEach((b) => b.classList.toggle('active', b.dataset.mpPerson === person));
+    $$('[data-mp-cadence]').forEach((b) => b.classList.toggle('active', b.dataset.mpCadence === mp.cadence));
+    $$('[data-mp-level]').forEach((b) => b.classList.toggle('active', b.dataset.mpLevel === mp.prepLevel));
+
+    if ($('#aiPlanTargetPersonSelect') && document.activeElement !== $('#aiPlanTargetPersonSelect')) {
+      $('#aiPlanTargetPersonSelect').value = person;
+    }
+
+    // Specs Heading & Inputs (skip overwriting while user is typing in that field)
+    if ($('#mpSpecsHeading')) {
+      $('#mpSpecsHeading').textContent = isHusband
+        ? '⚖️ مواصفات خطة الأخصائي لزوجي (بالجرامات للوجبة الواحدة)'
+        : '⚖️ مواصفات خطتي من الأخصائية (بالجرامات للوجبة الواحدة)';
+    }
+    if ($('#mpDistributorHeading')) {
+      $('#mpDistributorHeading').textContent = isHusband
+        ? '🔄 موزّع تنويع الوجبات والبروتين والشوربات للأسبوع (خطة زوجي)'
+        : '🔄 موزّع تنويع الوجبات والبروتين والشوربات للأسبوع (خطتي)';
+    }
+
+    const syncVal = (sel, val) => {
+      const el = $(sel);
+      if (el && document.activeElement !== el) el.value = val ?? '';
+    };
+    syncVal('#mpSpecProtein', specs.proteinGrams ?? '');
+    syncVal('#mpSpecCarb', specs.carbGrams ?? '');
+    syncVal('#mpSpecVeggies', specs.veggiesNote ?? '');
+    syncVal('#mpSpecSoup', specs.soupExtras ?? '');
+    syncVal('#mpSpecNotes', specs.notes ?? '');
+
+    // Husband Food Fingerprint
+    const fpContainer = $('#husbandFingerprintLists');
+    if (fpContainer) {
+      const fp = mp.husbandFoodFingerprint;
+      const fpGroups = [
+        { key: 'loved', label: '😍 يحب ويفضّل', badge: 'badge-mint' },
+        { key: 'disliked', label: '🚫 يكره / ممنوع', badge: 'badge-rose' },
+        { key: 'conditional', label: '🟡 يتقبل بطريقة معينة', badge: 'badge-gold' }
+      ];
+      fpContainer.innerHTML = fpGroups
+        .map((g) => {
+          const list = fp[g.key] || [];
+          return `
+            <div class="mp-fp-group">
+              <div class="mp-fp-group-title">${g.label} (${list.length})</div>
+              <div class="mp-fp-pills">
+                ${
+                  list.length
+                    ? list
+                        .map(
+                          (item, idx) => `
+                          <span class="badge ${g.badge} mp-fp-pill">
+                            ${escapeHtml(item)}
+                            <button type="button" data-del-hfp="${g.key}:${idx}" title="حذف">✕</button>
+                          </span>`
+                        )
+                        .join('')
+                    : '<span class="text-muted" style="font-size:0.75rem;">لا يوجد بعد</span>'
+                }
+              </div>
+            </div>`;
+        })
+        .join('');
+    }
+
+    // Weekly Prep Items List
+    const listEl = $('#mpWeeklyItemsList');
+    if (listEl) {
+      if (!items.length) {
+        listEl.innerHTML = '<p class="text-muted">لم تضيفي أصنافاً للتوزيع بعد — استخدمي الإضافة السريعة أعلاه أو استوردي الخطة من الذكاء الاصطناعي ✨</p>';
+      } else {
+        listEl.innerHTML = items
+          .map((it) => {
+            const meta = MP_KIND_META[it.kind] || MP_KIND_META.protein;
+            const count = Math.max(1, Number(it.count) || 1);
+            const grams = Math.max(0, Number(it.gramsPerBox) || 0);
+            const totalG = count * grams;
+            const totalLabel = totalG >= 1000 ? `${(totalG / 1000).toFixed(2).replace(/\.00$/, '')} كجم` : `${totalG} جم`;
+            return `
+              <div class="mp-item-row">
+                <div class="mp-item-main">
+                  <span class="badge ${meta.badge}">${meta.icon} ${meta.label}</span>
+                  <strong>${escapeHtml(it.item)}</strong>
+                  ${it.marinade ? `<span class="text-muted" style="font-size:0.78rem;">• ${escapeHtml(it.marinade)}</span>` : ''}
+                </div>
+                <div class="mp-item-controls">
+                  <div class="mp-qty-stepper">
+                    <button type="button" class="btn btn-sm" data-mp-dec="${escapeHtml(it.id)}">−</button>
+                    <span><strong>${count}</strong> علبة × ${grams} جم = <strong class="text-gold">${totalLabel}</strong></span>
+                    <button type="button" class="btn btn-sm" data-mp-inc="${escapeHtml(it.id)}">+</button>
+                  </div>
+                  <button type="button" class="btn btn-sm" data-mp-del="${escapeHtml(it.id)}" title="حذف الصنف">✕</button>
+                </div>
+              </div>`;
+          })
+          .join('');
+      }
+    }
+
+    // Auto-Calculated Net Totals Summary Box
+    const totalsEl = $('#mpTotalsSummaryBox');
+    if (totalsEl) {
+      if (!items.length) {
+        totalsEl.innerHTML = '<span class="text-muted">سيظهر هنا ملخص الكميات الصافية الإجمالية تلقائياً عند إضافة الأصناف.</span>';
+      } else {
+        const parts = items.map((it) => {
+          const count = Math.max(1, Number(it.count) || 1);
+          const grams = Math.max(0, Number(it.gramsPerBox) || 0);
+          const totalG = count * grams;
+          return `${count} علبة ${it.item} × ${grams} جم = ${totalG} جم`;
+        });
+        const totalProteinG = items
+          .filter((i) => i.kind === 'protein')
+          .reduce((acc, i) => acc + (Number(i.count) || 1) * (Number(i.gramsPerBox) || 0), 0);
+        const totalSoupBoxes = items
+          .filter((i) => i.kind === 'soup')
+          .reduce((acc, i) => acc + (Number(i.count) || 1), 0);
+        const totalCarbG = items
+          .filter((i) => i.kind === 'carb')
+          .reduce((acc, i) => acc + (Number(i.count) || 1) * (Number(i.gramsPerBox) || 0), 0);
+        const splitHint =
+          mp.cadence === 'split'
+            ? '<div class="mp-split-hint">🔁 نظام الدفعتين مفعّل: جهّزي ~60% (3 أيام) يوم السبت + ~40% (يومين) وسط الأسبوع لحفظ الطزاجة.</div>'
+            : '<div class="mp-split-hint">📦 نظام الدفعة الواحدة مفعّل: تجهيز كامل يوم السبت لـ 5 أيام (احفظي علب اليوم 4 و5 في الفريزر أو أبرد رف).</div>';
+
+        totalsEl.innerHTML = `
+          <div class="mp-totals-header">
+            <strong>📊 صافي احتياجات التجهيز المسبق (${isHusband ? 'خطة زوجي' : 'خطتي'}):</strong>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <span class="badge badge-peach">🍗 إجمالي البروتين: ${totalProteinG >= 1000 ? `${(totalProteinG / 1000).toFixed(2)} كجم` : `${totalProteinG} جم`}</span>
+              ${totalCarbG > 0 ? `<span class="badge badge-mint">🍚 إجمالي الكارب: ${totalCarbG >= 1000 ? `${(totalCarbG / 1000).toFixed(2)} كجم` : `${totalCarbG} جم`}</span>` : ''}
+              ${totalSoupBoxes > 0 ? `<span class="badge badge-gold">🍲 علب الشوربة: ${totalSoupBoxes} علب</span>` : ''}
+              <span class="badge badge-sky">${MP_LEVEL_LABELS[mp.prepLevel]}</span>
+            </div>
+          </div>
+          <div class="mp-totals-equation">${escapeHtml(parts.join(' + '))}</div>
+          ${splitHint}
+        `;
+      }
+    }
+
+    // Prep Steps Checklist
+    const stepsEl = $('#mpPrepStepsContainer');
+    if (stepsEl) {
+      const steps = mp.prepStepsChecklist || [];
+      if (!steps.length) {
+        stepsEl.classList.add('hidden');
+        stepsEl.innerHTML = '';
+      } else {
+        stepsEl.classList.remove('hidden');
+        const doneCount = steps.filter((s) => s.done).length;
+        stepsEl.innerHTML = `
+          <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+            <strong>📋 قائمة خطوات يوم التجهيز (${doneCount}/${steps.length})</strong>
+            <button type="button" class="btn btn-sm" id="clearMpStepsBtn">مسح الخطوات</button>
+          </div>
+          <div class="check-list">
+            ${steps
+              .map(
+                (st) => `
+                <div class="check-item ${st.done ? 'checked' : ''}">
+                  <div class="check-left" data-toggle-mp-step="${escapeHtml(st.id)}">
+                    <span class="custom-check">${st.done ? '✓' : ''}</span>
+                    <span class="check-text">${escapeHtml(st.text)}</span>
+                  </div>
+                </div>`
+              )
+              .join('')}
+          </div>`;
+      }
+    }
+  };
+
+  const addMealPrepToGroceries = () => {
+    const mp = ensureMealPrepPlannerState();
+    const person = mp.activePerson;
+    const items = mp.weeklyPrepPlan[person] || [];
+    if (!items.length) {
+      showToast('⚠️ أضيفي أصنافاً إلى موزّع الأسبوع أولاً ثم اضغطي إضافة للمقاضي.');
+      return;
+    }
+    let added = 0;
+    const existingLower = new Set((App.state.kitchen.groceries || []).map((g) => String(g.text || '').trim().toLowerCase()));
+    items.forEach((it) => {
+      const count = Math.max(1, Number(it.count) || 1);
+      const grams = Math.max(0, Number(it.gramsPerBox) || 0);
+      const totalG = count * grams;
+      const totalStr = totalG >= 1000 ? `${(totalG / 1000).toFixed(2).replace(/\.00$/, '')} كجم` : `${totalG} جم`;
+      const label = `${it.item} (${totalStr} — ${count} علب${it.marinade ? ` • ${it.marinade}` : ''})`;
+      if (!existingLower.has(label.toLowerCase())) {
+        App.state.kitchen.groceries.unshift({
+          id: uid(),
+          text: label,
+          owner: person === 'husband' ? 'husband' : 'mine',
+          done: false
+        });
+        existingLower.add(label.toLowerCase());
+        added++;
+      }
+    });
+    saveState();
+    renderKitchen();
+    burstSparkles();
+    showToast(
+      added > 0
+        ? `🛒 تم إضافة ${added} صنف من احتياجات التجهيز إلى قائمة المشتريات (${person === 'husband' ? 'مشتريات زوجي' : 'مشترياتي'})!`
+        : '✅ جميع أصناف التجهيز موجودة بالفعل في قائمة المشتريات.'
+    );
+  };
+
+  const generatePrepDaySteps = () => {
+    const mp = ensureMealPrepPlannerState();
+    const person = mp.activePerson;
+    const items = mp.weeklyPrepPlan[person] || [];
+    const specs = person === 'husband' ? mp.husbandSpecs : mp.mySpecs;
+    const personLabel = person === 'husband' ? 'زوجي' : 'لي';
+    if (!items.length) {
+      showToast('⚠️ أضيفي أصنافاً في الموزّع أولاً لتوليد خطوات يوم التجهيز.');
+      return;
+    }
+
+    const steps = [];
+    const pushStep = (text) => steps.push({ id: uid(), text, done: false });
+
+    pushStep(`تجهيز الميزان الإلكتروني وعلب الحفظ الزجاجية (${mp.cadence === 'split' ? 'دفعة السبت لـ 3 أيام أولاً' : 'دفعة السبت لـ 5 أيام كاملة'}) — خطة ${personLabel}`);
+
+    const proteins = items.filter((i) => i.kind === 'protein');
+    const soups = items.filter((i) => i.kind === 'soup');
+    const carbs = items.filter((i) => i.kind === 'carb');
+    const salads = items.filter((i) => i.kind === 'salad');
+
+    if (proteins.length) {
+      proteins.forEach((p) => {
+        const totalG = (Number(p.count) || 1) * (Number(p.gramsPerBox) || 0);
+        const marin = p.marinade ? `بتتبيلة (${p.marinade})` : 'بالتتبيلة المفضلة';
+        if (mp.prepLevel === 'season_only') {
+          pushStep(`🔪 تنظيف وتقطيع ${p.item} (${totalG} جم)، تتبيله ${marin}، وتقسيمه في ${p.count} أكياس/علب (${p.gramsPerBox} جم لكل علبة) جاهزاً للطبخ لاحقاً.`);
+        } else if (mp.prepLevel === 'half') {
+          pushStep(`🍳 تتبيل ${p.item} (${totalG} جم) ${marin} ثم طبخه نصف طبخة (سلق/تعصيج/شوي أولي) وتقسيمه إلى ${p.count} علب (${p.gramsPerBox} جم).`);
+        } else {
+          pushStep(`🍱 تتبيل وطبخ ${p.item} (${totalG} جم) ${marin} بالكامل وتبريده ثم توزيعه في ${p.count} علب جاهزة للتسخين (${p.gramsPerBox} جم).`);
+        }
+      });
+    }
+
+    if (soups.length) {
+      soups.forEach((s) => {
+        pushStep(`🍲 طبخ ${s.item} (${s.count} علب × ${s.gramsPerBox} جم${s.marinade ? ` • ${s.marinade}` : ''}) وتركها تبرد تماماً قبل الإغلاق.`);
+      });
+    }
+
+    if (carbs.length) {
+      carbs.forEach((c) => {
+        const totalG = (Number(c.count) || 1) * (Number(c.gramsPerBox) || 0);
+        pushStep(`🍚 تحضير ${c.item} (${totalG} جم إجمالي) وتوزيعه بالميزان في ${c.count} علب (${c.gramsPerBox} جم لكل علبة).`);
+      });
+    }
+
+    if (salads.length || specs.veggiesNote) {
+      const vegText = salads.length
+        ? salads.map((v) => `${v.item} (${v.count} علب)`).join(' + ')
+        : specs.veggiesNote;
+      pushStep(`🥗 غسل وتجفيف وتقطيع الخضار والسلطة (${vegText}) وحفظها بعلب مبطنة بمنديل ورقي مع فصل الصوص.`);
+    }
+
+    pushStep(
+      mp.cadence === 'split'
+        ? '❄️ ترتيب علب الـ 3 أيام الأولى بالثلاجة وتذكير لتجهيز الدفعة الثانية (يومين) وسط الأسبوع.'
+        : '❄️ ترتيب علب أيام (الأحد–الثلاثاء) بالثلاجة، وحفظ علب (الأربعاء–الخميس) بأبرد رف أو بالفريزر.'
+    );
+
+    mp.prepStepsChecklist = steps;
+    saveState();
+    renderMealPrepPlanner();
+    burstSparkles();
+    showToast(`📋 تم توليد ${steps.length} خطوات عملية ليوم التجهيز!`);
+  };
+
+  const syncPrepToMealSchedule = () => {
+    const mp = ensureMealPrepPlannerState();
+    const person = mp.activePerson;
+    const items = mp.weeklyPrepPlan[person] || [];
+    if (!items.length) {
+      showToast('⚠️ لا توجد أصناف في الموزّع لترحيلها.');
+      return;
+    }
+    const summaryLines = [
+      `[${MP_CADENCE_LABELS[mp.cadence]} | ${MP_LEVEL_LABELS[mp.prepLevel]}]`,
+      ...items.map((it) => `• ${it.item}${it.marinade ? ` (${it.marinade})` : ''}: ${it.count} علب × ${it.gramsPerBox} جم`)
+    ].join('\n');
+
+    if (person === 'husband') {
+      App.state.kitchen.husbandMeals = summaryLines;
+      App.state.kitchen.lastUpdatedHusband = todayISO();
+    } else {
+      App.state.kitchen.myMeals = summaryLines;
+      App.state.kitchen.lastUpdatedMy = todayISO();
+    }
+    saveState();
+    renderKitchen();
+    showToast(`📝 تم ترحيل التوزيع إلى ${person === 'husband' ? 'جدول وجبات زوجي' : 'جدول وجباتي'}!`);
+  };
+
+  const buildAiPlanImagePrompt = (targetPerson) => {
+    const mp = ensureMealPrepPlannerState();
+    const isHusband = targetPerson === 'husband';
+    const specs = isHusband ? mp.husbandSpecs : mp.mySpecs;
+    const pe = (App.state.kitchen && App.state.kitchen.pickyEater) || {};
+    const hfp = mp.husbandFoodFingerprint || { loved: [], disliked: [], conditional: [] };
+    const fiqhRule =
+      (window.AuraSpiritual && window.AuraSpiritual.JAFARI_FIQH_GEMINI_RULE) ||
+      'الالتزام التام بأحكام الفقه الجعفري في الطعام: يُسمح من البحريات بالأسماك ذات الفلس والروبيان فقط، ويُمنع الحبار والسلطعون والمحار والطحال والكلى والجيلاتين غير النباتي والفانيليا الكحولية.';
+
+    const fingerprintBlock = isHusband
+      ? [
+          `- 😍 يحب ويفضّل: ${(hfp.loved || []).join('، ') || 'غير محدد'}`,
+          `- 🚫 يكره / ممنوع: ${(hfp.disliked || []).join('، ') || 'لا يوجد'}`,
+          `- 🟡 يتقبل بطريقة معينة: ${(hfp.conditional || []).join('، ') || 'لا يوجد'}`
+        ].join('\n')
+      : [
+          `- 😍 أحب وأفضّل: ${(pe.loved || []).join('، ') || 'غير محدد'}`,
+          `- 🚫 أكره / أتجنب: ${(pe.disliked || []).join('، ') || 'لا يوجد'}`,
+          `- ⚠️ حساسية / أرتيكاريا (ممنوع): ${(pe.sensitive || []).join('، ') || 'لا يوجد'}`,
+          `- 🟡 أتقبّل بطريقة معينة: ${(pe.conditional || []).join('، ') || 'لا يوجد'}`
+        ].join('\n');
+
+    return [
+      `سأرفع لك الآن صورة خطة الأخصائي الغذائية (${isHusband ? 'خطة زوجي' : 'خطتي الشخصية'}) في Gemini أو NotebookLM.`,
+      `المطلوب منك قراءة الجرامات والحصص في الصورة بدقة، ثم اقتراح جدول تجهيز مسبق (Meal Prep) متنوّع لـ 5 أيام عمل يضم عدة مصادر بروتين متنوعة (دجاج، لحم، سمك بفلس أو روبيان...) مع شوربات وسلطات وكارب متوافقة مع:`,
+      `1) البصمة الغذائية لـ (${isHusband ? 'زوجي' : 'لي'}):`,
+      fingerprintBlock,
+      `2) الضوابط الفقهية الجعفرية: ${fiqhRule}`,
+      `3) إعدادات التجهيز الحالية: ${MP_CADENCE_LABELS[mp.cadence]} | مستوى الطبخ: ${MP_LEVEL_LABELS[mp.prepLevel]}`,
+      `4) مواصفات الحصص الحالية (عدّلها حسب الصورة): بروتين ${specs.proteinGrams || 150} جم، كارب ${specs.carbGrams || 120} جم، خضار: ${specs.veggiesNote || 'سلطة'}، شوربة: ${specs.soupExtras || 'شوربة صحية'}.`,
+      ``,
+      `مهم جداً: في نهاية ردك، ولّد قالب الاستيراد المنسق التالي حرفياً (بدون تغيير أسماء المفاتيح) حتى أستورده تلقائياً في تطبيق AuraFlow:`,
+      `[AURAFLOW_PLAN]`,
+      `PERSON: ${isHusband ? 'husband' : 'mine'}`,
+      `PREP_LEVEL: ${mp.prepLevel}`,
+      `CADENCE: ${mp.cadence}`,
+      `PROTEIN_G: ${specs.proteinGrams || 150}`,
+      `CARB_G: ${specs.carbGrams || 120}`,
+      `VEGGIES: سلطة خضراء مقطعة`,
+      `SOUP_EXTRAS: شوربة عدس أو خضار`,
+      `ITEMS:`,
+      `- protein | اسم البروتين | التتبيلة | عدد العلب | الجرام للعلبة`,
+      `- soup | اسم الشوربة | الإضافة أو النكهة | عدد العلب | الجرام للعلبة`,
+      `- carb | اسم الكارب | طريقة التحضير | عدد العلب | الجرام للعلبة`,
+      `- salad | اسم السلطة أو الخضار | التتبيلة/الصوص | عدد العلب | الجرام للعلبة`,
+      `[/AURAFLOW_PLAN]`
+    ].join('\n');
+  };
+
+  const parseAndImportAiMealPlan = (rawText) => {
+    const text = String(rawText || '').trim();
+    if (!text) {
+      showToast('⚠️ النص فارغ! انسخي رد الذكاء الاصطناعي أولاً أو الصقيه في المربع.');
+      return false;
+    }
+
+    const mp = ensureMealPrepPlannerState();
+    const blockMatch = text.match(/\[AURAFLOW_PLAN\]([\s\S]*?)\[\/AURAFLOW_PLAN\]/i);
+    const body = blockMatch ? blockMatch[1].trim() : text;
+
+    // Detect person
+    let targetPerson = ($('#aiPlanTargetPersonSelect') && $('#aiPlanTargetPersonSelect').value) || mp.activePerson;
+    const personMatch = body.match(/PERSON\s*:\s*(mine|husband|لي|لزوجي|زوجي)/i);
+    if (personMatch) {
+      const pVal = personMatch[1].toLowerCase();
+      targetPerson = pVal === 'mine' || pVal === 'لي' ? 'mine' : 'husband';
+    }
+
+    // Detect prep level
+    const levelMatch = body.match(/PREP_LEVEL\s*:\s*(full_cook|half|season_only)/i);
+    if (levelMatch) mp.prepLevel = levelMatch[1].toLowerCase();
+
+    // Detect cadence
+    const cadenceMatch = body.match(/CADENCE\s*:\s*(full|split)/i);
+    if (cadenceMatch) {
+      mp.cadence = cadenceMatch[1].toLowerCase();
+      App.state.kitchen.mealPrepMode = mp.cadence;
+    }
+
+    const specs = targetPerson === 'husband' ? mp.husbandSpecs : mp.mySpecs;
+    const protGMatch = body.match(/PROTEIN_G\s*:\s*(\d+)/i);
+    if (protGMatch) specs.proteinGrams = Number(protGMatch[1]);
+    const carbGMatch = body.match(/CARB_G\s*:\s*(\d+)/i);
+    if (carbGMatch) specs.carbGrams = Number(carbGMatch[1]);
+    const vegMatch = body.match(/VEGGIES\s*:\s*([^\n]+)/i);
+    if (vegMatch) specs.veggiesNote = vegMatch[1].trim();
+    const soupMatch = body.match(/SOUP_EXTRAS\s*:\s*([^\n]+)/i);
+    if (soupMatch) specs.soupExtras = soupMatch[1].trim();
+
+    // Parse pipe-delimited items first
+    const importedItems = [];
+    const lines = body.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+
+    lines.forEach((line) => {
+      if (line.includes('|')) {
+        const cleaned = line.replace(/^[-*•\d.)\s]+/, '').trim();
+        const cols = cleaned.split('|').map((c) => c.trim());
+        if (cols.length >= 2) {
+          let rawKind = cols[0].toLowerCase();
+          let kind = 'protein';
+          if (rawKind.includes('soup') || rawKind.includes('شورب')) kind = 'soup';
+          else if (rawKind.includes('carb') || rawKind.includes('كارب') || rawKind.includes('رز') || rawKind.includes('بطاط')) kind = 'carb';
+          else if (rawKind.includes('salad') || rawKind.includes('سلط') || rawKind.includes('خضار')) kind = 'salad';
+          else if (rawKind.includes('protein') || rawKind.includes('بروتين')) kind = 'protein';
+
+          const itemName = cols[1] || cols[0];
+          const marinade = cols[2] || '';
+          const count = Math.max(1, parseInt(cols[3], 10) || 2);
+          const defaultG = kind === 'protein' ? (specs.proteinGrams || 150) : kind === 'carb' ? (specs.carbGrams || 120) : kind === 'soup' ? 250 : 150;
+          const gramsPerBox = Math.max(10, parseInt(cols[4], 10) || defaultG);
+
+          if (itemName && !/اسم البروتين|اسم الشوربة|اسم الكارب/i.test(itemName)) {
+            importedItems.push({ id: uid(), kind, item: itemName, marinade, count, gramsPerBox });
+          }
+        }
+      }
+    });
+
+    // Fallback parser for general Arabic AI text (e.g. "- 3 علب صدور دجاج × 180 جم")
+    if (!importedItems.length) {
+      lines.forEach((line) => {
+        if (/^(PERSON|PREP_LEVEL|CADENCE|PROTEIN_G|CARB_G|VEGGIES|SOUP_EXTRAS|ITEMS)/i.test(line)) return;
+        const m = line.match(/[-*•]?\s*(\d+)?\s*(?:علب(?:ة|ه)?|حص(?:ة|ص|ه)|وجب(?:ة|ات))?\s*([^\d×x|]+?)(?:\s*[×x]\s*(\d+)\s*(?:جم|غ|g)?)?$/i);
+        if (m && m[2] && m[2].trim().length >= 3) {
+          const itemName = m[2].trim().replace(/[:\-–]+$/, '').trim();
+          const lower = itemName.toLowerCase();
+          let kind = 'protein';
+          if (/شورب|عدس|قرع/.test(lower)) kind = 'soup';
+          else if (/رز|أرز|بطاط|شوفان|باستا|معكرون|كينوا|خبز/.test(lower)) kind = 'carb';
+          else if (/سلط|خضار|تبول|فتوش/.test(lower)) kind = 'salad';
+          const count = Math.max(1, parseInt(m[1], 10) || 2);
+          const defaultG = kind === 'protein' ? (specs.proteinGrams || 150) : kind === 'carb' ? (specs.carbGrams || 120) : 250;
+          const gramsPerBox = Math.max(10, parseInt(m[3], 10) || defaultG);
+          importedItems.push({ id: uid(), kind, item: itemName, marinade: '', count, gramsPerBox });
+        }
+      });
+    }
+
+    if (!importedItems.length) {
+      showToast('⚠️ لم أجد أصنافاً بصيغة [AURAFLOW_PLAN] — جرّبي لصق الرد يدوياً وتأكدي من وجود السطور.');
+      return false;
+    }
+
+    mp.activePerson = targetPerson;
+    mp.weeklyPrepPlan[targetPerson] = importedItems;
+    syncPrepToMealSchedule();
+    saveState();
+    renderKitchen();
+    burstSparkles();
+    showToast(`📥 تم استيراد ${importedItems.length} أصناف وتوزيعها تلقائياً في خطة ${targetPerson === 'husband' ? 'زوجي' : 'خطتي'} وحساب صافي الكميات!`);
+    return true;
+  };
+
+  const bindMealPrepPlannerEvents = () => {
+    const card = $('#mealPrepPlannerCard');
+    if (!card) return;
+
+    // Shortcut to Unified Plans & InBody Archive in Health tab
+    if ($('#gotoUnifiedPlansFromKitchenBtn')) {
+      $('#gotoUnifiedPlansFromKitchenBtn').addEventListener('click', () => {
+        if (App.switchTab) App.switchTab('health');
+        setTimeout(() => {
+          const inbodyCard = $('#inbodyCard');
+          if (inbodyCard && inbodyCard.classList.contains('is-folded')) {
+            const toggleBtn = inbodyCard.querySelector('[data-fold-card]');
+            if (toggleBtn) toggleBtn.click();
+          }
+          const sec = $('#unifiedPlansArchiveSection');
+          if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+      });
+    }
+
+    // Person Switcher
+    $$('[data-mp-person]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mp = ensureMealPrepPlannerState();
+        mp.activePerson = btn.dataset.mpPerson === 'mine' ? 'mine' : 'husband';
+        saveState();
+        renderMealPrepPlanner();
+      });
+    });
+
+    // Cadence Switcher (synced with kitchen.mealPrepMode)
+    $$('[data-mp-cadence]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mp = ensureMealPrepPlannerState();
+        mp.cadence = btn.dataset.mpCadence === 'split' ? 'split' : 'full';
+        App.state.kitchen.mealPrepMode = mp.cadence;
+        saveState();
+        renderKitchen();
+        showToast(mp.cadence === 'split' ? '🔁 تم اختيار وتيرة الدفعتين (السبت + وسط الأسبوع)' : '📦 تم اختيار وتيرة الدفعة الواحدة (السبت للأسبوع كامل)');
+      });
+    });
+
+    // Prep Level Switcher
+    $$('[data-mp-level]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mp = ensureMealPrepPlannerState();
+        if (['full_cook', 'half', 'season_only'].includes(btn.dataset.mpLevel)) {
+          mp.prepLevel = btn.dataset.mpLevel;
+          saveState();
+          renderMealPrepPlanner();
+          showToast(`🔥 مستوى التحضير: ${MP_LEVEL_LABELS[mp.prepLevel]}`);
+        }
+      });
+    });
+
+    // Save Specialist Grams Specs
+    if ($('#saveMpSpecsBtn')) {
+      $('#saveMpSpecsBtn').addEventListener('click', () => {
+        const mp = ensureMealPrepPlannerState();
+        const specs = mp.activePerson === 'husband' ? mp.husbandSpecs : mp.mySpecs;
+        specs.proteinGrams = Math.max(0, Number($('#mpSpecProtein').value) || 0);
+        specs.carbGrams = Math.max(0, Number($('#mpSpecCarb').value) || 0);
+        specs.veggiesNote = ($('#mpSpecVeggies').value || '').trim();
+        specs.soupExtras = ($('#mpSpecSoup').value || '').trim();
+        specs.notes = ($('#mpSpecNotes').value || '').trim();
+        saveState();
+        renderMealPrepPlanner();
+        showToast('💾 تم حفظ مواصفات خطة الأخصائي بالجرامات!');
+      });
+    }
+
+    // Husband Food Fingerprint Add & Delete
+    const addHusbandFp = () => {
+      const inp = $('#husbandFpItemInput');
+      const catSel = $('#husbandFpCategorySelect');
+      if (!inp || !catSel) return;
+      const val = inp.value.trim();
+      const cat = catSel.value;
+      if (!val || !['loved', 'disliked', 'conditional'].includes(cat)) return;
+      const mp = ensureMealPrepPlannerState();
+      if (!mp.husbandFoodFingerprint[cat].includes(val)) {
+        mp.husbandFoodFingerprint[cat].push(val);
+      }
+      inp.value = '';
+      saveState();
+      renderMealPrepPlanner();
+      showToast('🧬 تم تحديث بصمة زوجي الغذائية!');
+    };
+    if ($('#addHusbandFpBtn')) $('#addHusbandFpBtn').addEventListener('click', addHusbandFp);
+    if ($('#husbandFpItemInput')) {
+      $('#husbandFpItemInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addHusbandFp();
+        }
+      });
+    }
+
+    // Auto-fill grams when changing item kind
+    if ($('#mpItemKind')) {
+      $('#mpItemKind').addEventListener('change', () => {
+        const mp = ensureMealPrepPlannerState();
+        const specs = mp.activePerson === 'husband' ? mp.husbandSpecs : mp.mySpecs;
+        const kind = $('#mpItemKind').value;
+        if ($('#mpItemGrams')) {
+          $('#mpItemGrams').value =
+            kind === 'protein' ? (specs.proteinGrams || 150) : kind === 'carb' ? (specs.carbGrams || 120) : kind === 'soup' ? 250 : 150;
+        }
+      });
+    }
+
+    // Add Custom Weekly Prep Item
+    if ($('#addMpItemBtn')) {
+      $('#addMpItemBtn').addEventListener('click', () => {
+        const mp = ensureMealPrepPlannerState();
+        const kind = ($('#mpItemKind') && $('#mpItemKind').value) || 'protein';
+        const item = ($('#mpItemName') && $('#mpItemName').value.trim()) || '';
+        const marinade = ($('#mpItemMarinade') && $('#mpItemMarinade').value.trim()) || '';
+        const count = Math.max(1, parseInt($('#mpItemCount') && $('#mpItemCount').value, 10) || 1);
+        const gramsPerBox = Math.max(10, parseInt($('#mpItemGrams') && $('#mpItemGrams').value, 10) || 150);
+        if (!item) {
+          showToast('⚠️ اكتبي اسم الصنف أولاً (مثلاً: صدور دجاج أو شوربة عدس).');
+          return;
+        }
+        mp.weeklyPrepPlan[mp.activePerson].push({ id: uid(), kind, item, marinade, count, gramsPerBox });
+        if ($('#mpItemName')) $('#mpItemName').value = '';
+        if ($('#mpItemMarinade')) $('#mpItemMarinade').value = '';
+        saveState();
+        renderMealPrepPlanner();
+      });
+    }
+
+    // Action Buttons: Groceries, Steps, Sync Schedule
+    if ($('#addMealPrepToGroceriesBtn')) $('#addMealPrepToGroceriesBtn').addEventListener('click', addMealPrepToGroceries);
+    if ($('#generatePrepStepsBtn')) $('#generatePrepStepsBtn').addEventListener('click', generatePrepDaySteps);
+    if ($('#syncPrepToMealScheduleBtn')) $('#syncPrepToMealScheduleBtn').addEventListener('click', syncPrepToMealSchedule);
+
+    // AI Image Plan Analysis & Auto-Import
+    if ($('#analyzePlanImageAiBtn')) {
+      $('#analyzePlanImageAiBtn').addEventListener('click', () => {
+        const target = ($('#aiPlanTargetPersonSelect') && $('#aiPlanTargetPersonSelect').value) || ensureMealPrepPlannerState().activePerson;
+        const prompt = buildAiPlanImagePrompt(target);
+        if (App.triggerGoogleAI) {
+          App.triggerGoogleAI(prompt, `تحليل صورة خطة ${target === 'husband' ? 'زوجي' : 'الأخصائية'} وتجهيز قالب الاستيراد`);
+        }
+      });
+    }
+
+    if ($('#importAiMealPlanBtn')) {
+      $('#importAiMealPlanBtn').addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.readText) {
+            const clip = await navigator.clipboard.readText();
+            if (clip && clip.trim()) {
+              const ok = parseAndImportAiMealPlan(clip);
+              if (ok) return;
+            }
+          }
+        } catch {
+          // Clipboard permission denied — open manual paste box
+        }
+        if ($('#aiPlanPastePanel')) {
+          $('#aiPlanPastePanel').classList.remove('hidden');
+          if ($('#aiPlanPasteTextarea')) $('#aiPlanPasteTextarea').focus();
+          showToast('📋 الصقي رد الذكاء الاصطناعي في المربع بالأسفل واضغطي «استيراد وتوزيع الخطة».');
+        }
+      });
+    }
+
+    if ($('#toggleAiPlanPasteBtn')) {
+      $('#toggleAiPlanPasteBtn').addEventListener('click', () => {
+        if ($('#aiPlanPastePanel')) $('#aiPlanPastePanel').classList.toggle('hidden');
+      });
+    }
+    if ($('#confirmPasteAiPlanBtn')) {
+      $('#confirmPasteAiPlanBtn').addEventListener('click', () => {
+        const raw = $('#aiPlanPasteTextarea') ? $('#aiPlanPasteTextarea').value : '';
+        if (parseAndImportAiMealPlan(raw)) {
+          if ($('#aiPlanPasteTextarea')) $('#aiPlanPasteTextarea').value = '';
+          if ($('#aiPlanPastePanel')) $('#aiPlanPastePanel').classList.add('hidden');
+        }
+      });
+    }
+    if ($('#clearPasteAiPlanBtn')) {
+      $('#clearPasteAiPlanBtn').addEventListener('click', () => {
+        if ($('#aiPlanPasteTextarea')) $('#aiPlanPasteTextarea').value = '';
+      });
+    }
+
+    // Delegated clicks inside mealPrepPlannerCard
+    card.addEventListener('click', (e) => {
+      const mp = ensureMealPrepPlannerState();
+      const t = e.target;
+
+      // Delete husband fingerprint item
+      const delFp = t.closest('[data-del-hfp]');
+      if (delFp) {
+        const [cat, idxStr] = delFp.dataset.delHfp.split(':');
+        const idx = Number(idxStr);
+        if (mp.husbandFoodFingerprint[cat] && !Number.isNaN(idx)) {
+          mp.husbandFoodFingerprint[cat].splice(idx, 1);
+          saveState();
+          renderMealPrepPlanner();
+        }
+        return;
+      }
+
+      // Quick Preset Chip
+      const presetBtn = t.closest('[data-mp-preset]');
+      if (presetBtn) {
+        const [kind, item, marinade, countStr] = presetBtn.dataset.mpPreset.split('|');
+        const specs = mp.activePerson === 'husband' ? mp.husbandSpecs : mp.mySpecs;
+        const gramsPerBox =
+          kind === 'protein' ? (specs.proteinGrams || 150) : kind === 'carb' ? (specs.carbGrams || 120) : kind === 'soup' ? 250 : 150;
+        mp.weeklyPrepPlan[mp.activePerson].push({
+          id: uid(),
+          kind,
+          item,
+          marinade: marinade || '',
+          count: Math.max(1, Number(countStr) || 2),
+          gramsPerBox
+        });
+        saveState();
+        renderMealPrepPlanner();
+        return;
+      }
+
+      // Increment / Decrement / Delete weekly item
+      const incBtn = t.closest('[data-mp-inc]');
+      if (incBtn) {
+        const found = mp.weeklyPrepPlan[mp.activePerson].find((i) => String(i.id) === incBtn.dataset.mpInc);
+        if (found) {
+          found.count = Math.min(20, (Number(found.count) || 1) + 1);
+          saveState();
+          renderMealPrepPlanner();
+        }
+        return;
+      }
+      const decBtn = t.closest('[data-mp-dec]');
+      if (decBtn) {
+        const found = mp.weeklyPrepPlan[mp.activePerson].find((i) => String(i.id) === decBtn.dataset.mpDec);
+        if (found) {
+          found.count = Math.max(1, (Number(found.count) || 1) - 1);
+          saveState();
+          renderMealPrepPlanner();
+        }
+        return;
+      }
+      const delBtn = t.closest('[data-mp-del]');
+      if (delBtn) {
+        mp.weeklyPrepPlan[mp.activePerson] = mp.weeklyPrepPlan[mp.activePerson].filter((i) => String(i.id) !== delBtn.dataset.mpDel);
+        saveState();
+        renderMealPrepPlanner();
+        return;
+      }
+
+      // Toggle prep step
+      const stepToggle = t.closest('[data-toggle-mp-step]');
+      if (stepToggle) {
+        const st = mp.prepStepsChecklist.find((s) => String(s.id) === stepToggle.dataset.toggleMpStep);
+        if (st) {
+          st.done = !st.done;
+          saveState();
+          renderMealPrepPlanner();
+        }
+        return;
+      }
+      if (t.closest('#clearMpStepsBtn')) {
+        mp.prepStepsChecklist = [];
+        saveState();
+        renderMealPrepPlanner();
+      }
+    });
+  };
+
   App.renderKitchen = renderKitchen;
+  App.renderMealPrepPlanner = renderMealPrepPlanner;
   App.renderShopping = renderShopping;
   App.renderSourdoughPantry = renderSourdoughPantry;
   App.renderDailyCalories = renderDailyCalories;
@@ -5944,6 +7361,7 @@
   App.registerRenderer(renderHerbalPharmacy);
   App.registerRenderer(renderCoffee);
   App.registerBinder(bindKitchenCoffeeEvents);
+  App.registerBinder(bindMealPrepPlannerEvents);
   App.registerBinder(bindShoppingEvents);
   App.registerBinder(bindReligiousLibraryEvents);
 })();

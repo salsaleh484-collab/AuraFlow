@@ -1879,6 +1879,7 @@
     renderInbodyChart();
     renderInbodyComparison();
     renderInbodyRecordsList();
+    if (typeof renderUnifiedPlansArchive === 'function') renderUnifiedPlansArchive();
     renderWeeklyHealthChart();
 
     // Appointments
@@ -4440,6 +4441,8 @@
         App.state.health.periodicCareList = care.filter((c) => String(c.id) !== delCare.dataset.delPcare);
         saveState();
         renderPeriodicHealthCare();
+        if (App.renderHouseholdBudget) App.renderHouseholdBudget();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
         return;
       }
 
@@ -4462,6 +4465,8 @@
         });
         saveState();
         renderPeriodicHealthCare();
+        if (App.renderHouseholdBudget) App.renderHouseholdBudget();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
         showToast(`💅 تمت إضافة "${name}" وتحديث الميزانية الشهرية!`);
       }
     });
@@ -4487,13 +4492,515 @@
           item.price = Math.max(0, Number(e.target.value) || 0);
           saveState();
           renderPeriodicHealthCare();
+          if (App.renderHouseholdBudget) App.renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
         }
       }
     });
   };
 
+  // =========================================================================
+  // v52: Unified Specialist Nutrition Plans & InBody Archive + HTML Export
+  // =========================================================================
+  let editingSpecialistPlanId = null;
+
+  const ensureSpecialistPlansArchive = () => {
+    if (!App.state.health) App.state.health = {};
+    if (!Array.isArray(App.state.health.specialistPlansArchive)) {
+      App.state.health.specialistPlansArchive = [];
+    }
+    return App.state.health.specialistPlansArchive;
+  };
+
+  const findLinkedInbodyForPlan = (plan) => {
+    const records = (App.state.fitness && Array.isArray(App.state.fitness.inbody)) ? App.state.fitness.inbody : [];
+    if (!records.length) return { rec: null, idx: -1 };
+    if (plan.linkedInbodyId && plan.linkedInbodyId !== 'auto') {
+      const idx = records.findIndex((r) => String(r.id) === String(plan.linkedInbodyId));
+      if (idx !== -1) return { rec: records[idx], idx };
+    }
+    // Exact date match
+    if (plan.date) {
+      const exactIdx = records.findIndex((r) => r.date === plan.date);
+      if (exactIdx !== -1) return { rec: records[exactIdx], idx: exactIdx };
+      // Closest record on or before plan.date
+      const sorted = records
+        .map((rec, idx) => ({ rec, idx }))
+        .filter((x) => x.rec.date)
+        .sort((a, b) => String(a.rec.date).localeCompare(String(b.rec.date)));
+      const onOrBefore = sorted.filter((x) => x.rec.date <= plan.date);
+      if (onOrBefore.length) return onOrBefore[onOrBefore.length - 1];
+    }
+    return { rec: records[records.length - 1], idx: records.length - 1 };
+  };
+
+  const buildUnifiedTimelineCardsHtml = (inModal = false) => {
+    const plans = ensureSpecialistPlansArchive();
+    const inbodyRecords = (App.state.fitness && Array.isArray(App.state.fitness.inbody)) ? App.state.fitness.inbody : [];
+
+    if (!plans.length && !inbodyRecords.length) {
+      return '<p class="text-muted">لا توجد خطط أخصائية أو قياسات InBody محفوظة بعد. اضغطي «➕ حفظ خطة أخصائية جديدة» للبدء ✨</p>';
+    }
+
+    // Build chronological entries: saved plans (with linked InBody) + any InBody records not yet attached to a plan
+    const linkedInbodyIds = new Set();
+    const entries = plans.map((plan) => {
+      const linked = findLinkedInbodyForPlan(plan);
+      if (linked.rec && linked.rec.id) linkedInbodyIds.add(String(linked.rec.id));
+      return {
+        type: 'plan',
+        sortDate: plan.date || (linked.rec && linked.rec.date) || '0000-00-00',
+        plan,
+        inbody: linked.rec,
+        inbodyIdx: linked.idx
+      };
+    });
+
+    inbodyRecords.forEach((rec, idx) => {
+      if (!linkedInbodyIds.has(String(rec.id))) {
+        entries.push({
+          type: 'inbody_only',
+          sortDate: rec.date || '0000-00-00',
+          plan: null,
+          inbody: rec,
+          inbodyIdx: idx
+        });
+      }
+    });
+
+    entries.sort((a, b) => String(b.sortDate).localeCompare(String(a.sortDate)));
+
+    return entries
+      .map((entry) => {
+        const rec = entry.inbody;
+        const plan = entry.plan;
+        const bmiVal = rec ? (rec.bmi || computeAutoBmi(rec.weight) || '--') : '--';
+
+        const inbodyBlock = rec
+          ? `
+            <div class="unified-inbody-strip">
+              <div class="flex-between mb-6" style="flex-wrap:wrap; gap:6px;">
+                <span class="badge badge-sky">📈 قياس InBody (${escapeHtml(rec.date || '--')})</span>
+                ${
+                  entry.inbodyIdx >= 0
+                    ? `<button type="button" class="btn btn-sm btn-gold" data-view-inbody="${entry.inbodyIdx}">عرض التقرير الكامل 📄</button>`
+                    : ''
+                }
+              </div>
+              <div class="inbody-metrics-pills">
+                <span class="inbody-metric-pill">⚖️ الوزن: <strong>${rec.weight ?? '--'} kg</strong></span>
+                <span class="inbody-metric-pill">🔥 الدهون: <strong>${rec.fatMass ?? '--'} kg</strong> (${rec.pbf ?? '--'}%)</span>
+                <span class="inbody-metric-pill">💪 العضلات: <strong>${rec.smm ?? '--'} kg</strong></span>
+                <span class="inbody-metric-pill">📊 BMI: <strong>${bmiVal}</strong></span>
+                ${rec.waistCm ? `<span class="inbody-metric-pill">📐 البطن: <strong>${rec.waistCm} سم</strong></span>` : ''}
+                ${rec.vfl ? `<span class="inbody-metric-pill">🎯 الحشوية: <strong>${rec.vfl}</strong></span>` : ''}
+                ${rec.totalScore ? `<span class="inbody-metric-pill">⭐ النتيجة: <strong>${rec.totalScore}/100</strong></span>` : ''}
+              </div>
+              ${rec.specialistNote && !plan ? `<div class="inbody-specialist-card mt-8"><strong>🩺 ملاحظة الأخصائية:</strong> ${escapeHtml(rec.specialistNote)}</div>` : ''}
+            </div>`
+          : '';
+
+        if (entry.type === 'inbody_only') {
+          return `
+            <div class="unified-timeline-item is-inbody-only">
+              <div class="unified-timeline-dot"></div>
+              <div class="unified-timeline-card">
+                <div class="flex-between mb-6" style="flex-wrap:wrap; gap:6px;">
+                  <strong>📅 زيارة قياس InBody — ${escapeHtml(rec.date || '--')}</strong>
+                  <span class="badge badge-lilac">قياس بدون خطة مربوطة بعد</span>
+                </div>
+                ${inbodyBlock}
+              </div>
+            </div>`;
+        }
+
+        return `
+          <div class="unified-timeline-item">
+            <div class="unified-timeline-dot"></div>
+            <div class="unified-timeline-card">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+                <div>
+                  <strong>🥗 ${escapeHtml(plan.title || 'خطة غذائية من الأخصائية')}</strong>
+                  <div class="text-muted" style="font-size:0.78rem;">📅 تاريخ الزيارة: ${escapeHtml(plan.date || '--')}</div>
+                </div>
+                ${
+                  !inModal
+                    ? `<div class="flex-gap">
+                        <button type="button" class="btn btn-sm" data-edit-sp-plan="${escapeHtml(plan.id)}" title="تعديل الخطة">✏️</button>
+                        <button type="button" class="btn btn-sm" data-del-sp-plan="${escapeHtml(plan.id)}" title="حذف الخطة">✕</button>
+                      </div>`
+                    : ''
+                }
+              </div>
+              ${plan.portionsSummary ? `<div class="unified-plan-portions mb-8"><strong>⚖️ الحصص:</strong> ${escapeHtml(plan.portionsSummary)}</div>` : ''}
+              ${plan.mealsAndSoups ? `<div class="unified-plan-meals mb-8"><strong>🍽️ الوجبات والشوربات:</strong><div class="mt-4" style="white-space:pre-line;">${escapeHtml(plan.mealsAndSoups)}</div></div>` : ''}
+              ${plan.specialistNotes ? `<div class="inbody-specialist-card mb-8"><strong>🩺 ملاحظات الأخصائية:</strong> ${escapeHtml(plan.specialistNotes)}</div>` : ''}
+              ${inbodyBlock}
+            </div>
+          </div>`;
+      })
+      .join('');
+  };
+
+  const renderUnifiedPlansArchive = () => {
+    const timelineEl = $('#unifiedPlansTimeline');
+    if (!timelineEl) return;
+
+    // Populate linked InBody select dropdown
+    const sel = $('#spPlanLinkedInbody');
+    if (sel) {
+      const currentVal = sel.value || 'auto';
+      const records = (App.state.fitness && Array.isArray(App.state.fitness.inbody)) ? App.state.fitness.inbody : [];
+      sel.innerHTML =
+        '<option value="auto">ربط تلقائي (نفس التاريخ أو أحدث قياس)</option>' +
+        records
+          .slice()
+          .reverse()
+          .map(
+            (r) =>
+              `<option value="${escapeHtml(r.id)}">${escapeHtml(r.date || '--')} — الوزن ${r.weight ?? '--'} kg • دهون ${r.pbf ?? '--'}%</option>`
+          )
+          .join('');
+      if ([...sel.options].some((o) => o.value === currentVal)) sel.value = currentVal;
+    }
+
+    timelineEl.innerHTML = buildUnifiedTimelineCardsHtml(false);
+  };
+
+  const openUnifiedPlansAndInbodyModal = () => {
+    const plans = ensureSpecialistPlansArchive();
+    const records = (App.state.fitness && Array.isArray(App.state.fitness.inbody)) ? App.state.fitness.inbody : [];
+    const first = records[0];
+    const latest = records[records.length - 1];
+    const wDiff = first && latest && first.weight && latest.weight ? (latest.weight - first.weight).toFixed(1) : null;
+    const fDiff = first && latest && first.fatMass && latest.fatMass ? (latest.fatMass - first.fatMass).toFixed(1) : null;
+    const mDiff = first && latest && first.smm && latest.smm ? (latest.smm - first.smm).toFixed(1) : null;
+
+    if ($('#unifiedPlansModalSummary')) {
+      $('#unifiedPlansModalSummary').innerHTML = `
+        <div class="inbody-report-grid">
+          <div class="inbody-report-tile"><span class="text-muted">📂 الخطط المحفوظة</span><strong>${plans.length}</strong></div>
+          <div class="inbody-report-tile"><span class="text-muted">📈 قياسات InBody</span><strong>${records.length}</strong></div>
+          <div class="inbody-report-tile"><span class="text-muted">⚖️ التغيّر في الوزن</span><strong>${wDiff !== null ? `${Number(wDiff) > 0 ? '+' : ''}${wDiff} kg` : '--'}</strong></div>
+          <div class="inbody-report-tile"><span class="text-muted">🔥 التغيّر في الدهون</span><strong>${fDiff !== null ? `${Number(fDiff) > 0 ? '+' : ''}${fDiff} kg` : '--'}</strong></div>
+          <div class="inbody-report-tile"><span class="text-muted">💪 التغيّر في العضلات</span><strong>${mDiff !== null ? `${Number(mDiff) > 0 ? '+' : ''}${mDiff} kg` : '--'}</strong></div>
+        </div>`;
+    }
+    if ($('#unifiedPlansModalBody')) {
+      $('#unifiedPlansModalBody').innerHTML = buildUnifiedTimelineCardsHtml(true);
+    }
+    openModal('unifiedPlansAndInbodyModal');
+  };
+
+  const exportUnifiedHealthFile = () => {
+    const plans = ensureSpecialistPlansArchive();
+    const records = (App.state.fitness && Array.isArray(App.state.fitness.inbody)) ? App.state.fitness.inbody : [];
+    const profile = App.state.profile || {};
+    const exportDate = todayISO();
+    const first = records[0];
+    const latest = records[records.length - 1];
+    const wDiff = first && latest && first.weight && latest.weight ? (latest.weight - first.weight).toFixed(1) : '--';
+    const fDiff = first && latest && first.fatMass && latest.fatMass ? (latest.fatMass - first.fatMass).toFixed(1) : '--';
+    const mDiff = first && latest && first.smm && latest.smm ? (latest.smm - first.smm).toFixed(1) : '--';
+
+    const timelineRows = plans
+      .slice()
+      .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
+      .map((plan) => {
+        const linked = findLinkedInbodyForPlan(plan).rec;
+        return `
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>🥗 ${escapeHtml(plan.title || 'خطة غذائية من الأخصائية')}</h3>
+                <div class="muted">📅 تاريخ الزيارة: ${escapeHtml(plan.date || '--')}</div>
+              </div>
+              ${linked ? `<span class="pill">📈 InBody ${escapeHtml(linked.date || '')} • الوزن: ${linked.weight ?? '--'} kg</span>` : ''}
+            </div>
+            ${plan.portionsSummary ? `<p><strong>⚖️ الحصص بالجرام:</strong> ${escapeHtml(plan.portionsSummary)}</p>` : ''}
+            ${plan.mealsAndSoups ? `<div class="box"><strong>🍽️ الوجبات والشوربات:</strong><pre>${escapeHtml(plan.mealsAndSoups)}</pre></div>` : ''}
+            ${plan.specialistNotes ? `<div class="note"><strong>🩺 ملاحظات الأخصائية:</strong> ${escapeHtml(plan.specialistNotes)}</div>` : ''}
+            ${
+              linked
+                ? `<div class="metrics">
+                    <span>⚖️ الوزن: <b>${linked.weight ?? '--'} kg</b></span>
+                    <span>🔥 الدهون: <b>${linked.fatMass ?? '--'} kg (${linked.pbf ?? '--'}%)</b></span>
+                    <span>💪 العضلات: <b>${linked.smm ?? '--'} kg</b></span>
+                    <span>📊 BMI: <b>${linked.bmi || computeAutoBmi(linked.weight) || '--'}</b></span>
+                    ${linked.waistCm ? `<span>📐 محيط البطن: <b>${linked.waistCm} سم</b></span>` : ''}
+                    ${linked.vfl ? `<span>🎯 الدهون الحشوية: <b>${linked.vfl}</b></span>` : ''}
+                    ${linked.totalScore ? `<span>⭐ النتيجة: <b>${linked.totalScore}/100</b></span>` : ''}
+                  </div>`
+                : ''
+            }
+          </div>`;
+      })
+      .join('');
+
+    const inbodyTableRows = records
+      .map(
+        (r) => `
+          <tr>
+            <td>${escapeHtml(r.date || '--')}</td>
+            <td>${r.weight ?? '--'}</td>
+            <td>${r.fatMass ?? '--'}</td>
+            <td>${r.pbf ?? '--'}%</td>
+            <td>${r.smm ?? '--'}</td>
+            <td>${r.bmi || computeAutoBmi(r.weight) || '--'}</td>
+            <td>${r.vfl ?? '--'}</td>
+            <td>${r.waistCm ?? '--'}</td>
+            <td>${r.totalScore ?? '--'}</td>
+            <td>${escapeHtml(r.specialistNote || '—')}</td>
+          </tr>`
+      )
+      .join('');
+
+    const htmlDoc = `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ملف خططي الغذائية وقياسات InBody الموحد — AuraFlow</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+    body { font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif; background: #FDFBF7; color: #2E2938; margin: 0; padding: 24px; line-height: 1.7; }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .hero { background: linear-gradient(135deg, #FFF5EC, #F3EDFF); border: 1px solid #E8DFEE; border-radius: 18px; padding: 22px 24px; margin-bottom: 20px; }
+    .hero h1 { margin: 0 0 6px; font-size: 1.5rem; color: #3D2C4D; }
+    .muted { color: #6E657D; font-size: 0.9rem; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0 24px; }
+    .stat { background: #FFFFFF; border: 1px solid #EAE4F0; border-radius: 12px; padding: 12px; text-align: center; }
+    .stat b { display: block; font-size: 1.2rem; color: #3D2C4D; margin-top: 4px; }
+    .section-title { font-size: 1.15rem; color: #3D2C4D; margin: 24px 0 12px; border-bottom: 2px solid #EDE6F5; padding-bottom: 6px; }
+    .card { background: #FFFFFF; border: 1px solid #EAE4F0; border-radius: 14px; padding: 16px; margin-bottom: 14px; page-break-inside: avoid; }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .card-head h3 { margin: 0; font-size: 1.05rem; }
+    .pill { background: #EEF6FF; color: #255C99; border-radius: 999px; padding: 4px 12px; font-size: 0.82rem; font-weight: 700; }
+    .box { background: #FAF8FC; border-radius: 10px; padding: 10px 12px; margin: 8px 0; }
+    .box pre { margin: 6px 0 0; font-family: inherit; white-space: pre-wrap; }
+    .note { background: #FFF8EB; border-right: 4px solid #E6A94D; border-radius: 8px; padding: 8px 12px; margin: 8px 0; }
+    .metrics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .metrics span { background: #F5F2FA; border-radius: 8px; padding: 4px 10px; font-size: 0.84rem; }
+    table { width: 100%; border-collapse: collapse; background: #FFF; border-radius: 12px; overflow: hidden; font-size: 0.85rem; }
+    th, td { border: 1px solid #EAE4F0; padding: 8px 10px; text-align: center; }
+    th { background: #F4EFFA; color: #3D2C4D; }
+    .print-btn { background: #6D5BD0; color: #fff; border: none; border-radius: 10px; padding: 8px 16px; font-family: inherit; font-weight: 700; cursor: pointer; }
+    @media print { body { background: #FFF; padding: 0; } .no-print { display: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h1>📂 ملف خططي الغذائية وقياسات InBody الموحد</h1>
+          <div class="muted">تصدير من AuraFlow v52 بتاريخ ${escapeHtml(exportDate)} • الطول: ${profile.heightCm || 153} سم • الوزن الهدف: ${profile.targetWeight || 55.4} كجم</div>
+        </div>
+        <button class="print-btn no-print" onclick="window.print()">🖨️ طباعة / حفظ كـ PDF</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="muted">📂 عدد الخطط</span><b>${plans.length}</b></div>
+      <div class="stat"><span class="muted">📈 قياسات InBody</span><b>${records.length}</b></div>
+      <div class="stat"><span class="muted">⚖️ التغيّر بالوزن</span><b>${wDiff !== '--' ? `${Number(wDiff) > 0 ? '+' : ''}${wDiff} kg` : '--'}</b></div>
+      <div class="stat"><span class="muted">🔥 التغيّر بالدهون</span><b>${fDiff !== '--' ? `${Number(fDiff) > 0 ? '+' : ''}${fDiff} kg` : '--'}</b></div>
+      <div class="stat"><span class="muted">💪 التغيّر بالعضلات</span><b>${mDiff !== '--' ? `${Number(mDiff) > 0 ? '+' : ''}${mDiff} kg` : '--'}</b></div>
+    </div>
+
+    <h2 class="section-title">🗓️ السجل الزمني لخطط الأخصائية مقرونة بنتائج InBody</h2>
+    ${timelineRows || '<p class="muted">لا توجد خطط غذائية محفوظة في الأرشيف بعد.</p>'}
+
+    <h2 class="section-title">📊 جدول تطوّر جميع قياسات InBody (من أول زيارة حتى اليوم)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>التاريخ</th><th>الوزن (kg)</th><th>الدهون (kg)</th><th>PBF%</th><th>العضلات (kg)</th><th>BMI</th><th>VFL</th><th>البطن (سم)</th><th>النتيجة</th><th>تعليق الأخصائية</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${inbodyTableRows || '<tr><td colspan="10">لا توجد قياسات مسجلة بعد</td></tr>'}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>`;
+
+    const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `AuraFlow-Unified-Plans-InBody-${exportDate}.html`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    burstSparkles();
+    showToast('⬇️ تم تصدير ملف خططي وقياسات InBody الموحد (HTML جاهز للطباعة أو الحفظ كـ PDF)!');
+  };
+
+  const bindUnifiedPlansArchiveEvents = () => {
+    const sec = $('#unifiedPlansArchiveSection');
+    if (!sec) return;
+
+    const resetPlanForm = () => {
+      editingSpecialistPlanId = null;
+      if ($('#specialistPlanFormHeading')) $('#specialistPlanFormHeading').textContent = '📝 إضافة خطة غذائية من الأخصائية';
+      if ($('#spPlanTitle')) $('#spPlanTitle').value = '';
+      if ($('#spPlanDate')) $('#spPlanDate').value = todayISO();
+      if ($('#spPlanLinkedInbody')) $('#spPlanLinkedInbody').value = 'auto';
+      if ($('#spPlanPortions')) $('#spPlanPortions').value = '';
+      if ($('#spPlanMeals')) $('#spPlanMeals').value = '';
+      if ($('#spPlanNotes')) $('#spPlanNotes').value = '';
+      if ($('#specialistPlanFormPanel')) $('#specialistPlanFormPanel').classList.add('hidden');
+    };
+
+    if ($('#toggleAddSpecialistPlanBtn')) {
+      $('#toggleAddSpecialistPlanBtn').addEventListener('click', () => {
+        const panel = $('#specialistPlanFormPanel');
+        if (!panel) return;
+        const willOpen = panel.classList.contains('hidden');
+        if (willOpen) {
+          resetPlanForm();
+          panel.classList.remove('hidden');
+          if ($('#spPlanTitle')) $('#spPlanTitle').focus();
+        } else {
+          resetPlanForm();
+        }
+      });
+    }
+
+    if ($('#cancelEditSpecialistPlanBtn')) {
+      $('#cancelEditSpecialistPlanBtn').addEventListener('click', resetPlanForm);
+    }
+
+    if ($('#pullPlanFromMealPrepBtn')) {
+      $('#pullPlanFromMealPrepBtn').addEventListener('click', () => {
+        const mp = App.state.kitchen && App.state.kitchen.mealPrepPlanner;
+        if (!mp) {
+          showToast('⚠️ لم يتم تعبئة منظّم خطتي بعد.');
+          return;
+        }
+        const specs = mp.mySpecs || {};
+        const items = (mp.weeklyPrepPlan && mp.weeklyPrepPlan.mine) || [];
+        if ($('#spPlanPortions')) {
+          $('#spPlanPortions').value = `بروتين ${specs.proteinGrams || 120} جم • كارب ${specs.carbGrams || 100} جم • خضار: ${specs.veggiesNote || 'سلطة'} • شوربة: ${specs.soupExtras || 'شوربة صحية'}`;
+        }
+        if ($('#spPlanMeals')) {
+          $('#spPlanMeals').value = items.length
+            ? items.map((i) => `• ${i.item}${i.marinade ? ` (${i.marinade})` : ''}: ${i.count} علب × ${i.gramsPerBox} جم`).join('\n')
+            : (App.state.kitchen.myMeals || '');
+        }
+        if ($('#spPlanNotes') && specs.notes && !$('#spPlanNotes').value) {
+          $('#spPlanNotes').value = specs.notes;
+        }
+        showToast('✨ تم جلب تفاصيل خطتكِ من منظّم التجهيز المسبق!');
+      });
+    }
+
+    if ($('#saveSpecialistPlanBtn')) {
+      $('#saveSpecialistPlanBtn').addEventListener('click', () => {
+        const title = ($('#spPlanTitle') && $('#spPlanTitle').value.trim()) || '';
+        const date = ($('#spPlanDate') && $('#spPlanDate').value) || todayISO();
+        const linkedInbodyId = ($('#spPlanLinkedInbody') && $('#spPlanLinkedInbody').value) || 'auto';
+        const portionsSummary = ($('#spPlanPortions') && $('#spPlanPortions').value.trim()) || '';
+        const mealsAndSoups = ($('#spPlanMeals') && $('#spPlanMeals').value.trim()) || '';
+        const specialistNotes = ($('#spPlanNotes') && $('#spPlanNotes').value.trim()) || '';
+
+        if (!title && !portionsSummary && !mealsAndSoups) {
+          showToast('⚠️ اكتبي عنوان الخطة أو تفاصيل الحصص أولاً.');
+          return;
+        }
+
+        const archive = ensureSpecialistPlansArchive();
+        if (editingSpecialistPlanId) {
+          const existing = archive.find((p) => String(p.id) === String(editingSpecialistPlanId));
+          if (existing) {
+            existing.title = title || 'خطة غذائية من الأخصائية';
+            existing.date = date;
+            existing.linkedInbodyId = linkedInbodyId;
+            existing.portionsSummary = portionsSummary;
+            existing.mealsAndSoups = mealsAndSoups;
+            existing.specialistNotes = specialistNotes;
+          }
+          showToast('💾 تم تحديث الخطة الغذائية في الأرشيف الموحد!');
+        } else {
+          archive.push({
+            id: uid(),
+            title: title || `خطة زيارة ${date}`,
+            date,
+            linkedInbodyId,
+            portionsSummary,
+            mealsAndSoups,
+            specialistNotes
+          });
+          showToast('📂 تم حفظ الخطة وربطها بقياس InBody في الأرشيف الموحد!');
+        }
+
+        saveState();
+        resetPlanForm();
+        renderUnifiedPlansArchive();
+        burstSparkles();
+      });
+    }
+
+    if ($('#openUnifiedPlansModalBtn')) {
+      $('#openUnifiedPlansModalBtn').addEventListener('click', openUnifiedPlansAndInbodyModal);
+    }
+    if ($('#exportUnifiedHealthFileBtn')) {
+      $('#exportUnifiedHealthFileBtn').addEventListener('click', exportUnifiedHealthFile);
+    }
+    if ($('#exportUnifiedHealthFileModalBtn')) {
+      $('#exportUnifiedHealthFileModalBtn').addEventListener('click', exportUnifiedHealthFile);
+    }
+
+    // Delegated clicks for Edit / Delete plan inside Timeline
+    sec.addEventListener('click', (e) => {
+      const editBtn = e.target.closest('[data-edit-sp-plan]');
+      if (editBtn) {
+        const archive = ensureSpecialistPlansArchive();
+        const plan = archive.find((p) => String(p.id) === editBtn.dataset.editSpPlan);
+        if (!plan) return;
+        editingSpecialistPlanId = plan.id;
+        if ($('#specialistPlanFormHeading')) $('#specialistPlanFormHeading').textContent = '✏️ تعديل الخطة الغذائية المحفوظة';
+        if ($('#spPlanTitle')) $('#spPlanTitle').value = plan.title || '';
+        if ($('#spPlanDate')) $('#spPlanDate').value = plan.date || todayISO();
+        if ($('#spPlanLinkedInbody')) $('#spPlanLinkedInbody').value = plan.linkedInbodyId || 'auto';
+        if ($('#spPlanPortions')) $('#spPlanPortions').value = plan.portionsSummary || '';
+        if ($('#spPlanMeals')) $('#spPlanMeals').value = plan.mealsAndSoups || '';
+        if ($('#spPlanNotes')) $('#spPlanNotes').value = plan.specialistNotes || '';
+        if ($('#specialistPlanFormPanel')) $('#specialistPlanFormPanel').classList.remove('hidden');
+        return;
+      }
+
+      const delBtn = e.target.closest('[data-del-sp-plan]');
+      if (delBtn) {
+        const archive = ensureSpecialistPlansArchive();
+        const idx = archive.findIndex((p) => String(p.id) === delBtn.dataset.delSpPlan);
+        if (idx !== -1) {
+          archive.splice(idx, 1);
+          saveState();
+          renderUnifiedPlansArchive();
+          showToast('🗑️ تم حذف الخطة من الأرشيف.');
+        }
+      }
+    });
+
+    // Allow clicking "عرض التقرير الكامل" inside the Unified Modal too
+    if ($('#unifiedPlansModalBody')) {
+      $('#unifiedPlansModalBody').addEventListener('click', (e) => {
+        const viewBtn = e.target.closest('[data-view-inbody]');
+        if (viewBtn) {
+          openInbodyReportModal(Number(viewBtn.dataset.viewInbody));
+        }
+      });
+    }
+  };
+
   App.renderSpecialistStock = renderSpecialistStock;
   App.renderPeriodicHealthCare = renderPeriodicHealthCare;
+  App.renderUnifiedPlansArchive = renderUnifiedPlansArchive;
+  App.exportUnifiedHealthFile = exportUnifiedHealthFile;
 
   App.renderHealth = renderHealth;
   App.renderSkincareProtocol = renderSkincareProtocol;
@@ -4511,4 +5018,5 @@
   App.registerRenderer(renderWardrobe);
   App.registerRenderer(renderVault);
   App.registerBinder(bindHealthLifestyleEvents);
+  App.registerBinder(bindUnifiedPlansArchiveEvents);
 })();

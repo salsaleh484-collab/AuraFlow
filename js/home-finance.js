@@ -1080,7 +1080,332 @@
     }
   };
 
+  // =========================================================================
+  // v53: Comprehensive Household Monthly Budget (`state.finance.householdBudget`)
+  // =========================================================================
+  const ensureHouseholdBudgetState = () => {
+    if (!App.state.finance || typeof App.state.finance !== 'object') {
+      App.state.finance = defaultState().finance;
+    }
+    const defHb = defaultState().finance.householdBudget;
+    if (!App.state.finance.householdBudget || typeof App.state.finance.householdBudget !== 'object') {
+      App.state.finance.householdBudget = JSON.parse(JSON.stringify(defHb));
+    }
+    const hb = App.state.finance.householdBudget;
+    if (typeof hb.monthlyIncome !== 'number' || Number.isNaN(hb.monthlyIncome)) {
+      hb.monthlyIncome = Math.max(0, Number(hb.monthlyIncome) || 0);
+    }
+    if (typeof hb.lastResetMonth !== 'string' || !hb.lastResetMonth) {
+      hb.lastResetMonth = todayISO().slice(0, 7);
+    }
+    if (!hb.personalFunAllowance || typeof hb.personalFunAllowance !== 'object') {
+      hb.personalFunAllowance = { ...defHb.personalFunAllowance };
+    }
+    if (typeof hb.personalFunAllowance.suggestedPct !== 'number' || Number.isNaN(hb.personalFunAllowance.suggestedPct)) {
+      hb.personalFunAllowance.suggestedPct = 10;
+    }
+    if (typeof hb.personalFunAllowance.wifeLimit !== 'number' || Number.isNaN(hb.personalFunAllowance.wifeLimit)) {
+      hb.personalFunAllowance.wifeLimit = 500;
+    }
+    if (typeof hb.personalFunAllowance.husbandLimit !== 'number' || Number.isNaN(hb.personalFunAllowance.husbandLimit)) {
+      hb.personalFunAllowance.husbandLimit = 500;
+    }
+    if (!Array.isArray(hb.fixedBills)) {
+      hb.fixedBills = defHb.fixedBills.map((b) => ({ ...b }));
+    }
+    if (!Array.isArray(hb.sinkingFunds)) {
+      hb.sinkingFunds = defHb.sinkingFunds.map((sf) => ({ ...sf }));
+    }
+    if (!Array.isArray(hb.envelopes)) {
+      hb.envelopes = defHb.envelopes.map((env) => ({ ...env }));
+    }
+    return hb;
+  };
+
+  const getPeriodicCareMonthlyTotal = () => {
+    const careList = (App.state.health && Array.isArray(App.state.health.periodicCareList))
+      ? App.state.health.periodicCareList
+      : [];
+    const factorMap = { weekly: 4, biweekly: 2, monthly: 1, bimonthly: 0.5, quarterly: 0.33, semiannual: 0.17, yearly: 0.08 };
+    const total = Math.round(
+      careList.reduce((sum, item) => {
+        if (!item) return sum;
+        const price = Math.max(0, Number(item.price) || 0);
+        const factor = Number(item.monthlyFactor) || factorMap[item.freqKey] || 1;
+        return sum + price * factor;
+      }, 0)
+    );
+    return { total, count: careList.length };
+  };
+
+  const computeHouseholdBudgetMetrics = () => {
+    const hb = ensureHouseholdBudgetState();
+    const income = Math.max(0, Number(hb.monthlyIncome) || 0);
+    const bills = hb.fixedBills || [];
+    const billsTotal = bills.reduce((s, b) => s + Math.max(0, Number(b.amount) || 0), 0);
+    const billsPaidCount = bills.filter((b) => Boolean(b.paid)).length;
+    const billsRemainingAmount = bills
+      .filter((b) => !b.paid)
+      .reduce((s, b) => s + Math.max(0, Number(b.amount) || 0), 0);
+
+    const funds = hb.sinkingFunds || [];
+    const sinkingMonthlyTotal = funds.reduce((s, sf) => {
+      const target = Math.max(0, Number(sf.targetAmount) || 0);
+      const months = Math.max(1, parseInt(sf.cycleMonths, 10) || 1);
+      return s + Math.round(target / months);
+    }, 0);
+
+    const periodicCare = getPeriodicCareMonthlyTotal();
+    const periodicTotal = sinkingMonthlyTotal + periodicCare.total;
+
+    const envs = hb.envelopes || [];
+    const envelopesLimitTotal = envs.reduce((s, e) => s + Math.max(0, Number(e.limit) || 0), 0);
+    const envelopesSpentTotal = envs.reduce((s, e) => s + Math.max(0, Number(e.spent) || 0), 0);
+
+    const wifeLimit = Math.max(0, Number(hb.personalFunAllowance.wifeLimit) || 0);
+    const husbandLimit = Math.max(0, Number(hb.personalFunAllowance.husbandLimit) || 0);
+    const personalTotal = wifeLimit + husbandLimit;
+    const envelopesAndPersonalTotal = envelopesLimitTotal + personalTotal;
+
+    const surplusBeforePersonal = Math.round(income - billsTotal - periodicTotal - envelopesLimitTotal);
+    const freeSurplus = Math.round(income - billsTotal - periodicTotal - envelopesLimitTotal - personalTotal);
+
+    return {
+      hb,
+      income,
+      billsTotal,
+      billsPaidCount,
+      billsTotalCount: bills.length,
+      billsRemainingAmount,
+      sinkingMonthlyTotal,
+      periodicCare,
+      periodicTotal,
+      envelopesLimitTotal,
+      envelopesSpentTotal,
+      wifeLimit,
+      husbandLimit,
+      personalTotal,
+      envelopesAndPersonalTotal,
+      surplusBeforePersonal,
+      freeSurplus
+    };
+  };
+
+  const updateHouseholdBudgetKpis = () => {
+    if (!$('#householdBudgetCard')) return;
+    const m = computeHouseholdBudgetMetrics();
+    const fmt = (n) => `${Math.round(n).toLocaleString('ar-SA')} ر.س`;
+
+    if ($('#hbFixedBillsTotalVal')) $('#hbFixedBillsTotalVal').textContent = fmt(m.billsTotal);
+    if ($('#hbFixedBillsSub')) {
+      $('#hbFixedBillsSub').textContent = `تم سداد ${m.billsPaidCount} من ${m.billsTotalCount} • متبقي ${Math.round(m.billsRemainingAmount).toLocaleString('ar-SA')} ر.س`;
+    }
+
+    if ($('#hbPeriodicTotalVal')) $('#hbPeriodicTotalVal').textContent = fmt(m.periodicTotal);
+    if ($('#hbPeriodicBreakdownSub')) {
+      $('#hbPeriodicBreakdownSub').textContent = `مخصصات: ${Math.round(m.sinkingMonthlyTotal).toLocaleString('ar-SA')} + عناية: ${Math.round(m.periodicCare.total).toLocaleString('ar-SA')} ر.س`;
+    }
+
+    if ($('#hbEnvelopesAndPersonalVal')) $('#hbEnvelopesAndPersonalVal').textContent = fmt(m.envelopesAndPersonalTotal);
+    if ($('#hbEnvelopesAndPersonalSub')) {
+      $('#hbEnvelopesAndPersonalSub').textContent = `أظرف: ${Math.round(m.envelopesLimitTotal).toLocaleString('ar-SA')} + شخصي: ${Math.round(m.personalTotal).toLocaleString('ar-SA')} ر.س`;
+    }
+
+    if ($('#hbFreeSurplusVal')) $('#hbFreeSurplusVal').textContent = fmt(m.freeSurplus);
+    const surplusTile = $('#hbSurplusTile');
+    const surplusBadge = $('#hbFreeSurplusBadge');
+    if (surplusTile) {
+      surplusTile.classList.toggle('is-positive', m.freeSurplus >= 0);
+      surplusTile.classList.toggle('is-negative', m.freeSurplus < 0);
+    }
+    if (surplusBadge) {
+      if (m.income === 0) {
+        surplusBadge.className = 'badge badge-sky';
+        surplusBadge.textContent = 'أدخلي الدخل لحساب الفائض ✨';
+      } else if (m.freeSurplus >= 0) {
+        surplusBadge.className = 'badge badge-mint';
+        surplusBadge.textContent = 'فائض إيجابي للادخار ✨';
+      } else {
+        surplusBadge.className = 'badge badge-rose';
+        surplusBadge.textContent = `تجاوز الدخل بـ ${Math.abs(m.freeSurplus).toLocaleString('ar-SA')} ر.س 🤍`;
+      }
+    }
+
+    if ($('#hbBillsProgressBadge')) {
+      $('#hbBillsProgressBadge').textContent = `تم سداد ${m.billsPaidCount} من ${m.billsTotalCount} التزامات (المتبقي للسداد: ${Math.round(m.billsRemainingAmount).toLocaleString('ar-SA')} ر.س)`;
+      $('#hbBillsProgressBadge').className = `badge ${m.billsPaidCount === m.billsTotalCount && m.billsTotalCount > 0 ? 'badge-mint' : 'badge-sky'}`;
+    }
+
+    if ($('#hbSinkingMonthlyBadge')) {
+      $('#hbSinkingMonthlyBadge').textContent = `حصة الشهر: ${Math.round(m.sinkingMonthlyTotal).toLocaleString('ar-SA')} ر.س`;
+    }
+    if ($('#hbPeriodicCareLinkBadge')) {
+      $('#hbPeriodicCareLinkBadge').textContent = `${Math.round(m.periodicCare.total).toLocaleString('ar-SA')} ر.س / شهر`;
+    }
+    if ($('#hbPeriodicCareLinkSub')) {
+      $('#hbPeriodicCareLinkSub').textContent = m.periodicCare.count > 0
+        ? `محسوبة تلقائياً من ${m.periodicCare.count} بنود في قائمة العناية الدورية`
+        : 'لا توجد بنود عناية دورية مسجلة حالياً في تبويب صحتي';
+    }
+    if ($('#hbEnvelopesSummaryBadge')) {
+      $('#hbEnvelopesSummaryBadge').textContent = `المصروف: ${Math.round(m.envelopesSpentTotal).toLocaleString('ar-SA')} / السقف: ${Math.round(m.envelopesLimitTotal).toLocaleString('ar-SA')} ر.س`;
+    }
+  };
+
+  const renderHouseholdBudget = () => {
+    if (!$('#householdBudgetCard')) return;
+    const m = computeHouseholdBudgetMetrics();
+    const hb = m.hb;
+    const currentYM = todayISO().slice(0, 7);
+
+    // Month label & smart new-month reminder
+    let monthLabel = currentYM;
+    try {
+      monthLabel = new Intl.DateTimeFormat('ar-SA', { month: 'long', year: 'numeric' }).format(new Date());
+    } catch {}
+    if ($('#hbMonthLabelBadge')) $('#hbMonthLabelBadge').textContent = `🗓️ ${monthLabel}`;
+    if ($('#hbNewMonthBanner')) {
+      const isNewMonthPending = Boolean(hb.lastResetMonth && hb.lastResetMonth !== currentYM);
+      $('#hbNewMonthBanner').classList.toggle('hidden', !isNewMonthPending);
+    }
+
+    // Sync top & personal inputs only if not actively focused
+    const setIdleVal = (sel, val) => {
+      const el = $(sel);
+      if (el && document.activeElement !== el) el.value = val;
+    };
+    setIdleVal('#hbMonthlyIncomeInput', hb.monthlyIncome || '');
+    setIdleVal('#hbPersonalPctInput', hb.personalFunAllowance.suggestedPct);
+    if ($('#hbSuggestPctLabel')) $('#hbSuggestPctLabel').textContent = hb.personalFunAllowance.suggestedPct;
+    setIdleVal('#hbWifeLimitInput', hb.personalFunAllowance.wifeLimit);
+    setIdleVal('#hbHusbandLimitInput', hb.personalFunAllowance.husbandLimit);
+
+    updateHouseholdBudgetKpis();
+
+    // Section 1: Fixed Bills
+    const billsEl = $('#hbFixedBillsList');
+    if (billsEl) {
+      const bills = hb.fixedBills || [];
+      billsEl.innerHTML = bills.length
+        ? bills
+            .map(
+              (b) => `
+          <div class="hb-bill-row ${b.paid ? 'checked' : ''}">
+            <div class="check-left" data-hb-toggle-bill="${escapeHtml(String(b.id))}" style="flex:1; min-width:0;">
+              <span class="custom-check">${b.paid ? '✓' : ''}</span>
+              <span class="check-text">${escapeHtml(b.name)}</span>
+            </div>
+            <div class="hb-bill-amount-wrap">
+              <input type="number" class="hb-bill-amount-input" min="0" step="10" value="${Number(b.amount) || 0}" data-hb-bill-amount="${escapeHtml(String(b.id))}" aria-label="مبلغ ${escapeHtml(b.name)}" />
+              <span class="text-muted" style="font-size:0.75rem;">ر.س</span>
+              <button type="button" class="btn btn-sm" data-hb-del-bill="${escapeHtml(String(b.id))}" title="حذف الالتزام">✕</button>
+            </div>
+          </div>`
+            )
+            .join('')
+        : '<p class="text-muted">لا توجد التزامات ثابتة مسجلة — أضيفي أول التزام من الأسفل 📋</p>';
+    }
+
+    // Section 2: Periodic Sinking Funds (Cat 4-month order + custom)
+    const sfEl = $('#hbSinkingFundsList');
+    if (sfEl) {
+      const funds = hb.sinkingFunds || [];
+      sfEl.innerHTML = funds.length
+        ? funds
+            .map((sf) => {
+              const target = Math.max(0, Number(sf.targetAmount) || 0);
+              const months = Math.max(1, parseInt(sf.cycleMonths, 10) || 4);
+              const saved = Math.max(0, Number(sf.savedAmount) || 0);
+              const monthlyShare = Math.round(target / months);
+              const pct = target > 0 ? Math.min(100, Math.round((saved / target) * 100)) : 0;
+              const isReady = target > 0 && saved >= target;
+              return `
+          <div class="hb-sf-card ${isReady ? 'is-ready' : ''}">
+            <div class="flex-between" style="gap:8px;">
+              <strong style="font-size:0.9rem;">${escapeHtml(sf.name)}</strong>
+              <div class="flex-gap" style="flex-shrink:0;">
+                <span class="badge ${isReady ? 'badge-mint' : 'badge-plum'}">${isReady ? '🎉 جاهزة للطلب!' : `حصة الشهر: ${monthlyShare.toLocaleString('ar-SA')} ر.س`}</span>
+                <button type="button" class="btn btn-sm" data-hb-del-sf="${escapeHtml(String(sf.id))}" title="حذف المخصص">✕</button>
+              </div>
+            </div>
+            <div class="hb-sf-controls">
+              <label class="hb-sf-field">
+                <span class="text-muted">تكلفة الطلبية:</span>
+                <input type="number" min="0" step="25" value="${target}" data-hb-sf-target="${escapeHtml(String(sf.id))}" />
+                <span class="text-muted">ر.س</span>
+              </label>
+              <label class="hb-sf-field">
+                <span class="text-muted">كل</span>
+                <input type="number" class="hb-sf-months-input" min="1" max="36" value="${months}" data-hb-sf-months="${escapeHtml(String(sf.id))}" />
+                <span class="text-muted">أشهر</span>
+              </label>
+            </div>
+            <div>
+              <div class="flex-between mb-6" style="font-size:0.8rem;">
+                <span class="text-muted">المجمّع حالياً: <strong class="text-gold">${saved.toLocaleString('ar-SA')}</strong> / ${target.toLocaleString('ar-SA')} ر.س</span>
+                <strong>${pct}%</strong>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-mint" data-hb-sf-save="${escapeHtml(String(sf.id))}">+ تجنيب حصة الشهر (${monthlyShare.toLocaleString('ar-SA')} ر.س)</button>
+              <button type="button" class="btn btn-sm btn-sky" data-hb-sf-order="${escapeHtml(String(sf.id))}">🔄 تم طلب الطلبية (تصفير للدورة القادمة)</button>
+            </div>
+          </div>`;
+            })
+            .join('')
+        : '<p class="text-muted">لا توجد مخصصات دورية بعد — أضيفي طلبية القطة أو أي هدف دوري 🐱📦</p>';
+    }
+
+    // Section 3: Shared Household Envelopes
+    const envEl = $('#hbEnvelopesList');
+    if (envEl) {
+      const envs = hb.envelopes || [];
+      envEl.innerHTML = envs.length
+        ? envs
+            .map((env) => {
+              const limit = Math.max(0, Number(env.limit) || 0);
+              const spent = Math.max(0, Number(env.spent) || 0);
+              const pct = limit > 0 ? Math.min(100, Math.round((spent / limit) * 100)) : (spent > 0 ? 100 : 0);
+              const remaining = limit - spent;
+              const isOver = limit > 0 ? spent > limit : spent > 0;
+              const isWarn = !isOver && limit > 0 && pct >= 80;
+              const stateCls = isOver ? 'is-over' : isWarn ? 'is-warning' : '';
+              return `
+          <div class="hb-env-card ${stateCls}">
+            <div class="flex-between" style="gap:6px;">
+              <strong style="font-size:0.9rem;">${escapeHtml(env.name)}</strong>
+              <div class="flex-gap" style="flex-shrink:0;">
+                <span class="badge ${isOver ? 'badge-rose' : isWarn ? 'badge-gold' : 'badge-mint'}">
+                  ${isOver ? `تجاوز بـ ${Math.abs(remaining).toLocaleString('ar-SA')} ر.س` : `متبقي ${remaining.toLocaleString('ar-SA')} ر.س`}
+                </span>
+                <button type="button" class="btn btn-sm" data-hb-del-env="${escapeHtml(String(env.id))}" title="حذف الظرف">✕</button>
+              </div>
+            </div>
+            <div>
+              <div class="flex-between mb-6" style="font-size:0.8rem;">
+                <span class="text-muted">المصروف: <strong>${spent.toLocaleString('ar-SA')}</strong> / السقف: <strong>${limit.toLocaleString('ar-SA')}</strong> ر.س</span>
+                <strong>${pct}%</strong>
+              </div>
+              <div class="progress-track"><div class="progress-fill ${stateCls}" style="width:${pct}%"></div></div>
+            </div>
+            <div class="hb-env-actions">
+              <label class="hb-env-limit-wrap" title="تعديل السقف الشهري">
+                <span class="text-muted">السقف:</span>
+                <input type="number" class="hb-env-limit-input" min="0" step="50" value="${limit}" data-hb-env-limit="${escapeHtml(String(env.id))}" />
+              </label>
+              <input type="number" class="hb-env-spend-input" min="1" step="5" placeholder="مبلغ" data-hb-env-spend-input="${escapeHtml(String(env.id))}" aria-label="مبلغ الصرف لـ ${escapeHtml(env.name)}" />
+              <button type="button" class="btn btn-sm btn-peach" data-hb-env-spend="${escapeHtml(String(env.id))}">+ تسجيل صرف</button>
+            </div>
+          </div>`;
+            })
+            .join('')
+        : '<p class="text-muted">لا توجد أظرف مصروف بعد — أضيفي أول ظرف من الأسفل 🗂️</p>';
+    }
+  };
+
   const renderFinance = () => {
+    renderHouseholdBudget();
     renderMonthlyInsights();
     const f = App.state.finance;
     $('#pctEssentials').value = f.pctEssentials;
@@ -1224,6 +1549,424 @@
       saveState();
       renderHome();
       showToast('🐱 تم تحديث مخزون قطتكِ الصغيرة!');
+    });
+
+    // ---- v53: Comprehensive Household Monthly Budget Events ----
+    if ($('#hbMonthlyIncomeInput')) {
+      $('#hbMonthlyIncomeInput').addEventListener('input', (e) => {
+        const hb = ensureHouseholdBudgetState();
+        hb.monthlyIncome = Math.max(0, Number(e.target.value) || 0);
+        saveState();
+        updateHouseholdBudgetKpis();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+      });
+    }
+
+    if ($('#hbPersonalPctInput')) {
+      $('#hbPersonalPctInput').addEventListener('input', (e) => {
+        const hb = ensureHouseholdBudgetState();
+        const pct = Math.max(1, Math.min(40, Number(e.target.value) || 10));
+        hb.personalFunAllowance.suggestedPct = pct;
+        if ($('#hbSuggestPctLabel')) $('#hbSuggestPctLabel').textContent = pct;
+        saveState();
+      });
+    }
+
+    if ($('#hbWifeLimitInput')) {
+      $('#hbWifeLimitInput').addEventListener('input', (e) => {
+        const hb = ensureHouseholdBudgetState();
+        hb.personalFunAllowance.wifeLimit = Math.max(0, Number(e.target.value) || 0);
+        saveState();
+        updateHouseholdBudgetKpis();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+      });
+    }
+
+    if ($('#hbHusbandLimitInput')) {
+      $('#hbHusbandLimitInput').addEventListener('input', (e) => {
+        const hb = ensureHouseholdBudgetState();
+        hb.personalFunAllowance.husbandLimit = Math.max(0, Number(e.target.value) || 0);
+        saveState();
+        updateHouseholdBudgetKpis();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+      });
+    }
+
+    if ($('#hbAutoSuggestPersonalBtn')) {
+      $('#hbAutoSuggestPersonalBtn').addEventListener('click', (e) => {
+        const m = computeHouseholdBudgetMetrics();
+        if (m.income <= 0) {
+          if ($('#hbMonthlyIncomeInput')) $('#hbMonthlyIncomeInput').focus();
+          return showToast('أدخلي إجمالي الدخل الشهري المشترك أولاً لاقتراح الحد المناسب 🤍');
+        }
+        const pct = Math.max(1, Math.min(40, Number(m.hb.personalFunAllowance.suggestedPct) || 10));
+        const baseAmount = m.surplusBeforePersonal > 0 ? m.surplusBeforePersonal : m.income;
+        const suggested = Math.max(50, Math.round((baseAmount * (pct / 100)) / 10) * 10);
+        m.hb.personalFunAllowance.wifeLimit = suggested;
+        m.hb.personalFunAllowance.husbandLimit = suggested;
+        saveState();
+        burstSparkles(e.clientX, e.clientY);
+        renderHouseholdBudget();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast(`🤍✨ تم ضبط الحد الشخصي العادل لكلٍ منكما على ${suggested.toLocaleString('ar-SA')} ر.س (${pct}%)`);
+      });
+    }
+
+    // Add Fixed Bill
+    const addFixedBill = (e) => {
+      const nameEl = $('#hbNewBillNameInput');
+      const amtEl = $('#hbNewBillAmountInput');
+      const name = nameEl ? nameEl.value.trim() : '';
+      if (!name) return showToast('اكتبي اسم الالتزام الثابت أولاً 📋');
+      const amount = Math.max(0, Number(amtEl && amtEl.value) || 0);
+      const hb = ensureHouseholdBudgetState();
+      hb.fixedBills.push({ id: `fb-${Date.now()}`, name, amount, paid: false });
+      if (nameEl) nameEl.value = '';
+      if (amtEl) amtEl.value = '';
+      if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      saveState();
+      renderHouseholdBudget();
+      if (App.renderCollapsedCards) App.renderCollapsedCards();
+      showToast(`📋 تمت إضافة "${name}" إلى الفواتير الثابتة`);
+    };
+    if ($('#hbAddBillBtn')) $('#hbAddBillBtn').addEventListener('click', addFixedBill);
+    if ($('#hbNewBillNameInput')) {
+      $('#hbNewBillNameInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); addFixedBill(e); }
+      });
+    }
+
+    // Add Sinking Fund
+    const addSinkingFund = (e) => {
+      const nameEl = $('#hbNewSfNameInput');
+      const targetEl = $('#hbNewSfTargetInput');
+      const monthsEl = $('#hbNewSfMonthsInput');
+      const name = nameEl ? nameEl.value.trim() : '';
+      const targetAmount = Math.max(0, Number(targetEl && targetEl.value) || 0);
+      const cycleMonths = Math.max(1, parseInt(monthsEl && monthsEl.value, 10) || 4);
+      if (!name || targetAmount <= 0) return showToast('أدخلي اسم المخصص الدوري وتكلفته بالريال 🐱📦');
+      const hb = ensureHouseholdBudgetState();
+      hb.sinkingFunds.push({
+        id: `sf-${Date.now()}`,
+        name,
+        cycleMonths,
+        targetAmount,
+        savedAmount: 0
+      });
+      if (nameEl) nameEl.value = '';
+      if (targetEl) targetEl.value = '';
+      if (monthsEl) monthsEl.value = '4';
+      if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      saveState();
+      renderHouseholdBudget();
+      if (App.renderCollapsedCards) App.renderCollapsedCards();
+      showToast(`📦 تمت إضافة المخصص الدوري "${name}" (كل ${cycleMonths} أشهر)`);
+    };
+    if ($('#hbAddSfBtn')) $('#hbAddSfBtn').addEventListener('click', addSinkingFund);
+
+    // Add Household Envelope
+    const addEnvelope = (e) => {
+      const nameEl = $('#hbNewEnvNameInput');
+      const limitEl = $('#hbNewEnvLimitInput');
+      const name = nameEl ? nameEl.value.trim() : '';
+      if (!name) return showToast('اكتبي اسم ظرف المصروف أولاً 🗂️');
+      const limit = Math.max(0, Number(limitEl && limitEl.value) || 0);
+      const hb = ensureHouseholdBudgetState();
+      hb.envelopes.push({ id: `env-${Date.now()}`, name, limit, spent: 0 });
+      if (nameEl) nameEl.value = '';
+      if (limitEl) limitEl.value = '';
+      if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      saveState();
+      renderHouseholdBudget();
+      if (App.renderCollapsedCards) App.renderCollapsedCards();
+      showToast(`🗂️ تمت إضافة ظرف "${name}" بسقف ${limit.toLocaleString('ar-SA')} ر.س`);
+    };
+    if ($('#hbAddEnvBtn')) $('#hbAddEnvBtn').addEventListener('click', addEnvelope);
+    if ($('#hbNewEnvNameInput')) {
+      $('#hbNewEnvNameInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); addEnvelope(e); }
+      });
+    }
+
+    // Smart New-Month Reset (resets bills paid & envelopes spent, preserves sinkingFunds!)
+    const resetHouseholdNewMonth = (e) => {
+      const hb = ensureHouseholdBudgetState();
+      const prevSnapshot = {
+        lastResetMonth: hb.lastResetMonth,
+        billsPaid: hb.fixedBills.map((b) => ({ id: b.id, paid: b.paid })),
+        envSpent: hb.envelopes.map((env) => ({ id: env.id, spent: env.spent }))
+      };
+      hb.fixedBills.forEach((b) => { b.paid = false; });
+      hb.envelopes.forEach((env) => { env.spent = 0; });
+      hb.lastResetMonth = todayISO().slice(0, 7);
+      if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      saveState();
+      renderHouseholdBudget();
+      if (App.renderCollapsedCards) App.renderCollapsedCards();
+      showToast('↺ تم تصفير الفواتير والأظرف لبداية شهر جديد مع الحفاظ على رصيد ادخار القطة 🐱✨', {
+        onUndo: () => {
+          hb.lastResetMonth = prevSnapshot.lastResetMonth;
+          prevSnapshot.billsPaid.forEach((p) => {
+            const found = hb.fixedBills.find((b) => b.id === p.id);
+            if (found) found.paid = p.paid;
+          });
+          prevSnapshot.envSpent.forEach((p) => {
+            const found = hb.envelopes.find((env) => env.id === p.id);
+            if (found) found.spent = p.spent;
+          });
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast('↩️ تم التراجع عن تصفير الشهر');
+        }
+      });
+    };
+    if ($('#hbNewMonthResetBtn')) $('#hbNewMonthResetBtn').addEventListener('click', resetHouseholdNewMonth);
+    if ($('#hbBannerResetBtn')) $('#hbBannerResetBtn').addEventListener('click', resetHouseholdNewMonth);
+
+    // Delegated Clicks inside #householdBudgetCard
+    document.addEventListener('click', (e) => {
+      const hbCard = e.target.closest('#householdBudgetCard');
+      if (!hbCard) return;
+      const hb = ensureHouseholdBudgetState();
+
+      const toggleBill = e.target.closest('[data-hb-toggle-bill]');
+      if (toggleBill) {
+        const bill = hb.fixedBills.find((b) => String(b.id) === String(toggleBill.dataset.hbToggleBill));
+        if (bill) {
+          bill.paid = !bill.paid;
+          if (bill.paid) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+        }
+        return;
+      }
+
+      const delBill = e.target.closest('[data-hb-del-bill]');
+      if (delBill) {
+        const idx = hb.fixedBills.findIndex((b) => String(b.id) === String(delBill.dataset.hbDelBill));
+        if (idx >= 0) {
+          const [removed] = hb.fixedBills.splice(idx, 1);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(`🗑️ تم حذف الالتزام "${removed.name}"`, {
+            onUndo: () => {
+              hb.fixedBills.splice(idx, 0, removed);
+              saveState();
+              renderHouseholdBudget();
+              if (App.renderCollapsedCards) App.renderCollapsedCards();
+            }
+          });
+        }
+        return;
+      }
+
+      const saveSf = e.target.closest('[data-hb-sf-save]');
+      if (saveSf) {
+        const sf = hb.sinkingFunds.find((x) => String(x.id) === String(saveSf.dataset.hbSfSave));
+        if (sf) {
+          const prevSaved = Number(sf.savedAmount) || 0;
+          const share = Math.round(Math.max(0, Number(sf.targetAmount) || 0) / Math.max(1, parseInt(sf.cycleMonths, 10) || 4));
+          if (share <= 0) return showToast('حدّدي تكلفة الطلبية أولاً لحساب حصة الشهر');
+          sf.savedAmount = prevSaved + share;
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(`✨ تم تجنيب ${share.toLocaleString('ar-SA')} ر.س لـ "${sf.name}"`, {
+            onUndo: () => {
+              sf.savedAmount = prevSaved;
+              saveState();
+              renderHouseholdBudget();
+              if (App.renderCollapsedCards) App.renderCollapsedCards();
+            }
+          });
+        }
+        return;
+      }
+
+      const orderSf = e.target.closest('[data-hb-sf-order]');
+      if (orderSf) {
+        const sf = hb.sinkingFunds.find((x) => String(x.id) === String(orderSf.dataset.hbSfOrder));
+        if (sf) {
+          const prevSaved = Number(sf.savedAmount) || 0;
+          sf.savedAmount = 0;
+          const isCatOrder = sf.id === 'sf-cat4m' || String(sf.name || '').includes('القطة') || String(sf.name || '').includes('قطة');
+          let catInvEntryId = null;
+          if (isCatOrder) {
+            if (!Array.isArray(App.state.catInventory)) App.state.catInventory = [];
+            catInvEntryId = Date.now();
+            App.state.catInventory.unshift({
+              id: catInvEntryId,
+              name: `${sf.name}`,
+              date: todayISO(),
+              note: `طلبية دورية كل ${sf.cycleMonths} أشهر (${Number(sf.targetAmount || 0).toLocaleString('ar-SA')} ر.س)`
+            });
+          }
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHouseholdBudget();
+          if (isCatOrder) renderHome();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(
+            isCatOrder
+              ? `🐱📦 تم تسجيل الطلبية في سجل القطة (تبويب بيتي وقطتي) وتصفير العداد للدورة القادمة!`
+              : `🔄 تم تصفير "${sf.name}" للدورة القادمة بنجاح!`,
+            {
+              onUndo: () => {
+                sf.savedAmount = prevSaved;
+                if (catInvEntryId && Array.isArray(App.state.catInventory)) {
+                  App.state.catInventory = App.state.catInventory.filter((i) => i.id !== catInvEntryId);
+                }
+                saveState();
+                renderHouseholdBudget();
+                if (isCatOrder) renderHome();
+                if (App.renderCollapsedCards) App.renderCollapsedCards();
+              }
+            }
+          );
+        }
+        return;
+      }
+
+      const delSf = e.target.closest('[data-hb-del-sf]');
+      if (delSf) {
+        const idx = hb.sinkingFunds.findIndex((x) => String(x.id) === String(delSf.dataset.hbDelSf));
+        if (idx >= 0) {
+          const [removed] = hb.sinkingFunds.splice(idx, 1);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(`🗑️ تم حذف المخصص "${removed.name}"`, {
+            onUndo: () => {
+              hb.sinkingFunds.splice(idx, 0, removed);
+              saveState();
+              renderHouseholdBudget();
+              if (App.renderCollapsedCards) App.renderCollapsedCards();
+            }
+          });
+        }
+        return;
+      }
+
+      const spendEnvBtn = e.target.closest('[data-hb-env-spend]');
+      if (spendEnvBtn) {
+        const envId = spendEnvBtn.dataset.hbEnvSpend;
+        const env = hb.envelopes.find((x) => String(x.id) === String(envId));
+        if (!env) return;
+        const card = spendEnvBtn.closest('.hb-env-card');
+        const amtInput = card ? card.querySelector(`[data-hb-env-spend-input="${CSS.escape(String(envId))}"]`) : null;
+        let amount = amtInput ? Number(amtInput.value) : 0;
+        if (!amount || amount <= 0) {
+          const entered = window.prompt(`تسجيل صرف في ظرف "${env.name}" (بالريال السعودي):`, '');
+          if (entered === null) return;
+          amount = Number(entered);
+        }
+        if (!amount || amount <= 0 || Number.isNaN(amount)) {
+          return showToast('أدخلي مبلغ صرف صحيح بالريال 💸');
+        }
+        const prevEnvSpent = Number(env.spent) || 0;
+        const prevWalletBal = Number(App.state.finance.homeWalletBalance) || 0;
+        env.spent = prevEnvSpent + amount;
+        App.state.finance.homeWalletBalance = Math.max(0, prevWalletBal - amount);
+        if (!Array.isArray(App.state.finance.homeWalletLog)) App.state.finance.homeWalletLog = [];
+        const logEntryId = Date.now();
+        App.state.finance.homeWalletLog.push({
+          id: logEntryId,
+          type: 'deduct',
+          amount,
+          note: `${env.name}`,
+          date: todayISO()
+        });
+        if (amtInput) amtInput.value = '';
+        saveState();
+        renderFinance();
+        if (App.renderOverview) App.renderOverview();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast(`🗂️ تم تسجيل صرف ${amount.toLocaleString('ar-SA')} ر.س في "${env.name}" وربطه بالمحفظة الثانية ✨`, {
+          onUndo: () => {
+            env.spent = prevEnvSpent;
+            App.state.finance.homeWalletBalance = prevWalletBal;
+            App.state.finance.homeWalletLog = (App.state.finance.homeWalletLog || []).filter((l) => l.id !== logEntryId);
+            saveState();
+            renderFinance();
+            if (App.renderOverview) App.renderOverview();
+            if (App.renderCollapsedCards) App.renderCollapsedCards();
+          }
+        });
+        return;
+      }
+
+      const delEnv = e.target.closest('[data-hb-del-env]');
+      if (delEnv) {
+        const idx = hb.envelopes.findIndex((x) => String(x.id) === String(delEnv.dataset.hbDelEnv));
+        if (idx >= 0) {
+          const [removed] = hb.envelopes.splice(idx, 1);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(`🗑️ تم حذف ظرف "${removed.name}"`, {
+            onUndo: () => {
+              hb.envelopes.splice(idx, 0, removed);
+              saveState();
+              renderHouseholdBudget();
+              if (App.renderCollapsedCards) App.renderCollapsedCards();
+            }
+          });
+        }
+      }
+    });
+
+    // Delegated Changes inside #householdBudgetCard (inline bill amounts, sinking targets/months, envelope limits)
+    document.addEventListener('change', (e) => {
+      const hbCard = e.target.closest('#householdBudgetCard');
+      if (!hbCard) return;
+      const hb = ensureHouseholdBudgetState();
+
+      if (e.target.dataset && e.target.dataset.hbBillAmount) {
+        const bill = hb.fixedBills.find((b) => String(b.id) === String(e.target.dataset.hbBillAmount));
+        if (bill) {
+          bill.amount = Math.max(0, Number(e.target.value) || 0);
+          saveState();
+          updateHouseholdBudgetKpis();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+        }
+        return;
+      }
+
+      if (e.target.dataset && e.target.dataset.hbSfTarget) {
+        const sf = hb.sinkingFunds.find((x) => String(x.id) === String(e.target.dataset.hbSfTarget));
+        if (sf) {
+          sf.targetAmount = Math.max(0, Number(e.target.value) || 0);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+        }
+        return;
+      }
+
+      if (e.target.dataset && e.target.dataset.hbSfMonths) {
+        const sf = hb.sinkingFunds.find((x) => String(x.id) === String(e.target.dataset.hbSfMonths));
+        if (sf) {
+          sf.cycleMonths = Math.max(1, parseInt(e.target.value, 10) || 4);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+        }
+        return;
+      }
+
+      if (e.target.dataset && e.target.dataset.hbEnvLimit) {
+        const env = hb.envelopes.find((x) => String(x.id) === String(e.target.dataset.hbEnvLimit));
+        if (env) {
+          env.limit = Math.max(0, Number(e.target.value) || 0);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+        }
+      }
     });
 
     // Finance: Wallet 1 Splitter
@@ -2306,6 +3049,7 @@
 
   App.renderHome = renderHome;
   App.renderFinance = renderFinance;
+  App.renderHouseholdBudget = renderHouseholdBudget;
   App.renderMonthlyInsights = renderMonthlyInsights;
 
   App.registerRenderer(renderHome);

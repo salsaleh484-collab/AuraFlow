@@ -14,7 +14,7 @@ window.AuraSync = (() => {
   const SNAPSHOTS_KEY = 'auraflow_auto_snapshots_v1';
   const MAX_SNAPSHOTS = 5;
   const SNAPSHOT_INTERVAL_MS = 6 * 60 * 60 * 1000; // 6 hours
-  const SCHEMA_VERSION = 9;
+  const SCHEMA_VERSION = 11;
   const DEFAULT_SUPABASE_URL = '';
   const DEFAULT_SUPABASE_KEY = '';
   const SUPABASE_BACKUP_TABLE = 'auraflow_backup';
@@ -209,6 +209,57 @@ window.AuraSync = (() => {
       merged.finance.reverseTamara = base.finance.reverseTamara;
     }
 
+    // Ensure Comprehensive Household Monthly Budget (`finance.householdBudget`) stays intact across backups & cloud sync (v53 / SCHEMA v11)
+    if (base.finance && base.finance.householdBudget) {
+      const baseHb = base.finance.householdBudget;
+      const parsedHb = (parsed.finance && parsed.finance.householdBudget && typeof parsed.finance.householdBudget === 'object')
+        ? parsed.finance.householdBudget
+        : {};
+      const parsedPfa = (parsedHb.personalFunAllowance && typeof parsedHb.personalFunAllowance === 'object')
+        ? parsedHb.personalFunAllowance
+        : {};
+      merged.finance.householdBudget = {
+        monthlyIncome: Math.max(0, Number(parsedHb.monthlyIncome) || 0),
+        lastResetMonth: typeof parsedHb.lastResetMonth === 'string' ? parsedHb.lastResetMonth : (baseHb.lastResetMonth || ''),
+        personalFunAllowance: {
+          suggestedPct: Math.max(0, Math.min(50, Number(parsedPfa.suggestedPct !== undefined ? parsedPfa.suggestedPct : baseHb.personalFunAllowance.suggestedPct) || 0)),
+          wifeLimit: Math.max(0, Number(parsedPfa.wifeLimit !== undefined ? parsedPfa.wifeLimit : baseHb.personalFunAllowance.wifeLimit) || 0),
+          husbandLimit: Math.max(0, Number(parsedPfa.husbandLimit !== undefined ? parsedPfa.husbandLimit : baseHb.personalFunAllowance.husbandLimit) || 0)
+        },
+        fixedBills: Array.isArray(parsedHb.fixedBills)
+          ? parsedHb.fixedBills
+              .filter((b) => b && typeof b === 'object' && String(b.name || '').trim())
+              .map((b, idx) => ({
+                id: b.id || `fb-${idx + 1}`,
+                name: String(b.name || '').trim(),
+                amount: Math.max(0, Number(b.amount) || 0),
+                paid: Boolean(b.paid)
+              }))
+          : baseHb.fixedBills.map((b) => ({ ...b })),
+        sinkingFunds: Array.isArray(parsedHb.sinkingFunds)
+          ? parsedHb.sinkingFunds
+              .filter((sf) => sf && typeof sf === 'object' && String(sf.name || '').trim())
+              .map((sf, idx) => ({
+                id: sf.id || `sf-${idx + 1}`,
+                name: String(sf.name || '').trim(),
+                cycleMonths: Math.max(1, parseInt(sf.cycleMonths, 10) || 4),
+                targetAmount: Math.max(0, Number(sf.targetAmount) || 0),
+                savedAmount: Math.max(0, Number(sf.savedAmount) || 0)
+              }))
+          : baseHb.sinkingFunds.map((sf) => ({ ...sf })),
+        envelopes: Array.isArray(parsedHb.envelopes)
+          ? parsedHb.envelopes
+              .filter((env) => env && typeof env === 'object' && String(env.name || '').trim())
+              .map((env, idx) => ({
+                id: env.id || `env-${idx + 1}`,
+                name: String(env.name || '').trim(),
+                limit: Math.max(0, Number(env.limit) || 0),
+                spent: Math.max(0, Number(env.spent) || 0)
+              }))
+          : baseHb.envelopes.map((env) => ({ ...env }))
+      };
+    }
+
     // Ensure nested Picky Eater profile lists & collapse state stay intact across older backups
     if (base.kitchen && base.kitchen.pickyEater) {
       const parsedPicky = (parsed.kitchen && parsed.kitchen.pickyEater) || {};
@@ -297,14 +348,51 @@ window.AuraSync = (() => {
       merged.coffeeTea.recipes = base.coffeeTea.recipes;
     }
 
-    // Ensure Interactive 3 Recipe Books (kitchen.recipeBooks) stay intact across backups & cloud sync
+    // Ensure Interactive Recipe & DIY Books (kitchen.recipeBooks) stay intact across backups & cloud sync
     if (base.kitchen && base.kitchen.recipeBooks) {
       const parsedBooks = (parsed.kitchen && parsed.kitchen.recipeBooks) || {};
       merged.kitchen.recipeBooks = {
         migrated: Boolean(parsedBooks.migrated),
+        diyMigrated: Boolean(parsedBooks.diyMigrated),
         meals: Array.isArray(parsedBooks.meals) ? parsedBooks.meals : [],
         desserts: Array.isArray(parsedBooks.desserts) ? parsedBooks.desserts : [],
-        drinks: Array.isArray(parsedBooks.drinks) ? parsedBooks.drinks : []
+        drinks: Array.isArray(parsedBooks.drinks) ? parsedBooks.drinks : [],
+        diyCare: Array.isArray(parsedBooks.diyCare) ? parsedBooks.diyCare : []
+      };
+    }
+
+    // Ensure Meal Prep Planner (kitchen.mealPrepPlanner) stays intact across backups & cloud sync (v52 / SCHEMA v10)
+    if (base.kitchen && base.kitchen.mealPrepPlanner) {
+      const baseMp = base.kitchen.mealPrepPlanner;
+      const parsedMp = (parsed.kitchen && parsed.kitchen.mealPrepPlanner) || {};
+      const parsedFp = (parsedMp.husbandFoodFingerprint && typeof parsedMp.husbandFoodFingerprint === 'object')
+        ? parsedMp.husbandFoodFingerprint
+        : {};
+      const parsedPlan = (parsedMp.weeklyPrepPlan && typeof parsedMp.weeklyPrepPlan === 'object')
+        ? parsedMp.weeklyPrepPlan
+        : {};
+      merged.kitchen.mealPrepPlanner = {
+        activePerson: parsedMp.activePerson === 'mine' ? 'mine' : 'husband',
+        cadence: parsedMp.cadence === 'split' ? 'split' : 'full',
+        prepLevel: ['full_cook', 'half', 'season_only'].includes(parsedMp.prepLevel) ? parsedMp.prepLevel : (baseMp.prepLevel || 'half'),
+        mySpecs: {
+          ...baseMp.mySpecs,
+          ...((parsedMp.mySpecs && typeof parsedMp.mySpecs === 'object') ? parsedMp.mySpecs : {})
+        },
+        husbandSpecs: {
+          ...baseMp.husbandSpecs,
+          ...((parsedMp.husbandSpecs && typeof parsedMp.husbandSpecs === 'object') ? parsedMp.husbandSpecs : {})
+        },
+        husbandFoodFingerprint: {
+          loved: Array.isArray(parsedFp.loved) ? parsedFp.loved : (baseMp.husbandFoodFingerprint.loved || []).slice(),
+          disliked: Array.isArray(parsedFp.disliked) ? parsedFp.disliked : (baseMp.husbandFoodFingerprint.disliked || []).slice(),
+          conditional: Array.isArray(parsedFp.conditional) ? parsedFp.conditional : (baseMp.husbandFoodFingerprint.conditional || []).slice()
+        },
+        weeklyPrepPlan: {
+          mine: Array.isArray(parsedPlan.mine) ? parsedPlan.mine : (baseMp.weeklyPrepPlan.mine || []).map((x) => ({ ...x })),
+          husband: Array.isArray(parsedPlan.husband) ? parsedPlan.husband : (baseMp.weeklyPrepPlan.husband || []).map((x) => ({ ...x }))
+        },
+        prepStepsChecklist: Array.isArray(parsedMp.prepStepsChecklist) ? parsedMp.prepStepsChecklist : []
       };
     }
 
@@ -318,6 +406,12 @@ window.AuraSync = (() => {
               ...h,
               conditions: Array.isArray(h.conditions) ? h.conditions.slice() : []
             }));
+    }
+
+    // Ensure Unified Specialist Plans Archive (health.specialistPlansArchive) stays intact across backups & cloud sync (v52 / SCHEMA v10)
+    if (base.health && Array.isArray(base.health.specialistPlansArchive)) {
+      const parsedArchive = parsed.health && parsed.health.specialistPlansArchive;
+      merged.health.specialistPlansArchive = Array.isArray(parsedArchive) ? parsedArchive : [];
     }
     if (base.homeNature) {
       if (!Array.isArray(merged.homeNature.plants)) merged.homeNature.plants = base.homeNature.plants;
@@ -937,10 +1031,26 @@ window.AuraSync = (() => {
     if (st.fitness && Array.isArray(st.fitness.inbody)) score += st.fitness.inbody.length * 3;
     if (st.fitness && Array.isArray(st.fitness.appointments)) score += st.fitness.appointments.length * 2;
     if (Array.isArray(st.appointments)) score += st.appointments.length * 2;
-    if (st.kitchen && Array.isArray(st.kitchen.recipeBooks)) score += st.kitchen.recipeBooks.length;
+    if (st.kitchen && st.kitchen.recipeBooks) {
+      if (Array.isArray(st.kitchen.recipeBooks)) {
+        score += st.kitchen.recipeBooks.length;
+      } else if (typeof st.kitchen.recipeBooks === 'object') {
+        ['meals', 'desserts', 'drinks', 'diyCare'].forEach((k) => {
+          if (Array.isArray(st.kitchen.recipeBooks[k])) score += st.kitchen.recipeBooks[k].length;
+        });
+      }
+    }
     if (st.kitchen && Array.isArray(st.kitchen.pantry)) score += st.kitchen.pantry.length;
     if (st.kitchen && Number(st.kitchen.waterMl) > 0) score += 2;
     if (st.finance && Array.isArray(st.finance.transactions)) score += st.finance.transactions.length * 2;
+    if (st.finance && st.finance.householdBudget && typeof st.finance.householdBudget === 'object') {
+      if (Number(st.finance.householdBudget.monthlyIncome) > 0) score += 3;
+      if (Array.isArray(st.finance.householdBudget.sinkingFunds)) {
+        st.finance.householdBudget.sinkingFunds.forEach((sf) => {
+          if (sf && Number(sf.savedAmount) > 0) score += 2;
+        });
+      }
+    }
     if (st.finance && st.finance.spendingByDay && typeof st.finance.spendingByDay === 'object') {
       score += Object.keys(st.finance.spendingByDay).length * 2;
     }

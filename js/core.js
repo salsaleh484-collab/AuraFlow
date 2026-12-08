@@ -337,7 +337,38 @@ window.AuraApp = (() => {
       homeWalletLog: [],
       spendingByDay: {},
       impulseBox: [],
-      reverseTamara: []
+      reverseTamara: [],
+      householdBudget: {
+        monthlyIncome: 0, // إجمالي الدخل الشهري المشترك (ر.س)
+        lastResetMonth: '', // YYYY-MM للتصفير الشهري الذكي
+        personalFunAllowance: {
+          suggestedPct: 10, // النسبة المقترحة لكل فرد من الفائض/الدخل (قابلة للتعديل)
+          wifeLimit: 500, // الحد الشهري المقترح لترفيهكِ ومصروفكِ الشخصي (ر.س)
+          husbandLimit: 500 // الحد الشهري المقترح لترفيه ومصروف زوجكِ الشخصي (ر.س)
+        },
+        fixedBills: [
+          { id: 'fb-rent', name: '🏠 الإيجار / القسط السكني', amount: 0, paid: false },
+          { id: 'fb-elec', name: '⚡ فاتورة الكهرباء والماء', amount: 0, paid: false },
+          { id: 'fb-net', name: '🌐 الإنترنت وباقات الجوال', amount: 0, paid: false },
+          { id: 'fb-charity', name: '🌿 الصدقة الشهرية', amount: 0, paid: false },
+          { id: 'fb-emergency', name: '🛡️ صندوق طوارئ وصيانة البيت', amount: 0, paid: false }
+        ],
+        sinkingFunds: [
+          {
+            id: 'sf-cat4m',
+            name: '🐱📦 طلبية القطة الكبرى (أكل ورمل)',
+            cycleMonths: 4, // كل 4 أشهر
+            targetAmount: 600, // إجمالي تكلفة الطلبية بالريال
+            savedAmount: 0 // المبلغ المجمّع حالياً للطلبية القادمة
+          }
+        ],
+        envelopes: [
+          { id: 'env-groceries', name: '🥗 المقاضي والسوبرماركت', limit: 1500, spent: 0 },
+          { id: 'env-cleaning', name: '🧴 منظفات الشقة ومستلزمات طارئة', limit: 300, spent: 0 },
+          { id: 'env-outing', name: '☕🍽️ المطاعم والترفيه المشترك (معاً)', limit: 800, spent: 0 },
+          { id: 'env-guests', name: '🫖🎁 الضيافة والمناسبات', limit: 400, spent: 0 }
+        ]
+      }
     },
 
     // Kitchen, Dessert, Smart Hydration & Groceries
@@ -461,9 +492,50 @@ window.AuraApp = (() => {
       },
       recipeBooks: {
         migrated: false,
+        diyMigrated: false,
         meals: [],
         desserts: [],
-        drinks: []
+        drinks: [],
+        diyCare: []
+      },
+      mealPrepPlanner: {
+        activePerson: 'husband', // 'mine' | 'husband'
+        cadence: 'full', // 'full' | 'split'
+        prepLevel: 'half', // 'full_cook' | 'half' | 'season_only'
+        mySpecs: {
+          proteinGrams: 120,
+          carbGrams: 100,
+          veggiesNote: 'سلطة خضراء مقطعة + خضار مشوية',
+          soupExtras: 'شوربة عدس / شوربة خضار',
+          notes: ''
+        },
+        husbandSpecs: {
+          proteinGrams: 180,
+          carbGrams: 150,
+          veggiesNote: 'سلطة خضراء مقطعة بعلبة منفصلة',
+          soupExtras: 'شوربة دجاج وخضار / شوربة عدس',
+          notes: ''
+        },
+        husbandFoodFingerprint: {
+          loved: ['صدور دجاج مشوية', 'رز بسمتي', 'سلمون مشوي'],
+          disliked: [],
+          conditional: []
+        },
+        weeklyPrepPlan: {
+          mine: [
+            { id: 'mp-m-1', kind: 'protein', item: 'صدور دجاج', marinade: 'ليمون وأعشاب', count: 3, gramsPerBox: 120 },
+            { id: 'mp-m-2', kind: 'protein', item: 'سمك سلمون/فيليه', marinade: 'ثوم وزيت زيتون', count: 2, gramsPerBox: 120 },
+            { id: 'mp-m-3', kind: 'soup', item: 'شوربة عدس', marinade: 'كمون وليمون', count: 3, gramsPerBox: 250 },
+            { id: 'mp-m-4', kind: 'carb', item: 'أرز بسمتي', marinade: 'بالهيل', count: 3, gramsPerBox: 100 }
+          ],
+          husband: [
+            { id: 'mp-h-1', kind: 'protein', item: 'صدور دجاج', marinade: 'بابريكا مدخنة وأعشاب', count: 3, gramsPerBox: 180 },
+            { id: 'mp-h-2', kind: 'protein', item: 'لحم مفروم/ستيك', marinade: 'بهارات مشاوي وفلفل أسود', count: 2, gramsPerBox: 180 },
+            { id: 'mp-h-3', kind: 'soup', item: 'شوربة دجاج وخضار', marinade: 'أعشاب خفيفة', count: 3, gramsPerBox: 300 },
+            { id: 'mp-h-4', kind: 'carb', item: 'أرز بسمتي', marinade: 'مطبوخ بالبخار', count: 5, gramsPerBox: 150 }
+          ]
+        },
+        prepStepsChecklist: []
       }
     },
 
@@ -758,7 +830,8 @@ window.AuraApp = (() => {
           safety: 'caution',
           available: true
         }
-      ]
+      ],
+      specialistPlansArchive: []
     },
 
     // Art & DIY Crafts Studio (Passion Revival)
@@ -1654,11 +1727,12 @@ window.AuraApp = (() => {
     });
 
     // ---- GROUP 4: RECIPES & PLACES (وصفات وأماكن) ----
-    // Interactive 3 Recipe Books (كتبي التفاعلية الثلاثة)
+    // Interactive 4 Recipe & DIY Books (كتبي التفاعلية)
     const bookMeta = [
-      { key: 'meals', label: 'كتاب الوجبات 📖' },
-      { key: 'desserts', label: 'كتاب الحلويات 🍰' },
-      { key: 'drinks', label: 'كتاب المشروبات ☕' }
+      { key: 'meals', label: 'وجباتي 📖' },
+      { key: 'desserts', label: 'حلاي 🍰' },
+      { key: 'drinks', label: 'مشروباتي ☕' },
+      { key: 'diyCare', label: 'خلطاتي وعطوري 🧴' }
     ];
     if (s.kitchen && s.kitchen.recipeBooks) {
       bookMeta.forEach(({ key, label }) => {
@@ -1668,8 +1742,8 @@ window.AuraApp = (() => {
             type: label,
             title: r.title || r.name || 'وصفة',
             sub: `${r.category || ''}${r.ingredients ? ' • ' + r.ingredients : ''}`.trim(),
-            tab: 'kitchen',
-            searchText: `${r.title || ''} ${r.category || ''} ${r.ingredients || ''} ${r.steps || ''} ${r.notes || ''} كتاب وصفة`.toLowerCase()
+            tab: 'library',
+            searchText: `${r.title || ''} ${r.category || ''} ${r.ingredients || ''} ${r.steps || ''} ${r.notes || ''} كتاب وصفة خلطات عطور`.toLowerCase()
           });
         });
       });
@@ -2115,7 +2189,8 @@ window.AuraApp = (() => {
     'prepStorageGuideCard',
     'pregnancyPrepCard',
     'husbandCornerCard',
-    'goBagCard'
+    'goBagCard',
+    'householdBudgetCard'
   ];
 
   const ensureCollapsedCardsState = () => {
@@ -2398,6 +2473,39 @@ window.AuraApp = (() => {
         <div class="fold-summary-main">
           <span class="badge ${done === bag.length && bag.length > 0 ? 'badge-mint' : 'badge-gold'}">👜 جاهز: ${done} / ${bag.length}</span>
           <span class="fold-summary-text">حقيبة الطوارئ / شنطة الخروج (مضاد الهيستامين، شاحن الآيباد، مرطب اليدين، مغلفات الرشاقة)</span>
+        </div>`;
+    }
+
+    if (cardId === 'householdBudgetCard') {
+      const hb = (App.state.finance && App.state.finance.householdBudget) || defaultState().finance.householdBudget;
+      const income = Math.max(0, Number(hb.monthlyIncome) || 0);
+      const bills = Array.isArray(hb.fixedBills) ? hb.fixedBills : [];
+      const billsTotal = bills.reduce((s, b) => s + Math.max(0, Number(b && b.amount) || 0), 0);
+      const billsPaid = bills.filter((b) => b && b.paid).length;
+      const funds = Array.isArray(hb.sinkingFunds) ? hb.sinkingFunds : [];
+      const sinkingMonthly = funds.reduce(
+        (s, sf) => s + Math.round(Math.max(0, Number(sf && sf.targetAmount) || 0) / Math.max(1, Number(sf && sf.cycleMonths) || 1)),
+        0
+      );
+      const careList = (App.state.health && Array.isArray(App.state.health.periodicCareList)) ? App.state.health.periodicCareList : [];
+      const careMonthly = Math.round(
+        careList.reduce((s, c) => s + Math.max(0, Number(c && c.price) || 0) * (Number(c && c.monthlyFactor) || 1), 0)
+      );
+      const envs = Array.isArray(hb.envelopes) ? hb.envelopes : [];
+      const envLimit = envs.reduce((s, e) => s + Math.max(0, Number(e && e.limit) || 0), 0);
+      const envSpent = envs.reduce((s, e) => s + Math.max(0, Number(e && e.spent) || 0), 0);
+      const pfa = hb.personalFunAllowance || { wifeLimit: 0, husbandLimit: 0 };
+      const personalTotal = Math.max(0, Number(pfa.wifeLimit) || 0) + Math.max(0, Number(pfa.husbandLimit) || 0);
+      const surplus = Math.round(income - billsTotal - (sinkingMonthly + careMonthly) - envLimit - personalTotal);
+      const catFund = funds.find((sf) => sf && (sf.id === 'sf-cat4m' || String(sf.name || '').includes('القطة'))) || funds[0];
+      const catTxt = catFund ? `🐱 القطة: ${Number(catFund.savedAmount || 0).toLocaleString('ar-SA')}/${Number(catFund.targetAmount || 0).toLocaleString('ar-SA')} ر.س` : '';
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-gold">💰 الدخل: ${income.toLocaleString('ar-SA')} ر.س</span>
+          <span class="badge badge-sky">📋 فواتير: ${billsPaid}/${bills.length}</span>
+          ${catTxt ? `<span class="badge badge-plum">${catTxt}</span>` : ''}
+          <span class="badge ${surplus >= 0 ? 'badge-mint' : 'badge-rose'}">${surplus >= 0 ? '✨ الفائض الحر' : '⚠️ العجز'}: ${surplus.toLocaleString('ar-SA')} ر.س</span>
+          <span class="fold-summary-text">صرف الأظرف: ${envSpent.toLocaleString('ar-SA')} / ${envLimit.toLocaleString('ar-SA')} ر.س</span>
         </div>`;
     }
 

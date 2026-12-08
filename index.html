@@ -1591,6 +1591,176 @@
     <!-- ==================== TAB 4: FINANCIAL ADVISOR & DUAL WALLET ==================== -->
     <section class="section-view" id="tab-finance">
       <div class="bento-grid">
+        <!-- Comprehensive Household Monthly Budget Card (🏡💳 الميزانية الشهرية الشاملة للأسرة) -->
+        <article class="glass-card featured span-12 household-budget-card" id="householdBudgetCard">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="hb-emblem">🏡</div>
+              <div>
+                <h2 class="card-title">🏡💳 الميزانية الشهرية الشاملة للأسرة</h2>
+                <p class="card-sub">رؤية هادئة وموحّدة لدخل البيت، الفواتير الثابتة، مخصص طلبية القطة كل 4 أشهر، العناية الدورية، أظرف المصروف، والحد الشخصي الحر لكلينا 🤍</p>
+              </div>
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <span class="badge badge-sky" id="hbMonthLabelBadge">🗓️ الشهر الحالي</span>
+              <button type="button" class="btn btn-sm btn-gold" id="hbNewMonthResetBtn" title="تصفير سداد الفواتير ومصروف الأظرف مع الإبقاء على رصيد ادخار القطة">↺ بداية شهر جديد</button>
+            </div>
+          </div>
+
+          <!-- Smart New-Month Reminder Banner -->
+          <div class="hb-new-month-banner hidden mb-12" id="hbNewMonthBanner">
+            <span>✨ بدأ شهر جديد! يمكنكِ الضغط على <strong>«↺ بداية شهر جديد»</strong> لتصفير حالة سداد الفواتير ومصروف الأظرف، مع الإبقاء الكامل على رصيد ادخار طلبية القطة 🐱</span>
+            <button type="button" class="btn btn-sm btn-gold" id="hbBannerResetBtn">↺ تصفير الشهر الآن</button>
+          </div>
+
+          <!-- 1. Top Financial Summary Strip (5 Instant KPIs in SAR) -->
+          <div class="hb-kpi-grid mb-12" id="hbKpiGrid">
+            <div class="glass-card-inner hb-kpi-tile hb-kpi-income">
+              <span class="text-muted hb-kpi-label">💰 إجمالي الدخل المشترك</span>
+              <div class="hb-income-input-wrap">
+                <input type="number" id="hbMonthlyIncomeInput" min="0" step="100" placeholder="0" aria-label="إجمالي الدخل الشهري المشترك بالريال" />
+                <span class="text-muted">ر.س</span>
+              </div>
+              <span class="hb-kpi-sub">قابل للتعديل الفوري</span>
+            </div>
+
+            <div class="glass-card-inner hb-kpi-tile">
+              <span class="text-muted hb-kpi-label">📋 الالتزامات والفواتير الثابتة</span>
+              <strong class="hb-kpi-val" id="hbFixedBillsTotalVal">0 ر.س</strong>
+              <span class="hb-kpi-sub" id="hbFixedBillsSub">تم سداد 0 من 0</span>
+            </div>
+
+            <div class="glass-card-inner hb-kpi-tile">
+              <span class="text-muted hb-kpi-label">🐱💅 المخصصات الدورية</span>
+              <strong class="hb-kpi-val" id="hbPeriodicTotalVal">0 ر.س</strong>
+              <span class="hb-kpi-sub" id="hbPeriodicBreakdownSub">القطة + العناية الدورية</span>
+            </div>
+
+            <div class="glass-card-inner hb-kpi-tile">
+              <span class="text-muted hb-kpi-label">🗂️🤍 سقوف البيت + الحد الشخصي</span>
+              <strong class="hb-kpi-val" id="hbEnvelopesAndPersonalVal">0 ر.س</strong>
+              <span class="hb-kpi-sub" id="hbEnvelopesAndPersonalSub">الأظرف + ترفيهنا الشخصي</span>
+            </div>
+
+            <div class="glass-card-inner hb-kpi-tile hb-kpi-surplus" id="hbSurplusTile">
+              <span class="text-muted hb-kpi-label">✨ الفائض الحر للادخار والاستثمار</span>
+              <strong class="hb-kpi-val" id="hbFreeSurplusVal">0 ر.س</strong>
+              <span class="badge badge-mint" id="hbFreeSurplusBadge">جاهز للادخار ✨</span>
+            </div>
+          </div>
+
+          <!-- 2. Special Section: Personal Fun Allowance (Fair & Pressure-Free) -->
+          <div class="glass-card-inner hb-personal-section mb-12">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong style="font-size:0.96rem;">🤍✨ الحد المقترح للترفيه والمصروف الشخصي (لكلٍ منّا)</strong>
+                <div class="text-muted" style="font-size:0.79rem;">مساحة حرة لكلٍ منّا بدون أي سؤال أو تأنيب — بعد حسم التزامات البيت والادخار 🤍</div>
+              </div>
+              <div class="flex-gap" style="flex-wrap:wrap; align-items:center;">
+                <label class="hb-pct-pill" title="النسبة المقترحة لكل فرد">
+                  <span class="text-muted">النسبة:</span>
+                  <input type="number" id="hbPersonalPctInput" min="1" max="40" step="1" value="10" />
+                  <span class="text-muted">%</span>
+                </label>
+                <button type="button" class="btn btn-sm btn-gold" id="hbAutoSuggestPersonalBtn">✨ اقتراح تلقائي (<span id="hbSuggestPctLabel">10</span>% من الدخل/الفائض)</button>
+              </div>
+            </div>
+
+            <div class="hb-personal-grid">
+              <div class="hb-personal-card hb-personal-wife">
+                <div class="flex-between mb-6">
+                  <strong>🌸 حدّي الشهري الشخصي</strong>
+                  <span class="badge badge-peach">ترفيهي الحر</span>
+                </div>
+                <div class="hb-inline-amount">
+                  <input type="number" id="hbWifeLimitInput" min="0" step="50" value="500" aria-label="حدي الشهري الشخصي" />
+                  <span class="text-muted">ر.س / شهر</span>
+                </div>
+              </div>
+
+              <div class="hb-personal-card hb-personal-husband">
+                <div class="flex-between mb-6">
+                  <strong>👔 حد زوجي الشهري الشخصي</strong>
+                  <span class="badge badge-sky">ترفيهه الحر</span>
+                </div>
+                <div class="hb-inline-amount">
+                  <input type="number" id="hbHusbandLimitInput" min="0" step="50" value="500" aria-label="حد زوجي الشهري الشخصي" />
+                  <span class="text-muted">ر.س / شهر</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sections 1 & 2 Grid: Fixed Bills + Sinking Funds -->
+          <div class="hb-two-col mb-12">
+            <!-- Section 1: Fixed Bills & Monthly Commitments -->
+            <div class="glass-card-inner hb-section">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+                <div>
+                  <strong style="font-size:0.95rem;">📋 الفواتير والالتزامات الثابتة (أول يوم من الشهر)</strong>
+                  <div class="text-muted" style="font-size:0.78rem;">تشطيب فوري عند السداد مع إمكانية تعديل المبلغ مباشرة</div>
+                </div>
+                <span class="badge badge-sky" id="hbBillsProgressBadge">تم سداد 0 من 0 (المتبقي: 0 ر.س)</span>
+              </div>
+
+              <div id="hbFixedBillsList" class="check-list mb-10"></div>
+
+              <div class="hb-add-row">
+                <input type="text" id="hbNewBillNameInput" placeholder="التزام ثابت جديد (مثلاً: اشتراك نادي...)" />
+                <input type="number" id="hbNewBillAmountInput" min="0" step="10" placeholder="المبلغ (ر.س)" class="hb-mini-num" />
+                <button type="button" class="btn btn-sm btn-primary" id="hbAddBillBtn">+ إضافة</button>
+              </div>
+            </div>
+
+            <!-- Section 2: Periodic Sinking Funds (Cat 4-Month Order + Periodic Care Link) -->
+            <div class="glass-card-inner hb-section">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+                <div>
+                  <strong style="font-size:0.95rem;">🐱📦 المخصصات الدورية (طلبية القطة كل 4 أشهر + أهداف دورية)</strong>
+                  <div class="text-muted" style="font-size:0.78rem;">تجنيب حصة شهرية هادئة حتى تكون الطلبية الكبرى جاهزة كاش</div>
+                </div>
+                <span class="badge badge-plum" id="hbSinkingMonthlyBadge">حصة الشهر: 0 ر.س</span>
+              </div>
+
+              <div class="hb-care-link-strip mb-10" id="hbPeriodicCareLinkStrip">
+                <div>
+                  <strong>💅 ميزانية العناية الدورية (مربوطة تلقائياً من تبويب صحتي)</strong>
+                  <div class="text-muted" style="font-size:0.76rem;" id="hbPeriodicCareLinkSub">تُحتسب تلقائياً من قائمة العناية الدورية</div>
+                </div>
+                <span class="badge badge-peach" id="hbPeriodicCareLinkBadge">0 ر.س / شهر</span>
+              </div>
+
+              <div id="hbSinkingFundsList" class="hb-sinking-list mb-10"></div>
+
+              <div class="hb-add-row hb-add-sf-row">
+                <input type="text" id="hbNewSfNameInput" placeholder="مخصص دوري جديد (مثلاً: صيانة سيارة، هدايا عيد...)" />
+                <input type="number" id="hbNewSfTargetInput" min="1" step="50" placeholder="التكلفة (ر.س)" class="hb-mini-num" />
+                <input type="number" id="hbNewSfMonthsInput" min="1" max="36" value="4" placeholder="أشهر" class="hb-micro-num" title="كل كم شهر؟" />
+                <button type="button" class="btn btn-sm btn-primary" id="hbAddSfBtn">+ مخصص</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 3: Shared Household Envelopes -->
+          <div class="glass-card-inner hb-section">
+            <div class="flex-between mb-10" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong style="font-size:0.96rem;">🗂️ أظرف مصروف البيت المشترك (سقف كل بند)</strong>
+                <div class="text-muted" style="font-size:0.78rem;">أي صرف تسجّلينه هنا يُخصم تلقائياً ويُضاف لسجل <strong>المحفظة الثانية (مصروف البيت)</strong> لتبقى الأرقام مترابطة ✨</div>
+              </div>
+              <span class="badge badge-gold" id="hbEnvelopesSummaryBadge">المصروف: 0 / السقف: 0 ر.س</span>
+            </div>
+
+            <div id="hbEnvelopesList" class="hb-envelopes-grid mb-10"></div>
+
+            <div class="hb-add-row">
+              <input type="text" id="hbNewEnvNameInput" placeholder="ظرف بيت جديد (مثلاً: قهوة البيت، صيدلية...)" />
+              <input type="number" id="hbNewEnvLimitInput" min="0" step="50" placeholder="السقف الشهري (ر.س)" class="hb-mini-num" />
+              <button type="button" class="btn btn-sm btn-primary" id="hbAddEnvBtn">+ إضافة ظرف</button>
+            </div>
+          </div>
+        </article>
+
         <!-- Monthly Progress & Smart Diagnostics Card (📊 تقرير التقدم الشهري والتحليل الذكي) -->
         <article class="glass-card featured span-12 monthly-insights-card" id="monthlyInsightsCard">
           <div class="card-head monthly-report-head">
@@ -1911,6 +2081,187 @@
           </div>
 
           <div id="groceryList" class="check-list" style="max-height:260px; overflow-y:auto;"></div>
+        </article>
+
+        <!-- v52: Specialist Meal Prep Planner (Mine & Husband) + Protein/Soup Variety + AI Image Plan Import -->
+        <article class="glass-card featured span-12 family-visit-hide" id="mealPrepPlannerCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🍱 منظّم خطة الأخصائي والتجهيز المسبق (لي ولزوجي)</h2>
+              <p class="card-sub">تنويع البروتين والشوربات بالجرام • مستويات الطبخ • بصمة زوجي • تحليل صورة الخطة والاستيراد التلقائي</p>
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <div class="segmented-control" id="mpPersonSwitchGroup" role="group" aria-label="اختيار صاحب الخطة">
+                <button type="button" class="seg-btn" data-mp-person="mine">👩 خطتي</button>
+                <button type="button" class="seg-btn active" data-mp-person="husband">👨 خطة زوجي</button>
+              </div>
+              <button type="button" class="btn btn-sm btn-lilac" id="gotoUnifiedPlansFromKitchenBtn" title="الانتقال إلى أرشيف خططي وقياسات InBody الموحد">📂 أرشيف خططي وInBody</button>
+            </div>
+          </div>
+
+          <!-- 1. Flexible Prep Settings: Cadence & Prep Level -->
+          <div class="mp-settings-grid mb-12">
+            <div class="glass-card-inner">
+              <div class="mp-section-label">📅 وتيرة التجهيز المسبق</div>
+              <div class="mp-pills-stack" id="mpCadenceGroup">
+                <button type="button" class="mp-option-btn active" data-mp-cadence="full">📦 دفعة واحدة (السبت للأسبوع كامل — 5 أيام)</button>
+                <button type="button" class="mp-option-btn" data-mp-cadence="split">🔁 دفعتين (السبت 3 أيام + وسط الأسبوع يومين)</button>
+              </div>
+            </div>
+            <div class="glass-card-inner">
+              <div class="mp-section-label">🔥 مستوى التحضير والطبخ (Prep Level)</div>
+              <div class="mp-pills-stack" id="mpPrepLevelGroup">
+                <button type="button" class="mp-option-btn" data-mp-level="full_cook">🍱 طبخ كامل (تسخين فقط Ready-to-Heat)</button>
+                <button type="button" class="mp-option-btn active" data-mp-level="half">🍳 نصف طبخة (سلق/تعصيج/شوي أولي لاختصار الوقت)</button>
+                <button type="button" class="mp-option-btn" data-mp-level="season_only">🔪 تنظيف وتتبيل وتقسيم بالجرام فقط (والطبخ عليه لاحقاً)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Specialist Plan Grams Specs + Husband Food Fingerprint -->
+          <div class="mp-two-col mb-12">
+            <div class="glass-card-inner">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+                <strong id="mpSpecsHeading">⚖️ مواصفات خطة الأخصائي لزوجي (بالجرامات للوجبة الواحدة)</strong>
+                <button type="button" class="btn btn-sm btn-gold" id="saveMpSpecsBtn">💾 حفظ المواصفات</button>
+              </div>
+              <div class="mp-specs-grid mb-8">
+                <div>
+                  <label class="text-muted" for="mpSpecProtein">🍗 البروتين (جم)</label>
+                  <input type="number" id="mpSpecProtein" min="0" step="5" placeholder="مثلاً: 180" class="mt-4" />
+                </div>
+                <div>
+                  <label class="text-muted" for="mpSpecCarb">🍚 الكارب / النشويات (جم)</label>
+                  <input type="number" id="mpSpecCarb" min="0" step="5" placeholder="مثلاً: 150" class="mt-4" />
+                </div>
+                <div>
+                  <label class="text-muted" for="mpSpecVeggies">🥗 الخضار / السلطة</label>
+                  <input type="text" id="mpSpecVeggies" placeholder="سلطة خضراء مقطعة..." class="mt-4" />
+                </div>
+                <div>
+                  <label class="text-muted" for="mpSpecSoup">🍲 الشوربة / الإضافات</label>
+                  <input type="text" id="mpSpecSoup" placeholder="شوربة عدس / دجاج وخضار..." class="mt-4" />
+                </div>
+              </div>
+              <div>
+                <label class="text-muted" for="mpSpecNotes">📝 ملاحظات الأخصائي على الخطة</label>
+                <input type="text" id="mpSpecNotes" placeholder="مثلاً: بدون قلي، زيت زيتون ملعقة صغيرة، تقليل الصوديوم..." class="mt-4" />
+              </div>
+            </div>
+
+            <!-- Husband Food Fingerprint -->
+            <div class="glass-card-inner" id="husbandFingerprintBox">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+                <strong>🧬 بصمة زوجي الغذائية (تُرسل تلقائياً للـ AI)</strong>
+                <span class="badge badge-sky">مرجع دائم لزوجي</span>
+              </div>
+              <div class="form-row mb-8">
+                <input type="text" id="husbandFpItemInput" placeholder="أضيفي صنفاً (مثلاً: سلمون، كزبرة، باذنجان مشوي)..." />
+                <select id="husbandFpCategorySelect" style="flex:0.75 1 135px;">
+                  <option value="loved">😍 يحب ويفضّل</option>
+                  <option value="disliked">🚫 يكره / ممنوع</option>
+                  <option value="conditional">🟡 يتقبل بطريقة معينة</option>
+                </select>
+                <button type="button" class="btn btn-sm btn-mint" id="addHusbandFpBtn" style="flex:0 0 auto;">+ إضافة</button>
+              </div>
+              <div id="husbandFingerprintLists" class="mp-fp-lists"></div>
+            </div>
+          </div>
+
+          <!-- 3. Weekly Meal, Protein & Soup Variety Distributor -->
+          <div class="glass-card-inner mb-12">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong id="mpDistributorHeading">🔄 موزّع تنويع الوجبات والبروتين والشوربات للأسبوع (خطة زوجي)</strong>
+                <div class="text-muted" style="font-size:0.78rem;">قسّمي الأسبوع على عدة أصناف بروتين وشوربات وكارب وسيتم حساب الكمية الصافية الإجمالية تلقائياً</div>
+              </div>
+              <div class="flex-gap" style="flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-mint" id="addMealPrepToGroceriesBtn">🛒 أضف احتياجات التجهيز للمقاضي</button>
+                <button type="button" class="btn btn-sm btn-gold" id="generatePrepStepsBtn">📋 توليد قائمة خطوات يوم التجهيز</button>
+                <button type="button" class="btn btn-sm btn-sky" id="syncPrepToMealScheduleBtn">📝 ترحيل لجدول الوجبات</button>
+              </div>
+            </div>
+
+            <!-- Quick Preset Chips -->
+            <div class="mp-quick-presets mb-8" id="mpQuickPresets">
+              <span class="text-muted" style="font-size:0.76rem;">إضافة سريعة:</span>
+              <button type="button" class="badge badge-peach mp-preset-chip" data-mp-preset="protein|صدور دجاج|ليمون وأعشاب|3">+ صدور دجاج</button>
+              <button type="button" class="badge badge-peach mp-preset-chip" data-mp-preset="protein|لحم مفروم/ستيك|بهارات مشاوي|2">+ لحم مفروم/ستيك</button>
+              <button type="button" class="badge badge-sky mp-preset-chip" data-mp-preset="protein|سمك سلمون/فيليه|ثوم وزيت زيتون|2">+ سمك سلمون/فيليه</button>
+              <button type="button" class="badge badge-sky mp-preset-chip" data-mp-preset="protein|روبيان|كيجن وليمون|2">+ روبيان</button>
+              <button type="button" class="badge badge-gold mp-preset-chip" data-mp-preset="soup|شوربة عدس|كمون وليمون|3">+ شوربة عدس</button>
+              <button type="button" class="badge badge-gold mp-preset-chip" data-mp-preset="soup|شوربة دجاج وخضار|أعشاب خفيفة|3">+ شوربة دجاج وخضار</button>
+              <button type="button" class="badge badge-gold mp-preset-chip" data-mp-preset="soup|شوربة قرع|زنجبيل وكريمة خفيفة|2">+ شوربة قرع</button>
+              <button type="button" class="badge badge-mint mp-preset-chip" data-mp-preset="carb|أرز بسمتي|بالهيل والزعفران|3">+ أرز بسمتي</button>
+              <button type="button" class="badge badge-mint mp-preset-chip" data-mp-preset="carb|بطاطا مشوية|إكليل الجبل وبابريكا|2">+ بطاطا مشوية</button>
+              <button type="button" class="badge badge-mint mp-preset-chip" data-mp-preset="salad|سلطة خضراء مقطعة|صوص منفصل|5">+ سلطة مقطعة</button>
+            </div>
+
+            <!-- Add Custom Item Form -->
+            <div class="mp-add-item-grid mb-10">
+              <select id="mpItemKind">
+                <option value="protein">🍗 بروتين</option>
+                <option value="soup">🍲 شوربة</option>
+                <option value="carb">🍚 كارب/نشويات</option>
+                <option value="salad">🥗 سلطة/خضار</option>
+              </select>
+              <input type="text" id="mpItemName" list="mpItemSuggestions" placeholder="الصنف (صدور دجاج، شوربة عدس...)" />
+              <datalist id="mpItemSuggestions">
+                <option value="صدور دجاج"></option>
+                <option value="لحم مفروم/ستيك"></option>
+                <option value="سمك سلمون/فيليه"></option>
+                <option value="روبيان"></option>
+                <option value="بيض مسلوق/شكشوكة"></option>
+                <option value="شوربة عدس"></option>
+                <option value="شوربة دجاج وخضار"></option>
+                <option value="شوربة قرع"></option>
+                <option value="أرز بسمتي"></option>
+                <option value="بطاطا مشوية"></option>
+                <option value="سلطة مقطعة"></option>
+              </datalist>
+              <input type="text" id="mpItemMarinade" placeholder="التتبيلة / التحضير (مثلاً: تكا، ليمون وأعشاب)" />
+              <input type="number" id="mpItemCount" min="1" max="14" value="2" placeholder="العلب" title="عدد العلب/الحصص" />
+              <input type="number" id="mpItemGrams" min="10" step="10" value="150" placeholder="جم/علبة" title="الجرام لكل علبة" />
+              <button type="button" class="btn btn-sm btn-primary" id="addMpItemBtn">+ إضافة</button>
+            </div>
+
+            <!-- Distributed Items List -->
+            <div id="mpWeeklyItemsList" class="mp-items-list mb-10"></div>
+
+            <!-- Auto-Calculated Net Totals Summary -->
+            <div id="mpTotalsSummaryBox" class="mp-totals-box"></div>
+
+            <!-- Generated Prep Day Steps Checklist -->
+            <div id="mpPrepStepsContainer" class="mt-10 hidden"></div>
+          </div>
+
+          <!-- 4. Smart AI Image Plan Analyzer (NotebookLM / Google AI Mode) + Auto Import -->
+          <div class="glass-card-inner mp-ai-bridge-box">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong>📸🤖 الربط الذكي مع صورة الخطة (النوت بوك / Google AI Mode) والاستيراد التلقائي</strong>
+                <div class="text-muted" style="font-size:0.78rem;">انسخي البرومبت المهيأ وارفعي صورة خطة الأخصائي في Gemini أو NotebookLM، ثم استوردي الرد هنا بضغطة زر!</div>
+              </div>
+              <div class="flex-gap" style="flex-wrap:wrap;">
+                <select id="aiPlanTargetPersonSelect" style="width:auto; min-width:115px;">
+                  <option value="husband">👨 لزوجي</option>
+                  <option value="mine">👩 لي</option>
+                </select>
+                <button type="button" class="btn btn-sm btn-gold" id="analyzePlanImageAiBtn">📸 تحليل صورة خطتي أو خطة زوجي (AI / النوت بوك)</button>
+                <button type="button" class="btn btn-sm btn-mint" id="importAiMealPlanBtn">📥 استيراد الوجبات والكميات من الحافظة</button>
+                <button type="button" class="btn btn-sm" id="toggleAiPlanPasteBtn" title="لصق رد الذكاء الاصطناعي يدوياً">📋 لصق يدوي</button>
+              </div>
+            </div>
+
+            <div id="aiPlanPastePanel" class="hidden mt-8">
+              <label class="text-muted" for="aiPlanPasteTextarea" style="display:block; margin-bottom:4px;">الصقي رد الذكاء الاصطناعي الذي يحتوي على قالب <code>[AURAFLOW_PLAN]</code> (أو قائمة الوجبات والكميات):</label>
+              <textarea id="aiPlanPasteTextarea" rows="5" placeholder="[AURAFLOW_PLAN]&#10;PERSON: husband&#10;PREP_LEVEL: half&#10;CADENCE: full&#10;ITEMS:&#10;- protein | صدور دجاج | ليمون وأعشاب | 3 | 180&#10;- protein | سمك سلمون | ثوم وزيت زيتون | 2 | 180&#10;- soup | شوربة عدس | كمون | 3 | 250&#10;[/AURAFLOW_PLAN]"></textarea>
+              <div class="flex-gap mt-8">
+                <button type="button" class="btn btn-sm btn-primary" id="confirmPasteAiPlanBtn">⚡ استيراد وتوزيع الخطة الآن</button>
+                <button type="button" class="btn btn-sm" id="clearPasteAiPlanBtn">مسح</button>
+              </div>
+            </div>
+          </div>
         </article>
 
         <!-- Smart Hydration Tracker (ml / L + Custom Presets) -->
@@ -2520,9 +2871,10 @@
             <div class="form-row mb-8">
               <input type="text" id="kqRecipeTitleInput" placeholder="اسم الوصفة (مثلاً: ساندويتش ساوردو باللبنة، بانكيك بروتين، لاتيه مثلج...)" />
               <select id="kqRecipeBookSelect" style="flex:0.75 1 165px;" title="في أي كتاب تُحفظ؟">
-                <option value="meals">📖 كتاب الوجبات الرئيسية</option>
-                <option value="desserts">🍰 كتاب الحلويات والسناك</option>
-                <option value="drinks">☕ كتاب القهوة والمشروبات</option>
+                <option value="meals">📖 وجباتي</option>
+                <option value="desserts">🍰 حلاي</option>
+                <option value="drinks">☕ مشروباتي</option>
+                <option value="diyCare">🧴 خلطاتي وعطوري</option>
               </select>
               <select id="kqRecipeCatSelect" style="flex:0.65 1 145px;" title="التصنيف"></select>
               <select id="kqRecipeStyleSelect" style="flex:0.55 1 130px;" title="طريقة التحضير">
@@ -2852,7 +3204,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4.5: MY LIBRARY (مكتبتي — 4 Open-Book Interactive Books) ==================== -->
+    <!-- ==================== TAB 4.5: MY LIBRARY (مكتبتي — 5 Open-Book Interactive Books) ==================== -->
     <section class="section-view" id="tab-library">
       <div class="bento-grid">
         <article class="glass-card featured span-12 recipe-books-card" id="recipeBooksCard">
@@ -2861,33 +3213,38 @@
               <div class="skincare-emblem">📚</div>
               <div>
                 <h2 class="card-title">📚 مكتبتي التفاعلية (Open Book Glass Spread)</h2>
-                <p class="card-sub">كتبكِ الأربعة في مكان واحد هادئ — 3 كتب وصفات بصفحتين + المكتبة الدينية والأدعية والقرآن الكريم</p>
+                <p class="card-sub">كتبكِ الخمسة في مكان واحد هادئ — 4 كتب تفاعلية للوصفات والخلطات مع فاحص التوافق وضبط الكميات + المكتبة الدينية والأدعية</p>
               </div>
             </div>
             <div class="flex-gap" style="flex-wrap:wrap;" id="libraryRecipeActions">
               <button type="button" class="btn btn-sm btn-plum" id="aiSuggestBookRecipeBtn">📖✨ اقتراح وصفة جديدة من مخزوني</button>
+              <button type="button" class="btn btn-sm btn-sky" id="aiAnalyzeRecipeLinkBtn">🤖🔗 تحليل رابط وصفة بالـ AI</button>
               <button type="button" class="btn btn-sm btn-gold" id="openAddBookRecipeBtn">+ إضافة وصفة جديدة</button>
             </div>
           </div>
 
-          <!-- 4 Interactive Books Switcher -->
-          <div class="recipe-books-tabs mb-12" id="recipeBooksTabs" role="tablist" aria-label="كتب مكتبتي الأربعة">
-            <button type="button" class="recipe-book-tab active" data-book-key="meals">📖 كتاب الوجبات الرئيسية <span class="badge" id="bookCountMeals">0</span></button>
-            <button type="button" class="recipe-book-tab" data-book-key="desserts">🍰 كتاب الحلويات والسناك <span class="badge" id="bookCountDesserts">0</span></button>
-            <button type="button" class="recipe-book-tab" data-book-key="drinks">☕ كتاب القهوة والمشروبات <span class="badge" id="bookCountDrinks">0</span></button>
-            <button type="button" class="recipe-book-tab" data-book-key="religious">🕌📖 المكتبة الدينية والأدعية <span class="badge badge-mint">مرجعي</span></button>
+          <!-- 5 Interactive Books Switcher -->
+          <div class="recipe-books-tabs mb-12" id="recipeBooksTabs" role="tablist" aria-label="كتب مكتبتي الخمسة">
+            <button type="button" class="recipe-book-tab active" data-book-key="meals">📖 وجباتي <span class="badge" id="bookCountMeals">0</span></button>
+            <button type="button" class="recipe-book-tab" data-book-key="desserts">🍰 حلاي <span class="badge" id="bookCountDesserts">0</span></button>
+            <button type="button" class="recipe-book-tab" data-book-key="drinks">☕ مشروباتي <span class="badge" id="bookCountDrinks">0</span></button>
+            <button type="button" class="recipe-book-tab" data-book-key="diyCare">🧴 خلطاتي وعطوري <span class="badge" id="bookCountDiyCare">0</span></button>
+            <button type="button" class="recipe-book-tab" data-book-key="religious">🕌 ديني وأدعيتي <span class="badge badge-mint">مرجعي</span></button>
           </div>
 
-          <!-- ====== WORKSPACE A: 3 RECIPE BOOKS (OPEN-BOOK SPREAD) ====== -->
+          <!-- ====== WORKSPACE A: 4 RECIPE & DIY BOOKS (OPEN-BOOK SPREAD) ====== -->
           <div id="recipeBooksWorkspace">
             <!-- Active Book Category Pills -->
             <div class="recipe-book-cats mb-12" id="recipeBookCatPills"></div>
 
             <!-- Inline Add / Edit Recipe Drawer -->
             <div class="glass-card-inner recipe-book-form hidden mb-12" id="recipeBookFormWrap">
-              <div class="flex-between mb-8">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
                 <strong id="recipeBookFormTitle">➕ إضافة وصفة جديدة</strong>
-                <button type="button" class="btn btn-icon btn-sm" id="closeBookRecipeFormBtn">✕</button>
+                <div class="flex-gap">
+                  <button type="button" class="btn btn-sm btn-sky" id="pasteBookRecipeFromClipboardBtn">📋 لصق وتعبئة من الحافظة</button>
+                  <button type="button" class="btn btn-icon btn-sm" id="closeBookRecipeFormBtn">✕</button>
+                </div>
               </div>
               <input type="hidden" id="bookRecipeEditId" value="" />
               <div class="form-row mb-8">
@@ -2898,6 +3255,9 @@
                   <option value="normal">😋 عادية</option>
                 </select>
                 <input type="text" id="bookRecipeTimeInput" placeholder="المدة (مثلاً: 15 دقيقة)" style="flex:0 0 135px;" />
+              </div>
+              <div class="mb-8">
+                <input type="url" id="bookRecipeVideoInput" placeholder="رابط الفيديو المرجعي (تيك توك / يوتيوب - اختياري)..." />
               </div>
               <div class="mb-8">
                 <label class="text-muted">المكونات (افصليها بفاصلة أو سطر جديد — تُضاف للمقاضي بضغطة زر 🛒)</label>
@@ -3233,7 +3593,8 @@
                 <p class="card-sub">احفظي خلطاتكِ الطبيعية الآمنة للبشرة والشعر والأظافر مع رابط الفيديو المرجعي وإضافة المكونات للمقاضي بضغطة واحدة</p>
               </div>
             </div>
-            <div class="flex-gap">
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-gold" data-open-recipe-book="diyCare">🧴 فتح خلطاتي وعطوري ←</button>
               <span class="badge badge-mint" id="diyBeautyLabCountBadge">2 وصفة محفوظة</span>
             </div>
           </div>
@@ -3701,6 +4062,64 @@
 
           <!-- Saved InBody Records History -->
           <div id="inbodyRecordsList" class="inbody-records-list"></div>
+
+          <!-- v52: Unified Specialist Nutrition Plans & InBody Archive -->
+          <div class="unified-plans-section mt-14" id="unifiedPlansArchiveSection">
+            <div class="flex-between mb-10" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <h3 class="card-title" style="font-size:1.05rem;">📂 أرشيف خططي الغذائية وقياسات InBody الموحد</h3>
+                <p class="card-sub">احفظي كل خطة من الأخصائية واربطيها تلقائياً بقياس InBody لنفس الزيارة في خط زمني واحد</p>
+              </div>
+              <div class="flex-gap" style="flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-primary" id="toggleAddSpecialistPlanBtn">➕ حفظ خطة أخصائية جديدة</button>
+                <button type="button" class="btn btn-sm btn-sky" id="openUnifiedPlansModalBtn">🔍 النافذة الموحدة</button>
+                <button type="button" class="btn btn-sm btn-gold" id="exportUnifiedHealthFileBtn">⬇️ تصدير ملف خططي وقياسات InBody الموحد</button>
+              </div>
+            </div>
+
+            <!-- Add / Edit Specialist Plan Form -->
+            <div class="glass-card-inner hidden mb-12" id="specialistPlanFormPanel">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+                <strong id="specialistPlanFormHeading">📝 إضافة خطة غذائية من الأخصائية</strong>
+                <button type="button" class="btn btn-sm btn-mint" id="pullPlanFromMealPrepBtn" title="تعبئة الحصص والوجبات تلقائياً من منظّم التجهيز المسبق">✨ جلب من منظّم خطتي</button>
+              </div>
+              <div class="inbody-inputs-grid mb-8">
+                <div style="grid-column: span 2;">
+                  <label class="text-muted" for="spPlanTitle">🏷️ عنوان الخطة / المرحلة</label>
+                  <input type="text" id="spPlanTitle" class="mt-4" placeholder="مثلاً: المرحلة الأولى — رفع البروتين وتنشيف لطيف" />
+                </div>
+                <div>
+                  <label class="text-muted" for="spPlanDate">📅 تاريخ الزيارة</label>
+                  <input type="date" id="spPlanDate" class="mt-4" />
+                </div>
+                <div>
+                  <label class="text-muted" for="spPlanLinkedInbody">📈 ربط بقياس InBody</label>
+                  <select id="spPlanLinkedInbody" class="mt-4">
+                    <option value="auto">ربط تلقائي (نفس التاريخ أو أحدث قياس)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="mb-8">
+                <label class="text-muted" for="spPlanPortions">⚖️ تفاصيل الحصص بالجرام (البروتين، الكارب، الخضار، الشوربة)</label>
+                <input type="text" id="spPlanPortions" class="mt-4" placeholder="مثلاً: بروتين 120 جم • كارب 100 جم • سلطة خضراء • شوربة عدس" />
+              </div>
+              <div class="mb-8">
+                <label class="text-muted" for="spPlanMeals">🍽️ الوجبات والشوربات المقترحة في هذه الخطة</label>
+                <textarea id="spPlanMeals" rows="3" class="mt-4" placeholder="تفاصيل الفطور، الغداء، العشاء، السناكات، والشوربات..."></textarea>
+              </div>
+              <div class="mb-10">
+                <label class="text-muted" for="spPlanNotes">🩺 ملاحظات وتوصيات الأخصائية</label>
+                <textarea id="spPlanNotes" rows="2" class="mt-4" placeholder="ملاحظات الأخصائية حول النزول، الماء، المكملات، أو التعديلات..."></textarea>
+              </div>
+              <div class="flex-gap">
+                <button type="button" class="btn btn-sm btn-primary" id="saveSpecialistPlanBtn">💾 حفظ الخطة في الأرشيف الموحد</button>
+                <button type="button" class="btn btn-sm" id="cancelEditSpecialistPlanBtn">إلغاء</button>
+              </div>
+            </div>
+
+            <!-- Unified Timeline -->
+            <div id="unifiedPlansTimeline" class="unified-timeline"></div>
+          </div>
         </article>
 
         <!-- Weekly 7-Day Health Trends SVG Chart (Supabase) -->
@@ -4333,6 +4752,24 @@
         <button type="button" class="btn btn-icon btn-sm" data-close-modal="inbodyReportModal">✕</button>
       </div>
       <div id="inbodyReportModalBody"></div>
+    </div>
+  </div>
+
+  <!-- v52: Unified Specialist Nutrition Plans & InBody Modal -->
+  <div class="modal-backdrop" id="unifiedPlansAndInbodyModal">
+    <div class="modal-box inbody-report-modal-box">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title">📂 ملف خططي الغذائية وقياسات InBody الموحد</h3>
+          <p class="card-sub">السجل الزمني الكامل لخطط الأخصائية مقرونة بتطور قياسات InBody من أول زيارة حتى اليوم</p>
+        </div>
+        <div class="flex-gap">
+          <button type="button" class="btn btn-sm btn-gold" id="exportUnifiedHealthFileModalBtn">⬇️ تصدير HTML جاهز للطباعة / PDF</button>
+          <button type="button" class="btn btn-icon btn-sm" data-close-modal="unifiedPlansAndInbodyModal">✕</button>
+        </div>
+      </div>
+      <div id="unifiedPlansModalSummary" class="mb-12"></div>
+      <div id="unifiedPlansModalBody" class="unified-timeline"></div>
     </div>
   </div>
 

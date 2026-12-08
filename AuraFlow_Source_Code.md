@@ -1,26 +1,26 @@
 # الكود المصدري الكامل لمشروع AuraFlow
 
-يحتوي هذا الملف المرجعي الموحّد على **الكود المصدري الكامل والمحدّث** لجميع ملفات مشروع **AuraFlow** بصيغته الحية الحالية (الإصدار **v53** / `SCHEMA_VERSION = 11`) بعد جميع الترقيات والتعديلات (بما في ذلك ترقية v53: بطاقة **«🏡💳 الميزانية الشهرية الشاملة للأسرة»** `#householdBudgetCard` في أعلى تبويب `💰 ماليتي` بهيكل البيانات `state.finance.householdBudget` المحفوظ والمرحّل في `sync.js`، شريط الملخص المالي الفوري ذي المؤشرات الخمسة بالريال السعودي، قسم الحد المقترح للترفيه والمصروف الشخصي لكلينا مع زر الاقتراح التلقائي، قسم الفواتير والالتزامات الثابتة مع التشطيب وتعديل المبالغ، قسم المخصصات الدورية الشامل لمخصص طلبية القطة الكبرى كل 4 أشهر وربط تسجيل الطلبية بـ `catInventory` مع الربط الحي بميزانية العناية الدورية `periodicCareList`، قسم أظرف مصروف البيت المشترك المربوط تلقائياً بسجل المحفظة الثانية `homeWalletLog`، زر التصفير الشهري الذكي الذي يحافظ على رصيد ادخار القطة، دعم الطيّ الذكي مع ملخص حي في `COLLAPSIBLE_CARD_IDS`، و`auraflow-cache-v53`) دون أي اختصار أو حذف.
+يحتوي هذا الملف المرجعي الموحّد على **الكود المصدري الكامل والمحدّث** لجميع ملفات مشروع **AuraFlow** بصيغته الحية الحالية (الإصدار **v56** / `SCHEMA_VERSION = 14`) بعد جميع الترقيات والتعديلات (بما في ذلك ترقية v56 الشاملة لتبويب **«🎓 أكاديميتي ومسارات التطوير»**: تنظيم المسارات الأربعة المتكاملة `state.study.tracks` مع مبدّل المسارات `#studyTracksFilter` وزر تعيين **«⭐ مسار التركيز لهذا الأسبوع»**، إضافة **«🗣️ مختبر تفعيل اللغات (Active Practice)»** للإنجليزية/STEP والتركية واللغات المستقبلية مع مقياس المهارات الأربع ومدرب Google AI Mode، ترقية بطاقة **«🛍️🕯️ متجر أوراد البنفسج — متجر أمي (AWRAD VIOLET)»** بمحاوره التشغيلية الخمسة ودمج المهام السبع الجاهزة بوقت محدد دون حذف أي سجل قديم، إنشاء بطاقة **«📚 خطة الدورات والشهادات والدورات الحرة»** `#coursesPlanCard` بكبسولات الاقتراح السريعة واستراتيجيات الدراسة الخمس وعدّاد أسبوع التجربة المجانية 7 أيام وشريط التقدم `+10%`/`-10%` وزر المؤقت العائم 20 دقيقة، مع الحفاظ التام على إخفاء التبويب في وضع تواجد زوجي `husband-mode`، وتحديث الكاش إلى `auraflow-cache-v56`) دون أي اختصار أو حذف.
 
 - **عدد ملفات الكود المضمّنة:** 11 ملفاً
-- **إجمالي عدد الأسطر:** 38328 سطر
-- **الحجم الإجمالي للأكواد:** 1693.5 كيلوبايت (حوالي 1693 كيلوبايت)
+- **إجمالي عدد الأسطر:** 40436 سطر
+- **الحجم الإجمالي للأكواد:** 1787.6 كيلوبايت (حوالي 1788 كيلوبايت)
 - **ملاحظة:** الملفات الرسومية الثنائية (`icon-192.png`، `icon-512.png`، `icon-light.png`) وملف إعدادات Git (`.gitattributes`) غير مضمّنة كنص برمجي.
 
 ## فهرس المحتويات
 
 | # | اسم الملف ومساره | الوصف | عدد الأسطر | الحجم |
 |---:|---|---|---:|---:|
-| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق (ترقية v53: بطاقة الميزانية الشهرية الشاملة للأسرة #householdBudgetCard في أعلى تبويب ماليتي بشريط المؤشرات الخمسة الفورية، حد الترفيه الشخصي الحر لكلينا، الفواتير الثابتة، المخصصات الدورية وطلبية القطة كل 4 أشهر والربط بالعناية الدورية، وأظرف مصروف البيت المشترك) | 5046 | 311.31 KB |
-| 2 | [`styles.css`](#2-stylescss) | تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات بطاقة الميزانية الشهرية الشاملة للأسرة v53 (شريط المؤشرات، بطاقات الترفيه الشخصي، أشرطة تقدم المخصصات والأظرف، والاستجابة لجميع الشاشات) | 7880 | 176.24 KB |
-| 3 | [`js/core.js`](#3-jscorejs) | النواة الأساسية للتطبيق، الحالة الافتراضية v53 (بما فيها finance.householdBudget)، إضافة #householdBudgetCard إلى COLLAPSIBLE_CARD_IDS مع ملخص حي عند الطيّ، البحث الشامل، الأرشفة اليومية، وضع التركيز، وربط Google AI | 4010 | 178.52 KB |
-| 4 | [`js/planner-spiritual.js`](#4-jsplanner-spiritualjs) | المخطط اليومي والأسبوعي، المسار وSTEP، مواقيت صلاة الأحساء، التقويم الهجري الجعفري (-1 يوم)، وبطاقة المناسبات | 3466 | 151.61 KB |
-| 5 | [`js/home-finance.js`](#5-jshome-financejs) | إدارة البيت، العناية بالقطة والطبيعة، المحفظة المزدوجة، بطاقة الميزانية الشهرية الشاملة للأسرة v53 (حساب المؤشرات الفورية، الاقتراح التلقائي لحد الترفيه الشخصي، الفواتير الثابتة، المخصصات الدورية وربط طلبية القطة بـ catInventory، ربط أظرف الصرف بـ homeWalletLog، التصفير الشهري الذكي)، وتقرير التقدم الشهري وكاشف المشاكل | 3058 | 138.41 KB |
-| 6 | [`js/kitchen-coffee.js`](#6-jskitchen-coffeejs) | المطبخ، جداول الوجبات، منظّم خطة الأخصائي والتجهيز المسبق (وتيرة التجهيز، مستويات الطبخ، بصمة زوجي، موزّع تنويع البروتين والشوربات، حساب الصافي وإضافة للمقاضي، توليد خطوات يوم التجهيز، وتحليل صورة الخطة بالـ AI والاستيراد التلقائي من الحافظة)، مكتبتي التفاعلية، السعرات، والساوردو | 7367 | 343.07 KB |
-| 7 | [`js/health-lifestyle.js`](#7-jshealth-lifestylejs) | الصحة والمكملات، سجل InBody وأرشيف خططي الغذائية وقياسات InBody الموحد وتصدير HTML، قائمة العناية الدورية المربوطة حياً ببطاقة الميزانية الشهرية الشاملة v53، مختبر العناية الطبيعية، اللياقة، والمزامنة | 5022 | 238.03 KB |
+| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق (ترقية v56: ترقية تبويب «🎓 أكاديميتي ومسارات التطوير» مع مبدّل المسارات الأربعة #studyTracksFilter وزر مسار التركيز الأسبوعي، بطاقة «📚 خطة الدورات والشهادات والدورات الحرة» #coursesPlanCard مع كبسولات الاقتراح السريعة وعدّاد أسبوع التجربة المجانية 7 أيام، بطاقة «🗣️ مختبر تفعيل اللغات» #activeLangLabCard مع مدرب Google AI Mode وإضافة لغات مستقبلية، وتطوير بطاقة «🛍️🕯️ متجر أوراد البنفسج — متجر أمي (AWRAD VIOLET)» بالمحاور الخمسة التشغيلية، مع الحفاظ التام على إخفاء التبويب في وضع تواجد زوجي husband-mode) | 5218 | 326.95 KB |
+| 2 | [`styles.css`](#2-stylescss) | تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات v56: مبدّل المسارات الأربعة .study-tracks-hub، بطاقات خطة الدورات وشريط التقدم وتنبيه التجربة المجانية 7 أيام، مختبر تفعيل اللغات ومقاييس المهارات الأربع، ومحاور متجر أوراد البنفسج الخمسة .mom-axes-grid بتصميم متجاوب بالكامل | 8549 | 189.35 KB |
+| 3 | [`js/core.js`](#3-jscorejs) | النواة الأساسية للتطبيق، الحالة الافتراضية v56 (إضافة defaultState().study بما فيها tracks وactiveTrack وweeklyFocusTrack وlanguageSkills وmomStoreTasks الجاهزة لمتجر أوراد البنفسج وcoursesList مع الحفاظ الكامل على جميع البيانات والسجلات القديمة) | 4111 | 184.44 KB |
+| 4 | [`js/planner-spiritual.js`](#4-jsplanner-spiritualjs) | المخطط اليومي والأسبوعي، نظام أكاديميتي ومسارات التطوير v56 (التبديل بين المسارات الأربعة وتعيين مسار التركيز الأسبوعي، مختبر تفعيل اللغات مع تعديل المهارات الأربع ومدرب Google AI Mode، إدارة محاور ومهام متجر أوراد البنفسج الخمسة، وإدارة خطة الدورات والشهادات والدورات الحرة مع شريط التقدم +10%/-10% وعدّاد 7 أيام والمؤقت العائم 20 دقيقة)، مواقيت صلاة الأحساء، والتقويم الهجري الجعفري (-1 يوم) | 4221 | 190.83 KB |
+| 5 | [`js/home-finance.js`](#5-jshome-financejs) | إدارة البيت، العناية بالقطة والطبيعة، المحفظة المزدوجة، بطاقة ميزانية البيت ودخل زوجي (فصل الراتب الأساسي عن الإضافات الجانبية للتوصيل وسجلها، العرض الهادئ عند الراتب 0، المجموعات القابلة للطيّ، ربط طلبية القطة والعناية الدورية، زر تحويل مصروفي الشخصي، الأظرف المرنة، والتصفير الشهري الذكي)، وتقرير التقدم الشهري | 3307 | 150.53 KB |
+| 6 | [`js/kitchen-coffee.js`](#6-jskitchen-coffeejs) | المطبخ، جداول الوجبات، منظّم خطة الأخصائي والتجهيز المسبق، مكتبتي التفاعلية، السعرات، الساوردو، وتوحيد أزرار الطيّ في #pickyEaterCard و[data-calories-card] و#foodWisdomCard كأيقونات صغيرة (▾/▴) في الزاوية اليسرى العلوية | 7366 | 343.58 KB |
+| 7 | [`js/health-lifestyle.js`](#7-jshealth-lifestylejs) | الصحة والمكملات، سجل InBody وأرشيف خططي الغذائية وقياسات InBody الموحد وتصدير HTML، قائمة العناية الدورية المربوطة حياً ببطاقة ميزانية البيت، مختبر العناية الطبيعية، اللياقة، والمزامنة | 5022 | 238.03 KB |
 | 8 | [`spiritual-data.js`](#8-spiritual-datajs) | بيانات التقويم الهجري الثلاثي، الأدعية والزيارات والأذكار، السور القصيرة، الدليل الفقهي الجعفري المختصر، والمناسبات الدينية | 959 | 90.07 KB |
-| 9 | [`sync.js`](#9-syncjs) | طبقة التخزين المحلي (SCHEMA_VERSION v11)، حفظ ومزامنة وترحيل finance.householdBudget دون مساس بأي بيانات سابقة، اللقطات التلقائية، وتصدير/استيراد JSON | 1434 | 63.99 KB |
-| 10 | [`sw.js`](#10-swjs) | ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v53) | 59 | 1.48 KB |
+| 9 | [`sync.js`](#9-syncjs) | طبقة التخزين المحلي (SCHEMA_VERSION = 14)، حفظ ومزامنة وترحيل state.study (tracks، activeTrack، weeklyFocusTrack، languageSkills، coursesList، والدمج الآمن لمهام متجر أوراد البنفسج momStoreTasks دون حذف أي مهام سابقة)، اللقطات التلقائية، وتصدير/استيراد JSON | 1597 | 71.56 KB |
+| 10 | [`sw.js`](#10-swjs) | ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v56) | 59 | 1.48 KB |
 | 11 | [`manifest.json`](#11-manifestjson) | إعدادات تطبيق الويب التقدمي (PWA Manifest) والأيقونات | 27 | 0.76 KB |
 
 ---
@@ -28,8 +28,8 @@
 ## 1. index.html
 
 - **المسار:** `index.html`
-- **الوصف:** الهيكل الرئيسي وواجهات التطبيق (ترقية v53: بطاقة الميزانية الشهرية الشاملة للأسرة #householdBudgetCard في أعلى تبويب ماليتي بشريط المؤشرات الخمسة الفورية، حد الترفيه الشخصي الحر لكلينا، الفواتير الثابتة، المخصصات الدورية وطلبية القطة كل 4 أشهر والربط بالعناية الدورية، وأظرف مصروف البيت المشترك)
-- **عدد الأسطر:** 5046 سطر | **الحجم:** 311.31 KB
+- **الوصف:** الهيكل الرئيسي وواجهات التطبيق (ترقية v56: ترقية تبويب «🎓 أكاديميتي ومسارات التطوير» مع مبدّل المسارات الأربعة #studyTracksFilter وزر مسار التركيز الأسبوعي، بطاقة «📚 خطة الدورات والشهادات والدورات الحرة» #coursesPlanCard مع كبسولات الاقتراح السريعة وعدّاد أسبوع التجربة المجانية 7 أيام، بطاقة «🗣️ مختبر تفعيل اللغات» #activeLangLabCard مع مدرب Google AI Mode وإضافة لغات مستقبلية، وتطوير بطاقة «🛍️🕯️ متجر أوراد البنفسج — متجر أمي (AWRAD VIOLET)» بالمحاور الخمسة التشغيلية، مع الحفاظ التام على إخفاء التبويب في وضع تواجد زوجي husband-mode)
+- **عدد الأسطر:** 5218 سطر | **الحجم:** 326.95 KB
 
 ```html
 <!DOCTYPE html>
@@ -317,7 +317,7 @@
       <button type="button" class="nav-tab" data-tab="library">📚 مكتبتي</button>
       <button type="button" class="nav-tab" data-tab="health">🌸 صحتي وجمالي</button>
       <button type="button" class="nav-tab" data-tab="home">🏡 بيتي وقطتي</button>
-      <button type="button" class="nav-tab work-only" data-tab="career">🎓 مساري وSTEP</button>
+      <button type="button" class="nav-tab work-only" data-tab="career">🎓 أكاديميتي ومسارات التطوير</button>
       <button type="button" class="nav-tab" data-tab="finance">💰 ماليتي</button>
       <button type="button" class="nav-tab" data-tab="vault">✨ خزنتي وأناقتي</button>
     </nav>
@@ -1164,90 +1164,186 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: CAREER, STEP & DOROOB ==================== -->
-    <section class="section-view" id="tab-career">
-      <div class="bento-grid">
+    <!-- ==================== TAB 2: ACADEMY & DEVELOPMENT TRACKS (v56) ==================== -->
+    <section class="section-view" id="tab-career" data-study-tab="true">
+      <!-- Top 4-Track Switcher & Weekly Focus Selector -->
+      <article class="glass-card featured mb-16 study-tracks-hub" id="studyTracksFilter">
+        <div class="study-tracks-head">
+          <div>
+            <h2 class="card-title">🎓 أكاديميتي ومسارات التطوير</h2>
+            <p class="card-sub">مساحتكِ الهادئة للغات، إطلاق متجر أوراد البنفسج، الشهادات المهنية، والدورات الحرة 🌿</p>
+          </div>
+          <div class="study-weekly-focus-wrap">
+            <span class="badge badge-gold" id="weeklyFocusTrackBadge">⭐ مسار التركيز لهذا الأسبوع: اللغات وتفعيل الممارسة</span>
+            <button type="button" class="btn btn-sm btn-gold" id="setWeeklyFocusTrackBtn" title="تعيين المسار المحدد حالياً كمسار التركيز لهذا الأسبوع">
+              ⭐ تعيين كمسار التركيز لهذا الأسبوع
+            </button>
+          </div>
+        </div>
 
-        <!-- Smart Recurring Study Tasks -->
-        <article class="glass-card span-6 rest-deferrable">
+        <div class="study-tracks-pills" role="tablist" aria-label="مسارات الأكاديمية الأربعة">
+          <button type="button" class="study-track-pill active" data-study-track-btn="all" role="tab" aria-selected="true">
+            <span>✨ جميع المسارات</span>
+          </button>
+          <button type="button" class="study-track-pill" data-study-track-btn="languages" role="tab" aria-selected="false">
+            <span>🌍 اللغات وتفعيل الممارسة</span>
+            <small>STEP • الإنجليزية • التركية</small>
+          </button>
+          <button type="button" class="study-track-pill" data-study-track-btn="momStore" role="tab" aria-selected="false">
+            <span>🛍️🕯️ متجر أوراد البنفسج</span>
+            <small>متجر أمي • الإدراج والتصوير والإطلاق</small>
+          </button>
+          <button type="button" class="study-track-pill" data-study-track-btn="certificates" role="tab" aria-selected="false">
+            <span>📊🏆 الاختبارات والشهادات</span>
+            <small>القدرات • PMP • Power BI • Python • هدف</small>
+          </button>
+          <button type="button" class="study-track-pill" data-study-track-btn="general" role="tab" aria-selected="false">
+            <span>✨ دوراتي الحرة</span>
+            <small>اهتمامات متجددة بدون قيود</small>
+          </button>
+        </div>
+
+        <div class="study-track-desc-strip" id="studyTrackDescStrip">
+          <span>✨ تعرضين جميع المسارات معاً — اختاري مساراً محدداً للتركيز الهادئ، أو عيّني <strong>⭐ مسار التركيز لهذا الأسبوع</strong>.</span>
+        </div>
+      </article>
+
+      <div class="bento-grid" id="studyBentoGrid">
+
+        <!-- Interactive Courses, Certifications & Free Learning Plan Card (v56) -->
+        <article class="glass-card featured span-12 rest-deferrable" id="coursesPlanCard" data-study-track="all-tracks">
           <div class="card-head">
             <div>
-              <h2 class="card-title">🔄 مهام الدراسة المتكررة والذكية 📘</h2>
-              <p class="card-sub">جدولي مراجعات STEP أو الدورات بتكرار مرن أو تحديد تلقائي ذكي 🤖</p>
+              <h2 class="card-title">📚 خطة الدورات والشهادات والدورات الحرة</h2>
+              <p class="card-sub">أضيفي أي دورة أو اختبار (ضمن الخطة أو دورة حرة تماماً)، وتابعي تقدمكِ واستراتيجية الدراسة وعدّاد التجربة المجانية 🎓</p>
             </div>
-            <button type="button" class="btn btn-sm btn-primary" data-open-smart-task="study">+ مهمة دراسة متكررة 🔄</button>
+            <span class="badge badge-gold" id="coursesPlanCountBadge">0 دورات</span>
           </div>
-          <div id="sectionSmartTasks-study" class="check-list"></div>
-        </article>
 
-        <!-- Mom's Store Assistance Schedule -->
-        <article class="glass-card featured span-6 rest-deferrable" id="momStoreCard">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">🛍️ تأسيس متجر والدتي الإلكتروني</h2>
-              <p class="card-sub">مهام مجدولة بوقت محدد ومنفصلة بدون أن تطغى على وقتكِ الشخصي أو رياضتكِ 🌿</p>
+          <!-- Quick Suggestion Pills -->
+          <div class="study-suggest-pills mb-10" id="coursePlanSuggestPills" aria-label="اقتراحات سريعة للدورات والاختبارات">
+            <span class="text-muted" style="font-size:0.8rem;">اقتراح سريع:</span>
+            <button type="button" class="study-suggest-chip" data-course-suggest="🧠 القدرات المعرفية" data-suggest-track="certificates" data-suggest-platform="قياس / تجميعات القدرات" data-suggest-stage="exam_prep" data-suggest-duration="لفظي، كمي، استدلالي، مكاني">🧠 القدرات المعرفية</button>
+            <button type="button" class="study-suggest-chip" data-course-suggest="PMP إدارة المشاريع الاحترافية" data-suggest-track="certificates" data-suggest-platform="هدف / طاقات" data-suggest-stage="exam_prep" data-suggest-duration="35 ساعة تدريبية">PMP</button>
+            <button type="button" class="study-suggest-chip" data-course-suggest="Power BI لتحليل البيانات" data-suggest-track="certificates" data-suggest-platform="Coursera" data-suggest-stage="audit" data-suggest-duration="20 ساعة">Power BI</button>
+            <button type="button" class="study-suggest-chip" data-course-suggest="Python لتحليل البيانات" data-suggest-track="certificates" data-suggest-platform="DataCamp / W3Schools / MDN" data-suggest-stage="free_flow" data-suggest-duration="25 ساعة">Python</button>
+            <button type="button" class="study-suggest-chip" data-course-suggest="تطوير المواقع (HTML / CSS / JS)" data-suggest-track="general" data-suggest-platform="DataCamp / W3Schools / MDN" data-suggest-stage="free_flow" data-suggest-duration="تطبيق عملي">تطوير المواقع</button>
+            <button type="button" class="study-suggest-chip" data-course-suggest="التحضير الشامل لاختبار STEP" data-suggest-track="languages" data-suggest-platform="قياس / تجميعات القدرات" data-suggest-stage="exam_prep" data-suggest-duration="تجميعات وتدريبات">STEP</button>
+          </div>
+
+          <!-- Flexible Add Course / Exam Form -->
+          <div class="glass-card-inner mb-12 study-course-form">
+            <div class="form-row mb-8">
+              <input type="text" id="coursePlanTitleInput" placeholder="اسم الدورة أو الاختبار (اختاري من الأعلى أو اكتبي أي دورة جديدة تماماً...)" style="flex:1.5 1 220px;" />
+              <select id="coursePlanTrackSelect" style="flex:0.9 1 170px;">
+                <option value="certificates">📊🏆 القدرات والشهادات المهنية</option>
+                <option value="languages">🌍 اللغات والممارسة</option>
+                <option value="momStore">🛍️🕯️ متجر أوراد البنفسج</option>
+                <option value="general">✨ دورة حرة خارج الخطة</option>
+              </select>
+              <select id="coursePlanPlatformSelect" style="flex:0.9 1 170px;">
+                <option value="قياس / تجميعات القدرات">قياس / تجميعات القدرات</option>
+                <option value="هدف / طاقات">هدف / طاقات</option>
+                <option value="Coursera">Coursera</option>
+                <option value="DataCamp / W3Schools / MDN">DataCamp / W3Schools / MDN</option>
+                <option value="YouTube / منصات حرة">YouTube / منصات حرة</option>
+                <option value="أخرى">أخرى</option>
+              </select>
             </div>
-            <span class="badge badge-peach" id="momStoreCountBadge">0 / 0 منجز</span>
+            <div class="form-row mb-8">
+              <input type="url" id="coursePlanUrlInput" placeholder="رابط الدورة (اختياري: https://...)" style="flex:1.2 1 190px;" />
+              <input type="text" id="coursePlanDurationInput" placeholder="المدة / الوحدات (اختياري: 35 ساعة أو تجميعات كمي ولفظي)" style="flex:1 1 180px;" />
+            </div>
+            <div class="form-row">
+              <select id="coursePlanStageSelect" style="flex:1.3 1 240px;">
+                <option value="audit">📚 مرحلة التعلم والمشاهدة المجانية (Audit)</option>
+                <option value="trial7">⚡ أسبوع التجربة المجانية 7 أيام (اجتياز الاختبارات)</option>
+                <option value="exam_prep">🧠 التحضير لاختبار قياس / هدف (القدرات المعرفية أو شهادة مهنية)</option>
+                <option value="free_flow">🌱 تعلم حر بدون ضغط (على راحتي)</option>
+                <option value="completed">🎓 مكتملة ومجتازة بنجاح</option>
+              </select>
+              <div id="coursePlanTrialDateWrap" class="study-trial-date-wrap hidden" style="flex:0.8 1 175px;">
+                <label class="text-muted" for="coursePlanTrialDateInput" style="font-size:0.75rem;">📅 بدء التجربة (7 أيام):</label>
+                <input type="date" id="coursePlanTrialDateInput" />
+              </div>
+              <button type="button" class="btn btn-gold" style="flex:0 0 auto;" id="addCoursePlanBtn">+ إضافة للخطة 🎓</button>
+            </div>
           </div>
 
-          <div class="glass-card-inner mb-12 mom-store-boundary-note">
-            <span>🛡️ <strong>حدود متوازنة:</strong> حدّدي الأيام أو الساعات المخصصة للمتجر هنا فقط لتبقى واضحة ومحترمة لوقتكِ الخاص ورياضتكِ.</span>
-          </div>
-
-          <div class="form-row mb-8">
-            <input type="text" id="momStoreTaskInput" placeholder="المهمة المطلوبة (مثلاً: تصوير منتجات، ترتيب، رد على العملاء...)" />
-          </div>
-          <div class="form-row mb-12">
-            <input type="text" id="momStoreTimeInput" placeholder="اليوم / الساعات (مثلاً: الإثنين 4-5 م)" />
-            <select id="momStoreCatSelect" style="flex:0.65 1 130px;">
-              <option value="تصوير 📸">📸 تصوير</option>
-              <option value="ترتيب 📦">📦 ترتيب</option>
-              <option value="رد على العملاء 💬">💬 رد على العملاء</option>
-              <option value="تنسيق وطلبات 🎀">🎀 تنسيق وطلبات</option>
-              <option value="مهمة أخرى ✨">✨ أخرى</option>
+          <!-- Filter Bar for Courses List -->
+          <div class="study-courses-filters mb-12">
+            <div class="study-filter-group" id="coursesTrackFilterBar">
+              <button type="button" class="btn btn-sm active-filter" data-cp-track-filter="all">الكل</button>
+              <button type="button" class="btn btn-sm" data-cp-track-filter="languages">🌍 اللغات</button>
+              <button type="button" class="btn btn-sm" data-cp-track-filter="momStore">🛍️ أوراد البنفسج</button>
+              <button type="button" class="btn btn-sm" data-cp-track-filter="certificates">📊 الشهادات والقدرات</button>
+              <button type="button" class="btn btn-sm" data-cp-track-filter="general">✨ دورات حرة</button>
+            </div>
+            <select id="coursesStageFilterSelect" class="study-stage-filter-select" aria-label="تصفية حسب الحالة">
+              <option value="all">كل الحالات</option>
+              <option value="audit">📚 التعلم المجاني (Audit)</option>
+              <option value="trial7">⚡ أسبوع التجربة 7 أيام</option>
+              <option value="exam_prep">🧠 التحضير لاختبار قياس / هدف</option>
+              <option value="free_flow">🌱 تعلم حر بدون ضغط</option>
+              <option value="completed">🎓 مكتملة</option>
             </select>
-            <button type="button" class="btn btn-gold btn-sm" style="flex:0 0 auto;" id="addMomStoreTaskBtn">+ إضافة</button>
           </div>
 
-          <div id="momStoreTasksList" class="check-list"></div>
+          <div id="coursesPlanList" class="study-courses-grid"></div>
         </article>
-        <!-- Career Path & Future Job Preparation -->
-        <article class="glass-card featured span-6 rest-deferrable" id="careerPathCard">
+
+        <!-- Track 1: Active Language Practice Lab (Speaking & Writing + STEP + Turkish + Custom Languages) -->
+        <article class="glass-card featured span-6 rest-deferrable" id="activeLangLabCard" data-study-track="languages">
           <div class="card-head">
             <div>
-              <h2 class="card-title">📊 تحليل البيانات (Excel, SQL, Power BI) + اللغات</h2>
-              <p class="card-sub">مساركِ المهني بجانب اختبار STEP — ابني مهاراتكِ بخطوات هادئة ومستمرة 💼</p>
+              <h2 class="card-title">🗣️ مختبر تفعيل اللغات (Active Practice)</h2>
+              <p class="card-sub">ردم الفجوة بين الاستيعاب القوي (استماع/قراءة) والإنتاج الفعلي (تحدث وكتابة) بخطوات يومية خفيفة 🌍</p>
             </div>
-            <span class="badge badge-gold" id="careerSkillsBadge">0 / 0 مهارة</span>
+            <span class="badge badge-sky" id="activeLangCountBadge">2 لغات</span>
           </div>
 
-          <div class="glass-card-inner mb-12">
-            <label class="text-muted" for="careerTargetRoleInput">🎯 التخصص / المسار الوظيفي المستهدف</label>
-            <div class="form-row mt-8">
-              <input type="text" id="careerTargetRoleInput" placeholder="مثلاً: إدارة مشاريع، تسويق رقمي، تصميم جرافيك، موارد بشرية..." />
-              <button type="button" class="btn btn-gold btn-sm" style="flex:0 0 auto;" id="saveCareerTargetRoleBtn">💾 حفظ المسار</button>
+          <!-- Interactive AI Speaking/Writing Coach Bar -->
+          <div class="glass-card-inner mb-12 study-ai-coach-bar">
+            <div class="study-ai-coach-text">
+              <strong>🤖 مدرب المحادثة والتصحيح الفوري (Google AI Mode)</strong>
+              <span class="text-muted">تمرّني على التحدث أو الكتابة بالإنجليزية أو التركية مع تصحيح فوري لطيف.</span>
             </div>
-            <div class="flex-between mt-8" style="flex-wrap:wrap; gap:8px;">
-              <span class="text-muted" id="careerSavedRoleHint" style="font-size:0.82rem;">لم يتم تحديد المسار المستهدف بعد</span>
-              <span class="badge badge-mint" id="careerLearningBadge">🐼 خطوات التعلم: 0</span>
+            <div class="study-ai-coach-actions">
+              <select id="langAiCoachSelect" style="flex:0.8 1 130px;"></select>
+              <select id="langAiCoachModeSelect" style="flex:0.8 1 130px;">
+                <option value="speaking">🗣️ تمرين تحدث وحوار</option>
+                <option value="writing">✍️ تمرين كتابة وتصحيح</option>
+                <option value="step">📘 محاكاة أسئلة STEP</option>
+              </select>
+              <button type="button" class="btn btn-sm btn-primary" id="openLangAiCoachBtn">🤖 محادثة تفاعلية لتمرين التحدث/الكتابة</button>
             </div>
           </div>
 
-          <div class="flex-between mb-12" style="flex-wrap:wrap; gap:8px;">
-            <button type="button" class="btn btn-mint btn-sm" id="careerLearnStepBtn">🐼 خطوة تعلم 15 دقيقة اليوم</button>
-            <span class="text-muted" id="careerLearnTodayStatus" style="font-size:0.8rem;">15 دقيقة فقط تصنع فرقاً كبيراً ✨</span>
-          </div>
+          <!-- Dynamic Languages & 4-Skills Cards -->
+          <div id="activeLangSkillsList" class="study-lang-list mb-12"></div>
 
-          <div class="form-row mb-12">
-            <input type="text" id="careerSkillInput" placeholder="أضيفي مهارة أو متطلب وظيفي (مثلاً: Excel متقدم، تحديث السيرة الذاتية...)" />
-            <button type="button" class="btn btn-primary btn-sm" style="flex:0 0 auto;" id="addCareerSkillBtn">+ إضافة مهارة</button>
-          </div>
-
-          <div id="careerSkillsList" class="check-list"></div>
+          <!-- Add Extra Language (Optional Future Languages) -->
+          <details class="study-add-lang-details">
+            <summary>➕ إضافة لغة جديدة مستقبلاً (مع تحديد المهارات الأربع)</summary>
+            <div class="study-add-lang-body">
+              <div class="form-row mb-8">
+                <input type="text" id="newLangNameInput" placeholder="اسم اللغة (مثلاً: الفرنسية، اليابانية، الكورية...)" style="flex:1.2 1 160px;" />
+                <input type="text" id="newLangFlagInput" placeholder="علم/رمز (مثلاً: 🇫🇷)" style="flex:0.4 1 70px;" />
+                <input type="text" id="newLangFocusInput" placeholder="التركيز (مثلاً: محادثة وقراءة)" style="flex:1 1 140px;" />
+              </div>
+              <div class="study-new-lang-skills-grid mb-8">
+                <label>🎧 استماع (%)<input type="number" id="newLangListening" min="0" max="100" value="40" /></label>
+                <label>📖 قراءة (%)<input type="number" id="newLangReading" min="0" max="100" value="40" /></label>
+                <label>🗣️ تحدث (%)<input type="number" id="newLangSpeaking" min="0" max="100" value="25" /></label>
+                <label>✍️ كتابة (%)<input type="number" id="newLangWriting" min="0" max="100" value="25" /></label>
+              </div>
+              <button type="button" class="btn btn-sm btn-gold" id="addCustomLangBtn">+ إضافة اللغة للمختبر 🌍</button>
+            </div>
+          </details>
         </article>
 
-        <!-- STEP Readiness Gauge & Mock Scores -->
-        <article class="glass-card featured span-6 rest-deferrable">
+        <!-- Track 1: STEP Readiness Gauge & Mock Scores -->
+        <article class="glass-card featured span-6 rest-deferrable" data-study-track="languages">
           <div class="card-head">
             <div>
               <h2 class="card-title">📘 مقياس الاستعداد لاختبار STEP</h2>
@@ -1290,8 +1386,123 @@
           <div id="stepHistoryList" class="check-list"></div>
         </article>
 
-        <!-- Doroob & Pro Courses Tracker -->
-        <article class="glass-card span-6 rest-deferrable">
+        <!-- Track 2: Awrad Violet — Mom's Store (Data Entry, Photography & Launch) -->
+        <article class="glass-card featured span-12 rest-deferrable" id="momStoreCard" data-study-track="momStore">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🛍️🕯️ متجر أوراد البنفسج — متجر أمي (AWRAD VIOLET)</h2>
+              <p class="card-sub">موقع مستقل مبرمج وجاهز (AWRAD VIOLET) — والتركيز الآن على تعبئة البيانات الفعلية، التصوير، والإطلاق 🌿</p>
+            </div>
+            <span class="badge badge-peach" id="momStoreCountBadge">0 / 0 منجز</span>
+          </div>
+
+          <div class="glass-card-inner mb-12 mom-store-boundary-note">
+            <span>🛡️ <strong>حدود متوازنة وموقع جاهز:</strong> البنية البرمجية لـ <strong>AWRAD VIOLET</strong> جاهزة بالكامل؛ خصّصي وقتاً محدداً هنا لتعبئة البيانات والتصوير والإطلاق دون أن يطغى على وقتكِ الشخصي أو رياضتكِ.</span>
+          </div>
+
+          <!-- 5 Operational & Creative Axes Overview + Filter -->
+          <div class="mom-axes-grid mb-12" id="momStoreAxesFilter">
+            <button type="button" class="mom-axis-card active" data-mom-axis-filter="all">
+              <strong>✨ كل المحاور</strong>
+              <small>عرض جميع مهام المتجر</small>
+            </button>
+            <button type="button" class="mom-axis-card" data-mom-axis-filter="catalog">
+              <strong>🕯️ الكتالوج والمنتجات</strong>
+              <small>الشموع، التوزيعات، الأطقم، التكلفة (COGS) والتسعير الآمن والروائح</small>
+            </button>
+            <button type="button" class="mom-axis-card" data-mom-axis-filter="molds">
+              <strong>🧪 القوالب والخامات والوصفات</strong>
+              <small>قوالب السيليكون وسعتها، شمع الصويا C3، الزيوت، الفتائل، والأوعية بالورشة</small>
+            </button>
+            <button type="button" class="mom-axis-card" data-mom-axis-filter="photo">
+              <strong>📸 التصوير والمحتوى البصري</strong>
+              <small>صور المنتجات والفتيل والتغليف، كواليس الصب، ومطبوعات ads-studio.html</small>
+            </button>
+            <button type="button" class="mom-axis-card" data-mom-axis-filter="social">
+              <strong>📱 السوشيال ميديا والهوية الرقمية</strong>
+              <small>Instagram، TikTok، Snapchat، واتساب الأعمال، الإطلاق التشويقي، وإبداعاتنا</small>
+            </button>
+            <button type="button" class="mom-axis-card" data-mom-axis-filter="launch">
+              <strong>🚀 المراجعة النهائية والإطلاق</strong>
+              <small>تجربة test-store.html، وثيقة العمل الحر (FL-641322960)، الآيبان والشحن</small>
+            </button>
+          </div>
+
+          <div class="form-row mb-8">
+            <input type="text" id="momStoreTaskInput" placeholder="أضيفي مهمة لمتجر أوراد البنفسج (مثلاً: رفع صور التوزيعات، مراجعة تسعير طقم...)" />
+          </div>
+          <div class="form-row mb-12">
+            <input type="text" id="momStoreTimeInput" placeholder="الوقت / اليوم (مثلاً: 20 د أو الإثنين 4-5 م)" />
+            <select id="momStoreCatSelect" style="flex:0.85 1 180px;">
+              <option value="🕯️ الكتالوج والمنتجات" data-axis="catalog">🕯️ الكتالوج والمنتجات</option>
+              <option value="🧪 القوالب والخامات والوصفات" data-axis="molds">🧪 القوالب والخامات والوصفات</option>
+              <option value="📸 التصوير والمحتوى البصري" data-axis="photo">📸 التصوير والمحتوى البصري</option>
+              <option value="📱 السوشيال ميديا والهوية الرقمية" data-axis="social">📱 السوشيال ميديا والهوية الرقمية</option>
+              <option value="🚀 المراجعة النهائية والإطلاق" data-axis="launch">🚀 المراجعة النهائية والإطلاق</option>
+            </select>
+            <button type="button" class="btn btn-gold btn-sm" style="flex:0 0 auto;" id="addMomStoreTaskBtn">+ إضافة مهمة</button>
+          </div>
+
+          <div id="momStoreTasksList" class="check-list"></div>
+        </article>
+
+        <!-- Track 3: Professional Exams & Certifications Path (Cognitive Ability / PMP / Power BI / Python / Hadaf / Coursera) -->
+        <article class="glass-card featured span-6 rest-deferrable" id="careerPathCard" data-study-track="certificates">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">📊🏆 الاختبارات المهنية والشهادات والمسار الوظيفي</h2>
+              <p class="card-sub">القدرات المعرفية (لفظي، كمي، استدلالي، مكاني) • PMP • Power BI &amp; Python • شهادات هدف • Coursera 💼</p>
+            </div>
+            <span class="badge badge-gold" id="careerSkillsBadge">0 / 0 مهارة</span>
+          </div>
+
+          <div class="study-cert-pillars mb-12">
+            <span class="cleaning-meta-pill">🧠 القدرات المعرفية (لفظي • كمي • استدلالي • مكاني)</span>
+            <span class="cleaning-meta-pill">📋 إدارة المشاريع (PMP)</span>
+            <span class="cleaning-meta-pill">📊 تحليل البيانات (Power BI &amp; Python)</span>
+            <span class="cleaning-meta-pill">🏛️ شهادات هدف المدعومة</span>
+            <span class="cleaning-meta-pill">🎓 دورات Coursera</span>
+          </div>
+
+          <div class="glass-card-inner mb-12">
+            <label class="text-muted" for="careerTargetRoleInput">🎯 التخصص / المسار الوظيفي المستهدف</label>
+            <div class="form-row mt-8">
+              <input type="text" id="careerTargetRoleInput" placeholder="مثلاً: تحليل بيانات، إدارة مشاريع، قدرات معرفية، موارد بشرية..." />
+              <button type="button" class="btn btn-gold btn-sm" style="flex:0 0 auto;" id="saveCareerTargetRoleBtn">💾 حفظ المسار</button>
+            </div>
+            <div class="flex-between mt-8" style="flex-wrap:wrap; gap:8px;">
+              <span class="text-muted" id="careerSavedRoleHint" style="font-size:0.82rem;">لم يتم تحديد المسار المستهدف بعد</span>
+              <span class="badge badge-mint" id="careerLearningBadge">🐼 خطوات التعلم: 0</span>
+            </div>
+          </div>
+
+          <div class="flex-between mb-12" style="flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn btn-mint btn-sm" id="careerLearnStepBtn">🐼 خطوة تعلم 15 دقيقة اليوم</button>
+            <span class="text-muted" id="careerLearnTodayStatus" style="font-size:0.8rem;">15 دقيقة فقط تصنع فرقاً كبيراً ✨</span>
+          </div>
+
+          <div class="form-row mb-12">
+            <input type="text" id="careerSkillInput" placeholder="أضيفي مهارة أو متطلب اختبار/شهادة (مثلاً: تجميعات الاستدلالي، Power BI DAX...)" />
+            <button type="button" class="btn btn-primary btn-sm" style="flex:0 0 auto;" id="addCareerSkillBtn">+ إضافة مهارة</button>
+          </div>
+
+          <div id="careerSkillsList" class="check-list"></div>
+        </article>
+
+        <!-- Smart Recurring Study Tasks -->
+        <article class="glass-card span-6 rest-deferrable" data-study-track="all-tracks">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🔄 مهام الدراسة المتكررة والذكية 📘</h2>
+              <p class="card-sub">جدولي مراجعات اللغات، القدرات، أو الدورات بتكرار مرن أو تحديد تلقائي ذكي 🤖</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" data-open-smart-task="study">+ مهمة دراسة متكررة 🔄</button>
+          </div>
+          <div id="sectionSmartTasks-study" class="check-list"></div>
+        </article>
+
+        <!-- Doroob & Pro Courses Tracker (Legacy Preserved) -->
+        <article class="glass-card span-6 rest-deferrable" data-study-track="certificates">
           <div class="card-head">
             <div>
               <h2 class="card-title">💻 دورات دروب والمنصات الاحترافية</h2>
@@ -1311,7 +1522,7 @@
         </article>
 
         <!-- Certificates Vault -->
-        <article class="glass-card span-6">
+        <article class="glass-card span-6" data-study-track="certificates">
           <div class="card-head">
             <div>
               <h2 class="card-title">🎓 خزنة الشهادات المهنية المكتملة</h2>
@@ -1625,162 +1836,125 @@
     <!-- ==================== TAB 4: FINANCIAL ADVISOR & DUAL WALLET ==================== -->
     <section class="section-view" id="tab-finance">
       <div class="bento-grid">
-        <!-- Comprehensive Household Monthly Budget Card (🏡💳 الميزانية الشهرية الشاملة للأسرة) -->
+        <!-- Comprehensive Household Monthly Budget Card (🏡💳 ميزانية البيت ودخل زوجي — v54) -->
         <article class="glass-card featured span-12 household-budget-card" id="householdBudgetCard">
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="hb-emblem">🏡</div>
               <div>
-                <h2 class="card-title">🏡💳 الميزانية الشهرية الشاملة للأسرة</h2>
-                <p class="card-sub">رؤية هادئة وموحّدة لدخل البيت، الفواتير الثابتة، مخصص طلبية القطة كل 4 أشهر، العناية الدورية، أظرف المصروف، والحد الشخصي الحر لكلينا 🤍</p>
+                <h2 class="card-title">🏡💳 ميزانية البيت ودخل زوجي</h2>
+                <p class="card-sub">دخل زوجي وإضافاته يغطي البيت ومصروفي، مع مجموعات ملمومة قابلة للطيّ وأظرف مرنة 🤍</p>
               </div>
             </div>
             <div class="flex-gap" style="flex-wrap:wrap;">
               <span class="badge badge-sky" id="hbMonthLabelBadge">🗓️ الشهر الحالي</span>
-              <button type="button" class="btn btn-sm btn-gold" id="hbNewMonthResetBtn" title="تصفير سداد الفواتير ومصروف الأظرف مع الإبقاء على رصيد ادخار القطة">↺ بداية شهر جديد</button>
+              <button type="button" class="btn btn-sm btn-gold" id="hbNewMonthResetBtn" title="تصفير السداد والأظرف والدخل الجانبي مع الإبقاء على الراتب الأساسي والقالب ورصيد القطة">↺ بداية شهر جديد</button>
             </div>
+          </div>
+
+          <!-- Independence Badge -->
+          <div class="hb-independence-badge mb-12" id="hbIndependenceBadge">
+            ✨ دخلكِ الخاص في المحفظة الأولى مستقل تماماً ولكِ وحدكِ 100%
           </div>
 
           <!-- Smart New-Month Reminder Banner -->
           <div class="hb-new-month-banner hidden mb-12" id="hbNewMonthBanner">
-            <span>✨ بدأ شهر جديد! يمكنكِ الضغط على <strong>«↺ بداية شهر جديد»</strong> لتصفير حالة سداد الفواتير ومصروف الأظرف، مع الإبقاء الكامل على رصيد ادخار طلبية القطة 🐱</span>
+            <span>✨ بدأ شهر جديد! اضغطي <strong>«↺ بداية شهر جديد»</strong> لتصفير حالات السداد ومصروف الأظرف والدخل الجانبي، مع الإبقاء على الراتب الأساسي والقالب ورصيد ادخار القطة 🐱</span>
             <button type="button" class="btn btn-sm btn-gold" id="hbBannerResetBtn">↺ تصفير الشهر الآن</button>
           </div>
 
           <!-- 1. Top Financial Summary Strip (5 Instant KPIs in SAR) -->
           <div class="hb-kpi-grid mb-12" id="hbKpiGrid">
             <div class="glass-card-inner hb-kpi-tile hb-kpi-income">
-              <span class="text-muted hb-kpi-label">💰 إجمالي الدخل المشترك</span>
+              <span class="text-muted hb-kpi-label">💼 راتب زوجي الأساسي</span>
               <div class="hb-income-input-wrap">
-                <input type="number" id="hbMonthlyIncomeInput" min="0" step="100" placeholder="0" aria-label="إجمالي الدخل الشهري المشترك بالريال" />
+                <input type="number" id="hbHusbandBaseSalaryInput" min="0" step="100" placeholder="0" aria-label="راتب زوجي الأساسي الثابت بالريال" />
                 <span class="text-muted">ر.س</span>
               </div>
-              <span class="hb-kpi-sub">قابل للتعديل الفوري</span>
+              <span class="hb-kpi-sub" id="hbTotalIncomeSub">ثابت ومحفوظ للأشهر القادمة</span>
+            </div>
+
+            <div class="glass-card-inner hb-kpi-tile hb-kpi-side">
+              <span class="text-muted hb-kpi-label">🚗 إضافات جانبية (توصيل)</span>
+              <strong class="hb-kpi-val text-gold" id="hbSideIncomeTotalVal">0 ر.س</strong>
+              <span class="hb-kpi-sub" id="hbSideIncomeCountSub">توصيل أو أي دخل إضافي 🚗</span>
             </div>
 
             <div class="glass-card-inner hb-kpi-tile">
-              <span class="text-muted hb-kpi-label">📋 الالتزامات والفواتير الثابتة</span>
-              <strong class="hb-kpi-val" id="hbFixedBillsTotalVal">0 ر.س</strong>
-              <span class="hb-kpi-sub" id="hbFixedBillsSub">تم سداد 0 من 0</span>
+              <span class="text-muted hb-kpi-label">🗂️ الالتزامات والمخصصات</span>
+              <strong class="hb-kpi-val" id="hbFixedAndPeriodicVal">0 ر.س</strong>
+              <span class="hb-kpi-sub" id="hbFixedAndPeriodicSub">ثابتة + دورية (القطة والعناية)</span>
             </div>
 
             <div class="glass-card-inner hb-kpi-tile">
-              <span class="text-muted hb-kpi-label">🐱💅 المخصصات الدورية</span>
-              <strong class="hb-kpi-val" id="hbPeriodicTotalVal">0 ر.س</strong>
-              <span class="hb-kpi-sub" id="hbPeriodicBreakdownSub">القطة + العناية الدورية</span>
+              <span class="text-muted hb-kpi-label">🌸 مصروفي + أظرف البيت</span>
+              <strong class="hb-kpi-val" id="hbAllowanceAndEnvelopesVal">0 ر.س</strong>
+              <span class="hb-kpi-sub" id="hbAllowanceAndEnvelopesSub">مصروفي + سقوف البيت</span>
             </div>
 
-            <div class="glass-card-inner hb-kpi-tile">
-              <span class="text-muted hb-kpi-label">🗂️🤍 سقوف البيت + الحد الشخصي</span>
-              <strong class="hb-kpi-val" id="hbEnvelopesAndPersonalVal">0 ر.س</strong>
-              <span class="hb-kpi-sub" id="hbEnvelopesAndPersonalSub">الأظرف + ترفيهنا الشخصي</span>
-            </div>
-
-            <div class="glass-card-inner hb-kpi-tile hb-kpi-surplus" id="hbSurplusTile">
-              <span class="text-muted hb-kpi-label">✨ الفائض الحر للادخار والاستثمار</span>
-              <strong class="hb-kpi-val" id="hbFreeSurplusVal">0 ر.س</strong>
-              <span class="badge badge-mint" id="hbFreeSurplusBadge">جاهز للادخار ✨</span>
+            <div class="glass-card-inner hb-kpi-tile hb-kpi-surplus is-calm" id="hbSurplusTile">
+              <span class="text-muted hb-kpi-label">✨ المتبقي / الفائض الشهري</span>
+              <strong class="hb-kpi-val is-calm-msg" id="hbFreeSurplusVal">✨ أدخلي راتب زوجكِ الأساسي لحساب المتبقي</strong>
+              <span class="badge badge-sky" id="hbFreeSurplusBadge">بانتظار الراتب الأساسي 🤍</span>
             </div>
           </div>
 
-          <!-- 2. Special Section: Personal Fun Allowance (Fair & Pressure-Free) -->
-          <div class="glass-card-inner hb-personal-section mb-12">
-            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
-              <div>
-                <strong style="font-size:0.96rem;">🤍✨ الحد المقترح للترفيه والمصروف الشخصي (لكلٍ منّا)</strong>
-                <div class="text-muted" style="font-size:0.79rem;">مساحة حرة لكلٍ منّا بدون أي سؤال أو تأنيب — بعد حسم التزامات البيت والادخار 🤍</div>
-              </div>
-              <div class="flex-gap" style="flex-wrap:wrap; align-items:center;">
-                <label class="hb-pct-pill" title="النسبة المقترحة لكل فرد">
-                  <span class="text-muted">النسبة:</span>
-                  <input type="number" id="hbPersonalPctInput" min="1" max="40" step="1" value="10" />
-                  <span class="text-muted">%</span>
-                </label>
-                <button type="button" class="btn btn-sm btn-gold" id="hbAutoSuggestPersonalBtn">✨ اقتراح تلقائي (<span id="hbSuggestPctLabel">10</span>% من الدخل/الفائض)</button>
-              </div>
-            </div>
-
-            <div class="hb-personal-grid">
-              <div class="hb-personal-card hb-personal-wife">
-                <div class="flex-between mb-6">
-                  <strong>🌸 حدّي الشهري الشخصي</strong>
-                  <span class="badge badge-peach">ترفيهي الحر</span>
-                </div>
-                <div class="hb-inline-amount">
-                  <input type="number" id="hbWifeLimitInput" min="0" step="50" value="500" aria-label="حدي الشهري الشخصي" />
-                  <span class="text-muted">ر.س / شهر</span>
-                </div>
-              </div>
-
-              <div class="hb-personal-card hb-personal-husband">
-                <div class="flex-between mb-6">
-                  <strong>👔 حد زوجي الشهري الشخصي</strong>
-                  <span class="badge badge-sky">ترفيهه الحر</span>
-                </div>
-                <div class="hb-inline-amount">
-                  <input type="number" id="hbHusbandLimitInput" min="0" step="50" value="500" aria-label="حد زوجي الشهري الشخصي" />
-                  <span class="text-muted">ر.س / شهر</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Sections 1 & 2 Grid: Fixed Bills + Sinking Funds -->
+          <!-- 2. Quick Side Income Log (Delivery / Extra) + Wife Personal Allowance -->
           <div class="hb-two-col mb-12">
-            <!-- Section 1: Fixed Bills & Monthly Commitments -->
-            <div class="glass-card-inner hb-section">
+            <!-- Side Income Quick Add & Log -->
+            <div class="glass-card-inner hb-side-income-bar">
               <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
                 <div>
-                  <strong style="font-size:0.95rem;">📋 الفواتير والالتزامات الثابتة (أول يوم من الشهر)</strong>
-                  <div class="text-muted" style="font-size:0.78rem;">تشطيب فوري عند السداد مع إمكانية تعديل المبلغ مباشرة</div>
+                  <strong style="font-size:0.94rem;">🚗 سجل الإضافات الجانبية خلال الشهر (توصيل وغيره)</strong>
+                  <div class="text-muted" style="font-size:0.77rem;">تُضاف فوراً لإجمالي دخل زوجي المتاح لهذا الشهر</div>
                 </div>
-                <span class="badge badge-sky" id="hbBillsProgressBadge">تم سداد 0 من 0 (المتبقي: 0 ر.س)</span>
               </div>
-
-              <div id="hbFixedBillsList" class="check-list mb-10"></div>
-
-              <div class="hb-add-row">
-                <input type="text" id="hbNewBillNameInput" placeholder="التزام ثابت جديد (مثلاً: اشتراك نادي...)" />
-                <input type="number" id="hbNewBillAmountInput" min="0" step="10" placeholder="المبلغ (ر.س)" class="hb-mini-num" />
-                <button type="button" class="btn btn-sm btn-primary" id="hbAddBillBtn">+ إضافة</button>
+              <div class="hb-add-row mb-8">
+                <input type="number" id="hbSideAmountInput" min="1" step="10" placeholder="المبلغ (مثلاً 120)" class="hb-mini-num" aria-label="مبلغ الدخل الجانبي بالريال" />
+                <input type="text" id="hbSideNoteInput" placeholder="المصدر (مثلاً: توصيل 🚗)" aria-label="مصدر الدخل الجانبي" />
+                <button type="button" class="btn btn-sm btn-gold" id="hbAddSideIncomeBtn">+ إضافة دخل توصيل/جانبي</button>
               </div>
+              <div class="hb-side-chips-wrap" id="hbSideIncomeLogList"></div>
             </div>
 
-            <!-- Section 2: Periodic Sinking Funds (Cat 4-Month Order + Periodic Care Link) -->
-            <div class="glass-card-inner hb-section">
+            <!-- Wife Personal Allowance + One-Click Transfer -->
+            <div class="glass-card-inner hb-allowance-section">
               <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
                 <div>
-                  <strong style="font-size:0.95rem;">🐱📦 المخصصات الدورية (طلبية القطة كل 4 أشهر + أهداف دورية)</strong>
-                  <div class="text-muted" style="font-size:0.78rem;">تجنيب حصة شهرية هادئة حتى تكون الطلبية الكبرى جاهزة كاش</div>
+                  <strong style="font-size:0.94rem;">🌸 مصروفي الشخصي الشهري (من ميزانية البيت)</strong>
+                  <div class="text-muted" style="font-size:0.77rem;">حوليه بضغطة زر لمحفظتكِ الخاصة (حسب نسب تقسيمكِ) ✨</div>
                 </div>
-                <span class="badge badge-plum" id="hbSinkingMonthlyBadge">حصة الشهر: 0 ر.س</span>
+                <span class="badge badge-peach">لكِ وحدكِ 🤍</span>
               </div>
-
-              <div class="hb-care-link-strip mb-10" id="hbPeriodicCareLinkStrip">
-                <div>
-                  <strong>💅 ميزانية العناية الدورية (مربوطة تلقائياً من تبويب صحتي)</strong>
-                  <div class="text-muted" style="font-size:0.76rem;" id="hbPeriodicCareLinkSub">تُحتسب تلقائياً من قائمة العناية الدورية</div>
+              <div class="hb-allowance-controls">
+                <div class="hb-inline-amount">
+                  <input type="number" id="hbWifeAllowanceInput" min="0" step="50" value="500" aria-label="مصروفي الشخصي الشهري بالريال" />
+                  <span class="text-muted">ر.س / شهر</span>
                 </div>
-                <span class="badge badge-peach" id="hbPeriodicCareLinkBadge">0 ر.س / شهر</span>
-              </div>
-
-              <div id="hbSinkingFundsList" class="hb-sinking-list mb-10"></div>
-
-              <div class="hb-add-row hb-add-sf-row">
-                <input type="text" id="hbNewSfNameInput" placeholder="مخصص دوري جديد (مثلاً: صيانة سيارة، هدايا عيد...)" />
-                <input type="number" id="hbNewSfTargetInput" min="1" step="50" placeholder="التكلفة (ر.س)" class="hb-mini-num" />
-                <input type="number" id="hbNewSfMonthsInput" min="1" max="36" value="4" placeholder="أشهر" class="hb-micro-num" title="كل كم شهر؟" />
-                <button type="button" class="btn btn-sm btn-primary" id="hbAddSfBtn">+ مخصص</button>
+                <button type="button" class="btn btn-sm btn-mint" id="hbTransferAllowanceBtn">💸 تحويل مصروفي لمحفظتي الخاصة</button>
               </div>
             </div>
           </div>
 
-          <!-- Section 3: Shared Household Envelopes -->
+          <!-- 3. Collapsible Fixed Commitments & Periodic Allocations Groups -->
+          <div class="glass-card-inner hb-section mb-12">
+            <div class="flex-between mb-10" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong style="font-size:0.96rem;">🗂️ المجموعات الثابتة والمخصصات الدورية (قابلة للطيّ)</strong>
+                <div class="text-muted" style="font-size:0.78rem;">اضغطي على أي مجموعة لفتح بنودها الفرعية وتعديل الأسماء والمبالغ أو الإضافة والحذف — محفوظة كقالب ثابت للأشهر القادمة ✨</div>
+              </div>
+              <span class="badge badge-sky" id="hbGroupsSummaryBadge">إجمالي الالتزامات والمخصصات: 0 ر.س</span>
+            </div>
+
+            <div id="hbFixedGroupsList" class="hb-groups-stack"></div>
+          </div>
+
+          <!-- 4. Flexible Household Envelopes -->
           <div class="glass-card-inner hb-section">
             <div class="flex-between mb-10" style="flex-wrap:wrap; gap:8px;">
               <div>
-                <strong style="font-size:0.96rem;">🗂️ أظرف مصروف البيت المشترك (سقف كل بند)</strong>
-                <div class="text-muted" style="font-size:0.78rem;">أي صرف تسجّلينه هنا يُخصم تلقائياً ويُضاف لسجل <strong>المحفظة الثانية (مصروف البيت)</strong> لتبقى الأرقام مترابطة ✨</div>
+                <strong style="font-size:0.96rem;">🛍️ أظرف مصروف البيت اليومي (مرنة وقابلة للتعديل)</strong>
+                <div class="text-muted" style="font-size:0.78rem;">عدّلي الاسم أو السقف مباشرة — وأي صرف تسجّلينه يُربط تلقائياً بسجل <strong>مصروف البيت</strong> ✨</div>
               </div>
               <span class="badge badge-gold" id="hbEnvelopesSummaryBadge">المصروف: 0 / السقف: 0 ر.س</span>
             </div>
@@ -2459,9 +2633,7 @@
             </div>
             <div class="flex-gap picky-head-actions">
               <span class="badge badge-mint" id="pickyBonusBadge">🌟 تحديات منجزة: 0</span>
-              <button type="button" class="btn btn-sm btn-gold picky-collapse-btn" id="togglePickyCollapseBtn" aria-expanded="false" aria-controls="pickyCardBody">
-                🔽 عرض
-              </button>
+              <button type="button" class="btn btn-sm card-fold-btn picky-collapse-btn" id="togglePickyCollapseBtn" aria-expanded="false" aria-controls="pickyCardBody" title="عرض التفاصيل" aria-label="عرض التفاصيل">▾</button>
             </div>
           </div>
 
@@ -5020,7 +5192,7 @@
         <button type="button" class="btn" data-more-tab="library">📚 مكتبتي</button>
         <button type="button" class="btn" data-more-tab="health">🌸 صحتي وجمالي</button>
         <button type="button" class="btn" data-more-tab="home">🏡 بيتي وقطتي</button>
-        <button type="button" class="btn work-only" data-more-tab="career">🎓 مساري وSTEP</button>
+        <button type="button" class="btn work-only" data-more-tab="career">🎓 أكاديميتي ومسارات التطوير</button>
         <button type="button" class="btn" data-more-tab="finance">💰 ماليتي</button>
         <button type="button" class="btn" data-more-tab="vault">✨ خزنتي وأناقتي</button>
       </div>
@@ -5084,8 +5256,8 @@
 ## 2. styles.css
 
 - **المسار:** `styles.css`
-- **الوصف:** تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات بطاقة الميزانية الشهرية الشاملة للأسرة v53 (شريط المؤشرات، بطاقات الترفيه الشخصي، أشرطة تقدم المخصصات والأظرف، والاستجابة لجميع الشاشات)
-- **عدد الأسطر:** 7880 سطر | **الحجم:** 176.24 KB
+- **الوصف:** تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات v56: مبدّل المسارات الأربعة .study-tracks-hub، بطاقات خطة الدورات وشريط التقدم وتنبيه التجربة المجانية 7 أيام، مختبر تفعيل اللغات ومقاييس المهارات الأربع، ومحاور متجر أوراد البنفسج الخمسة .mom-axes-grid بتصميم متجاوب بالكامل
+- **عدد الأسطر:** 8549 سطر | **الحجم:** 189.35 KB
 
 ```css
 /* ==========================================================================
@@ -5691,6 +5863,7 @@ body {
   justify-content: space-between;
   gap: 10px;
   margin-bottom: 14px;
+  padding-left: 38px;
 }
 
 .card-title-wrap {
@@ -6524,7 +6697,6 @@ body.husband-mode .husband-only {
 }
 
 .picky-collapse-btn {
-  min-width: 92px;
   font-weight: 700;
 }
 
@@ -9830,19 +10002,34 @@ html[data-occasion-mood="joy"] .glass-card.featured::before {
   line-height: 1.65;
 }
 
-/* Smart Card Folding & Compact Live Summary Strip */
+/* Smart Card Folding & Compact Live Summary Strip (v54 Unified Top-Left Icon Button) */
 .card-fold-btn {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 5;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  line-height: 1;
   white-space: nowrap;
   border-color: var(--glass-border-strong);
   background: var(--glass-bg-soft);
-  font-weight: 600;
+  font-weight: 700;
   transition: transform var(--trans-fast), background var(--trans-fast), border-color var(--trans-fast);
 }
 
 .card-fold-btn:hover {
   background: var(--pill-active-bg);
   color: var(--pill-active-text);
-  transform: translateY(-1px);
+  transform: scale(1.06);
 }
 
 .card-collapsed-summary {
@@ -12684,6 +12871,189 @@ body.family-visit-mode .family-visit-hide {
   background: rgba(232, 134, 148, 0.12);
 }
 
+.hb-kpi-surplus.is-calm {
+  border-color: rgba(124, 185, 232, 0.45);
+  background: rgba(124, 185, 232, 0.08);
+}
+
+.hb-kpi-val.is-calm-msg {
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.hb-independence-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill, 999px);
+  background: linear-gradient(135deg, rgba(247, 214, 224, 0.28), rgba(143, 198, 173, 0.22));
+  border: 1px solid rgba(217, 160, 91, 0.35);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+[data-theme="dark-pastel"] .hb-independence-badge {
+  background: linear-gradient(135deg, rgba(242, 172, 160, 0.12), rgba(114, 189, 157, 0.12));
+}
+
+.hb-side-income-bar,
+.hb-allowance-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hb-allowance-section {
+  background: linear-gradient(135deg, rgba(247, 214, 224, 0.2), rgba(196, 223, 246, 0.16));
+}
+
+[data-theme="dark-pastel"] .hb-allowance-section {
+  background: linear-gradient(135deg, rgba(242, 172, 160, 0.08), rgba(124, 185, 232, 0.08));
+}
+
+.hb-allowance-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hb-side-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hb-side-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  font-size: 0.78rem;
+}
+
+.hb-chip-del {
+  padding: 1px 6px !important;
+  min-height: 22px !important;
+  font-size: 0.72rem !important;
+}
+
+/* v54 Collapsible Fixed & Periodic Groups */
+.hb-groups-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hb-group-details {
+  border-radius: var(--radius-md, 14px);
+  background: rgba(255, 255, 255, 0.34);
+  border: 1px solid var(--glass-border);
+  overflow: hidden;
+  transition: border-color var(--trans-fast), box-shadow var(--trans-fast);
+}
+
+[data-theme="dark-pastel"] .hb-group-details {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.hb-group-details[open] {
+  border-color: var(--glass-border-strong);
+  box-shadow: var(--glass-specular);
+}
+
+.hb-group-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  user-select: none;
+}
+
+.hb-group-summary::-webkit-details-marker {
+  display: none;
+}
+
+.hb-group-summary-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.93rem;
+}
+
+.hb-group-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  font-size: 0.82rem;
+  transition: transform var(--trans-fast);
+}
+
+.hb-group-details[open] .hb-group-chevron {
+  transform: rotate(180deg);
+}
+
+.hb-group-summary-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.hb-group-body {
+  padding: 4px 14px 14px;
+  border-top: 1px dashed var(--glass-border);
+}
+
+.hb-paid-toggle {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.hb-gitem-name-input,
+.hb-inline-title-input {
+  flex: 1 1 140px;
+  min-width: 0;
+  padding: 5px 8px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm, 8px);
+  color: var(--text-primary);
+  transition: border-color var(--trans-fast), background var(--trans-fast);
+}
+
+.hb-gitem-name-input:hover,
+.hb-gitem-name-input:focus,
+.hb-inline-title-input:hover,
+.hb-inline-title-input:focus {
+  border-color: var(--glass-border-strong);
+  background: var(--glass-bg);
+}
+
 .hb-personal-section {
   background: linear-gradient(135deg, rgba(247, 214, 224, 0.18), rgba(196, 223, 246, 0.18));
 }
@@ -12967,6 +13337,477 @@ body.family-visit-mode .family-visit-hide {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   v56 — Academy & Development Tracks Hub (#tab-career / #studyTracksFilter)
+   ========================================================================== */
+.study-tracks-hub {
+  padding: 18px 20px;
+}
+
+.study-tracks-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.study-weekly-focus-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.study-tracks-pills {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.study-track-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-inner, rgba(255, 255, 255, 0.42));
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-align: right;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  position: relative;
+}
+
+.study-track-pill small {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.study-track-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--gold);
+}
+
+.study-track-pill.active {
+  background: linear-gradient(135deg, rgba(212, 165, 116, 0.22), rgba(167, 139, 250, 0.18));
+  border-color: var(--gold);
+  box-shadow: 0 6px 18px rgba(212, 165, 116, 0.16);
+}
+
+.study-track-pill.is-weekly-focus::after {
+  content: '⭐';
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-size: 0.8rem;
+}
+
+.study-track-desc-strip {
+  padding: 9px 13px;
+  border-radius: 12px;
+  background: rgba(212, 165, 116, 0.1);
+  border: 1px dashed rgba(212, 165, 116, 0.38);
+  font-size: 0.84rem;
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+.study-card-hidden {
+  display: none !important;
+}
+
+/* Quick Course Suggestion Pills */
+.study-suggest-pills {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.study-suggest-chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+[data-theme="dark-pastel"] .study-suggest-chip,
+[data-theme="dark-pastel"] .study-track-pill,
+[data-theme="dark-pastel"] .mom-axis-card {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.study-suggest-chip:hover {
+  border-color: var(--gold);
+  background: rgba(212, 165, 116, 0.2);
+  transform: translateY(-1px);
+}
+
+.study-trial-date-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.study-trial-date-wrap input[type="date"] {
+  flex: 1;
+  min-width: 125px;
+}
+
+.study-courses-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.study-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.study-filter-group .btn.active-filter {
+  background: var(--gold);
+  color: #fff;
+  border-color: var(--gold);
+}
+
+.study-stage-filter-select {
+  min-width: 195px;
+  max-width: 260px;
+}
+
+.study-courses-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.study-course-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-inner, rgba(255, 255, 255, 0.45));
+}
+
+[data-theme="dark-pastel"] .study-course-card,
+[data-theme="dark-pastel"] .study-lang-card {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.study-course-card.is-completed {
+  border-color: rgba(114, 187, 152, 0.65);
+}
+
+.study-course-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.study-course-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.4;
+}
+
+.study-course-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.study-trial-alert {
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: rgba(235, 178, 92, 0.18);
+  border: 1px solid rgba(235, 178, 92, 0.5);
+  color: var(--text-main);
+}
+
+.study-trial-alert.is-urgent {
+  background: rgba(232, 114, 134, 0.18);
+  border-color: rgba(232, 114, 134, 0.55);
+}
+
+.study-course-stage-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.study-course-stage-row select {
+  flex: 1 1 190px;
+  font-size: 0.8rem;
+  padding: 5px 8px;
+}
+
+.study-course-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.study-course-progress-row .progress-track {
+  flex: 1;
+  margin: 0;
+}
+
+.study-course-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.study-course-actions-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Active Language Practice Lab */
+.study-ai-coach-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: linear-gradient(135deg, rgba(135, 196, 232, 0.16), rgba(190, 155, 224, 0.14));
+}
+
+.study-ai-coach-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.84rem;
+}
+
+.study-ai-coach-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.study-lang-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.study-lang-card {
+  padding: 13px;
+  border-radius: 15px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-inner, rgba(255, 255, 255, 0.45));
+}
+
+.study-lang-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.study-lang-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.study-skill-meter {
+  padding: 7px 9px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid var(--glass-border);
+}
+
+[data-theme="dark-pastel"] .study-skill-meter {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.study-skill-meter-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.study-skill-step-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.study-skill-mini-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 1px solid var(--glass-border);
+  background: transparent;
+  color: var(--text-main);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.study-skill-mini-btn:hover {
+  border-color: var(--gold);
+  background: rgba(212, 165, 116, 0.18);
+}
+
+.study-add-lang-details {
+  border-radius: 14px;
+  border: 1px dashed var(--glass-border);
+  padding: 10px 12px;
+}
+
+.study-add-lang-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--text-main);
+}
+
+.study-add-lang-body {
+  margin-top: 10px;
+}
+
+.study-new-lang-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.study-new-lang-skills-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* Awrad Violet Mom's Store 5 Operational Axes */
+.mom-axes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mom-axis-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--text-main);
+  font-family: inherit;
+  text-align: right;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.mom-axis-card strong {
+  font-size: 0.83rem;
+}
+
+.mom-axis-card small {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.mom-axis-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.mom-axis-card.active {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, rgba(212, 165, 116, 0.2), rgba(186, 152, 224, 0.18));
+  box-shadow: 0 4px 14px rgba(186, 152, 224, 0.16);
+}
+
+.study-cert-pillars {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1050px) {
+  .study-tracks-pills {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .mom-axes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .study-tracks-pills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .study-courses-grid {
+    grid-template-columns: 1fr;
+  }
+  .study-new-lang-skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mom-axes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .study-tracks-pills {
+    grid-template-columns: 1fr;
+  }
+  .study-lang-skills-grid {
+    grid-template-columns: 1fr;
+  }
+}
 ```
 
 ---
@@ -12974,8 +13815,8 @@ body.family-visit-mode .family-visit-hide {
 ## 3. js/core.js
 
 - **المسار:** `js/core.js`
-- **الوصف:** النواة الأساسية للتطبيق، الحالة الافتراضية v53 (بما فيها finance.householdBudget)، إضافة #householdBudgetCard إلى COLLAPSIBLE_CARD_IDS مع ملخص حي عند الطيّ، البحث الشامل، الأرشفة اليومية، وضع التركيز، وربط Google AI
-- **عدد الأسطر:** 4010 سطر | **الحجم:** 178.52 KB
+- **الوصف:** النواة الأساسية للتطبيق، الحالة الافتراضية v56 (إضافة defaultState().study بما فيها tracks وactiveTrack وweeklyFocusTrack وlanguageSkills وmomStoreTasks الجاهزة لمتجر أوراد البنفسج وcoursesList مع الحفاظ الكامل على جميع البيانات والسجلات القديمة)
+- **عدد الأسطر:** 4111 سطر | **الحجم:** 184.44 KB
 
 ```javascript
 /* ==========================================================================
@@ -13319,34 +14160,48 @@ window.AuraApp = (() => {
       impulseBox: [],
       reverseTamara: [],
       householdBudget: {
-        monthlyIncome: 0, // إجمالي الدخل الشهري المشترك (ر.س)
+        husbandBaseSalary: 0, // راتب زوجي الأساسي الثابت (ر.س)
+        husbandSideIncome: 0, // إضافات جانبية متغيرة مثل التوصيل 🚗 (ر.س)
+        sideIncomeLog: [], // سجل سريع للإضافات الجانبية خلال الشهر [{ id, amount, note, date }]
+        wifeAllowance: 500, // مصروفي الشخصي الشهري المخصص لي من ميزانية البيت (ر.س)
         lastResetMonth: '', // YYYY-MM للتصفير الشهري الذكي
-        personalFunAllowance: {
-          suggestedPct: 10, // النسبة المقترحة لكل فرد من الفائض/الدخل (قابلة للتعديل)
-          wifeLimit: 500, // الحد الشهري المقترح لترفيهكِ ومصروفكِ الشخصي (ر.س)
-          husbandLimit: 500 // الحد الشهري المقترح لترفيه ومصروف زوجكِ الشخصي (ر.س)
-        },
-        fixedBills: [
-          { id: 'fb-rent', name: '🏠 الإيجار / القسط السكني', amount: 0, paid: false },
-          { id: 'fb-elec', name: '⚡ فاتورة الكهرباء والماء', amount: 0, paid: false },
-          { id: 'fb-net', name: '🌐 الإنترنت وباقات الجوال', amount: 0, paid: false },
-          { id: 'fb-charity', name: '🌿 الصدقة الشهرية', amount: 0, paid: false },
-          { id: 'fb-emergency', name: '🛡️ صندوق طوارئ وصيانة البيت', amount: 0, paid: false }
+        fixedGroups: [
+          {
+            id: 'fg-telecom',
+            icon: '📱',
+            title: 'مجموعة الاتصالات والإنترنت',
+            items: [
+              { id: 'fgi-my-sim', name: 'شريحتي (لي)', amount: 0, paid: false },
+              { id: 'fgi-husband-sim', name: 'شريحة زوجي (له)', amount: 0, paid: false },
+              { id: 'fgi-home-net', name: 'إنترنت البيت', amount: 0, paid: false }
+            ]
+          },
+          {
+            id: 'fg-home-bills',
+            icon: '🏠',
+            title: 'مجموعة التزامات وفواتير البيت الثابتة',
+            items: [
+              { id: 'fgi-rent', name: 'الإيجار / القسط السكني', amount: 0, paid: false },
+              { id: 'fgi-utilities', name: 'الكهرباء والماء', amount: 0, paid: false },
+              { id: 'fgi-charity', name: 'الصدقة الشهرية', amount: 0, paid: false },
+              { id: 'fgi-emergency', name: 'صندوق طوارئ البيت', amount: 0, paid: false }
+            ]
+          }
         ],
         sinkingFunds: [
           {
             id: 'sf-cat4m',
-            name: '🐱📦 طلبية القطة الكبرى (أكل ورمل)',
+            name: '🐱 طلبية القطة الكبرى (كل 4 أشهر)',
             cycleMonths: 4, // كل 4 أشهر
             targetAmount: 600, // إجمالي تكلفة الطلبية بالريال
             savedAmount: 0 // المبلغ المجمّع حالياً للطلبية القادمة
           }
         ],
         envelopes: [
-          { id: 'env-groceries', name: '🥗 المقاضي والسوبرماركت', limit: 1500, spent: 0 },
-          { id: 'env-cleaning', name: '🧴 منظفات الشقة ومستلزمات طارئة', limit: 300, spent: 0 },
-          { id: 'env-outing', name: '☕🍽️ المطاعم والترفيه المشترك (معاً)', limit: 800, spent: 0 },
-          { id: 'env-guests', name: '🫖🎁 الضيافة والمناسبات', limit: 400, spent: 0 }
+          { id: 'env-groceries', name: '🥗 المقاضي', limit: 1500, spent: 0 },
+          { id: 'env-cleaning', name: '🧴 المنظفات', limit: 300, spent: 0 },
+          { id: 'env-outing', name: '☕🍽️ المطاعم والترفيه المشترك', limit: 800, spent: 0 },
+          { id: 'env-guests', name: '🫖🎁 الضيافة', limit: 400, spent: 0 }
         ]
       }
     },
@@ -13923,7 +14778,7 @@ window.AuraApp = (() => {
       lastLearningDate: ''
     },
 
-    // Mom's Store Assistance Schedule (kept separate from personal/workout time)
+    // Mom's Store Assistance Schedule (legacy array preserved for backward compatibility; synced with study.momStoreTasks)
     momStoreTasks: [
       { id: 'mom-1', text: 'تأسيس المتجر الإلكتروني وترتيب الأقسام والواجهة 🛍️', category: 'تأسيس المتجر', dayOrTime: 'الأحد / الثلاثاء', done: false },
       { id: 'mom-2', text: 'حصر المنتجات وتسعيرها وجرد الكميات المتوفرة 📦', category: 'حصر وتسعير', dayOrTime: 'الإثنين', done: false },
@@ -13931,6 +14786,78 @@ window.AuraApp = (() => {
       { id: 'mom-4', text: 'الرفع على المتجر وكتابة وصف جذاب لكل منتج ✍️', category: 'رفع ومحتوى', dayOrTime: 'الأربعاء', done: false },
       { id: 'mom-5', text: 'تجهيز التغليف وخيارات الشحن والتوصيل 🎀', category: 'تغليف وشحن', dayOrTime: 'مرن', done: false }
     ],
+
+    // Academy & Development Tracks Hub (v56)
+    study: {
+      activeTrack: 'all', // 'all' | 'languages' | 'momStore' | 'certificates' | 'general'
+      weeklyFocusTrack: 'languages', // 'languages' | 'momStore' | 'certificates' | 'general'
+      coursesTrackFilter: 'all',
+      coursesStageFilter: 'all',
+      momStoreCategoryFilter: 'all',
+      tracks: {
+        languages: {
+          id: 'languages',
+          icon: '🌍',
+          title: 'اللغات وتفعيل الممارسة',
+          subtitle: 'STEP + الإنجليزية + التركية + لغات أخرى'
+        },
+        momStore: {
+          id: 'momStore',
+          icon: '🛍️🕯️',
+          title: 'متجر أوراد البنفسج — متجر أمي',
+          subtitle: 'إدراج البيانات والتصوير والإطلاق (AWRAD VIOLET)'
+        },
+        certificates: {
+          id: 'certificates',
+          icon: '📊🏆',
+          title: 'الاختبارات المهنية والشهادات',
+          subtitle: 'القدرات المعرفية / PMP / Power BI / Python / هدف / Coursera'
+        },
+        general: {
+          id: 'general',
+          icon: '✨',
+          title: 'دوراتي الحرة واهتمامات متجددة',
+          subtitle: 'مساحة مرنة لأي دورة حرة تعجبكِ في أي وقت بدون قيود'
+        }
+      },
+      languageSkills: [
+        {
+          id: 'lang-en',
+          code: 'en',
+          flag: '🇬🇧',
+          name: 'الإنجليزية',
+          focus: 'Speaking & Writing + STEP',
+          skills: { listening: 82, reading: 85, speaking: 45, writing: 50 },
+          tasks: [
+            { id: 'lang-en-t1', text: 'تحدث صوتي 5 دقائق مع AI حول موضوع يومي لتفعيل طلاقة اللسان', minutes: 5, done: false },
+            { id: 'lang-en-t2', text: 'كتابة فقرة يومية قصيرة بالإنجليزية ومراجعتها وتصحيحها', minutes: 10, done: false },
+            { id: 'lang-en-t3', text: 'محاكاة أسئلة STEP (استماع، قراءة، أو قواعد)', minutes: 15, done: false }
+          ]
+        },
+        {
+          id: 'lang-tr',
+          code: 'tr',
+          flag: '🇹🇷',
+          name: 'التركية',
+          focus: 'القراءة، النطق، والكتابة',
+          skills: { listening: 72, reading: 48, speaking: 40, writing: 35 },
+          tasks: [
+            { id: 'lang-tr-t1', text: 'قراءة نص تركي قصير بصوت عالٍ لتحسين النطق والمخارج', minutes: 10, done: false },
+            { id: 'lang-tr-t2', text: 'كتابة 3 جمل تركية يومية وتصحيحها', minutes: 10, done: false }
+          ]
+        }
+      ],
+      momStoreTasks: [
+        { id: 'mom-v56-1', text: '📸 تصوير 5 منتجات أساسية بإضاءة طبيعية ورفع صورها في لوحة الإدارة (30 د)', category: '📸 التصوير والمحتوى البصري', axis: 'photo', dayOrTime: '30 د', minutes: 30, done: false },
+        { id: 'mom-v56-2', text: '🕯️ إدراج بقية المنتجات في الكتالوج وضبط أسعار التوزيعات والتكلفة الفعلية (25 د)', category: '🕯️ الكتالوج والمنتجات', axis: 'catalog', dayOrTime: '25 د', minutes: 25, done: false },
+        { id: 'mom-v56-3', text: '🧪 تسجيل قوالب السيليكون والمواد الخام وكمياتها في مخزون الورشة (20 د)', category: '🧪 القوالب والخامات والوصفات', axis: 'molds', dayOrTime: '20 د', minutes: 20, done: false },
+        { id: 'mom-v56-4', text: '📱 تنسيق البايو والهايلايت في إنستقرام وتيك توك وربط روابطها بإعدادات المتجر (20 د)', category: '📱 السوشيال ميديا والهوية الرقمية', axis: 'social', dayOrTime: '20 د', minutes: 20, done: false },
+        { id: 'mom-v56-5', text: '🎬 تصوير ريلز قصير لكواليس صب الشموع أو التغليف الفاخر (25 د)', category: '📸 التصوير والمحتوى البصري', axis: 'photo', dayOrTime: '25 د', minutes: 25, done: false },
+        { id: 'mom-v56-6', text: '🎨 تصميم كرت العناية وكرت الإهداء وبوستر الإطلاق في مصمم الإعلانات (20 د)', category: '📸 التصوير والمحتوى البصري', axis: 'photo', dayOrTime: '20 د', minutes: 20, done: false },
+        { id: 'mom-v56-7', text: '🧪 إجراء اختبار طلب تجريبي كامل (سلة ← إدارة ← ورشة) قبل الإطلاق الرسمي (15 د)', category: '🚀 المراجعة النهائية والإطلاق', axis: 'launch', dayOrTime: '15 د', minutes: 15, done: false }
+      ],
+      coursesList: []
+    },
 
     // Husband Corner & Weekly Touches of Care
     husbandCorner: {
@@ -15458,10 +16385,20 @@ window.AuraApp = (() => {
 
     if (cardId === 'householdBudgetCard') {
       const hb = (App.state.finance && App.state.finance.householdBudget) || defaultState().finance.householdBudget;
-      const income = Math.max(0, Number(hb.monthlyIncome) || 0);
-      const bills = Array.isArray(hb.fixedBills) ? hb.fixedBills : [];
-      const billsTotal = bills.reduce((s, b) => s + Math.max(0, Number(b && b.amount) || 0), 0);
-      const billsPaid = bills.filter((b) => b && b.paid).length;
+      const baseSalary = Math.max(0, Number(hb.husbandBaseSalary) || 0);
+      const sideIncome = Math.max(0, Number(hb.husbandSideIncome) || 0);
+      const totalIncome = baseSalary + sideIncome;
+      const groups = Array.isArray(hb.fixedGroups) ? hb.fixedGroups : [];
+      let fixedTotal = 0;
+      let fixedItemsCount = 0;
+      let fixedPaidCount = 0;
+      groups.forEach((g) => {
+        (Array.isArray(g && g.items) ? g.items : []).forEach((it) => {
+          fixedItemsCount += 1;
+          fixedTotal += Math.max(0, Number(it && it.amount) || 0);
+          if (it && it.paid) fixedPaidCount += 1;
+        });
+      });
       const funds = Array.isArray(hb.sinkingFunds) ? hb.sinkingFunds : [];
       const sinkingMonthly = funds.reduce(
         (s, sf) => s + Math.round(Math.max(0, Number(sf && sf.targetAmount) || 0) / Math.max(1, Number(sf && sf.cycleMonths) || 1)),
@@ -15474,17 +16411,20 @@ window.AuraApp = (() => {
       const envs = Array.isArray(hb.envelopes) ? hb.envelopes : [];
       const envLimit = envs.reduce((s, e) => s + Math.max(0, Number(e && e.limit) || 0), 0);
       const envSpent = envs.reduce((s, e) => s + Math.max(0, Number(e && e.spent) || 0), 0);
-      const pfa = hb.personalFunAllowance || { wifeLimit: 0, husbandLimit: 0 };
-      const personalTotal = Math.max(0, Number(pfa.wifeLimit) || 0) + Math.max(0, Number(pfa.husbandLimit) || 0);
-      const surplus = Math.round(income - billsTotal - (sinkingMonthly + careMonthly) - envLimit - personalTotal);
+      const wifeAllowance = Math.max(0, Number(hb.wifeAllowance) || 0);
+      const surplus = Math.round(totalIncome - fixedTotal - (sinkingMonthly + careMonthly) - envLimit - wifeAllowance);
       const catFund = funds.find((sf) => sf && (sf.id === 'sf-cat4m' || String(sf.name || '').includes('القطة'))) || funds[0];
       const catTxt = catFund ? `🐱 القطة: ${Number(catFund.savedAmount || 0).toLocaleString('ar-SA')}/${Number(catFund.targetAmount || 0).toLocaleString('ar-SA')} ر.س` : '';
+      const surplusHtml =
+        baseSalary === 0
+          ? '<span class="badge badge-sky">✨ أدخلي راتب زوجكِ الأساسي لحساب المتبقي</span>'
+          : `<span class="badge ${surplus >= 0 ? 'badge-mint' : 'badge-rose'}">${surplus >= 0 ? '✨ المتبقي' : '⚠️ العجز'}: ${surplus.toLocaleString('ar-SA')} ر.س</span>`;
       return `
         <div class="fold-summary-main">
-          <span class="badge badge-gold">💰 الدخل: ${income.toLocaleString('ar-SA')} ر.س</span>
-          <span class="badge badge-sky">📋 فواتير: ${billsPaid}/${bills.length}</span>
+          <span class="badge badge-gold">💼 دخل زوجي: ${totalIncome.toLocaleString('ar-SA')} ر.س${sideIncome > 0 ? ` (+${sideIncome.toLocaleString('ar-SA')} توصيل)` : ''}</span>
+          <span class="badge badge-sky">🗂️ التزامات: ${fixedPaidCount}/${fixedItemsCount}</span>
           ${catTxt ? `<span class="badge badge-plum">${catTxt}</span>` : ''}
-          <span class="badge ${surplus >= 0 ? 'badge-mint' : 'badge-rose'}">${surplus >= 0 ? '✨ الفائض الحر' : '⚠️ العجز'}: ${surplus.toLocaleString('ar-SA')} ر.س</span>
+          ${surplusHtml}
           <span class="fold-summary-text">صرف الأظرف: ${envSpent.toLocaleString('ar-SA')} / ${envLimit.toLocaleString('ar-SA')} ر.س</span>
         </div>`;
     }
@@ -15527,7 +16467,9 @@ window.AuraApp = (() => {
       const isCollapsed = Boolean(map[cardId]);
       card.classList.toggle('is-collapsed', isCollapsed);
       btn.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
-      btn.textContent = isCollapsed ? '🔽 عرض التفاصيل' : '🔼 طيّ';
+      btn.textContent = isCollapsed ? '▾' : '▴';
+      btn.title = isCollapsed ? 'عرض التفاصيل' : 'طيّ البطاقة';
+      btn.setAttribute('aria-label', isCollapsed ? 'عرض التفاصيل' : 'طيّ البطاقة');
 
       if (isCollapsed) {
         summaryBar.innerHTML = buildCollapsedSummaryHtml(cardId);
@@ -16994,8 +17936,8 @@ window.AuraApp = (() => {
 ## 4. js/planner-spiritual.js
 
 - **المسار:** `js/planner-spiritual.js`
-- **الوصف:** المخطط اليومي والأسبوعي، المسار وSTEP، مواقيت صلاة الأحساء، التقويم الهجري الجعفري (-1 يوم)، وبطاقة المناسبات
-- **عدد الأسطر:** 3466 سطر | **الحجم:** 151.61 KB
+- **الوصف:** المخطط اليومي والأسبوعي، نظام أكاديميتي ومسارات التطوير v56 (التبديل بين المسارات الأربعة وتعيين مسار التركيز الأسبوعي، مختبر تفعيل اللغات مع تعديل المهارات الأربع ومدرب Google AI Mode، إدارة محاور ومهام متجر أوراد البنفسج الخمسة، وإدارة خطة الدورات والشهادات والدورات الحرة مع شريط التقدم +10%/-10% وعدّاد 7 أيام والمؤقت العائم 20 دقيقة)، مواقيت صلاة الأحساء، والتقويم الهجري الجعفري (-1 يوم)
+- **عدد الأسطر:** 4221 سطر | **الحجم:** 190.83 KB
 
 ```javascript
 /* ==========================================================================
@@ -18145,22 +19087,346 @@ window.AuraApp = (() => {
         : '<p class="text-muted">أضيفي أهم مهارات أو متطلبات وظيفتكِ المستقبلية لمتابعتها خطوة بخطوة 💼</p>';
     }
 
-    // Mom's Store Assistance Schedule
-    if (!Array.isArray(App.state.momStoreTasks)) {
-      App.state.momStoreTasks = [];
+    // =========================================================================
+    // Academy & Development Tracks Hub (v56)
+    // =========================================================================
+    const ensureStudyState = () => {
+      const defStudy = defaultState().study;
+      if (!App.state.study || typeof App.state.study !== 'object' || Array.isArray(App.state.study)) {
+        App.state.study = JSON.parse(JSON.stringify(defStudy));
+      }
+      const st = App.state.study;
+      if (!['all', 'languages', 'momStore', 'certificates', 'general'].includes(st.activeTrack)) {
+        st.activeTrack = 'all';
+      }
+      if (!['languages', 'momStore', 'certificates', 'general'].includes(st.weeklyFocusTrack)) {
+        st.weeklyFocusTrack = 'languages';
+      }
+      if (!st.tracks || typeof st.tracks !== 'object') {
+        st.tracks = JSON.parse(JSON.stringify(defStudy.tracks));
+      }
+      if (!Array.isArray(st.languageSkills) || !st.languageSkills.length) {
+        st.languageSkills = JSON.parse(JSON.stringify(defStudy.languageSkills));
+      }
+      if (!Array.isArray(st.momStoreTasks)) {
+        st.momStoreTasks = Array.isArray(App.state.momStoreTasks) && App.state.momStoreTasks.length
+          ? App.state.momStoreTasks
+          : JSON.parse(JSON.stringify(defStudy.momStoreTasks));
+      }
+      // Keep legacy reference synchronized
+      App.state.momStoreTasks = st.momStoreTasks;
+      if (!Array.isArray(st.coursesList)) {
+        st.coursesList = [];
+      }
+      if (typeof st.coursesTrackFilter !== 'string') st.coursesTrackFilter = 'all';
+      if (typeof st.coursesStageFilter !== 'string') st.coursesStageFilter = 'all';
+      if (typeof st.momStoreCategoryFilter !== 'string') st.momStoreCategoryFilter = 'all';
+      return st;
+    };
+
+    const STUDY_TRACK_META = {
+      all: {
+        icon: '✨',
+        label: 'جميع المسارات',
+        desc: 'تعرضين جميع المسارات معاً — اختاري مساراً محدداً للتركيز الهادئ، أو عيّني ⭐ مسار التركيز لهذا الأسبوع.'
+      },
+      languages: {
+        icon: '🌍',
+        label: 'اللغات وتفعيل الممارسة',
+        desc: 'التركيز على ردم الفجوة بين الاستيعاب (الاستماع/القراءة القوية) والإنتاج (التحدث والكتابة) في الإنجليزية (STEP)، التركية، وأي لغة مستقبلية 🗣️'
+      },
+      momStore: {
+        icon: '🛍️🕯️',
+        label: 'متجر أوراد البنفسج — متجر أمي',
+        desc: 'موقع AWRAD VIOLET مبرمج وجاهز بالكامل — التركيز الآن على تعبئة الكتالوج، جرد القوالب والخامات، التصوير، السوشيال ميديا، والإطلاق 🚀'
+      },
+      certificates: {
+        icon: '📊🏆',
+        label: 'الاختبارات المهنية والشهادات',
+        desc: 'التحضير المنظم لاختبار القدرات المعرفية (لفظي، كمي، استدلالي، مكاني)، PMP، Power BI & Python، شهادات هدف، ودورات Coursera 💼'
+      },
+      general: {
+        icon: '✨',
+        label: 'دوراتي الحرة واهتمامات متجددة',
+        desc: 'مساحة مرنة تماماً لإضافة أي دورة حرة تعجبكِ في أي وقت بدون قيود مسار أو التزام مسبق — تعلّمي على راحتكِ وبشغف 🌱'
+      }
+    };
+
+    const COURSE_STAGE_META = {
+      audit: { label: '📚 مرحلة التعلم والمشاهدة المجانية (Audit)', badge: 'badge-sky' },
+      trial7: { label: '⚡ أسبوع التجربة المجانية 7 أيام (اجتياز الاختبارات)', badge: 'badge-peach' },
+      exam_prep: { label: '🧠 التحضير لاختبار قياس / هدف', badge: 'badge-gold' },
+      free_flow: { label: '🌱 تعلم حر بدون ضغط (على راحتي)', badge: 'badge-mint' },
+      completed: { label: '🎓 مكتملة ومجتازة بنجاح', badge: 'badge-mint' }
+    };
+
+    const inferMomAxis = (task) => {
+      if (task && task.axis && ['catalog', 'molds', 'photo', 'social', 'launch'].includes(task.axis)) {
+        return task.axis;
+      }
+      const txt = `${(task && task.category) || ''} ${(task && task.text) || ''}`;
+      if (/قوالب|خامات|وصف|سيليكون|صويا|فتائل|مخزون|الورشة/.test(txt)) return 'molds';
+      if (/تصوير|ريلز|إعلان|كرت|بوستر|ads-studio|بصري/.test(txt)) return 'photo';
+      if (/سوشيال|إنستقرام|تيك توك|سناب|واتساب|بايو|هايلايت|إبداعاتنا/.test(txt)) return 'social';
+      if (/إطلاق|تجريبي|test-store|وثيقة|الآيبان|آيبان|شحن|تغليف/.test(txt)) return 'launch';
+      return 'catalog';
+    };
+
+    const parseTaskMinutes = (task) => {
+      if (task && Number(task.minutes) > 0) return Number(task.minutes);
+      const src = `${(task && task.dayOrTime) || ''} ${(task && task.text) || ''}`;
+      const match = src.match(/(\d+)\s*(?:د|دقيقة|دقائق)/);
+      return match ? Math.max(1, parseInt(match[1], 10)) : 0;
+    };
+
+    const studyState = ensureStudyState();
+
+    // 1. Track Switcher & Weekly Focus Render
+    const focusTrackInfo = STUDY_TRACK_META[studyState.weeklyFocusTrack] || STUDY_TRACK_META.languages;
+    if ($('#weeklyFocusTrackBadge')) {
+      $('#weeklyFocusTrackBadge').textContent = `⭐ مسار التركيز لهذا الأسبوع: ${focusTrackInfo.icon} ${focusTrackInfo.label}`;
     }
-    const mTasks = App.state.momStoreTasks;
+    if ($('#setWeeklyFocusTrackBtn')) {
+      const btn = $('#setWeeklyFocusTrackBtn');
+      if (studyState.activeTrack === 'all') {
+        btn.textContent = '⭐ اختاري مساراً لتعيينه كتركيز الأسبوع';
+        btn.classList.remove('btn-mint');
+        btn.classList.add('btn-gold');
+      } else if (studyState.activeTrack === studyState.weeklyFocusTrack) {
+        btn.textContent = '⭐ هذا هو مسار التركيز لهذا الأسبوع ✓';
+        btn.classList.remove('btn-gold');
+        btn.classList.add('btn-mint');
+      } else {
+        btn.textContent = '⭐ تعيين هذا المسار كمسار التركيز لهذا الأسبوع';
+        btn.classList.remove('btn-mint');
+        btn.classList.add('btn-gold');
+      }
+    }
+    $$('[data-study-track-btn]').forEach((btn) => {
+      const t = btn.dataset.studyTrackBtn;
+      const isActive = t === studyState.activeTrack;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      btn.classList.toggle('is-weekly-focus', t === studyState.weeklyFocusTrack);
+    });
+    if ($('#studyTrackDescStrip')) {
+      const activeMeta = STUDY_TRACK_META[studyState.activeTrack] || STUDY_TRACK_META.all;
+      $('#studyTrackDescStrip').innerHTML = `<span>${activeMeta.icon} <strong>${escapeHtml(activeMeta.label)}:</strong> ${escapeHtml(activeMeta.desc)}</span>`;
+    }
+    $$('#studyBentoGrid > [data-study-track]').forEach((card) => {
+      const cardTrack = card.dataset.studyTrack;
+      const visible =
+        studyState.activeTrack === 'all' ||
+        cardTrack === 'all-tracks' ||
+        cardTrack === studyState.activeTrack;
+      card.classList.toggle('study-card-hidden', !visible);
+    });
+
+    // 2. Active Language Practice Lab Render
+    const langs = studyState.languageSkills || [];
+    if ($('#activeLangCountBadge')) {
+      $('#activeLangCountBadge').textContent = `${langs.length} ${langs.length === 1 ? 'لغة' : langs.length === 2 ? 'لغتان' : 'لغات'}`;
+    }
+    if ($('#langAiCoachSelect')) {
+      const prevSel = $('#langAiCoachSelect').value;
+      $('#langAiCoachSelect').innerHTML = langs
+        .map((l) => `<option value="${escapeHtml(l.id)}">${escapeHtml(l.flag || '🌐')} ${escapeHtml(l.name)}</option>`)
+        .join('');
+      if (prevSel && langs.some((l) => String(l.id) === String(prevSel))) {
+        $('#langAiCoachSelect').value = prevSel;
+      }
+    }
+    if ($('#activeLangSkillsList')) {
+      const skillMeta = [
+        { key: 'listening', label: '🎧 استماع' },
+        { key: 'reading', label: '📖 قراءة' },
+        { key: 'speaking', label: '🗣️ تحدث' },
+        { key: 'writing', label: '✍️ كتابة' }
+      ];
+      $('#activeLangSkillsList').innerHTML = langs
+        .map((lang) => {
+          const isBuiltIn = lang.id === 'lang-en' || lang.id === 'lang-tr';
+          const skills = lang.skills || { listening: 50, reading: 50, speaking: 35, writing: 35 };
+          const tasks = Array.isArray(lang.tasks) ? lang.tasks : [];
+          return `
+        <div class="study-lang-card">
+          <div class="study-lang-head">
+            <div>
+              <strong>${escapeHtml(lang.flag || '🌐')} ${escapeHtml(lang.name)}</strong>
+              <span class="badge badge-plum" style="margin-right:6px;">${escapeHtml(lang.focus || 'تفعيل المهارات')}</span>
+            </div>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-sm btn-sky" data-lang-ai-practice="${escapeHtml(lang.id)}" title="فتح محادثة تفاعلية مع Google AI Mode">🤖 تمرين AI</button>
+              ${!isBuiltIn ? `<button type="button" class="btn btn-sm" data-del-custom-lang="${escapeHtml(lang.id)}" title="حذف اللغة">✕</button>` : ''}
+            </div>
+          </div>
+
+          <div class="study-lang-skills-grid">
+            ${skillMeta
+              .map((sm) => {
+                const val = Math.max(0, Math.min(100, Number(skills[sm.key]) || 0));
+                return `
+              <div class="study-skill-meter">
+                <div class="study-skill-meter-top">
+                  <span>${sm.label}: <strong>${val}%</strong></span>
+                  <span class="study-skill-step-btns">
+                    <button type="button" class="study-skill-mini-btn" data-lang-skill-step="${escapeHtml(lang.id)}" data-skill-key="${sm.key}" data-delta="-5" title="تقليل 5%">-</button>
+                    <button type="button" class="study-skill-mini-btn" data-lang-skill-step="${escapeHtml(lang.id)}" data-skill-key="${sm.key}" data-delta="5" title="زيادة 5%">+</button>
+                  </span>
+                </div>
+                <div class="progress-track" style="height:6px; margin:0;"><div class="progress-fill" style="width:${val}%"></div></div>
+              </div>`;
+              })
+              .join('')}
+          </div>
+
+          <div class="check-list">
+            ${tasks
+              .map(
+                (t) => `
+              <div class="check-item ${t.done ? 'checked' : ''}">
+                <div class="check-left" data-toggle-lang-task="${escapeHtml(lang.id)}" data-lang-task-id="${escapeHtml(t.id)}">
+                  <span class="custom-check">${t.done ? '✓' : ''}</span>
+                  <span>${escapeHtml(t.text)}</span>
+                </div>
+                <div class="flex-gap" style="flex-shrink:0;">
+                  ${t.minutes ? `<button type="button" class="btn btn-sm btn-mint" data-start-study-timer="${escapeHtml(t.text)}" data-timer-min="${Number(t.minutes)}" title="بدء مؤقت ${Number(t.minutes)} دقيقة">⏱️ ${Number(t.minutes)} د</button>` : ''}
+                  <button type="button" class="btn btn-sm" data-del-lang-task="${escapeHtml(lang.id)}" data-lang-task-id="${escapeHtml(t.id)}" title="حذف">✕</button>
+                </div>
+              </div>`
+              )
+              .join('')}
+          </div>
+
+          <div class="form-row mt-8">
+            <input type="text" data-lang-task-input="${escapeHtml(lang.id)}" placeholder="أضيفي مهمة ممارسة قصيرة لـ ${escapeHtml(lang.name)}..." />
+            <button type="button" class="btn btn-sm btn-gold" style="flex:0 0 auto;" data-add-lang-task="${escapeHtml(lang.id)}">+ مهمة</button>
+          </div>
+        </div>`;
+        })
+        .join('');
+    }
+
+    // 3. Courses, Certifications & Free Learning Plan Render
+    const allCoursesPlan = studyState.coursesList || [];
+    const doneCoursesCount = allCoursesPlan.filter((c) => c.strategyStage === 'completed' || Number(c.progress) >= 100).length;
+    if ($('#coursesPlanCountBadge')) {
+      $('#coursesPlanCountBadge').textContent = `${allCoursesPlan.length} دورة • ${doneCoursesCount} مكتملة`;
+    }
+    $$('[data-cp-track-filter]').forEach((btn) => {
+      btn.classList.toggle('active-filter', btn.dataset.cpTrackFilter === studyState.coursesTrackFilter);
+    });
+    if ($('#coursesStageFilterSelect')) {
+      $('#coursesStageFilterSelect').value = studyState.coursesStageFilter || 'all';
+    }
+    if ($('#coursesPlanList')) {
+      const filteredCourses = allCoursesPlan.filter((c) => {
+        const trackOk = studyState.coursesTrackFilter === 'all' || c.track === studyState.coursesTrackFilter;
+        const stageOk = studyState.coursesStageFilter === 'all' || c.strategyStage === studyState.coursesStageFilter;
+        return trackOk && stageOk;
+      });
+
+      $('#coursesPlanList').innerHTML = filteredCourses.length
+        ? filteredCourses
+            .map((c) => {
+              const trackMeta = STUDY_TRACK_META[c.track] || STUDY_TRACK_META.general;
+              const stageMeta = COURSE_STAGE_META[c.strategyStage] || COURSE_STAGE_META.free_flow;
+              const prog = Math.max(0, Math.min(100, Number(c.progress) || 0));
+              const isDone = c.strategyStage === 'completed' || prog >= 100;
+
+              let trialAlertHtml = '';
+              if (c.strategyStage === 'trial7') {
+                if (c.trialStartDate) {
+                  const startMs = new Date(`${c.trialStartDate}T00:00:00`).getTime();
+                  const todayMs = new Date(`${todayISO()}T00:00:00`).getTime();
+                  const elapsedDays = Number.isNaN(startMs) ? 0 : Math.floor((todayMs - startMs) / 86400000);
+                  const remaining = 7 - elapsedDays;
+                  if (remaining > 2) {
+                    trialAlertHtml = `<div class="study-trial-alert">⚡ عدّاد التجربة المجانية (7 أيام): متبقي <strong>${remaining} أيام</strong> (بدأت ${escapeHtml(c.trialStartDate)})</div>`;
+                  } else if (remaining > 0) {
+                    trialAlertHtml = `<div class="study-trial-alert is-urgent">⚠️ تنبيه عاجل: متبقي <strong>${remaining} ${remaining === 1 ? 'يوم واحد' : 'يومان'}</strong> فقط قبل انتهاء أسبوع التجربة المجانية — احرصي على اجتياز الاختبارات وإلغاء التجديد!</div>`;
+                  } else if (remaining === 0) {
+                    trialAlertHtml = `<div class="study-trial-alert is-urgent">🚨 اليوم هو اليوم الأخير في أسبوع التجربة المجانية (7 أيام)!</div>`;
+                  } else {
+                    trialAlertHtml = `<div class="study-trial-alert is-urgent">⏰ انتهت مدة الـ 7 أيام للتجربة المجانية (منذ ${Math.abs(remaining)} يوم) — تحققي من حالة الاشتراك.</div>`;
+                  }
+                } else {
+                  trialAlertHtml = `
+                  <div class="study-trial-alert">
+                    <span>⚡ أسبوع التجربة 7 أيام — حدّدي تاريخ البدء لتفعيل العدّاد التنازلي:</span>
+                    <input type="date" data-cp-trial-date="${escapeHtml(c.id)}" style="margin-top:6px; max-width:170px;" />
+                  </div>`;
+                }
+              }
+
+              const safeUrl = c.url && /^https?:\/\//i.test(c.url.trim()) ? c.url.trim() : '';
+
+              return `
+          <div class="study-course-card ${isDone ? 'is-completed' : ''}">
+            <div class="study-course-head">
+              <div>
+                <div class="study-course-title">${isDone ? '🎓 ' : '📘 '}${escapeHtml(c.title)}</div>
+                <div class="study-course-badges">
+                  <span class="cleaning-meta-pill">${trackMeta.icon} ${escapeHtml(trackMeta.label)}</span>
+                  <span class="cleaning-meta-pill">🏛️ ${escapeHtml(c.platform || 'أخرى')}</span>
+                  ${c.duration ? `<span class="cleaning-meta-pill">⏱️ ${escapeHtml(c.duration)}</span>` : ''}
+                </div>
+              </div>
+              <span class="badge ${stageMeta.badge}">${prog}%</span>
+            </div>
+
+            ${trialAlertHtml}
+
+            <div class="study-course-stage-row">
+              <select data-cp-stage-change="${escapeHtml(c.id)}" aria-label="تحديث استراتيجية الدورة">
+                <option value="audit" ${c.strategyStage === 'audit' ? 'selected' : ''}>📚 التعلم والمشاهدة المجانية (Audit)</option>
+                <option value="trial7" ${c.strategyStage === 'trial7' ? 'selected' : ''}>⚡ أسبوع التجربة المجانية 7 أيام</option>
+                <option value="exam_prep" ${c.strategyStage === 'exam_prep' ? 'selected' : ''}>🧠 التحضير لاختبار قياس / هدف</option>
+                <option value="free_flow" ${c.strategyStage === 'free_flow' ? 'selected' : ''}>🌱 تعلم حر بدون ضغط</option>
+                <option value="completed" ${c.strategyStage === 'completed' ? 'selected' : ''}>🎓 مكتملة ومجتازة بنجاح</option>
+              </select>
+            </div>
+
+            <div class="study-course-progress-row">
+              <button type="button" class="btn btn-sm" data-cp-prog="${escapeHtml(c.id)}" data-delta="-10" title="تقليل التقدم 10%">-10%</button>
+              <div class="progress-track"><div class="progress-fill" style="width:${prog}%"></div></div>
+              <button type="button" class="btn btn-sm btn-mint" data-cp-prog="${escapeHtml(c.id)}" data-delta="10" title="زيادة التقدم 10%">+10%</button>
+            </div>
+
+            <div class="study-course-actions">
+              <div class="study-course-actions-group">
+                <button type="button" class="btn btn-sm btn-primary" data-start-study-timer="📚 ${escapeHtml(c.title)}" data-timer-min="20">⏱️ بدء جلسة دراسة 20 د</button>
+                ${safeUrl ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener" class="btn btn-sm btn-sky">🔗 فتح الدورة</a>` : ''}
+              </div>
+              <button type="button" class="btn btn-sm" data-del-cp="${escapeHtml(c.id)}" title="حذف الدورة">🗑️</button>
+            </div>
+          </div>`;
+            })
+            .join('')
+        : '<p class="text-muted" style="grid-column:1/-1;">لا توجد دورات مطابقة للتصفية الحالية — أضيفي أول دورة أو اختبار باستخدام الكبسولات السريعة أو النموذج أعلاه 🎓✨</p>';
+    }
+
+    // 4. Awrad Violet — Mom's Store Assistance Schedule (5 Operational Axes)
+    const mTasks = studyState.momStoreTasks || [];
     const mDone = mTasks.filter((t) => t.done).length;
     if ($('#momStoreCountBadge')) {
       $('#momStoreCountBadge').textContent = `${mDone} / ${mTasks.length} منجز`;
     }
+    const activeMomAxis = studyState.momStoreCategoryFilter || 'all';
+    $$('[data-mom-axis-filter]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.momAxisFilter === activeMomAxis);
+    });
+    const visibleMomTasks = activeMomAxis === 'all'
+      ? mTasks
+      : mTasks.filter((mt) => inferMomAxis(mt) === activeMomAxis);
     if ($('#momStoreTasksList')) {
-      $('#momStoreTasksList').innerHTML = mTasks.length
-        ? mTasks
-            .map(
-              (mt) => `
+      $('#momStoreTasksList').innerHTML = visibleMomTasks.length
+        ? visibleMomTasks
+            .map((mt) => {
+              const mins = parseTaskMinutes(mt);
+              return `
           <div class="check-item ${mt.done ? 'checked' : ''}">
-            <div class="check-left" data-toggle-mom-task="${mt.id}" style="align-items:flex-start;">
+            <div class="check-left" data-toggle-mom-task="${escapeHtml(mt.id)}" style="align-items:flex-start;">
               <span class="custom-check" style="margin-top:2px;">${mt.done ? '✓' : ''}</span>
               <div>
                 <div style="font-weight:600;">${escapeHtml(mt.text)}</div>
@@ -18170,11 +19436,14 @@ window.AuraApp = (() => {
                 </div>
               </div>
             </div>
-            <button type="button" class="btn btn-sm" data-del-mom-task="${mt.id}" title="حذف المهمة">✕</button>
-          </div>`
-            )
+            <div class="flex-gap" style="flex-shrink:0;">
+              ${mins > 0 ? `<button type="button" class="btn btn-sm btn-mint" data-start-study-timer="${escapeHtml(mt.text)}" data-timer-min="${mins}" title="بدء مؤقت ${mins} دقيقة">⏱️ ${mins} د</button>` : ''}
+              <button type="button" class="btn btn-sm" data-del-mom-task="${escapeHtml(mt.id)}" title="حذف المهمة">✕</button>
+            </div>
+          </div>`;
+            })
             .join('')
-        : '<p class="text-muted">أضيفي أيام أو ساعات مساعدة متجر أمي والمهام المطلوبة لتبقى منظمة ومنفصلة 🛍️</p>';
+        : '<p class="text-muted">لا توجد مهام ضمن هذا المحور حالياً — أضيفي مهمة جديدة أو اختاري «✨ كل المحاور» 🛍️🕯️</p>';
     }
   };
 
@@ -19237,25 +20506,76 @@ window.AuraApp = (() => {
       });
     }
 
-    // Mom's Store Assistance Events
+    // Mom's Store Assistance Events (Awrad Violet v56)
+    const getStudyObj = () => {
+      if (!App.state.study || typeof App.state.study !== 'object') {
+        App.state.study = JSON.parse(JSON.stringify(defaultState().study));
+      }
+      if (!Array.isArray(App.state.study.momStoreTasks)) {
+        App.state.study.momStoreTasks = Array.isArray(App.state.momStoreTasks) ? App.state.momStoreTasks : [];
+      }
+      App.state.momStoreTasks = App.state.study.momStoreTasks;
+      if (!Array.isArray(App.state.study.coursesList)) App.state.study.coursesList = [];
+      if (!Array.isArray(App.state.study.languageSkills)) {
+        App.state.study.languageSkills = JSON.parse(JSON.stringify(defaultState().study.languageSkills));
+      }
+      return App.state.study;
+    };
+
+    const openLanguageAiCoach = (langId, mode = 'speaking') => {
+      const st = getStudyObj();
+      const lang = (st.languageSkills || []).find((l) => String(l.id) === String(langId)) || st.languageSkills[0];
+      const langName = lang ? lang.name : 'الإنجليزية';
+      const isEn = lang && (lang.code === 'en' || lang.id === 'lang-en');
+      const isTr = lang && (lang.code === 'tr' || lang.id === 'lang-tr');
+      let prompt = '';
+      if (mode === 'step') {
+        prompt = `أنت مدرب خبير لاختبار STEP السعودي. أعطني 3 أسئلة محاكاة قصيرة (قواعد أو قراءة أو مفردات) بالإنجليزية واحدة تلو الأخرى، وانتظر إجابتي ثم صححها واشرح القاعدة باختصار ولطف.`;
+      } else if (mode === 'writing') {
+        prompt = isEn
+          ? `Act as a warm, encouraging English Writing Coach. Give me one short daily writing prompt (3-5 sentences). Wait for my paragraph, then correct any grammar/vocabulary mistakes gently, show a natural native version, and give me 2 quick tips.`
+          : isTr
+            ? `Sen samimi bir Türkçe yazma koçusun. Bana günlük hayattan kısa bir yazma konusu ver (3 cümle yazmam için). Cevabımı bekle, sonra hatalarımı nazikçe düzelt ve telaffuz/doğal ifade ipuçları ver.`
+            : `أنت مدرب كتابة ودود للغة ${langName}. أعطني موضوعاً قصيراً لكتابة 3 إلى 5 جمل باللغة ${langName}، وانتظر إجابتي ثم صحح الأخطاء بلطف واقترح صياغة طبيعية.`;
+      } else {
+        prompt = isEn
+          ? `Act as a friendly English Speaking & Conversation Partner. My listening and reading are strong, and I want to activate my speaking fluency. Start a light 5-minute everyday conversation with one simple question, wait for my reply, and correct my phrasing gently after each turn.`
+          : isTr
+            ? `Sen nazik bir Türkçe konuşma ve telaffuz koçusun. Okuma ve konuşma pratiğimi geliştirmek istiyorum. Bana kısa bir günlük soru sor veya sesli okumam için 3 kısa cümle ver, ardından telaffuz ve ifade ipuçları paylaş.`
+            : `أنت شريك محادثة ومدرب نطق ودود للغة ${langName}. ابدأ معي حواراً بسيطاً من 5 دقائق بسؤال واحد سهل، وانتظر ردي لتصحيحه بلطف ومساعدتي على التحدث بطلاقة.`;
+      }
+      if (typeof App.triggerGoogleAI === 'function') {
+        App.triggerGoogleAI(prompt, `مدرب ${langName}`);
+      } else {
+        window.open(`https://www.google.com/search?udm=50&q=${encodeURIComponent(prompt)}`, '_blank', 'noopener');
+      }
+    };
+
     const addMomStoreTask = () => {
-      if (!Array.isArray(App.state.momStoreTasks)) App.state.momStoreTasks = [];
+      const st = getStudyObj();
       const text = ($('#momStoreTaskInput') && $('#momStoreTaskInput').value.trim()) || '';
-      if (!text) return showToast('اكتبي المهمة المطلوبة لمتجر أمي أولاً');
+      if (!text) return showToast('اكتبي المهمة المطلوبة لمتجر أوراد البنفسج أولاً');
       const dayOrTime = ($('#momStoreTimeInput') && $('#momStoreTimeInput').value.trim()) || '';
-      const category = ($('#momStoreCatSelect') && $('#momStoreCatSelect').value) || 'تصوير 📸';
-      App.state.momStoreTasks.push({
+      const catEl = $('#momStoreCatSelect');
+      const category = (catEl && catEl.value) || '🕯️ الكتالوج والمنتجات';
+      const selectedOpt = catEl && catEl.options && catEl.options[catEl.selectedIndex];
+      const axis = (selectedOpt && selectedOpt.dataset && selectedOpt.dataset.axis) || 'catalog';
+      const minMatch = `${dayOrTime} ${text}`.match(/(\d+)\s*(?:د|دقيقة|دقائق)/);
+      st.momStoreTasks.push({
         id: `mom-${Date.now()}`,
         text,
         dayOrTime,
         category,
+        axis,
+        minutes: minMatch ? parseInt(minMatch[1], 10) : 0,
         done: false
       });
+      App.state.momStoreTasks = st.momStoreTasks;
       $('#momStoreTaskInput').value = '';
       if ($('#momStoreTimeInput')) $('#momStoreTimeInput').value = '';
       saveState();
       renderCareer();
-      showToast('🛍️ تمت إضافة مهمة مساعدة متجر أمي بوضوح!');
+      showToast('🛍️🕯️ تمت إضافة المهمة لمتجر أوراد البنفسج بنجاح!');
     };
     if ($('#addMomStoreTaskBtn')) {
       $('#addMomStoreTaskBtn').addEventListener('click', addMomStoreTask);
@@ -19269,8 +20589,381 @@ window.AuraApp = (() => {
       });
     }
 
-    // Delegated clicks for Career Path skills & Mom's Store tasks
+    // Track Switcher & Weekly Focus Events
+    if ($('#setWeeklyFocusTrackBtn')) {
+      $('#setWeeklyFocusTrackBtn').addEventListener('click', (e) => {
+        const st = getStudyObj();
+        if (st.activeTrack === 'all') {
+          showToast('اختاري أحد المسارات الأربعة أولاً لتعيينه كمسار التركيز لهذا الأسبوع ⭐');
+          return;
+        }
+        st.weeklyFocusTrack = st.activeTrack;
+        saveState();
+        burstSparkles(e.clientX, e.clientY);
+        renderCareer();
+        showToast('⭐ تم تعيين مسار التركيز لهذا الأسبوع بنجاح!');
+      });
+    }
+
+    // Language AI Coach & Add Custom Language Events
+    if ($('#openLangAiCoachBtn')) {
+      $('#openLangAiCoachBtn').addEventListener('click', () => {
+        const langId = ($('#langAiCoachSelect') && $('#langAiCoachSelect').value) || 'lang-en';
+        const mode = ($('#langAiCoachModeSelect') && $('#langAiCoachModeSelect').value) || 'speaking';
+        openLanguageAiCoach(langId, mode);
+      });
+    }
+
+    if ($('#addCustomLangBtn')) {
+      $('#addCustomLangBtn').addEventListener('click', (e) => {
+        const st = getStudyObj();
+        const name = ($('#newLangNameInput') && $('#newLangNameInput').value.trim()) || '';
+        if (!name) return showToast('اكتبي اسم اللغة أولاً 🌍');
+        const flag = ($('#newLangFlagInput') && $('#newLangFlagInput').value.trim()) || '🌐';
+        const focus = ($('#newLangFocusInput') && $('#newLangFocusInput').value.trim()) || 'استماع، قراءة، تحدث، كتابة';
+        const clampPct = (el, fallback) => Math.max(0, Math.min(100, parseInt(el && el.value, 10) || fallback));
+        const newLang = {
+          id: `lang-${Date.now()}`,
+          code: 'custom',
+          flag,
+          name,
+          focus,
+          skills: {
+            listening: clampPct($('#newLangListening'), 40),
+            reading: clampPct($('#newLangReading'), 40),
+            speaking: clampPct($('#newLangSpeaking'), 25),
+            writing: clampPct($('#newLangWriting'), 25)
+          },
+          tasks: [
+            { id: `lt-${Date.now()}-1`, text: `قراءة ونطق 5 جمل قصيرة باللغة ${name}`, minutes: 10, done: false },
+            { id: `lt-${Date.now()}-2`, text: `كتابة 3 جمل يومية وتصحيحها باللغة ${name}`, minutes: 10, done: false }
+          ]
+        };
+        st.languageSkills.push(newLang);
+        $('#newLangNameInput').value = '';
+        if ($('#newLangFlagInput')) $('#newLangFlagInput').value = '';
+        if ($('#newLangFocusInput')) $('#newLangFocusInput').value = '';
+        saveState();
+        burstSparkles(e.clientX, e.clientY);
+        renderCareer();
+        showToast(`🌍 تمت إضافة لغة "${name}" إلى مختبر تفعيل اللغات!`);
+      });
+    }
+
+    // Courses Plan Form Events
+    const toggleTrialDateField = () => {
+      const wrap = $('#coursePlanTrialDateWrap');
+      const stageSel = $('#coursePlanStageSelect');
+      if (!wrap || !stageSel) return;
+      wrap.classList.toggle('hidden', stageSel.value !== 'trial7');
+    };
+    if ($('#coursePlanStageSelect')) {
+      $('#coursePlanStageSelect').addEventListener('change', toggleTrialDateField);
+      toggleTrialDateField();
+    }
+
+    const addCoursePlanItem = (e) => {
+      const st = getStudyObj();
+      const title = ($('#coursePlanTitleInput') && $('#coursePlanTitleInput').value.trim()) || '';
+      if (!title) return showToast('اكتبي اسم الدورة أو الاختبار أولاً 🎓');
+      const track = ($('#coursePlanTrackSelect') && $('#coursePlanTrackSelect').value) || 'general';
+      const platform = ($('#coursePlanPlatformSelect') && $('#coursePlanPlatformSelect').value) || 'أخرى';
+      const url = ($('#coursePlanUrlInput') && $('#coursePlanUrlInput').value.trim()) || '';
+      const duration = ($('#coursePlanDurationInput') && $('#coursePlanDurationInput').value.trim()) || '';
+      const strategyStage = ($('#coursePlanStageSelect') && $('#coursePlanStageSelect').value) || 'free_flow';
+      const trialStartDate = strategyStage === 'trial7'
+        ? (($('#coursePlanTrialDateInput') && $('#coursePlanTrialDateInput').value) || todayISO())
+        : '';
+
+      st.coursesList.unshift({
+        id: `cp-${Date.now()}`,
+        title,
+        track,
+        platform,
+        url,
+        duration,
+        strategyStage,
+        trialStartDate,
+        progress: strategyStage === 'completed' ? 100 : 0,
+        createdAt: todayISO()
+      });
+
+      $('#coursePlanTitleInput').value = '';
+      if ($('#coursePlanUrlInput')) $('#coursePlanUrlInput').value = '';
+      if ($('#coursePlanDurationInput')) $('#coursePlanDurationInput').value = '';
+      if ($('#coursePlanTrialDateInput')) $('#coursePlanTrialDateInput').value = '';
+      saveState();
+      if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      renderCareer();
+      showToast(`🎓 تمت إضافة "${title}" إلى خطة الدورات!`);
+    };
+    if ($('#addCoursePlanBtn')) {
+      $('#addCoursePlanBtn').addEventListener('click', addCoursePlanItem);
+    }
+    if ($('#coursePlanTitleInput')) {
+      $('#coursePlanTitleInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addCoursePlanItem(e);
+        }
+      });
+    }
+
+    if ($('#coursesStageFilterSelect')) {
+      $('#coursesStageFilterSelect').addEventListener('change', (e) => {
+        const st = getStudyObj();
+        st.coursesStageFilter = e.target.value || 'all';
+        saveState();
+        renderCareer();
+      });
+    }
+
+    // Delegated changes for inline course stage & trial date updates
+    document.addEventListener('change', (e) => {
+      const stageSel = e.target.closest('[data-cp-stage-change]');
+      if (stageSel) {
+        const st = getStudyObj();
+        const item = (st.coursesList || []).find((c) => String(c.id) === String(stageSel.dataset.cpStageChange));
+        if (!item) return;
+        item.strategyStage = stageSel.value;
+        if (item.strategyStage === 'trial7' && !item.trialStartDate) {
+          item.trialStartDate = todayISO();
+        }
+        if (item.strategyStage === 'completed') {
+          item.progress = 100;
+          burstSparkles();
+          showToast(`🎓 مبارك! تم إتمام "${item.title}" بنجاح! ✨`);
+        }
+        saveState();
+        renderCareer();
+        return;
+      }
+
+      const trialDateInput = e.target.closest('[data-cp-trial-date]');
+      if (trialDateInput) {
+        const st = getStudyObj();
+        const item = (st.coursesList || []).find((c) => String(c.id) === String(trialDateInput.dataset.cpTrialDate));
+        if (!item) return;
+        item.trialStartDate = trialDateInput.value || todayISO();
+        saveState();
+        renderCareer();
+        showToast('⚡ تم تفعيل العدّاد التنازلي لأسبوع التجربة المجانية (7 أيام)!');
+      }
+    });
+
+    // Delegated clicks for Academy Tracks, Active Languages, Courses Plan, Career Skills & Mom's Store
     document.addEventListener('click', (e) => {
+      // Top 4-Track Switcher
+      const trackBtn = e.target.closest('[data-study-track-btn]');
+      if (trackBtn) {
+        const st = getStudyObj();
+        const nextTrack = trackBtn.dataset.studyTrackBtn || 'all';
+        st.activeTrack = nextTrack;
+        // Sync courses plan filter smoothly with selected track
+        st.coursesTrackFilter = nextTrack === 'all' ? 'all' : nextTrack;
+        saveState();
+        renderCareer();
+        return;
+      }
+
+      // Mom's Store 5 Operational Axes Filter
+      const momAxisBtn = e.target.closest('[data-mom-axis-filter]');
+      if (momAxisBtn) {
+        const st = getStudyObj();
+        st.momStoreCategoryFilter = momAxisBtn.dataset.momAxisFilter || 'all';
+        saveState();
+        renderCareer();
+        return;
+      }
+
+      // Course Plan Quick Suggestion Chips
+      const suggestBtn = e.target.closest('[data-course-suggest]');
+      if (suggestBtn) {
+        if ($('#coursePlanTitleInput')) $('#coursePlanTitleInput').value = suggestBtn.dataset.courseSuggest || '';
+        if ($('#coursePlanTrackSelect') && suggestBtn.dataset.suggestTrack) $('#coursePlanTrackSelect').value = suggestBtn.dataset.suggestTrack;
+        if ($('#coursePlanPlatformSelect') && suggestBtn.dataset.suggestPlatform) $('#coursePlanPlatformSelect').value = suggestBtn.dataset.suggestPlatform;
+        if ($('#coursePlanStageSelect') && suggestBtn.dataset.suggestStage) {
+          $('#coursePlanStageSelect').value = suggestBtn.dataset.suggestStage;
+          toggleTrialDateField();
+        }
+        if ($('#coursePlanDurationInput') && suggestBtn.dataset.suggestDuration) $('#coursePlanDurationInput').value = suggestBtn.dataset.suggestDuration;
+        if ($('#coursePlanTitleInput')) $('#coursePlanTitleInput').focus();
+        showToast(`✨ تم تعبئة اقتراح "${suggestBtn.dataset.courseSuggest}" — عدّلي ما تشائين واضغطي إضافة!`);
+        return;
+      }
+
+      // Courses Plan Track Filter Pills
+      const cpFilterBtn = e.target.closest('[data-cp-track-filter]');
+      if (cpFilterBtn) {
+        const st = getStudyObj();
+        st.coursesTrackFilter = cpFilterBtn.dataset.cpTrackFilter || 'all';
+        saveState();
+        renderCareer();
+        return;
+      }
+
+      // Courses Plan Progress +10% / -10%
+      const cpProgBtn = e.target.closest('[data-cp-prog]');
+      if (cpProgBtn) {
+        const st = getStudyObj();
+        const item = (st.coursesList || []).find((c) => String(c.id) === String(cpProgBtn.dataset.cpProg));
+        if (!item) return;
+        const delta = parseInt(cpProgBtn.dataset.delta, 10) || 0;
+        const next = Math.max(0, Math.min(100, (Number(item.progress) || 0) + delta));
+        item.progress = next;
+        if (next >= 100 && item.strategyStage !== 'completed') {
+          item.strategyStage = 'completed';
+          burstSparkles(e.clientX, e.clientY);
+          showToast(`🎓 رائع! وصلتِ إلى 100% في "${item.title}"! ✨`);
+        } else if (delta > 0) {
+          burstSparkles(e.clientX, e.clientY);
+        }
+        saveState();
+        renderCareer();
+        return;
+      }
+
+      // Delete Course Plan Item
+      const delCpBtn = e.target.closest('[data-del-cp]');
+      if (delCpBtn) {
+        const st = getStudyObj();
+        const idx = (st.coursesList || []).findIndex((c) => String(c.id) === String(delCpBtn.dataset.delCp));
+        if (idx === -1) return;
+        const removed = st.coursesList[idx];
+        st.coursesList.splice(idx, 1);
+        saveState();
+        renderCareer();
+        showToast(`🗑️ تم حذف "${removed.title}" من خطة الدورات`, {
+          onUndo: () => {
+            st.coursesList.splice(idx, 0, removed);
+            saveState();
+            renderCareer();
+          }
+        });
+        return;
+      }
+
+      // Start Floating Study Timer (Courses, Languages, or Awrad Violet Tasks)
+      const studyTimerBtn = e.target.closest('[data-start-study-timer]');
+      if (studyTimerBtn) {
+        const label = studyTimerBtn.dataset.startStudyTimer || 'جلسة دراسة';
+        const mins = Math.max(1, parseInt(studyTimerBtn.dataset.timerMin, 10) || 20);
+        if (typeof App.startFloatingTimer === 'function') {
+          App.startFloatingTimer(label, mins * 60, () => {
+            App.state.weeklyPoints = Math.min(100, (Number(App.state.weeklyPoints) || 0) + 5);
+            saveState();
+            renderAll();
+            showToast(`🎉 أحسنتِ! أنهيتِ جلسة "${label}" (${mins} د) (+5% لنقاط الأسبوع) ✨`);
+          }, { category: 'study' });
+          showToast(`⏱️ تم تشغيل مؤقت التركيز (${mins} دقيقة) لـ "${label}"!`);
+        }
+        return;
+      }
+
+      // Language AI Practice Button (per language card)
+      const langAiBtn = e.target.closest('[data-lang-ai-practice]');
+      if (langAiBtn) {
+        const mode = ($('#langAiCoachModeSelect') && $('#langAiCoachModeSelect').value) || 'speaking';
+        openLanguageAiCoach(langAiBtn.dataset.langAiPractice, mode);
+        return;
+      }
+
+      // Language 4-Skill Meter Step (+5% / -5%)
+      const skillStepBtn = e.target.closest('[data-lang-skill-step]');
+      if (skillStepBtn) {
+        const st = getStudyObj();
+        const lang = (st.languageSkills || []).find((l) => String(l.id) === String(skillStepBtn.dataset.langSkillStep));
+        const key = skillStepBtn.dataset.skillKey;
+        const delta = parseInt(skillStepBtn.dataset.delta, 10) || 0;
+        if (lang && lang.skills && key in lang.skills) {
+          lang.skills[key] = Math.max(0, Math.min(100, (Number(lang.skills[key]) || 0) + delta));
+          saveState();
+          renderCareer();
+        }
+        return;
+      }
+
+      // Toggle Language Practice Task
+      const toggleLangTaskEl = e.target.closest('[data-toggle-lang-task]');
+      if (toggleLangTaskEl) {
+        const st = getStudyObj();
+        const lang = (st.languageSkills || []).find((l) => String(l.id) === String(toggleLangTaskEl.dataset.toggleLangTask));
+        const task = lang && (lang.tasks || []).find((t) => String(t.id) === String(toggleLangTaskEl.dataset.langTaskId));
+        if (task) {
+          task.done = !task.done;
+          if (task.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderCareer();
+        }
+        return;
+      }
+
+      // Add Language Practice Task
+      const addLangTaskBtn = e.target.closest('[data-add-lang-task]');
+      if (addLangTaskBtn) {
+        const st = getStudyObj();
+        const langId = addLangTaskBtn.dataset.addLangTask;
+        const lang = (st.languageSkills || []).find((l) => String(l.id) === String(langId));
+        const input = document.querySelector(`[data-lang-task-input="${CSS.escape(langId)}"]`);
+        const text = (input && input.value.trim()) || '';
+        if (!lang || !text) return showToast('اكتبي مهمة الممارسة أولاً 🗣️');
+        if (!Array.isArray(lang.tasks)) lang.tasks = [];
+        const minMatch = text.match(/(\d+)\s*(?:د|دقيقة|دقائق)/);
+        lang.tasks.push({
+          id: `lt-${Date.now()}`,
+          text,
+          minutes: minMatch ? parseInt(minMatch[1], 10) : 10,
+          done: false
+        });
+        input.value = '';
+        saveState();
+        renderCareer();
+        showToast(`🗣️ تمت إضافة مهمة ممارسة لـ ${lang.name}!`);
+        return;
+      }
+
+      // Delete Language Practice Task
+      const delLangTaskBtn = e.target.closest('[data-del-lang-task]');
+      if (delLangTaskBtn) {
+        const st = getStudyObj();
+        const lang = (st.languageSkills || []).find((l) => String(l.id) === String(delLangTaskBtn.dataset.delLangTask));
+        if (!lang || !Array.isArray(lang.tasks)) return;
+        const idx = lang.tasks.findIndex((t) => String(t.id) === String(delLangTaskBtn.dataset.langTaskId));
+        if (idx === -1) return;
+        const removed = lang.tasks[idx];
+        lang.tasks.splice(idx, 1);
+        saveState();
+        renderCareer();
+        showToast(`🗑️ تم حذف "${removed.text}"`, {
+          onUndo: () => {
+            lang.tasks.splice(idx, 0, removed);
+            saveState();
+            renderCareer();
+          }
+        });
+        return;
+      }
+
+      // Delete Custom Language
+      const delCustomLangBtn = e.target.closest('[data-del-custom-lang]');
+      if (delCustomLangBtn) {
+        const st = getStudyObj();
+        const idx = (st.languageSkills || []).findIndex((l) => String(l.id) === String(delCustomLangBtn.dataset.delCustomLang));
+        if (idx === -1) return;
+        const removed = st.languageSkills[idx];
+        st.languageSkills.splice(idx, 1);
+        saveState();
+        renderCareer();
+        showToast(`🗑️ تم حذف لغة "${removed.name}"`, {
+          onUndo: () => {
+            st.languageSkills.splice(idx, 0, removed);
+            saveState();
+            renderCareer();
+          }
+        });
+        return;
+      }
+
       const toggleSkillEl = e.target.closest('[data-toggle-career-skill]');
       if (toggleSkillEl) {
         const id = toggleSkillEl.dataset.toggleCareerSkill;
@@ -19304,8 +20997,9 @@ window.AuraApp = (() => {
       }
       const toggleMomEl = e.target.closest('[data-toggle-mom-task]');
       if (toggleMomEl) {
+        const st = getStudyObj();
         const id = toggleMomEl.dataset.toggleMomTask;
-        const mt = (App.state.momStoreTasks || []).find((x) => String(x.id) === String(id));
+        const mt = (st.momStoreTasks || []).find((x) => String(x.id) === String(id));
         if (mt) {
           mt.done = !mt.done;
           if (mt.done) burstSparkles(e.clientX, e.clientY);
@@ -19316,17 +21010,20 @@ window.AuraApp = (() => {
       }
       const delMomEl = e.target.closest('[data-del-mom-task]');
       if (delMomEl) {
+        const st = getStudyObj();
         const id = delMomEl.dataset.delMomTask;
-        const list = App.state.momStoreTasks || [];
+        const list = st.momStoreTasks || [];
         const idx = list.findIndex((x) => String(x.id) === String(id));
         if (idx === -1) return;
         const removed = list[idx];
-        App.state.momStoreTasks.splice(idx, 1);
+        st.momStoreTasks.splice(idx, 1);
+        App.state.momStoreTasks = st.momStoreTasks;
         saveState();
         renderCareer();
         showToast(`🗑️ تم حذف المهمة "${removed.text}"`, {
           onUndo: () => {
-            App.state.momStoreTasks.splice(idx, 0, removed);
+            st.momStoreTasks.splice(idx, 0, removed);
+            App.state.momStoreTasks = st.momStoreTasks;
             saveState();
             renderCareer();
           }
@@ -20471,8 +22168,8 @@ window.AuraApp = (() => {
 ## 5. js/home-finance.js
 
 - **المسار:** `js/home-finance.js`
-- **الوصف:** إدارة البيت، العناية بالقطة والطبيعة، المحفظة المزدوجة، بطاقة الميزانية الشهرية الشاملة للأسرة v53 (حساب المؤشرات الفورية، الاقتراح التلقائي لحد الترفيه الشخصي، الفواتير الثابتة، المخصصات الدورية وربط طلبية القطة بـ catInventory، ربط أظرف الصرف بـ homeWalletLog، التصفير الشهري الذكي)، وتقرير التقدم الشهري وكاشف المشاكل
-- **عدد الأسطر:** 3058 سطر | **الحجم:** 138.41 KB
+- **الوصف:** إدارة البيت، العناية بالقطة والطبيعة، المحفظة المزدوجة، بطاقة ميزانية البيت ودخل زوجي (فصل الراتب الأساسي عن الإضافات الجانبية للتوصيل وسجلها، العرض الهادئ عند الراتب 0، المجموعات القابلة للطيّ، ربط طلبية القطة والعناية الدورية، زر تحويل مصروفي الشخصي، الأظرف المرنة، والتصفير الشهري الذكي)، وتقرير التقدم الشهري
+- **عدد الأسطر:** 3307 سطر | **الحجم:** 150.53 KB
 
 ```javascript
 /* ==========================================================================
@@ -21569,26 +23266,28 @@ window.AuraApp = (() => {
       App.state.finance.householdBudget = JSON.parse(JSON.stringify(defHb));
     }
     const hb = App.state.finance.householdBudget;
-    if (typeof hb.monthlyIncome !== 'number' || Number.isNaN(hb.monthlyIncome)) {
-      hb.monthlyIncome = Math.max(0, Number(hb.monthlyIncome) || 0);
+    if (typeof hb.husbandBaseSalary !== 'number' || Number.isNaN(hb.husbandBaseSalary)) {
+      hb.husbandBaseSalary = Math.max(0, Number(hb.husbandBaseSalary !== undefined ? hb.husbandBaseSalary : hb.monthlyIncome) || 0);
+    }
+    if (!Array.isArray(hb.sideIncomeLog)) {
+      hb.sideIncomeLog = [];
+    }
+    if (typeof hb.husbandSideIncome !== 'number' || Number.isNaN(hb.husbandSideIncome)) {
+      hb.husbandSideIncome = hb.sideIncomeLog.reduce((s, x) => s + Math.max(0, Number(x && x.amount) || 0), 0);
+    }
+    if (typeof hb.wifeAllowance !== 'number' || Number.isNaN(hb.wifeAllowance)) {
+      const legacyWife = hb.personalFunAllowance && hb.personalFunAllowance.wifeLimit;
+      hb.wifeAllowance = Math.max(0, Number(legacyWife !== undefined ? legacyWife : defHb.wifeAllowance) || 0);
     }
     if (typeof hb.lastResetMonth !== 'string' || !hb.lastResetMonth) {
       hb.lastResetMonth = todayISO().slice(0, 7);
     }
-    if (!hb.personalFunAllowance || typeof hb.personalFunAllowance !== 'object') {
-      hb.personalFunAllowance = { ...defHb.personalFunAllowance };
-    }
-    if (typeof hb.personalFunAllowance.suggestedPct !== 'number' || Number.isNaN(hb.personalFunAllowance.suggestedPct)) {
-      hb.personalFunAllowance.suggestedPct = 10;
-    }
-    if (typeof hb.personalFunAllowance.wifeLimit !== 'number' || Number.isNaN(hb.personalFunAllowance.wifeLimit)) {
-      hb.personalFunAllowance.wifeLimit = 500;
-    }
-    if (typeof hb.personalFunAllowance.husbandLimit !== 'number' || Number.isNaN(hb.personalFunAllowance.husbandLimit)) {
-      hb.personalFunAllowance.husbandLimit = 500;
-    }
-    if (!Array.isArray(hb.fixedBills)) {
-      hb.fixedBills = defHb.fixedBills.map((b) => ({ ...b }));
+    if (!Array.isArray(hb.fixedGroups) || !hb.fixedGroups.length) {
+      hb.fixedGroups = JSON.parse(JSON.stringify(defHb.fixedGroups));
+    } else {
+      hb.fixedGroups.forEach((g) => {
+        if (!Array.isArray(g.items)) g.items = [];
+      });
     }
     if (!Array.isArray(hb.sinkingFunds)) {
       hb.sinkingFunds = defHb.sinkingFunds.map((sf) => ({ ...sf }));
@@ -21617,13 +23316,24 @@ window.AuraApp = (() => {
 
   const computeHouseholdBudgetMetrics = () => {
     const hb = ensureHouseholdBudgetState();
-    const income = Math.max(0, Number(hb.monthlyIncome) || 0);
-    const bills = hb.fixedBills || [];
-    const billsTotal = bills.reduce((s, b) => s + Math.max(0, Number(b.amount) || 0), 0);
-    const billsPaidCount = bills.filter((b) => Boolean(b.paid)).length;
-    const billsRemainingAmount = bills
-      .filter((b) => !b.paid)
-      .reduce((s, b) => s + Math.max(0, Number(b.amount) || 0), 0);
+    const baseSalary = Math.max(0, Number(hb.husbandBaseSalary) || 0);
+    const sideIncome = Math.max(0, Number(hb.husbandSideIncome) || 0);
+    const totalIncome = baseSalary + sideIncome;
+
+    const groups = hb.fixedGroups || [];
+    let fixedTotal = 0;
+    let fixedPaidCount = 0;
+    let fixedTotalCount = 0;
+    let fixedRemainingAmount = 0;
+    groups.forEach((g) => {
+      (g.items || []).forEach((it) => {
+        const amt = Math.max(0, Number(it.amount) || 0);
+        fixedTotal += amt;
+        fixedTotalCount += 1;
+        if (it.paid) fixedPaidCount += 1;
+        else fixedRemainingAmount += amt;
+      });
+    });
 
     const funds = hb.sinkingFunds || [];
     const sinkingMonthlyTotal = funds.reduce((s, sf) => {
@@ -21634,36 +23344,34 @@ window.AuraApp = (() => {
 
     const periodicCare = getPeriodicCareMonthlyTotal();
     const periodicTotal = sinkingMonthlyTotal + periodicCare.total;
+    const fixedAndPeriodicTotal = fixedTotal + periodicTotal;
 
     const envs = hb.envelopes || [];
     const envelopesLimitTotal = envs.reduce((s, e) => s + Math.max(0, Number(e.limit) || 0), 0);
     const envelopesSpentTotal = envs.reduce((s, e) => s + Math.max(0, Number(e.spent) || 0), 0);
 
-    const wifeLimit = Math.max(0, Number(hb.personalFunAllowance.wifeLimit) || 0);
-    const husbandLimit = Math.max(0, Number(hb.personalFunAllowance.husbandLimit) || 0);
-    const personalTotal = wifeLimit + husbandLimit;
-    const envelopesAndPersonalTotal = envelopesLimitTotal + personalTotal;
+    const wifeAllowance = Math.max(0, Number(hb.wifeAllowance) || 0);
+    const allowanceAndEnvelopesTotal = envelopesLimitTotal + wifeAllowance;
 
-    const surplusBeforePersonal = Math.round(income - billsTotal - periodicTotal - envelopesLimitTotal);
-    const freeSurplus = Math.round(income - billsTotal - periodicTotal - envelopesLimitTotal - personalTotal);
+    const freeSurplus = Math.round(totalIncome - fixedAndPeriodicTotal - allowanceAndEnvelopesTotal);
 
     return {
       hb,
-      income,
-      billsTotal,
-      billsPaidCount,
-      billsTotalCount: bills.length,
-      billsRemainingAmount,
+      baseSalary,
+      sideIncome,
+      totalIncome,
+      fixedTotal,
+      fixedPaidCount,
+      fixedTotalCount,
+      fixedRemainingAmount,
       sinkingMonthlyTotal,
       periodicCare,
       periodicTotal,
+      fixedAndPeriodicTotal,
       envelopesLimitTotal,
       envelopesSpentTotal,
-      wifeLimit,
-      husbandLimit,
-      personalTotal,
-      envelopesAndPersonalTotal,
-      surplusBeforePersonal,
+      wifeAllowance,
+      allowanceAndEnvelopesTotal,
       freeSurplus
     };
   };
@@ -21673,61 +23381,77 @@ window.AuraApp = (() => {
     const m = computeHouseholdBudgetMetrics();
     const fmt = (n) => `${Math.round(n).toLocaleString('ar-SA')} ر.س`;
 
-    if ($('#hbFixedBillsTotalVal')) $('#hbFixedBillsTotalVal').textContent = fmt(m.billsTotal);
-    if ($('#hbFixedBillsSub')) {
-      $('#hbFixedBillsSub').textContent = `تم سداد ${m.billsPaidCount} من ${m.billsTotalCount} • متبقي ${Math.round(m.billsRemainingAmount).toLocaleString('ar-SA')} ر.س`;
+    if ($('#hbTotalIncomeSub')) {
+      $('#hbTotalIncomeSub').textContent =
+        m.sideIncome > 0
+          ? `الإجمالي المتاح للشهر: ${fmt(m.totalIncome)}`
+          : 'ثابت ومحفوظ للأشهر القادمة';
     }
 
-    if ($('#hbPeriodicTotalVal')) $('#hbPeriodicTotalVal').textContent = fmt(m.periodicTotal);
-    if ($('#hbPeriodicBreakdownSub')) {
-      $('#hbPeriodicBreakdownSub').textContent = `مخصصات: ${Math.round(m.sinkingMonthlyTotal).toLocaleString('ar-SA')} + عناية: ${Math.round(m.periodicCare.total).toLocaleString('ar-SA')} ر.س`;
+    if ($('#hbSideIncomeTotalVal')) {
+      $('#hbSideIncomeTotalVal').textContent = m.sideIncome > 0 ? `+${fmt(m.sideIncome)}` : '0 ر.س';
+    }
+    if ($('#hbSideIncomeCountSub')) {
+      const cnt = (m.hb.sideIncomeLog || []).length;
+      $('#hbSideIncomeCountSub').textContent = cnt > 0 ? `${cnt} إضافة مسجلة هذا الشهر 🚗` : 'توصيل أو أي دخل إضافي 🚗';
     }
 
-    if ($('#hbEnvelopesAndPersonalVal')) $('#hbEnvelopesAndPersonalVal').textContent = fmt(m.envelopesAndPersonalTotal);
-    if ($('#hbEnvelopesAndPersonalSub')) {
-      $('#hbEnvelopesAndPersonalSub').textContent = `أظرف: ${Math.round(m.envelopesLimitTotal).toLocaleString('ar-SA')} + شخصي: ${Math.round(m.personalTotal).toLocaleString('ar-SA')} ر.س`;
+    if ($('#hbFixedAndPeriodicVal')) $('#hbFixedAndPeriodicVal').textContent = fmt(m.fixedAndPeriodicTotal);
+    if ($('#hbFixedAndPeriodicSub')) {
+      $('#hbFixedAndPeriodicSub').textContent = `ثابتة: ${Math.round(m.fixedTotal).toLocaleString('ar-SA')} (${m.fixedPaidCount}/${m.fixedTotalCount}) + دورية: ${Math.round(m.periodicTotal).toLocaleString('ar-SA')} ر.س`;
     }
 
-    if ($('#hbFreeSurplusVal')) $('#hbFreeSurplusVal').textContent = fmt(m.freeSurplus);
+    if ($('#hbAllowanceAndEnvelopesVal')) $('#hbAllowanceAndEnvelopesVal').textContent = fmt(m.allowanceAndEnvelopesTotal);
+    if ($('#hbAllowanceAndEnvelopesSub')) {
+      $('#hbAllowanceAndEnvelopesSub').textContent = `مصروفي: ${Math.round(m.wifeAllowance).toLocaleString('ar-SA')} + أظرف: ${Math.round(m.envelopesLimitTotal).toLocaleString('ar-SA')} ر.س`;
+    }
+
+    const surplusValEl = $('#hbFreeSurplusVal');
     const surplusTile = $('#hbSurplusTile');
     const surplusBadge = $('#hbFreeSurplusBadge');
-    if (surplusTile) {
-      surplusTile.classList.toggle('is-positive', m.freeSurplus >= 0);
-      surplusTile.classList.toggle('is-negative', m.freeSurplus < 0);
-    }
-    if (surplusBadge) {
-      if (m.income === 0) {
+    if (m.baseSalary === 0) {
+      if (surplusValEl) {
+        surplusValEl.textContent = '✨ أدخلي راتب زوجكِ الأساسي لحساب المتبقي';
+        surplusValEl.classList.add('is-calm-msg');
+      }
+      if (surplusTile) {
+        surplusTile.classList.remove('is-positive', 'is-negative');
+        surplusTile.classList.add('is-calm');
+      }
+      if (surplusBadge) {
         surplusBadge.className = 'badge badge-sky';
-        surplusBadge.textContent = 'أدخلي الدخل لحساب الفائض ✨';
-      } else if (m.freeSurplus >= 0) {
-        surplusBadge.className = 'badge badge-mint';
-        surplusBadge.textContent = 'فائض إيجابي للادخار ✨';
-      } else {
-        surplusBadge.className = 'badge badge-rose';
-        surplusBadge.textContent = `تجاوز الدخل بـ ${Math.abs(m.freeSurplus).toLocaleString('ar-SA')} ر.س 🤍`;
+        surplusBadge.textContent = 'بانتظار الراتب الأساسي 🤍';
+      }
+    } else {
+      if (surplusValEl) {
+        surplusValEl.textContent = fmt(m.freeSurplus);
+        surplusValEl.classList.remove('is-calm-msg');
+      }
+      if (surplusTile) {
+        surplusTile.classList.remove('is-calm');
+        surplusTile.classList.toggle('is-positive', m.freeSurplus >= 0);
+        surplusTile.classList.toggle('is-negative', m.freeSurplus < 0);
+      }
+      if (surplusBadge) {
+        if (m.freeSurplus >= 0) {
+          surplusBadge.className = 'badge badge-mint';
+          surplusBadge.textContent = 'متبقي إيجابي للادخار ✨';
+        } else {
+          surplusBadge.className = 'badge badge-rose';
+          surplusBadge.textContent = `تجاوز الدخل بـ ${Math.abs(m.freeSurplus).toLocaleString('ar-SA')} ر.س 🤍`;
+        }
       }
     }
 
-    if ($('#hbBillsProgressBadge')) {
-      $('#hbBillsProgressBadge').textContent = `تم سداد ${m.billsPaidCount} من ${m.billsTotalCount} التزامات (المتبقي للسداد: ${Math.round(m.billsRemainingAmount).toLocaleString('ar-SA')} ر.س)`;
-      $('#hbBillsProgressBadge').className = `badge ${m.billsPaidCount === m.billsTotalCount && m.billsTotalCount > 0 ? 'badge-mint' : 'badge-sky'}`;
-    }
-
-    if ($('#hbSinkingMonthlyBadge')) {
-      $('#hbSinkingMonthlyBadge').textContent = `حصة الشهر: ${Math.round(m.sinkingMonthlyTotal).toLocaleString('ar-SA')} ر.س`;
-    }
-    if ($('#hbPeriodicCareLinkBadge')) {
-      $('#hbPeriodicCareLinkBadge').textContent = `${Math.round(m.periodicCare.total).toLocaleString('ar-SA')} ر.س / شهر`;
-    }
-    if ($('#hbPeriodicCareLinkSub')) {
-      $('#hbPeriodicCareLinkSub').textContent = m.periodicCare.count > 0
-        ? `محسوبة تلقائياً من ${m.periodicCare.count} بنود في قائمة العناية الدورية`
-        : 'لا توجد بنود عناية دورية مسجلة حالياً في تبويب صحتي';
+    if ($('#hbGroupsSummaryBadge')) {
+      $('#hbGroupsSummaryBadge').textContent = `إجمالي الالتزامات والمخصصات: ${fmt(m.fixedAndPeriodicTotal)}`;
     }
     if ($('#hbEnvelopesSummaryBadge')) {
       $('#hbEnvelopesSummaryBadge').textContent = `المصروف: ${Math.round(m.envelopesSpentTotal).toLocaleString('ar-SA')} / السقف: ${Math.round(m.envelopesLimitTotal).toLocaleString('ar-SA')} ر.س`;
     }
   };
+
+  const hbOpenGroups = new Set();
 
   const renderHouseholdBudget = () => {
     if (!$('#householdBudgetCard')) return;
@@ -21746,48 +23470,101 @@ window.AuraApp = (() => {
       $('#hbNewMonthBanner').classList.toggle('hidden', !isNewMonthPending);
     }
 
-    // Sync top & personal inputs only if not actively focused
+    // Sync top & allowance inputs only if not actively focused
     const setIdleVal = (sel, val) => {
       const el = $(sel);
       if (el && document.activeElement !== el) el.value = val;
     };
-    setIdleVal('#hbMonthlyIncomeInput', hb.monthlyIncome || '');
-    setIdleVal('#hbPersonalPctInput', hb.personalFunAllowance.suggestedPct);
-    if ($('#hbSuggestPctLabel')) $('#hbSuggestPctLabel').textContent = hb.personalFunAllowance.suggestedPct;
-    setIdleVal('#hbWifeLimitInput', hb.personalFunAllowance.wifeLimit);
-    setIdleVal('#hbHusbandLimitInput', hb.personalFunAllowance.husbandLimit);
+    setIdleVal('#hbHusbandBaseSalaryInput', hb.husbandBaseSalary || '');
+    setIdleVal('#hbWifeAllowanceInput', hb.wifeAllowance);
 
     updateHouseholdBudgetKpis();
 
-    // Section 1: Fixed Bills
-    const billsEl = $('#hbFixedBillsList');
-    if (billsEl) {
-      const bills = hb.fixedBills || [];
-      billsEl.innerHTML = bills.length
-        ? bills
+    // Side Income Log List
+    const sideLogEl = $('#hbSideIncomeLogList');
+    if (sideLogEl) {
+      const log = hb.sideIncomeLog || [];
+      sideLogEl.innerHTML = log.length
+        ? log
+            .slice()
+            .reverse()
             .map(
-              (b) => `
-          <div class="hb-bill-row ${b.paid ? 'checked' : ''}">
-            <div class="check-left" data-hb-toggle-bill="${escapeHtml(String(b.id))}" style="flex:1; min-width:0;">
-              <span class="custom-check">${b.paid ? '✓' : ''}</span>
-              <span class="check-text">${escapeHtml(b.name)}</span>
-            </div>
-            <div class="hb-bill-amount-wrap">
-              <input type="number" class="hb-bill-amount-input" min="0" step="10" value="${Number(b.amount) || 0}" data-hb-bill-amount="${escapeHtml(String(b.id))}" aria-label="مبلغ ${escapeHtml(b.name)}" />
-              <span class="text-muted" style="font-size:0.75rem;">ر.س</span>
-              <button type="button" class="btn btn-sm" data-hb-del-bill="${escapeHtml(String(b.id))}" title="حذف الالتزام">✕</button>
-            </div>
+              (entry) => `
+          <div class="hb-side-chip">
+            <span>🚗 <strong class="text-gold">+${Number(entry.amount || 0).toLocaleString('ar-SA')} ر.س</strong> • ${escapeHtml(entry.note || 'توصيل')}${entry.date ? ` <span class="text-muted">(${escapeHtml(entry.date)})</span>` : ''}</span>
+            <button type="button" class="btn btn-sm hb-chip-del" data-hb-del-side="${escapeHtml(String(entry.id))}" title="حذف الإضافة">✕</button>
           </div>`
             )
             .join('')
-        : '<p class="text-muted">لا توجد التزامات ثابتة مسجلة — أضيفي أول التزام من الأسفل 📋</p>';
+        : '<span class="text-muted" style="font-size:0.79rem;">لا توجد إضافات جانبية مسجلة هذا الشهر بعد — سجّلي أي دخل توصيل أو إضافي فور وصوله 🚗✨</span>';
     }
 
-    // Section 2: Periodic Sinking Funds (Cat 4-month order + custom)
-    const sfEl = $('#hbSinkingFundsList');
-    if (sfEl) {
+    // Collapsible Fixed Groups + Periodic Group (<details class="hb-group-details">)
+    const groupsContainer = $('#hbFixedGroupsList');
+    if (groupsContainer) {
+      // Capture currently open groups before re-rendering
+      groupsContainer.querySelectorAll('details.hb-group-details[data-hb-group-key]').forEach((d) => {
+        const key = d.dataset.hbGroupKey;
+        if (d.open) hbOpenGroups.add(key);
+        else hbOpenGroups.delete(key);
+      });
+
+      const fixedGroupsHtml = (hb.fixedGroups || [])
+        .map((grp) => {
+          const items = grp.items || [];
+          const grpTotal = items.reduce((s, it) => s + Math.max(0, Number(it.amount) || 0), 0);
+          const grpPaid = items.filter((it) => Boolean(it.paid)).length;
+          const allPaid = items.length > 0 && grpPaid === items.length;
+          const isOpen = hbOpenGroups.has(grp.id);
+          return `
+        <details class="hb-group-details" data-hb-group-key="${escapeHtml(String(grp.id))}" ${isOpen ? 'open' : ''}>
+          <summary class="hb-group-summary">
+            <div class="hb-group-summary-title">
+              <span class="hb-group-chevron" aria-hidden="true">▾</span>
+              <strong>${escapeHtml(grp.icon || '📋')} ${escapeHtml(grp.title)}</strong>
+            </div>
+            <div class="hb-group-summary-meta">
+              <span class="badge badge-gold">${grpTotal.toLocaleString('ar-SA')} ر.س</span>
+              <span class="badge ${allPaid ? 'badge-mint' : 'badge-sky'}">${allPaid ? `✓ سُدد الكل (${grpPaid}/${items.length})` : `سُدد ${grpPaid}/${items.length}`}</span>
+            </div>
+          </summary>
+          <div class="hb-group-body">
+            <div class="check-list mb-10">
+              ${
+                items.length
+                  ? items
+                      .map(
+                        (it) => `
+                  <div class="hb-bill-row ${it.paid ? 'checked' : ''}">
+                    <button type="button" class="hb-paid-toggle" data-hb-toggle-gitem="${escapeHtml(String(grp.id))}:${escapeHtml(String(it.id))}" title="${it.paid ? 'إلغاء السداد' : 'تحديد كمسدد'}" aria-label="حالة سداد ${escapeHtml(it.name)}">
+                      <span class="custom-check">${it.paid ? '✓' : ''}</span>
+                    </button>
+                    <input type="text" class="hb-gitem-name-input" value="${escapeHtml(it.name)}" data-hb-gitem-name="${escapeHtml(String(grp.id))}:${escapeHtml(String(it.id))}" aria-label="اسم البند" />
+                    <div class="hb-bill-amount-wrap">
+                      <input type="number" class="hb-bill-amount-input" min="0" step="10" value="${Number(it.amount) || 0}" data-hb-gitem-amount="${escapeHtml(String(grp.id))}:${escapeHtml(String(it.id))}" aria-label="مبلغ ${escapeHtml(it.name)}" />
+                      <span class="text-muted" style="font-size:0.75rem;">ر.س</span>
+                      <button type="button" class="btn btn-sm" data-hb-del-gitem="${escapeHtml(String(grp.id))}:${escapeHtml(String(it.id))}" title="حذف البند">✕</button>
+                    </div>
+                  </div>`
+                      )
+                      .join('')
+                  : '<p class="text-muted" style="font-size:0.82rem;">لا توجد بنود فرعية في هذه المجموعة بعد.</p>'
+              }
+            </div>
+            <div class="hb-add-row">
+              <input type="text" placeholder="بند فرعي جديد (مثلاً: اشتراك...)" data-hb-new-gitem-name="${escapeHtml(String(grp.id))}" />
+              <input type="number" min="0" step="10" placeholder="المبلغ" class="hb-mini-num" data-hb-new-gitem-amount="${escapeHtml(String(grp.id))}" />
+              <button type="button" class="btn btn-sm btn-primary" data-hb-add-gitem="${escapeHtml(String(grp.id))}">+ إضافة بند</button>
+            </div>
+          </div>
+        </details>`;
+        })
+        .join('');
+
+      // Group 3: Periodic Allocations (Cat 4-month order + custom sinking funds + Periodic Care live link)
       const funds = hb.sinkingFunds || [];
-      sfEl.innerHTML = funds.length
+      const periodicOpen = hbOpenGroups.has('hb-group-periodic');
+      const sinkingHtml = funds.length
         ? funds
             .map((sf) => {
               const target = Math.max(0, Number(sf.targetAmount) || 0);
@@ -21798,8 +23575,8 @@ window.AuraApp = (() => {
               const isReady = target > 0 && saved >= target;
               return `
           <div class="hb-sf-card ${isReady ? 'is-ready' : ''}">
-            <div class="flex-between" style="gap:8px;">
-              <strong style="font-size:0.9rem;">${escapeHtml(sf.name)}</strong>
+            <div class="flex-between" style="gap:8px; flex-wrap:wrap;">
+              <input type="text" class="hb-inline-title-input" value="${escapeHtml(sf.name)}" data-hb-sf-name="${escapeHtml(String(sf.id))}" aria-label="اسم المخصص الدوري" />
               <div class="flex-gap" style="flex-shrink:0;">
                 <span class="badge ${isReady ? 'badge-mint' : 'badge-plum'}">${isReady ? '🎉 جاهزة للطلب!' : `حصة الشهر: ${monthlyShare.toLocaleString('ar-SA')} ر.س`}</span>
                 <button type="button" class="btn btn-sm" data-hb-del-sf="${escapeHtml(String(sf.id))}" title="حذف المخصص">✕</button>
@@ -21831,10 +23608,46 @@ window.AuraApp = (() => {
           </div>`;
             })
             .join('')
-        : '<p class="text-muted">لا توجد مخصصات دورية بعد — أضيفي طلبية القطة أو أي هدف دوري 🐱📦</p>';
+        : '<p class="text-muted" style="font-size:0.82rem;">لا توجد مخصصات دورية بعد — أضيفي طلبية القطة أو أي هدف دوري 🐱📦</p>';
+
+      const periodicGroupHtml = `
+        <details class="hb-group-details" data-hb-group-key="hb-group-periodic" ${periodicOpen ? 'open' : ''}>
+          <summary class="hb-group-summary">
+            <div class="hb-group-summary-title">
+              <span class="hb-group-chevron" aria-hidden="true">▾</span>
+              <strong>🐱💅 مجموعة المخصصات الدورية</strong>
+            </div>
+            <div class="hb-group-summary-meta">
+              <span class="badge badge-plum">${Math.round(m.periodicTotal).toLocaleString('ar-SA')} ر.س / شهر</span>
+              <span class="badge badge-peach">القطة + العناية الدورية</span>
+            </div>
+          </summary>
+          <div class="hb-group-body">
+            <div class="hb-care-link-strip mb-10">
+              <div>
+                <strong>💅 العناية الدورية (مربوطة تلقائياً من تبويب صحتي)</strong>
+                <div class="text-muted" style="font-size:0.76rem;">
+                  ${m.periodicCare.count > 0 ? `محسوبة تلقائياً من ${m.periodicCare.count} بنود في قائمة العناية الدورية` : 'لا توجد بنود عناية دورية مسجلة حالياً في تبويب صحتي'}
+                </div>
+              </div>
+              <span class="badge badge-peach">${Math.round(m.periodicCare.total).toLocaleString('ar-SA')} ر.س / شهر</span>
+            </div>
+
+            <div class="hb-sinking-list mb-10">${sinkingHtml}</div>
+
+            <div class="hb-add-row hb-add-sf-row">
+              <input type="text" placeholder="مخصص دوري جديد (مثلاً: صيانة سيارة، هدايا...)" data-hb-new-sf-name />
+              <input type="number" min="1" step="50" placeholder="التكلفة (ر.س)" class="hb-mini-num" data-hb-new-sf-target />
+              <input type="number" min="1" max="36" value="4" placeholder="أشهر" class="hb-micro-num" title="كل كم شهر؟" data-hb-new-sf-months />
+              <button type="button" class="btn btn-sm btn-primary" data-hb-add-sf>+ مخصص</button>
+            </div>
+          </div>
+        </details>`;
+
+      groupsContainer.innerHTML = fixedGroupsHtml + periodicGroupHtml;
     }
 
-    // Section 3: Shared Household Envelopes
+    // Section 3: Shared Household Envelopes (inline editable name & limit)
     const envEl = $('#hbEnvelopesList');
     if (envEl) {
       const envs = hb.envelopes || [];
@@ -21850,8 +23663,8 @@ window.AuraApp = (() => {
               const stateCls = isOver ? 'is-over' : isWarn ? 'is-warning' : '';
               return `
           <div class="hb-env-card ${stateCls}">
-            <div class="flex-between" style="gap:6px;">
-              <strong style="font-size:0.9rem;">${escapeHtml(env.name)}</strong>
+            <div class="flex-between" style="gap:6px; flex-wrap:wrap;">
+              <input type="text" class="hb-inline-title-input" value="${escapeHtml(env.name)}" data-hb-env-name="${escapeHtml(String(env.id))}" aria-label="اسم ظرف المصروف" />
               <div class="flex-gap" style="flex-shrink:0;">
                 <span class="badge ${isOver ? 'badge-rose' : isWarn ? 'badge-gold' : 'badge-mint'}">
                   ${isOver ? `تجاوز بـ ${Math.abs(remaining).toLocaleString('ar-SA')} ر.س` : `متبقي ${remaining.toLocaleString('ar-SA')} ر.س`}
@@ -22028,118 +23841,121 @@ window.AuraApp = (() => {
       showToast('🐱 تم تحديث مخزون قطتكِ الصغيرة!');
     });
 
-    // ---- v53: Comprehensive Household Monthly Budget Events ----
-    if ($('#hbMonthlyIncomeInput')) {
-      $('#hbMonthlyIncomeInput').addEventListener('input', (e) => {
+    // ---- v54: Comprehensive Household Monthly Budget Events (Husband Income + Side Income + Collapsible Groups + Wife Allowance) ----
+    if ($('#hbHusbandBaseSalaryInput')) {
+      $('#hbHusbandBaseSalaryInput').addEventListener('input', (e) => {
         const hb = ensureHouseholdBudgetState();
-        hb.monthlyIncome = Math.max(0, Number(e.target.value) || 0);
+        hb.husbandBaseSalary = Math.max(0, Number(e.target.value) || 0);
         saveState();
         updateHouseholdBudgetKpis();
         if (App.renderCollapsedCards) App.renderCollapsedCards();
       });
     }
 
-    if ($('#hbPersonalPctInput')) {
-      $('#hbPersonalPctInput').addEventListener('input', (e) => {
+    if ($('#hbWifeAllowanceInput')) {
+      $('#hbWifeAllowanceInput').addEventListener('input', (e) => {
         const hb = ensureHouseholdBudgetState();
-        const pct = Math.max(1, Math.min(40, Number(e.target.value) || 10));
-        hb.personalFunAllowance.suggestedPct = pct;
-        if ($('#hbSuggestPctLabel')) $('#hbSuggestPctLabel').textContent = pct;
-        saveState();
-      });
-    }
-
-    if ($('#hbWifeLimitInput')) {
-      $('#hbWifeLimitInput').addEventListener('input', (e) => {
-        const hb = ensureHouseholdBudgetState();
-        hb.personalFunAllowance.wifeLimit = Math.max(0, Number(e.target.value) || 0);
+        hb.wifeAllowance = Math.max(0, Number(e.target.value) || 0);
         saveState();
         updateHouseholdBudgetKpis();
         if (App.renderCollapsedCards) App.renderCollapsedCards();
       });
     }
 
-    if ($('#hbHusbandLimitInput')) {
-      $('#hbHusbandLimitInput').addEventListener('input', (e) => {
+    // Transfer Wife Allowance directly to Wallet 1 (essentialsBalance / savingsBalance / treatBalance)
+    if ($('#hbTransferAllowanceBtn')) {
+      $('#hbTransferAllowanceBtn').addEventListener('click', (e) => {
         const hb = ensureHouseholdBudgetState();
-        hb.personalFunAllowance.husbandLimit = Math.max(0, Number(e.target.value) || 0);
-        saveState();
-        updateHouseholdBudgetKpis();
-        if (App.renderCollapsedCards) App.renderCollapsedCards();
-      });
-    }
-
-    if ($('#hbAutoSuggestPersonalBtn')) {
-      $('#hbAutoSuggestPersonalBtn').addEventListener('click', (e) => {
-        const m = computeHouseholdBudgetMetrics();
-        if (m.income <= 0) {
-          if ($('#hbMonthlyIncomeInput')) $('#hbMonthlyIncomeInput').focus();
-          return showToast('أدخلي إجمالي الدخل الشهري المشترك أولاً لاقتراح الحد المناسب 🤍');
+        const amount = Math.max(0, Number(hb.wifeAllowance) || 0);
+        if (amount <= 0) {
+          if ($('#hbWifeAllowanceInput')) $('#hbWifeAllowanceInput').focus();
+          return showToast('حدّدي مبلغ مصروفكِ الشخصي أولاً 🌸');
         }
-        const pct = Math.max(1, Math.min(40, Number(m.hb.personalFunAllowance.suggestedPct) || 10));
-        const baseAmount = m.surplusBeforePersonal > 0 ? m.surplusBeforePersonal : m.income;
-        const suggested = Math.max(50, Math.round((baseAmount * (pct / 100)) / 10) * 10);
-        m.hb.personalFunAllowance.wifeLimit = suggested;
-        m.hb.personalFunAllowance.husbandLimit = suggested;
+        const f = App.state.finance;
+        const pE = Math.max(0, Number(f.pctEssentials) || 0);
+        const pS = Math.max(0, Number(f.pctSavings) || 0);
+        const pT = Math.max(0, Number(f.pctTreat) || 0);
+        const sumPct = pE + pS + pT;
+        const prevE = Number(f.essentialsBalance) || 0;
+        const prevS = Number(f.savingsBalance) || 0;
+        const prevT = Number(f.treatBalance) || 0;
+        let addE = 0;
+        let addS = 0;
+        let addT = 0;
+        if (sumPct === 100) {
+          addE = Math.round((amount * pE) / 100);
+          addS = Math.round((amount * pS) / 100);
+          addT = amount - addE - addS;
+        } else {
+          addE = Math.round(amount * 0.5);
+          addT = amount - addE;
+        }
+        f.essentialsBalance = prevE + addE;
+        f.savingsBalance = prevS + addS;
+        f.treatBalance = prevT + addT;
+        if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
         saveState();
-        burstSparkles(e.clientX, e.clientY);
-        renderHouseholdBudget();
+        renderFinance();
+        if (App.renderOverview) App.renderOverview();
         if (App.renderCollapsedCards) App.renderCollapsedCards();
-        showToast(`🤍✨ تم ضبط الحد الشخصي العادل لكلٍ منكما على ${suggested.toLocaleString('ar-SA')} ر.س (${pct}%)`);
+        showToast(`🌸💸 تم تحويل ${amount.toLocaleString('ar-SA')} ر.س إلى محفظتكِ الخاصة بنجاح!`, {
+          onUndo: () => {
+            f.essentialsBalance = prevE;
+            f.savingsBalance = prevS;
+            f.treatBalance = prevT;
+            saveState();
+            renderFinance();
+            if (App.renderOverview) App.renderOverview();
+            if (App.renderCollapsedCards) App.renderCollapsedCards();
+            showToast('↩️ تم التراجع عن تحويل المصروف');
+          }
+        });
       });
     }
 
-    // Add Fixed Bill
-    const addFixedBill = (e) => {
-      const nameEl = $('#hbNewBillNameInput');
-      const amtEl = $('#hbNewBillAmountInput');
-      const name = nameEl ? nameEl.value.trim() : '';
-      if (!name) return showToast('اكتبي اسم الالتزام الثابت أولاً 📋');
-      const amount = Math.max(0, Number(amtEl && amtEl.value) || 0);
+    // Add Side Income (Delivery / Extra)
+    const addSideIncome = (e) => {
+      const amtEl = $('#hbSideAmountInput');
+      const noteEl = $('#hbSideNoteInput');
+      let amount = amtEl ? Number(amtEl.value) : 0;
+      let note = noteEl ? noteEl.value.trim() : '';
+      if (!amount || amount <= 0) {
+        const entered = window.prompt('أدخلي مبلغ الدخل الجانبي / التوصيل بالريال السعودي:', '120');
+        if (entered === null) return;
+        amount = Number(entered);
+      }
+      if (!amount || amount <= 0 || Number.isNaN(amount)) {
+        return showToast('أدخلي مبلغاً صحيحاً بالريال 🚗');
+      }
+      if (!note) note = 'توصيل';
       const hb = ensureHouseholdBudgetState();
-      hb.fixedBills.push({ id: `fb-${Date.now()}`, name, amount, paid: false });
-      if (nameEl) nameEl.value = '';
+      const entry = {
+        id: `side-${Date.now()}`,
+        amount: Math.round(amount),
+        note,
+        date: todayISO()
+      };
+      hb.sideIncomeLog.push(entry);
+      hb.husbandSideIncome = hb.sideIncomeLog.reduce((s, x) => s + Math.max(0, Number(x.amount) || 0), 0);
       if (amtEl) amtEl.value = '';
+      if (noteEl) noteEl.value = '';
       if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
       saveState();
       renderHouseholdBudget();
       if (App.renderCollapsedCards) App.renderCollapsedCards();
-      showToast(`📋 تمت إضافة "${name}" إلى الفواتير الثابتة`);
+      showToast(`🚗✨ تمت إضافة +${entry.amount.toLocaleString('ar-SA')} ر.س (${entry.note}) لدخل الشهر`);
     };
-    if ($('#hbAddBillBtn')) $('#hbAddBillBtn').addEventListener('click', addFixedBill);
-    if ($('#hbNewBillNameInput')) {
-      $('#hbNewBillNameInput').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') { e.preventDefault(); addFixedBill(e); }
+    if ($('#hbAddSideIncomeBtn')) $('#hbAddSideIncomeBtn').addEventListener('click', addSideIncome);
+    if ($('#hbSideAmountInput')) {
+      $('#hbSideAmountInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); addSideIncome(e); }
       });
     }
-
-    // Add Sinking Fund
-    const addSinkingFund = (e) => {
-      const nameEl = $('#hbNewSfNameInput');
-      const targetEl = $('#hbNewSfTargetInput');
-      const monthsEl = $('#hbNewSfMonthsInput');
-      const name = nameEl ? nameEl.value.trim() : '';
-      const targetAmount = Math.max(0, Number(targetEl && targetEl.value) || 0);
-      const cycleMonths = Math.max(1, parseInt(monthsEl && monthsEl.value, 10) || 4);
-      if (!name || targetAmount <= 0) return showToast('أدخلي اسم المخصص الدوري وتكلفته بالريال 🐱📦');
-      const hb = ensureHouseholdBudgetState();
-      hb.sinkingFunds.push({
-        id: `sf-${Date.now()}`,
-        name,
-        cycleMonths,
-        targetAmount,
-        savedAmount: 0
+    if ($('#hbSideNoteInput')) {
+      $('#hbSideNoteInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); addSideIncome(e); }
       });
-      if (nameEl) nameEl.value = '';
-      if (targetEl) targetEl.value = '';
-      if (monthsEl) monthsEl.value = '4';
-      if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
-      saveState();
-      renderHouseholdBudget();
-      if (App.renderCollapsedCards) App.renderCollapsedCards();
-      showToast(`📦 تمت إضافة المخصص الدوري "${name}" (كل ${cycleMonths} أشهر)`);
-    };
-    if ($('#hbAddSfBtn')) $('#hbAddSfBtn').addEventListener('click', addSinkingFund);
+    }
 
     // Add Household Envelope
     const addEnvelope = (e) => {
@@ -22165,30 +23981,45 @@ window.AuraApp = (() => {
       });
     }
 
-    // Smart New-Month Reset (resets bills paid & envelopes spent, preserves sinkingFunds!)
+    // Smart New-Month Reset (resets fixedGroups paid, envelopes spent, sideIncome & sideIncomeLog; preserves baseSalary, limits, wifeAllowance & sinkingFunds!)
     const resetHouseholdNewMonth = (e) => {
       const hb = ensureHouseholdBudgetState();
       const prevSnapshot = {
         lastResetMonth: hb.lastResetMonth,
-        billsPaid: hb.fixedBills.map((b) => ({ id: b.id, paid: b.paid })),
-        envSpent: hb.envelopes.map((env) => ({ id: env.id, spent: env.spent }))
+        husbandSideIncome: hb.husbandSideIncome,
+        sideIncomeLog: JSON.parse(JSON.stringify(hb.sideIncomeLog || [])),
+        groupsPaid: (hb.fixedGroups || []).map((g) => ({
+          id: g.id,
+          items: (g.items || []).map((it) => ({ id: it.id, paid: it.paid }))
+        })),
+        envSpent: (hb.envelopes || []).map((env) => ({ id: env.id, spent: env.spent }))
       };
-      hb.fixedBills.forEach((b) => { b.paid = false; });
-      hb.envelopes.forEach((env) => { env.spent = 0; });
+      (hb.fixedGroups || []).forEach((g) => {
+        (g.items || []).forEach((it) => { it.paid = false; });
+      });
+      (hb.envelopes || []).forEach((env) => { env.spent = 0; });
+      hb.husbandSideIncome = 0;
+      hb.sideIncomeLog = [];
       hb.lastResetMonth = todayISO().slice(0, 7);
       if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
       saveState();
       renderHouseholdBudget();
       if (App.renderCollapsedCards) App.renderCollapsedCards();
-      showToast('↺ تم تصفير الفواتير والأظرف لبداية شهر جديد مع الحفاظ على رصيد ادخار القطة 🐱✨', {
+      showToast('↺ تم تصفير السداد والأظرف والدخل الجانبي لشهر جديد مع الحفاظ على الراتب الأساسي والقالب ورصيد القطة 🐱✨', {
         onUndo: () => {
           hb.lastResetMonth = prevSnapshot.lastResetMonth;
-          prevSnapshot.billsPaid.forEach((p) => {
-            const found = hb.fixedBills.find((b) => b.id === p.id);
-            if (found) found.paid = p.paid;
+          hb.husbandSideIncome = prevSnapshot.husbandSideIncome;
+          hb.sideIncomeLog = prevSnapshot.sideIncomeLog;
+          prevSnapshot.groupsPaid.forEach((gp) => {
+            const grp = (hb.fixedGroups || []).find((g) => g.id === gp.id);
+            if (!grp) return;
+            gp.items.forEach((p) => {
+              const found = (grp.items || []).find((it) => it.id === p.id);
+              if (found) found.paid = p.paid;
+            });
           });
           prevSnapshot.envSpent.forEach((p) => {
-            const found = hb.envelopes.find((env) => env.id === p.id);
+            const found = (hb.envelopes || []).find((env) => env.id === p.id);
             if (found) found.spent = p.spent;
           });
           saveState();
@@ -22207,12 +24038,38 @@ window.AuraApp = (() => {
       if (!hbCard) return;
       const hb = ensureHouseholdBudgetState();
 
-      const toggleBill = e.target.closest('[data-hb-toggle-bill]');
-      if (toggleBill) {
-        const bill = hb.fixedBills.find((b) => String(b.id) === String(toggleBill.dataset.hbToggleBill));
-        if (bill) {
-          bill.paid = !bill.paid;
-          if (bill.paid) burstSparkles(e.clientX, e.clientY);
+      // Delete side income entry
+      const delSide = e.target.closest('[data-hb-del-side]');
+      if (delSide) {
+        const idx = (hb.sideIncomeLog || []).findIndex((x) => String(x.id) === String(delSide.dataset.hbDelSide));
+        if (idx >= 0) {
+          const [removed] = hb.sideIncomeLog.splice(idx, 1);
+          hb.husbandSideIncome = hb.sideIncomeLog.reduce((s, x) => s + Math.max(0, Number(x.amount) || 0), 0);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(`🗑️ تم حذف إضافة "${removed.note}" (+${removed.amount} ر.س)`, {
+            onUndo: () => {
+              hb.sideIncomeLog.splice(idx, 0, removed);
+              hb.husbandSideIncome = hb.sideIncomeLog.reduce((s, x) => s + Math.max(0, Number(x.amount) || 0), 0);
+              saveState();
+              renderHouseholdBudget();
+              if (App.renderCollapsedCards) App.renderCollapsedCards();
+            }
+          });
+        }
+        return;
+      }
+
+      // Toggle paid on a fixed group sub-item
+      const toggleGItem = e.target.closest('[data-hb-toggle-gitem]');
+      if (toggleGItem) {
+        const [grpId, itemId] = String(toggleGItem.dataset.hbToggleGitem || '').split(':');
+        const grp = (hb.fixedGroups || []).find((g) => String(g.id) === grpId);
+        const item = grp && (grp.items || []).find((it) => String(it.id) === itemId);
+        if (item) {
+          item.paid = !item.paid;
+          if (item.paid) burstSparkles(e.clientX, e.clientY);
           saveState();
           renderHouseholdBudget();
           if (App.renderCollapsedCards) App.renderCollapsedCards();
@@ -22220,23 +24077,77 @@ window.AuraApp = (() => {
         return;
       }
 
-      const delBill = e.target.closest('[data-hb-del-bill]');
-      if (delBill) {
-        const idx = hb.fixedBills.findIndex((b) => String(b.id) === String(delBill.dataset.hbDelBill));
-        if (idx >= 0) {
-          const [removed] = hb.fixedBills.splice(idx, 1);
-          saveState();
-          renderHouseholdBudget();
-          if (App.renderCollapsedCards) App.renderCollapsedCards();
-          showToast(`🗑️ تم حذف الالتزام "${removed.name}"`, {
-            onUndo: () => {
-              hb.fixedBills.splice(idx, 0, removed);
-              saveState();
-              renderHouseholdBudget();
-              if (App.renderCollapsedCards) App.renderCollapsedCards();
-            }
-          });
+      // Delete a fixed group sub-item
+      const delGItem = e.target.closest('[data-hb-del-gitem]');
+      if (delGItem) {
+        const [grpId, itemId] = String(delGItem.dataset.hbDelGitem || '').split(':');
+        const grp = (hb.fixedGroups || []).find((g) => String(g.id) === grpId);
+        if (grp && Array.isArray(grp.items)) {
+          const idx = grp.items.findIndex((it) => String(it.id) === itemId);
+          if (idx >= 0) {
+            const [removed] = grp.items.splice(idx, 1);
+            saveState();
+            renderHouseholdBudget();
+            if (App.renderCollapsedCards) App.renderCollapsedCards();
+            showToast(`🗑️ تم حذف البند "${removed.name}"`, {
+              onUndo: () => {
+                grp.items.splice(idx, 0, removed);
+                saveState();
+                renderHouseholdBudget();
+                if (App.renderCollapsedCards) App.renderCollapsedCards();
+              }
+            });
+          }
         }
+        return;
+      }
+
+      // Add a new sub-item to a fixed group
+      const addGItemBtn = e.target.closest('[data-hb-add-gitem]');
+      if (addGItemBtn) {
+        const grpId = addGItemBtn.dataset.hbAddGitem;
+        const grp = (hb.fixedGroups || []).find((g) => String(g.id) === String(grpId));
+        if (!grp) return;
+        const detailsEl = addGItemBtn.closest('details.hb-group-details');
+        const nameInput = detailsEl && detailsEl.querySelector(`[data-hb-new-gitem-name="${CSS.escape(String(grpId))}"]`);
+        const amtInput = detailsEl && detailsEl.querySelector(`[data-hb-new-gitem-amount="${CSS.escape(String(grpId))}"]`);
+        const name = nameInput ? nameInput.value.trim() : '';
+        if (!name) return showToast('اكتبي اسم البند الفرعي أولاً 📋');
+        const amount = Math.max(0, Number(amtInput && amtInput.value) || 0);
+        grp.items.push({ id: `fgi-${Date.now()}`, name, amount, paid: false });
+        hbOpenGroups.add(grp.id);
+        burstSparkles(e.clientX, e.clientY);
+        saveState();
+        renderHouseholdBudget();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast(`✨ تمت إضافة "${name}" داخل ${grp.title}`);
+        return;
+      }
+
+      // Add Sinking Fund inside Periodic Group
+      const addSfBtn = e.target.closest('[data-hb-add-sf]');
+      if (addSfBtn) {
+        const detailsEl = addSfBtn.closest('details.hb-group-details');
+        const nameEl = detailsEl && detailsEl.querySelector('[data-hb-new-sf-name]');
+        const targetEl = detailsEl && detailsEl.querySelector('[data-hb-new-sf-target]');
+        const monthsEl = detailsEl && detailsEl.querySelector('[data-hb-new-sf-months]');
+        const name = nameEl ? nameEl.value.trim() : '';
+        const targetAmount = Math.max(0, Number(targetEl && targetEl.value) || 0);
+        const cycleMonths = Math.max(1, parseInt(monthsEl && monthsEl.value, 10) || 4);
+        if (!name || targetAmount <= 0) return showToast('أدخلي اسم المخصص الدوري وتكلفته بالريال 🐱📦');
+        hb.sinkingFunds.push({
+          id: `sf-${Date.now()}`,
+          name,
+          cycleMonths,
+          targetAmount,
+          savedAmount: 0
+        });
+        hbOpenGroups.add('hb-group-periodic');
+        burstSparkles(e.clientX, e.clientY);
+        saveState();
+        renderHouseholdBudget();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast(`📦 تمت إضافة المخصص الدوري "${name}" (كل ${cycleMonths} أشهر)`);
         return;
       }
 
@@ -22362,7 +24273,7 @@ window.AuraApp = (() => {
         renderFinance();
         if (App.renderOverview) App.renderOverview();
         if (App.renderCollapsedCards) App.renderCollapsedCards();
-        showToast(`🗂️ تم تسجيل صرف ${amount.toLocaleString('ar-SA')} ر.س في "${env.name}" وربطه بالمحفظة الثانية ✨`, {
+        showToast(`🗂️ تم تسجيل صرف ${amount.toLocaleString('ar-SA')} ر.س في "${env.name}" وربطه بسجل مصروف البيت ✨`, {
           onUndo: () => {
             env.spent = prevEnvSpent;
             App.state.finance.homeWalletBalance = prevWalletBal;
@@ -22396,18 +24307,43 @@ window.AuraApp = (() => {
       }
     });
 
-    // Delegated Changes inside #householdBudgetCard (inline bill amounts, sinking targets/months, envelope limits)
+    // Delegated Changes inside #householdBudgetCard (inline group item names/amounts, sinking funds, envelope names/limits)
     document.addEventListener('change', (e) => {
       const hbCard = e.target.closest('#householdBudgetCard');
       if (!hbCard) return;
       const hb = ensureHouseholdBudgetState();
 
-      if (e.target.dataset && e.target.dataset.hbBillAmount) {
-        const bill = hb.fixedBills.find((b) => String(b.id) === String(e.target.dataset.hbBillAmount));
-        if (bill) {
-          bill.amount = Math.max(0, Number(e.target.value) || 0);
+      if (e.target.dataset && e.target.dataset.hbGitemName) {
+        const [grpId, itemId] = String(e.target.dataset.hbGitemName).split(':');
+        const grp = (hb.fixedGroups || []).find((g) => String(g.id) === grpId);
+        const item = grp && (grp.items || []).find((it) => String(it.id) === itemId);
+        const nextName = String(e.target.value || '').trim();
+        if (item && nextName) {
+          item.name = nextName;
           saveState();
-          updateHouseholdBudgetKpis();
+        }
+        return;
+      }
+
+      if (e.target.dataset && e.target.dataset.hbGitemAmount) {
+        const [grpId, itemId] = String(e.target.dataset.hbGitemAmount).split(':');
+        const grp = (hb.fixedGroups || []).find((g) => String(g.id) === grpId);
+        const item = grp && (grp.items || []).find((it) => String(it.id) === itemId);
+        if (item) {
+          item.amount = Math.max(0, Number(e.target.value) || 0);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+        }
+        return;
+      }
+
+      if (e.target.dataset && e.target.dataset.hbSfName) {
+        const sf = hb.sinkingFunds.find((x) => String(x.id) === String(e.target.dataset.hbSfName));
+        const nextName = String(e.target.value || '').trim();
+        if (sf && nextName) {
+          sf.name = nextName;
+          saveState();
           if (App.renderCollapsedCards) App.renderCollapsedCards();
         }
         return;
@@ -22431,6 +24367,16 @@ window.AuraApp = (() => {
           saveState();
           renderHouseholdBudget();
           if (App.renderCollapsedCards) App.renderCollapsedCards();
+        }
+        return;
+      }
+
+      if (e.target.dataset && e.target.dataset.hbEnvName) {
+        const env = hb.envelopes.find((x) => String(x.id) === String(e.target.dataset.hbEnvName));
+        const nextName = String(e.target.value || '').trim();
+        if (env && nextName) {
+          env.name = nextName;
+          saveState();
         }
         return;
       }
@@ -23540,8 +25486,8 @@ window.AuraApp = (() => {
 ## 6. js/kitchen-coffee.js
 
 - **المسار:** `js/kitchen-coffee.js`
-- **الوصف:** المطبخ، جداول الوجبات، منظّم خطة الأخصائي والتجهيز المسبق (وتيرة التجهيز، مستويات الطبخ، بصمة زوجي، موزّع تنويع البروتين والشوربات، حساب الصافي وإضافة للمقاضي، توليد خطوات يوم التجهيز، وتحليل صورة الخطة بالـ AI والاستيراد التلقائي من الحافظة)، مكتبتي التفاعلية، السعرات، والساوردو
-- **عدد الأسطر:** 7367 سطر | **الحجم:** 343.07 KB
+- **الوصف:** المطبخ، جداول الوجبات، منظّم خطة الأخصائي والتجهيز المسبق، مكتبتي التفاعلية، السعرات، الساوردو، وتوحيد أزرار الطيّ في #pickyEaterCard و[data-calories-card] و#foodWisdomCard كأيقونات صغيرة (▾/▴) في الزاوية اليسرى العلوية
+- **عدد الأسطر:** 7366 سطر | **الحجم:** 343.58 KB
 
 ```javascript
 /* ==========================================================================
@@ -24044,7 +25990,10 @@ window.AuraApp = (() => {
 
     const collapseBtn = $('#togglePickyCollapseBtn');
     if (collapseBtn) {
-      collapseBtn.textContent = isCollapsed ? '🔽 عرض' : '🔼 طيّ';
+      collapseBtn.classList.add('card-fold-btn');
+      collapseBtn.textContent = isCollapsed ? '▾' : '▴';
+      collapseBtn.title = isCollapsed ? 'عرض التفاصيل' : 'طيّ البطاقة';
+      collapseBtn.setAttribute('aria-label', isCollapsed ? 'عرض التفاصيل' : 'طيّ البطاقة');
       collapseBtn.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
     }
     if ($('#pickyCardBody')) {
@@ -24405,9 +26354,7 @@ window.AuraApp = (() => {
             <p class="card-sub">مرجع سريع لفوائد المكونات وآداب الطعام — مدمج تلقائياً في اقتراحات أطباق Google AI Mode</p>
           </div>
         </div>
-        <button type="button" class="btn btn-sm btn-gold" data-fw-toggle-collapse aria-expanded="${!foodWisdomCollapsed}">
-          ${foodWisdomCollapsed ? '🔽 فتح دليل حكمة الغذاء' : '🔼 طيّ'}
-        </button>
+        <button type="button" class="btn btn-sm card-fold-btn" data-fw-toggle-collapse aria-expanded="${!foodWisdomCollapsed}" title="${foodWisdomCollapsed ? 'فتح دليل حكمة الغذاء' : 'طيّ البطاقة'}" aria-label="${foodWisdomCollapsed ? 'فتح دليل حكمة الغذاء' : 'طيّ البطاقة'}">${foodWisdomCollapsed ? '▾' : '▴'}</button>
       </div>
 
       <div class="fw-body ${foodWisdomCollapsed ? 'hidden' : ''}">
@@ -24727,9 +26674,7 @@ window.AuraApp = (() => {
         <div class="flex-gap" style="flex-wrap:wrap;">
           <span class="badge badge-peach">🔥 ${totalCal} / ${calorieGoal}</span>
           <span class="badge badge-mint">💪 ${totalProt} / ${proteinGoal} جم</span>
-          <button type="button" class="btn btn-sm" data-cal-toggle-collapse aria-expanded="${!dc.collapsed}">
-            ${dc.collapsed ? '🔽 فتح المتتبع' : '🔼 طيّ'}
-          </button>
+          <button type="button" class="btn btn-sm card-fold-btn" data-cal-toggle-collapse aria-expanded="${!dc.collapsed}" title="${dc.collapsed ? 'فتح متتبع السعرات' : 'طيّ البطاقة'}" aria-label="${dc.collapsed ? 'فتح متتبع السعرات' : 'طيّ البطاقة'}">${dc.collapsed ? '▾' : '▴'}</button>
         </div>
       </div>
 
@@ -30918,7 +32863,7 @@ window.AuraApp = (() => {
 ## 7. js/health-lifestyle.js
 
 - **المسار:** `js/health-lifestyle.js`
-- **الوصف:** الصحة والمكملات، سجل InBody وأرشيف خططي الغذائية وقياسات InBody الموحد وتصدير HTML، قائمة العناية الدورية المربوطة حياً ببطاقة الميزانية الشهرية الشاملة v53، مختبر العناية الطبيعية، اللياقة، والمزامنة
+- **الوصف:** الصحة والمكملات، سجل InBody وأرشيف خططي الغذائية وقياسات InBody الموحد وتصدير HTML، قائمة العناية الدورية المربوطة حياً ببطاقة ميزانية البيت، مختبر العناية الطبيعية، اللياقة، والمزامنة
 - **عدد الأسطر:** 5022 سطر | **الحجم:** 238.03 KB
 
 ```javascript
@@ -36920,8 +38865,8 @@ window.AuraSpiritual = (() => {
 ## 9. sync.js
 
 - **المسار:** `sync.js`
-- **الوصف:** طبقة التخزين المحلي (SCHEMA_VERSION v11)، حفظ ومزامنة وترحيل finance.householdBudget دون مساس بأي بيانات سابقة، اللقطات التلقائية، وتصدير/استيراد JSON
-- **عدد الأسطر:** 1434 سطر | **الحجم:** 63.99 KB
+- **الوصف:** طبقة التخزين المحلي (SCHEMA_VERSION = 14)، حفظ ومزامنة وترحيل state.study (tracks، activeTrack، weeklyFocusTrack، languageSkills، coursesList، والدمج الآمن لمهام متجر أوراد البنفسج momStoreTasks دون حذف أي مهام سابقة)، اللقطات التلقائية، وتصدير/استيراد JSON
+- **عدد الأسطر:** 1597 سطر | **الحجم:** 71.56 KB
 
 ```javascript
 /* ==========================================================================
@@ -36940,7 +38885,7 @@ window.AuraSync = (() => {
   const SNAPSHOTS_KEY = 'auraflow_auto_snapshots_v1';
   const MAX_SNAPSHOTS = 5;
   const SNAPSHOT_INTERVAL_MS = 6 * 60 * 60 * 1000; // 6 hours
-  const SCHEMA_VERSION = 11;
+  const SCHEMA_VERSION = 14;
   const DEFAULT_SUPABASE_URL = '';
   const DEFAULT_SUPABASE_KEY = '';
   const SUPABASE_BACKUP_TABLE = 'auraflow_backup';
@@ -37135,33 +39080,105 @@ window.AuraSync = (() => {
       merged.finance.reverseTamara = base.finance.reverseTamara;
     }
 
-    // Ensure Comprehensive Household Monthly Budget (`finance.householdBudget`) stays intact across backups & cloud sync (v53 / SCHEMA v11)
+    // Ensure Comprehensive Household Monthly Budget (`finance.householdBudget`) stays intact across backups & cloud sync (v54 / SCHEMA v12)
     if (base.finance && base.finance.householdBudget) {
       const baseHb = base.finance.householdBudget;
       const parsedHb = (parsed.finance && parsed.finance.householdBudget && typeof parsed.finance.householdBudget === 'object')
         ? parsed.finance.householdBudget
         : {};
-      const parsedPfa = (parsedHb.personalFunAllowance && typeof parsedHb.personalFunAllowance === 'object')
-        ? parsedHb.personalFunAllowance
-        : {};
-      merged.finance.householdBudget = {
-        monthlyIncome: Math.max(0, Number(parsedHb.monthlyIncome) || 0),
-        lastResetMonth: typeof parsedHb.lastResetMonth === 'string' ? parsedHb.lastResetMonth : (baseHb.lastResetMonth || ''),
-        personalFunAllowance: {
-          suggestedPct: Math.max(0, Math.min(50, Number(parsedPfa.suggestedPct !== undefined ? parsedPfa.suggestedPct : baseHb.personalFunAllowance.suggestedPct) || 0)),
-          wifeLimit: Math.max(0, Number(parsedPfa.wifeLimit !== undefined ? parsedPfa.wifeLimit : baseHb.personalFunAllowance.wifeLimit) || 0),
-          husbandLimit: Math.max(0, Number(parsedPfa.husbandLimit !== undefined ? parsedPfa.husbandLimit : baseHb.personalFunAllowance.husbandLimit) || 0)
-        },
-        fixedBills: Array.isArray(parsedHb.fixedBills)
-          ? parsedHb.fixedBills
-              .filter((b) => b && typeof b === 'object' && String(b.name || '').trim())
-              .map((b, idx) => ({
-                id: b.id || `fb-${idx + 1}`,
+
+      // Migrate legacy v53 `monthlyIncome` -> `husbandBaseSalary` if `husbandBaseSalary` is not set yet
+      const baseSalary = parsedHb.husbandBaseSalary !== undefined
+        ? Math.max(0, Number(parsedHb.husbandBaseSalary) || 0)
+        : Math.max(0, Number(parsedHb.monthlyIncome) || 0);
+
+      // Sanitize sideIncomeLog & compute/sync husbandSideIncome
+      const sideIncomeLog = Array.isArray(parsedHb.sideIncomeLog)
+        ? parsedHb.sideIncomeLog
+            .filter((entry) => entry && typeof entry === 'object' && Number(entry.amount) > 0)
+            .map((entry, idx) => ({
+              id: entry.id || `side-${idx + 1}`,
+              amount: Math.max(0, Number(entry.amount) || 0),
+              note: String(entry.note || 'توصيل 🚗').trim() || 'توصيل 🚗',
+              date: typeof entry.date === 'string' ? entry.date : ''
+            }))
+        : [];
+      const sideLogSum = sideIncomeLog.reduce((s, e) => s + e.amount, 0);
+      const husbandSideIncome = sideIncomeLog.length > 0
+        ? sideLogSum
+        : Math.max(0, Number(parsedHb.husbandSideIncome) || 0);
+
+      // Migrate legacy v53 `personalFunAllowance.wifeLimit` -> `wifeAllowance`
+      const legacyWifeLimit = parsedHb.personalFunAllowance && typeof parsedHb.personalFunAllowance === 'object'
+        ? parsedHb.personalFunAllowance.wifeLimit
+        : undefined;
+      const wifeAllowance = parsedHb.wifeAllowance !== undefined
+        ? Math.max(0, Number(parsedHb.wifeAllowance) || 0)
+        : (legacyWifeLimit !== undefined ? Math.max(0, Number(legacyWifeLimit) || 0) : Math.max(0, Number(baseHb.wifeAllowance) || 500));
+
+      // Sanitize or migrate `fixedGroups` (preserving any v53 `fixedBills` amounts & custom bills)
+      let fixedGroups;
+      if (Array.isArray(parsedHb.fixedGroups) && parsedHb.fixedGroups.length) {
+        fixedGroups = parsedHb.fixedGroups
+          .filter((g) => g && typeof g === 'object' && String(g.title || '').trim())
+          .map((g, gIdx) => ({
+            id: g.id || `fg-${gIdx + 1}`,
+            icon: String(g.icon || '📋'),
+            title: String(g.title || '').trim(),
+            items: Array.isArray(g.items)
+              ? g.items
+                  .filter((it) => it && typeof it === 'object' && String(it.name || '').trim())
+                  .map((it, iIdx) => ({
+                    id: it.id || `fgi-${gIdx + 1}-${iIdx + 1}`,
+                    name: String(it.name || '').trim(),
+                    amount: Math.max(0, Number(it.amount) || 0),
+                    paid: Boolean(it.paid)
+                  }))
+              : []
+          }));
+      } else {
+        fixedGroups = baseHb.fixedGroups.map((g) => ({
+          ...g,
+          items: (g.items || []).map((it) => ({ ...it }))
+        }));
+        if (Array.isArray(parsedHb.fixedBills) && parsedHb.fixedBills.length) {
+          const idMap = {
+            'fb-rent': ['fg-home-bills', 'fgi-rent'],
+            'fb-elec': ['fg-home-bills', 'fgi-utilities'],
+            'fb-charity': ['fg-home-bills', 'fgi-charity'],
+            'fb-emergency': ['fg-home-bills', 'fgi-emergency'],
+            'fb-net': ['fg-telecom', 'fgi-home-net']
+          };
+          const homeGroup = fixedGroups.find((g) => g.id === 'fg-home-bills') || fixedGroups[0];
+          parsedHb.fixedBills.forEach((b, idx) => {
+            if (!b || typeof b !== 'object' || !String(b.name || '').trim()) return;
+            const mapped = idMap[b.id];
+            if (mapped) {
+              const grp = fixedGroups.find((g) => g.id === mapped[0]);
+              const item = grp && grp.items.find((it) => it.id === mapped[1]);
+              if (item) {
+                item.amount = Math.max(0, Number(b.amount) || 0);
+                item.paid = Boolean(b.paid);
+              }
+            } else if (homeGroup) {
+              homeGroup.items.push({
+                id: b.id || `fgi-mig-${idx + 1}`,
                 name: String(b.name || '').trim(),
                 amount: Math.max(0, Number(b.amount) || 0),
                 paid: Boolean(b.paid)
-              }))
-          : baseHb.fixedBills.map((b) => ({ ...b })),
+              });
+            }
+          });
+        }
+      }
+
+      merged.finance.householdBudget = {
+        husbandBaseSalary: baseSalary,
+        husbandSideIncome,
+        sideIncomeLog,
+        wifeAllowance,
+        lastResetMonth: typeof parsedHb.lastResetMonth === 'string' ? parsedHb.lastResetMonth : (baseHb.lastResetMonth || ''),
+        fixedGroups,
         sinkingFunds: Array.isArray(parsedHb.sinkingFunds)
           ? parsedHb.sinkingFunds
               .filter((sf) => sf && typeof sf === 'object' && String(sf.name || '').trim())
@@ -37853,6 +39870,96 @@ window.AuraSync = (() => {
       });
     }
 
+    // Ensure Academy & Study Hub (`study`: tracks, activeTrack, weeklyFocusTrack, languageSkills, momStoreTasks, coursesList) stays intact (v56 / SCHEMA_VERSION 14)
+    if (base.study) {
+      const parsedStudy = (parsed.study && typeof parsed.study === 'object' && !Array.isArray(parsed.study)) ? parsed.study : {};
+      merged.study = {
+        ...base.study,
+        ...parsedStudy
+      };
+      const validTracks = ['all', 'languages', 'momStore', 'certificates', 'general'];
+      if (!validTracks.includes(merged.study.activeTrack)) {
+        merged.study.activeTrack = 'all';
+      }
+      const validFocusTracks = ['languages', 'momStore', 'certificates', 'general'];
+      if (!validFocusTracks.includes(merged.study.weeklyFocusTrack)) {
+        merged.study.weeklyFocusTrack = base.study.weeklyFocusTrack || 'languages';
+      }
+      merged.study.tracks = {
+        ...base.study.tracks,
+        ...(parsedStudy.tracks && typeof parsedStudy.tracks === 'object' ? parsedStudy.tracks : {})
+      };
+      if (!Array.isArray(merged.study.languageSkills) || !merged.study.languageSkills.length) {
+        merged.study.languageSkills = (base.study.languageSkills || []).map((l) => ({
+          ...l,
+          skills: { ...(l.skills || {}) },
+          tasks: Array.isArray(l.tasks) ? l.tasks.map((t) => ({ ...t })) : []
+        }));
+      } else {
+        merged.study.languageSkills = merged.study.languageSkills.map((l, idx) => ({
+          id: l && l.id ? String(l.id) : `lang-${idx + 1}`,
+          code: (l && l.code) || 'other',
+          flag: (l && l.flag) || '🌐',
+          name: (l && l.name) || 'لغة إضافية',
+          focus: (l && l.focus) || 'استماع، قراءة، تحدث، كتابة',
+          skills: {
+            listening: Number(l && l.skills && l.skills.listening) || 50,
+            reading: Number(l && l.skills && l.skills.reading) || 50,
+            speaking: Number(l && l.skills && l.skills.speaking) || 35,
+            writing: Number(l && l.skills && l.skills.writing) || 35
+          },
+          tasks: Array.isArray(l && l.tasks) ? l.tasks.map((t) => ({ ...t })) : []
+        }));
+      }
+
+      // Safely merge legacy `momStoreTasks` + existing `study.momStoreTasks` + v56 Awrad Violet timed tasks without deleting any user task
+      const existingStudyMom = Array.isArray(parsedStudy.momStoreTasks) ? parsedStudy.momStoreTasks : [];
+      const legacyMom = Array.isArray(merged.momStoreTasks) ? merged.momStoreTasks : [];
+      const combinedMom = [];
+      const seenMomIds = new Set();
+      const pushMomTask = (item) => {
+        if (!item || typeof item !== 'object' || !item.text) return;
+        const idStr = String(item.id || `mom-${combinedMom.length + 1}`);
+        if (seenMomIds.has(idStr)) return;
+        seenMomIds.add(idStr);
+        combinedMom.push({ ...item, id: idStr });
+      };
+      if (existingStudyMom.length) {
+        existingStudyMom.forEach(pushMomTask);
+      } else {
+        // First migration from v54 -> v56: keep all legacy user tasks first, then append v56 timed tasks
+        legacyMom.forEach(pushMomTask);
+      }
+      if (!parsed.v56StudyMigrated) {
+        (base.study.momStoreTasks || []).forEach(pushMomTask);
+      }
+      merged.study.momStoreTasks = combinedMom;
+      // Keep legacy reference in sync for backward compatibility
+      merged.momStoreTasks = combinedMom;
+
+      if (!Array.isArray(merged.study.coursesList)) {
+        merged.study.coursesList = [];
+      } else {
+        merged.study.coursesList = merged.study.coursesList
+          .filter((c) => c && typeof c === 'object' && c.title)
+          .map((c, idx) => ({
+            id: c.id ? String(c.id) : `course-plan-${idx + 1}`,
+            title: String(c.title),
+            track: ['languages', 'momStore', 'certificates', 'general'].includes(c.track) ? c.track : 'general',
+            platform: String(c.platform || 'أخرى'),
+            url: String(c.url || ''),
+            duration: String(c.duration || ''),
+            strategyStage: ['audit', 'trial7', 'exam_prep', 'free_flow', 'completed'].includes(c.strategyStage) ? c.strategyStage : 'free_flow',
+            trialStartDate: String(c.trialStartDate || ''),
+            progress: Math.max(0, Math.min(100, Number(c.progress) || 0)),
+            createdAt: String(c.createdAt || '')
+          }));
+      }
+      if (typeof merged.study.coursesTrackFilter !== 'string') merged.study.coursesTrackFilter = 'all';
+      if (typeof merged.study.coursesStageFilter !== 'string') merged.study.coursesStageFilter = 'all';
+      if (typeof merged.study.momStoreCategoryFilter !== 'string') merged.study.momStoreCategoryFilter = 'all';
+    }
+
     // Ensure Husband Corner (`husbandCorner`) stays intact
     if (base.husbandCorner) {
       const parsedHc = (parsed.husbandCorner && typeof parsed.husbandCorner === 'object') ? parsed.husbandCorner : {};
@@ -37936,6 +40043,7 @@ window.AuraSync = (() => {
     merged.v34DataSeeded = true;
     merged.v36DataMigrated = true;
     merged.v39DataMigrated = true;
+    merged.v56StudyMigrated = true;
     return merged;
   };
 
@@ -38364,11 +40472,11 @@ window.AuraSync = (() => {
 ## 10. sw.js
 
 - **المسار:** `sw.js`
-- **الوصف:** ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v53)
+- **الوصف:** ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v56)
 - **عدد الأسطر:** 59 سطر | **الحجم:** 1.48 KB
 
 ```javascript
-const CACHE_NAME = 'auraflow-cache-v53';
+const CACHE_NAME = 'auraflow-cache-v56';
 const STATIC_ASSETS = [
   './',
   './index.html',

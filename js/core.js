@@ -339,34 +339,48 @@ window.AuraApp = (() => {
       impulseBox: [],
       reverseTamara: [],
       householdBudget: {
-        monthlyIncome: 0, // إجمالي الدخل الشهري المشترك (ر.س)
+        husbandBaseSalary: 0, // راتب زوجي الأساسي الثابت (ر.س)
+        husbandSideIncome: 0, // إضافات جانبية متغيرة مثل التوصيل 🚗 (ر.س)
+        sideIncomeLog: [], // سجل سريع للإضافات الجانبية خلال الشهر [{ id, amount, note, date }]
+        wifeAllowance: 500, // مصروفي الشخصي الشهري المخصص لي من ميزانية البيت (ر.س)
         lastResetMonth: '', // YYYY-MM للتصفير الشهري الذكي
-        personalFunAllowance: {
-          suggestedPct: 10, // النسبة المقترحة لكل فرد من الفائض/الدخل (قابلة للتعديل)
-          wifeLimit: 500, // الحد الشهري المقترح لترفيهكِ ومصروفكِ الشخصي (ر.س)
-          husbandLimit: 500 // الحد الشهري المقترح لترفيه ومصروف زوجكِ الشخصي (ر.س)
-        },
-        fixedBills: [
-          { id: 'fb-rent', name: '🏠 الإيجار / القسط السكني', amount: 0, paid: false },
-          { id: 'fb-elec', name: '⚡ فاتورة الكهرباء والماء', amount: 0, paid: false },
-          { id: 'fb-net', name: '🌐 الإنترنت وباقات الجوال', amount: 0, paid: false },
-          { id: 'fb-charity', name: '🌿 الصدقة الشهرية', amount: 0, paid: false },
-          { id: 'fb-emergency', name: '🛡️ صندوق طوارئ وصيانة البيت', amount: 0, paid: false }
+        fixedGroups: [
+          {
+            id: 'fg-telecom',
+            icon: '📱',
+            title: 'مجموعة الاتصالات والإنترنت',
+            items: [
+              { id: 'fgi-my-sim', name: 'شريحتي (لي)', amount: 0, paid: false },
+              { id: 'fgi-husband-sim', name: 'شريحة زوجي (له)', amount: 0, paid: false },
+              { id: 'fgi-home-net', name: 'إنترنت البيت', amount: 0, paid: false }
+            ]
+          },
+          {
+            id: 'fg-home-bills',
+            icon: '🏠',
+            title: 'مجموعة التزامات وفواتير البيت الثابتة',
+            items: [
+              { id: 'fgi-rent', name: 'الإيجار / القسط السكني', amount: 0, paid: false },
+              { id: 'fgi-utilities', name: 'الكهرباء والماء', amount: 0, paid: false },
+              { id: 'fgi-charity', name: 'الصدقة الشهرية', amount: 0, paid: false },
+              { id: 'fgi-emergency', name: 'صندوق طوارئ البيت', amount: 0, paid: false }
+            ]
+          }
         ],
         sinkingFunds: [
           {
             id: 'sf-cat4m',
-            name: '🐱📦 طلبية القطة الكبرى (أكل ورمل)',
+            name: '🐱 طلبية القطة الكبرى (كل 4 أشهر)',
             cycleMonths: 4, // كل 4 أشهر
             targetAmount: 600, // إجمالي تكلفة الطلبية بالريال
             savedAmount: 0 // المبلغ المجمّع حالياً للطلبية القادمة
           }
         ],
         envelopes: [
-          { id: 'env-groceries', name: '🥗 المقاضي والسوبرماركت', limit: 1500, spent: 0 },
-          { id: 'env-cleaning', name: '🧴 منظفات الشقة ومستلزمات طارئة', limit: 300, spent: 0 },
-          { id: 'env-outing', name: '☕🍽️ المطاعم والترفيه المشترك (معاً)', limit: 800, spent: 0 },
-          { id: 'env-guests', name: '🫖🎁 الضيافة والمناسبات', limit: 400, spent: 0 }
+          { id: 'env-groceries', name: '🥗 المقاضي', limit: 1500, spent: 0 },
+          { id: 'env-cleaning', name: '🧴 المنظفات', limit: 300, spent: 0 },
+          { id: 'env-outing', name: '☕🍽️ المطاعم والترفيه المشترك', limit: 800, spent: 0 },
+          { id: 'env-guests', name: '🫖🎁 الضيافة', limit: 400, spent: 0 }
         ]
       }
     },
@@ -943,7 +957,7 @@ window.AuraApp = (() => {
       lastLearningDate: ''
     },
 
-    // Mom's Store Assistance Schedule (kept separate from personal/workout time)
+    // Mom's Store Assistance Schedule (legacy array preserved for backward compatibility; synced with study.momStoreTasks)
     momStoreTasks: [
       { id: 'mom-1', text: 'تأسيس المتجر الإلكتروني وترتيب الأقسام والواجهة 🛍️', category: 'تأسيس المتجر', dayOrTime: 'الأحد / الثلاثاء', done: false },
       { id: 'mom-2', text: 'حصر المنتجات وتسعيرها وجرد الكميات المتوفرة 📦', category: 'حصر وتسعير', dayOrTime: 'الإثنين', done: false },
@@ -951,6 +965,78 @@ window.AuraApp = (() => {
       { id: 'mom-4', text: 'الرفع على المتجر وكتابة وصف جذاب لكل منتج ✍️', category: 'رفع ومحتوى', dayOrTime: 'الأربعاء', done: false },
       { id: 'mom-5', text: 'تجهيز التغليف وخيارات الشحن والتوصيل 🎀', category: 'تغليف وشحن', dayOrTime: 'مرن', done: false }
     ],
+
+    // Academy & Development Tracks Hub (v56)
+    study: {
+      activeTrack: 'all', // 'all' | 'languages' | 'momStore' | 'certificates' | 'general'
+      weeklyFocusTrack: 'languages', // 'languages' | 'momStore' | 'certificates' | 'general'
+      coursesTrackFilter: 'all',
+      coursesStageFilter: 'all',
+      momStoreCategoryFilter: 'all',
+      tracks: {
+        languages: {
+          id: 'languages',
+          icon: '🌍',
+          title: 'اللغات وتفعيل الممارسة',
+          subtitle: 'STEP + الإنجليزية + التركية + لغات أخرى'
+        },
+        momStore: {
+          id: 'momStore',
+          icon: '🛍️🕯️',
+          title: 'متجر أوراد البنفسج — متجر أمي',
+          subtitle: 'إدراج البيانات والتصوير والإطلاق (AWRAD VIOLET)'
+        },
+        certificates: {
+          id: 'certificates',
+          icon: '📊🏆',
+          title: 'الاختبارات المهنية والشهادات',
+          subtitle: 'القدرات المعرفية / PMP / Power BI / Python / هدف / Coursera'
+        },
+        general: {
+          id: 'general',
+          icon: '✨',
+          title: 'دوراتي الحرة واهتمامات متجددة',
+          subtitle: 'مساحة مرنة لأي دورة حرة تعجبكِ في أي وقت بدون قيود'
+        }
+      },
+      languageSkills: [
+        {
+          id: 'lang-en',
+          code: 'en',
+          flag: '🇬🇧',
+          name: 'الإنجليزية',
+          focus: 'Speaking & Writing + STEP',
+          skills: { listening: 82, reading: 85, speaking: 45, writing: 50 },
+          tasks: [
+            { id: 'lang-en-t1', text: 'تحدث صوتي 5 دقائق مع AI حول موضوع يومي لتفعيل طلاقة اللسان', minutes: 5, done: false },
+            { id: 'lang-en-t2', text: 'كتابة فقرة يومية قصيرة بالإنجليزية ومراجعتها وتصحيحها', minutes: 10, done: false },
+            { id: 'lang-en-t3', text: 'محاكاة أسئلة STEP (استماع، قراءة، أو قواعد)', minutes: 15, done: false }
+          ]
+        },
+        {
+          id: 'lang-tr',
+          code: 'tr',
+          flag: '🇹🇷',
+          name: 'التركية',
+          focus: 'القراءة، النطق، والكتابة',
+          skills: { listening: 72, reading: 48, speaking: 40, writing: 35 },
+          tasks: [
+            { id: 'lang-tr-t1', text: 'قراءة نص تركي قصير بصوت عالٍ لتحسين النطق والمخارج', minutes: 10, done: false },
+            { id: 'lang-tr-t2', text: 'كتابة 3 جمل تركية يومية وتصحيحها', minutes: 10, done: false }
+          ]
+        }
+      ],
+      momStoreTasks: [
+        { id: 'mom-v56-1', text: '📸 تصوير 5 منتجات أساسية بإضاءة طبيعية ورفع صورها في لوحة الإدارة (30 د)', category: '📸 التصوير والمحتوى البصري', axis: 'photo', dayOrTime: '30 د', minutes: 30, done: false },
+        { id: 'mom-v56-2', text: '🕯️ إدراج بقية المنتجات في الكتالوج وضبط أسعار التوزيعات والتكلفة الفعلية (25 د)', category: '🕯️ الكتالوج والمنتجات', axis: 'catalog', dayOrTime: '25 د', minutes: 25, done: false },
+        { id: 'mom-v56-3', text: '🧪 تسجيل قوالب السيليكون والمواد الخام وكمياتها في مخزون الورشة (20 د)', category: '🧪 القوالب والخامات والوصفات', axis: 'molds', dayOrTime: '20 د', minutes: 20, done: false },
+        { id: 'mom-v56-4', text: '📱 تنسيق البايو والهايلايت في إنستقرام وتيك توك وربط روابطها بإعدادات المتجر (20 د)', category: '📱 السوشيال ميديا والهوية الرقمية', axis: 'social', dayOrTime: '20 د', minutes: 20, done: false },
+        { id: 'mom-v56-5', text: '🎬 تصوير ريلز قصير لكواليس صب الشموع أو التغليف الفاخر (25 د)', category: '📸 التصوير والمحتوى البصري', axis: 'photo', dayOrTime: '25 د', minutes: 25, done: false },
+        { id: 'mom-v56-6', text: '🎨 تصميم كرت العناية وكرت الإهداء وبوستر الإطلاق في مصمم الإعلانات (20 د)', category: '📸 التصوير والمحتوى البصري', axis: 'photo', dayOrTime: '20 د', minutes: 20, done: false },
+        { id: 'mom-v56-7', text: '🧪 إجراء اختبار طلب تجريبي كامل (سلة ← إدارة ← ورشة) قبل الإطلاق الرسمي (15 د)', category: '🚀 المراجعة النهائية والإطلاق', axis: 'launch', dayOrTime: '15 د', minutes: 15, done: false }
+      ],
+      coursesList: []
+    },
 
     // Husband Corner & Weekly Touches of Care
     husbandCorner: {
@@ -2478,10 +2564,20 @@ window.AuraApp = (() => {
 
     if (cardId === 'householdBudgetCard') {
       const hb = (App.state.finance && App.state.finance.householdBudget) || defaultState().finance.householdBudget;
-      const income = Math.max(0, Number(hb.monthlyIncome) || 0);
-      const bills = Array.isArray(hb.fixedBills) ? hb.fixedBills : [];
-      const billsTotal = bills.reduce((s, b) => s + Math.max(0, Number(b && b.amount) || 0), 0);
-      const billsPaid = bills.filter((b) => b && b.paid).length;
+      const baseSalary = Math.max(0, Number(hb.husbandBaseSalary) || 0);
+      const sideIncome = Math.max(0, Number(hb.husbandSideIncome) || 0);
+      const totalIncome = baseSalary + sideIncome;
+      const groups = Array.isArray(hb.fixedGroups) ? hb.fixedGroups : [];
+      let fixedTotal = 0;
+      let fixedItemsCount = 0;
+      let fixedPaidCount = 0;
+      groups.forEach((g) => {
+        (Array.isArray(g && g.items) ? g.items : []).forEach((it) => {
+          fixedItemsCount += 1;
+          fixedTotal += Math.max(0, Number(it && it.amount) || 0);
+          if (it && it.paid) fixedPaidCount += 1;
+        });
+      });
       const funds = Array.isArray(hb.sinkingFunds) ? hb.sinkingFunds : [];
       const sinkingMonthly = funds.reduce(
         (s, sf) => s + Math.round(Math.max(0, Number(sf && sf.targetAmount) || 0) / Math.max(1, Number(sf && sf.cycleMonths) || 1)),
@@ -2494,17 +2590,20 @@ window.AuraApp = (() => {
       const envs = Array.isArray(hb.envelopes) ? hb.envelopes : [];
       const envLimit = envs.reduce((s, e) => s + Math.max(0, Number(e && e.limit) || 0), 0);
       const envSpent = envs.reduce((s, e) => s + Math.max(0, Number(e && e.spent) || 0), 0);
-      const pfa = hb.personalFunAllowance || { wifeLimit: 0, husbandLimit: 0 };
-      const personalTotal = Math.max(0, Number(pfa.wifeLimit) || 0) + Math.max(0, Number(pfa.husbandLimit) || 0);
-      const surplus = Math.round(income - billsTotal - (sinkingMonthly + careMonthly) - envLimit - personalTotal);
+      const wifeAllowance = Math.max(0, Number(hb.wifeAllowance) || 0);
+      const surplus = Math.round(totalIncome - fixedTotal - (sinkingMonthly + careMonthly) - envLimit - wifeAllowance);
       const catFund = funds.find((sf) => sf && (sf.id === 'sf-cat4m' || String(sf.name || '').includes('القطة'))) || funds[0];
       const catTxt = catFund ? `🐱 القطة: ${Number(catFund.savedAmount || 0).toLocaleString('ar-SA')}/${Number(catFund.targetAmount || 0).toLocaleString('ar-SA')} ر.س` : '';
+      const surplusHtml =
+        baseSalary === 0
+          ? '<span class="badge badge-sky">✨ أدخلي راتب زوجكِ الأساسي لحساب المتبقي</span>'
+          : `<span class="badge ${surplus >= 0 ? 'badge-mint' : 'badge-rose'}">${surplus >= 0 ? '✨ المتبقي' : '⚠️ العجز'}: ${surplus.toLocaleString('ar-SA')} ر.س</span>`;
       return `
         <div class="fold-summary-main">
-          <span class="badge badge-gold">💰 الدخل: ${income.toLocaleString('ar-SA')} ر.س</span>
-          <span class="badge badge-sky">📋 فواتير: ${billsPaid}/${bills.length}</span>
+          <span class="badge badge-gold">💼 دخل زوجي: ${totalIncome.toLocaleString('ar-SA')} ر.س${sideIncome > 0 ? ` (+${sideIncome.toLocaleString('ar-SA')} توصيل)` : ''}</span>
+          <span class="badge badge-sky">🗂️ التزامات: ${fixedPaidCount}/${fixedItemsCount}</span>
           ${catTxt ? `<span class="badge badge-plum">${catTxt}</span>` : ''}
-          <span class="badge ${surplus >= 0 ? 'badge-mint' : 'badge-rose'}">${surplus >= 0 ? '✨ الفائض الحر' : '⚠️ العجز'}: ${surplus.toLocaleString('ar-SA')} ر.س</span>
+          ${surplusHtml}
           <span class="fold-summary-text">صرف الأظرف: ${envSpent.toLocaleString('ar-SA')} / ${envLimit.toLocaleString('ar-SA')} ر.س</span>
         </div>`;
     }
@@ -2547,7 +2646,9 @@ window.AuraApp = (() => {
       const isCollapsed = Boolean(map[cardId]);
       card.classList.toggle('is-collapsed', isCollapsed);
       btn.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
-      btn.textContent = isCollapsed ? '🔽 عرض التفاصيل' : '🔼 طيّ';
+      btn.textContent = isCollapsed ? '▾' : '▴';
+      btn.title = isCollapsed ? 'عرض التفاصيل' : 'طيّ البطاقة';
+      btn.setAttribute('aria-label', isCollapsed ? 'عرض التفاصيل' : 'طيّ البطاقة');
 
       if (isCollapsed) {
         summaryBar.innerHTML = buildCollapsedSummaryHtml(cardId);

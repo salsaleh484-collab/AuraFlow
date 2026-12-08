@@ -283,7 +283,7 @@
       <button type="button" class="nav-tab" data-tab="library">📚 مكتبتي</button>
       <button type="button" class="nav-tab" data-tab="health">🌸 صحتي وجمالي</button>
       <button type="button" class="nav-tab" data-tab="home">🏡 بيتي وقطتي</button>
-      <button type="button" class="nav-tab work-only" data-tab="career">🎓 مساري وSTEP</button>
+      <button type="button" class="nav-tab work-only" data-tab="career">🎓 أكاديميتي ومسارات التطوير</button>
       <button type="button" class="nav-tab" data-tab="finance">💰 ماليتي</button>
       <button type="button" class="nav-tab" data-tab="vault">✨ خزنتي وأناقتي</button>
     </nav>
@@ -1130,90 +1130,186 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: CAREER, STEP & DOROOB ==================== -->
-    <section class="section-view" id="tab-career">
-      <div class="bento-grid">
+    <!-- ==================== TAB 2: ACADEMY & DEVELOPMENT TRACKS (v56) ==================== -->
+    <section class="section-view" id="tab-career" data-study-tab="true">
+      <!-- Top 4-Track Switcher & Weekly Focus Selector -->
+      <article class="glass-card featured mb-16 study-tracks-hub" id="studyTracksFilter">
+        <div class="study-tracks-head">
+          <div>
+            <h2 class="card-title">🎓 أكاديميتي ومسارات التطوير</h2>
+            <p class="card-sub">مساحتكِ الهادئة للغات، إطلاق متجر أوراد البنفسج، الشهادات المهنية، والدورات الحرة 🌿</p>
+          </div>
+          <div class="study-weekly-focus-wrap">
+            <span class="badge badge-gold" id="weeklyFocusTrackBadge">⭐ مسار التركيز لهذا الأسبوع: اللغات وتفعيل الممارسة</span>
+            <button type="button" class="btn btn-sm btn-gold" id="setWeeklyFocusTrackBtn" title="تعيين المسار المحدد حالياً كمسار التركيز لهذا الأسبوع">
+              ⭐ تعيين كمسار التركيز لهذا الأسبوع
+            </button>
+          </div>
+        </div>
 
-        <!-- Smart Recurring Study Tasks -->
-        <article class="glass-card span-6 rest-deferrable">
+        <div class="study-tracks-pills" role="tablist" aria-label="مسارات الأكاديمية الأربعة">
+          <button type="button" class="study-track-pill active" data-study-track-btn="all" role="tab" aria-selected="true">
+            <span>✨ جميع المسارات</span>
+          </button>
+          <button type="button" class="study-track-pill" data-study-track-btn="languages" role="tab" aria-selected="false">
+            <span>🌍 اللغات وتفعيل الممارسة</span>
+            <small>STEP • الإنجليزية • التركية</small>
+          </button>
+          <button type="button" class="study-track-pill" data-study-track-btn="momStore" role="tab" aria-selected="false">
+            <span>🛍️🕯️ متجر أوراد البنفسج</span>
+            <small>متجر أمي • الإدراج والتصوير والإطلاق</small>
+          </button>
+          <button type="button" class="study-track-pill" data-study-track-btn="certificates" role="tab" aria-selected="false">
+            <span>📊🏆 الاختبارات والشهادات</span>
+            <small>القدرات • PMP • Power BI • Python • هدف</small>
+          </button>
+          <button type="button" class="study-track-pill" data-study-track-btn="general" role="tab" aria-selected="false">
+            <span>✨ دوراتي الحرة</span>
+            <small>اهتمامات متجددة بدون قيود</small>
+          </button>
+        </div>
+
+        <div class="study-track-desc-strip" id="studyTrackDescStrip">
+          <span>✨ تعرضين جميع المسارات معاً — اختاري مساراً محدداً للتركيز الهادئ، أو عيّني <strong>⭐ مسار التركيز لهذا الأسبوع</strong>.</span>
+        </div>
+      </article>
+
+      <div class="bento-grid" id="studyBentoGrid">
+
+        <!-- Interactive Courses, Certifications & Free Learning Plan Card (v56) -->
+        <article class="glass-card featured span-12 rest-deferrable" id="coursesPlanCard" data-study-track="all-tracks">
           <div class="card-head">
             <div>
-              <h2 class="card-title">🔄 مهام الدراسة المتكررة والذكية 📘</h2>
-              <p class="card-sub">جدولي مراجعات STEP أو الدورات بتكرار مرن أو تحديد تلقائي ذكي 🤖</p>
+              <h2 class="card-title">📚 خطة الدورات والشهادات والدورات الحرة</h2>
+              <p class="card-sub">أضيفي أي دورة أو اختبار (ضمن الخطة أو دورة حرة تماماً)، وتابعي تقدمكِ واستراتيجية الدراسة وعدّاد التجربة المجانية 🎓</p>
             </div>
-            <button type="button" class="btn btn-sm btn-primary" data-open-smart-task="study">+ مهمة دراسة متكررة 🔄</button>
+            <span class="badge badge-gold" id="coursesPlanCountBadge">0 دورات</span>
           </div>
-          <div id="sectionSmartTasks-study" class="check-list"></div>
-        </article>
 
-        <!-- Mom's Store Assistance Schedule -->
-        <article class="glass-card featured span-6 rest-deferrable" id="momStoreCard">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">🛍️ تأسيس متجر والدتي الإلكتروني</h2>
-              <p class="card-sub">مهام مجدولة بوقت محدد ومنفصلة بدون أن تطغى على وقتكِ الشخصي أو رياضتكِ 🌿</p>
+          <!-- Quick Suggestion Pills -->
+          <div class="study-suggest-pills mb-10" id="coursePlanSuggestPills" aria-label="اقتراحات سريعة للدورات والاختبارات">
+            <span class="text-muted" style="font-size:0.8rem;">اقتراح سريع:</span>
+            <button type="button" class="study-suggest-chip" data-course-suggest="🧠 القدرات المعرفية" data-suggest-track="certificates" data-suggest-platform="قياس / تجميعات القدرات" data-suggest-stage="exam_prep" data-suggest-duration="لفظي، كمي، استدلالي، مكاني">🧠 القدرات المعرفية</button>
+            <button type="button" class="study-suggest-chip" data-course-suggest="PMP إدارة المشاريع الاحترافية" data-suggest-track="certificates" data-suggest-platform="هدف / طاقات" data-suggest-stage="exam_prep" data-suggest-duration="35 ساعة تدريبية">PMP</button>
+            <button type="button" class="study-suggest-chip" data-course-suggest="Power BI لتحليل البيانات" data-suggest-track="certificates" data-suggest-platform="Coursera" data-suggest-stage="audit" data-suggest-duration="20 ساعة">Power BI</button>
+            <button type="button" class="study-suggest-chip" data-course-suggest="Python لتحليل البيانات" data-suggest-track="certificates" data-suggest-platform="DataCamp / W3Schools / MDN" data-suggest-stage="free_flow" data-suggest-duration="25 ساعة">Python</button>
+            <button type="button" class="study-suggest-chip" data-course-suggest="تطوير المواقع (HTML / CSS / JS)" data-suggest-track="general" data-suggest-platform="DataCamp / W3Schools / MDN" data-suggest-stage="free_flow" data-suggest-duration="تطبيق عملي">تطوير المواقع</button>
+            <button type="button" class="study-suggest-chip" data-course-suggest="التحضير الشامل لاختبار STEP" data-suggest-track="languages" data-suggest-platform="قياس / تجميعات القدرات" data-suggest-stage="exam_prep" data-suggest-duration="تجميعات وتدريبات">STEP</button>
+          </div>
+
+          <!-- Flexible Add Course / Exam Form -->
+          <div class="glass-card-inner mb-12 study-course-form">
+            <div class="form-row mb-8">
+              <input type="text" id="coursePlanTitleInput" placeholder="اسم الدورة أو الاختبار (اختاري من الأعلى أو اكتبي أي دورة جديدة تماماً...)" style="flex:1.5 1 220px;" />
+              <select id="coursePlanTrackSelect" style="flex:0.9 1 170px;">
+                <option value="certificates">📊🏆 القدرات والشهادات المهنية</option>
+                <option value="languages">🌍 اللغات والممارسة</option>
+                <option value="momStore">🛍️🕯️ متجر أوراد البنفسج</option>
+                <option value="general">✨ دورة حرة خارج الخطة</option>
+              </select>
+              <select id="coursePlanPlatformSelect" style="flex:0.9 1 170px;">
+                <option value="قياس / تجميعات القدرات">قياس / تجميعات القدرات</option>
+                <option value="هدف / طاقات">هدف / طاقات</option>
+                <option value="Coursera">Coursera</option>
+                <option value="DataCamp / W3Schools / MDN">DataCamp / W3Schools / MDN</option>
+                <option value="YouTube / منصات حرة">YouTube / منصات حرة</option>
+                <option value="أخرى">أخرى</option>
+              </select>
             </div>
-            <span class="badge badge-peach" id="momStoreCountBadge">0 / 0 منجز</span>
+            <div class="form-row mb-8">
+              <input type="url" id="coursePlanUrlInput" placeholder="رابط الدورة (اختياري: https://...)" style="flex:1.2 1 190px;" />
+              <input type="text" id="coursePlanDurationInput" placeholder="المدة / الوحدات (اختياري: 35 ساعة أو تجميعات كمي ولفظي)" style="flex:1 1 180px;" />
+            </div>
+            <div class="form-row">
+              <select id="coursePlanStageSelect" style="flex:1.3 1 240px;">
+                <option value="audit">📚 مرحلة التعلم والمشاهدة المجانية (Audit)</option>
+                <option value="trial7">⚡ أسبوع التجربة المجانية 7 أيام (اجتياز الاختبارات)</option>
+                <option value="exam_prep">🧠 التحضير لاختبار قياس / هدف (القدرات المعرفية أو شهادة مهنية)</option>
+                <option value="free_flow">🌱 تعلم حر بدون ضغط (على راحتي)</option>
+                <option value="completed">🎓 مكتملة ومجتازة بنجاح</option>
+              </select>
+              <div id="coursePlanTrialDateWrap" class="study-trial-date-wrap hidden" style="flex:0.8 1 175px;">
+                <label class="text-muted" for="coursePlanTrialDateInput" style="font-size:0.75rem;">📅 بدء التجربة (7 أيام):</label>
+                <input type="date" id="coursePlanTrialDateInput" />
+              </div>
+              <button type="button" class="btn btn-gold" style="flex:0 0 auto;" id="addCoursePlanBtn">+ إضافة للخطة 🎓</button>
+            </div>
           </div>
 
-          <div class="glass-card-inner mb-12 mom-store-boundary-note">
-            <span>🛡️ <strong>حدود متوازنة:</strong> حدّدي الأيام أو الساعات المخصصة للمتجر هنا فقط لتبقى واضحة ومحترمة لوقتكِ الخاص ورياضتكِ.</span>
-          </div>
-
-          <div class="form-row mb-8">
-            <input type="text" id="momStoreTaskInput" placeholder="المهمة المطلوبة (مثلاً: تصوير منتجات، ترتيب، رد على العملاء...)" />
-          </div>
-          <div class="form-row mb-12">
-            <input type="text" id="momStoreTimeInput" placeholder="اليوم / الساعات (مثلاً: الإثنين 4-5 م)" />
-            <select id="momStoreCatSelect" style="flex:0.65 1 130px;">
-              <option value="تصوير 📸">📸 تصوير</option>
-              <option value="ترتيب 📦">📦 ترتيب</option>
-              <option value="رد على العملاء 💬">💬 رد على العملاء</option>
-              <option value="تنسيق وطلبات 🎀">🎀 تنسيق وطلبات</option>
-              <option value="مهمة أخرى ✨">✨ أخرى</option>
+          <!-- Filter Bar for Courses List -->
+          <div class="study-courses-filters mb-12">
+            <div class="study-filter-group" id="coursesTrackFilterBar">
+              <button type="button" class="btn btn-sm active-filter" data-cp-track-filter="all">الكل</button>
+              <button type="button" class="btn btn-sm" data-cp-track-filter="languages">🌍 اللغات</button>
+              <button type="button" class="btn btn-sm" data-cp-track-filter="momStore">🛍️ أوراد البنفسج</button>
+              <button type="button" class="btn btn-sm" data-cp-track-filter="certificates">📊 الشهادات والقدرات</button>
+              <button type="button" class="btn btn-sm" data-cp-track-filter="general">✨ دورات حرة</button>
+            </div>
+            <select id="coursesStageFilterSelect" class="study-stage-filter-select" aria-label="تصفية حسب الحالة">
+              <option value="all">كل الحالات</option>
+              <option value="audit">📚 التعلم المجاني (Audit)</option>
+              <option value="trial7">⚡ أسبوع التجربة 7 أيام</option>
+              <option value="exam_prep">🧠 التحضير لاختبار قياس / هدف</option>
+              <option value="free_flow">🌱 تعلم حر بدون ضغط</option>
+              <option value="completed">🎓 مكتملة</option>
             </select>
-            <button type="button" class="btn btn-gold btn-sm" style="flex:0 0 auto;" id="addMomStoreTaskBtn">+ إضافة</button>
           </div>
 
-          <div id="momStoreTasksList" class="check-list"></div>
+          <div id="coursesPlanList" class="study-courses-grid"></div>
         </article>
-        <!-- Career Path & Future Job Preparation -->
-        <article class="glass-card featured span-6 rest-deferrable" id="careerPathCard">
+
+        <!-- Track 1: Active Language Practice Lab (Speaking & Writing + STEP + Turkish + Custom Languages) -->
+        <article class="glass-card featured span-6 rest-deferrable" id="activeLangLabCard" data-study-track="languages">
           <div class="card-head">
             <div>
-              <h2 class="card-title">📊 تحليل البيانات (Excel, SQL, Power BI) + اللغات</h2>
-              <p class="card-sub">مساركِ المهني بجانب اختبار STEP — ابني مهاراتكِ بخطوات هادئة ومستمرة 💼</p>
+              <h2 class="card-title">🗣️ مختبر تفعيل اللغات (Active Practice)</h2>
+              <p class="card-sub">ردم الفجوة بين الاستيعاب القوي (استماع/قراءة) والإنتاج الفعلي (تحدث وكتابة) بخطوات يومية خفيفة 🌍</p>
             </div>
-            <span class="badge badge-gold" id="careerSkillsBadge">0 / 0 مهارة</span>
+            <span class="badge badge-sky" id="activeLangCountBadge">2 لغات</span>
           </div>
 
-          <div class="glass-card-inner mb-12">
-            <label class="text-muted" for="careerTargetRoleInput">🎯 التخصص / المسار الوظيفي المستهدف</label>
-            <div class="form-row mt-8">
-              <input type="text" id="careerTargetRoleInput" placeholder="مثلاً: إدارة مشاريع، تسويق رقمي، تصميم جرافيك، موارد بشرية..." />
-              <button type="button" class="btn btn-gold btn-sm" style="flex:0 0 auto;" id="saveCareerTargetRoleBtn">💾 حفظ المسار</button>
+          <!-- Interactive AI Speaking/Writing Coach Bar -->
+          <div class="glass-card-inner mb-12 study-ai-coach-bar">
+            <div class="study-ai-coach-text">
+              <strong>🤖 مدرب المحادثة والتصحيح الفوري (Google AI Mode)</strong>
+              <span class="text-muted">تمرّني على التحدث أو الكتابة بالإنجليزية أو التركية مع تصحيح فوري لطيف.</span>
             </div>
-            <div class="flex-between mt-8" style="flex-wrap:wrap; gap:8px;">
-              <span class="text-muted" id="careerSavedRoleHint" style="font-size:0.82rem;">لم يتم تحديد المسار المستهدف بعد</span>
-              <span class="badge badge-mint" id="careerLearningBadge">🐼 خطوات التعلم: 0</span>
+            <div class="study-ai-coach-actions">
+              <select id="langAiCoachSelect" style="flex:0.8 1 130px;"></select>
+              <select id="langAiCoachModeSelect" style="flex:0.8 1 130px;">
+                <option value="speaking">🗣️ تمرين تحدث وحوار</option>
+                <option value="writing">✍️ تمرين كتابة وتصحيح</option>
+                <option value="step">📘 محاكاة أسئلة STEP</option>
+              </select>
+              <button type="button" class="btn btn-sm btn-primary" id="openLangAiCoachBtn">🤖 محادثة تفاعلية لتمرين التحدث/الكتابة</button>
             </div>
           </div>
 
-          <div class="flex-between mb-12" style="flex-wrap:wrap; gap:8px;">
-            <button type="button" class="btn btn-mint btn-sm" id="careerLearnStepBtn">🐼 خطوة تعلم 15 دقيقة اليوم</button>
-            <span class="text-muted" id="careerLearnTodayStatus" style="font-size:0.8rem;">15 دقيقة فقط تصنع فرقاً كبيراً ✨</span>
-          </div>
+          <!-- Dynamic Languages & 4-Skills Cards -->
+          <div id="activeLangSkillsList" class="study-lang-list mb-12"></div>
 
-          <div class="form-row mb-12">
-            <input type="text" id="careerSkillInput" placeholder="أضيفي مهارة أو متطلب وظيفي (مثلاً: Excel متقدم، تحديث السيرة الذاتية...)" />
-            <button type="button" class="btn btn-primary btn-sm" style="flex:0 0 auto;" id="addCareerSkillBtn">+ إضافة مهارة</button>
-          </div>
-
-          <div id="careerSkillsList" class="check-list"></div>
+          <!-- Add Extra Language (Optional Future Languages) -->
+          <details class="study-add-lang-details">
+            <summary>➕ إضافة لغة جديدة مستقبلاً (مع تحديد المهارات الأربع)</summary>
+            <div class="study-add-lang-body">
+              <div class="form-row mb-8">
+                <input type="text" id="newLangNameInput" placeholder="اسم اللغة (مثلاً: الفرنسية، اليابانية، الكورية...)" style="flex:1.2 1 160px;" />
+                <input type="text" id="newLangFlagInput" placeholder="علم/رمز (مثلاً: 🇫🇷)" style="flex:0.4 1 70px;" />
+                <input type="text" id="newLangFocusInput" placeholder="التركيز (مثلاً: محادثة وقراءة)" style="flex:1 1 140px;" />
+              </div>
+              <div class="study-new-lang-skills-grid mb-8">
+                <label>🎧 استماع (%)<input type="number" id="newLangListening" min="0" max="100" value="40" /></label>
+                <label>📖 قراءة (%)<input type="number" id="newLangReading" min="0" max="100" value="40" /></label>
+                <label>🗣️ تحدث (%)<input type="number" id="newLangSpeaking" min="0" max="100" value="25" /></label>
+                <label>✍️ كتابة (%)<input type="number" id="newLangWriting" min="0" max="100" value="25" /></label>
+              </div>
+              <button type="button" class="btn btn-sm btn-gold" id="addCustomLangBtn">+ إضافة اللغة للمختبر 🌍</button>
+            </div>
+          </details>
         </article>
 
-        <!-- STEP Readiness Gauge & Mock Scores -->
-        <article class="glass-card featured span-6 rest-deferrable">
+        <!-- Track 1: STEP Readiness Gauge & Mock Scores -->
+        <article class="glass-card featured span-6 rest-deferrable" data-study-track="languages">
           <div class="card-head">
             <div>
               <h2 class="card-title">📘 مقياس الاستعداد لاختبار STEP</h2>
@@ -1256,8 +1352,123 @@
           <div id="stepHistoryList" class="check-list"></div>
         </article>
 
-        <!-- Doroob & Pro Courses Tracker -->
-        <article class="glass-card span-6 rest-deferrable">
+        <!-- Track 2: Awrad Violet — Mom's Store (Data Entry, Photography & Launch) -->
+        <article class="glass-card featured span-12 rest-deferrable" id="momStoreCard" data-study-track="momStore">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🛍️🕯️ متجر أوراد البنفسج — متجر أمي (AWRAD VIOLET)</h2>
+              <p class="card-sub">موقع مستقل مبرمج وجاهز (AWRAD VIOLET) — والتركيز الآن على تعبئة البيانات الفعلية، التصوير، والإطلاق 🌿</p>
+            </div>
+            <span class="badge badge-peach" id="momStoreCountBadge">0 / 0 منجز</span>
+          </div>
+
+          <div class="glass-card-inner mb-12 mom-store-boundary-note">
+            <span>🛡️ <strong>حدود متوازنة وموقع جاهز:</strong> البنية البرمجية لـ <strong>AWRAD VIOLET</strong> جاهزة بالكامل؛ خصّصي وقتاً محدداً هنا لتعبئة البيانات والتصوير والإطلاق دون أن يطغى على وقتكِ الشخصي أو رياضتكِ.</span>
+          </div>
+
+          <!-- 5 Operational & Creative Axes Overview + Filter -->
+          <div class="mom-axes-grid mb-12" id="momStoreAxesFilter">
+            <button type="button" class="mom-axis-card active" data-mom-axis-filter="all">
+              <strong>✨ كل المحاور</strong>
+              <small>عرض جميع مهام المتجر</small>
+            </button>
+            <button type="button" class="mom-axis-card" data-mom-axis-filter="catalog">
+              <strong>🕯️ الكتالوج والمنتجات</strong>
+              <small>الشموع، التوزيعات، الأطقم، التكلفة (COGS) والتسعير الآمن والروائح</small>
+            </button>
+            <button type="button" class="mom-axis-card" data-mom-axis-filter="molds">
+              <strong>🧪 القوالب والخامات والوصفات</strong>
+              <small>قوالب السيليكون وسعتها، شمع الصويا C3، الزيوت، الفتائل، والأوعية بالورشة</small>
+            </button>
+            <button type="button" class="mom-axis-card" data-mom-axis-filter="photo">
+              <strong>📸 التصوير والمحتوى البصري</strong>
+              <small>صور المنتجات والفتيل والتغليف، كواليس الصب، ومطبوعات ads-studio.html</small>
+            </button>
+            <button type="button" class="mom-axis-card" data-mom-axis-filter="social">
+              <strong>📱 السوشيال ميديا والهوية الرقمية</strong>
+              <small>Instagram، TikTok، Snapchat، واتساب الأعمال، الإطلاق التشويقي، وإبداعاتنا</small>
+            </button>
+            <button type="button" class="mom-axis-card" data-mom-axis-filter="launch">
+              <strong>🚀 المراجعة النهائية والإطلاق</strong>
+              <small>تجربة test-store.html، وثيقة العمل الحر (FL-641322960)، الآيبان والشحن</small>
+            </button>
+          </div>
+
+          <div class="form-row mb-8">
+            <input type="text" id="momStoreTaskInput" placeholder="أضيفي مهمة لمتجر أوراد البنفسج (مثلاً: رفع صور التوزيعات، مراجعة تسعير طقم...)" />
+          </div>
+          <div class="form-row mb-12">
+            <input type="text" id="momStoreTimeInput" placeholder="الوقت / اليوم (مثلاً: 20 د أو الإثنين 4-5 م)" />
+            <select id="momStoreCatSelect" style="flex:0.85 1 180px;">
+              <option value="🕯️ الكتالوج والمنتجات" data-axis="catalog">🕯️ الكتالوج والمنتجات</option>
+              <option value="🧪 القوالب والخامات والوصفات" data-axis="molds">🧪 القوالب والخامات والوصفات</option>
+              <option value="📸 التصوير والمحتوى البصري" data-axis="photo">📸 التصوير والمحتوى البصري</option>
+              <option value="📱 السوشيال ميديا والهوية الرقمية" data-axis="social">📱 السوشيال ميديا والهوية الرقمية</option>
+              <option value="🚀 المراجعة النهائية والإطلاق" data-axis="launch">🚀 المراجعة النهائية والإطلاق</option>
+            </select>
+            <button type="button" class="btn btn-gold btn-sm" style="flex:0 0 auto;" id="addMomStoreTaskBtn">+ إضافة مهمة</button>
+          </div>
+
+          <div id="momStoreTasksList" class="check-list"></div>
+        </article>
+
+        <!-- Track 3: Professional Exams & Certifications Path (Cognitive Ability / PMP / Power BI / Python / Hadaf / Coursera) -->
+        <article class="glass-card featured span-6 rest-deferrable" id="careerPathCard" data-study-track="certificates">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">📊🏆 الاختبارات المهنية والشهادات والمسار الوظيفي</h2>
+              <p class="card-sub">القدرات المعرفية (لفظي، كمي، استدلالي، مكاني) • PMP • Power BI &amp; Python • شهادات هدف • Coursera 💼</p>
+            </div>
+            <span class="badge badge-gold" id="careerSkillsBadge">0 / 0 مهارة</span>
+          </div>
+
+          <div class="study-cert-pillars mb-12">
+            <span class="cleaning-meta-pill">🧠 القدرات المعرفية (لفظي • كمي • استدلالي • مكاني)</span>
+            <span class="cleaning-meta-pill">📋 إدارة المشاريع (PMP)</span>
+            <span class="cleaning-meta-pill">📊 تحليل البيانات (Power BI &amp; Python)</span>
+            <span class="cleaning-meta-pill">🏛️ شهادات هدف المدعومة</span>
+            <span class="cleaning-meta-pill">🎓 دورات Coursera</span>
+          </div>
+
+          <div class="glass-card-inner mb-12">
+            <label class="text-muted" for="careerTargetRoleInput">🎯 التخصص / المسار الوظيفي المستهدف</label>
+            <div class="form-row mt-8">
+              <input type="text" id="careerTargetRoleInput" placeholder="مثلاً: تحليل بيانات، إدارة مشاريع، قدرات معرفية، موارد بشرية..." />
+              <button type="button" class="btn btn-gold btn-sm" style="flex:0 0 auto;" id="saveCareerTargetRoleBtn">💾 حفظ المسار</button>
+            </div>
+            <div class="flex-between mt-8" style="flex-wrap:wrap; gap:8px;">
+              <span class="text-muted" id="careerSavedRoleHint" style="font-size:0.82rem;">لم يتم تحديد المسار المستهدف بعد</span>
+              <span class="badge badge-mint" id="careerLearningBadge">🐼 خطوات التعلم: 0</span>
+            </div>
+          </div>
+
+          <div class="flex-between mb-12" style="flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn btn-mint btn-sm" id="careerLearnStepBtn">🐼 خطوة تعلم 15 دقيقة اليوم</button>
+            <span class="text-muted" id="careerLearnTodayStatus" style="font-size:0.8rem;">15 دقيقة فقط تصنع فرقاً كبيراً ✨</span>
+          </div>
+
+          <div class="form-row mb-12">
+            <input type="text" id="careerSkillInput" placeholder="أضيفي مهارة أو متطلب اختبار/شهادة (مثلاً: تجميعات الاستدلالي، Power BI DAX...)" />
+            <button type="button" class="btn btn-primary btn-sm" style="flex:0 0 auto;" id="addCareerSkillBtn">+ إضافة مهارة</button>
+          </div>
+
+          <div id="careerSkillsList" class="check-list"></div>
+        </article>
+
+        <!-- Smart Recurring Study Tasks -->
+        <article class="glass-card span-6 rest-deferrable" data-study-track="all-tracks">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🔄 مهام الدراسة المتكررة والذكية 📘</h2>
+              <p class="card-sub">جدولي مراجعات اللغات، القدرات، أو الدورات بتكرار مرن أو تحديد تلقائي ذكي 🤖</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" data-open-smart-task="study">+ مهمة دراسة متكررة 🔄</button>
+          </div>
+          <div id="sectionSmartTasks-study" class="check-list"></div>
+        </article>
+
+        <!-- Doroob & Pro Courses Tracker (Legacy Preserved) -->
+        <article class="glass-card span-6 rest-deferrable" data-study-track="certificates">
           <div class="card-head">
             <div>
               <h2 class="card-title">💻 دورات دروب والمنصات الاحترافية</h2>
@@ -1277,7 +1488,7 @@
         </article>
 
         <!-- Certificates Vault -->
-        <article class="glass-card span-6">
+        <article class="glass-card span-6" data-study-track="certificates">
           <div class="card-head">
             <div>
               <h2 class="card-title">🎓 خزنة الشهادات المهنية المكتملة</h2>
@@ -1591,162 +1802,125 @@
     <!-- ==================== TAB 4: FINANCIAL ADVISOR & DUAL WALLET ==================== -->
     <section class="section-view" id="tab-finance">
       <div class="bento-grid">
-        <!-- Comprehensive Household Monthly Budget Card (🏡💳 الميزانية الشهرية الشاملة للأسرة) -->
+        <!-- Comprehensive Household Monthly Budget Card (🏡💳 ميزانية البيت ودخل زوجي — v54) -->
         <article class="glass-card featured span-12 household-budget-card" id="householdBudgetCard">
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="hb-emblem">🏡</div>
               <div>
-                <h2 class="card-title">🏡💳 الميزانية الشهرية الشاملة للأسرة</h2>
-                <p class="card-sub">رؤية هادئة وموحّدة لدخل البيت، الفواتير الثابتة، مخصص طلبية القطة كل 4 أشهر، العناية الدورية، أظرف المصروف، والحد الشخصي الحر لكلينا 🤍</p>
+                <h2 class="card-title">🏡💳 ميزانية البيت ودخل زوجي</h2>
+                <p class="card-sub">دخل زوجي وإضافاته يغطي البيت ومصروفي، مع مجموعات ملمومة قابلة للطيّ وأظرف مرنة 🤍</p>
               </div>
             </div>
             <div class="flex-gap" style="flex-wrap:wrap;">
               <span class="badge badge-sky" id="hbMonthLabelBadge">🗓️ الشهر الحالي</span>
-              <button type="button" class="btn btn-sm btn-gold" id="hbNewMonthResetBtn" title="تصفير سداد الفواتير ومصروف الأظرف مع الإبقاء على رصيد ادخار القطة">↺ بداية شهر جديد</button>
+              <button type="button" class="btn btn-sm btn-gold" id="hbNewMonthResetBtn" title="تصفير السداد والأظرف والدخل الجانبي مع الإبقاء على الراتب الأساسي والقالب ورصيد القطة">↺ بداية شهر جديد</button>
             </div>
+          </div>
+
+          <!-- Independence Badge -->
+          <div class="hb-independence-badge mb-12" id="hbIndependenceBadge">
+            ✨ دخلكِ الخاص في المحفظة الأولى مستقل تماماً ولكِ وحدكِ 100%
           </div>
 
           <!-- Smart New-Month Reminder Banner -->
           <div class="hb-new-month-banner hidden mb-12" id="hbNewMonthBanner">
-            <span>✨ بدأ شهر جديد! يمكنكِ الضغط على <strong>«↺ بداية شهر جديد»</strong> لتصفير حالة سداد الفواتير ومصروف الأظرف، مع الإبقاء الكامل على رصيد ادخار طلبية القطة 🐱</span>
+            <span>✨ بدأ شهر جديد! اضغطي <strong>«↺ بداية شهر جديد»</strong> لتصفير حالات السداد ومصروف الأظرف والدخل الجانبي، مع الإبقاء على الراتب الأساسي والقالب ورصيد ادخار القطة 🐱</span>
             <button type="button" class="btn btn-sm btn-gold" id="hbBannerResetBtn">↺ تصفير الشهر الآن</button>
           </div>
 
           <!-- 1. Top Financial Summary Strip (5 Instant KPIs in SAR) -->
           <div class="hb-kpi-grid mb-12" id="hbKpiGrid">
             <div class="glass-card-inner hb-kpi-tile hb-kpi-income">
-              <span class="text-muted hb-kpi-label">💰 إجمالي الدخل المشترك</span>
+              <span class="text-muted hb-kpi-label">💼 راتب زوجي الأساسي</span>
               <div class="hb-income-input-wrap">
-                <input type="number" id="hbMonthlyIncomeInput" min="0" step="100" placeholder="0" aria-label="إجمالي الدخل الشهري المشترك بالريال" />
+                <input type="number" id="hbHusbandBaseSalaryInput" min="0" step="100" placeholder="0" aria-label="راتب زوجي الأساسي الثابت بالريال" />
                 <span class="text-muted">ر.س</span>
               </div>
-              <span class="hb-kpi-sub">قابل للتعديل الفوري</span>
+              <span class="hb-kpi-sub" id="hbTotalIncomeSub">ثابت ومحفوظ للأشهر القادمة</span>
+            </div>
+
+            <div class="glass-card-inner hb-kpi-tile hb-kpi-side">
+              <span class="text-muted hb-kpi-label">🚗 إضافات جانبية (توصيل)</span>
+              <strong class="hb-kpi-val text-gold" id="hbSideIncomeTotalVal">0 ر.س</strong>
+              <span class="hb-kpi-sub" id="hbSideIncomeCountSub">توصيل أو أي دخل إضافي 🚗</span>
             </div>
 
             <div class="glass-card-inner hb-kpi-tile">
-              <span class="text-muted hb-kpi-label">📋 الالتزامات والفواتير الثابتة</span>
-              <strong class="hb-kpi-val" id="hbFixedBillsTotalVal">0 ر.س</strong>
-              <span class="hb-kpi-sub" id="hbFixedBillsSub">تم سداد 0 من 0</span>
+              <span class="text-muted hb-kpi-label">🗂️ الالتزامات والمخصصات</span>
+              <strong class="hb-kpi-val" id="hbFixedAndPeriodicVal">0 ر.س</strong>
+              <span class="hb-kpi-sub" id="hbFixedAndPeriodicSub">ثابتة + دورية (القطة والعناية)</span>
             </div>
 
             <div class="glass-card-inner hb-kpi-tile">
-              <span class="text-muted hb-kpi-label">🐱💅 المخصصات الدورية</span>
-              <strong class="hb-kpi-val" id="hbPeriodicTotalVal">0 ر.س</strong>
-              <span class="hb-kpi-sub" id="hbPeriodicBreakdownSub">القطة + العناية الدورية</span>
+              <span class="text-muted hb-kpi-label">🌸 مصروفي + أظرف البيت</span>
+              <strong class="hb-kpi-val" id="hbAllowanceAndEnvelopesVal">0 ر.س</strong>
+              <span class="hb-kpi-sub" id="hbAllowanceAndEnvelopesSub">مصروفي + سقوف البيت</span>
             </div>
 
-            <div class="glass-card-inner hb-kpi-tile">
-              <span class="text-muted hb-kpi-label">🗂️🤍 سقوف البيت + الحد الشخصي</span>
-              <strong class="hb-kpi-val" id="hbEnvelopesAndPersonalVal">0 ر.س</strong>
-              <span class="hb-kpi-sub" id="hbEnvelopesAndPersonalSub">الأظرف + ترفيهنا الشخصي</span>
-            </div>
-
-            <div class="glass-card-inner hb-kpi-tile hb-kpi-surplus" id="hbSurplusTile">
-              <span class="text-muted hb-kpi-label">✨ الفائض الحر للادخار والاستثمار</span>
-              <strong class="hb-kpi-val" id="hbFreeSurplusVal">0 ر.س</strong>
-              <span class="badge badge-mint" id="hbFreeSurplusBadge">جاهز للادخار ✨</span>
+            <div class="glass-card-inner hb-kpi-tile hb-kpi-surplus is-calm" id="hbSurplusTile">
+              <span class="text-muted hb-kpi-label">✨ المتبقي / الفائض الشهري</span>
+              <strong class="hb-kpi-val is-calm-msg" id="hbFreeSurplusVal">✨ أدخلي راتب زوجكِ الأساسي لحساب المتبقي</strong>
+              <span class="badge badge-sky" id="hbFreeSurplusBadge">بانتظار الراتب الأساسي 🤍</span>
             </div>
           </div>
 
-          <!-- 2. Special Section: Personal Fun Allowance (Fair & Pressure-Free) -->
-          <div class="glass-card-inner hb-personal-section mb-12">
-            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
-              <div>
-                <strong style="font-size:0.96rem;">🤍✨ الحد المقترح للترفيه والمصروف الشخصي (لكلٍ منّا)</strong>
-                <div class="text-muted" style="font-size:0.79rem;">مساحة حرة لكلٍ منّا بدون أي سؤال أو تأنيب — بعد حسم التزامات البيت والادخار 🤍</div>
-              </div>
-              <div class="flex-gap" style="flex-wrap:wrap; align-items:center;">
-                <label class="hb-pct-pill" title="النسبة المقترحة لكل فرد">
-                  <span class="text-muted">النسبة:</span>
-                  <input type="number" id="hbPersonalPctInput" min="1" max="40" step="1" value="10" />
-                  <span class="text-muted">%</span>
-                </label>
-                <button type="button" class="btn btn-sm btn-gold" id="hbAutoSuggestPersonalBtn">✨ اقتراح تلقائي (<span id="hbSuggestPctLabel">10</span>% من الدخل/الفائض)</button>
-              </div>
-            </div>
-
-            <div class="hb-personal-grid">
-              <div class="hb-personal-card hb-personal-wife">
-                <div class="flex-between mb-6">
-                  <strong>🌸 حدّي الشهري الشخصي</strong>
-                  <span class="badge badge-peach">ترفيهي الحر</span>
-                </div>
-                <div class="hb-inline-amount">
-                  <input type="number" id="hbWifeLimitInput" min="0" step="50" value="500" aria-label="حدي الشهري الشخصي" />
-                  <span class="text-muted">ر.س / شهر</span>
-                </div>
-              </div>
-
-              <div class="hb-personal-card hb-personal-husband">
-                <div class="flex-between mb-6">
-                  <strong>👔 حد زوجي الشهري الشخصي</strong>
-                  <span class="badge badge-sky">ترفيهه الحر</span>
-                </div>
-                <div class="hb-inline-amount">
-                  <input type="number" id="hbHusbandLimitInput" min="0" step="50" value="500" aria-label="حد زوجي الشهري الشخصي" />
-                  <span class="text-muted">ر.س / شهر</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Sections 1 & 2 Grid: Fixed Bills + Sinking Funds -->
+          <!-- 2. Quick Side Income Log (Delivery / Extra) + Wife Personal Allowance -->
           <div class="hb-two-col mb-12">
-            <!-- Section 1: Fixed Bills & Monthly Commitments -->
-            <div class="glass-card-inner hb-section">
+            <!-- Side Income Quick Add & Log -->
+            <div class="glass-card-inner hb-side-income-bar">
               <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
                 <div>
-                  <strong style="font-size:0.95rem;">📋 الفواتير والالتزامات الثابتة (أول يوم من الشهر)</strong>
-                  <div class="text-muted" style="font-size:0.78rem;">تشطيب فوري عند السداد مع إمكانية تعديل المبلغ مباشرة</div>
+                  <strong style="font-size:0.94rem;">🚗 سجل الإضافات الجانبية خلال الشهر (توصيل وغيره)</strong>
+                  <div class="text-muted" style="font-size:0.77rem;">تُضاف فوراً لإجمالي دخل زوجي المتاح لهذا الشهر</div>
                 </div>
-                <span class="badge badge-sky" id="hbBillsProgressBadge">تم سداد 0 من 0 (المتبقي: 0 ر.س)</span>
               </div>
-
-              <div id="hbFixedBillsList" class="check-list mb-10"></div>
-
-              <div class="hb-add-row">
-                <input type="text" id="hbNewBillNameInput" placeholder="التزام ثابت جديد (مثلاً: اشتراك نادي...)" />
-                <input type="number" id="hbNewBillAmountInput" min="0" step="10" placeholder="المبلغ (ر.س)" class="hb-mini-num" />
-                <button type="button" class="btn btn-sm btn-primary" id="hbAddBillBtn">+ إضافة</button>
+              <div class="hb-add-row mb-8">
+                <input type="number" id="hbSideAmountInput" min="1" step="10" placeholder="المبلغ (مثلاً 120)" class="hb-mini-num" aria-label="مبلغ الدخل الجانبي بالريال" />
+                <input type="text" id="hbSideNoteInput" placeholder="المصدر (مثلاً: توصيل 🚗)" aria-label="مصدر الدخل الجانبي" />
+                <button type="button" class="btn btn-sm btn-gold" id="hbAddSideIncomeBtn">+ إضافة دخل توصيل/جانبي</button>
               </div>
+              <div class="hb-side-chips-wrap" id="hbSideIncomeLogList"></div>
             </div>
 
-            <!-- Section 2: Periodic Sinking Funds (Cat 4-Month Order + Periodic Care Link) -->
-            <div class="glass-card-inner hb-section">
+            <!-- Wife Personal Allowance + One-Click Transfer -->
+            <div class="glass-card-inner hb-allowance-section">
               <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
                 <div>
-                  <strong style="font-size:0.95rem;">🐱📦 المخصصات الدورية (طلبية القطة كل 4 أشهر + أهداف دورية)</strong>
-                  <div class="text-muted" style="font-size:0.78rem;">تجنيب حصة شهرية هادئة حتى تكون الطلبية الكبرى جاهزة كاش</div>
+                  <strong style="font-size:0.94rem;">🌸 مصروفي الشخصي الشهري (من ميزانية البيت)</strong>
+                  <div class="text-muted" style="font-size:0.77rem;">حوليه بضغطة زر لمحفظتكِ الخاصة (حسب نسب تقسيمكِ) ✨</div>
                 </div>
-                <span class="badge badge-plum" id="hbSinkingMonthlyBadge">حصة الشهر: 0 ر.س</span>
+                <span class="badge badge-peach">لكِ وحدكِ 🤍</span>
               </div>
-
-              <div class="hb-care-link-strip mb-10" id="hbPeriodicCareLinkStrip">
-                <div>
-                  <strong>💅 ميزانية العناية الدورية (مربوطة تلقائياً من تبويب صحتي)</strong>
-                  <div class="text-muted" style="font-size:0.76rem;" id="hbPeriodicCareLinkSub">تُحتسب تلقائياً من قائمة العناية الدورية</div>
+              <div class="hb-allowance-controls">
+                <div class="hb-inline-amount">
+                  <input type="number" id="hbWifeAllowanceInput" min="0" step="50" value="500" aria-label="مصروفي الشخصي الشهري بالريال" />
+                  <span class="text-muted">ر.س / شهر</span>
                 </div>
-                <span class="badge badge-peach" id="hbPeriodicCareLinkBadge">0 ر.س / شهر</span>
-              </div>
-
-              <div id="hbSinkingFundsList" class="hb-sinking-list mb-10"></div>
-
-              <div class="hb-add-row hb-add-sf-row">
-                <input type="text" id="hbNewSfNameInput" placeholder="مخصص دوري جديد (مثلاً: صيانة سيارة، هدايا عيد...)" />
-                <input type="number" id="hbNewSfTargetInput" min="1" step="50" placeholder="التكلفة (ر.س)" class="hb-mini-num" />
-                <input type="number" id="hbNewSfMonthsInput" min="1" max="36" value="4" placeholder="أشهر" class="hb-micro-num" title="كل كم شهر؟" />
-                <button type="button" class="btn btn-sm btn-primary" id="hbAddSfBtn">+ مخصص</button>
+                <button type="button" class="btn btn-sm btn-mint" id="hbTransferAllowanceBtn">💸 تحويل مصروفي لمحفظتي الخاصة</button>
               </div>
             </div>
           </div>
 
-          <!-- Section 3: Shared Household Envelopes -->
+          <!-- 3. Collapsible Fixed Commitments & Periodic Allocations Groups -->
+          <div class="glass-card-inner hb-section mb-12">
+            <div class="flex-between mb-10" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong style="font-size:0.96rem;">🗂️ المجموعات الثابتة والمخصصات الدورية (قابلة للطيّ)</strong>
+                <div class="text-muted" style="font-size:0.78rem;">اضغطي على أي مجموعة لفتح بنودها الفرعية وتعديل الأسماء والمبالغ أو الإضافة والحذف — محفوظة كقالب ثابت للأشهر القادمة ✨</div>
+              </div>
+              <span class="badge badge-sky" id="hbGroupsSummaryBadge">إجمالي الالتزامات والمخصصات: 0 ر.س</span>
+            </div>
+
+            <div id="hbFixedGroupsList" class="hb-groups-stack"></div>
+          </div>
+
+          <!-- 4. Flexible Household Envelopes -->
           <div class="glass-card-inner hb-section">
             <div class="flex-between mb-10" style="flex-wrap:wrap; gap:8px;">
               <div>
-                <strong style="font-size:0.96rem;">🗂️ أظرف مصروف البيت المشترك (سقف كل بند)</strong>
-                <div class="text-muted" style="font-size:0.78rem;">أي صرف تسجّلينه هنا يُخصم تلقائياً ويُضاف لسجل <strong>المحفظة الثانية (مصروف البيت)</strong> لتبقى الأرقام مترابطة ✨</div>
+                <strong style="font-size:0.96rem;">🛍️ أظرف مصروف البيت اليومي (مرنة وقابلة للتعديل)</strong>
+                <div class="text-muted" style="font-size:0.78rem;">عدّلي الاسم أو السقف مباشرة — وأي صرف تسجّلينه يُربط تلقائياً بسجل <strong>مصروف البيت</strong> ✨</div>
               </div>
               <span class="badge badge-gold" id="hbEnvelopesSummaryBadge">المصروف: 0 / السقف: 0 ر.س</span>
             </div>
@@ -2425,9 +2599,7 @@
             </div>
             <div class="flex-gap picky-head-actions">
               <span class="badge badge-mint" id="pickyBonusBadge">🌟 تحديات منجزة: 0</span>
-              <button type="button" class="btn btn-sm btn-gold picky-collapse-btn" id="togglePickyCollapseBtn" aria-expanded="false" aria-controls="pickyCardBody">
-                🔽 عرض
-              </button>
+              <button type="button" class="btn btn-sm card-fold-btn picky-collapse-btn" id="togglePickyCollapseBtn" aria-expanded="false" aria-controls="pickyCardBody" title="عرض التفاصيل" aria-label="عرض التفاصيل">▾</button>
             </div>
           </div>
 
@@ -4986,7 +5158,7 @@
         <button type="button" class="btn" data-more-tab="library">📚 مكتبتي</button>
         <button type="button" class="btn" data-more-tab="health">🌸 صحتي وجمالي</button>
         <button type="button" class="btn" data-more-tab="home">🏡 بيتي وقطتي</button>
-        <button type="button" class="btn work-only" data-more-tab="career">🎓 مساري وSTEP</button>
+        <button type="button" class="btn work-only" data-more-tab="career">🎓 أكاديميتي ومسارات التطوير</button>
         <button type="button" class="btn" data-more-tab="finance">💰 ماليتي</button>
         <button type="button" class="btn" data-more-tab="vault">✨ خزنتي وأناقتي</button>
       </div>

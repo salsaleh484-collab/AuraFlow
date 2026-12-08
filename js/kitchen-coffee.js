@@ -498,7 +498,10 @@
 
     const collapseBtn = $('#togglePickyCollapseBtn');
     if (collapseBtn) {
-      collapseBtn.textContent = isCollapsed ? '🔽 عرض' : '🔼 طيّ';
+      collapseBtn.classList.add('card-fold-btn');
+      collapseBtn.textContent = isCollapsed ? '▾' : '▴';
+      collapseBtn.title = isCollapsed ? 'عرض التفاصيل' : 'طيّ البطاقة';
+      collapseBtn.setAttribute('aria-label', isCollapsed ? 'عرض التفاصيل' : 'طيّ البطاقة');
       collapseBtn.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
     }
     if ($('#pickyCardBody')) {
@@ -859,9 +862,7 @@
             <p class="card-sub">مرجع سريع لفوائد المكونات وآداب الطعام — مدمج تلقائياً في اقتراحات أطباق Google AI Mode</p>
           </div>
         </div>
-        <button type="button" class="btn btn-sm btn-gold" data-fw-toggle-collapse aria-expanded="${!foodWisdomCollapsed}">
-          ${foodWisdomCollapsed ? '🔽 فتح دليل حكمة الغذاء' : '🔼 طيّ'}
-        </button>
+        <button type="button" class="btn btn-sm card-fold-btn" data-fw-toggle-collapse aria-expanded="${!foodWisdomCollapsed}" title="${foodWisdomCollapsed ? 'فتح دليل حكمة الغذاء' : 'طيّ البطاقة'}" aria-label="${foodWisdomCollapsed ? 'فتح دليل حكمة الغذاء' : 'طيّ البطاقة'}">${foodWisdomCollapsed ? '▾' : '▴'}</button>
       </div>
 
       <div class="fw-body ${foodWisdomCollapsed ? 'hidden' : ''}">
@@ -1181,9 +1182,7 @@
         <div class="flex-gap" style="flex-wrap:wrap;">
           <span class="badge badge-peach">🔥 ${totalCal} / ${calorieGoal}</span>
           <span class="badge badge-mint">💪 ${totalProt} / ${proteinGoal} جم</span>
-          <button type="button" class="btn btn-sm" data-cal-toggle-collapse aria-expanded="${!dc.collapsed}">
-            ${dc.collapsed ? '🔽 فتح المتتبع' : '🔼 طيّ'}
-          </button>
+          <button type="button" class="btn btn-sm card-fold-btn" data-cal-toggle-collapse aria-expanded="${!dc.collapsed}" title="${dc.collapsed ? 'فتح متتبع السعرات' : 'طيّ البطاقة'}" aria-label="${dc.collapsed ? 'فتح متتبع السعرات' : 'طيّ البطاقة'}">${dc.collapsed ? '▾' : '▴'}</button>
         </div>
       </div>
 

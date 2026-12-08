@@ -1145,22 +1145,346 @@
         : '<p class="text-muted">أضيفي أهم مهارات أو متطلبات وظيفتكِ المستقبلية لمتابعتها خطوة بخطوة 💼</p>';
     }
 
-    // Mom's Store Assistance Schedule
-    if (!Array.isArray(App.state.momStoreTasks)) {
-      App.state.momStoreTasks = [];
+    // =========================================================================
+    // Academy & Development Tracks Hub (v56)
+    // =========================================================================
+    const ensureStudyState = () => {
+      const defStudy = defaultState().study;
+      if (!App.state.study || typeof App.state.study !== 'object' || Array.isArray(App.state.study)) {
+        App.state.study = JSON.parse(JSON.stringify(defStudy));
+      }
+      const st = App.state.study;
+      if (!['all', 'languages', 'momStore', 'certificates', 'general'].includes(st.activeTrack)) {
+        st.activeTrack = 'all';
+      }
+      if (!['languages', 'momStore', 'certificates', 'general'].includes(st.weeklyFocusTrack)) {
+        st.weeklyFocusTrack = 'languages';
+      }
+      if (!st.tracks || typeof st.tracks !== 'object') {
+        st.tracks = JSON.parse(JSON.stringify(defStudy.tracks));
+      }
+      if (!Array.isArray(st.languageSkills) || !st.languageSkills.length) {
+        st.languageSkills = JSON.parse(JSON.stringify(defStudy.languageSkills));
+      }
+      if (!Array.isArray(st.momStoreTasks)) {
+        st.momStoreTasks = Array.isArray(App.state.momStoreTasks) && App.state.momStoreTasks.length
+          ? App.state.momStoreTasks
+          : JSON.parse(JSON.stringify(defStudy.momStoreTasks));
+      }
+      // Keep legacy reference synchronized
+      App.state.momStoreTasks = st.momStoreTasks;
+      if (!Array.isArray(st.coursesList)) {
+        st.coursesList = [];
+      }
+      if (typeof st.coursesTrackFilter !== 'string') st.coursesTrackFilter = 'all';
+      if (typeof st.coursesStageFilter !== 'string') st.coursesStageFilter = 'all';
+      if (typeof st.momStoreCategoryFilter !== 'string') st.momStoreCategoryFilter = 'all';
+      return st;
+    };
+
+    const STUDY_TRACK_META = {
+      all: {
+        icon: '✨',
+        label: 'جميع المسارات',
+        desc: 'تعرضين جميع المسارات معاً — اختاري مساراً محدداً للتركيز الهادئ، أو عيّني ⭐ مسار التركيز لهذا الأسبوع.'
+      },
+      languages: {
+        icon: '🌍',
+        label: 'اللغات وتفعيل الممارسة',
+        desc: 'التركيز على ردم الفجوة بين الاستيعاب (الاستماع/القراءة القوية) والإنتاج (التحدث والكتابة) في الإنجليزية (STEP)، التركية، وأي لغة مستقبلية 🗣️'
+      },
+      momStore: {
+        icon: '🛍️🕯️',
+        label: 'متجر أوراد البنفسج — متجر أمي',
+        desc: 'موقع AWRAD VIOLET مبرمج وجاهز بالكامل — التركيز الآن على تعبئة الكتالوج، جرد القوالب والخامات، التصوير، السوشيال ميديا، والإطلاق 🚀'
+      },
+      certificates: {
+        icon: '📊🏆',
+        label: 'الاختبارات المهنية والشهادات',
+        desc: 'التحضير المنظم لاختبار القدرات المعرفية (لفظي، كمي، استدلالي، مكاني)، PMP، Power BI & Python، شهادات هدف، ودورات Coursera 💼'
+      },
+      general: {
+        icon: '✨',
+        label: 'دوراتي الحرة واهتمامات متجددة',
+        desc: 'مساحة مرنة تماماً لإضافة أي دورة حرة تعجبكِ في أي وقت بدون قيود مسار أو التزام مسبق — تعلّمي على راحتكِ وبشغف 🌱'
+      }
+    };
+
+    const COURSE_STAGE_META = {
+      audit: { label: '📚 مرحلة التعلم والمشاهدة المجانية (Audit)', badge: 'badge-sky' },
+      trial7: { label: '⚡ أسبوع التجربة المجانية 7 أيام (اجتياز الاختبارات)', badge: 'badge-peach' },
+      exam_prep: { label: '🧠 التحضير لاختبار قياس / هدف', badge: 'badge-gold' },
+      free_flow: { label: '🌱 تعلم حر بدون ضغط (على راحتي)', badge: 'badge-mint' },
+      completed: { label: '🎓 مكتملة ومجتازة بنجاح', badge: 'badge-mint' }
+    };
+
+    const inferMomAxis = (task) => {
+      if (task && task.axis && ['catalog', 'molds', 'photo', 'social', 'launch'].includes(task.axis)) {
+        return task.axis;
+      }
+      const txt = `${(task && task.category) || ''} ${(task && task.text) || ''}`;
+      if (/قوالب|خامات|وصف|سيليكون|صويا|فتائل|مخزون|الورشة/.test(txt)) return 'molds';
+      if (/تصوير|ريلز|إعلان|كرت|بوستر|ads-studio|بصري/.test(txt)) return 'photo';
+      if (/سوشيال|إنستقرام|تيك توك|سناب|واتساب|بايو|هايلايت|إبداعاتنا/.test(txt)) return 'social';
+      if (/إطلاق|تجريبي|test-store|وثيقة|الآيبان|آيبان|شحن|تغليف/.test(txt)) return 'launch';
+      return 'catalog';
+    };
+
+    const parseTaskMinutes = (task) => {
+      if (task && Number(task.minutes) > 0) return Number(task.minutes);
+      const src = `${(task && task.dayOrTime) || ''} ${(task && task.text) || ''}`;
+      const match = src.match(/(\d+)\s*(?:د|دقيقة|دقائق)/);
+      return match ? Math.max(1, parseInt(match[1], 10)) : 0;
+    };
+
+    const studyState = ensureStudyState();
+
+    // 1. Track Switcher & Weekly Focus Render
+    const focusTrackInfo = STUDY_TRACK_META[studyState.weeklyFocusTrack] || STUDY_TRACK_META.languages;
+    if ($('#weeklyFocusTrackBadge')) {
+      $('#weeklyFocusTrackBadge').textContent = `⭐ مسار التركيز لهذا الأسبوع: ${focusTrackInfo.icon} ${focusTrackInfo.label}`;
     }
-    const mTasks = App.state.momStoreTasks;
+    if ($('#setWeeklyFocusTrackBtn')) {
+      const btn = $('#setWeeklyFocusTrackBtn');
+      if (studyState.activeTrack === 'all') {
+        btn.textContent = '⭐ اختاري مساراً لتعيينه كتركيز الأسبوع';
+        btn.classList.remove('btn-mint');
+        btn.classList.add('btn-gold');
+      } else if (studyState.activeTrack === studyState.weeklyFocusTrack) {
+        btn.textContent = '⭐ هذا هو مسار التركيز لهذا الأسبوع ✓';
+        btn.classList.remove('btn-gold');
+        btn.classList.add('btn-mint');
+      } else {
+        btn.textContent = '⭐ تعيين هذا المسار كمسار التركيز لهذا الأسبوع';
+        btn.classList.remove('btn-mint');
+        btn.classList.add('btn-gold');
+      }
+    }
+    $$('[data-study-track-btn]').forEach((btn) => {
+      const t = btn.dataset.studyTrackBtn;
+      const isActive = t === studyState.activeTrack;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      btn.classList.toggle('is-weekly-focus', t === studyState.weeklyFocusTrack);
+    });
+    if ($('#studyTrackDescStrip')) {
+      const activeMeta = STUDY_TRACK_META[studyState.activeTrack] || STUDY_TRACK_META.all;
+      $('#studyTrackDescStrip').innerHTML = `<span>${activeMeta.icon} <strong>${escapeHtml(activeMeta.label)}:</strong> ${escapeHtml(activeMeta.desc)}</span>`;
+    }
+    $$('#studyBentoGrid > [data-study-track]').forEach((card) => {
+      const cardTrack = card.dataset.studyTrack;
+      const visible =
+        studyState.activeTrack === 'all' ||
+        cardTrack === 'all-tracks' ||
+        cardTrack === studyState.activeTrack;
+      card.classList.toggle('study-card-hidden', !visible);
+    });
+
+    // 2. Active Language Practice Lab Render
+    const langs = studyState.languageSkills || [];
+    if ($('#activeLangCountBadge')) {
+      $('#activeLangCountBadge').textContent = `${langs.length} ${langs.length === 1 ? 'لغة' : langs.length === 2 ? 'لغتان' : 'لغات'}`;
+    }
+    if ($('#langAiCoachSelect')) {
+      const prevSel = $('#langAiCoachSelect').value;
+      $('#langAiCoachSelect').innerHTML = langs
+        .map((l) => `<option value="${escapeHtml(l.id)}">${escapeHtml(l.flag || '🌐')} ${escapeHtml(l.name)}</option>`)
+        .join('');
+      if (prevSel && langs.some((l) => String(l.id) === String(prevSel))) {
+        $('#langAiCoachSelect').value = prevSel;
+      }
+    }
+    if ($('#activeLangSkillsList')) {
+      const skillMeta = [
+        { key: 'listening', label: '🎧 استماع' },
+        { key: 'reading', label: '📖 قراءة' },
+        { key: 'speaking', label: '🗣️ تحدث' },
+        { key: 'writing', label: '✍️ كتابة' }
+      ];
+      $('#activeLangSkillsList').innerHTML = langs
+        .map((lang) => {
+          const isBuiltIn = lang.id === 'lang-en' || lang.id === 'lang-tr';
+          const skills = lang.skills || { listening: 50, reading: 50, speaking: 35, writing: 35 };
+          const tasks = Array.isArray(lang.tasks) ? lang.tasks : [];
+          return `
+        <div class="study-lang-card">
+          <div class="study-lang-head">
+            <div>
+              <strong>${escapeHtml(lang.flag || '🌐')} ${escapeHtml(lang.name)}</strong>
+              <span class="badge badge-plum" style="margin-right:6px;">${escapeHtml(lang.focus || 'تفعيل المهارات')}</span>
+            </div>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-sm btn-sky" data-lang-ai-practice="${escapeHtml(lang.id)}" title="فتح محادثة تفاعلية مع Google AI Mode">🤖 تمرين AI</button>
+              ${!isBuiltIn ? `<button type="button" class="btn btn-sm" data-del-custom-lang="${escapeHtml(lang.id)}" title="حذف اللغة">✕</button>` : ''}
+            </div>
+          </div>
+
+          <div class="study-lang-skills-grid">
+            ${skillMeta
+              .map((sm) => {
+                const val = Math.max(0, Math.min(100, Number(skills[sm.key]) || 0));
+                return `
+              <div class="study-skill-meter">
+                <div class="study-skill-meter-top">
+                  <span>${sm.label}: <strong>${val}%</strong></span>
+                  <span class="study-skill-step-btns">
+                    <button type="button" class="study-skill-mini-btn" data-lang-skill-step="${escapeHtml(lang.id)}" data-skill-key="${sm.key}" data-delta="-5" title="تقليل 5%">-</button>
+                    <button type="button" class="study-skill-mini-btn" data-lang-skill-step="${escapeHtml(lang.id)}" data-skill-key="${sm.key}" data-delta="5" title="زيادة 5%">+</button>
+                  </span>
+                </div>
+                <div class="progress-track" style="height:6px; margin:0;"><div class="progress-fill" style="width:${val}%"></div></div>
+              </div>`;
+              })
+              .join('')}
+          </div>
+
+          <div class="check-list">
+            ${tasks
+              .map(
+                (t) => `
+              <div class="check-item ${t.done ? 'checked' : ''}">
+                <div class="check-left" data-toggle-lang-task="${escapeHtml(lang.id)}" data-lang-task-id="${escapeHtml(t.id)}">
+                  <span class="custom-check">${t.done ? '✓' : ''}</span>
+                  <span>${escapeHtml(t.text)}</span>
+                </div>
+                <div class="flex-gap" style="flex-shrink:0;">
+                  ${t.minutes ? `<button type="button" class="btn btn-sm btn-mint" data-start-study-timer="${escapeHtml(t.text)}" data-timer-min="${Number(t.minutes)}" title="بدء مؤقت ${Number(t.minutes)} دقيقة">⏱️ ${Number(t.minutes)} د</button>` : ''}
+                  <button type="button" class="btn btn-sm" data-del-lang-task="${escapeHtml(lang.id)}" data-lang-task-id="${escapeHtml(t.id)}" title="حذف">✕</button>
+                </div>
+              </div>`
+              )
+              .join('')}
+          </div>
+
+          <div class="form-row mt-8">
+            <input type="text" data-lang-task-input="${escapeHtml(lang.id)}" placeholder="أضيفي مهمة ممارسة قصيرة لـ ${escapeHtml(lang.name)}..." />
+            <button type="button" class="btn btn-sm btn-gold" style="flex:0 0 auto;" data-add-lang-task="${escapeHtml(lang.id)}">+ مهمة</button>
+          </div>
+        </div>`;
+        })
+        .join('');
+    }
+
+    // 3. Courses, Certifications & Free Learning Plan Render
+    const allCoursesPlan = studyState.coursesList || [];
+    const doneCoursesCount = allCoursesPlan.filter((c) => c.strategyStage === 'completed' || Number(c.progress) >= 100).length;
+    if ($('#coursesPlanCountBadge')) {
+      $('#coursesPlanCountBadge').textContent = `${allCoursesPlan.length} دورة • ${doneCoursesCount} مكتملة`;
+    }
+    $$('[data-cp-track-filter]').forEach((btn) => {
+      btn.classList.toggle('active-filter', btn.dataset.cpTrackFilter === studyState.coursesTrackFilter);
+    });
+    if ($('#coursesStageFilterSelect')) {
+      $('#coursesStageFilterSelect').value = studyState.coursesStageFilter || 'all';
+    }
+    if ($('#coursesPlanList')) {
+      const filteredCourses = allCoursesPlan.filter((c) => {
+        const trackOk = studyState.coursesTrackFilter === 'all' || c.track === studyState.coursesTrackFilter;
+        const stageOk = studyState.coursesStageFilter === 'all' || c.strategyStage === studyState.coursesStageFilter;
+        return trackOk && stageOk;
+      });
+
+      $('#coursesPlanList').innerHTML = filteredCourses.length
+        ? filteredCourses
+            .map((c) => {
+              const trackMeta = STUDY_TRACK_META[c.track] || STUDY_TRACK_META.general;
+              const stageMeta = COURSE_STAGE_META[c.strategyStage] || COURSE_STAGE_META.free_flow;
+              const prog = Math.max(0, Math.min(100, Number(c.progress) || 0));
+              const isDone = c.strategyStage === 'completed' || prog >= 100;
+
+              let trialAlertHtml = '';
+              if (c.strategyStage === 'trial7') {
+                if (c.trialStartDate) {
+                  const startMs = new Date(`${c.trialStartDate}T00:00:00`).getTime();
+                  const todayMs = new Date(`${todayISO()}T00:00:00`).getTime();
+                  const elapsedDays = Number.isNaN(startMs) ? 0 : Math.floor((todayMs - startMs) / 86400000);
+                  const remaining = 7 - elapsedDays;
+                  if (remaining > 2) {
+                    trialAlertHtml = `<div class="study-trial-alert">⚡ عدّاد التجربة المجانية (7 أيام): متبقي <strong>${remaining} أيام</strong> (بدأت ${escapeHtml(c.trialStartDate)})</div>`;
+                  } else if (remaining > 0) {
+                    trialAlertHtml = `<div class="study-trial-alert is-urgent">⚠️ تنبيه عاجل: متبقي <strong>${remaining} ${remaining === 1 ? 'يوم واحد' : 'يومان'}</strong> فقط قبل انتهاء أسبوع التجربة المجانية — احرصي على اجتياز الاختبارات وإلغاء التجديد!</div>`;
+                  } else if (remaining === 0) {
+                    trialAlertHtml = `<div class="study-trial-alert is-urgent">🚨 اليوم هو اليوم الأخير في أسبوع التجربة المجانية (7 أيام)!</div>`;
+                  } else {
+                    trialAlertHtml = `<div class="study-trial-alert is-urgent">⏰ انتهت مدة الـ 7 أيام للتجربة المجانية (منذ ${Math.abs(remaining)} يوم) — تحققي من حالة الاشتراك.</div>`;
+                  }
+                } else {
+                  trialAlertHtml = `
+                  <div class="study-trial-alert">
+                    <span>⚡ أسبوع التجربة 7 أيام — حدّدي تاريخ البدء لتفعيل العدّاد التنازلي:</span>
+                    <input type="date" data-cp-trial-date="${escapeHtml(c.id)}" style="margin-top:6px; max-width:170px;" />
+                  </div>`;
+                }
+              }
+
+              const safeUrl = c.url && /^https?:\/\//i.test(c.url.trim()) ? c.url.trim() : '';
+
+              return `
+          <div class="study-course-card ${isDone ? 'is-completed' : ''}">
+            <div class="study-course-head">
+              <div>
+                <div class="study-course-title">${isDone ? '🎓 ' : '📘 '}${escapeHtml(c.title)}</div>
+                <div class="study-course-badges">
+                  <span class="cleaning-meta-pill">${trackMeta.icon} ${escapeHtml(trackMeta.label)}</span>
+                  <span class="cleaning-meta-pill">🏛️ ${escapeHtml(c.platform || 'أخرى')}</span>
+                  ${c.duration ? `<span class="cleaning-meta-pill">⏱️ ${escapeHtml(c.duration)}</span>` : ''}
+                </div>
+              </div>
+              <span class="badge ${stageMeta.badge}">${prog}%</span>
+            </div>
+
+            ${trialAlertHtml}
+
+            <div class="study-course-stage-row">
+              <select data-cp-stage-change="${escapeHtml(c.id)}" aria-label="تحديث استراتيجية الدورة">
+                <option value="audit" ${c.strategyStage === 'audit' ? 'selected' : ''}>📚 التعلم والمشاهدة المجانية (Audit)</option>
+                <option value="trial7" ${c.strategyStage === 'trial7' ? 'selected' : ''}>⚡ أسبوع التجربة المجانية 7 أيام</option>
+                <option value="exam_prep" ${c.strategyStage === 'exam_prep' ? 'selected' : ''}>🧠 التحضير لاختبار قياس / هدف</option>
+                <option value="free_flow" ${c.strategyStage === 'free_flow' ? 'selected' : ''}>🌱 تعلم حر بدون ضغط</option>
+                <option value="completed" ${c.strategyStage === 'completed' ? 'selected' : ''}>🎓 مكتملة ومجتازة بنجاح</option>
+              </select>
+            </div>
+
+            <div class="study-course-progress-row">
+              <button type="button" class="btn btn-sm" data-cp-prog="${escapeHtml(c.id)}" data-delta="-10" title="تقليل التقدم 10%">-10%</button>
+              <div class="progress-track"><div class="progress-fill" style="width:${prog}%"></div></div>
+              <button type="button" class="btn btn-sm btn-mint" data-cp-prog="${escapeHtml(c.id)}" data-delta="10" title="زيادة التقدم 10%">+10%</button>
+            </div>
+
+            <div class="study-course-actions">
+              <div class="study-course-actions-group">
+                <button type="button" class="btn btn-sm btn-primary" data-start-study-timer="📚 ${escapeHtml(c.title)}" data-timer-min="20">⏱️ بدء جلسة دراسة 20 د</button>
+                ${safeUrl ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener" class="btn btn-sm btn-sky">🔗 فتح الدورة</a>` : ''}
+              </div>
+              <button type="button" class="btn btn-sm" data-del-cp="${escapeHtml(c.id)}" title="حذف الدورة">🗑️</button>
+            </div>
+          </div>`;
+            })
+            .join('')
+        : '<p class="text-muted" style="grid-column:1/-1;">لا توجد دورات مطابقة للتصفية الحالية — أضيفي أول دورة أو اختبار باستخدام الكبسولات السريعة أو النموذج أعلاه 🎓✨</p>';
+    }
+
+    // 4. Awrad Violet — Mom's Store Assistance Schedule (5 Operational Axes)
+    const mTasks = studyState.momStoreTasks || [];
     const mDone = mTasks.filter((t) => t.done).length;
     if ($('#momStoreCountBadge')) {
       $('#momStoreCountBadge').textContent = `${mDone} / ${mTasks.length} منجز`;
     }
+    const activeMomAxis = studyState.momStoreCategoryFilter || 'all';
+    $$('[data-mom-axis-filter]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.momAxisFilter === activeMomAxis);
+    });
+    const visibleMomTasks = activeMomAxis === 'all'
+      ? mTasks
+      : mTasks.filter((mt) => inferMomAxis(mt) === activeMomAxis);
     if ($('#momStoreTasksList')) {
-      $('#momStoreTasksList').innerHTML = mTasks.length
-        ? mTasks
-            .map(
-              (mt) => `
+      $('#momStoreTasksList').innerHTML = visibleMomTasks.length
+        ? visibleMomTasks
+            .map((mt) => {
+              const mins = parseTaskMinutes(mt);
+              return `
           <div class="check-item ${mt.done ? 'checked' : ''}">
-            <div class="check-left" data-toggle-mom-task="${mt.id}" style="align-items:flex-start;">
+            <div class="check-left" data-toggle-mom-task="${escapeHtml(mt.id)}" style="align-items:flex-start;">
               <span class="custom-check" style="margin-top:2px;">${mt.done ? '✓' : ''}</span>
               <div>
                 <div style="font-weight:600;">${escapeHtml(mt.text)}</div>
@@ -1170,11 +1494,14 @@
                 </div>
               </div>
             </div>
-            <button type="button" class="btn btn-sm" data-del-mom-task="${mt.id}" title="حذف المهمة">✕</button>
-          </div>`
-            )
+            <div class="flex-gap" style="flex-shrink:0;">
+              ${mins > 0 ? `<button type="button" class="btn btn-sm btn-mint" data-start-study-timer="${escapeHtml(mt.text)}" data-timer-min="${mins}" title="بدء مؤقت ${mins} دقيقة">⏱️ ${mins} د</button>` : ''}
+              <button type="button" class="btn btn-sm" data-del-mom-task="${escapeHtml(mt.id)}" title="حذف المهمة">✕</button>
+            </div>
+          </div>`;
+            })
             .join('')
-        : '<p class="text-muted">أضيفي أيام أو ساعات مساعدة متجر أمي والمهام المطلوبة لتبقى منظمة ومنفصلة 🛍️</p>';
+        : '<p class="text-muted">لا توجد مهام ضمن هذا المحور حالياً — أضيفي مهمة جديدة أو اختاري «✨ كل المحاور» 🛍️🕯️</p>';
     }
   };
 
@@ -2237,25 +2564,76 @@
       });
     }
 
-    // Mom's Store Assistance Events
+    // Mom's Store Assistance Events (Awrad Violet v56)
+    const getStudyObj = () => {
+      if (!App.state.study || typeof App.state.study !== 'object') {
+        App.state.study = JSON.parse(JSON.stringify(defaultState().study));
+      }
+      if (!Array.isArray(App.state.study.momStoreTasks)) {
+        App.state.study.momStoreTasks = Array.isArray(App.state.momStoreTasks) ? App.state.momStoreTasks : [];
+      }
+      App.state.momStoreTasks = App.state.study.momStoreTasks;
+      if (!Array.isArray(App.state.study.coursesList)) App.state.study.coursesList = [];
+      if (!Array.isArray(App.state.study.languageSkills)) {
+        App.state.study.languageSkills = JSON.parse(JSON.stringify(defaultState().study.languageSkills));
+      }
+      return App.state.study;
+    };
+
+    const openLanguageAiCoach = (langId, mode = 'speaking') => {
+      const st = getStudyObj();
+      const lang = (st.languageSkills || []).find((l) => String(l.id) === String(langId)) || st.languageSkills[0];
+      const langName = lang ? lang.name : 'الإنجليزية';
+      const isEn = lang && (lang.code === 'en' || lang.id === 'lang-en');
+      const isTr = lang && (lang.code === 'tr' || lang.id === 'lang-tr');
+      let prompt = '';
+      if (mode === 'step') {
+        prompt = `أنت مدرب خبير لاختبار STEP السعودي. أعطني 3 أسئلة محاكاة قصيرة (قواعد أو قراءة أو مفردات) بالإنجليزية واحدة تلو الأخرى، وانتظر إجابتي ثم صححها واشرح القاعدة باختصار ولطف.`;
+      } else if (mode === 'writing') {
+        prompt = isEn
+          ? `Act as a warm, encouraging English Writing Coach. Give me one short daily writing prompt (3-5 sentences). Wait for my paragraph, then correct any grammar/vocabulary mistakes gently, show a natural native version, and give me 2 quick tips.`
+          : isTr
+            ? `Sen samimi bir Türkçe yazma koçusun. Bana günlük hayattan kısa bir yazma konusu ver (3 cümle yazmam için). Cevabımı bekle, sonra hatalarımı nazikçe düzelt ve telaffuz/doğal ifade ipuçları ver.`
+            : `أنت مدرب كتابة ودود للغة ${langName}. أعطني موضوعاً قصيراً لكتابة 3 إلى 5 جمل باللغة ${langName}، وانتظر إجابتي ثم صحح الأخطاء بلطف واقترح صياغة طبيعية.`;
+      } else {
+        prompt = isEn
+          ? `Act as a friendly English Speaking & Conversation Partner. My listening and reading are strong, and I want to activate my speaking fluency. Start a light 5-minute everyday conversation with one simple question, wait for my reply, and correct my phrasing gently after each turn.`
+          : isTr
+            ? `Sen nazik bir Türkçe konuşma ve telaffuz koçusun. Okuma ve konuşma pratiğimi geliştirmek istiyorum. Bana kısa bir günlük soru sor veya sesli okumam için 3 kısa cümle ver, ardından telaffuz ve ifade ipuçları paylaş.`
+            : `أنت شريك محادثة ومدرب نطق ودود للغة ${langName}. ابدأ معي حواراً بسيطاً من 5 دقائق بسؤال واحد سهل، وانتظر ردي لتصحيحه بلطف ومساعدتي على التحدث بطلاقة.`;
+      }
+      if (typeof App.triggerGoogleAI === 'function') {
+        App.triggerGoogleAI(prompt, `مدرب ${langName}`);
+      } else {
+        window.open(`https://www.google.com/search?udm=50&q=${encodeURIComponent(prompt)}`, '_blank', 'noopener');
+      }
+    };
+
     const addMomStoreTask = () => {
-      if (!Array.isArray(App.state.momStoreTasks)) App.state.momStoreTasks = [];
+      const st = getStudyObj();
       const text = ($('#momStoreTaskInput') && $('#momStoreTaskInput').value.trim()) || '';
-      if (!text) return showToast('اكتبي المهمة المطلوبة لمتجر أمي أولاً');
+      if (!text) return showToast('اكتبي المهمة المطلوبة لمتجر أوراد البنفسج أولاً');
       const dayOrTime = ($('#momStoreTimeInput') && $('#momStoreTimeInput').value.trim()) || '';
-      const category = ($('#momStoreCatSelect') && $('#momStoreCatSelect').value) || 'تصوير 📸';
-      App.state.momStoreTasks.push({
+      const catEl = $('#momStoreCatSelect');
+      const category = (catEl && catEl.value) || '🕯️ الكتالوج والمنتجات';
+      const selectedOpt = catEl && catEl.options && catEl.options[catEl.selectedIndex];
+      const axis = (selectedOpt && selectedOpt.dataset && selectedOpt.dataset.axis) || 'catalog';
+      const minMatch = `${dayOrTime} ${text}`.match(/(\d+)\s*(?:د|دقيقة|دقائق)/);
+      st.momStoreTasks.push({
         id: `mom-${Date.now()}`,
         text,
         dayOrTime,
         category,
+        axis,
+        minutes: minMatch ? parseInt(minMatch[1], 10) : 0,
         done: false
       });
+      App.state.momStoreTasks = st.momStoreTasks;
       $('#momStoreTaskInput').value = '';
       if ($('#momStoreTimeInput')) $('#momStoreTimeInput').value = '';
       saveState();
       renderCareer();
-      showToast('🛍️ تمت إضافة مهمة مساعدة متجر أمي بوضوح!');
+      showToast('🛍️🕯️ تمت إضافة المهمة لمتجر أوراد البنفسج بنجاح!');
     };
     if ($('#addMomStoreTaskBtn')) {
       $('#addMomStoreTaskBtn').addEventListener('click', addMomStoreTask);
@@ -2269,8 +2647,381 @@
       });
     }
 
-    // Delegated clicks for Career Path skills & Mom's Store tasks
+    // Track Switcher & Weekly Focus Events
+    if ($('#setWeeklyFocusTrackBtn')) {
+      $('#setWeeklyFocusTrackBtn').addEventListener('click', (e) => {
+        const st = getStudyObj();
+        if (st.activeTrack === 'all') {
+          showToast('اختاري أحد المسارات الأربعة أولاً لتعيينه كمسار التركيز لهذا الأسبوع ⭐');
+          return;
+        }
+        st.weeklyFocusTrack = st.activeTrack;
+        saveState();
+        burstSparkles(e.clientX, e.clientY);
+        renderCareer();
+        showToast('⭐ تم تعيين مسار التركيز لهذا الأسبوع بنجاح!');
+      });
+    }
+
+    // Language AI Coach & Add Custom Language Events
+    if ($('#openLangAiCoachBtn')) {
+      $('#openLangAiCoachBtn').addEventListener('click', () => {
+        const langId = ($('#langAiCoachSelect') && $('#langAiCoachSelect').value) || 'lang-en';
+        const mode = ($('#langAiCoachModeSelect') && $('#langAiCoachModeSelect').value) || 'speaking';
+        openLanguageAiCoach(langId, mode);
+      });
+    }
+
+    if ($('#addCustomLangBtn')) {
+      $('#addCustomLangBtn').addEventListener('click', (e) => {
+        const st = getStudyObj();
+        const name = ($('#newLangNameInput') && $('#newLangNameInput').value.trim()) || '';
+        if (!name) return showToast('اكتبي اسم اللغة أولاً 🌍');
+        const flag = ($('#newLangFlagInput') && $('#newLangFlagInput').value.trim()) || '🌐';
+        const focus = ($('#newLangFocusInput') && $('#newLangFocusInput').value.trim()) || 'استماع، قراءة، تحدث، كتابة';
+        const clampPct = (el, fallback) => Math.max(0, Math.min(100, parseInt(el && el.value, 10) || fallback));
+        const newLang = {
+          id: `lang-${Date.now()}`,
+          code: 'custom',
+          flag,
+          name,
+          focus,
+          skills: {
+            listening: clampPct($('#newLangListening'), 40),
+            reading: clampPct($('#newLangReading'), 40),
+            speaking: clampPct($('#newLangSpeaking'), 25),
+            writing: clampPct($('#newLangWriting'), 25)
+          },
+          tasks: [
+            { id: `lt-${Date.now()}-1`, text: `قراءة ونطق 5 جمل قصيرة باللغة ${name}`, minutes: 10, done: false },
+            { id: `lt-${Date.now()}-2`, text: `كتابة 3 جمل يومية وتصحيحها باللغة ${name}`, minutes: 10, done: false }
+          ]
+        };
+        st.languageSkills.push(newLang);
+        $('#newLangNameInput').value = '';
+        if ($('#newLangFlagInput')) $('#newLangFlagInput').value = '';
+        if ($('#newLangFocusInput')) $('#newLangFocusInput').value = '';
+        saveState();
+        burstSparkles(e.clientX, e.clientY);
+        renderCareer();
+        showToast(`🌍 تمت إضافة لغة "${name}" إلى مختبر تفعيل اللغات!`);
+      });
+    }
+
+    // Courses Plan Form Events
+    const toggleTrialDateField = () => {
+      const wrap = $('#coursePlanTrialDateWrap');
+      const stageSel = $('#coursePlanStageSelect');
+      if (!wrap || !stageSel) return;
+      wrap.classList.toggle('hidden', stageSel.value !== 'trial7');
+    };
+    if ($('#coursePlanStageSelect')) {
+      $('#coursePlanStageSelect').addEventListener('change', toggleTrialDateField);
+      toggleTrialDateField();
+    }
+
+    const addCoursePlanItem = (e) => {
+      const st = getStudyObj();
+      const title = ($('#coursePlanTitleInput') && $('#coursePlanTitleInput').value.trim()) || '';
+      if (!title) return showToast('اكتبي اسم الدورة أو الاختبار أولاً 🎓');
+      const track = ($('#coursePlanTrackSelect') && $('#coursePlanTrackSelect').value) || 'general';
+      const platform = ($('#coursePlanPlatformSelect') && $('#coursePlanPlatformSelect').value) || 'أخرى';
+      const url = ($('#coursePlanUrlInput') && $('#coursePlanUrlInput').value.trim()) || '';
+      const duration = ($('#coursePlanDurationInput') && $('#coursePlanDurationInput').value.trim()) || '';
+      const strategyStage = ($('#coursePlanStageSelect') && $('#coursePlanStageSelect').value) || 'free_flow';
+      const trialStartDate = strategyStage === 'trial7'
+        ? (($('#coursePlanTrialDateInput') && $('#coursePlanTrialDateInput').value) || todayISO())
+        : '';
+
+      st.coursesList.unshift({
+        id: `cp-${Date.now()}`,
+        title,
+        track,
+        platform,
+        url,
+        duration,
+        strategyStage,
+        trialStartDate,
+        progress: strategyStage === 'completed' ? 100 : 0,
+        createdAt: todayISO()
+      });
+
+      $('#coursePlanTitleInput').value = '';
+      if ($('#coursePlanUrlInput')) $('#coursePlanUrlInput').value = '';
+      if ($('#coursePlanDurationInput')) $('#coursePlanDurationInput').value = '';
+      if ($('#coursePlanTrialDateInput')) $('#coursePlanTrialDateInput').value = '';
+      saveState();
+      if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      renderCareer();
+      showToast(`🎓 تمت إضافة "${title}" إلى خطة الدورات!`);
+    };
+    if ($('#addCoursePlanBtn')) {
+      $('#addCoursePlanBtn').addEventListener('click', addCoursePlanItem);
+    }
+    if ($('#coursePlanTitleInput')) {
+      $('#coursePlanTitleInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addCoursePlanItem(e);
+        }
+      });
+    }
+
+    if ($('#coursesStageFilterSelect')) {
+      $('#coursesStageFilterSelect').addEventListener('change', (e) => {
+        const st = getStudyObj();
+        st.coursesStageFilter = e.target.value || 'all';
+        saveState();
+        renderCareer();
+      });
+    }
+
+    // Delegated changes for inline course stage & trial date updates
+    document.addEventListener('change', (e) => {
+      const stageSel = e.target.closest('[data-cp-stage-change]');
+      if (stageSel) {
+        const st = getStudyObj();
+        const item = (st.coursesList || []).find((c) => String(c.id) === String(stageSel.dataset.cpStageChange));
+        if (!item) return;
+        item.strategyStage = stageSel.value;
+        if (item.strategyStage === 'trial7' && !item.trialStartDate) {
+          item.trialStartDate = todayISO();
+        }
+        if (item.strategyStage === 'completed') {
+          item.progress = 100;
+          burstSparkles();
+          showToast(`🎓 مبارك! تم إتمام "${item.title}" بنجاح! ✨`);
+        }
+        saveState();
+        renderCareer();
+        return;
+      }
+
+      const trialDateInput = e.target.closest('[data-cp-trial-date]');
+      if (trialDateInput) {
+        const st = getStudyObj();
+        const item = (st.coursesList || []).find((c) => String(c.id) === String(trialDateInput.dataset.cpTrialDate));
+        if (!item) return;
+        item.trialStartDate = trialDateInput.value || todayISO();
+        saveState();
+        renderCareer();
+        showToast('⚡ تم تفعيل العدّاد التنازلي لأسبوع التجربة المجانية (7 أيام)!');
+      }
+    });
+
+    // Delegated clicks for Academy Tracks, Active Languages, Courses Plan, Career Skills & Mom's Store
     document.addEventListener('click', (e) => {
+      // Top 4-Track Switcher
+      const trackBtn = e.target.closest('[data-study-track-btn]');
+      if (trackBtn) {
+        const st = getStudyObj();
+        const nextTrack = trackBtn.dataset.studyTrackBtn || 'all';
+        st.activeTrack = nextTrack;
+        // Sync courses plan filter smoothly with selected track
+        st.coursesTrackFilter = nextTrack === 'all' ? 'all' : nextTrack;
+        saveState();
+        renderCareer();
+        return;
+      }
+
+      // Mom's Store 5 Operational Axes Filter
+      const momAxisBtn = e.target.closest('[data-mom-axis-filter]');
+      if (momAxisBtn) {
+        const st = getStudyObj();
+        st.momStoreCategoryFilter = momAxisBtn.dataset.momAxisFilter || 'all';
+        saveState();
+        renderCareer();
+        return;
+      }
+
+      // Course Plan Quick Suggestion Chips
+      const suggestBtn = e.target.closest('[data-course-suggest]');
+      if (suggestBtn) {
+        if ($('#coursePlanTitleInput')) $('#coursePlanTitleInput').value = suggestBtn.dataset.courseSuggest || '';
+        if ($('#coursePlanTrackSelect') && suggestBtn.dataset.suggestTrack) $('#coursePlanTrackSelect').value = suggestBtn.dataset.suggestTrack;
+        if ($('#coursePlanPlatformSelect') && suggestBtn.dataset.suggestPlatform) $('#coursePlanPlatformSelect').value = suggestBtn.dataset.suggestPlatform;
+        if ($('#coursePlanStageSelect') && suggestBtn.dataset.suggestStage) {
+          $('#coursePlanStageSelect').value = suggestBtn.dataset.suggestStage;
+          toggleTrialDateField();
+        }
+        if ($('#coursePlanDurationInput') && suggestBtn.dataset.suggestDuration) $('#coursePlanDurationInput').value = suggestBtn.dataset.suggestDuration;
+        if ($('#coursePlanTitleInput')) $('#coursePlanTitleInput').focus();
+        showToast(`✨ تم تعبئة اقتراح "${suggestBtn.dataset.courseSuggest}" — عدّلي ما تشائين واضغطي إضافة!`);
+        return;
+      }
+
+      // Courses Plan Track Filter Pills
+      const cpFilterBtn = e.target.closest('[data-cp-track-filter]');
+      if (cpFilterBtn) {
+        const st = getStudyObj();
+        st.coursesTrackFilter = cpFilterBtn.dataset.cpTrackFilter || 'all';
+        saveState();
+        renderCareer();
+        return;
+      }
+
+      // Courses Plan Progress +10% / -10%
+      const cpProgBtn = e.target.closest('[data-cp-prog]');
+      if (cpProgBtn) {
+        const st = getStudyObj();
+        const item = (st.coursesList || []).find((c) => String(c.id) === String(cpProgBtn.dataset.cpProg));
+        if (!item) return;
+        const delta = parseInt(cpProgBtn.dataset.delta, 10) || 0;
+        const next = Math.max(0, Math.min(100, (Number(item.progress) || 0) + delta));
+        item.progress = next;
+        if (next >= 100 && item.strategyStage !== 'completed') {
+          item.strategyStage = 'completed';
+          burstSparkles(e.clientX, e.clientY);
+          showToast(`🎓 رائع! وصلتِ إلى 100% في "${item.title}"! ✨`);
+        } else if (delta > 0) {
+          burstSparkles(e.clientX, e.clientY);
+        }
+        saveState();
+        renderCareer();
+        return;
+      }
+
+      // Delete Course Plan Item
+      const delCpBtn = e.target.closest('[data-del-cp]');
+      if (delCpBtn) {
+        const st = getStudyObj();
+        const idx = (st.coursesList || []).findIndex((c) => String(c.id) === String(delCpBtn.dataset.delCp));
+        if (idx === -1) return;
+        const removed = st.coursesList[idx];
+        st.coursesList.splice(idx, 1);
+        saveState();
+        renderCareer();
+        showToast(`🗑️ تم حذف "${removed.title}" من خطة الدورات`, {
+          onUndo: () => {
+            st.coursesList.splice(idx, 0, removed);
+            saveState();
+            renderCareer();
+          }
+        });
+        return;
+      }
+
+      // Start Floating Study Timer (Courses, Languages, or Awrad Violet Tasks)
+      const studyTimerBtn = e.target.closest('[data-start-study-timer]');
+      if (studyTimerBtn) {
+        const label = studyTimerBtn.dataset.startStudyTimer || 'جلسة دراسة';
+        const mins = Math.max(1, parseInt(studyTimerBtn.dataset.timerMin, 10) || 20);
+        if (typeof App.startFloatingTimer === 'function') {
+          App.startFloatingTimer(label, mins * 60, () => {
+            App.state.weeklyPoints = Math.min(100, (Number(App.state.weeklyPoints) || 0) + 5);
+            saveState();
+            renderAll();
+            showToast(`🎉 أحسنتِ! أنهيتِ جلسة "${label}" (${mins} د) (+5% لنقاط الأسبوع) ✨`);
+          }, { category: 'study' });
+          showToast(`⏱️ تم تشغيل مؤقت التركيز (${mins} دقيقة) لـ "${label}"!`);
+        }
+        return;
+      }
+
+      // Language AI Practice Button (per language card)
+      const langAiBtn = e.target.closest('[data-lang-ai-practice]');
+      if (langAiBtn) {
+        const mode = ($('#langAiCoachModeSelect') && $('#langAiCoachModeSelect').value) || 'speaking';
+        openLanguageAiCoach(langAiBtn.dataset.langAiPractice, mode);
+        return;
+      }
+
+      // Language 4-Skill Meter Step (+5% / -5%)
+      const skillStepBtn = e.target.closest('[data-lang-skill-step]');
+      if (skillStepBtn) {
+        const st = getStudyObj();
+        const lang = (st.languageSkills || []).find((l) => String(l.id) === String(skillStepBtn.dataset.langSkillStep));
+        const key = skillStepBtn.dataset.skillKey;
+        const delta = parseInt(skillStepBtn.dataset.delta, 10) || 0;
+        if (lang && lang.skills && key in lang.skills) {
+          lang.skills[key] = Math.max(0, Math.min(100, (Number(lang.skills[key]) || 0) + delta));
+          saveState();
+          renderCareer();
+        }
+        return;
+      }
+
+      // Toggle Language Practice Task
+      const toggleLangTaskEl = e.target.closest('[data-toggle-lang-task]');
+      if (toggleLangTaskEl) {
+        const st = getStudyObj();
+        const lang = (st.languageSkills || []).find((l) => String(l.id) === String(toggleLangTaskEl.dataset.toggleLangTask));
+        const task = lang && (lang.tasks || []).find((t) => String(t.id) === String(toggleLangTaskEl.dataset.langTaskId));
+        if (task) {
+          task.done = !task.done;
+          if (task.done) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderCareer();
+        }
+        return;
+      }
+
+      // Add Language Practice Task
+      const addLangTaskBtn = e.target.closest('[data-add-lang-task]');
+      if (addLangTaskBtn) {
+        const st = getStudyObj();
+        const langId = addLangTaskBtn.dataset.addLangTask;
+        const lang = (st.languageSkills || []).find((l) => String(l.id) === String(langId));
+        const input = document.querySelector(`[data-lang-task-input="${CSS.escape(langId)}"]`);
+        const text = (input && input.value.trim()) || '';
+        if (!lang || !text) return showToast('اكتبي مهمة الممارسة أولاً 🗣️');
+        if (!Array.isArray(lang.tasks)) lang.tasks = [];
+        const minMatch = text.match(/(\d+)\s*(?:د|دقيقة|دقائق)/);
+        lang.tasks.push({
+          id: `lt-${Date.now()}`,
+          text,
+          minutes: minMatch ? parseInt(minMatch[1], 10) : 10,
+          done: false
+        });
+        input.value = '';
+        saveState();
+        renderCareer();
+        showToast(`🗣️ تمت إضافة مهمة ممارسة لـ ${lang.name}!`);
+        return;
+      }
+
+      // Delete Language Practice Task
+      const delLangTaskBtn = e.target.closest('[data-del-lang-task]');
+      if (delLangTaskBtn) {
+        const st = getStudyObj();
+        const lang = (st.languageSkills || []).find((l) => String(l.id) === String(delLangTaskBtn.dataset.delLangTask));
+        if (!lang || !Array.isArray(lang.tasks)) return;
+        const idx = lang.tasks.findIndex((t) => String(t.id) === String(delLangTaskBtn.dataset.langTaskId));
+        if (idx === -1) return;
+        const removed = lang.tasks[idx];
+        lang.tasks.splice(idx, 1);
+        saveState();
+        renderCareer();
+        showToast(`🗑️ تم حذف "${removed.text}"`, {
+          onUndo: () => {
+            lang.tasks.splice(idx, 0, removed);
+            saveState();
+            renderCareer();
+          }
+        });
+        return;
+      }
+
+      // Delete Custom Language
+      const delCustomLangBtn = e.target.closest('[data-del-custom-lang]');
+      if (delCustomLangBtn) {
+        const st = getStudyObj();
+        const idx = (st.languageSkills || []).findIndex((l) => String(l.id) === String(delCustomLangBtn.dataset.delCustomLang));
+        if (idx === -1) return;
+        const removed = st.languageSkills[idx];
+        st.languageSkills.splice(idx, 1);
+        saveState();
+        renderCareer();
+        showToast(`🗑️ تم حذف لغة "${removed.name}"`, {
+          onUndo: () => {
+            st.languageSkills.splice(idx, 0, removed);
+            saveState();
+            renderCareer();
+          }
+        });
+        return;
+      }
+
       const toggleSkillEl = e.target.closest('[data-toggle-career-skill]');
       if (toggleSkillEl) {
         const id = toggleSkillEl.dataset.toggleCareerSkill;
@@ -2304,8 +3055,9 @@
       }
       const toggleMomEl = e.target.closest('[data-toggle-mom-task]');
       if (toggleMomEl) {
+        const st = getStudyObj();
         const id = toggleMomEl.dataset.toggleMomTask;
-        const mt = (App.state.momStoreTasks || []).find((x) => String(x.id) === String(id));
+        const mt = (st.momStoreTasks || []).find((x) => String(x.id) === String(id));
         if (mt) {
           mt.done = !mt.done;
           if (mt.done) burstSparkles(e.clientX, e.clientY);
@@ -2316,17 +3068,20 @@
       }
       const delMomEl = e.target.closest('[data-del-mom-task]');
       if (delMomEl) {
+        const st = getStudyObj();
         const id = delMomEl.dataset.delMomTask;
-        const list = App.state.momStoreTasks || [];
+        const list = st.momStoreTasks || [];
         const idx = list.findIndex((x) => String(x.id) === String(id));
         if (idx === -1) return;
         const removed = list[idx];
-        App.state.momStoreTasks.splice(idx, 1);
+        st.momStoreTasks.splice(idx, 1);
+        App.state.momStoreTasks = st.momStoreTasks;
         saveState();
         renderCareer();
         showToast(`🗑️ تم حذف المهمة "${removed.text}"`, {
           onUndo: () => {
-            App.state.momStoreTasks.splice(idx, 0, removed);
+            st.momStoreTasks.splice(idx, 0, removed);
+            App.state.momStoreTasks = st.momStoreTasks;
             saveState();
             renderCareer();
           }

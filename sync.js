@@ -14,7 +14,7 @@ window.AuraSync = (() => {
   const SNAPSHOTS_KEY = 'auraflow_auto_snapshots_v1';
   const MAX_SNAPSHOTS = 5;
   const SNAPSHOT_INTERVAL_MS = 6 * 60 * 60 * 1000; // 6 hours
-  const SCHEMA_VERSION = 11;
+  const SCHEMA_VERSION = 14;
   const DEFAULT_SUPABASE_URL = '';
   const DEFAULT_SUPABASE_KEY = '';
   const SUPABASE_BACKUP_TABLE = 'auraflow_backup';
@@ -209,33 +209,105 @@ window.AuraSync = (() => {
       merged.finance.reverseTamara = base.finance.reverseTamara;
     }
 
-    // Ensure Comprehensive Household Monthly Budget (`finance.householdBudget`) stays intact across backups & cloud sync (v53 / SCHEMA v11)
+    // Ensure Comprehensive Household Monthly Budget (`finance.householdBudget`) stays intact across backups & cloud sync (v54 / SCHEMA v12)
     if (base.finance && base.finance.householdBudget) {
       const baseHb = base.finance.householdBudget;
       const parsedHb = (parsed.finance && parsed.finance.householdBudget && typeof parsed.finance.householdBudget === 'object')
         ? parsed.finance.householdBudget
         : {};
-      const parsedPfa = (parsedHb.personalFunAllowance && typeof parsedHb.personalFunAllowance === 'object')
-        ? parsedHb.personalFunAllowance
-        : {};
-      merged.finance.householdBudget = {
-        monthlyIncome: Math.max(0, Number(parsedHb.monthlyIncome) || 0),
-        lastResetMonth: typeof parsedHb.lastResetMonth === 'string' ? parsedHb.lastResetMonth : (baseHb.lastResetMonth || ''),
-        personalFunAllowance: {
-          suggestedPct: Math.max(0, Math.min(50, Number(parsedPfa.suggestedPct !== undefined ? parsedPfa.suggestedPct : baseHb.personalFunAllowance.suggestedPct) || 0)),
-          wifeLimit: Math.max(0, Number(parsedPfa.wifeLimit !== undefined ? parsedPfa.wifeLimit : baseHb.personalFunAllowance.wifeLimit) || 0),
-          husbandLimit: Math.max(0, Number(parsedPfa.husbandLimit !== undefined ? parsedPfa.husbandLimit : baseHb.personalFunAllowance.husbandLimit) || 0)
-        },
-        fixedBills: Array.isArray(parsedHb.fixedBills)
-          ? parsedHb.fixedBills
-              .filter((b) => b && typeof b === 'object' && String(b.name || '').trim())
-              .map((b, idx) => ({
-                id: b.id || `fb-${idx + 1}`,
+
+      // Migrate legacy v53 `monthlyIncome` -> `husbandBaseSalary` if `husbandBaseSalary` is not set yet
+      const baseSalary = parsedHb.husbandBaseSalary !== undefined
+        ? Math.max(0, Number(parsedHb.husbandBaseSalary) || 0)
+        : Math.max(0, Number(parsedHb.monthlyIncome) || 0);
+
+      // Sanitize sideIncomeLog & compute/sync husbandSideIncome
+      const sideIncomeLog = Array.isArray(parsedHb.sideIncomeLog)
+        ? parsedHb.sideIncomeLog
+            .filter((entry) => entry && typeof entry === 'object' && Number(entry.amount) > 0)
+            .map((entry, idx) => ({
+              id: entry.id || `side-${idx + 1}`,
+              amount: Math.max(0, Number(entry.amount) || 0),
+              note: String(entry.note || 'توصيل 🚗').trim() || 'توصيل 🚗',
+              date: typeof entry.date === 'string' ? entry.date : ''
+            }))
+        : [];
+      const sideLogSum = sideIncomeLog.reduce((s, e) => s + e.amount, 0);
+      const husbandSideIncome = sideIncomeLog.length > 0
+        ? sideLogSum
+        : Math.max(0, Number(parsedHb.husbandSideIncome) || 0);
+
+      // Migrate legacy v53 `personalFunAllowance.wifeLimit` -> `wifeAllowance`
+      const legacyWifeLimit = parsedHb.personalFunAllowance && typeof parsedHb.personalFunAllowance === 'object'
+        ? parsedHb.personalFunAllowance.wifeLimit
+        : undefined;
+      const wifeAllowance = parsedHb.wifeAllowance !== undefined
+        ? Math.max(0, Number(parsedHb.wifeAllowance) || 0)
+        : (legacyWifeLimit !== undefined ? Math.max(0, Number(legacyWifeLimit) || 0) : Math.max(0, Number(baseHb.wifeAllowance) || 500));
+
+      // Sanitize or migrate `fixedGroups` (preserving any v53 `fixedBills` amounts & custom bills)
+      let fixedGroups;
+      if (Array.isArray(parsedHb.fixedGroups) && parsedHb.fixedGroups.length) {
+        fixedGroups = parsedHb.fixedGroups
+          .filter((g) => g && typeof g === 'object' && String(g.title || '').trim())
+          .map((g, gIdx) => ({
+            id: g.id || `fg-${gIdx + 1}`,
+            icon: String(g.icon || '📋'),
+            title: String(g.title || '').trim(),
+            items: Array.isArray(g.items)
+              ? g.items
+                  .filter((it) => it && typeof it === 'object' && String(it.name || '').trim())
+                  .map((it, iIdx) => ({
+                    id: it.id || `fgi-${gIdx + 1}-${iIdx + 1}`,
+                    name: String(it.name || '').trim(),
+                    amount: Math.max(0, Number(it.amount) || 0),
+                    paid: Boolean(it.paid)
+                  }))
+              : []
+          }));
+      } else {
+        fixedGroups = baseHb.fixedGroups.map((g) => ({
+          ...g,
+          items: (g.items || []).map((it) => ({ ...it }))
+        }));
+        if (Array.isArray(parsedHb.fixedBills) && parsedHb.fixedBills.length) {
+          const idMap = {
+            'fb-rent': ['fg-home-bills', 'fgi-rent'],
+            'fb-elec': ['fg-home-bills', 'fgi-utilities'],
+            'fb-charity': ['fg-home-bills', 'fgi-charity'],
+            'fb-emergency': ['fg-home-bills', 'fgi-emergency'],
+            'fb-net': ['fg-telecom', 'fgi-home-net']
+          };
+          const homeGroup = fixedGroups.find((g) => g.id === 'fg-home-bills') || fixedGroups[0];
+          parsedHb.fixedBills.forEach((b, idx) => {
+            if (!b || typeof b !== 'object' || !String(b.name || '').trim()) return;
+            const mapped = idMap[b.id];
+            if (mapped) {
+              const grp = fixedGroups.find((g) => g.id === mapped[0]);
+              const item = grp && grp.items.find((it) => it.id === mapped[1]);
+              if (item) {
+                item.amount = Math.max(0, Number(b.amount) || 0);
+                item.paid = Boolean(b.paid);
+              }
+            } else if (homeGroup) {
+              homeGroup.items.push({
+                id: b.id || `fgi-mig-${idx + 1}`,
                 name: String(b.name || '').trim(),
                 amount: Math.max(0, Number(b.amount) || 0),
                 paid: Boolean(b.paid)
-              }))
-          : baseHb.fixedBills.map((b) => ({ ...b })),
+              });
+            }
+          });
+        }
+      }
+
+      merged.finance.householdBudget = {
+        husbandBaseSalary: baseSalary,
+        husbandSideIncome,
+        sideIncomeLog,
+        wifeAllowance,
+        lastResetMonth: typeof parsedHb.lastResetMonth === 'string' ? parsedHb.lastResetMonth : (baseHb.lastResetMonth || ''),
+        fixedGroups,
         sinkingFunds: Array.isArray(parsedHb.sinkingFunds)
           ? parsedHb.sinkingFunds
               .filter((sf) => sf && typeof sf === 'object' && String(sf.name || '').trim())
@@ -927,6 +999,96 @@ window.AuraSync = (() => {
       });
     }
 
+    // Ensure Academy & Study Hub (`study`: tracks, activeTrack, weeklyFocusTrack, languageSkills, momStoreTasks, coursesList) stays intact (v56 / SCHEMA_VERSION 14)
+    if (base.study) {
+      const parsedStudy = (parsed.study && typeof parsed.study === 'object' && !Array.isArray(parsed.study)) ? parsed.study : {};
+      merged.study = {
+        ...base.study,
+        ...parsedStudy
+      };
+      const validTracks = ['all', 'languages', 'momStore', 'certificates', 'general'];
+      if (!validTracks.includes(merged.study.activeTrack)) {
+        merged.study.activeTrack = 'all';
+      }
+      const validFocusTracks = ['languages', 'momStore', 'certificates', 'general'];
+      if (!validFocusTracks.includes(merged.study.weeklyFocusTrack)) {
+        merged.study.weeklyFocusTrack = base.study.weeklyFocusTrack || 'languages';
+      }
+      merged.study.tracks = {
+        ...base.study.tracks,
+        ...(parsedStudy.tracks && typeof parsedStudy.tracks === 'object' ? parsedStudy.tracks : {})
+      };
+      if (!Array.isArray(merged.study.languageSkills) || !merged.study.languageSkills.length) {
+        merged.study.languageSkills = (base.study.languageSkills || []).map((l) => ({
+          ...l,
+          skills: { ...(l.skills || {}) },
+          tasks: Array.isArray(l.tasks) ? l.tasks.map((t) => ({ ...t })) : []
+        }));
+      } else {
+        merged.study.languageSkills = merged.study.languageSkills.map((l, idx) => ({
+          id: l && l.id ? String(l.id) : `lang-${idx + 1}`,
+          code: (l && l.code) || 'other',
+          flag: (l && l.flag) || '🌐',
+          name: (l && l.name) || 'لغة إضافية',
+          focus: (l && l.focus) || 'استماع، قراءة، تحدث، كتابة',
+          skills: {
+            listening: Number(l && l.skills && l.skills.listening) || 50,
+            reading: Number(l && l.skills && l.skills.reading) || 50,
+            speaking: Number(l && l.skills && l.skills.speaking) || 35,
+            writing: Number(l && l.skills && l.skills.writing) || 35
+          },
+          tasks: Array.isArray(l && l.tasks) ? l.tasks.map((t) => ({ ...t })) : []
+        }));
+      }
+
+      // Safely merge legacy `momStoreTasks` + existing `study.momStoreTasks` + v56 Awrad Violet timed tasks without deleting any user task
+      const existingStudyMom = Array.isArray(parsedStudy.momStoreTasks) ? parsedStudy.momStoreTasks : [];
+      const legacyMom = Array.isArray(merged.momStoreTasks) ? merged.momStoreTasks : [];
+      const combinedMom = [];
+      const seenMomIds = new Set();
+      const pushMomTask = (item) => {
+        if (!item || typeof item !== 'object' || !item.text) return;
+        const idStr = String(item.id || `mom-${combinedMom.length + 1}`);
+        if (seenMomIds.has(idStr)) return;
+        seenMomIds.add(idStr);
+        combinedMom.push({ ...item, id: idStr });
+      };
+      if (existingStudyMom.length) {
+        existingStudyMom.forEach(pushMomTask);
+      } else {
+        // First migration from v54 -> v56: keep all legacy user tasks first, then append v56 timed tasks
+        legacyMom.forEach(pushMomTask);
+      }
+      if (!parsed.v56StudyMigrated) {
+        (base.study.momStoreTasks || []).forEach(pushMomTask);
+      }
+      merged.study.momStoreTasks = combinedMom;
+      // Keep legacy reference in sync for backward compatibility
+      merged.momStoreTasks = combinedMom;
+
+      if (!Array.isArray(merged.study.coursesList)) {
+        merged.study.coursesList = [];
+      } else {
+        merged.study.coursesList = merged.study.coursesList
+          .filter((c) => c && typeof c === 'object' && c.title)
+          .map((c, idx) => ({
+            id: c.id ? String(c.id) : `course-plan-${idx + 1}`,
+            title: String(c.title),
+            track: ['languages', 'momStore', 'certificates', 'general'].includes(c.track) ? c.track : 'general',
+            platform: String(c.platform || 'أخرى'),
+            url: String(c.url || ''),
+            duration: String(c.duration || ''),
+            strategyStage: ['audit', 'trial7', 'exam_prep', 'free_flow', 'completed'].includes(c.strategyStage) ? c.strategyStage : 'free_flow',
+            trialStartDate: String(c.trialStartDate || ''),
+            progress: Math.max(0, Math.min(100, Number(c.progress) || 0)),
+            createdAt: String(c.createdAt || '')
+          }));
+      }
+      if (typeof merged.study.coursesTrackFilter !== 'string') merged.study.coursesTrackFilter = 'all';
+      if (typeof merged.study.coursesStageFilter !== 'string') merged.study.coursesStageFilter = 'all';
+      if (typeof merged.study.momStoreCategoryFilter !== 'string') merged.study.momStoreCategoryFilter = 'all';
+    }
+
     // Ensure Husband Corner (`husbandCorner`) stays intact
     if (base.husbandCorner) {
       const parsedHc = (parsed.husbandCorner && typeof parsed.husbandCorner === 'object') ? parsed.husbandCorner : {};
@@ -1010,6 +1172,7 @@ window.AuraSync = (() => {
     merged.v34DataSeeded = true;
     merged.v36DataMigrated = true;
     merged.v39DataMigrated = true;
+    merged.v56StudyMigrated = true;
     return merged;
   };
 

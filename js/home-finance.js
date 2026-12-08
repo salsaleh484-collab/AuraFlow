@@ -583,38 +583,201 @@
     return 'spend-7';
   };
 
-  const renderMonthlyInsights = () => {
-    if (!$('#monthlyInsightsCard')) return;
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = now.getMonth() + 1;
+  let monthlyReportOffset = 0; // 0 = current month, -1 = previous month, etc.
+  let lastRenderedMonthlyMetrics = null;
+
+  const ARABIC_WEEKDAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+
+  const buildTodayLiveArchiveEntry = () => {
+    const today = todayISO();
+    const phases = (App.state.dailyRoutine && Array.isArray(App.state.dailyRoutine.phases)) ? App.state.dailyRoutine.phases : [];
+    const workouts = (App.state.fitness && Array.isArray(App.state.fitness.workouts)) ? App.state.fitness.workouts : [];
+    let routineDone = 0;
+    let routineTotal = 0;
+    const incompleteTasks = [];
+    phases.forEach((ph) => {
+      (ph.tasks || []).forEach((t) => {
+        routineTotal += 1;
+        if (t.done) routineDone += 1;
+        else if (t.text && String(t.text).trim()) incompleteTasks.push(String(t.text).trim());
+      });
+    });
+
+    const prayersDay = (App.state.spiritual && App.state.spiritual.prayersDoneByDay && App.state.spiritual.prayersDoneByDay[today]) || {};
+    const prayersDone = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'].filter((k) => Boolean(prayersDay[k])).length;
+
+    const spendMap = (App.state.finance && App.state.finance.spendingByDay) || {};
+    const rawSpend = spendMap[today];
+    const hasSpend = rawSpend !== undefined && rawSpend !== null && rawSpend !== '' && !Number.isNaN(Number(rawSpend));
+
+    const dc = (App.state.kitchen && App.state.kitchen.dailyCalories) || {};
+    const meals = Array.isArray(dc.meals) ? dc.meals : [];
+
+    return {
+      date: today,
+      energy: App.state.energy || 'medium',
+      weekMode: App.state.weekMode || 'achievement',
+      waterMl: Number(App.state.kitchen && App.state.kitchen.waterMl) || 0,
+      waterGoalMl: Number(App.state.kitchen && App.state.kitchen.waterGoalMl) || 2500,
+      calories: meals.reduce((s, m) => s + (Number(m.calories) || 0), 0),
+      protein: meals.reduce((s, m) => s + (Number(m.protein) || 0), 0),
+      steps: Number(App.state.fitness && App.state.fitness.dailySteps) || 0,
+      sleepHours: Number(App.state.fitness && App.state.fitness.sleepHours) || 0,
+      routineDone,
+      routineTotal,
+      incompleteTasks,
+      prayersDone,
+      workoutsDone: workouts.filter((w) => w.done).length,
+      spendAmount: hasSpend ? Number(rawSpend) : 0,
+      spendLogged: hasSpend,
+      isLiveToday: true
+    };
+  };
+
+  const computeMonthMetrics = (year, month, includeLiveToday) => {
     const monthPrefix = `${year}-${String(month).padStart(2, '0')}-`;
+    const archive = Array.isArray(App.state.dailyArchive) ? App.state.dailyArchive : [];
+    const monthEntries = archive.filter((a) => a && typeof a.date === 'string' && a.date.startsWith(monthPrefix));
 
-    let monthLabel = `${year}/${month}`;
-    try {
-      monthLabel = new Intl.DateTimeFormat('ar-SA', { month: 'long', year: 'numeric' }).format(now);
-    } catch {
-      // fallback
+    const byDate = new Map();
+    monthEntries.forEach((e) => byDate.set(e.date, e));
+    if (includeLiveToday) {
+      const live = buildTodayLiveArchiveEntry();
+      if (live.date.startsWith(monthPrefix) && !byDate.has(live.date)) {
+        byDate.set(live.date, live);
+      }
     }
-    if ($('#monthlyInsightsMonthBadge')) {
-      $('#monthlyInsightsMonthBadge').textContent = `🗓️ ${monthLabel}`;
+    const entries = Array.from(byDate.values()).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+
+    // Routine, Prayers, Workouts, Water, Sleep averages
+    let routinePctSum = 0;
+    let routineDays = 0;
+    let prayersSum = 0;
+    let prayersDays = 0;
+    let waterMlSum = 0;
+    let waterPctSum = 0;
+    let waterDays = 0;
+    let workoutsTotal = 0;
+    let sleepSum = 0;
+    let sleepDays = 0;
+
+    const incompleteCounts = new Map();
+    const weekdayWater = {};
+    const weekdaySpend = {};
+    let lowWaterDays = 0;
+    let lowSleepDays = 0;
+
+    entries.forEach((e) => {
+      const rTot = Number(e.routineTotal) || 0;
+      const rDone = Number(e.routineDone) || 0;
+      if (rTot > 0) {
+        routinePctSum += Math.min(100, (rDone / rTot) * 100);
+        routineDays += 1;
+      }
+
+      if (typeof e.prayersDone === 'number') {
+        prayersSum += e.prayersDone;
+        prayersDays += 1;
+      }
+
+      const wMl = Number(e.waterMl) || 0;
+      const wGoal = Math.max(500, Number(e.waterGoalMl) || 2500);
+      if (wMl > 0 || !e.isLiveToday) {
+        waterMlSum += wMl;
+        const wPct = Math.min(100, (wMl / wGoal) * 100);
+        waterPctSum += wPct;
+        waterDays += 1;
+        if (wPct < 60) lowWaterDays += 1;
+      }
+
+      workoutsTotal += Number(e.workoutsDone) || 0;
+
+      const sl = Number(e.sleepHours) || 0;
+      if (sl > 0) {
+        sleepSum += sl;
+        sleepDays += 1;
+        if (sl < 6.5) lowSleepDays += 1;
+      }
+
+      // Track recurring incomplete tasks (skip live today if nothing done yet to avoid false alarms early in the day)
+      const list = Array.isArray(e.incompleteTasks) ? e.incompleteTasks : [];
+      if (!e.isLiveToday || rDone > 0) {
+        list.forEach((taskName) => {
+          const clean = String(taskName || '').trim();
+          if (!clean) return;
+          incompleteCounts.set(clean, (incompleteCounts.get(clean) || 0) + 1);
+        });
+      }
+
+      const dObj = new Date(`${e.date}T12:00:00`);
+      if (!Number.isNaN(dObj.getTime())) {
+        const wd = dObj.getDay();
+        if (!weekdayWater[wd]) weekdayWater[wd] = { sum: 0, count: 0 };
+        if (wMl > 0 || !e.isLiveToday) {
+          weekdayWater[wd].sum += wMl;
+          weekdayWater[wd].count += 1;
+        }
+      }
+    });
+
+    // Spending summary (combine spendingByDay + archive)
+    const spendingByDay = (App.state.finance && App.state.finance.spendingByDay) || {};
+    let noSpendDays = 0;
+    let loggedSpendDays = 0;
+    let totalSpend = 0;
+    const spendSeen = new Set();
+
+    Object.keys(spendingByDay).forEach((iso) => {
+      if (!iso.startsWith(monthPrefix)) return;
+      const val = Number(spendingByDay[iso]);
+      if (!Number.isNaN(val)) {
+        spendSeen.add(iso);
+        loggedSpendDays += 1;
+        totalSpend += Math.max(0, val);
+        if (val === 0) noSpendDays += 1;
+        const dObj = new Date(`${iso}T12:00:00`);
+        if (!Number.isNaN(dObj.getTime())) {
+          const wd = dObj.getDay();
+          if (!weekdaySpend[wd]) weekdaySpend[wd] = { sum: 0, count: 0 };
+          weekdaySpend[wd].sum += Math.max(0, val);
+          weekdaySpend[wd].count += 1;
+        }
+      }
+    });
+    entries.forEach((e) => {
+      if (spendSeen.has(e.date)) return;
+      if (e.spendLogged) {
+        const val = Number(e.spendAmount) || 0;
+        loggedSpendDays += 1;
+        totalSpend += Math.max(0, val);
+        if (val === 0) noSpendDays += 1;
+      }
+    });
+
+    // Prayers fallback from prayersDoneByDay if archive is sparse
+    const prayersByDay = (App.state.spiritual && App.state.spiritual.prayersDoneByDay) || {};
+    if (prayersDays === 0) {
+      Object.keys(prayersByDay).forEach((iso) => {
+        if (!iso.startsWith(monthPrefix)) return;
+        const pDay = prayersByDay[iso] || {};
+        const cnt = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'].filter((k) => Boolean(pDay[k])).length;
+        prayersSum += cnt;
+        prayersDays += 1;
+      });
     }
 
-    // 1. Most Consistent Habit this Month
+    // Most consistent habit
     const habitCounts = new Map();
     const bumpHabit = (label) => {
       const clean = String(label || '').trim();
       if (!clean) return;
       habitCounts.set(clean, (habitCounts.get(clean) || 0) + 1);
     };
-
     const habitLog = (App.state && App.state.habitLog) || {};
     Object.keys(habitLog).forEach((iso) => {
       if (!iso.startsWith(monthPrefix)) return;
-      const dayMap = habitLog[iso] || {};
-      Object.values(dayMap).forEach((lbl) => bumpHabit(lbl));
+      Object.values(habitLog[iso] || {}).forEach((lbl) => bumpHabit(lbl));
     });
-
     const prayerNames = {
       fajr: 'صلاة الفجر 🕌',
       dhuhr: 'صلاة الظهر ☀️',
@@ -622,107 +785,297 @@
       maghrib: 'صلاة المغرب 🌇',
       isha: 'صلاة العشاء 🌙'
     };
-    const prayersByDay = (App.state.spiritual && App.state.spiritual.prayersDoneByDay) || {};
     Object.keys(prayersByDay).forEach((iso) => {
       if (!iso.startsWith(monthPrefix)) return;
       const pDay = prayersByDay[iso] || {};
-      Object.keys(pDay).forEach((pKey) => {
-        if (pDay[pKey] && prayerNames[pKey]) bumpHabit(prayerNames[pKey]);
+      Object.keys(pDay).forEach((k) => {
+        if (pDay[k] && prayerNames[k]) bumpHabit(prayerNames[k]);
       });
     });
 
-    // Fallback to today's completed routine tasks if monthly log is still empty
-    if (habitCounts.size === 0 && App.state.dailyRoutine && Array.isArray(App.state.dailyRoutine.phases)) {
-      App.state.dailyRoutine.phases.forEach((ph) => {
-        (ph.tasks || []).forEach((t) => {
-          if (t.done) bumpHabit(t.text);
-        });
-      });
-    }
-
     let topHabit = '';
-    let topCount = 0;
+    let topHabitCount = 0;
     habitCounts.forEach((cnt, lbl) => {
-      if (cnt > topCount) {
-        topCount = cnt;
+      if (cnt > topHabitCount) {
+        topHabitCount = cnt;
         topHabit = lbl;
       }
     });
 
-    if ($('#insightTopHabitVal')) {
-      $('#insightTopHabitVal').textContent = topHabit || 'لم تُسجّل عادات بعد';
-    }
-    if ($('#insightTopHabitSub')) {
-      $('#insightTopHabitSub').textContent = topCount > 0
-        ? `التزمتِ بها ${topCount} ${topCount === 1 ? 'مرة' : 'مرات'} هذا الشهر ✨`
-        : 'أنجزي أي مهمة من روتينكِ اليومي لتظهر هنا 🌿';
-    }
+    // Top 3 recurring incomplete tasks
+    const topIncomplete = Array.from(incompleteCounts.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .map(([name, count]) => ({ name, count }));
 
-    // 2. No-Spend Days this Month
-    const spendingByDay = (App.state.finance && App.state.finance.spendingByDay) || {};
-    let noSpendDays = 0;
-    let loggedDays = 0;
-    Object.keys(spendingByDay).forEach((iso) => {
-      if (!iso.startsWith(monthPrefix)) return;
-      const val = Number(spendingByDay[iso]);
-      if (!Number.isNaN(val)) {
-        loggedDays += 1;
-        if (val === 0) noSpendDays += 1;
+    // Detect patterns (low water weekday, low sleep, high spend weekday)
+    const patterns = [];
+    let lowestWaterDay = null;
+    Object.keys(weekdayWater).forEach((wdKey) => {
+      const info = weekdayWater[wdKey];
+      if (info.count >= 1) {
+        const avg = Math.round(info.sum / info.count);
+        if (!lowestWaterDay || avg < lowestWaterDay.avg) {
+          lowestWaterDay = { dayName: ARABIC_WEEKDAYS[Number(wdKey)], avg };
+        }
       }
     });
-
-    if ($('#insightNoSpendVal')) {
-      $('#insightNoSpendVal').textContent = `${noSpendDays} يوم`;
+    if (lowWaterDays > 0 && lowestWaterDay) {
+      patterns.push({
+        icon: '💧',
+        title: `انخفاض شرب الماء (${lowWaterDays} ${lowWaterDays === 1 ? 'يوم' : 'أيام'})`,
+        tip: `أقل متوسط للماء كان يوم ${lowestWaterDay.dayName} (~${lowestWaterDay.avg} مل). جرّبي وضع كوب ماء بجانب قهوتكِ أو شاشة عملكِ في هذا اليوم 🌊`
+      });
     }
-    if ($('#insightNoSpendSub')) {
-      if (loggedDays > 0) {
-        const pct = Math.round((noSpendDays / loggedDays) * 100);
-        $('#insightNoSpendSub').textContent = `من أصل ${loggedDays} يوم مسجّل (${pct}% التزام مالي) 💚`;
-      } else {
-        $('#insightNoSpendSub').textContent = 'سجّلي أيام عدم الصرف (0 ر.س) في تقويم المصاريف أدناه 🌿';
+    if (lowSleepDays > 0) {
+      const avgSl = sleepDays ? Math.round((sleepSum / sleepDays) * 10) / 10 : 0;
+      patterns.push({
+        icon: '🌙',
+        title: `ساعات نوم أقل من 6.5 ساعة (${lowSleepDays} ${lowSleepDays === 1 ? 'يوم' : 'أيام'})`,
+        tip: `متوسط نومكِ المسجّل ${avgSl} ساعة — في أيام قلة النوم فعّلي وضع «طاقة منخفضة» لتخفيف المهام بدون أي ضغط 🤍`
+      });
+    }
+    let highestSpendDay = null;
+    Object.keys(weekdaySpend).forEach((wdKey) => {
+      const info = weekdaySpend[wdKey];
+      if (info.count >= 1 && info.sum > 0) {
+        const avg = Math.round(info.sum / info.count);
+        if (!highestSpendDay || avg > highestSpendDay.avg) {
+          highestSpendDay = { dayName: ARABIC_WEEKDAYS[Number(wdKey)], avg };
+        }
       }
+    });
+    if (highestSpendDay && highestSpendDay.avg > 0) {
+      patterns.push({
+        icon: '💳',
+        title: `أعلى متوسط صرف يكون يوم ${highestSpendDay.dayName}`,
+        tip: `متوسط الصرف في هذا اليوم حوالي ${highestSpendDay.avg} ر.س — يمكنكِ تخصيص ميزانية مسبقة له أو تجهيز سناك منزلي لطيف قبل الخروج 🌿`
+      });
     }
 
-    // 3. Weight Change from InBody
-    const inbody = ((App.state.fitness && App.state.fitness.inbody) || [])
+    // InBody delta (weight, pbf, smm)
+    const inbodyAll = ((App.state.fitness && App.state.fitness.inbody) || [])
       .filter((r) => r && r.weight !== undefined && r.weight !== null && !Number.isNaN(Number(r.weight)))
       .slice()
       .sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+    const monthInbody = inbodyAll.filter((r) => String(r.date || '').startsWith(monthPrefix));
+    let baseRec = null;
+    let latestRec = null;
+    let scopeText = '';
+    if (monthInbody.length >= 2) {
+      baseRec = monthInbody[0];
+      latestRec = monthInbody[monthInbody.length - 1];
+      scopeText = `خلال الشهر (${baseRec.weight} ← ${latestRec.weight} كجم)`;
+    } else if (monthInbody.length === 1) {
+      const prevBefore = inbodyAll.filter((r) => String(r.date || '') < monthPrefix);
+      if (prevBefore.length) {
+        baseRec = prevBefore[prevBefore.length - 1];
+        latestRec = monthInbody[0];
+        scopeText = `مقارنة بآخر قياس سابق (${baseRec.weight} ← ${latestRec.weight} كجم)`;
+      } else {
+        latestRec = monthInbody[0];
+        scopeText = `قياس واحد مسجّل (${latestRec.date})`;
+      }
+    } else if (includeLiveToday && inbodyAll.length >= 2) {
+      baseRec = inbodyAll[inbodyAll.length - 2];
+      latestRec = inbodyAll[inbodyAll.length - 1];
+      scopeText = `مقارنة بآخر قياسين (${baseRec.weight} ← ${latestRec.weight} كجم)`;
+    } else if (includeLiveToday && inbodyAll.length === 1) {
+      latestRec = inbodyAll[0];
+      scopeText = `آخر قياس مسجّل (${latestRec.date || 'حديثاً'})`;
+    }
 
-    const monthInbody = inbody.filter((r) => String(r.date || '').startsWith(monthPrefix));
+    const round1 = (v) => Math.round(v * 10) / 10;
+    const weightDelta = baseRec && latestRec ? round1(Number(latestRec.weight) - Number(baseRec.weight)) : null;
+    const pbfDelta =
+      baseRec && latestRec && baseRec.pbf !== undefined && latestRec.pbf !== undefined
+        ? round1(Number(latestRec.pbf) - Number(baseRec.pbf))
+        : null;
+    const smmDelta =
+      baseRec && latestRec && baseRec.smm !== undefined && latestRec.smm !== undefined
+        ? round1(Number(latestRec.smm) - Number(baseRec.smm))
+        : null;
+
+    return {
+      year,
+      month,
+      monthPrefix,
+      daysCount: entries.length,
+      archivedDaysCount: monthEntries.length,
+      routinePct: routineDays ? Math.round(routinePctSum / routineDays) : null,
+      prayersAvg: prayersDays ? Math.round((prayersSum / prayersDays) * 10) / 10 : null,
+      waterAvgMl: waterDays ? Math.round(waterMlSum / waterDays) : null,
+      waterPct: waterDays ? Math.round(waterPctSum / waterDays) : null,
+      workoutsTotal,
+      sleepAvg: sleepDays ? Math.round((sleepSum / sleepDays) * 10) / 10 : null,
+      totalSpend: Math.round(totalSpend),
+      noSpendDays,
+      loggedSpendDays,
+      topHabit,
+      topHabitCount,
+      topIncomplete,
+      patterns,
+      inbody: { baseRec, latestRec, weightDelta, pbfDelta, smmDelta, scopeText }
+    };
+  };
+
+  const renderMonthlyInsights = () => {
+    if (!$('#monthlyInsightsCard')) return;
+    const now = new Date();
+    const targetDate = new Date(now.getFullYear(), now.getMonth() + monthlyReportOffset, 1);
+    const prevDate = new Date(targetDate.getFullYear(), targetDate.getMonth() - 1, 1);
+    const isCurrentMonth = monthlyReportOffset === 0;
+
+    const year = targetDate.getFullYear();
+    const month = targetDate.getMonth() + 1;
+    let monthLabel = `${year}/${month}`;
+    try {
+      monthLabel = new Intl.DateTimeFormat('ar-SA', { month: 'long', year: 'numeric' }).format(targetDate);
+    } catch {}
+
+    if ($('#monthlyInsightsMonthBadge')) {
+      $('#monthlyInsightsMonthBadge').textContent = `🗓️ ${monthLabel}`;
+    }
+    if ($('#monthlyReportNextBtn')) {
+      $('#monthlyReportNextBtn').disabled = isCurrentMonth;
+    }
+
+    const cur = computeMonthMetrics(year, month, isCurrentMonth);
+    const prev = computeMonthMetrics(prevDate.getFullYear(), prevDate.getMonth() + 1, false);
+    lastRenderedMonthlyMetrics = { monthLabel, cur, prev };
+
+    // 1. Routine & Habits Adherence Tile
+    if ($('#insightRoutineAvgVal')) {
+      $('#insightRoutineAvgVal').textContent = cur.routinePct !== null ? `${cur.routinePct}%` : '--';
+    }
+    if ($('#insightRoutineAvgSub')) {
+      let deltaTxt = 'متوسط التزامكِ بالروتين اليومي';
+      if (cur.routinePct !== null && prev.routinePct !== null) {
+        const diff = cur.routinePct - prev.routinePct;
+        deltaTxt = `${diff >= 0 ? '↑ +' : '↓ '}${diff}% عن الشهر السابق (${prev.routinePct}%)`;
+      } else if (cur.routinePct === null) {
+        deltaTxt = 'يُحتسب تلقائياً من أرشيفكِ اليومي';
+      }
+      $('#insightRoutineAvgSub').textContent = deltaTxt;
+    }
+
+    // 2. InBody Delta Tile (Weight, PBF, SMM)
     const valEl = $('#insightWeightDeltaVal');
     const subEl = $('#insightWeightDeltaSub');
-
     if (valEl && subEl) {
-      let baseRec = null;
-      let latestRec = null;
-      let scopeText = '';
-
-      if (monthInbody.length >= 2) {
-        baseRec = monthInbody[0];
-        latestRec = monthInbody[monthInbody.length - 1];
-        scopeText = `خلال هذا الشهر (${baseRec.weight} ← ${latestRec.weight} كجم)`;
-      } else if (inbody.length >= 2) {
-        baseRec = inbody[inbody.length - 2];
-        latestRec = inbody[inbody.length - 1];
-        scopeText = `مقارنة بآخر قياسين (${baseRec.weight} ← ${latestRec.weight} كجم)`;
-      }
-
-      if (baseRec && latestRec) {
-        const delta = Math.round((Number(latestRec.weight) - Number(baseRec.weight)) * 10) / 10;
-        const sign = delta > 0 ? '+' : '';
-        valEl.textContent = `${sign}${delta} كجم`;
-        valEl.classList.toggle('text-mint', delta < 0);
-        valEl.classList.toggle('text-gold', delta === 0);
-        subEl.textContent = scopeText;
-      } else if (inbody.length === 1) {
-        valEl.textContent = `${inbody[0].weight} كجم`;
+      const ib = cur.inbody;
+      if (ib.weightDelta !== null) {
+        const wSign = ib.weightDelta > 0 ? '+' : '';
+        valEl.textContent = `${wSign}${ib.weightDelta} كجم`;
+        valEl.classList.toggle('text-mint', ib.weightDelta < 0);
+        valEl.classList.toggle('text-gold', ib.weightDelta === 0);
+        const parts = [ib.scopeText];
+        if (ib.pbfDelta !== null) parts.push(`الدهون: ${ib.pbfDelta > 0 ? '+' : ''}${ib.pbfDelta}%`);
+        if (ib.smmDelta !== null) parts.push(`العضل: ${ib.smmDelta > 0 ? '+' : ''}${ib.smmDelta} كجم`);
+        subEl.textContent = parts.join(' • ');
+      } else if (ib.latestRec) {
+        valEl.textContent = `${ib.latestRec.weight} كجم`;
         valEl.classList.remove('text-mint');
-        subEl.textContent = `آخر قياس مسجّل (${inbody[0].date || 'حديثاً'}) — أضيفي قياساً جديداً للمقارنة`;
+        const extra = [];
+        if (ib.latestRec.pbf !== undefined) extra.push(`دهون ${ib.latestRec.pbf}%`);
+        if (ib.latestRec.smm !== undefined) extra.push(`عضل ${ib.latestRec.smm} كجم`);
+        subEl.textContent = `${ib.scopeText}${extra.length ? ' • ' + extra.join(' • ') : ''}`;
       } else {
         valEl.textContent = '--';
         valEl.classList.remove('text-mint');
-        subEl.textContent = 'سجّلي قياسات InBody من قسم اللياقة لمتابعة التغيّر';
+        subEl.textContent = 'سجّلي قياسات InBody من قسم اللياقة لمتابعة الوزن والدهون والعضل';
+      }
+    }
+
+    // 3. Spending & No-Spend Summary Tile
+    if ($('#insightNoSpendVal')) {
+      $('#insightNoSpendVal').textContent = `${cur.noSpendDays} يوم (0 ر.س)`;
+    }
+    if ($('#insightNoSpendSub')) {
+      if (cur.loggedSpendDays > 0) {
+        const spendDiff = prev.loggedSpendDays > 0 ? cur.totalSpend - prev.totalSpend : null;
+        const diffPart =
+          spendDiff !== null
+            ? ` (${spendDiff <= 0 ? 'توفير ' + Math.abs(spendDiff) : '+' + spendDiff} ر.س عن السابق)`
+            : '';
+        $('#insightNoSpendSub').textContent = `إجمالي الصرف: ${cur.totalSpend.toLocaleString('en-US')} ر.س${diffPart}`;
+      } else {
+        $('#insightNoSpendSub').textContent = 'سجّلي مصاريفكِ أو أيام 0 ر.س في تقويم المصاريف أدناه 🌿';
+      }
+    }
+
+    // 4. Top Habit Tile
+    if ($('#insightTopHabitVal')) {
+      $('#insightTopHabitVal').textContent = cur.topHabit || 'لم تُسجّل عادات بعد';
+    }
+    if ($('#insightTopHabitSub')) {
+      $('#insightTopHabitSub').textContent = cur.topHabitCount > 0
+        ? `التزمتِ بها ${cur.topHabitCount} ${cur.topHabitCount === 1 ? 'مرة' : 'مرات'} هذا الشهر ✨`
+        : 'أنجزي مهامكِ اليومية لتظهر أكثر عادة ثابتة هنا 🌿';
+    }
+
+    // Mini Adherence Badges Strip
+    if ($('#monthlyPrayersAvgBadge')) {
+      $('#monthlyPrayersAvgBadge').textContent = cur.prayersAvg !== null ? `🕌 الصلوات: ${cur.prayersAvg} / 5` : '🕌 الصلوات: --';
+    }
+    if ($('#monthlyWaterAvgBadge')) {
+      $('#monthlyWaterAvgBadge').textContent =
+        cur.waterAvgMl !== null ? `💧 الماء: ${cur.waterAvgMl} مل (${cur.waterPct}%)` : '💧 الماء: --';
+    }
+    if ($('#monthlyWorkoutsAvgBadge')) {
+      $('#monthlyWorkoutsAvgBadge').textContent = `🏃‍♀️ التمارين: ${cur.workoutsTotal} جلسة`;
+    }
+    if ($('#monthlySleepAvgBadge')) {
+      $('#monthlySleepAvgBadge').textContent = cur.sleepAvg !== null ? `🌙 النوم: ${cur.sleepAvg} س` : '🌙 النوم: --';
+    }
+    if ($('#monthlyArchiveDaysBadge')) {
+      $('#monthlyArchiveDaysBadge').textContent = `📚 أيام مسجلة: ${cur.daysCount}`;
+    }
+
+    // Smart Problem Detector: Top 3 Recurring Incomplete Tasks
+    const incBox = $('#monthlyTopIncompleteList');
+    if (incBox) {
+      if (!cur.topIncomplete.length) {
+        incBox.innerHTML = `
+          <div class="diagnostic-item">
+            <div class="diagnostic-item-head"><span>✨ لا توجد مهام متعثرة متكررة في هذا الشهر</span></div>
+            <div class="diagnostic-item-tip">كلما تجمّعت أيام أكثر في الأرشيف اليومي، سيقترح الكاشف هنا تعديلات لطيفة للمهام التي تتكرر غير منجزة 🤍</div>
+          </div>
+        `;
+      } else {
+        incBox.innerHTML = cur.topIncomplete
+          .map((item, idx) => `
+            <div class="diagnostic-item">
+              <div class="diagnostic-item-head">
+                <span>${idx + 1}. ${escapeHtml(item.name)}</span>
+                <span class="badge badge-peach">تكررت ${item.count} ${item.count === 1 ? 'مرة' : 'مرات'}</span>
+              </div>
+              <div class="diagnostic-item-tip">💡 اقتراح لطيف: جرّبي تحويلها إلى «نسخة الكسل دقيقتين» 🐼 أو نقلها لوقت طاقتكِ الأعلى.</div>
+            </div>
+          `)
+          .join('');
+      }
+    }
+
+    // Smart Problem Detector: Water / Sleep / Spending Patterns
+    const patBox = $('#monthlyPatternsList');
+    if (patBox) {
+      if (!cur.patterns.length) {
+        patBox.innerHTML = `
+          <div class="diagnostic-item">
+            <div class="diagnostic-item-head"><span>🌿 توازنكِ في الماء والنوم والصرف مستقر وجميل</span></div>
+            <div class="diagnostic-item-tip">تابعي تسجيل الماء والنوم والمصاريف بهدوء لتظهر أنماط الشهر الدقيقة هنا ✨</div>
+          </div>
+        `;
+      } else {
+        patBox.innerHTML = cur.patterns
+          .map((p) => `
+            <div class="diagnostic-item">
+              <div class="diagnostic-item-head"><span>${p.icon} ${escapeHtml(p.title)}</span></div>
+              <div class="diagnostic-item-tip">${escapeHtml(p.tip)}</div>
+            </div>
+          `)
+          .join('');
       }
     }
   };
@@ -901,6 +1254,66 @@
       saveState();
       renderFinance();
     });
+
+    // Monthly Progress & Smart Diagnostics Controls
+    if ($('#monthlyReportPrevBtn')) {
+      $('#monthlyReportPrevBtn').addEventListener('click', () => {
+        monthlyReportOffset = Math.max(-12, monthlyReportOffset - 1);
+        renderMonthlyInsights();
+      });
+    }
+    if ($('#monthlyReportNextBtn')) {
+      $('#monthlyReportNextBtn').addEventListener('click', () => {
+        monthlyReportOffset = Math.min(0, monthlyReportOffset + 1);
+        renderMonthlyInsights();
+      });
+    }
+    if ($('#aiMonthlyReportBtn')) {
+      $('#aiMonthlyReportBtn').addEventListener('click', () => {
+        if (!lastRenderedMonthlyMetrics) renderMonthlyInsights();
+        const data = lastRenderedMonthlyMetrics;
+        if (!data) return;
+        const { monthLabel, cur, prev } = data;
+        const incText = cur.topIncomplete.length
+          ? cur.topIncomplete.map((x, i) => `${i + 1}. ${x.name} (تكررت ${x.count} مرات)`).join('\n')
+          : 'لا توجد مهام متكررة غير منجزة';
+        const patText = cur.patterns.length
+          ? cur.patterns.map((p) => `- ${p.title}: ${p.tip}`).join('\n')
+          : 'التوازن العام في الماء والنوم والصرف مستقر';
+        const ibText =
+          cur.inbody && cur.inbody.weightDelta !== null
+            ? `الوزن: ${cur.inbody.weightDelta > 0 ? '+' : ''}${cur.inbody.weightDelta} كجم` +
+              (cur.inbody.pbfDelta !== null ? `، الدهون: ${cur.inbody.pbfDelta > 0 ? '+' : ''}${cur.inbody.pbfDelta}%` : '') +
+              (cur.inbody.smmDelta !== null ? `، العضل: ${cur.inbody.smmDelta > 0 ? '+' : ''}${cur.inbody.smmDelta} كجم` : '')
+            : (cur.inbody && cur.inbody.latestRec ? `آخر وزن مسجل: ${cur.inbody.latestRec.weight} كجم` : 'لا توجد قياسات كافية هذا الشهر');
+
+        const prompt = [
+          `حلل تقريري الشهري في AuraFlow لشهر (${monthLabel}) بأسلوب داعم وعملي وبدون تأنيب، واقترح لي خطة تحسين واقعية للشهر القادم:`,
+          '',
+          `📊 ملخص الأداء (${cur.daysCount} يوم مسجل):`,
+          `- متوسط الالتزام بالروتين: ${cur.routinePct !== null ? cur.routinePct + '%' : 'غير متوفر'}${prev.routinePct !== null ? ` (الشهر السابق: ${prev.routinePct}%)` : ''}`,
+          `- متوسط الصلوات: ${cur.prayersAvg !== null ? cur.prayersAvg + ' / 5' : 'غير متوفر'}`,
+          `- متوسط شرب الماء: ${cur.waterAvgMl !== null ? cur.waterAvgMl + ' مل (' + cur.waterPct + '%)' : 'غير متوفر'}`,
+          `- التمارين المنجزة: ${cur.workoutsTotal} جلسة`,
+          `- متوسط النوم: ${cur.sleepAvg !== null ? cur.sleepAvg + ' ساعة' : 'غير متوفر'}`,
+          `- تغيّر InBody: ${ibText}`,
+          `- الصرف والادخار: إجمالي المصروف ${cur.totalSpend} ر.س، وأيام عدم الصرف (0 ر.س): ${cur.noSpendDays} يوم`,
+          `- أكثر عادة التزمتُ بها: ${cur.topHabit || 'غير محددة'}`,
+          '',
+          `🧩 أكثر المهام التي تكررت غير منجزة:`,
+          incText,
+          '',
+          `📉 أنماط الماء والنوم والصرف المرصودة:`,
+          patText,
+          '',
+          `المطلوب: أعطني 3 تعديلات عملية ولطيفة (مع اقتراح نسخة كسل دقيقتين للمهام المتعثرة، ونصيحة مالية وصحية) للشهر القادم.`
+        ].join('\n');
+
+        if (App.triggerGoogleAI) {
+          App.triggerGoogleAI(prompt, 'تحليل التقرير الشهري واقتراح حلول للمشاكل');
+        }
+      });
+    }
 
     // Finance: Wallet 2 (Home & Gift)
     const handleHomeWallet = (type) => {

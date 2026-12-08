@@ -1,35 +1,35 @@
 # الكود المصدري الكامل لمشروع AuraFlow
 
-يحتوي هذا الملف المرجعي الموحّد على **الكود المصدري الكامل والمحدّث** لجميع ملفات مشروع **AuraFlow** بصيغته الحية الحالية (الإصدار **v48** / `SCHEMA_VERSION = 8`) بعد جميع التعديلات والتقسيمات (بما في ذلك إصلاح المواعيد في لوحتي، الحماية المزدوجة بـ PIN + Master Password وترويسة `x-auraflow-secret` دون مفاتيح مكشوفة، الربط ثنائي الاتجاه مع INCI Beauty، نظام تعدد أذواق الوصفات في مكتبتي، مظهر Dark Pastel، تحسين الأداء بالرسم الجزئي وطبقات `z-index`، و`auraflow-cache-v48`) دون أي اختصار أو حذف.
+يحتوي هذا الملف المرجعي الموحّد على **الكود المصدري الكامل والمحدّث** لجميع ملفات مشروع **AuraFlow** بصيغته الحية الحالية (الإصدار **v49** / `SCHEMA_VERSION = 9`) بعد جميع الترقيات والتعديلات (بما في ذلك تنظيف الشريط العلوي ونقل أزرار JSON إلى الإعدادات، وضع التركيز العميق 2.0 مع مؤقتات سريعة بملء الشاشة، حماية البيانات ومنع التصفير مع حفظ آخر 5 لقطات تلقائية، الأرشفة اليومية التراكمية لـ 365 يوماً، بطاقة تقرير التقدم الشهري وكاشف أنماط التعثر والربط مع Gemini، و`auraflow-cache-v49`) دون أي اختصار أو حذف.
 
 - **عدد ملفات الكود المضمّنة:** 11 ملفاً
-- **إجمالي عدد الأسطر:** 32181 سطر
-- **الحجم الإجمالي للأكواد:** 1416.24 كيلوبايت (حوالي 1416 كيلوبايت)
+- **إجمالي عدد الأسطر:** 33102 سطر
+- **الحجم الإجمالي للأكواد:** 1456.16 كيلوبايت (حوالي 1456 كيلوبايت)
 - **ملاحظة:** الملفات الرسومية الثنائية (`icon-192.png`، `icon-512.png`، `icon-light.png`) وملف إعدادات Git (`.gitattributes`) غير مضمّنة كنص برمجي.
 
 ## فهرس المحتويات
 
 | # | اسم الملف ومساره | الوصف | عدد الأسطر | الحجم |
 |---:|---|---|---:|---:|
-| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق (لوحتي المنقّحة، الروحانيات، المخطط، البيت، المالية، المطبخ، الصحة، اللياقة، الخزنة) | 4540 | 274.60 KB |
-| 2 | [`styles.css`](#2-stylescss) | تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، بطاقات المناسبات والفقه، والتجاوب مع الجوال | 6763 | 155.10 KB |
-| 3 | [`js/core.js`](#3-jscorejs) | النواة الأساسية للتطبيق، الحالة الافتراضية، الحماية المزدوجة (PIN + Master Password)، التنقل، الطقس، الأجواء، وربط Gemini الديناميكي | 3824 | 167.89 KB |
+| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق (تنظيف الشريط العلوي، وضع التركيز 2.0، استعادة اللقطات، وتقرير التقدم الشهري والتحليل الذكي) | 4609 | 279.73 KB |
+| 2 | [`styles.css`](#2-stylescss) | تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، تنسيق صف الأوضاع اليومية، عزل وضع التركيز 2.0، وبطاقة التقرير الشهري | 6919 | 157.91 KB |
+| 3 | [`js/core.js`](#3-jscorejs) | النواة الأساسية للتطبيق، الأرشفة اليومية التراكمية الشاملة (365 يوماً)، أزرار مؤقت التركيز السريع بملء الشاشة، الحماية المزدوجة، وربط Gemini | 3899 | 171.53 KB |
 | 4 | [`js/planner-spiritual.js`](#4-jsplanner-spiritualjs) | المخطط اليومي والأسبوعي، المسار وSTEP، مواقيت صلاة الأحساء، التقويم الهجري الجعفري (-1 يوم)، وبطاقة المناسبات | 3466 | 151.61 KB |
-| 5 | [`js/home-finance.js`](#5-jshome-financejs) | إدارة البيت، العناية بالقطة والطبيعة، والمستشار المالي والمحفظة المزدوجة | 1901 | 84.47 KB |
+| 5 | [`js/home-finance.js`](#5-jshome-financejs) | إدارة البيت، العناية بالقطة والطبيعة، المحفظة المزدوجة، وبطاقة تقرير التقدم الشهري وكاشف المشاكل وأنماط التعثر | 2314 | 103.64 KB |
 | 6 | [`js/kitchen-coffee.js`](#6-jskitchen-coffeejs) | المطبخ، جداول الوجبات، مكتبتي بنظام تعدد أذواق الوصفات، بصمتي بفلترة الفقه الجعفري، السعرات والماكروز، الساوردو، والمشتريات | 5036 | 231.36 KB |
-| 7 | [`js/health-lifestyle.js`](#7-jshealth-lifestylejs) | الصحة والمكملات، الربط ثنائي الاتجاه مع INCI Beauty، اللياقة والمواعيد، الملابس والمكياج، الإلهام، والمزامنة الصحية الآمنة | 4447 | 208.33 KB |
-| 8 | [`spiritual-data.js`](#8-spiritual-datajs) | بيانات التقويم الهجري الثلاثي، الأدعية والزيارات والأذكار، المناسبات الدينية، وضوابط الفقه الجعفري في الطعام | 958 | 90.07 KB |
-| 9 | [`sync.js`](#9-syncjs) | طبقة التخزين المحلي (SCHEMA_VERSION v8) والمزامنة السحابية المحمية بـ x-auraflow-secret وتصدير/استيراد JSON | 1162 | 50.59 KB |
-| 10 | [`sw.js`](#10-swjs) | ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v48) | 58 | 1.48 KB |
-| 11 | [`manifest.json`](#11-manifestjson) | إعدادات تطبيق الويب التقدمي (PWA Manifest) والأيقونات | 26 | 0.76 KB |
+| 7 | [`js/health-lifestyle.js`](#7-jshealth-lifestylejs) | الصحة والمكملات، الربط ثنائي الاتجاه مع INCI Beauty، اللياقة والمواعيد، نافذة المزامنة واستعادة اللقطات التلقائية، الملابس والمكياج | 4514 | 211.57 KB |
+| 8 | [`spiritual-data.js`](#8-spiritual-datajs) | بيانات التقويم الهجري الثلاثي، الأدعية والزيارات والأذكار، المناسبات الدينية، وضوابط الفقه الجعفري في الطعام | 959 | 90.07 KB |
+| 9 | [`sync.js`](#9-syncjs) | طبقة التخزين المحلي (SCHEMA_VERSION v9)، اللقطات التلقائية (آخر 5 لقطات)، منع مسح السحابة للبيانات المحلية، وتصدير/استيراد JSON | 1300 | 56.51 KB |
+| 10 | [`sw.js`](#10-swjs) | ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v49) | 59 | 1.48 KB |
+| 11 | [`manifest.json`](#11-manifestjson) | إعدادات تطبيق الويب التقدمي (PWA Manifest) والأيقونات | 27 | 0.76 KB |
 
 ---
 
 ## 1. index.html
 
 - **المسار:** `index.html`
-- **الوصف:** الهيكل الرئيسي وواجهات التطبيق (لوحتي المنقّحة، الروحانيات، المخطط، البيت، المالية، المطبخ، الصحة، اللياقة، الخزنة)
-- **عدد الأسطر:** 4540 سطر | **الحجم:** 274.60 KB
+- **الوصف:** الهيكل الرئيسي وواجهات التطبيق (تنظيف الشريط العلوي، وضع التركيز 2.0، استعادة اللقطات، وتقرير التقدم الشهري والتحليل الذكي)
+- **عدد الأسطر:** 4609 سطر | **الحجم:** 279.73 KB
 
 ```html
 <!DOCTYPE html>
@@ -164,19 +164,12 @@
             🌙 تقييم اليوم
           </button>
 
-          <!-- Prominent JSON Export / Import + Cloud Sync & Settings -->
-          <div class="backup-group" title="نقل البيانات بين الجوال والكمبيوتر بضغطة واحدة">
-            <button type="button" class="btn btn-sm btn-gold" id="exportJsonBtn" title="تصدير نسخة احتياطية JSON">⬇️ تصدير JSON</button>
-            <label class="btn btn-sm btn-mint" style="cursor:pointer" title="استيراد نسخة احتياطية JSON">
-              ⬆️ استيراد JSON
-              <input type="file" id="importJsonInput" accept="application/json" style="display:none" />
-            </label>
-            <button type="button" class="btn btn-sm settings-btn-wrap" id="openSyncModalBtn" title="الإعدادات والمزامنة السحابية وتصفير البيانات">
-              <span class="sync-dot" id="syncStatusDot"></span>
-              <span>⚙️ الإعدادات والمزامنة</span>
-              <span class="backup-alert-dot hidden" id="backupAlertDot" title="مرّت 7 أيام على آخر نسخة احتياطية — يُنصح بحفظ نسخة JSON"></span>
-            </button>
-          </div>
+          <!-- Cloud Sync & Settings -->
+          <button type="button" class="btn btn-sm settings-btn-wrap" id="openSyncModalBtn" title="الإعدادات والمزامنة السحابية والنسخ الاحتياطي">
+            <span class="sync-dot" id="syncStatusDot"></span>
+            <span>⚙️ الإعدادات والمزامنة</span>
+            <span class="backup-alert-dot hidden" id="backupAlertDot" title="مرّت 7 أيام على آخر نسخة احتياطية — يُنصح بحفظ نسخة JSON"></span>
+          </button>
           <button type="button" class="btn btn-sm btn-mint hidden" id="installPwaBtn">📲 تثبيت التطبيق</button>
         </div>
       </div>
@@ -243,15 +236,17 @@
           </div>
         </div>
 
-        <!-- Daily Energy + Mandatory Rest Day -->
-        <div class="control-group">
+        <!-- Daily Energy + Compact Daily Mode Pills -->
+        <div class="control-group control-group-energy">
           <span class="text-muted">طاقتي اليوم:</span>
           <button type="button" class="btn btn-sm energy-btn" data-energy="low">🔋 منخفضة</button>
           <button type="button" class="btn btn-sm energy-btn active-state" data-energy="medium">⚡ متوسطة</button>
           <button type="button" class="btn btn-sm energy-btn" data-energy="high">🔥 عالية</button>
-          <button type="button" class="btn btn-sm btn-mint" id="restDayBtn">🐼🌿 يوم راحة إجبارية</button>
-          <button type="button" class="btn btn-sm btn-peach" id="familyVisitBtn">🏡 زيارة بيت أهلي</button>
-          <button type="button" class="btn btn-sm btn-sky" id="lateWakeupBtn">😴 استيقاظ متأخر</button>
+        </div>
+        <div class="control-group daily-modes-group" role="group" aria-label="الأوضاع اليومية">
+          <button type="button" class="btn btn-sm btn-mint daily-mode-pill" id="restDayBtn">🐼🌿 يوم راحة إجبارية</button>
+          <button type="button" class="btn btn-sm btn-peach daily-mode-pill" id="familyVisitBtn">🏡 زيارة بيت أهلي</button>
+          <button type="button" class="btn btn-sm btn-sky daily-mode-pill" id="lateWakeupBtn">😴 استيقاظ متأخر</button>
         </div>
       </div>
     </header>
@@ -289,12 +284,17 @@
       <button type="button" class="btn btn-sm btn-sky" id="endLateWakeupBtn">إنهاء الوضع</button>
     </div>
 
-    <div class="mode-banner" id="focusModeBanner">
+    <div class="mode-banner focus-mode-banner-v2" id="focusModeBanner">
       <div class="mode-banner-text">
         <span>🎯</span>
-        <span>وضع التركيز مفعّل — تم إخفاء المهام المكتملة والأقسام الثانوية ليبقى أمامكِ ما تبقّى لليوم فقط بهدوء.</span>
+        <span>وضع التركيز العميق 2.0 مفعّل — أخفينا التبويبات والتاريخ والمهام المكتملة لتبقى أمامكِ الخطوة القادمة ومهام اليوم المتبقية فقط.</span>
       </div>
-      <button type="button" class="btn btn-sm btn-sky" id="exitFocusModeBtn">إغلاق وضع التركيز</button>
+      <div class="focus-banner-actions">
+        <button type="button" class="btn btn-sm btn-gold focus-quick-timer-btn" id="focusTimer25Btn" data-focus-mins="25" data-focus-label="جلسة تركيز عميق (25 دقيقة)">⏱️ جلسة 25 د</button>
+        <button type="button" class="btn btn-sm btn-mint focus-quick-timer-btn" id="focusTimer15Btn" data-focus-mins="15" data-focus-label="جلسة تركيز متوسطة (15 دقيقة)">⏱️ جلسة 15 د</button>
+        <button type="button" class="btn btn-sm btn-peach focus-quick-timer-btn" id="focusTimer5Btn" data-focus-mins="5" data-focus-label="بداية سريعة مع الباندا (5 دقائق)">🐼 5 د بداية سريعة</button>
+        <button type="button" class="btn btn-sm btn-sky" id="exitFocusModeBtn">إغلاق وضع التركيز</button>
+      </div>
     </div>
 
     <!-- Auto Low-Energy 5-Minute Meal Savers Banner (appears when energy === 'low') -->
@@ -370,9 +370,12 @@
       </article>
 
       <!-- Overview Customize Bar -->
-      <div class="flex-between mb-12" style="flex-wrap:wrap; gap:8px;">
+      <div class="flex-between mb-12 focus-secondary" style="flex-wrap:wrap; gap:8px;">
         <span class="text-muted" style="font-size:0.86rem;">✨ نظرة شاملة وهادئة على يومكِ</span>
-        <button type="button" class="btn btn-sm" id="openOverviewCustomizeBtn">⚙️ تخصيص لوحتي</button>
+        <div class="flex-gap" style="flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-gold" id="overviewMonthlyReportBtn">📊 التقرير الشهري والتحليل الذكي</button>
+          <button type="button" class="btn btn-sm" id="openOverviewCustomizeBtn">⚙️ تخصيص لوحتي</button>
+        </div>
       </div>
 
       <div class="bento-grid" id="overviewActiveGrid">
@@ -491,6 +494,7 @@
             <button type="button" class="btn btn-sm btn-mint" id="qaSyncHealthBtn">🔄 مزامنة صحتي</button>
             <button type="button" class="btn btn-sm btn-gold" id="qaQuickIdeaBtn">💡 فكرة سريعة</button>
             <button type="button" class="btn btn-sm btn-plum" id="qaRandomStepBtn">🎲 خطوة 10 دقائق</button>
+            <button type="button" class="btn btn-sm btn-peach" id="qaMonthlyReportBtn">📊 التقرير الشهري</button>
           </div>
         </article>
 
@@ -1621,19 +1625,52 @@
     <!-- ==================== TAB 4: FINANCIAL ADVISOR & DUAL WALLET ==================== -->
     <section class="section-view" id="tab-finance">
       <div class="bento-grid">
-        <!-- Monthly Progress Insights Card (📊 تقرير التقدم الشهري) -->
+        <!-- Monthly Progress & Smart Diagnostics Card (📊 تقرير التقدم الشهري والتحليل الذكي) -->
         <article class="glass-card featured span-12 monthly-insights-card" id="monthlyInsightsCard">
-          <div class="card-head">
+          <div class="card-head monthly-report-head">
             <div class="card-title-wrap">
               <div class="insights-emblem">📊</div>
               <div>
-                <h2 class="card-title">📊 تقرير التقدم الشهري (Monthly Insights)</h2>
-                <p class="card-sub" id="monthlyInsightsSubtitle">ملخص التزامكِ بالعادات، أيام عدم الصرف، وتطوّر الوزن هذا الشهر</p>
+                <h2 class="card-title">📊 تقرير التقدم الشهري والتحليل الذكي</h2>
+                <p class="card-sub" id="monthlyInsightsSubtitle">مقارنة الالتزام اليومي، تطوّر InBody، الصرف والادخار، وكاشف أنماط التعثر بدون تأنيب</p>
               </div>
             </div>
-            <span class="badge badge-gold" id="monthlyInsightsMonthBadge">الشهر الحالي</span>
+            <div class="monthly-selector-bar" role="group" aria-label="محدد الشهر">
+              <button type="button" class="btn btn-sm" id="monthlyReportPrevBtn" title="الشهر السابق">‹ الشهر السابق</button>
+              <span class="badge badge-gold" id="monthlyInsightsMonthBadge">الشهر الحالي</span>
+              <button type="button" class="btn btn-sm" id="monthlyReportNextBtn" title="الشهر التالي">الشهر التالي ›</button>
+            </div>
           </div>
-          <div class="monthly-insights-grid" id="monthlyInsightsGrid">
+
+          <!-- Progress & Delta Tiles (Compared to Previous Month) -->
+          <div class="monthly-insights-grid monthly-insights-grid-4" id="monthlyInsightsGrid">
+            <div class="glass-card-inner insight-tile">
+              <span class="insight-tile-icon">✨</span>
+              <div class="insight-tile-body">
+                <span class="text-muted">متوسط الالتزام بالروتين والعبادات</span>
+                <strong class="insight-tile-val" id="insightRoutineAvgVal">--</strong>
+                <span class="insight-tile-sub" id="insightRoutineAvgSub">الصلوات، التمارين، وشرب الماء</span>
+              </div>
+            </div>
+
+            <div class="glass-card-inner insight-tile">
+              <span class="insight-tile-icon">⚖️</span>
+              <div class="insight-tile-body">
+                <span class="text-muted">التغيّر الفعلي في InBody</span>
+                <strong class="insight-tile-val" id="insightWeightDeltaVal">--</strong>
+                <span class="insight-tile-sub" id="insightWeightDeltaSub">الوزن، نسبة الدهون، والكتلة العضلية</span>
+              </div>
+            </div>
+
+            <div class="glass-card-inner insight-tile">
+              <span class="insight-tile-icon">🌿</span>
+              <div class="insight-tile-body">
+                <span class="text-muted">ملخص الصرف وأيام عدم الصرف (0 SR)</span>
+                <strong class="insight-tile-val text-gold" id="insightNoSpendVal">0 يوم</strong>
+                <span class="insight-tile-sub" id="insightNoSpendSub">إجمالي المصروف ومقارنة بالشهر السابق</span>
+              </div>
+            </div>
+
             <div class="glass-card-inner insight-tile">
               <span class="insight-tile-icon">🏆</span>
               <div class="insight-tile-body">
@@ -1642,20 +1679,35 @@
                 <span class="insight-tile-sub" id="insightTopHabitSub">سجّلي مهامكِ اليومية لحساب الالتزام</span>
               </div>
             </div>
-            <div class="glass-card-inner insight-tile">
-              <span class="insight-tile-icon">🌿</span>
-              <div class="insight-tile-body">
-                <span class="text-muted">أيام عدم الصرف هذا الشهر</span>
-                <strong class="insight-tile-val text-gold" id="insightNoSpendVal">0 يوم</strong>
-                <span class="insight-tile-sub" id="insightNoSpendSub">من تقويم المصاريف الشهري</span>
+          </div>
+
+          <!-- Detailed Monthly Adherence Mini-Strip -->
+          <div class="monthly-adherence-strip mt-12" id="monthlyAdherenceStrip">
+            <span class="badge badge-sky" id="monthlyPrayersAvgBadge">🕌 الصلوات: --</span>
+            <span class="badge badge-mint" id="monthlyWaterAvgBadge">💧 الماء: --</span>
+            <span class="badge badge-peach" id="monthlyWorkoutsAvgBadge">🏃‍♀️ التمارين: --</span>
+            <span class="badge badge-plum" id="monthlySleepAvgBadge">🌙 النوم: --</span>
+            <span class="badge badge-gold" id="monthlyArchiveDaysBadge">📚 أيام الأرشيف: 0</span>
+          </div>
+
+          <!-- Smart Problem Detector (🔍 كاشف المشاكل وأنماط التعثر) -->
+          <div class="monthly-diagnostics-box glass-card-inner mt-12" id="monthlyDiagnosticsBox">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong style="font-size:0.94rem;">🔍 كاشف المشاكل وأنماط التعثر (بأسلوب داعم بدون تأنيب 🤍)</strong>
+                <div class="text-muted" style="font-size:0.78rem;">يحلل سجل الشهر المختار لاقتراح تعديلات ذكية ونسخة الكسل 2 دقيقة</div>
               </div>
+              <button type="button" class="btn btn-sm btn-gold" id="aiMonthlyReportBtn">🤖 تحليل تقريري الشهري واقتراح حلول للمشاكل</button>
             </div>
-            <div class="glass-card-inner insight-tile">
-              <span class="insight-tile-icon">⚖️</span>
-              <div class="insight-tile-body">
-                <span class="text-muted">مقدار التغيّر في الوزن</span>
-                <strong class="insight-tile-val" id="insightWeightDeltaVal">--</strong>
-                <span class="insight-tile-sub" id="insightWeightDeltaSub">مقارنة قياسات InBody</span>
+
+            <div class="monthly-diagnostics-grid">
+              <div class="diagnostics-col">
+                <div class="diagnostics-col-title">🧩 أكثر 3 مهام تتكرر غير منجزة</div>
+                <div id="monthlyTopIncompleteList" class="check-list"></div>
+              </div>
+              <div class="diagnostics-col">
+                <div class="diagnostics-col-title">📉 أنماط الماء والنوم والصرف</div>
+                <div id="monthlyPatternsList" class="check-list"></div>
               </div>
             </div>
           </div>
@@ -4087,12 +4139,28 @@
         <input type="text" id="firebaseProjectIdInput" placeholder="Firebase Project ID (اختياري للربط المستقبلي)" dir="ltr" />
         <input type="text" id="firebaseApiKeyInput" placeholder="Firebase API Key (اختياري)" dir="ltr" />
       </div>
-      <div class="flex-between mb-12">
+      <div class="flex-between mb-12" style="flex-wrap:wrap; gap:8px;">
         <button type="button" class="btn btn-sm" id="clearCloudCfgBtn">مسح إعدادات السحابة</button>
-        <div class="flex-gap">
-          <button type="button" class="btn btn-sm btn-gold" id="modalExportJsonBtn">⬇️ تصدير JSON الآن</button>
+        <div class="flex-gap" style="flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-gold" id="exportJsonBtn" title="تصدير نسخة احتياطية JSON">⬇️ تصدير JSON</button>
+          <label class="btn btn-sm btn-mint" style="cursor:pointer" title="استيراد نسخة احتياطية JSON">
+            ⬆️ استيراد JSON
+            <input type="file" id="importJsonInput" accept="application/json" style="display:none" />
+          </label>
           <button type="button" class="btn btn-sm btn-primary" id="saveCloudCfgBtn">حفظ إعدادات السحابة</button>
         </div>
+      </div>
+
+      <!-- Auto-Snapshots Restore Section (Anti-Wipe Protection) -->
+      <div class="glass-card-inner mb-12" id="autoSnapshotsBox">
+        <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+          <strong>🕰️ استعادة لقطة تلقائية سابقة (آخر 5 لقطات)</strong>
+          <button type="button" class="btn btn-sm btn-sky" id="saveManualSnapshotBtn">📸 حفظ لقطة الآن</button>
+        </div>
+        <p class="text-muted mb-8" style="font-size:0.78rem;">
+          يحفظ التطبيق تلقائياً لقطة صامتة كل 6 ساعات وقبل أي مزامنة سحابية لحماية بياناتكِ من أي تصفير غير مقصود.
+        </p>
+        <div id="autoSnapshotsList" class="check-list"></div>
       </div>
 
       <div class="divider"></div>
@@ -4574,11 +4642,13 @@
 </html>
 ```
 
+---
+
 ## 2. styles.css
 
 - **المسار:** `styles.css`
-- **الوصف:** تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، بطاقات المناسبات والفقه، والتجاوب مع الجوال
-- **عدد الأسطر:** 6763 سطر | **الحجم:** 155.10 KB
+- **الوصف:** تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، تنسيق صف الأوضاع اليومية، عزل وضع التركيز 2.0، وبطاقة التقرير الشهري
+- **عدد الأسطر:** 6919 سطر | **الحجم:** 157.91 KB
 
 ```css
 /* ==========================================================================
@@ -4886,7 +4956,7 @@ body {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 7px 10px;
   padding-top: 8px;
   border-top: 1px solid var(--glass-border);
 }
@@ -4896,6 +4966,50 @@ body {
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
+}
+
+.daily-modes-group {
+  flex-wrap: nowrap;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+}
+.daily-modes-group::-webkit-scrollbar {
+  display: none;
+}
+
+.daily-mode-pill {
+  padding: 5px 10px !important;
+  font-size: 0.78rem !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1180px) and (min-width: 769px) {
+  .header-controls-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 8px;
+  }
+  .header-controls-row::-webkit-scrollbar {
+    display: none;
+  }
+  .header-controls-row .control-group {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+  .header-controls-row .seg-btn {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+  .header-controls-row .btn-sm {
+    padding: 5px 9px;
+    font-size: 0.76rem;
+    white-space: nowrap;
+  }
 }
 
 /* Segmented Toggle */
@@ -6345,13 +6459,39 @@ body.husband-mode .husband-only {
 .outfit-card.occ-interview { border-top-color: var(--accent-sky); }
 
 /* ==========================================================================
-   Focus Mode (Hide Completed Tasks & Secondary Sections)
+   Deep Focus Mode 2.0 (Hide Nav, Date Strip, Completed & Secondary Sections)
    ========================================================================== */
+body.focus-mode #mainNav,
+body.focus-mode #mobileBottomNav,
+body.focus-mode .triple-date-strip,
+body.focus-mode .header-occasion-card,
+body.focus-mode #overviewCompletedSection,
+body.focus-mode #overviewHealthSummaryCard,
+body.focus-mode #overviewSpiritualStrip,
+body.focus-mode #quickActionBar,
+body.focus-mode #eveningSummaryCard,
+body.focus-mode #overviewBirthdayCard,
 body.focus-mode .check-item.checked,
 body.focus-mode .goal-card.done,
 body.focus-mode .picky-challenge-item.tried,
 body.focus-mode .focus-secondary {
   display: none !important;
+}
+
+.focus-mode-banner-v2 {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.focus-banner-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.focus-quick-timer-btn {
+  white-space: nowrap;
 }
 
 .btn-danger-soft {
@@ -10180,16 +10320,101 @@ body.family-visit-mode .family-visit-hide {
   flex-shrink: 0;
 }
 
+.monthly-report-head {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.monthly-selector-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
 .monthly-insights-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 
+.monthly-insights-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1120px) {
+  .monthly-insights-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 820px) {
-  .monthly-insights-grid {
+  .monthly-insights-grid,
+  .monthly-insights-grid-4 {
     grid-template-columns: 1fr;
   }
+}
+
+.monthly-adherence-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.monthly-diagnostics-box {
+  padding: 14px;
+  border-radius: 18px;
+}
+
+.monthly-diagnostics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+@media (max-width: 820px) {
+  .monthly-diagnostics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.diagnostics-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.diagnostics-col-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.diagnostic-item {
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.diagnostic-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.diagnostic-item-tip {
+  font-size: 0.77rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
 }
 
 .insight-tile {
@@ -11346,11 +11571,13 @@ body.family-visit-mode .family-visit-hide {
 }
 ```
 
+---
+
 ## 3. js/core.js
 
 - **المسار:** `js/core.js`
-- **الوصف:** النواة الأساسية للتطبيق، الحالة الافتراضية، الحماية المزدوجة (PIN + Master Password)، التنقل، الطقس، الأجواء، وربط Gemini الديناميكي
-- **عدد الأسطر:** 3824 سطر | **الحجم:** 167.89 KB
+- **الوصف:** النواة الأساسية للتطبيق، الأرشفة اليومية التراكمية الشاملة (365 يوماً)، أزرار مؤقت التركيز السريع بملء الشاشة، الحماية المزدوجة، وربط Gemini
+- **عدد الأسطر:** 3899 سطر | **الحجم:** 171.53 KB
 
 ```javascript
 /* ==========================================================================
@@ -14237,15 +14464,50 @@ window.AuraApp = (() => {
     if ($('#lateWakeupBtn')) $('#lateWakeupBtn').addEventListener('click', toggleLateWakeup);
     if ($('#endLateWakeupBtn')) $('#endLateWakeupBtn').addEventListener('click', toggleLateWakeup);
 
-    // Focus Mode
+    // Focus Mode 2.0 + Quick Fullscreen Focus Timer Buttons
     const toggleFocusMode = () => {
       App.state.focusMode = !App.state.focusMode;
       saveState();
       applyModes();
-      showToast(App.state.focusMode ? '🎯 تم تفعيل وضع التركيز — المهام المتبقية لليوم فقط!' : '✨ تم إغلاق وضع التركيز وعرض كل الأقسام.');
+      showToast(
+        App.state.focusMode
+          ? '🎯 تم تفعيل وضع التركيز العميق 2.0 — أخفينا التبويبات والتاريخ والمهام المكتملة!'
+          : '✨ تم إغلاق وضع التركيز وعرض كل الأقسام.'
+      );
     };
     if ($('#focusModeBtn')) $('#focusModeBtn').addEventListener('click', toggleFocusMode);
     if ($('#exitFocusModeBtn')) $('#exitFocusModeBtn').addEventListener('click', toggleFocusMode);
+
+    $$('.focus-quick-timer-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mins = Math.max(1, Number(btn.dataset.focusMins) || 25);
+        const label = btn.dataset.focusLabel || `جلسة تركيز (${mins} دقيقة)`;
+        startFloatingTimer(label, mins * 60, () => {
+          showToast(`🎉 أحسنتِ! أنهيتِ ${label} بنجاح ✨`);
+        });
+        const ov = $('#fullscreenTimerOverlay');
+        if (ov) {
+          ov.classList.remove('hidden');
+          if (ov.requestFullscreen) {
+            ov.requestFullscreen().catch(() => {});
+          }
+        }
+        showToast(`⏱️ بدأتِ ${label} بملء الشاشة — بالتوفيق! 🎯`);
+      });
+    });
+
+    // Overview Shortcuts to Monthly Progress & Diagnostics Card
+    const openMonthlyProgressCard = () => {
+      switchTab('finance');
+      setTimeout(() => {
+        const card = $('#monthlyInsightsCard');
+        if (card && typeof card.scrollIntoView === 'function') {
+          card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 120);
+    };
+    if ($('#overviewMonthlyReportBtn')) $('#overviewMonthlyReportBtn').addEventListener('click', openMonthlyProgressCard);
+    if ($('#qaMonthlyReportBtn')) $('#qaMonthlyReportBtn').addEventListener('click', openMonthlyProgressCard);
 
     // Tabs Navigation & Quick Jumps
     $$('.nav-tab').forEach((tab) => tab.addEventListener('click', () => switchTab(tab.dataset.tab)));
@@ -14641,7 +14903,8 @@ window.AuraApp = (() => {
     }
     if (lastDate === today) return false;
 
-    // 1. Archive yesterday's (lastActiveDate's) summary before resetting
+    // 1. Archive yesterday's (lastActiveDate's) comprehensive summary before resetting daily checkboxes
+    //    (Never resets permanent records: inbody, appointments, recipeBooks, pantry, finance, skincareProtocol, supabaseConfig, privacyPin)
     const coreGoals = Array.isArray(App.state.coreGoals) ? App.state.coreGoals : [];
     const catTasks = Array.isArray(App.state.dailyCatHome) ? App.state.dailyCatHome : [];
     const phases = (App.state.dailyRoutine && Array.isArray(App.state.dailyRoutine.phases)) ? App.state.dailyRoutine.phases : [];
@@ -14649,31 +14912,69 @@ window.AuraApp = (() => {
 
     let routineDone = 0;
     let routineTotal = 0;
+    const incompleteTasks = [];
     phases.forEach((ph) => {
       (ph.tasks || []).forEach((t) => {
         routineTotal += 1;
-        if (t.done) routineDone += 1;
+        if (t.done) {
+          routineDone += 1;
+        } else if (t.text && String(t.text).trim()) {
+          incompleteTasks.push(String(t.text).trim());
+        }
       });
     });
 
+    const dc = (App.state.kitchen && App.state.kitchen.dailyCalories) || {};
+    const prevMeals = Array.isArray(dc.meals) ? dc.meals : [];
+    const histCal = dc.historyByDay && dc.historyByDay[lastDate];
+    const calories = prevMeals.length
+      ? prevMeals.reduce((s, m) => s + (Number(m.calories) || 0), 0)
+      : (histCal && Number(histCal.calories)) || 0;
+    const protein = prevMeals.length
+      ? prevMeals.reduce((s, m) => s + (Number(m.protein) || 0), 0)
+      : (histCal && Number(histCal.protein)) || 0;
+
+    const healthHist = (App.state.fitness && Array.isArray(App.state.fitness.healthHistory)) ? App.state.fitness.healthHistory : [];
+    const histDay = healthHist.find((h) => h && h.date === lastDate);
+    const steps = (histDay && Number(histDay.steps)) || Number(App.state.fitness && App.state.fitness.dailySteps) || 0;
+    const sleepHours = (histDay && Number(histDay.sleepHours)) || Number(App.state.fitness && App.state.fitness.sleepHours) || 0;
+
+    const prayersDay = (App.state.spiritual && App.state.spiritual.prayersDoneByDay && App.state.spiritual.prayersDoneByDay[lastDate]) || {};
+    const prayersDone = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'].filter((k) => Boolean(prayersDay[k])).length;
+
+    const spendingMap = (App.state.finance && App.state.finance.spendingByDay) || {};
+    const rawSpend = spendingMap[lastDate];
+    const hasLoggedSpend = rawSpend !== undefined && rawSpend !== null && rawSpend !== '' && !Number.isNaN(Number(rawSpend));
+    const spendAmount = hasLoggedSpend ? Number(rawSpend) : 0;
+
     const summary = {
       date: lastDate,
+      energy: App.state.energy || 'medium',
+      weekMode: App.state.weekMode || 'achievement',
       waterMl: Number(App.state.kitchen && App.state.kitchen.waterMl) || 0,
       waterGoalMl: Number(App.state.kitchen && App.state.kitchen.waterGoalMl) || 2500,
-      coreGoalsDone: coreGoals.filter((g) => g.done).length,
-      coreGoalsTotal: coreGoals.length,
+      calories: Math.round(calories),
+      protein: Math.round(protein),
+      steps: Math.round(steps),
+      sleepHours: Math.round(sleepHours * 10) / 10,
       routineDone,
       routineTotal,
+      incompleteTasks,
+      prayersDone,
+      workoutsDone: workouts.filter((w) => w.done).length,
+      spendAmount,
+      spendLogged: hasLoggedSpend,
+      coreGoalsDone: coreGoals.filter((g) => g.done).length,
+      coreGoalsTotal: coreGoals.length,
       catDone: catTasks.filter((c) => c.done).length,
-      catTotal: catTasks.length,
-      workoutsDone: workouts.filter((w) => w.done).length
+      catTotal: catTasks.length
     };
 
     if (!Array.isArray(App.state.dailyArchive)) App.state.dailyArchive = [];
     App.state.dailyArchive = App.state.dailyArchive.filter((a) => a && a.date !== lastDate);
     App.state.dailyArchive.unshift(summary);
-    if (App.state.dailyArchive.length > 90) {
-      App.state.dailyArchive = App.state.dailyArchive.slice(0, 90);
+    if (App.state.dailyArchive.length > 365) {
+      App.state.dailyArchive = App.state.dailyArchive.slice(0, 365);
     }
 
     // 2. Reset daily counters & checklists (keeping pinned medicalReminders intact!)
@@ -15178,6 +15479,8 @@ window.AuraApp = (() => {
   return App;
 })();
 ```
+
+---
 
 ## 4. js/planner-spiritual.js
 
@@ -18654,11 +18957,13 @@ window.AuraApp = (() => {
 })();
 ```
 
+---
+
 ## 5. js/home-finance.js
 
 - **المسار:** `js/home-finance.js`
-- **الوصف:** إدارة البيت، العناية بالقطة والطبيعة، والمستشار المالي والمحفظة المزدوجة
-- **عدد الأسطر:** 1901 سطر | **الحجم:** 84.47 KB
+- **الوصف:** إدارة البيت، العناية بالقطة والطبيعة، المحفظة المزدوجة، وبطاقة تقرير التقدم الشهري وكاشف المشاكل وأنماط التعثر
+- **عدد الأسطر:** 2314 سطر | **الحجم:** 103.64 KB
 
 ```javascript
 /* ==========================================================================
@@ -19246,38 +19551,201 @@ window.AuraApp = (() => {
     return 'spend-7';
   };
 
-  const renderMonthlyInsights = () => {
-    if (!$('#monthlyInsightsCard')) return;
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = now.getMonth() + 1;
+  let monthlyReportOffset = 0; // 0 = current month, -1 = previous month, etc.
+  let lastRenderedMonthlyMetrics = null;
+
+  const ARABIC_WEEKDAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+
+  const buildTodayLiveArchiveEntry = () => {
+    const today = todayISO();
+    const phases = (App.state.dailyRoutine && Array.isArray(App.state.dailyRoutine.phases)) ? App.state.dailyRoutine.phases : [];
+    const workouts = (App.state.fitness && Array.isArray(App.state.fitness.workouts)) ? App.state.fitness.workouts : [];
+    let routineDone = 0;
+    let routineTotal = 0;
+    const incompleteTasks = [];
+    phases.forEach((ph) => {
+      (ph.tasks || []).forEach((t) => {
+        routineTotal += 1;
+        if (t.done) routineDone += 1;
+        else if (t.text && String(t.text).trim()) incompleteTasks.push(String(t.text).trim());
+      });
+    });
+
+    const prayersDay = (App.state.spiritual && App.state.spiritual.prayersDoneByDay && App.state.spiritual.prayersDoneByDay[today]) || {};
+    const prayersDone = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'].filter((k) => Boolean(prayersDay[k])).length;
+
+    const spendMap = (App.state.finance && App.state.finance.spendingByDay) || {};
+    const rawSpend = spendMap[today];
+    const hasSpend = rawSpend !== undefined && rawSpend !== null && rawSpend !== '' && !Number.isNaN(Number(rawSpend));
+
+    const dc = (App.state.kitchen && App.state.kitchen.dailyCalories) || {};
+    const meals = Array.isArray(dc.meals) ? dc.meals : [];
+
+    return {
+      date: today,
+      energy: App.state.energy || 'medium',
+      weekMode: App.state.weekMode || 'achievement',
+      waterMl: Number(App.state.kitchen && App.state.kitchen.waterMl) || 0,
+      waterGoalMl: Number(App.state.kitchen && App.state.kitchen.waterGoalMl) || 2500,
+      calories: meals.reduce((s, m) => s + (Number(m.calories) || 0), 0),
+      protein: meals.reduce((s, m) => s + (Number(m.protein) || 0), 0),
+      steps: Number(App.state.fitness && App.state.fitness.dailySteps) || 0,
+      sleepHours: Number(App.state.fitness && App.state.fitness.sleepHours) || 0,
+      routineDone,
+      routineTotal,
+      incompleteTasks,
+      prayersDone,
+      workoutsDone: workouts.filter((w) => w.done).length,
+      spendAmount: hasSpend ? Number(rawSpend) : 0,
+      spendLogged: hasSpend,
+      isLiveToday: true
+    };
+  };
+
+  const computeMonthMetrics = (year, month, includeLiveToday) => {
     const monthPrefix = `${year}-${String(month).padStart(2, '0')}-`;
+    const archive = Array.isArray(App.state.dailyArchive) ? App.state.dailyArchive : [];
+    const monthEntries = archive.filter((a) => a && typeof a.date === 'string' && a.date.startsWith(monthPrefix));
 
-    let monthLabel = `${year}/${month}`;
-    try {
-      monthLabel = new Intl.DateTimeFormat('ar-SA', { month: 'long', year: 'numeric' }).format(now);
-    } catch {
-      // fallback
+    const byDate = new Map();
+    monthEntries.forEach((e) => byDate.set(e.date, e));
+    if (includeLiveToday) {
+      const live = buildTodayLiveArchiveEntry();
+      if (live.date.startsWith(monthPrefix) && !byDate.has(live.date)) {
+        byDate.set(live.date, live);
+      }
     }
-    if ($('#monthlyInsightsMonthBadge')) {
-      $('#monthlyInsightsMonthBadge').textContent = `🗓️ ${monthLabel}`;
+    const entries = Array.from(byDate.values()).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+
+    // Routine, Prayers, Workouts, Water, Sleep averages
+    let routinePctSum = 0;
+    let routineDays = 0;
+    let prayersSum = 0;
+    let prayersDays = 0;
+    let waterMlSum = 0;
+    let waterPctSum = 0;
+    let waterDays = 0;
+    let workoutsTotal = 0;
+    let sleepSum = 0;
+    let sleepDays = 0;
+
+    const incompleteCounts = new Map();
+    const weekdayWater = {};
+    const weekdaySpend = {};
+    let lowWaterDays = 0;
+    let lowSleepDays = 0;
+
+    entries.forEach((e) => {
+      const rTot = Number(e.routineTotal) || 0;
+      const rDone = Number(e.routineDone) || 0;
+      if (rTot > 0) {
+        routinePctSum += Math.min(100, (rDone / rTot) * 100);
+        routineDays += 1;
+      }
+
+      if (typeof e.prayersDone === 'number') {
+        prayersSum += e.prayersDone;
+        prayersDays += 1;
+      }
+
+      const wMl = Number(e.waterMl) || 0;
+      const wGoal = Math.max(500, Number(e.waterGoalMl) || 2500);
+      if (wMl > 0 || !e.isLiveToday) {
+        waterMlSum += wMl;
+        const wPct = Math.min(100, (wMl / wGoal) * 100);
+        waterPctSum += wPct;
+        waterDays += 1;
+        if (wPct < 60) lowWaterDays += 1;
+      }
+
+      workoutsTotal += Number(e.workoutsDone) || 0;
+
+      const sl = Number(e.sleepHours) || 0;
+      if (sl > 0) {
+        sleepSum += sl;
+        sleepDays += 1;
+        if (sl < 6.5) lowSleepDays += 1;
+      }
+
+      // Track recurring incomplete tasks (skip live today if nothing done yet to avoid false alarms early in the day)
+      const list = Array.isArray(e.incompleteTasks) ? e.incompleteTasks : [];
+      if (!e.isLiveToday || rDone > 0) {
+        list.forEach((taskName) => {
+          const clean = String(taskName || '').trim();
+          if (!clean) return;
+          incompleteCounts.set(clean, (incompleteCounts.get(clean) || 0) + 1);
+        });
+      }
+
+      const dObj = new Date(`${e.date}T12:00:00`);
+      if (!Number.isNaN(dObj.getTime())) {
+        const wd = dObj.getDay();
+        if (!weekdayWater[wd]) weekdayWater[wd] = { sum: 0, count: 0 };
+        if (wMl > 0 || !e.isLiveToday) {
+          weekdayWater[wd].sum += wMl;
+          weekdayWater[wd].count += 1;
+        }
+      }
+    });
+
+    // Spending summary (combine spendingByDay + archive)
+    const spendingByDay = (App.state.finance && App.state.finance.spendingByDay) || {};
+    let noSpendDays = 0;
+    let loggedSpendDays = 0;
+    let totalSpend = 0;
+    const spendSeen = new Set();
+
+    Object.keys(spendingByDay).forEach((iso) => {
+      if (!iso.startsWith(monthPrefix)) return;
+      const val = Number(spendingByDay[iso]);
+      if (!Number.isNaN(val)) {
+        spendSeen.add(iso);
+        loggedSpendDays += 1;
+        totalSpend += Math.max(0, val);
+        if (val === 0) noSpendDays += 1;
+        const dObj = new Date(`${iso}T12:00:00`);
+        if (!Number.isNaN(dObj.getTime())) {
+          const wd = dObj.getDay();
+          if (!weekdaySpend[wd]) weekdaySpend[wd] = { sum: 0, count: 0 };
+          weekdaySpend[wd].sum += Math.max(0, val);
+          weekdaySpend[wd].count += 1;
+        }
+      }
+    });
+    entries.forEach((e) => {
+      if (spendSeen.has(e.date)) return;
+      if (e.spendLogged) {
+        const val = Number(e.spendAmount) || 0;
+        loggedSpendDays += 1;
+        totalSpend += Math.max(0, val);
+        if (val === 0) noSpendDays += 1;
+      }
+    });
+
+    // Prayers fallback from prayersDoneByDay if archive is sparse
+    const prayersByDay = (App.state.spiritual && App.state.spiritual.prayersDoneByDay) || {};
+    if (prayersDays === 0) {
+      Object.keys(prayersByDay).forEach((iso) => {
+        if (!iso.startsWith(monthPrefix)) return;
+        const pDay = prayersByDay[iso] || {};
+        const cnt = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'].filter((k) => Boolean(pDay[k])).length;
+        prayersSum += cnt;
+        prayersDays += 1;
+      });
     }
 
-    // 1. Most Consistent Habit this Month
+    // Most consistent habit
     const habitCounts = new Map();
     const bumpHabit = (label) => {
       const clean = String(label || '').trim();
       if (!clean) return;
       habitCounts.set(clean, (habitCounts.get(clean) || 0) + 1);
     };
-
     const habitLog = (App.state && App.state.habitLog) || {};
     Object.keys(habitLog).forEach((iso) => {
       if (!iso.startsWith(monthPrefix)) return;
-      const dayMap = habitLog[iso] || {};
-      Object.values(dayMap).forEach((lbl) => bumpHabit(lbl));
+      Object.values(habitLog[iso] || {}).forEach((lbl) => bumpHabit(lbl));
     });
-
     const prayerNames = {
       fajr: 'صلاة الفجر 🕌',
       dhuhr: 'صلاة الظهر ☀️',
@@ -19285,107 +19753,297 @@ window.AuraApp = (() => {
       maghrib: 'صلاة المغرب 🌇',
       isha: 'صلاة العشاء 🌙'
     };
-    const prayersByDay = (App.state.spiritual && App.state.spiritual.prayersDoneByDay) || {};
     Object.keys(prayersByDay).forEach((iso) => {
       if (!iso.startsWith(monthPrefix)) return;
       const pDay = prayersByDay[iso] || {};
-      Object.keys(pDay).forEach((pKey) => {
-        if (pDay[pKey] && prayerNames[pKey]) bumpHabit(prayerNames[pKey]);
+      Object.keys(pDay).forEach((k) => {
+        if (pDay[k] && prayerNames[k]) bumpHabit(prayerNames[k]);
       });
     });
 
-    // Fallback to today's completed routine tasks if monthly log is still empty
-    if (habitCounts.size === 0 && App.state.dailyRoutine && Array.isArray(App.state.dailyRoutine.phases)) {
-      App.state.dailyRoutine.phases.forEach((ph) => {
-        (ph.tasks || []).forEach((t) => {
-          if (t.done) bumpHabit(t.text);
-        });
-      });
-    }
-
     let topHabit = '';
-    let topCount = 0;
+    let topHabitCount = 0;
     habitCounts.forEach((cnt, lbl) => {
-      if (cnt > topCount) {
-        topCount = cnt;
+      if (cnt > topHabitCount) {
+        topHabitCount = cnt;
         topHabit = lbl;
       }
     });
 
-    if ($('#insightTopHabitVal')) {
-      $('#insightTopHabitVal').textContent = topHabit || 'لم تُسجّل عادات بعد';
-    }
-    if ($('#insightTopHabitSub')) {
-      $('#insightTopHabitSub').textContent = topCount > 0
-        ? `التزمتِ بها ${topCount} ${topCount === 1 ? 'مرة' : 'مرات'} هذا الشهر ✨`
-        : 'أنجزي أي مهمة من روتينكِ اليومي لتظهر هنا 🌿';
-    }
+    // Top 3 recurring incomplete tasks
+    const topIncomplete = Array.from(incompleteCounts.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .map(([name, count]) => ({ name, count }));
 
-    // 2. No-Spend Days this Month
-    const spendingByDay = (App.state.finance && App.state.finance.spendingByDay) || {};
-    let noSpendDays = 0;
-    let loggedDays = 0;
-    Object.keys(spendingByDay).forEach((iso) => {
-      if (!iso.startsWith(monthPrefix)) return;
-      const val = Number(spendingByDay[iso]);
-      if (!Number.isNaN(val)) {
-        loggedDays += 1;
-        if (val === 0) noSpendDays += 1;
+    // Detect patterns (low water weekday, low sleep, high spend weekday)
+    const patterns = [];
+    let lowestWaterDay = null;
+    Object.keys(weekdayWater).forEach((wdKey) => {
+      const info = weekdayWater[wdKey];
+      if (info.count >= 1) {
+        const avg = Math.round(info.sum / info.count);
+        if (!lowestWaterDay || avg < lowestWaterDay.avg) {
+          lowestWaterDay = { dayName: ARABIC_WEEKDAYS[Number(wdKey)], avg };
+        }
       }
     });
-
-    if ($('#insightNoSpendVal')) {
-      $('#insightNoSpendVal').textContent = `${noSpendDays} يوم`;
+    if (lowWaterDays > 0 && lowestWaterDay) {
+      patterns.push({
+        icon: '💧',
+        title: `انخفاض شرب الماء (${lowWaterDays} ${lowWaterDays === 1 ? 'يوم' : 'أيام'})`,
+        tip: `أقل متوسط للماء كان يوم ${lowestWaterDay.dayName} (~${lowestWaterDay.avg} مل). جرّبي وضع كوب ماء بجانب قهوتكِ أو شاشة عملكِ في هذا اليوم 🌊`
+      });
     }
-    if ($('#insightNoSpendSub')) {
-      if (loggedDays > 0) {
-        const pct = Math.round((noSpendDays / loggedDays) * 100);
-        $('#insightNoSpendSub').textContent = `من أصل ${loggedDays} يوم مسجّل (${pct}% التزام مالي) 💚`;
-      } else {
-        $('#insightNoSpendSub').textContent = 'سجّلي أيام عدم الصرف (0 ر.س) في تقويم المصاريف أدناه 🌿';
+    if (lowSleepDays > 0) {
+      const avgSl = sleepDays ? Math.round((sleepSum / sleepDays) * 10) / 10 : 0;
+      patterns.push({
+        icon: '🌙',
+        title: `ساعات نوم أقل من 6.5 ساعة (${lowSleepDays} ${lowSleepDays === 1 ? 'يوم' : 'أيام'})`,
+        tip: `متوسط نومكِ المسجّل ${avgSl} ساعة — في أيام قلة النوم فعّلي وضع «طاقة منخفضة» لتخفيف المهام بدون أي ضغط 🤍`
+      });
+    }
+    let highestSpendDay = null;
+    Object.keys(weekdaySpend).forEach((wdKey) => {
+      const info = weekdaySpend[wdKey];
+      if (info.count >= 1 && info.sum > 0) {
+        const avg = Math.round(info.sum / info.count);
+        if (!highestSpendDay || avg > highestSpendDay.avg) {
+          highestSpendDay = { dayName: ARABIC_WEEKDAYS[Number(wdKey)], avg };
+        }
       }
+    });
+    if (highestSpendDay && highestSpendDay.avg > 0) {
+      patterns.push({
+        icon: '💳',
+        title: `أعلى متوسط صرف يكون يوم ${highestSpendDay.dayName}`,
+        tip: `متوسط الصرف في هذا اليوم حوالي ${highestSpendDay.avg} ر.س — يمكنكِ تخصيص ميزانية مسبقة له أو تجهيز سناك منزلي لطيف قبل الخروج 🌿`
+      });
     }
 
-    // 3. Weight Change from InBody
-    const inbody = ((App.state.fitness && App.state.fitness.inbody) || [])
+    // InBody delta (weight, pbf, smm)
+    const inbodyAll = ((App.state.fitness && App.state.fitness.inbody) || [])
       .filter((r) => r && r.weight !== undefined && r.weight !== null && !Number.isNaN(Number(r.weight)))
       .slice()
       .sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+    const monthInbody = inbodyAll.filter((r) => String(r.date || '').startsWith(monthPrefix));
+    let baseRec = null;
+    let latestRec = null;
+    let scopeText = '';
+    if (monthInbody.length >= 2) {
+      baseRec = monthInbody[0];
+      latestRec = monthInbody[monthInbody.length - 1];
+      scopeText = `خلال الشهر (${baseRec.weight} ← ${latestRec.weight} كجم)`;
+    } else if (monthInbody.length === 1) {
+      const prevBefore = inbodyAll.filter((r) => String(r.date || '') < monthPrefix);
+      if (prevBefore.length) {
+        baseRec = prevBefore[prevBefore.length - 1];
+        latestRec = monthInbody[0];
+        scopeText = `مقارنة بآخر قياس سابق (${baseRec.weight} ← ${latestRec.weight} كجم)`;
+      } else {
+        latestRec = monthInbody[0];
+        scopeText = `قياس واحد مسجّل (${latestRec.date})`;
+      }
+    } else if (includeLiveToday && inbodyAll.length >= 2) {
+      baseRec = inbodyAll[inbodyAll.length - 2];
+      latestRec = inbodyAll[inbodyAll.length - 1];
+      scopeText = `مقارنة بآخر قياسين (${baseRec.weight} ← ${latestRec.weight} كجم)`;
+    } else if (includeLiveToday && inbodyAll.length === 1) {
+      latestRec = inbodyAll[0];
+      scopeText = `آخر قياس مسجّل (${latestRec.date || 'حديثاً'})`;
+    }
 
-    const monthInbody = inbody.filter((r) => String(r.date || '').startsWith(monthPrefix));
+    const round1 = (v) => Math.round(v * 10) / 10;
+    const weightDelta = baseRec && latestRec ? round1(Number(latestRec.weight) - Number(baseRec.weight)) : null;
+    const pbfDelta =
+      baseRec && latestRec && baseRec.pbf !== undefined && latestRec.pbf !== undefined
+        ? round1(Number(latestRec.pbf) - Number(baseRec.pbf))
+        : null;
+    const smmDelta =
+      baseRec && latestRec && baseRec.smm !== undefined && latestRec.smm !== undefined
+        ? round1(Number(latestRec.smm) - Number(baseRec.smm))
+        : null;
+
+    return {
+      year,
+      month,
+      monthPrefix,
+      daysCount: entries.length,
+      archivedDaysCount: monthEntries.length,
+      routinePct: routineDays ? Math.round(routinePctSum / routineDays) : null,
+      prayersAvg: prayersDays ? Math.round((prayersSum / prayersDays) * 10) / 10 : null,
+      waterAvgMl: waterDays ? Math.round(waterMlSum / waterDays) : null,
+      waterPct: waterDays ? Math.round(waterPctSum / waterDays) : null,
+      workoutsTotal,
+      sleepAvg: sleepDays ? Math.round((sleepSum / sleepDays) * 10) / 10 : null,
+      totalSpend: Math.round(totalSpend),
+      noSpendDays,
+      loggedSpendDays,
+      topHabit,
+      topHabitCount,
+      topIncomplete,
+      patterns,
+      inbody: { baseRec, latestRec, weightDelta, pbfDelta, smmDelta, scopeText }
+    };
+  };
+
+  const renderMonthlyInsights = () => {
+    if (!$('#monthlyInsightsCard')) return;
+    const now = new Date();
+    const targetDate = new Date(now.getFullYear(), now.getMonth() + monthlyReportOffset, 1);
+    const prevDate = new Date(targetDate.getFullYear(), targetDate.getMonth() - 1, 1);
+    const isCurrentMonth = monthlyReportOffset === 0;
+
+    const year = targetDate.getFullYear();
+    const month = targetDate.getMonth() + 1;
+    let monthLabel = `${year}/${month}`;
+    try {
+      monthLabel = new Intl.DateTimeFormat('ar-SA', { month: 'long', year: 'numeric' }).format(targetDate);
+    } catch {}
+
+    if ($('#monthlyInsightsMonthBadge')) {
+      $('#monthlyInsightsMonthBadge').textContent = `🗓️ ${monthLabel}`;
+    }
+    if ($('#monthlyReportNextBtn')) {
+      $('#monthlyReportNextBtn').disabled = isCurrentMonth;
+    }
+
+    const cur = computeMonthMetrics(year, month, isCurrentMonth);
+    const prev = computeMonthMetrics(prevDate.getFullYear(), prevDate.getMonth() + 1, false);
+    lastRenderedMonthlyMetrics = { monthLabel, cur, prev };
+
+    // 1. Routine & Habits Adherence Tile
+    if ($('#insightRoutineAvgVal')) {
+      $('#insightRoutineAvgVal').textContent = cur.routinePct !== null ? `${cur.routinePct}%` : '--';
+    }
+    if ($('#insightRoutineAvgSub')) {
+      let deltaTxt = 'متوسط التزامكِ بالروتين اليومي';
+      if (cur.routinePct !== null && prev.routinePct !== null) {
+        const diff = cur.routinePct - prev.routinePct;
+        deltaTxt = `${diff >= 0 ? '↑ +' : '↓ '}${diff}% عن الشهر السابق (${prev.routinePct}%)`;
+      } else if (cur.routinePct === null) {
+        deltaTxt = 'يُحتسب تلقائياً من أرشيفكِ اليومي';
+      }
+      $('#insightRoutineAvgSub').textContent = deltaTxt;
+    }
+
+    // 2. InBody Delta Tile (Weight, PBF, SMM)
     const valEl = $('#insightWeightDeltaVal');
     const subEl = $('#insightWeightDeltaSub');
-
     if (valEl && subEl) {
-      let baseRec = null;
-      let latestRec = null;
-      let scopeText = '';
-
-      if (monthInbody.length >= 2) {
-        baseRec = monthInbody[0];
-        latestRec = monthInbody[monthInbody.length - 1];
-        scopeText = `خلال هذا الشهر (${baseRec.weight} ← ${latestRec.weight} كجم)`;
-      } else if (inbody.length >= 2) {
-        baseRec = inbody[inbody.length - 2];
-        latestRec = inbody[inbody.length - 1];
-        scopeText = `مقارنة بآخر قياسين (${baseRec.weight} ← ${latestRec.weight} كجم)`;
-      }
-
-      if (baseRec && latestRec) {
-        const delta = Math.round((Number(latestRec.weight) - Number(baseRec.weight)) * 10) / 10;
-        const sign = delta > 0 ? '+' : '';
-        valEl.textContent = `${sign}${delta} كجم`;
-        valEl.classList.toggle('text-mint', delta < 0);
-        valEl.classList.toggle('text-gold', delta === 0);
-        subEl.textContent = scopeText;
-      } else if (inbody.length === 1) {
-        valEl.textContent = `${inbody[0].weight} كجم`;
+      const ib = cur.inbody;
+      if (ib.weightDelta !== null) {
+        const wSign = ib.weightDelta > 0 ? '+' : '';
+        valEl.textContent = `${wSign}${ib.weightDelta} كجم`;
+        valEl.classList.toggle('text-mint', ib.weightDelta < 0);
+        valEl.classList.toggle('text-gold', ib.weightDelta === 0);
+        const parts = [ib.scopeText];
+        if (ib.pbfDelta !== null) parts.push(`الدهون: ${ib.pbfDelta > 0 ? '+' : ''}${ib.pbfDelta}%`);
+        if (ib.smmDelta !== null) parts.push(`العضل: ${ib.smmDelta > 0 ? '+' : ''}${ib.smmDelta} كجم`);
+        subEl.textContent = parts.join(' • ');
+      } else if (ib.latestRec) {
+        valEl.textContent = `${ib.latestRec.weight} كجم`;
         valEl.classList.remove('text-mint');
-        subEl.textContent = `آخر قياس مسجّل (${inbody[0].date || 'حديثاً'}) — أضيفي قياساً جديداً للمقارنة`;
+        const extra = [];
+        if (ib.latestRec.pbf !== undefined) extra.push(`دهون ${ib.latestRec.pbf}%`);
+        if (ib.latestRec.smm !== undefined) extra.push(`عضل ${ib.latestRec.smm} كجم`);
+        subEl.textContent = `${ib.scopeText}${extra.length ? ' • ' + extra.join(' • ') : ''}`;
       } else {
         valEl.textContent = '--';
         valEl.classList.remove('text-mint');
-        subEl.textContent = 'سجّلي قياسات InBody من قسم اللياقة لمتابعة التغيّر';
+        subEl.textContent = 'سجّلي قياسات InBody من قسم اللياقة لمتابعة الوزن والدهون والعضل';
+      }
+    }
+
+    // 3. Spending & No-Spend Summary Tile
+    if ($('#insightNoSpendVal')) {
+      $('#insightNoSpendVal').textContent = `${cur.noSpendDays} يوم (0 ر.س)`;
+    }
+    if ($('#insightNoSpendSub')) {
+      if (cur.loggedSpendDays > 0) {
+        const spendDiff = prev.loggedSpendDays > 0 ? cur.totalSpend - prev.totalSpend : null;
+        const diffPart =
+          spendDiff !== null
+            ? ` (${spendDiff <= 0 ? 'توفير ' + Math.abs(spendDiff) : '+' + spendDiff} ر.س عن السابق)`
+            : '';
+        $('#insightNoSpendSub').textContent = `إجمالي الصرف: ${cur.totalSpend.toLocaleString('en-US')} ر.س${diffPart}`;
+      } else {
+        $('#insightNoSpendSub').textContent = 'سجّلي مصاريفكِ أو أيام 0 ر.س في تقويم المصاريف أدناه 🌿';
+      }
+    }
+
+    // 4. Top Habit Tile
+    if ($('#insightTopHabitVal')) {
+      $('#insightTopHabitVal').textContent = cur.topHabit || 'لم تُسجّل عادات بعد';
+    }
+    if ($('#insightTopHabitSub')) {
+      $('#insightTopHabitSub').textContent = cur.topHabitCount > 0
+        ? `التزمتِ بها ${cur.topHabitCount} ${cur.topHabitCount === 1 ? 'مرة' : 'مرات'} هذا الشهر ✨`
+        : 'أنجزي مهامكِ اليومية لتظهر أكثر عادة ثابتة هنا 🌿';
+    }
+
+    // Mini Adherence Badges Strip
+    if ($('#monthlyPrayersAvgBadge')) {
+      $('#monthlyPrayersAvgBadge').textContent = cur.prayersAvg !== null ? `🕌 الصلوات: ${cur.prayersAvg} / 5` : '🕌 الصلوات: --';
+    }
+    if ($('#monthlyWaterAvgBadge')) {
+      $('#monthlyWaterAvgBadge').textContent =
+        cur.waterAvgMl !== null ? `💧 الماء: ${cur.waterAvgMl} مل (${cur.waterPct}%)` : '💧 الماء: --';
+    }
+    if ($('#monthlyWorkoutsAvgBadge')) {
+      $('#monthlyWorkoutsAvgBadge').textContent = `🏃‍♀️ التمارين: ${cur.workoutsTotal} جلسة`;
+    }
+    if ($('#monthlySleepAvgBadge')) {
+      $('#monthlySleepAvgBadge').textContent = cur.sleepAvg !== null ? `🌙 النوم: ${cur.sleepAvg} س` : '🌙 النوم: --';
+    }
+    if ($('#monthlyArchiveDaysBadge')) {
+      $('#monthlyArchiveDaysBadge').textContent = `📚 أيام مسجلة: ${cur.daysCount}`;
+    }
+
+    // Smart Problem Detector: Top 3 Recurring Incomplete Tasks
+    const incBox = $('#monthlyTopIncompleteList');
+    if (incBox) {
+      if (!cur.topIncomplete.length) {
+        incBox.innerHTML = `
+          <div class="diagnostic-item">
+            <div class="diagnostic-item-head"><span>✨ لا توجد مهام متعثرة متكررة في هذا الشهر</span></div>
+            <div class="diagnostic-item-tip">كلما تجمّعت أيام أكثر في الأرشيف اليومي، سيقترح الكاشف هنا تعديلات لطيفة للمهام التي تتكرر غير منجزة 🤍</div>
+          </div>
+        `;
+      } else {
+        incBox.innerHTML = cur.topIncomplete
+          .map((item, idx) => `
+            <div class="diagnostic-item">
+              <div class="diagnostic-item-head">
+                <span>${idx + 1}. ${escapeHtml(item.name)}</span>
+                <span class="badge badge-peach">تكررت ${item.count} ${item.count === 1 ? 'مرة' : 'مرات'}</span>
+              </div>
+              <div class="diagnostic-item-tip">💡 اقتراح لطيف: جرّبي تحويلها إلى «نسخة الكسل دقيقتين» 🐼 أو نقلها لوقت طاقتكِ الأعلى.</div>
+            </div>
+          `)
+          .join('');
+      }
+    }
+
+    // Smart Problem Detector: Water / Sleep / Spending Patterns
+    const patBox = $('#monthlyPatternsList');
+    if (patBox) {
+      if (!cur.patterns.length) {
+        patBox.innerHTML = `
+          <div class="diagnostic-item">
+            <div class="diagnostic-item-head"><span>🌿 توازنكِ في الماء والنوم والصرف مستقر وجميل</span></div>
+            <div class="diagnostic-item-tip">تابعي تسجيل الماء والنوم والمصاريف بهدوء لتظهر أنماط الشهر الدقيقة هنا ✨</div>
+          </div>
+        `;
+      } else {
+        patBox.innerHTML = cur.patterns
+          .map((p) => `
+            <div class="diagnostic-item">
+              <div class="diagnostic-item-head"><span>${p.icon} ${escapeHtml(p.title)}</span></div>
+              <div class="diagnostic-item-tip">${escapeHtml(p.tip)}</div>
+            </div>
+          `)
+          .join('');
       }
     }
   };
@@ -19564,6 +20222,66 @@ window.AuraApp = (() => {
       saveState();
       renderFinance();
     });
+
+    // Monthly Progress & Smart Diagnostics Controls
+    if ($('#monthlyReportPrevBtn')) {
+      $('#monthlyReportPrevBtn').addEventListener('click', () => {
+        monthlyReportOffset = Math.max(-12, monthlyReportOffset - 1);
+        renderMonthlyInsights();
+      });
+    }
+    if ($('#monthlyReportNextBtn')) {
+      $('#monthlyReportNextBtn').addEventListener('click', () => {
+        monthlyReportOffset = Math.min(0, monthlyReportOffset + 1);
+        renderMonthlyInsights();
+      });
+    }
+    if ($('#aiMonthlyReportBtn')) {
+      $('#aiMonthlyReportBtn').addEventListener('click', () => {
+        if (!lastRenderedMonthlyMetrics) renderMonthlyInsights();
+        const data = lastRenderedMonthlyMetrics;
+        if (!data) return;
+        const { monthLabel, cur, prev } = data;
+        const incText = cur.topIncomplete.length
+          ? cur.topIncomplete.map((x, i) => `${i + 1}. ${x.name} (تكررت ${x.count} مرات)`).join('\n')
+          : 'لا توجد مهام متكررة غير منجزة';
+        const patText = cur.patterns.length
+          ? cur.patterns.map((p) => `- ${p.title}: ${p.tip}`).join('\n')
+          : 'التوازن العام في الماء والنوم والصرف مستقر';
+        const ibText =
+          cur.inbody && cur.inbody.weightDelta !== null
+            ? `الوزن: ${cur.inbody.weightDelta > 0 ? '+' : ''}${cur.inbody.weightDelta} كجم` +
+              (cur.inbody.pbfDelta !== null ? `، الدهون: ${cur.inbody.pbfDelta > 0 ? '+' : ''}${cur.inbody.pbfDelta}%` : '') +
+              (cur.inbody.smmDelta !== null ? `، العضل: ${cur.inbody.smmDelta > 0 ? '+' : ''}${cur.inbody.smmDelta} كجم` : '')
+            : (cur.inbody && cur.inbody.latestRec ? `آخر وزن مسجل: ${cur.inbody.latestRec.weight} كجم` : 'لا توجد قياسات كافية هذا الشهر');
+
+        const prompt = [
+          `حلل تقريري الشهري في AuraFlow لشهر (${monthLabel}) بأسلوب داعم وعملي وبدون تأنيب، واقترح لي خطة تحسين واقعية للشهر القادم:`,
+          '',
+          `📊 ملخص الأداء (${cur.daysCount} يوم مسجل):`,
+          `- متوسط الالتزام بالروتين: ${cur.routinePct !== null ? cur.routinePct + '%' : 'غير متوفر'}${prev.routinePct !== null ? ` (الشهر السابق: ${prev.routinePct}%)` : ''}`,
+          `- متوسط الصلوات: ${cur.prayersAvg !== null ? cur.prayersAvg + ' / 5' : 'غير متوفر'}`,
+          `- متوسط شرب الماء: ${cur.waterAvgMl !== null ? cur.waterAvgMl + ' مل (' + cur.waterPct + '%)' : 'غير متوفر'}`,
+          `- التمارين المنجزة: ${cur.workoutsTotal} جلسة`,
+          `- متوسط النوم: ${cur.sleepAvg !== null ? cur.sleepAvg + ' ساعة' : 'غير متوفر'}`,
+          `- تغيّر InBody: ${ibText}`,
+          `- الصرف والادخار: إجمالي المصروف ${cur.totalSpend} ر.س، وأيام عدم الصرف (0 ر.س): ${cur.noSpendDays} يوم`,
+          `- أكثر عادة التزمتُ بها: ${cur.topHabit || 'غير محددة'}`,
+          '',
+          `🧩 أكثر المهام التي تكررت غير منجزة:`,
+          incText,
+          '',
+          `📉 أنماط الماء والنوم والصرف المرصودة:`,
+          patText,
+          '',
+          `المطلوب: أعطني 3 تعديلات عملية ولطيفة (مع اقتراح نسخة كسل دقيقتين للمهام المتعثرة، ونصيحة مالية وصحية) للشهر القادم.`
+        ].join('\n');
+
+        if (App.triggerGoogleAI) {
+          App.triggerGoogleAI(prompt, 'تحليل التقرير الشهري واقتراح حلول للمشاكل');
+        }
+      });
+    }
 
     // Finance: Wallet 2 (Home & Gift)
     const handleHomeWallet = (type) => {
@@ -20563,6 +21281,8 @@ window.AuraApp = (() => {
   App.registerBinder(bindHomeFinanceEvents);
 })();
 ```
+
+---
 
 ## 6. js/kitchen-coffee.js
 
@@ -25609,11 +26329,13 @@ window.AuraApp = (() => {
 })();
 ```
 
+---
+
 ## 7. js/health-lifestyle.js
 
 - **المسار:** `js/health-lifestyle.js`
-- **الوصف:** الصحة والمكملات، الربط ثنائي الاتجاه مع INCI Beauty، اللياقة والمواعيد، الملابس والمكياج، الإلهام، والمزامنة الصحية الآمنة
-- **عدد الأسطر:** 4447 سطر | **الحجم:** 208.33 KB
+- **الوصف:** الصحة والمكملات، الربط ثنائي الاتجاه مع INCI Beauty، اللياقة والمواعيد، نافذة المزامنة واستعادة اللقطات التلقائية، الملابس والمكياج
+- **عدد الأسطر:** 4514 سطر | **الحجم:** 211.57 KB
 
 ```javascript
 /* ==========================================================================
@@ -27950,6 +28672,43 @@ window.AuraApp = (() => {
       $('#masterPasswordStatusBadge').className = `badge ${hasMaster ? 'badge-mint' : 'badge-sky'}`;
     }
     if ($('#masterPasswordInput')) $('#masterPasswordInput').value = '';
+
+    // Auto-Snapshots List (Last 5 Local Protection Snapshots)
+    const snapListEl = $('#autoSnapshotsList');
+    if (snapListEl) {
+      const snaps =
+        window.AuraSync && typeof window.AuraSync.getSnapshots === 'function'
+          ? window.AuraSync.getSnapshots()
+          : [];
+      if (!snaps.length) {
+        snapListEl.innerHTML =
+          '<div class="text-muted" style="font-size:0.8rem;">لا توجد لقطات تلقائية محفوظة بعد — ستُحفظ أول لقطة تلقائياً أو اضغطي "📸 حفظ لقطة الآن".</div>';
+      } else {
+        snapListEl.innerHTML = snaps
+          .map((snap) => {
+            let formatted = snap.timestamp;
+            try {
+              formatted = new Date(snap.timestamp).toLocaleString('ar-SA', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+              });
+            } catch {}
+            return `
+              <div class="check-item" style="justify-content:space-between; gap:8px; padding:8px 10px;">
+                <div style="min-width:0;">
+                  <div style="font-weight:700; font-size:0.84rem;">🕰️ ${escapeHtml(formatted)}</div>
+                  <div class="text-muted" style="font-size:0.75rem;">${escapeHtml(snap.reason || 'لقطة تلقائية')} • أرشيف: ${Number(snap.archiveCount) || 0} يوم</div>
+                </div>
+                <button type="button" class="btn btn-sm btn-gold" data-restore-snapshot="${escapeHtml(snap.id)}" style="flex:0 0 auto;">↩️ استعادة</button>
+              </div>
+            `;
+          })
+          .join('');
+      }
+    }
   };
 
 
@@ -28700,6 +29459,36 @@ window.AuraApp = (() => {
         } finally {
           btn.disabled = false;
           btn.textContent = origLabel;
+        }
+      });
+    }
+
+    // Manual Snapshot Save & One-Click Auto-Snapshot Restore
+    if ($('#saveManualSnapshotBtn')) {
+      $('#saveManualSnapshotBtn').addEventListener('click', () => {
+        if (!window.AuraSync || typeof window.AuraSync.saveSnapshot !== 'function') return;
+        const res = window.AuraSync.saveSnapshot(App.state, 'لقطة يدوية فورية', { force: true });
+        renderSyncModal();
+        showToast(res && res.ok ? '📸 تم حفظ لقطة احتياطية فورية في الجهاز بنجاح!' : '⚠️ تعذّر حفظ اللقطة.');
+      });
+    }
+    if ($('#autoSnapshotsList')) {
+      $('#autoSnapshotsList').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-restore-snapshot]');
+        if (!btn) return;
+        const snapId = btn.dataset.restoreSnapshot;
+        if (!window.AuraSync || typeof window.AuraSync.restoreSnapshot !== 'function') return;
+        if (!confirm('هل تريدين استعادة هذه اللقطة الزمنية؟ 🕰️\nسيتم استرجاع جميع بياناتكِ كما كانت في ذلك الوقت.')) {
+          return;
+        }
+        const res = window.AuraSync.restoreSnapshot(snapId, App.defaultState);
+        if (res && res.ok && res.state) {
+          App.state = res.state;
+          renderAll();
+          renderSyncModal();
+          showToast('🕰️ تم استعادة اللقطة السابقة بنجاح ✨');
+        } else {
+          showToast(`⚠️ ${(res && res.error) || 'تعذّرت الاستعادة'}`);
         }
       });
     }
@@ -30065,11 +30854,13 @@ window.AuraApp = (() => {
 })();
 ```
 
+---
+
 ## 8. spiritual-data.js
 
 - **المسار:** `spiritual-data.js`
 - **الوصف:** بيانات التقويم الهجري الثلاثي، الأدعية والزيارات والأذكار، المناسبات الدينية، وضوابط الفقه الجعفري في الطعام
-- **عدد الأسطر:** 958 سطر | **الحجم:** 90.07 KB
+- **عدد الأسطر:** 959 سطر | **الحجم:** 90.07 KB
 
 ```javascript
 /* ==========================================================================
@@ -31032,11 +31823,13 @@ window.AuraSpiritual = (() => {
 })();
 ```
 
+---
+
 ## 9. sync.js
 
 - **المسار:** `sync.js`
-- **الوصف:** طبقة التخزين المحلي (SCHEMA_VERSION v8) والمزامنة السحابية المحمية بـ x-auraflow-secret وتصدير/استيراد JSON
-- **عدد الأسطر:** 1162 سطر | **الحجم:** 50.59 KB
+- **الوصف:** طبقة التخزين المحلي (SCHEMA_VERSION v9)، اللقطات التلقائية (آخر 5 لقطات)، منع مسح السحابة للبيانات المحلية، وتصدير/استيراد JSON
+- **عدد الأسطر:** 1300 سطر | **الحجم:** 56.51 KB
 
 ```javascript
 /* ==========================================================================
@@ -31052,7 +31845,10 @@ window.AuraSync = (() => {
   const META_KEY = 'auraflow_sync_meta_v2';
   const CLOUD_CFG_KEY = 'auraflow_cloud_config_v1';
   const CLOUD_SYNC_KEY_STORAGE = 'auraflow_cloud_sync_key_v1';
-  const SCHEMA_VERSION = 8;
+  const SNAPSHOTS_KEY = 'auraflow_auto_snapshots_v1';
+  const MAX_SNAPSHOTS = 5;
+  const SNAPSHOT_INTERVAL_MS = 6 * 60 * 60 * 1000; // 6 hours
+  const SCHEMA_VERSION = 9;
   const DEFAULT_SUPABASE_URL = '';
   const DEFAULT_SUPABASE_KEY = '';
   const SUPABASE_BACKUP_TABLE = 'auraflow_backup';
@@ -31944,6 +32740,96 @@ window.AuraSync = (() => {
     }
   };
 
+  const getStateDataScore = (st) => {
+    if (!st || typeof st !== 'object') return 0;
+    let score = 0;
+    if (Array.isArray(st.dailyArchive)) score += st.dailyArchive.length * 3;
+    if (st.fitness && Array.isArray(st.fitness.inbody)) score += st.fitness.inbody.length * 3;
+    if (st.fitness && Array.isArray(st.fitness.appointments)) score += st.fitness.appointments.length * 2;
+    if (Array.isArray(st.appointments)) score += st.appointments.length * 2;
+    if (st.kitchen && Array.isArray(st.kitchen.recipeBooks)) score += st.kitchen.recipeBooks.length;
+    if (st.kitchen && Array.isArray(st.kitchen.pantry)) score += st.kitchen.pantry.length;
+    if (st.kitchen && Number(st.kitchen.waterMl) > 0) score += 2;
+    if (st.finance && Array.isArray(st.finance.transactions)) score += st.finance.transactions.length * 2;
+    if (st.finance && st.finance.spendingByDay && typeof st.finance.spendingByDay === 'object') {
+      score += Object.keys(st.finance.spendingByDay).length * 2;
+    }
+    if (st.spiritual && st.spiritual.prayersDoneByDay && typeof st.spiritual.prayersDoneByDay === 'object') {
+      score += Object.keys(st.spiritual.prayersDoneByDay).length * 2;
+    }
+    if (st.habitLog && typeof st.habitLog === 'object') {
+      score += Object.keys(st.habitLog).length * 2;
+    }
+    if (Array.isArray(st.quickIdeas)) score += st.quickIdeas.length;
+    if (Array.isArray(st.winJar)) score += st.winJar.length;
+    if (Number(st.weeklyPoints) > 0) score += 2;
+    if (Number(st.streak) > 1) score += 2;
+    return score;
+  };
+
+  const isStateEmptyOrInvalid = (st) => {
+    if (!st || typeof st !== 'object') return true;
+    const keys = Object.keys(st).filter((k) => k !== '_sync');
+    if (keys.length < 5) return true;
+    return false;
+  };
+
+  const getSnapshots = () => {
+    try {
+      const raw = localStorage.getItem(SNAPSHOTS_KEY);
+      if (!raw) return [];
+      const arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr.filter((s) => s && s.id && s.timestamp && s.state) : [];
+    } catch {
+      return [];
+    }
+  };
+
+  const saveSnapshot = (state, reason = 'لقطة تلقائية', options = {}) => {
+    if (!state || typeof state !== 'object') return { ok: false, skipped: true };
+    const now = Date.now();
+    const existing = getSnapshots();
+    const latestTs = existing.length ? new Date(existing[0].timestamp).getTime() : 0;
+
+    if (!options.force) {
+      const minGap = typeof options.minGapMs === 'number' ? options.minGapMs : SNAPSHOT_INTERVAL_MS;
+      if (latestTs > 0 && now - latestTs < minGap) {
+        return { ok: true, skipped: true };
+      }
+    }
+
+    const snap = {
+      id: 'snap-' + now.toString(36) + '-' + Math.random().toString(36).slice(2, 6),
+      timestamp: new Date(now).toISOString(),
+      reason: String(reason || 'لقطة تلقائية'),
+      archiveCount: Array.isArray(state.dailyArchive) ? state.dailyArchive.length : 0,
+      state: JSON.parse(JSON.stringify(state))
+    };
+
+    let next = [snap, ...existing].slice(0, MAX_SNAPSHOTS);
+    while (next.length > 0) {
+      try {
+        localStorage.setItem(SNAPSHOTS_KEY, JSON.stringify(next));
+        return { ok: true, snapshot: snap, count: next.length };
+      } catch {
+        // Storage quota tight — drop oldest snapshot and retry
+        next = next.slice(0, next.length - 1);
+      }
+    }
+    return { ok: false, error: 'مساحة التخزين ممتلئة' };
+  };
+
+  const restoreSnapshot = (snapshotId, defaultStateFactory) => {
+    const list = getSnapshots();
+    const target = list.find((s) => s.id === snapshotId);
+    if (!target || !target.state) {
+      return { ok: false, error: 'لم يتم العثور على اللقطة المطلوبة' };
+    }
+    const merged = mergeWithBase(target.state, defaultStateFactory);
+    saveLocal(merged, { skipSnapshot: true });
+    return { ok: true, state: merged, snapshot: target };
+  };
+
   const getSupabaseBackupEndpoint = (state) => {
     const cfg = (state && state.supabaseConfig) || {};
     const rawUrl = String(cfg.url || '').trim().replace(/\/+$/, '');
@@ -31961,6 +32847,8 @@ window.AuraSync = (() => {
   const pushToSupabaseBackup = async (state) => {
     const ep = getSupabaseBackupEndpoint(state);
     if (!ep) return { ok: false, error: 'Supabase غير مُعدّ' };
+    // Save a quiet pre-sync snapshot (throttled to 15 min so debounced saves don't flood all 5 slots)
+    saveSnapshot(state, 'قبل الرفع السحابي', { minGapMs: 15 * 60 * 1000 });
     const nowIso = new Date().toISOString();
     const payload = {
       ...state,
@@ -32041,11 +32929,40 @@ window.AuraSync = (() => {
         throw new Error(`HTTP ${res.status}`);
       }
       const rows = await res.json();
+      const localScore = getStateDataScore(localState);
+
+      // Anti-Wipe #1: If cloud is empty while local has data, auto-push local to cloud
       if (!Array.isArray(rows) || !rows.length || !rows[0] || !rows[0].state_json) {
+        if (localScore > 0) {
+          const pushed = await pushToSupabaseBackup(localState);
+          return {
+            ok: pushed.ok,
+            direction: pushed.ok ? 'pushed' : 'empty',
+            state: localState,
+            updatedAt: pushed.updatedAt
+          };
+        }
         return { ok: true, direction: 'empty', state: localState };
       }
+
       const row = rows[0];
       const remoteState = typeof row.state_json === 'string' ? JSON.parse(row.state_json) : row.state_json;
+      const remoteScore = getStateDataScore(remoteState);
+
+      // Anti-Wipe #2: Never overwrite local data with an empty or stripped cloud payload
+      if (isStateEmptyOrInvalid(remoteState) || (localScore >= 3 && remoteScore === 0)) {
+        if (localScore > 0) {
+          const pushed = await pushToSupabaseBackup(localState);
+          return {
+            ok: pushed.ok,
+            direction: pushed.ok ? 'pushed' : 'protected',
+            state: localState,
+            updatedAt: pushed.updatedAt
+          };
+        }
+        return { ok: true, direction: 'empty', state: localState };
+      }
+
       const remoteUpdatedAt = row.updated_at || (remoteState && remoteState._sync && remoteState._sync.updatedAt) || '';
       const meta = getMeta();
       const localUpdatedAt =
@@ -32054,9 +32971,15 @@ window.AuraSync = (() => {
       const remoteTs = remoteUpdatedAt ? new Date(remoteUpdatedAt).getTime() : 0;
       const localTs = localUpdatedAt ? new Date(localUpdatedAt).getTime() : 0;
 
-      if (options.forcePull || (remoteTs > 0 && remoteTs > localTs + 1000)) {
+      // Anti-Wipe #3: Never overwrite local state with an older cloud copy
+      const remoteIsNewer = remoteTs > 0 && (localTs === 0 || remoteTs > localTs + 1000);
+      const localIsEmptyAndRemoteHasData = localScore === 0 && remoteScore > 0;
+
+      if (remoteIsNewer || localIsEmptyAndRemoteHasData || (options.forcePull && remoteTs >= localTs)) {
+        // Save a protective snapshot of current local state before applying cloud data
+        saveSnapshot(localState, 'قبل المزامنة السحابية', { force: true });
         const merged = mergeWithBase(remoteState, defaultStateFactory);
-        saveLocal(merged, { skipCloudPush: true });
+        saveLocal(merged, { skipCloudPush: true, skipSnapshot: true });
         const m = getMeta();
         localStorage.setItem(
           META_KEY,
@@ -32085,9 +33008,10 @@ window.AuraSync = (() => {
   };
 
   const syncAllWithSupabase = async (localState, defaultStateFactory) => {
+    saveSnapshot(localState, 'قبل المزامنة الشاملة', { force: true });
     const pullRes = await pullFromSupabaseBackup(defaultStateFactory, localState, { forcePull: false });
     if (!pullRes.ok) return pullRes;
-    if (pullRes.direction === 'pulled') {
+    if (pullRes.direction === 'pulled' || pullRes.direction === 'pushed') {
       return pullRes;
     }
     const pushRes = await pushToSupabaseBackup(localState);
@@ -32112,6 +33036,9 @@ window.AuraSync = (() => {
         META_KEY,
         JSON.stringify({ ...meta, deviceId, lastLocalSave: nowIso, schemaVersion: SCHEMA_VERSION })
       );
+      if (!options.skipSnapshot) {
+        saveSnapshot(payload, 'لقطة تلقائية (كل 6 ساعات)');
+      }
       if (!options.skipCloudPush) {
         scheduleSupabasePush(payload);
       }
@@ -32189,6 +33116,9 @@ window.AuraSync = (() => {
     resetAllData,
     exportBackupJSON,
     importBackupJSON,
+    getSnapshots,
+    saveSnapshot,
+    restoreSnapshot,
     getCloudConfig,
     saveCloudConfig,
     getCloudSyncKey,
@@ -32203,14 +33133,16 @@ window.AuraSync = (() => {
 })();
 ```
 
+---
+
 ## 10. sw.js
 
 - **المسار:** `sw.js`
-- **الوصف:** ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v48)
-- **عدد الأسطر:** 58 سطر | **الحجم:** 1.48 KB
+- **الوصف:** ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v49)
+- **عدد الأسطر:** 59 سطر | **الحجم:** 1.48 KB
 
 ```javascript
-const CACHE_NAME = 'auraflow-cache-v48';
+const CACHE_NAME = 'auraflow-cache-v49';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -32270,11 +33202,13 @@ self.addEventListener('fetch', (event) => {
 });
 ```
 
+---
+
 ## 11. manifest.json
 
 - **المسار:** `manifest.json`
 - **الوصف:** إعدادات تطبيق الويب التقدمي (PWA Manifest) والأيقونات
-- **عدد الأسطر:** 26 سطر | **الحجم:** 0.76 KB
+- **عدد الأسطر:** 27 سطر | **الحجم:** 0.76 KB
 
 ```json
 {
@@ -32304,3 +33238,5 @@ self.addEventListener('fetch', (event) => {
   ]
 }
 ```
+
+---

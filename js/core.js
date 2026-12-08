@@ -2882,15 +2882,50 @@ window.AuraApp = (() => {
     if ($('#lateWakeupBtn')) $('#lateWakeupBtn').addEventListener('click', toggleLateWakeup);
     if ($('#endLateWakeupBtn')) $('#endLateWakeupBtn').addEventListener('click', toggleLateWakeup);
 
-    // Focus Mode
+    // Focus Mode 2.0 + Quick Fullscreen Focus Timer Buttons
     const toggleFocusMode = () => {
       App.state.focusMode = !App.state.focusMode;
       saveState();
       applyModes();
-      showToast(App.state.focusMode ? '🎯 تم تفعيل وضع التركيز — المهام المتبقية لليوم فقط!' : '✨ تم إغلاق وضع التركيز وعرض كل الأقسام.');
+      showToast(
+        App.state.focusMode
+          ? '🎯 تم تفعيل وضع التركيز العميق 2.0 — أخفينا التبويبات والتاريخ والمهام المكتملة!'
+          : '✨ تم إغلاق وضع التركيز وعرض كل الأقسام.'
+      );
     };
     if ($('#focusModeBtn')) $('#focusModeBtn').addEventListener('click', toggleFocusMode);
     if ($('#exitFocusModeBtn')) $('#exitFocusModeBtn').addEventListener('click', toggleFocusMode);
+
+    $$('.focus-quick-timer-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mins = Math.max(1, Number(btn.dataset.focusMins) || 25);
+        const label = btn.dataset.focusLabel || `جلسة تركيز (${mins} دقيقة)`;
+        startFloatingTimer(label, mins * 60, () => {
+          showToast(`🎉 أحسنتِ! أنهيتِ ${label} بنجاح ✨`);
+        });
+        const ov = $('#fullscreenTimerOverlay');
+        if (ov) {
+          ov.classList.remove('hidden');
+          if (ov.requestFullscreen) {
+            ov.requestFullscreen().catch(() => {});
+          }
+        }
+        showToast(`⏱️ بدأتِ ${label} بملء الشاشة — بالتوفيق! 🎯`);
+      });
+    });
+
+    // Overview Shortcuts to Monthly Progress & Diagnostics Card
+    const openMonthlyProgressCard = () => {
+      switchTab('finance');
+      setTimeout(() => {
+        const card = $('#monthlyInsightsCard');
+        if (card && typeof card.scrollIntoView === 'function') {
+          card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 120);
+    };
+    if ($('#overviewMonthlyReportBtn')) $('#overviewMonthlyReportBtn').addEventListener('click', openMonthlyProgressCard);
+    if ($('#qaMonthlyReportBtn')) $('#qaMonthlyReportBtn').addEventListener('click', openMonthlyProgressCard);
 
     // Tabs Navigation & Quick Jumps
     $$('.nav-tab').forEach((tab) => tab.addEventListener('click', () => switchTab(tab.dataset.tab)));
@@ -3286,7 +3321,8 @@ window.AuraApp = (() => {
     }
     if (lastDate === today) return false;
 
-    // 1. Archive yesterday's (lastActiveDate's) summary before resetting
+    // 1. Archive yesterday's (lastActiveDate's) comprehensive summary before resetting daily checkboxes
+    //    (Never resets permanent records: inbody, appointments, recipeBooks, pantry, finance, skincareProtocol, supabaseConfig, privacyPin)
     const coreGoals = Array.isArray(App.state.coreGoals) ? App.state.coreGoals : [];
     const catTasks = Array.isArray(App.state.dailyCatHome) ? App.state.dailyCatHome : [];
     const phases = (App.state.dailyRoutine && Array.isArray(App.state.dailyRoutine.phases)) ? App.state.dailyRoutine.phases : [];
@@ -3294,31 +3330,69 @@ window.AuraApp = (() => {
 
     let routineDone = 0;
     let routineTotal = 0;
+    const incompleteTasks = [];
     phases.forEach((ph) => {
       (ph.tasks || []).forEach((t) => {
         routineTotal += 1;
-        if (t.done) routineDone += 1;
+        if (t.done) {
+          routineDone += 1;
+        } else if (t.text && String(t.text).trim()) {
+          incompleteTasks.push(String(t.text).trim());
+        }
       });
     });
 
+    const dc = (App.state.kitchen && App.state.kitchen.dailyCalories) || {};
+    const prevMeals = Array.isArray(dc.meals) ? dc.meals : [];
+    const histCal = dc.historyByDay && dc.historyByDay[lastDate];
+    const calories = prevMeals.length
+      ? prevMeals.reduce((s, m) => s + (Number(m.calories) || 0), 0)
+      : (histCal && Number(histCal.calories)) || 0;
+    const protein = prevMeals.length
+      ? prevMeals.reduce((s, m) => s + (Number(m.protein) || 0), 0)
+      : (histCal && Number(histCal.protein)) || 0;
+
+    const healthHist = (App.state.fitness && Array.isArray(App.state.fitness.healthHistory)) ? App.state.fitness.healthHistory : [];
+    const histDay = healthHist.find((h) => h && h.date === lastDate);
+    const steps = (histDay && Number(histDay.steps)) || Number(App.state.fitness && App.state.fitness.dailySteps) || 0;
+    const sleepHours = (histDay && Number(histDay.sleepHours)) || Number(App.state.fitness && App.state.fitness.sleepHours) || 0;
+
+    const prayersDay = (App.state.spiritual && App.state.spiritual.prayersDoneByDay && App.state.spiritual.prayersDoneByDay[lastDate]) || {};
+    const prayersDone = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'].filter((k) => Boolean(prayersDay[k])).length;
+
+    const spendingMap = (App.state.finance && App.state.finance.spendingByDay) || {};
+    const rawSpend = spendingMap[lastDate];
+    const hasLoggedSpend = rawSpend !== undefined && rawSpend !== null && rawSpend !== '' && !Number.isNaN(Number(rawSpend));
+    const spendAmount = hasLoggedSpend ? Number(rawSpend) : 0;
+
     const summary = {
       date: lastDate,
+      energy: App.state.energy || 'medium',
+      weekMode: App.state.weekMode || 'achievement',
       waterMl: Number(App.state.kitchen && App.state.kitchen.waterMl) || 0,
       waterGoalMl: Number(App.state.kitchen && App.state.kitchen.waterGoalMl) || 2500,
-      coreGoalsDone: coreGoals.filter((g) => g.done).length,
-      coreGoalsTotal: coreGoals.length,
+      calories: Math.round(calories),
+      protein: Math.round(protein),
+      steps: Math.round(steps),
+      sleepHours: Math.round(sleepHours * 10) / 10,
       routineDone,
       routineTotal,
+      incompleteTasks,
+      prayersDone,
+      workoutsDone: workouts.filter((w) => w.done).length,
+      spendAmount,
+      spendLogged: hasLoggedSpend,
+      coreGoalsDone: coreGoals.filter((g) => g.done).length,
+      coreGoalsTotal: coreGoals.length,
       catDone: catTasks.filter((c) => c.done).length,
-      catTotal: catTasks.length,
-      workoutsDone: workouts.filter((w) => w.done).length
+      catTotal: catTasks.length
     };
 
     if (!Array.isArray(App.state.dailyArchive)) App.state.dailyArchive = [];
     App.state.dailyArchive = App.state.dailyArchive.filter((a) => a && a.date !== lastDate);
     App.state.dailyArchive.unshift(summary);
-    if (App.state.dailyArchive.length > 90) {
-      App.state.dailyArchive = App.state.dailyArchive.slice(0, 90);
+    if (App.state.dailyArchive.length > 365) {
+      App.state.dailyArchive = App.state.dailyArchive.slice(0, 365);
     }
 
     // 2. Reset daily counters & checklists (keeping pinned medicalReminders intact!)

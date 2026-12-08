@@ -303,7 +303,7 @@ body {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 7px 10px;
   padding-top: 8px;
   border-top: 1px solid var(--glass-border);
 }
@@ -313,6 +313,50 @@ body {
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
+}
+
+.daily-modes-group {
+  flex-wrap: nowrap;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+}
+.daily-modes-group::-webkit-scrollbar {
+  display: none;
+}
+
+.daily-mode-pill {
+  padding: 5px 10px !important;
+  font-size: 0.78rem !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1180px) and (min-width: 769px) {
+  .header-controls-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 8px;
+  }
+  .header-controls-row::-webkit-scrollbar {
+    display: none;
+  }
+  .header-controls-row .control-group {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+  .header-controls-row .seg-btn {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+  .header-controls-row .btn-sm {
+    padding: 5px 9px;
+    font-size: 0.76rem;
+    white-space: nowrap;
+  }
 }
 
 /* Segmented Toggle */
@@ -1762,13 +1806,39 @@ body.husband-mode .husband-only {
 .outfit-card.occ-interview { border-top-color: var(--accent-sky); }
 
 /* ==========================================================================
-   Focus Mode (Hide Completed Tasks & Secondary Sections)
+   Deep Focus Mode 2.0 (Hide Nav, Date Strip, Completed & Secondary Sections)
    ========================================================================== */
+body.focus-mode #mainNav,
+body.focus-mode #mobileBottomNav,
+body.focus-mode .triple-date-strip,
+body.focus-mode .header-occasion-card,
+body.focus-mode #overviewCompletedSection,
+body.focus-mode #overviewHealthSummaryCard,
+body.focus-mode #overviewSpiritualStrip,
+body.focus-mode #quickActionBar,
+body.focus-mode #eveningSummaryCard,
+body.focus-mode #overviewBirthdayCard,
 body.focus-mode .check-item.checked,
 body.focus-mode .goal-card.done,
 body.focus-mode .picky-challenge-item.tried,
 body.focus-mode .focus-secondary {
   display: none !important;
+}
+
+.focus-mode-banner-v2 {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.focus-banner-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.focus-quick-timer-btn {
+  white-space: nowrap;
 }
 
 .btn-danger-soft {
@@ -5597,16 +5667,101 @@ body.family-visit-mode .family-visit-hide {
   flex-shrink: 0;
 }
 
+.monthly-report-head {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.monthly-selector-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
 .monthly-insights-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 
+.monthly-insights-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1120px) {
+  .monthly-insights-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 820px) {
-  .monthly-insights-grid {
+  .monthly-insights-grid,
+  .monthly-insights-grid-4 {
     grid-template-columns: 1fr;
   }
+}
+
+.monthly-adherence-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.monthly-diagnostics-box {
+  padding: 14px;
+  border-radius: 18px;
+}
+
+.monthly-diagnostics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+@media (max-width: 820px) {
+  .monthly-diagnostics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.diagnostics-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.diagnostics-col-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.diagnostic-item {
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.diagnostic-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.diagnostic-item-tip {
+  font-size: 0.77rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
 }
 
 .insight-tile {

@@ -2332,6 +2332,43 @@
       $('#masterPasswordStatusBadge').className = `badge ${hasMaster ? 'badge-mint' : 'badge-sky'}`;
     }
     if ($('#masterPasswordInput')) $('#masterPasswordInput').value = '';
+
+    // Auto-Snapshots List (Last 5 Local Protection Snapshots)
+    const snapListEl = $('#autoSnapshotsList');
+    if (snapListEl) {
+      const snaps =
+        window.AuraSync && typeof window.AuraSync.getSnapshots === 'function'
+          ? window.AuraSync.getSnapshots()
+          : [];
+      if (!snaps.length) {
+        snapListEl.innerHTML =
+          '<div class="text-muted" style="font-size:0.8rem;">لا توجد لقطات تلقائية محفوظة بعد — ستُحفظ أول لقطة تلقائياً أو اضغطي "📸 حفظ لقطة الآن".</div>';
+      } else {
+        snapListEl.innerHTML = snaps
+          .map((snap) => {
+            let formatted = snap.timestamp;
+            try {
+              formatted = new Date(snap.timestamp).toLocaleString('ar-SA', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+              });
+            } catch {}
+            return `
+              <div class="check-item" style="justify-content:space-between; gap:8px; padding:8px 10px;">
+                <div style="min-width:0;">
+                  <div style="font-weight:700; font-size:0.84rem;">🕰️ ${escapeHtml(formatted)}</div>
+                  <div class="text-muted" style="font-size:0.75rem;">${escapeHtml(snap.reason || 'لقطة تلقائية')} • أرشيف: ${Number(snap.archiveCount) || 0} يوم</div>
+                </div>
+                <button type="button" class="btn btn-sm btn-gold" data-restore-snapshot="${escapeHtml(snap.id)}" style="flex:0 0 auto;">↩️ استعادة</button>
+              </div>
+            `;
+          })
+          .join('');
+      }
+    }
   };
 
 
@@ -3082,6 +3119,36 @@
         } finally {
           btn.disabled = false;
           btn.textContent = origLabel;
+        }
+      });
+    }
+
+    // Manual Snapshot Save & One-Click Auto-Snapshot Restore
+    if ($('#saveManualSnapshotBtn')) {
+      $('#saveManualSnapshotBtn').addEventListener('click', () => {
+        if (!window.AuraSync || typeof window.AuraSync.saveSnapshot !== 'function') return;
+        const res = window.AuraSync.saveSnapshot(App.state, 'لقطة يدوية فورية', { force: true });
+        renderSyncModal();
+        showToast(res && res.ok ? '📸 تم حفظ لقطة احتياطية فورية في الجهاز بنجاح!' : '⚠️ تعذّر حفظ اللقطة.');
+      });
+    }
+    if ($('#autoSnapshotsList')) {
+      $('#autoSnapshotsList').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-restore-snapshot]');
+        if (!btn) return;
+        const snapId = btn.dataset.restoreSnapshot;
+        if (!window.AuraSync || typeof window.AuraSync.restoreSnapshot !== 'function') return;
+        if (!confirm('هل تريدين استعادة هذه اللقطة الزمنية؟ 🕰️\nسيتم استرجاع جميع بياناتكِ كما كانت في ذلك الوقت.')) {
+          return;
+        }
+        const res = window.AuraSync.restoreSnapshot(snapId, App.defaultState);
+        if (res && res.ok && res.state) {
+          App.state = res.state;
+          renderAll();
+          renderSyncModal();
+          showToast('🕰️ تم استعادة اللقطة السابقة بنجاح ✨');
+        } else {
+          showToast(`⚠️ ${(res && res.error) || 'تعذّرت الاستعادة'}`);
         }
       });
     }

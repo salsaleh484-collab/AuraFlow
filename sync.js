@@ -11,7 +11,10 @@ window.AuraSync = (() => {
   const META_KEY = 'auraflow_sync_meta_v2';
   const CLOUD_CFG_KEY = 'auraflow_cloud_config_v1';
   const CLOUD_SYNC_KEY_STORAGE = 'auraflow_cloud_sync_key_v1';
-  const SCHEMA_VERSION = 8;
+  const SNAPSHOTS_KEY = 'auraflow_auto_snapshots_v1';
+  const MAX_SNAPSHOTS = 5;
+  const SNAPSHOT_INTERVAL_MS = 6 * 60 * 60 * 1000; // 6 hours
+  const SCHEMA_VERSION = 9;
   const DEFAULT_SUPABASE_URL = '';
   const DEFAULT_SUPABASE_KEY = '';
   const SUPABASE_BACKUP_TABLE = 'auraflow_backup';
@@ -903,6 +906,96 @@ window.AuraSync = (() => {
     }
   };
 
+  const getStateDataScore = (st) => {
+    if (!st || typeof st !== 'object') return 0;
+    let score = 0;
+    if (Array.isArray(st.dailyArchive)) score += st.dailyArchive.length * 3;
+    if (st.fitness && Array.isArray(st.fitness.inbody)) score += st.fitness.inbody.length * 3;
+    if (st.fitness && Array.isArray(st.fitness.appointments)) score += st.fitness.appointments.length * 2;
+    if (Array.isArray(st.appointments)) score += st.appointments.length * 2;
+    if (st.kitchen && Array.isArray(st.kitchen.recipeBooks)) score += st.kitchen.recipeBooks.length;
+    if (st.kitchen && Array.isArray(st.kitchen.pantry)) score += st.kitchen.pantry.length;
+    if (st.kitchen && Number(st.kitchen.waterMl) > 0) score += 2;
+    if (st.finance && Array.isArray(st.finance.transactions)) score += st.finance.transactions.length * 2;
+    if (st.finance && st.finance.spendingByDay && typeof st.finance.spendingByDay === 'object') {
+      score += Object.keys(st.finance.spendingByDay).length * 2;
+    }
+    if (st.spiritual && st.spiritual.prayersDoneByDay && typeof st.spiritual.prayersDoneByDay === 'object') {
+      score += Object.keys(st.spiritual.prayersDoneByDay).length * 2;
+    }
+    if (st.habitLog && typeof st.habitLog === 'object') {
+      score += Object.keys(st.habitLog).length * 2;
+    }
+    if (Array.isArray(st.quickIdeas)) score += st.quickIdeas.length;
+    if (Array.isArray(st.winJar)) score += st.winJar.length;
+    if (Number(st.weeklyPoints) > 0) score += 2;
+    if (Number(st.streak) > 1) score += 2;
+    return score;
+  };
+
+  const isStateEmptyOrInvalid = (st) => {
+    if (!st || typeof st !== 'object') return true;
+    const keys = Object.keys(st).filter((k) => k !== '_sync');
+    if (keys.length < 5) return true;
+    return false;
+  };
+
+  const getSnapshots = () => {
+    try {
+      const raw = localStorage.getItem(SNAPSHOTS_KEY);
+      if (!raw) return [];
+      const arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr.filter((s) => s && s.id && s.timestamp && s.state) : [];
+    } catch {
+      return [];
+    }
+  };
+
+  const saveSnapshot = (state, reason = 'لقطة تلقائية', options = {}) => {
+    if (!state || typeof state !== 'object') return { ok: false, skipped: true };
+    const now = Date.now();
+    const existing = getSnapshots();
+    const latestTs = existing.length ? new Date(existing[0].timestamp).getTime() : 0;
+
+    if (!options.force) {
+      const minGap = typeof options.minGapMs === 'number' ? options.minGapMs : SNAPSHOT_INTERVAL_MS;
+      if (latestTs > 0 && now - latestTs < minGap) {
+        return { ok: true, skipped: true };
+      }
+    }
+
+    const snap = {
+      id: 'snap-' + now.toString(36) + '-' + Math.random().toString(36).slice(2, 6),
+      timestamp: new Date(now).toISOString(),
+      reason: String(reason || 'لقطة تلقائية'),
+      archiveCount: Array.isArray(state.dailyArchive) ? state.dailyArchive.length : 0,
+      state: JSON.parse(JSON.stringify(state))
+    };
+
+    let next = [snap, ...existing].slice(0, MAX_SNAPSHOTS);
+    while (next.length > 0) {
+      try {
+        localStorage.setItem(SNAPSHOTS_KEY, JSON.stringify(next));
+        return { ok: true, snapshot: snap, count: next.length };
+      } catch {
+        // Storage quota tight — drop oldest snapshot and retry
+        next = next.slice(0, next.length - 1);
+      }
+    }
+    return { ok: false, error: 'مساحة التخزين ممتلئة' };
+  };
+
+  const restoreSnapshot = (snapshotId, defaultStateFactory) => {
+    const list = getSnapshots();
+    const target = list.find((s) => s.id === snapshotId);
+    if (!target || !target.state) {
+      return { ok: false, error: 'لم يتم العثور على اللقطة المطلوبة' };
+    }
+    const merged = mergeWithBase(target.state, defaultStateFactory);
+    saveLocal(merged, { skipSnapshot: true });
+    return { ok: true, state: merged, snapshot: target };
+  };
+
   const getSupabaseBackupEndpoint = (state) => {
     const cfg = (state && state.supabaseConfig) || {};
     const rawUrl = String(cfg.url || '').trim().replace(/\/+$/, '');
@@ -920,6 +1013,8 @@ window.AuraSync = (() => {
   const pushToSupabaseBackup = async (state) => {
     const ep = getSupabaseBackupEndpoint(state);
     if (!ep) return { ok: false, error: 'Supabase غير مُعدّ' };
+    // Save a quiet pre-sync snapshot (throttled to 15 min so debounced saves don't flood all 5 slots)
+    saveSnapshot(state, 'قبل الرفع السحابي', { minGapMs: 15 * 60 * 1000 });
     const nowIso = new Date().toISOString();
     const payload = {
       ...state,
@@ -1000,11 +1095,40 @@ window.AuraSync = (() => {
         throw new Error(`HTTP ${res.status}`);
       }
       const rows = await res.json();
+      const localScore = getStateDataScore(localState);
+
+      // Anti-Wipe #1: If cloud is empty while local has data, auto-push local to cloud
       if (!Array.isArray(rows) || !rows.length || !rows[0] || !rows[0].state_json) {
+        if (localScore > 0) {
+          const pushed = await pushToSupabaseBackup(localState);
+          return {
+            ok: pushed.ok,
+            direction: pushed.ok ? 'pushed' : 'empty',
+            state: localState,
+            updatedAt: pushed.updatedAt
+          };
+        }
         return { ok: true, direction: 'empty', state: localState };
       }
+
       const row = rows[0];
       const remoteState = typeof row.state_json === 'string' ? JSON.parse(row.state_json) : row.state_json;
+      const remoteScore = getStateDataScore(remoteState);
+
+      // Anti-Wipe #2: Never overwrite local data with an empty or stripped cloud payload
+      if (isStateEmptyOrInvalid(remoteState) || (localScore >= 3 && remoteScore === 0)) {
+        if (localScore > 0) {
+          const pushed = await pushToSupabaseBackup(localState);
+          return {
+            ok: pushed.ok,
+            direction: pushed.ok ? 'pushed' : 'protected',
+            state: localState,
+            updatedAt: pushed.updatedAt
+          };
+        }
+        return { ok: true, direction: 'empty', state: localState };
+      }
+
       const remoteUpdatedAt = row.updated_at || (remoteState && remoteState._sync && remoteState._sync.updatedAt) || '';
       const meta = getMeta();
       const localUpdatedAt =
@@ -1013,9 +1137,15 @@ window.AuraSync = (() => {
       const remoteTs = remoteUpdatedAt ? new Date(remoteUpdatedAt).getTime() : 0;
       const localTs = localUpdatedAt ? new Date(localUpdatedAt).getTime() : 0;
 
-      if (options.forcePull || (remoteTs > 0 && remoteTs > localTs + 1000)) {
+      // Anti-Wipe #3: Never overwrite local state with an older cloud copy
+      const remoteIsNewer = remoteTs > 0 && (localTs === 0 || remoteTs > localTs + 1000);
+      const localIsEmptyAndRemoteHasData = localScore === 0 && remoteScore > 0;
+
+      if (remoteIsNewer || localIsEmptyAndRemoteHasData || (options.forcePull && remoteTs >= localTs)) {
+        // Save a protective snapshot of current local state before applying cloud data
+        saveSnapshot(localState, 'قبل المزامنة السحابية', { force: true });
         const merged = mergeWithBase(remoteState, defaultStateFactory);
-        saveLocal(merged, { skipCloudPush: true });
+        saveLocal(merged, { skipCloudPush: true, skipSnapshot: true });
         const m = getMeta();
         localStorage.setItem(
           META_KEY,
@@ -1044,9 +1174,10 @@ window.AuraSync = (() => {
   };
 
   const syncAllWithSupabase = async (localState, defaultStateFactory) => {
+    saveSnapshot(localState, 'قبل المزامنة الشاملة', { force: true });
     const pullRes = await pullFromSupabaseBackup(defaultStateFactory, localState, { forcePull: false });
     if (!pullRes.ok) return pullRes;
-    if (pullRes.direction === 'pulled') {
+    if (pullRes.direction === 'pulled' || pullRes.direction === 'pushed') {
       return pullRes;
     }
     const pushRes = await pushToSupabaseBackup(localState);
@@ -1071,6 +1202,9 @@ window.AuraSync = (() => {
         META_KEY,
         JSON.stringify({ ...meta, deviceId, lastLocalSave: nowIso, schemaVersion: SCHEMA_VERSION })
       );
+      if (!options.skipSnapshot) {
+        saveSnapshot(payload, 'لقطة تلقائية (كل 6 ساعات)');
+      }
       if (!options.skipCloudPush) {
         scheduleSupabasePush(payload);
       }
@@ -1148,6 +1282,9 @@ window.AuraSync = (() => {
     resetAllData,
     exportBackupJSON,
     importBackupJSON,
+    getSnapshots,
+    saveSnapshot,
+    restoreSnapshot,
     getCloudConfig,
     saveCloudConfig,
     getCloudSyncKey,

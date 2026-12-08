@@ -130,19 +130,12 @@
             🌙 تقييم اليوم
           </button>
 
-          <!-- Prominent JSON Export / Import + Cloud Sync & Settings -->
-          <div class="backup-group" title="نقل البيانات بين الجوال والكمبيوتر بضغطة واحدة">
-            <button type="button" class="btn btn-sm btn-gold" id="exportJsonBtn" title="تصدير نسخة احتياطية JSON">⬇️ تصدير JSON</button>
-            <label class="btn btn-sm btn-mint" style="cursor:pointer" title="استيراد نسخة احتياطية JSON">
-              ⬆️ استيراد JSON
-              <input type="file" id="importJsonInput" accept="application/json" style="display:none" />
-            </label>
-            <button type="button" class="btn btn-sm settings-btn-wrap" id="openSyncModalBtn" title="الإعدادات والمزامنة السحابية وتصفير البيانات">
-              <span class="sync-dot" id="syncStatusDot"></span>
-              <span>⚙️ الإعدادات والمزامنة</span>
-              <span class="backup-alert-dot hidden" id="backupAlertDot" title="مرّت 7 أيام على آخر نسخة احتياطية — يُنصح بحفظ نسخة JSON"></span>
-            </button>
-          </div>
+          <!-- Cloud Sync & Settings -->
+          <button type="button" class="btn btn-sm settings-btn-wrap" id="openSyncModalBtn" title="الإعدادات والمزامنة السحابية والنسخ الاحتياطي">
+            <span class="sync-dot" id="syncStatusDot"></span>
+            <span>⚙️ الإعدادات والمزامنة</span>
+            <span class="backup-alert-dot hidden" id="backupAlertDot" title="مرّت 7 أيام على آخر نسخة احتياطية — يُنصح بحفظ نسخة JSON"></span>
+          </button>
           <button type="button" class="btn btn-sm btn-mint hidden" id="installPwaBtn">📲 تثبيت التطبيق</button>
         </div>
       </div>
@@ -209,15 +202,17 @@
           </div>
         </div>
 
-        <!-- Daily Energy + Mandatory Rest Day -->
-        <div class="control-group">
+        <!-- Daily Energy + Compact Daily Mode Pills -->
+        <div class="control-group control-group-energy">
           <span class="text-muted">طاقتي اليوم:</span>
           <button type="button" class="btn btn-sm energy-btn" data-energy="low">🔋 منخفضة</button>
           <button type="button" class="btn btn-sm energy-btn active-state" data-energy="medium">⚡ متوسطة</button>
           <button type="button" class="btn btn-sm energy-btn" data-energy="high">🔥 عالية</button>
-          <button type="button" class="btn btn-sm btn-mint" id="restDayBtn">🐼🌿 يوم راحة إجبارية</button>
-          <button type="button" class="btn btn-sm btn-peach" id="familyVisitBtn">🏡 زيارة بيت أهلي</button>
-          <button type="button" class="btn btn-sm btn-sky" id="lateWakeupBtn">😴 استيقاظ متأخر</button>
+        </div>
+        <div class="control-group daily-modes-group" role="group" aria-label="الأوضاع اليومية">
+          <button type="button" class="btn btn-sm btn-mint daily-mode-pill" id="restDayBtn">🐼🌿 يوم راحة إجبارية</button>
+          <button type="button" class="btn btn-sm btn-peach daily-mode-pill" id="familyVisitBtn">🏡 زيارة بيت أهلي</button>
+          <button type="button" class="btn btn-sm btn-sky daily-mode-pill" id="lateWakeupBtn">😴 استيقاظ متأخر</button>
         </div>
       </div>
     </header>
@@ -255,12 +250,17 @@
       <button type="button" class="btn btn-sm btn-sky" id="endLateWakeupBtn">إنهاء الوضع</button>
     </div>
 
-    <div class="mode-banner" id="focusModeBanner">
+    <div class="mode-banner focus-mode-banner-v2" id="focusModeBanner">
       <div class="mode-banner-text">
         <span>🎯</span>
-        <span>وضع التركيز مفعّل — تم إخفاء المهام المكتملة والأقسام الثانوية ليبقى أمامكِ ما تبقّى لليوم فقط بهدوء.</span>
+        <span>وضع التركيز العميق 2.0 مفعّل — أخفينا التبويبات والتاريخ والمهام المكتملة لتبقى أمامكِ الخطوة القادمة ومهام اليوم المتبقية فقط.</span>
       </div>
-      <button type="button" class="btn btn-sm btn-sky" id="exitFocusModeBtn">إغلاق وضع التركيز</button>
+      <div class="focus-banner-actions">
+        <button type="button" class="btn btn-sm btn-gold focus-quick-timer-btn" id="focusTimer25Btn" data-focus-mins="25" data-focus-label="جلسة تركيز عميق (25 دقيقة)">⏱️ جلسة 25 د</button>
+        <button type="button" class="btn btn-sm btn-mint focus-quick-timer-btn" id="focusTimer15Btn" data-focus-mins="15" data-focus-label="جلسة تركيز متوسطة (15 دقيقة)">⏱️ جلسة 15 د</button>
+        <button type="button" class="btn btn-sm btn-peach focus-quick-timer-btn" id="focusTimer5Btn" data-focus-mins="5" data-focus-label="بداية سريعة مع الباندا (5 دقائق)">🐼 5 د بداية سريعة</button>
+        <button type="button" class="btn btn-sm btn-sky" id="exitFocusModeBtn">إغلاق وضع التركيز</button>
+      </div>
     </div>
 
     <!-- Auto Low-Energy 5-Minute Meal Savers Banner (appears when energy === 'low') -->
@@ -336,9 +336,12 @@
       </article>
 
       <!-- Overview Customize Bar -->
-      <div class="flex-between mb-12" style="flex-wrap:wrap; gap:8px;">
+      <div class="flex-between mb-12 focus-secondary" style="flex-wrap:wrap; gap:8px;">
         <span class="text-muted" style="font-size:0.86rem;">✨ نظرة شاملة وهادئة على يومكِ</span>
-        <button type="button" class="btn btn-sm" id="openOverviewCustomizeBtn">⚙️ تخصيص لوحتي</button>
+        <div class="flex-gap" style="flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-gold" id="overviewMonthlyReportBtn">📊 التقرير الشهري والتحليل الذكي</button>
+          <button type="button" class="btn btn-sm" id="openOverviewCustomizeBtn">⚙️ تخصيص لوحتي</button>
+        </div>
       </div>
 
       <div class="bento-grid" id="overviewActiveGrid">
@@ -457,6 +460,7 @@
             <button type="button" class="btn btn-sm btn-mint" id="qaSyncHealthBtn">🔄 مزامنة صحتي</button>
             <button type="button" class="btn btn-sm btn-gold" id="qaQuickIdeaBtn">💡 فكرة سريعة</button>
             <button type="button" class="btn btn-sm btn-plum" id="qaRandomStepBtn">🎲 خطوة 10 دقائق</button>
+            <button type="button" class="btn btn-sm btn-peach" id="qaMonthlyReportBtn">📊 التقرير الشهري</button>
           </div>
         </article>
 
@@ -1587,19 +1591,52 @@
     <!-- ==================== TAB 4: FINANCIAL ADVISOR & DUAL WALLET ==================== -->
     <section class="section-view" id="tab-finance">
       <div class="bento-grid">
-        <!-- Monthly Progress Insights Card (📊 تقرير التقدم الشهري) -->
+        <!-- Monthly Progress & Smart Diagnostics Card (📊 تقرير التقدم الشهري والتحليل الذكي) -->
         <article class="glass-card featured span-12 monthly-insights-card" id="monthlyInsightsCard">
-          <div class="card-head">
+          <div class="card-head monthly-report-head">
             <div class="card-title-wrap">
               <div class="insights-emblem">📊</div>
               <div>
-                <h2 class="card-title">📊 تقرير التقدم الشهري (Monthly Insights)</h2>
-                <p class="card-sub" id="monthlyInsightsSubtitle">ملخص التزامكِ بالعادات، أيام عدم الصرف، وتطوّر الوزن هذا الشهر</p>
+                <h2 class="card-title">📊 تقرير التقدم الشهري والتحليل الذكي</h2>
+                <p class="card-sub" id="monthlyInsightsSubtitle">مقارنة الالتزام اليومي، تطوّر InBody، الصرف والادخار، وكاشف أنماط التعثر بدون تأنيب</p>
               </div>
             </div>
-            <span class="badge badge-gold" id="monthlyInsightsMonthBadge">الشهر الحالي</span>
+            <div class="monthly-selector-bar" role="group" aria-label="محدد الشهر">
+              <button type="button" class="btn btn-sm" id="monthlyReportPrevBtn" title="الشهر السابق">‹ الشهر السابق</button>
+              <span class="badge badge-gold" id="monthlyInsightsMonthBadge">الشهر الحالي</span>
+              <button type="button" class="btn btn-sm" id="monthlyReportNextBtn" title="الشهر التالي">الشهر التالي ›</button>
+            </div>
           </div>
-          <div class="monthly-insights-grid" id="monthlyInsightsGrid">
+
+          <!-- Progress & Delta Tiles (Compared to Previous Month) -->
+          <div class="monthly-insights-grid monthly-insights-grid-4" id="monthlyInsightsGrid">
+            <div class="glass-card-inner insight-tile">
+              <span class="insight-tile-icon">✨</span>
+              <div class="insight-tile-body">
+                <span class="text-muted">متوسط الالتزام بالروتين والعبادات</span>
+                <strong class="insight-tile-val" id="insightRoutineAvgVal">--</strong>
+                <span class="insight-tile-sub" id="insightRoutineAvgSub">الصلوات، التمارين، وشرب الماء</span>
+              </div>
+            </div>
+
+            <div class="glass-card-inner insight-tile">
+              <span class="insight-tile-icon">⚖️</span>
+              <div class="insight-tile-body">
+                <span class="text-muted">التغيّر الفعلي في InBody</span>
+                <strong class="insight-tile-val" id="insightWeightDeltaVal">--</strong>
+                <span class="insight-tile-sub" id="insightWeightDeltaSub">الوزن، نسبة الدهون، والكتلة العضلية</span>
+              </div>
+            </div>
+
+            <div class="glass-card-inner insight-tile">
+              <span class="insight-tile-icon">🌿</span>
+              <div class="insight-tile-body">
+                <span class="text-muted">ملخص الصرف وأيام عدم الصرف (0 SR)</span>
+                <strong class="insight-tile-val text-gold" id="insightNoSpendVal">0 يوم</strong>
+                <span class="insight-tile-sub" id="insightNoSpendSub">إجمالي المصروف ومقارنة بالشهر السابق</span>
+              </div>
+            </div>
+
             <div class="glass-card-inner insight-tile">
               <span class="insight-tile-icon">🏆</span>
               <div class="insight-tile-body">
@@ -1608,20 +1645,35 @@
                 <span class="insight-tile-sub" id="insightTopHabitSub">سجّلي مهامكِ اليومية لحساب الالتزام</span>
               </div>
             </div>
-            <div class="glass-card-inner insight-tile">
-              <span class="insight-tile-icon">🌿</span>
-              <div class="insight-tile-body">
-                <span class="text-muted">أيام عدم الصرف هذا الشهر</span>
-                <strong class="insight-tile-val text-gold" id="insightNoSpendVal">0 يوم</strong>
-                <span class="insight-tile-sub" id="insightNoSpendSub">من تقويم المصاريف الشهري</span>
+          </div>
+
+          <!-- Detailed Monthly Adherence Mini-Strip -->
+          <div class="monthly-adherence-strip mt-12" id="monthlyAdherenceStrip">
+            <span class="badge badge-sky" id="monthlyPrayersAvgBadge">🕌 الصلوات: --</span>
+            <span class="badge badge-mint" id="monthlyWaterAvgBadge">💧 الماء: --</span>
+            <span class="badge badge-peach" id="monthlyWorkoutsAvgBadge">🏃‍♀️ التمارين: --</span>
+            <span class="badge badge-plum" id="monthlySleepAvgBadge">🌙 النوم: --</span>
+            <span class="badge badge-gold" id="monthlyArchiveDaysBadge">📚 أيام الأرشيف: 0</span>
+          </div>
+
+          <!-- Smart Problem Detector (🔍 كاشف المشاكل وأنماط التعثر) -->
+          <div class="monthly-diagnostics-box glass-card-inner mt-12" id="monthlyDiagnosticsBox">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong style="font-size:0.94rem;">🔍 كاشف المشاكل وأنماط التعثر (بأسلوب داعم بدون تأنيب 🤍)</strong>
+                <div class="text-muted" style="font-size:0.78rem;">يحلل سجل الشهر المختار لاقتراح تعديلات ذكية ونسخة الكسل 2 دقيقة</div>
               </div>
+              <button type="button" class="btn btn-sm btn-gold" id="aiMonthlyReportBtn">🤖 تحليل تقريري الشهري واقتراح حلول للمشاكل</button>
             </div>
-            <div class="glass-card-inner insight-tile">
-              <span class="insight-tile-icon">⚖️</span>
-              <div class="insight-tile-body">
-                <span class="text-muted">مقدار التغيّر في الوزن</span>
-                <strong class="insight-tile-val" id="insightWeightDeltaVal">--</strong>
-                <span class="insight-tile-sub" id="insightWeightDeltaSub">مقارنة قياسات InBody</span>
+
+            <div class="monthly-diagnostics-grid">
+              <div class="diagnostics-col">
+                <div class="diagnostics-col-title">🧩 أكثر 3 مهام تتكرر غير منجزة</div>
+                <div id="monthlyTopIncompleteList" class="check-list"></div>
+              </div>
+              <div class="diagnostics-col">
+                <div class="diagnostics-col-title">📉 أنماط الماء والنوم والصرف</div>
+                <div id="monthlyPatternsList" class="check-list"></div>
               </div>
             </div>
           </div>
@@ -4053,12 +4105,28 @@
         <input type="text" id="firebaseProjectIdInput" placeholder="Firebase Project ID (اختياري للربط المستقبلي)" dir="ltr" />
         <input type="text" id="firebaseApiKeyInput" placeholder="Firebase API Key (اختياري)" dir="ltr" />
       </div>
-      <div class="flex-between mb-12">
+      <div class="flex-between mb-12" style="flex-wrap:wrap; gap:8px;">
         <button type="button" class="btn btn-sm" id="clearCloudCfgBtn">مسح إعدادات السحابة</button>
-        <div class="flex-gap">
-          <button type="button" class="btn btn-sm btn-gold" id="modalExportJsonBtn">⬇️ تصدير JSON الآن</button>
+        <div class="flex-gap" style="flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-gold" id="exportJsonBtn" title="تصدير نسخة احتياطية JSON">⬇️ تصدير JSON</button>
+          <label class="btn btn-sm btn-mint" style="cursor:pointer" title="استيراد نسخة احتياطية JSON">
+            ⬆️ استيراد JSON
+            <input type="file" id="importJsonInput" accept="application/json" style="display:none" />
+          </label>
           <button type="button" class="btn btn-sm btn-primary" id="saveCloudCfgBtn">حفظ إعدادات السحابة</button>
         </div>
+      </div>
+
+      <!-- Auto-Snapshots Restore Section (Anti-Wipe Protection) -->
+      <div class="glass-card-inner mb-12" id="autoSnapshotsBox">
+        <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+          <strong>🕰️ استعادة لقطة تلقائية سابقة (آخر 5 لقطات)</strong>
+          <button type="button" class="btn btn-sm btn-sky" id="saveManualSnapshotBtn">📸 حفظ لقطة الآن</button>
+        </div>
+        <p class="text-muted mb-8" style="font-size:0.78rem;">
+          يحفظ التطبيق تلقائياً لقطة صامتة كل 6 ساعات وقبل أي مزامنة سحابية لحماية بياناتكِ من أي تصفير غير مقصود.
+        </p>
+        <div id="autoSnapshotsList" class="check-list"></div>
       </div>
 
       <div class="divider"></div>

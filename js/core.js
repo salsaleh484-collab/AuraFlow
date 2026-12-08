@@ -1291,9 +1291,17 @@ window.AuraApp = (() => {
     const btn = $('#atmosphereToggleBtn');
     if (btn) {
       const meta = ATMOSPHERE_META[pref] || ATMOSPHERE_META.auto;
-      const tempSuffix =
-        pref === 'auto' && typeof App.ahsaTempC === 'number' ? ` (${Math.round(App.ahsaTempC)}°C)` : '';
-      btn.textContent = `${meta.icon} ${meta.label}${tempSuffix}`;
+      const hasTemp = typeof App.ahsaTempC === 'number' && !Number.isNaN(App.ahsaTempC);
+      const tempVal = hasTemp ? `${Math.round(App.ahsaTempC)}°` : '';
+      const badgeEl = $('#weatherBadge');
+      const compactText = pref === 'auto' ? `${meta.icon} ${tempVal || 'الأحساء'}` : `${meta.icon}${tempVal ? ` ${tempVal}` : ''}`;
+      if (badgeEl) badgeEl.textContent = compactText;
+      else btn.textContent = compactText;
+      const tipText =
+        pref === 'auto'
+          ? `طقس الأحساء التلقائي${hasTemp ? ` (${Math.round(App.ahsaTempC)}°C)` : ''}`
+          : `أجواء ${meta.label}${hasTemp ? ` • الأحساء ${Math.round(App.ahsaTempC)}°C` : ''}`;
+      btn.setAttribute('data-tooltip', tipText);
     }
 
     renderSnowParticles(!isMourning && effective === 'frost');
@@ -1345,8 +1353,13 @@ window.AuraApp = (() => {
     }
     const isDark = App.state.theme === 'dark-pastel';
     document.documentElement.setAttribute('data-theme', isDark ? 'dark-pastel' : 'pastel');
-    if ($('#themeToggleIcon')) $('#themeToggleIcon').textContent = isDark ? '🌙' : '☀️';
-    if ($('#themeToggleLabel')) $('#themeToggleLabel').textContent = isDark ? 'دارك باستيل' : 'نهاري باستيل';
+    if ($('#themeToggleIcon')) $('#themeToggleIcon').textContent = isDark ? '🌒' : '☀️';
+    if ($('#themeToggleBtn')) {
+      $('#themeToggleBtn').setAttribute(
+        'data-tooltip',
+        isDark ? 'تبديل المظهر (الحالي: دارك باستيل)' : 'تبديل المظهر (الحالي: باستيل نهاري)'
+      );
+    }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) metaTheme.setAttribute('content', isDark ? '#161522' : '#FDFBF7');
     const brandIcon = document.querySelector('.brand-icon');
@@ -1504,11 +1517,12 @@ window.AuraApp = (() => {
     dot.classList.toggle('hidden', !shouldShow);
     dot.setAttribute('title', reason);
     if (settingsBtn) {
+      settingsBtn.removeAttribute('title');
       settingsBtn.setAttribute(
-        'title',
+        'data-tooltip',
         shouldShow
           ? `الإعدادات والمزامنة السحابية • ${reason}`
-          : 'الإعدادات والمزامنة السحابية وتصفير البيانات'
+          : 'الإعدادات والمزامنة السحابية'
       );
     }
   };

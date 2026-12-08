@@ -3,18 +3,18 @@
 يحتوي هذا الملف المرجعي الموحّد على **الكود المصدري الكامل والمحدّث** لجميع ملفات مشروع **AuraFlow** بصيغته الحية الحالية (الإصدار **v57** / `SCHEMA_VERSION = 15`) بعد جميع الترقيات والتعديلات (بما في ذلك ترقية v57: إضافة نظام **«🍼🤍 صندوق البيبي وتجهيزات المولود (Baby Found Box)»** المخفي افتراضياً (`display: none`) والمُفعّل تلقائياً فور التبديل إلى وضع الحمل `pregnant` في بطاقة الدورة والحمل مع زر اختياري هادئ «🍼 فتح صندوق التهيئة المسبق (اختياري)» عبر `forceShowBox`، وتصميم أركانه الثلاثة في `#babyFoundBoxCard` مع دعم الطيّ الذكي `COLLAPSIBLE_CARD_IDS`: قائمة الصندوق والتجهيزات بالتصفية حسب المرحلة والنقل الفوري لقائمة المقاضي الذكية، الأسماء المقترحة وكبسولة الخواطر والدعوات بالتاريخ، وحصالة صندوق البيبي المربوطة حياً وبشكل مشروط داخل مجموعة المخصصات الدورية في `#householdBudgetCard` بتبويب «💰 ماليتي»، وترقية المزامنة في `sync.js` إلى `SCHEMA_VERSION = 15`، وتحديث الكاش إلى `auraflow-cache-v57`) دون أي اختصار أو حذف.
 
 - **عدد ملفات الكود المضمّنة:** 11 ملفاً
-- **إجمالي عدد الأسطر:** 41549 سطر
-- **الحجم الإجمالي للأكواد:** 1836.8 كيلوبايت (حوالي 1837 كيلوبايت)
+- **إجمالي عدد الأسطر:** 41782 سطر
+- **الحجم الإجمالي للأكواد:** 1843.0 كيلوبايت (حوالي 1843 كيلوبايت)
 - **ملاحظة:** الملفات الرسومية الثنائية (`icon-192.png`، `icon-512.png`، `icon-light.png`) وملف إعدادات Git (`.gitattributes`) غير مضمّنة كنص برمجي.
 
 ## فهرس المحتويات
 
 | # | اسم الملف ومساره | الوصف | عدد الأسطر | الحجم |
 |---:|---|---|---:|---:|
-| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق (ترقية v57: إضافة مبدّل وضع الدورة/التخطيط/الحمل #cycleModeSwitcher وزر «🍼 فتح صندوق التهيئة المسبق (اختياري)» في بطاقة الدورة والحمل، وإضافة بطاقة «🍼🤍 صندوق البيبي وتجهيزات المولود (Baby Found Box)» #babyFoundBoxCard المخفية افتراضياً والمفعّلة تلقائياً في وضع الحمل بـ 3 أركان: قائمة الصندوق والتجهيزات، الأسماء المقترحة وكبسولة الذكريات، وحصالة صندوق البيبي، مع الحفاظ الكامل على ترقيات v56 السابقة) | 5383 | 337.75 KB |
-| 2 | [`styles.css`](#2-stylescss) | تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات v57: مبدّل وضع الدورة والحمل .cycle-mode-switcher، بطاقة صندوق البيبي الدافئة .baby-found-box-card وأركانها الثلاثة وبطاقة حصالة البيبي داخل الميزانية .hb-baby-fund-card بتصميم متجاوب بالكامل | 8803 | 194.24 KB |
-| 3 | [`js/core.js`](#3-jscorejs) | النواة الأساسية للتطبيق، الحالة الافتراضية v57 (إضافة health.cycleMode وhealth.babyFoundBox بما فيها forceShowBox، savingsGoal، savedAmount، suggestedNames، keepsakeNotes، وقائمة items الافتراضية الـ 5، مع إضافة babyFoundBoxCard إلى COLLAPSIBLE_CARD_IDS وشريط ملخص الطيّ الذكي) | 4146 | 186.91 KB |
-| 4 | [`js/planner-spiritual.js`](#4-jsplanner-spiritualjs) | المخطط اليومي والأسبوعي، نظام أكاديميتي ومسارات التطوير (المسارات الأربعة، مختبر تفعيل اللغات، محاور ومهام متجر أوراد البنفسج الخمسة، وخطة الدورات والشهادات والدورات الحرة)، مواقيت صلاة الأحساء، والتقويم الهجري الجعفري (-1 يوم) | 4221 | 190.83 KB |
+| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق (ترقية v57: إضافة مبدّل وضع الدورة/التخطيط/الحمل #cycleModeSwitcher وزر «🍼 فتح صندوق التهيئة المسبق (اختياري)» في بطاقة الدورة والحمل، وإضافة بطاقة «🍼🤍 صندوق البيبي وتجهيزات المولود (Baby Found Box)» #babyFoundBoxCard المخفية افتراضياً والمفعّلة تلقائياً في وضع الحمل بـ 3 أركان: قائمة الصندوق والتجهيزات، الأسماء المقترحة وكبسولة الذكريات، وحصالة صندوق البيبي، مع الحفاظ الكامل على ترقيات v56 السابقة) | 5358 | 336.66 KB |
+| 2 | [`styles.css`](#2-stylescss) | تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات v57: مبدّل وضع الدورة والحمل .cycle-mode-switcher، بطاقة صندوق البيبي الدافئة .baby-found-box-card وأركانها الثلاثة وبطاقة حصالة البيبي داخل الميزانية .hb-baby-fund-card بتصميم متجاوب بالكامل | 9009 | 198.46 KB |
+| 3 | [`js/core.js`](#3-jscorejs) | النواة الأساسية للتطبيق، الحالة الافتراضية v57 (إضافة health.cycleMode وhealth.babyFoundBox بما فيها forceShowBox، savingsGoal، savedAmount، suggestedNames، keepsakeNotes، وقائمة items الافتراضية الـ 5، مع إضافة babyFoundBoxCard إلى COLLAPSIBLE_CARD_IDS وشريط ملخص الطيّ الذكي) | 4160 | 187.59 KB |
+| 4 | [`js/planner-spiritual.js`](#4-jsplanner-spiritualjs) | المخطط اليومي والأسبوعي، نظام أكاديميتي ومسارات التطوير (المسارات الأربعة، مختبر تفعيل اللغات، محاور ومهام متجر أوراد البنفسج الخمسة، وخطة الدورات والشهادات والدورات الحرة)، مواقيت صلاة الأحساء، والتقويم الهجري الجعفري (-1 يوم) | 4259 | 193.19 KB |
 | 5 | [`js/home-finance.js`](#5-jshome-financejs) | إدارة البيت، العناية بالقطة والطبيعة، المحفظة المزدوجة، بطاقة ميزانية البيت ودخل زوجي (ترقية v57: ربط بطاقة «🍼 حصالة صندوق البيبي» المشروطة بوضع الحمل أو التهيئة المسبقة داخل مجموعة المخصصات الدورية مع مزامنة فورية للرصيد والهدف بين تبويبي ماليتي وصحتي)، وتقرير التقدم الشهري | 3417 | 156.54 KB |
 | 6 | [`js/kitchen-coffee.js`](#6-jskitchen-coffeejs) | المطبخ، جداول الوجبات، منظّم خطة الأخصائي والتجهيز المسبق، مكتبتي التفاعلية، السعرات، الساوردو، وتوحيد أزرار الطيّ في #pickyEaterCard و[data-calories-card] و#foodWisdomCard كأيقونات صغيرة (▾/▴) في الزاوية اليسرى العلوية | 7366 | 343.58 KB |
 | 7 | [`js/health-lifestyle.js`](#7-jshealth-lifestylejs) | الصحة والمكملات، ترقية v57: مبدّل وضع الدورة/التخطيط/الحمل وزر التهيئة المسبقة الاختياري، ونظام بطاقة «🍼🤍 صندوق البيبي وتجهيزات المولود (Baby Found Box)» الكامل (مؤشر الجاهزية، تصفية المراحل، النقل الفوري لقائمة المقاضي الذكية، الأسماء المقترحة وكبسولة الذكريات بالتاريخ، وحصالة البيبي المتزامنة مع ماليتي)، سجل InBody، قائمة العناية الدورية، ومختبر العناية الطبيعية | 5519 | 260.42 KB |
@@ -29,7 +29,7 @@
 
 - **المسار:** `index.html`
 - **الوصف:** الهيكل الرئيسي وواجهات التطبيق (ترقية v57: إضافة مبدّل وضع الدورة/التخطيط/الحمل #cycleModeSwitcher وزر «🍼 فتح صندوق التهيئة المسبق (اختياري)» في بطاقة الدورة والحمل، وإضافة بطاقة «🍼🤍 صندوق البيبي وتجهيزات المولود (Baby Found Box)» #babyFoundBoxCard المخفية افتراضياً والمفعّلة تلقائياً في وضع الحمل بـ 3 أركان: قائمة الصندوق والتجهيزات، الأسماء المقترحة وكبسولة الذكريات، وحصالة صندوق البيبي، مع الحفاظ الكامل على ترقيات v56 السابقة)
-- **عدد الأسطر:** 5383 سطر | **الحجم:** 337.75 KB
+- **عدد الأسطر:** 5358 سطر | **الحجم:** 336.66 KB
 
 ```html
 <!DOCTYPE html>
@@ -132,95 +132,70 @@
           </div>
         </div>
 
-        <div class="header-actions">
+        <div class="header-actions header-quick-actions">
           <!-- Quick Search (Ctrl+K) -->
-          <button type="button" class="btn btn-sm btn-gold" id="openQuickSearchBtn" title="بحث فوري في الأفكار والوصفات والمهام والأماكن (Ctrl+K)">
-            🔍 بحث
-          </button>
-
-          <!-- Interactive Atmosphere & Al-Ahsa Weather Switcher -->
-          <button type="button" class="btn btn-sm btn-sky" id="atmosphereToggleBtn" title="تبديل الأجواء والفصول (تلقائي حسب طقس الأحساء / صقيع / ربيع / دفء)">
-            🌤️ تلقائي (الأحساء)
+          <button type="button" class="btn header-icon-btn btn-gold" id="openQuickSearchBtn" data-tooltip="بحث سريع في التطبيق" aria-label="بحث سريع في التطبيق">
+            🔍
           </button>
 
           <!-- Focus Mode Toggle -->
-          <button type="button" class="btn btn-sm btn-sky" id="focusModeBtn" title="إخفاء المهام المكتملة والأقسام الثانوية لتقليل التشتت">
-            🎯 وضع التركيز
-          </button>
-
-          <!-- Dual Theme Switcher (Pastel / Dark Pastel) -->
-          <button type="button" class="btn btn-gold" id="themeToggleBtn" title="تبديل المظهر (نهاري باستيل / دارك باستيل)">
-            <span id="themeToggleIcon">☀️</span>
-            <span id="themeToggleLabel">نهاري باستيل</span>
+          <button type="button" class="btn header-icon-btn btn-sky" id="focusModeBtn" data-tooltip="وضع التركيز العميق" aria-label="وضع التركيز العميق">
+            🎯
           </button>
 
           <!-- Random 10-Min Step Picker -->
-          <button type="button" class="btn btn-plum" id="randomStepBtn">
-            🎲 محتارة؟ اختر لي خطوة
+          <button type="button" class="btn header-icon-btn btn-plum" id="randomStepBtn" data-tooltip="محتارة؟ اختر لي خطوة" aria-label="محتارة؟ اختر لي خطوة">
+            🎲
           </button>
 
           <!-- End-of-Day Review Button -->
-          <button type="button" class="btn btn-sm btn-peach" id="openEodReviewBtn" title="تقييم سريع ولطيف لآخر اليوم">
-            🌙 تقييم اليوم
+          <button type="button" class="btn header-icon-btn btn-peach" id="openEodReviewBtn" data-tooltip="تقييم اليوم والمساء" aria-label="تقييم اليوم والمساء">
+            🌙
+          </button>
+
+          <!-- Dual Theme Switcher (Pastel / Dark Pastel) -->
+          <button type="button" class="btn header-icon-btn btn-gold" id="themeToggleBtn" data-tooltip="تبديل المظهر (باستيل / دارك باستيل)" aria-label="تبديل المظهر">
+            <span id="themeToggleIcon">☀️</span>
+          </button>
+
+          <!-- Compact Al-Ahsa Weather & Atmosphere Pill -->
+          <button type="button" class="btn header-weather-pill btn-sky" id="atmosphereToggleBtn" data-tooltip="طقس الأحساء التلقائي" aria-label="طقس الأحساء التلقائي">
+            <span id="weatherBadge">🌤️ 24°</span>
           </button>
 
           <!-- Cloud Sync & Settings -->
-          <button type="button" class="btn btn-sm settings-btn-wrap" id="openSyncModalBtn" title="الإعدادات والمزامنة السحابية والنسخ الاحتياطي">
+          <button type="button" class="btn header-icon-btn settings-btn-wrap" id="openSyncModalBtn" data-tooltip="الإعدادات والمزامنة السحابية" aria-label="الإعدادات والمزامنة السحابية">
             <span class="sync-dot" id="syncStatusDot"></span>
-            <span>⚙️ الإعدادات والمزامنة</span>
-            <span class="backup-alert-dot hidden" id="backupAlertDot" title="مرّت 7 أيام على آخر نسخة احتياطية — يُنصح بحفظ نسخة JSON"></span>
+            <span>⚙️</span>
+            <span class="backup-alert-dot hidden" id="backupAlertDot"></span>
           </button>
-          <button type="button" class="btn btn-sm btn-mint hidden" id="installPwaBtn">📲 تثبيت التطبيق</button>
+          <button type="button" class="btn header-icon-btn btn-mint hidden" id="installPwaBtn" data-tooltip="تثبيت التطبيق" aria-label="تثبيت التطبيق">📲</button>
         </div>
       </div>
 
-      <!-- Unified Date Strip: Gregorian + Umm al-Qura + Ja'fari -->
-      <div class="triple-date-strip" id="tripleDateStrip" aria-label="شريط التاريخ الموحد">
-        <div class="date-pill date-pill-greg" title="الميلادي (للحسابات وInBody)">
-          <div class="date-pill-head">
-            <span class="date-pill-icon">📅</span>
-            <span class="date-pill-label">الميلادي</span>
-          </div>
-          <strong class="date-pill-val" id="headerGregDate">--</strong>
-        </div>
-
-        <div class="date-pill date-pill-umalqura" title="هجري أم القرى (المواعيد، المستشفى، وSTEP)">
-          <div class="date-pill-head">
-            <span class="date-pill-icon">🇸🇦</span>
-            <span class="date-pill-label">هجري أم القرى</span>
-          </div>
-          <strong class="date-pill-val" id="headerUmmAlQuraDate">--</strong>
-        </div>
-
-        <div class="date-pill date-pill-jafari" title="هجري شرعي جعفري (المناسبات والأيام البيض)">
-          <div class="date-pill-head">
-            <span class="date-pill-icon">🌙</span>
-            <span class="date-pill-label">هجري شرعي جعفري</span>
-          </div>
-          <div class="date-pill-jafari-row">
-            <strong class="date-pill-val" id="headerJafariDate">--</strong>
-            <div class="jafari-adjust-group" role="group" aria-label="تعديل بداية الشهر الهجري الشرعي">
-              <button type="button" class="btn-mini-adj" id="jafariMinusBtn" title="تأخير يوم واحد (-1 يوم)">−1 يوم</button>
-              <span class="jafari-offset-badge" id="jafariOffsetBadge" title="إزاحة التاريخ الهجري الشرعي عن أم القرى">-1</span>
-              <button type="button" class="btn-mini-adj" id="jafariPlusBtn" title="تقديم يوم واحد (+1 يوم)">+1 يوم</button>
-            </div>
-          </div>
-          <div class="jafari-lunar-indicators" id="jafariLunarIndicators" aria-live="polite"></div>
-        </div>
-      </div>
-
-      <!-- Daily Religious Occasion Card (Directly under the Calendar) -->
-      <div class="header-occasion-card" id="headerOccasionCard" data-occasion-tone="normal" aria-live="polite">
-        <div class="header-occasion-main">
-          <span class="header-occasion-icon" id="headerOccasionIcon">🕌</span>
-          <div class="header-occasion-text">
-            <div class="header-occasion-title-row">
-              <strong class="header-occasion-title" id="headerOccasionTitle">لا توجد مناسبة دينية خاصة اليوم</strong>
-              <span class="header-occasion-tone-badge" id="headerOccasionToneBadge">🕌 يوم عادي</span>
-            </div>
-            <p class="header-occasion-msg" id="headerOccasionMsg">يوم هادئ ومبارك — يمكنكِ متابعة دعاء وذكر اليوم من قسم الروحانيات</p>
-          </div>
-        </div>
+      <!-- Unified Single-Line Date Strip: Gregorian + Umm al-Qura + Ja'fari + Moon in Scorpio -->
+      <div class="unified-date-bar" id="unifiedDateBar" aria-label="شريط التاريخ الموحد">
+        <span class="udb-item udb-greg" data-tooltip="التاريخ الميلادي (للحسابات وInBody)">
+          <span>📅</span>
+          <strong id="gregorianDateHeader">--</strong>
+        </span>
+        <span class="udb-sep" aria-hidden="true">•</span>
+        <span class="udb-item udb-umalqura" data-tooltip="هجري أم القرى (المواعيد، المستشفى، وSTEP)">
+          <span>🇸🇦</span>
+          <strong id="ummAlQuraDate">--</strong>
+        </span>
+        <span class="udb-sep" aria-hidden="true">•</span>
+        <span class="udb-item udb-jafari" id="jafariDateWrap" data-tooltip="هجري شرعي جعفري (المناسبات والأيام البيض)">
+          <span>🕌</span>
+          <strong id="jafariDate">--</strong>
+          <span class="jafari-adjust-inline" role="group" aria-label="تعديل بداية الشهر الهجري الشرعي">
+            <button type="button" class="btn-mini-adj" id="jafariMinusBtn" data-tooltip="تأخير يوم واحد (-1 يوم)" aria-label="تأخير يوم واحد">−</button>
+            <span class="jafari-offset-badge" id="jafariOffsetBadge">-1</span>
+            <button type="button" class="btn-mini-adj" id="jafariPlusBtn" data-tooltip="تقديم يوم واحد (+1 يوم)" aria-label="تقديم يوم واحد">+</button>
+          </span>
+        </span>
+        <span class="udb-sep" aria-hidden="true">•</span>
+        <span class="udb-item udb-lunar" id="moonScorpioBadge" data-tooltip="الحالة الفلكية اليومية (القمر في العقرب والأيام البيض)">✨ يوم هادئ فلكياً</span>
       </div>
 
       <div class="header-controls-row">
@@ -5423,7 +5398,7 @@
 
 - **المسار:** `styles.css`
 - **الوصف:** تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات v57: مبدّل وضع الدورة والحمل .cycle-mode-switcher، بطاقة صندوق البيبي الدافئة .baby-found-box-card وأركانها الثلاثة وبطاقة حصالة البيبي داخل الميزانية .hb-baby-fund-card بتصميم متجاوب بالكامل
-- **عدد الأسطر:** 8803 سطر | **الحجم:** 194.24 KB
+- **عدد الأسطر:** 9009 سطر | **الحجم:** 198.46 KB
 
 ```css
 /* ==========================================================================
@@ -14229,6 +14204,212 @@ body.family-visit-mode .family-visit-hide {
   }
 }
 
+/* ==========================================================================
+   Compact Header Quick Icon Actions, CSS Tooltips & Unified Single-Line Dates
+   ========================================================================== */
+.smart-header {
+  overflow: visible !important;
+}
+
+.header-quick-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.header-icon-btn {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  line-height: 1;
+  position: relative;
+}
+
+.header-icon-btn.settings-btn-wrap .sync-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 8px;
+  height: 8px;
+  margin: 0;
+  border: 1.5px solid var(--glass-bg-strong);
+}
+
+.header-icon-btn.settings-btn-wrap .backup-alert-dot {
+  position: absolute;
+  bottom: 3px;
+  left: 3px;
+}
+
+.header-weather-pill {
+  height: 36px;
+  padding: 0 11px !important;
+  border-radius: var(--radius-pill) !important;
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  position: relative;
+}
+
+/* Elegant CSS Tooltips ([data-tooltip]) */
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px);
+  background: rgba(45, 38, 56, 0.94);
+  color: #FDFBF7;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.45;
+  padding: 5px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  box-shadow: 0 8px 22px rgba(24, 18, 34, 0.22);
+  white-space: nowrap;
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+  z-index: 999;
+}
+
+[data-theme="dark-pastel"] [data-tooltip]::after {
+  background: rgba(248, 243, 255, 0.95);
+  color: #1F1B2E;
+  border-color: rgba(212, 175, 55, 0.55);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+}
+
+[data-tooltip]:hover::after,
+[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Unified Single-Line Date Strip */
+.unified-date-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding: 7px 12px;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+body.focus-mode .unified-date-bar {
+  display: none !important;
+}
+
+.udb-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.udb-item strong {
+  font-weight: 700;
+  font-size: 0.83rem;
+}
+
+.udb-sep {
+  color: var(--text-muted);
+  opacity: 0.55;
+  user-select: none;
+}
+
+.udb-jafari[data-occasion-tone="joy"] strong {
+  color: var(--gold);
+}
+
+.udb-jafari[data-occasion-tone="mourning"] strong {
+  color: var(--text-secondary);
+}
+
+.jafari-adjust-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: 3px;
+  padding: 1px 4px;
+  border-radius: var(--radius-pill);
+  background: var(--pill-bg);
+  border: 1px solid var(--glass-border);
+}
+
+.jafari-adjust-inline .btn-mini-adj {
+  padding: 1px 6px;
+  font-size: 0.72rem;
+}
+
+.udb-lunar {
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.42);
+}
+
+[data-theme="dark-pastel"] .udb-lunar {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.udb-lunar.lunar-tone-warn,
+.udb-lunar.lunar-tone-scorpio {
+  border-color: rgba(232, 154, 135, 0.55);
+  background: var(--accent-peach-soft);
+}
+
+.udb-lunar.lunar-tone-blessed,
+.udb-lunar.lunar-tone-white {
+  border-color: rgba(212, 175, 55, 0.5);
+  background: rgba(212, 175, 55, 0.14);
+}
+
+@media (max-width: 640px) {
+  .header-quick-actions {
+    gap: 5px;
+  }
+  .unified-date-bar {
+    font-size: 0.77rem;
+    padding: 6px 10px;
+    gap: 4px 7px;
+  }
+  .udb-item strong {
+    font-size: 0.78rem;
+  }
+  [data-tooltip]::after {
+    max-width: 220px;
+  }
+}
+
 ```
 
 ---
@@ -14237,7 +14418,7 @@ body.family-visit-mode .family-visit-hide {
 
 - **المسار:** `js/core.js`
 - **الوصف:** النواة الأساسية للتطبيق، الحالة الافتراضية v57 (إضافة health.cycleMode وhealth.babyFoundBox بما فيها forceShowBox، savingsGoal، savedAmount، suggestedNames، keepsakeNotes، وقائمة items الافتراضية الـ 5، مع إضافة babyFoundBoxCard إلى COLLAPSIBLE_CARD_IDS وشريط ملخص الطيّ الذكي)
-- **عدد الأسطر:** 4146 سطر | **الحجم:** 186.91 KB
+- **عدد الأسطر:** 4160 سطر | **الحجم:** 187.59 KB
 
 ```javascript
 /* ==========================================================================
@@ -15533,9 +15714,17 @@ window.AuraApp = (() => {
     const btn = $('#atmosphereToggleBtn');
     if (btn) {
       const meta = ATMOSPHERE_META[pref] || ATMOSPHERE_META.auto;
-      const tempSuffix =
-        pref === 'auto' && typeof App.ahsaTempC === 'number' ? ` (${Math.round(App.ahsaTempC)}°C)` : '';
-      btn.textContent = `${meta.icon} ${meta.label}${tempSuffix}`;
+      const hasTemp = typeof App.ahsaTempC === 'number' && !Number.isNaN(App.ahsaTempC);
+      const tempVal = hasTemp ? `${Math.round(App.ahsaTempC)}°` : '';
+      const badgeEl = $('#weatherBadge');
+      const compactText = pref === 'auto' ? `${meta.icon} ${tempVal || 'الأحساء'}` : `${meta.icon}${tempVal ? ` ${tempVal}` : ''}`;
+      if (badgeEl) badgeEl.textContent = compactText;
+      else btn.textContent = compactText;
+      const tipText =
+        pref === 'auto'
+          ? `طقس الأحساء التلقائي${hasTemp ? ` (${Math.round(App.ahsaTempC)}°C)` : ''}`
+          : `أجواء ${meta.label}${hasTemp ? ` • الأحساء ${Math.round(App.ahsaTempC)}°C` : ''}`;
+      btn.setAttribute('data-tooltip', tipText);
     }
 
     renderSnowParticles(!isMourning && effective === 'frost');
@@ -15587,8 +15776,13 @@ window.AuraApp = (() => {
     }
     const isDark = App.state.theme === 'dark-pastel';
     document.documentElement.setAttribute('data-theme', isDark ? 'dark-pastel' : 'pastel');
-    if ($('#themeToggleIcon')) $('#themeToggleIcon').textContent = isDark ? '🌙' : '☀️';
-    if ($('#themeToggleLabel')) $('#themeToggleLabel').textContent = isDark ? 'دارك باستيل' : 'نهاري باستيل';
+    if ($('#themeToggleIcon')) $('#themeToggleIcon').textContent = isDark ? '🌒' : '☀️';
+    if ($('#themeToggleBtn')) {
+      $('#themeToggleBtn').setAttribute(
+        'data-tooltip',
+        isDark ? 'تبديل المظهر (الحالي: دارك باستيل)' : 'تبديل المظهر (الحالي: باستيل نهاري)'
+      );
+    }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) metaTheme.setAttribute('content', isDark ? '#161522' : '#FDFBF7');
     const brandIcon = document.querySelector('.brand-icon');
@@ -15746,11 +15940,12 @@ window.AuraApp = (() => {
     dot.classList.toggle('hidden', !shouldShow);
     dot.setAttribute('title', reason);
     if (settingsBtn) {
+      settingsBtn.removeAttribute('title');
       settingsBtn.setAttribute(
-        'title',
+        'data-tooltip',
         shouldShow
           ? `الإعدادات والمزامنة السحابية • ${reason}`
-          : 'الإعدادات والمزامنة السحابية وتصفير البيانات'
+          : 'الإعدادات والمزامنة السحابية'
       );
     }
   };
@@ -18394,7 +18589,7 @@ window.AuraApp = (() => {
 
 - **المسار:** `js/planner-spiritual.js`
 - **الوصف:** المخطط اليومي والأسبوعي، نظام أكاديميتي ومسارات التطوير (المسارات الأربعة، مختبر تفعيل اللغات، محاور ومهام متجر أوراد البنفسج الخمسة، وخطة الدورات والشهادات والدورات الحرة)، مواقيت صلاة الأحساء، والتقويم الهجري الجعفري (-1 يوم)
-- **عدد الأسطر:** 4221 سطر | **الحجم:** 190.83 KB
+- **عدد الأسطر:** 4259 سطر | **الحجم:** 193.19 KB
 
 ```javascript
 /* ==========================================================================
@@ -19969,17 +20164,37 @@ window.AuraApp = (() => {
     const bundle = window.AuraSpiritual.getDailyBundle(now, offset);
     currentSpiritualBundle = bundle;
 
-    // 1. Top Bar Triple Dates
-    const gregEl = $('#headerGregDate');
-    const uqEl = $('#headerUmmAlQuraDate');
-    const jafEl = $('#headerJafariDate');
+    // 1. Unified Single-Line Header Dates (Gregorian + Umm al-Qura + Ja'fari)
+    const gregEl = $('#gregorianDateHeader') || $('#headerGregDate');
+    const uqEl = $('#ummAlQuraDate') || $('#headerUmmAlQuraDate');
+    const jafEl = $('#jafariDate') || $('#headerJafariDate');
+    const jafWrap = $('#jafariDateWrap');
     const offEl = $('#jafariOffsetBadge');
     if (gregEl) gregEl.textContent = bundle.gregorian.full;
     if (uqEl) uqEl.textContent = `${bundle.ummAlQura.weekday}، ${bundle.ummAlQura.formatted}`;
     if (jafEl) jafEl.textContent = bundle.jafari.formatted;
     if (offEl) offEl.textContent = offset > 0 ? `+${offset}` : String(offset);
 
-    // 1.5 Compact Lunar Indicators (White Days 13-14-15, Moon in Scorpio, Nahes Days)
+    // 1.5 Compact Lunar Indicator (#moonScorpioBadge) with Tooltip Advice
+    const moonBadgeEl = $('#moonScorpioBadge');
+    if (moonBadgeEl && bundle.lunarAlerts) {
+      const alerts = Array.isArray(bundle.lunarAlerts.alerts) ? bundle.lunarAlerts.alerts : [];
+      if (alerts.length) {
+        const scorpioAlert = alerts.find((a) => String(a.shortLabel || '').includes('العقرب') || a.key === 'scorpio');
+        const primary = scorpioAlert || alerts[0];
+        const allLabels = alerts.map((a) => a.shortLabel).join(' • ');
+        const allAdvice = alerts.map((a) => a.advice).filter(Boolean).join(' — ');
+        moonBadgeEl.textContent = allLabels;
+        moonBadgeEl.className = `udb-item udb-lunar lunar-tone-${primary.tone || 'warn'}`;
+        moonBadgeEl.setAttribute('data-tooltip', allAdvice || primary.shortLabel);
+      } else {
+        moonBadgeEl.textContent = '✨ يوم هادئ فلكياً';
+        moonBadgeEl.className = 'udb-item udb-lunar lunar-tone-calm';
+        moonBadgeEl.setAttribute('data-tooltip', 'اليوم ليس من الأيام البيض ولا القمر في العقرب ولا أيام النحس');
+      }
+    }
+
+    // Legacy fallback if #jafariLunarIndicators exists
     const lunarEl = $('#jafariLunarIndicators');
     if (lunarEl && bundle.lunarAlerts) {
       const alerts = Array.isArray(bundle.lunarAlerts.alerts) ? bundle.lunarAlerts.alerts : [];
@@ -20028,7 +20243,25 @@ window.AuraApp = (() => {
       }
     }
 
-    // Update Daily Religious Occasion Card directly under the Calendar
+    // Update Ja'fari date tooltip with today's religious occasion (compact header)
+    if (jafWrap) {
+      const deedsArr = Array.isArray(occ.deeds) ? occ.deeds : [];
+      const hasFastingDeed = Boolean(occ.isWhiteDay) || deedsArr.some((d) => String(d).includes('صيام'));
+      let occTip = '🕌 هجري شرعي جعفري • يوم هادئ ومبارك';
+      if (occ.type === 'joy') {
+        occTip = `🎊 ${occ.title || 'مناسبة سعيدة'}${occ.message ? ` — ${occ.message}` : ''}`;
+      } else if (occ.type === 'mourning') {
+        occTip = `🏴 ${occ.title || 'ذكرى عزاء ومواساة'}${occ.message ? ` — ${occ.message}` : ''}`;
+      } else if (hasFastingDeed) {
+        occTip = `🌕 ${occ.title || `الأيام البيض (${bundle.jafari.day} ${bundle.jafari.monthName})`} — مستحب الصيام 🌿`;
+      } else if (occ.type === 'special' && occ.title) {
+        occTip = `🌿 ${occ.title}${occ.message ? ` — ${occ.message}` : ''}`;
+      }
+      jafWrap.setAttribute('data-tooltip', occTip);
+      jafWrap.setAttribute('data-occasion-tone', occ.type || 'normal');
+    }
+
+    // Update Daily Religious Occasion Card if present
     const headerOccCard = $('#headerOccasionCard');
     if (headerOccCard) {
       const hIconEl = $('#headerOccasionIcon');

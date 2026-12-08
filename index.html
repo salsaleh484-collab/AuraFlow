@@ -98,95 +98,70 @@
           </div>
         </div>
 
-        <div class="header-actions">
+        <div class="header-actions header-quick-actions">
           <!-- Quick Search (Ctrl+K) -->
-          <button type="button" class="btn btn-sm btn-gold" id="openQuickSearchBtn" title="بحث فوري في الأفكار والوصفات والمهام والأماكن (Ctrl+K)">
-            🔍 بحث
-          </button>
-
-          <!-- Interactive Atmosphere & Al-Ahsa Weather Switcher -->
-          <button type="button" class="btn btn-sm btn-sky" id="atmosphereToggleBtn" title="تبديل الأجواء والفصول (تلقائي حسب طقس الأحساء / صقيع / ربيع / دفء)">
-            🌤️ تلقائي (الأحساء)
+          <button type="button" class="btn header-icon-btn btn-gold" id="openQuickSearchBtn" data-tooltip="بحث سريع في التطبيق" aria-label="بحث سريع في التطبيق">
+            🔍
           </button>
 
           <!-- Focus Mode Toggle -->
-          <button type="button" class="btn btn-sm btn-sky" id="focusModeBtn" title="إخفاء المهام المكتملة والأقسام الثانوية لتقليل التشتت">
-            🎯 وضع التركيز
-          </button>
-
-          <!-- Dual Theme Switcher (Pastel / Dark Pastel) -->
-          <button type="button" class="btn btn-gold" id="themeToggleBtn" title="تبديل المظهر (نهاري باستيل / دارك باستيل)">
-            <span id="themeToggleIcon">☀️</span>
-            <span id="themeToggleLabel">نهاري باستيل</span>
+          <button type="button" class="btn header-icon-btn btn-sky" id="focusModeBtn" data-tooltip="وضع التركيز العميق" aria-label="وضع التركيز العميق">
+            🎯
           </button>
 
           <!-- Random 10-Min Step Picker -->
-          <button type="button" class="btn btn-plum" id="randomStepBtn">
-            🎲 محتارة؟ اختر لي خطوة
+          <button type="button" class="btn header-icon-btn btn-plum" id="randomStepBtn" data-tooltip="محتارة؟ اختر لي خطوة" aria-label="محتارة؟ اختر لي خطوة">
+            🎲
           </button>
 
           <!-- End-of-Day Review Button -->
-          <button type="button" class="btn btn-sm btn-peach" id="openEodReviewBtn" title="تقييم سريع ولطيف لآخر اليوم">
-            🌙 تقييم اليوم
+          <button type="button" class="btn header-icon-btn btn-peach" id="openEodReviewBtn" data-tooltip="تقييم اليوم والمساء" aria-label="تقييم اليوم والمساء">
+            🌙
+          </button>
+
+          <!-- Dual Theme Switcher (Pastel / Dark Pastel) -->
+          <button type="button" class="btn header-icon-btn btn-gold" id="themeToggleBtn" data-tooltip="تبديل المظهر (باستيل / دارك باستيل)" aria-label="تبديل المظهر">
+            <span id="themeToggleIcon">☀️</span>
+          </button>
+
+          <!-- Compact Al-Ahsa Weather & Atmosphere Pill -->
+          <button type="button" class="btn header-weather-pill btn-sky" id="atmosphereToggleBtn" data-tooltip="طقس الأحساء التلقائي" aria-label="طقس الأحساء التلقائي">
+            <span id="weatherBadge">🌤️ 24°</span>
           </button>
 
           <!-- Cloud Sync & Settings -->
-          <button type="button" class="btn btn-sm settings-btn-wrap" id="openSyncModalBtn" title="الإعدادات والمزامنة السحابية والنسخ الاحتياطي">
+          <button type="button" class="btn header-icon-btn settings-btn-wrap" id="openSyncModalBtn" data-tooltip="الإعدادات والمزامنة السحابية" aria-label="الإعدادات والمزامنة السحابية">
             <span class="sync-dot" id="syncStatusDot"></span>
-            <span>⚙️ الإعدادات والمزامنة</span>
-            <span class="backup-alert-dot hidden" id="backupAlertDot" title="مرّت 7 أيام على آخر نسخة احتياطية — يُنصح بحفظ نسخة JSON"></span>
+            <span>⚙️</span>
+            <span class="backup-alert-dot hidden" id="backupAlertDot"></span>
           </button>
-          <button type="button" class="btn btn-sm btn-mint hidden" id="installPwaBtn">📲 تثبيت التطبيق</button>
+          <button type="button" class="btn header-icon-btn btn-mint hidden" id="installPwaBtn" data-tooltip="تثبيت التطبيق" aria-label="تثبيت التطبيق">📲</button>
         </div>
       </div>
 
-      <!-- Unified Date Strip: Gregorian + Umm al-Qura + Ja'fari -->
-      <div class="triple-date-strip" id="tripleDateStrip" aria-label="شريط التاريخ الموحد">
-        <div class="date-pill date-pill-greg" title="الميلادي (للحسابات وInBody)">
-          <div class="date-pill-head">
-            <span class="date-pill-icon">📅</span>
-            <span class="date-pill-label">الميلادي</span>
-          </div>
-          <strong class="date-pill-val" id="headerGregDate">--</strong>
-        </div>
-
-        <div class="date-pill date-pill-umalqura" title="هجري أم القرى (المواعيد، المستشفى، وSTEP)">
-          <div class="date-pill-head">
-            <span class="date-pill-icon">🇸🇦</span>
-            <span class="date-pill-label">هجري أم القرى</span>
-          </div>
-          <strong class="date-pill-val" id="headerUmmAlQuraDate">--</strong>
-        </div>
-
-        <div class="date-pill date-pill-jafari" title="هجري شرعي جعفري (المناسبات والأيام البيض)">
-          <div class="date-pill-head">
-            <span class="date-pill-icon">🌙</span>
-            <span class="date-pill-label">هجري شرعي جعفري</span>
-          </div>
-          <div class="date-pill-jafari-row">
-            <strong class="date-pill-val" id="headerJafariDate">--</strong>
-            <div class="jafari-adjust-group" role="group" aria-label="تعديل بداية الشهر الهجري الشرعي">
-              <button type="button" class="btn-mini-adj" id="jafariMinusBtn" title="تأخير يوم واحد (-1 يوم)">−1 يوم</button>
-              <span class="jafari-offset-badge" id="jafariOffsetBadge" title="إزاحة التاريخ الهجري الشرعي عن أم القرى">-1</span>
-              <button type="button" class="btn-mini-adj" id="jafariPlusBtn" title="تقديم يوم واحد (+1 يوم)">+1 يوم</button>
-            </div>
-          </div>
-          <div class="jafari-lunar-indicators" id="jafariLunarIndicators" aria-live="polite"></div>
-        </div>
-      </div>
-
-      <!-- Daily Religious Occasion Card (Directly under the Calendar) -->
-      <div class="header-occasion-card" id="headerOccasionCard" data-occasion-tone="normal" aria-live="polite">
-        <div class="header-occasion-main">
-          <span class="header-occasion-icon" id="headerOccasionIcon">🕌</span>
-          <div class="header-occasion-text">
-            <div class="header-occasion-title-row">
-              <strong class="header-occasion-title" id="headerOccasionTitle">لا توجد مناسبة دينية خاصة اليوم</strong>
-              <span class="header-occasion-tone-badge" id="headerOccasionToneBadge">🕌 يوم عادي</span>
-            </div>
-            <p class="header-occasion-msg" id="headerOccasionMsg">يوم هادئ ومبارك — يمكنكِ متابعة دعاء وذكر اليوم من قسم الروحانيات</p>
-          </div>
-        </div>
+      <!-- Unified Single-Line Date Strip: Gregorian + Umm al-Qura + Ja'fari + Moon in Scorpio -->
+      <div class="unified-date-bar" id="unifiedDateBar" aria-label="شريط التاريخ الموحد">
+        <span class="udb-item udb-greg" data-tooltip="التاريخ الميلادي (للحسابات وInBody)">
+          <span>📅</span>
+          <strong id="gregorianDateHeader">--</strong>
+        </span>
+        <span class="udb-sep" aria-hidden="true">•</span>
+        <span class="udb-item udb-umalqura" data-tooltip="هجري أم القرى (المواعيد، المستشفى، وSTEP)">
+          <span>🇸🇦</span>
+          <strong id="ummAlQuraDate">--</strong>
+        </span>
+        <span class="udb-sep" aria-hidden="true">•</span>
+        <span class="udb-item udb-jafari" id="jafariDateWrap" data-tooltip="هجري شرعي جعفري (المناسبات والأيام البيض)">
+          <span>🕌</span>
+          <strong id="jafariDate">--</strong>
+          <span class="jafari-adjust-inline" role="group" aria-label="تعديل بداية الشهر الهجري الشرعي">
+            <button type="button" class="btn-mini-adj" id="jafariMinusBtn" data-tooltip="تأخير يوم واحد (-1 يوم)" aria-label="تأخير يوم واحد">−</button>
+            <span class="jafari-offset-badge" id="jafariOffsetBadge">-1</span>
+            <button type="button" class="btn-mini-adj" id="jafariPlusBtn" data-tooltip="تقديم يوم واحد (+1 يوم)" aria-label="تقديم يوم واحد">+</button>
+          </span>
+        </span>
+        <span class="udb-sep" aria-hidden="true">•</span>
+        <span class="udb-item udb-lunar" id="moonScorpioBadge" data-tooltip="الحالة الفلكية اليومية (القمر في العقرب والأيام البيض)">✨ يوم هادئ فلكياً</span>
       </div>
 
       <div class="header-controls-row">

@@ -1570,17 +1570,37 @@
     const bundle = window.AuraSpiritual.getDailyBundle(now, offset);
     currentSpiritualBundle = bundle;
 
-    // 1. Top Bar Triple Dates
-    const gregEl = $('#headerGregDate');
-    const uqEl = $('#headerUmmAlQuraDate');
-    const jafEl = $('#headerJafariDate');
+    // 1. Unified Single-Line Header Dates (Gregorian + Umm al-Qura + Ja'fari)
+    const gregEl = $('#gregorianDateHeader') || $('#headerGregDate');
+    const uqEl = $('#ummAlQuraDate') || $('#headerUmmAlQuraDate');
+    const jafEl = $('#jafariDate') || $('#headerJafariDate');
+    const jafWrap = $('#jafariDateWrap');
     const offEl = $('#jafariOffsetBadge');
     if (gregEl) gregEl.textContent = bundle.gregorian.full;
     if (uqEl) uqEl.textContent = `${bundle.ummAlQura.weekday}، ${bundle.ummAlQura.formatted}`;
     if (jafEl) jafEl.textContent = bundle.jafari.formatted;
     if (offEl) offEl.textContent = offset > 0 ? `+${offset}` : String(offset);
 
-    // 1.5 Compact Lunar Indicators (White Days 13-14-15, Moon in Scorpio, Nahes Days)
+    // 1.5 Compact Lunar Indicator (#moonScorpioBadge) with Tooltip Advice
+    const moonBadgeEl = $('#moonScorpioBadge');
+    if (moonBadgeEl && bundle.lunarAlerts) {
+      const alerts = Array.isArray(bundle.lunarAlerts.alerts) ? bundle.lunarAlerts.alerts : [];
+      if (alerts.length) {
+        const scorpioAlert = alerts.find((a) => String(a.shortLabel || '').includes('العقرب') || a.key === 'scorpio');
+        const primary = scorpioAlert || alerts[0];
+        const allLabels = alerts.map((a) => a.shortLabel).join(' • ');
+        const allAdvice = alerts.map((a) => a.advice).filter(Boolean).join(' — ');
+        moonBadgeEl.textContent = allLabels;
+        moonBadgeEl.className = `udb-item udb-lunar lunar-tone-${primary.tone || 'warn'}`;
+        moonBadgeEl.setAttribute('data-tooltip', allAdvice || primary.shortLabel);
+      } else {
+        moonBadgeEl.textContent = '✨ يوم هادئ فلكياً';
+        moonBadgeEl.className = 'udb-item udb-lunar lunar-tone-calm';
+        moonBadgeEl.setAttribute('data-tooltip', 'اليوم ليس من الأيام البيض ولا القمر في العقرب ولا أيام النحس');
+      }
+    }
+
+    // Legacy fallback if #jafariLunarIndicators exists
     const lunarEl = $('#jafariLunarIndicators');
     if (lunarEl && bundle.lunarAlerts) {
       const alerts = Array.isArray(bundle.lunarAlerts.alerts) ? bundle.lunarAlerts.alerts : [];
@@ -1629,7 +1649,25 @@
       }
     }
 
-    // Update Daily Religious Occasion Card directly under the Calendar
+    // Update Ja'fari date tooltip with today's religious occasion (compact header)
+    if (jafWrap) {
+      const deedsArr = Array.isArray(occ.deeds) ? occ.deeds : [];
+      const hasFastingDeed = Boolean(occ.isWhiteDay) || deedsArr.some((d) => String(d).includes('صيام'));
+      let occTip = '🕌 هجري شرعي جعفري • يوم هادئ ومبارك';
+      if (occ.type === 'joy') {
+        occTip = `🎊 ${occ.title || 'مناسبة سعيدة'}${occ.message ? ` — ${occ.message}` : ''}`;
+      } else if (occ.type === 'mourning') {
+        occTip = `🏴 ${occ.title || 'ذكرى عزاء ومواساة'}${occ.message ? ` — ${occ.message}` : ''}`;
+      } else if (hasFastingDeed) {
+        occTip = `🌕 ${occ.title || `الأيام البيض (${bundle.jafari.day} ${bundle.jafari.monthName})`} — مستحب الصيام 🌿`;
+      } else if (occ.type === 'special' && occ.title) {
+        occTip = `🌿 ${occ.title}${occ.message ? ` — ${occ.message}` : ''}`;
+      }
+      jafWrap.setAttribute('data-tooltip', occTip);
+      jafWrap.setAttribute('data-occasion-tone', occ.type || 'normal');
+    }
+
+    // Update Daily Religious Occasion Card if present
     const headerOccCard = $('#headerOccasionCard');
     if (headerOccCard) {
       const hIconEl = $('#headerOccasionIcon');

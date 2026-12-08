@@ -8800,3 +8800,209 @@ body.family-visit-mode .family-visit-hide {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Compact Header Quick Icon Actions, CSS Tooltips & Unified Single-Line Dates
+   ========================================================================== */
+.smart-header {
+  overflow: visible !important;
+}
+
+.header-quick-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.header-icon-btn {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  line-height: 1;
+  position: relative;
+}
+
+.header-icon-btn.settings-btn-wrap .sync-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 8px;
+  height: 8px;
+  margin: 0;
+  border: 1.5px solid var(--glass-bg-strong);
+}
+
+.header-icon-btn.settings-btn-wrap .backup-alert-dot {
+  position: absolute;
+  bottom: 3px;
+  left: 3px;
+}
+
+.header-weather-pill {
+  height: 36px;
+  padding: 0 11px !important;
+  border-radius: var(--radius-pill) !important;
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  position: relative;
+}
+
+/* Elegant CSS Tooltips ([data-tooltip]) */
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px);
+  background: rgba(45, 38, 56, 0.94);
+  color: #FDFBF7;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.45;
+  padding: 5px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  box-shadow: 0 8px 22px rgba(24, 18, 34, 0.22);
+  white-space: nowrap;
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+  z-index: 999;
+}
+
+[data-theme="dark-pastel"] [data-tooltip]::after {
+  background: rgba(248, 243, 255, 0.95);
+  color: #1F1B2E;
+  border-color: rgba(212, 175, 55, 0.55);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+}
+
+[data-tooltip]:hover::after,
+[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Unified Single-Line Date Strip */
+.unified-date-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding: 7px 12px;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+body.focus-mode .unified-date-bar {
+  display: none !important;
+}
+
+.udb-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.udb-item strong {
+  font-weight: 700;
+  font-size: 0.83rem;
+}
+
+.udb-sep {
+  color: var(--text-muted);
+  opacity: 0.55;
+  user-select: none;
+}
+
+.udb-jafari[data-occasion-tone="joy"] strong {
+  color: var(--gold);
+}
+
+.udb-jafari[data-occasion-tone="mourning"] strong {
+  color: var(--text-secondary);
+}
+
+.jafari-adjust-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: 3px;
+  padding: 1px 4px;
+  border-radius: var(--radius-pill);
+  background: var(--pill-bg);
+  border: 1px solid var(--glass-border);
+}
+
+.jafari-adjust-inline .btn-mini-adj {
+  padding: 1px 6px;
+  font-size: 0.72rem;
+}
+
+.udb-lunar {
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.42);
+}
+
+[data-theme="dark-pastel"] .udb-lunar {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.udb-lunar.lunar-tone-warn,
+.udb-lunar.lunar-tone-scorpio {
+  border-color: rgba(232, 154, 135, 0.55);
+  background: var(--accent-peach-soft);
+}
+
+.udb-lunar.lunar-tone-blessed,
+.udb-lunar.lunar-tone-white {
+  border-color: rgba(212, 175, 55, 0.5);
+  background: rgba(212, 175, 55, 0.14);
+}
+
+@media (max-width: 640px) {
+  .header-quick-actions {
+    gap: 5px;
+  }
+  .unified-date-bar {
+    font-size: 0.77rem;
+    padding: 6px 10px;
+    gap: 4px 7px;
+  }
+  .udb-item strong {
+    font-size: 0.78rem;
+  }
+  [data-tooltip]::after {
+    max-width: 220px;
+  }
+}

@@ -406,7 +406,9 @@
       .join('');
 
     renderSkincareProtocol();
+    renderDiyBeautyLab();
     renderPregnancyPrep();
+    if (App.renderShopping) App.renderShopping();
   };
 
   // =========================================================================
@@ -483,6 +485,259 @@
     exfoliant: '✨ مقشر / سنفرة'
   };
 
+  const URTICARIA_SAFETY_META = {
+    safe: { label: '🟢 آمن للأرتيكاريا', badgeClass: 'badge-urticaria-safe', next: 'caution' },
+    caution: { label: '🟡 يُستخدم بحذر', badgeClass: 'badge-urticaria-caution', next: 'irritant' },
+    irritant: { label: '🔴 مهيّج / يُتجنب', badgeClass: 'badge-urticaria-irritant', next: 'safe' }
+  };
+
+  const getUrticariaSafetyKey = (val, fallbackIng) => {
+    if (val && URTICARIA_SAFETY_META[val]) return val;
+    if (fallbackIng === 'acids' || fallbackIng === 'retinol' || fallbackIng === 'exfoliant' || fallbackIng === 'benzoyl') {
+      return 'caution';
+    }
+    return 'safe';
+  };
+
+  const DEFAULT_URTICARIA_TRIGGERS = [
+    'العطور القوية (Fragrance/Parfum)',
+    'الكحول المجفف',
+    'المقشرات القاسية'
+  ];
+
+  const SKINCARE_GOAL_GUIDE = [
+    // الوجه والعيون والشفاه (1–6)
+    {
+      id: 'goal-1',
+      num: 1,
+      cat: 'face',
+      catLabel: 'الوجه والعيون والشفاه',
+      title: '💧 الترطيب العميق وإصلاح الحاجز',
+      actives: 'السيراميد (Ceramides)، البانثينول (Panthenol)، حمض الهيالورونيك، الجلسرين.',
+      groceryItem: 'كريم بالسيراميد والبانثينول وحمض الهيالورونيك (خالٍ من العطور)',
+      urticariaAlert: '🛡️ آمن جداً للأرتيكاريا — اختاري تركيبة Fragrance-Free خالية من الكحول المجفف، ويُفضّل تطبيقه على بشرة رطبة قليلاً لتقوية الحاجز.'
+    },
+    {
+      id: 'goal-2',
+      num: 2,
+      cat: 'face',
+      catLabel: 'الوجه والعيون والشفاه',
+      title: '🫧 علاج البثور والحبوب',
+      actives: 'حمض الساليسيليك (BHA)، النياسيناميد، حمض الأزيليك، لصقات الهيدروكولويد (مع تجنب الزيوت الثقيلة).',
+      groceryItem: 'علاج حبوب (حمض أزيليك / نياسيناميد / لصقات هيدروكولويد)',
+      urticariaAlert: '⚠️ للأرتيكاريا: ابدئي بحمض الأزيليك أو النياسيناميد ولصقات الهيدروكولويد لأنها ألطف، واستخدمي BHA موضعياً مرتين أسبوعياً فقط دون إفراط.'
+    },
+    {
+      id: 'goal-3',
+      num: 3,
+      cat: 'face',
+      catLabel: 'الوجه والعيون والشفاه',
+      title: '✨ تفتيح البقع والتصبغات',
+      actives: 'ألفا أربوتين، النياسيناميد، فيتامين C اللطيف، حمض الأزيليك + واقي شمس.',
+      groceryItem: 'سيروم ألفا أربوتين / نياسيناميد لتفتيح البقع',
+      urticariaAlert: '🛡️ للأرتيكاريا: ألفا أربوتين والنياسيناميد خياران لطيفان جداً؛ اختاري مشتقات فيتامين C اللطيفة (مثل SAP أو MAP) وتأكدي من خلو المنتج من العطور.'
+    },
+    {
+      id: 'goal-4',
+      num: 4,
+      cat: 'face',
+      catLabel: 'الوجه والعيون والشفاه',
+      title: '👁️ الهالات وانتفاخ العين',
+      actives: 'الكافيين، الببتيدات (Peptides)، فيتامين K (مع إبعاد الأحماض القوية عن العين).',
+      groceryItem: 'كريم عين بالكافيين والببتيدات (خالٍ من العطور)',
+      urticariaAlert: '🛡️ للأرتيكاريا: منطقة العين رقيقة جداً — تجنبي أي كريم عين يحتوي على عطور أو زيوت عطرية، وطبّقيه بالتربيت الخفيف فقط.'
+    },
+    {
+      id: 'goal-5',
+      num: 5,
+      cat: 'face',
+      catLabel: 'الوجه والعيون والشفاه',
+      title: '👃 الرؤوس السوداء والمسام',
+      actives: 'حمض الساليسيليك (BHA)، النياسيناميد، الطين الأبيض (Kaolin).',
+      groceryItem: 'ماسك الطين الأبيض (Kaolin) + سيروم نياسيناميد للمسام',
+      urticariaAlert: '⚠️ للأرتيكاريا: الطين الأبيض (Kaolin) ألطف من الطين الأخضر/البنتونيت؛ لا تتركيه يجف ويتشقق بالكامل على البشرة، ورطّبي فوراً بعده.'
+    },
+    {
+      id: 'goal-6',
+      num: 6,
+      cat: 'face',
+      catLabel: 'الوجه والعيون والشفاه',
+      title: '💋 جفاف وتشقق الشفاه',
+      actives: 'البانثينول، السيراميد، مرطب طبي خالٍ من العطور والنكهات.',
+      groceryItem: 'مرطب شفاه طبي بالبانثينول والسيراميد (بدون عطور ونكهات)',
+      urticariaAlert: '🛡️ للأرتيكاريا: تجنبي تماماً مرطبات الشفاه بالنعناع (Menthol) أو القرفة أو النكهات والعطور الصناعية لأنها من أشهر مهيّجات التحسس.'
+    },
+    // الجسم والأطراف (7–13)
+    {
+      id: 'goal-7',
+      num: 7,
+      cat: 'body',
+      catLabel: 'الجسم والأطراف',
+      title: '🧴 علامات التمدد وترطيب الجسم',
+      actives: 'زبدة الشيا غير المعطرة، زيت اللوز الحلو/الجوجوبا، السنتيلا.',
+      groceryItem: 'زبدة شيا خام غير معطرة + زيت جوجوبا / لوز حلو نقي',
+      urticariaAlert: '🛡️ آمن للأرتيكاريا: استخدمي زيوتاً حاملة نقية 100% وزبدة شيا غير معطرة (Unscented) مباشرة بعد الاستحمام الدافئ مع تدليك لطيف.'
+    },
+    {
+      id: 'goal-8',
+      num: 8,
+      cat: 'body',
+      catLabel: 'الجسم والأطراف',
+      title: '✨ شد البشرة (مع نزول الوزن)',
+      actives: 'الببتيدات، الباكوتشيول (البديل النباتي اللطيف للريتينول)، فيتامين C.',
+      groceryItem: 'لوشن شد الجسم بالببتيدات والباكوتشيول (خالٍ من العطور)',
+      urticariaAlert: '🛡️ للأرتيكاريا: الباكوتشيول والببتيدات مثاليان لأنهما يعطيان دعم الكولاجين دون تهيّج الريتينول القوي — اختبري المنتج على جزء صغير أولاً.'
+    },
+    {
+      id: 'goal-9',
+      num: 9,
+      cat: 'body',
+      catLabel: 'الجسم والأطراف',
+      title: '🩹 آثار الجروح والحروق القديمة',
+      actives: 'جل السيليكون الطبي (Silicone Gel)، البانثينول، الألانتوين.',
+      groceryItem: 'جل سيليكون طبي لآثار الجروح والحروق + كريم بانثينول',
+      urticariaAlert: '🛡️ آمن جداً للأرتيكاريا: جل السيليكون الطبي خامل ولطيف ولا يسبب تحسساً عادةً؛ يُستخدم فقط على الجلد الملتئم تماماً دون جروح مفتوحة.'
+    },
+    {
+      id: 'goal-10',
+      num: 10,
+      cat: 'body',
+      catLabel: 'الجسم والأطراف',
+      title: '🍓 جلد الدجاجة والشعر تحت الجلد',
+      actives: 'اليوريا أو حمض اللاكتيك اللطيف مع ترطيب كثيف (اليوريا ألطف للأرتيكاريا).',
+      groceryItem: 'لوشن يوريا 10% لجلد الدجاجة (خالٍ من العطور)',
+      urticariaAlert: '🛡️ للأرتيكاريا: اليوريا (5%–10%) خيار ألطف بكثير من الأحماض والفرك الخشن لأنها ترطّب وتنعّم بلطف دون إثارة الحكة أو الاحمرار.'
+    },
+    {
+      id: 'goal-11',
+      num: 11,
+      cat: 'body',
+      catLabel: 'الجسم والأطراف',
+      title: '🛁 تقشير الجسم وتجديد الخلايا',
+      actives: 'مقشر كيميائي لطيف (جليكوليك/لاكتيك أو يوريا 10%) بدلاً من الليفة الخشنة والمقشرات المعطرة.',
+      groceryItem: 'مقشر جسم كيميائي لطيف (يوريا 10% أو لاكتيك غير معطر)',
+      urticariaAlert: '⚠️ للأرتيكاريا: الاحتكاك القاسي بالليفة المغربية أو مقشرات السكر المعطرة قد يثير نوبة أرتيكاريا (الضغط/الاحتكاك) — اعتمدي التقشير الكيميائي اللطيف فقط.'
+    },
+    {
+      id: 'goal-12',
+      num: 12,
+      cat: 'body',
+      catLabel: 'الجسم والأطراف',
+      title: '🦶 خشونة الكعبين والركب والمرفقين',
+      actives: 'كريم اليوريا (20%–30%) + السيراميد أو زبدة الشيا غير المعطرة.',
+      groceryItem: 'كريم يوريا 20%–30% للقدمين والكعبين + سيراميد',
+      urticariaAlert: '🛡️ للأرتيكاريا: اختاري كريم يوريا طبي خالياً من العطور والمنثول، وطبّقيه مساءً مع جوارب قطنية ناعمة لنتيجة فورية بدون تهيّج.'
+    },
+    {
+      id: 'goal-13',
+      num: 13,
+      cat: 'body',
+      catLabel: 'الجسم والأطراف',
+      title: '🌸 المنطقة الحساسة ومزيل العرق الآمن',
+      actives: 'غسول متوازن الحموضة خالٍ من العطور والصابون، ومزيل عرق لطيف بالمغنيسيوم أو الزنك بدون عطور أو كحول.',
+      groceryItem: 'غسول لطيف بدون عطور + مزيل عرق طبي بالمغنيسيوم/الزنك (Fragrance-Free)',
+      urticariaAlert: '🛡️ للأرتيكاريا: تجنبي تماماً مزيلات العرق بالكحول أو العطور أو بيكربونات الصوديوم القوية، واستخدمي غسولاً خالياً من الصابون والعطور.'
+    },
+    // الفروة، الشعر، الأظافر، والحماية (14–19)
+    {
+      id: 'goal-14',
+      num: 14,
+      cat: 'hair',
+      catLabel: 'الفروة، الشعر، الأظافر، والحماية',
+      title: '💆‍♀️ تقشير وتنقية فروة الرأس',
+      actives: 'حمض الساليسيليك للفروة (BHA)، بيروكتون أولامين، أو ماء إكليل الجبل المخفف (تجنب الفرك القاسي والزيوت العطرية المركزة).',
+      groceryItem: 'شامبو/تونيك تنقية الفروة بـ BHA أو بيروكتون أولامين',
+      urticariaAlert: '⚠️ للأرتيكاريا: تجنبي الفرك القاسي بأظافر اليد أو الزيوت العطرية المركّزة غير المخففة لأنها قد تسبب حكة وتهيّجاً في الفروة والرقبة.'
+    },
+    {
+      id: 'goal-15',
+      num: 15,
+      cat: 'hair',
+      catLabel: 'الفروة، الشعر، الأظافر، والحماية',
+      title: '💇‍♀️ جفاف وتقصف أطراف الشعر',
+      actives: 'زيت الأرجان النقي، زيت الجوجوبا، بلسم Leave-in خفيف غير معطر.',
+      groceryItem: 'زيت أرجان/جوجوبا نقي + بلسم Leave-in غير معطر للأطراف',
+      urticariaAlert: '🛡️ للأرتيكاريا: طبّقي الزيت والبلسم على الأطراف فقط بعيداً عن الرقبة والوجه، واختاري منتجات شعر خالية من العطور القوية.'
+    },
+    {
+      id: 'goal-16',
+      num: 16,
+      cat: 'hair',
+      catLabel: 'الفروة، الشعر، الأظافر، والحماية',
+      title: '💅 تقوية الشعر والأظافر',
+      actives: 'تدليك الفروة يومياً، البيوتين والكولاجين، زيت الجوجوبا وفيتامين E للأظافر.',
+      groceryItem: 'زيت جوجوبا نقي + كبسولات فيتامين E لتقوية الأظافر',
+      urticariaAlert: '🛡️ آمن للأرتيكاريا: زيت الجوجوبا وفيتامين E لطيفان جداً على الجلد المحيط بالأظافر، والتدليك اليومي اللطيف بأطراف الأصابع آمن ومريح.'
+    },
+    {
+      id: 'goal-17',
+      num: 17,
+      cat: 'hair',
+      catLabel: 'الفروة، الشعر، الأظافر، والحماية',
+      title: '🪒 تهدئة ما بعد الليزر وإزالة الشعر',
+      actives: 'البانثينول (5%)، السنتيلا (Cica)، جل الصبار النقي الخالي من الكحول والعطور.',
+      groceryItem: 'كريم بانثينول 5% أو سنتيلا (Cica) لتهدئة ما بعد الليزر',
+      urticariaAlert: '🛡️ مهم للأرتيكاريا: بعد الليزر يكون الجلد حساساً للحرارة والاحمرار — استخدمي كمادات باردة لطيفة ثم بانثينول أو Cica خالياً من الكحول والعطور.'
+    },
+    {
+      id: 'goal-18',
+      num: 18,
+      cat: 'hair',
+      catLabel: 'الفروة، الشعر، الأظافر، والحماية',
+      title: '☀️ الحماية من الشمس (للبشرة الحساسة)',
+      actives: 'واقي شمس معدني/فيزيائي (Zinc Oxide / Titanium Dioxide) خالٍ من العطور والكحول.',
+      groceryItem: 'واقي شمس فيزيائي/معدني (Zinc Oxide) خالٍ من العطور والكحول',
+      urticariaAlert: '🛡️ للأرتيكاريا: الفلاتر المعدنية (أكسيد الزنك) ألطف بكثير من الواقيات الكيميائية وتقلل احتمالية التحسس والحرارة على البشرة.'
+    },
+    {
+      id: 'goal-19',
+      num: 19,
+      cat: 'hair',
+      catLabel: 'الفروة، الشعر، الأظافر، والحماية',
+      title: '🌿 تهدئة الأرتيكاريا والبشرة الحساسة',
+      actives: 'منتجات Fragrance-Free بالشوفان الغروي أو السنتيلا أو البانثينول.',
+      groceryItem: 'كريم مهدئ للأرتيكاريا بالشوفان الغروي / السنتيلا (Fragrance-Free)',
+      urticariaAlert: '🛡️ الأولوية القصوى: اكتفي بروتين بسيط جداً (غسول لطيف + مرطب بالشوفان الغروي أو البانثينول) وتوقفي مؤقتاً عن أي أحماض أو مقشرات وقت التهيّج.'
+    }
+  ];
+
+  let selectedGoalCat = 'all';
+  let selectedGoalId = 'goal-1';
+
+  const DEFAULT_DIY_BEAUTY_RECIPES = [
+    {
+      id: 'diy-winter-body-oil',
+      name: 'زيت الجسم الشتوي للترطيب العميق والحريري (آمن للأرتيكاريا)',
+      category: 'زيت جسم',
+      videoUrl: '',
+      ingredients: [
+        'زيت اللوز الحلو النقي (نصف كوب)',
+        'زيت الجوجوبا الطبيعي (ربع كوب)',
+        'فيتامين E - توكوفيرول (كبسولتان)',
+        'زبدة شيا خام غير معطرة (ملعقة اختيارية)'
+      ],
+      steps:
+        'اخلطي زيت اللوز الحلو مع زيت الجوجوبا ومحتوى كبسولتي فيتامين E في عبوة زجاجية داكنة محكمة الإغلاق. يُطبّق مباشرة على بشرة رطبة بعد الاستحمام الدافئ لحبس الترطيب ومنح الجسم نعومة حريرية بدون أي عطور مهيّجة.',
+      urticariaNote: 'خالٍ تماماً من العطور الصناعية والزيوت العطرية المركّزة — اختبري نقطة صغيرة على الساعد قبل الاستخدام الكامل.'
+    },
+    {
+      id: 'diy-nails-jojoba-oil',
+      name: 'زيت تقوية الأظافر واليدين بالجوجوبا وفيتامين E',
+      category: 'عناية أظافر',
+      videoUrl: '',
+      ingredients: [
+        'زيت الجوجوبا النقي (ملعقتان كبيرتان)',
+        'زيت اللوز الحلو النقي (ملعقة صغيرة)',
+        'زيت فيتامين E (كبسولتان)'
+      ],
+      steps:
+        'امزجي زيت الجوجوبا مع زيت اللوز الحلو وزيت فيتامين E في عبوة بفرشاة أو قطّارة نظيفة. دلّكي قطرة واحدة حول كل ظفر والجلد المحيط به واليدين يومياً قبل النوم لتقوية الأظافر ومنع الجفاف والتكسر.',
+      urticariaNote: 'زيوت حاملة نقية ولطيفة جداً على البشرة الحساسة وخالية من العطور.'
+    }
+  ];
+
+  let selectedDiyFilter = 'all';
+
   const ensureSkincareProtocol = () => {
     if (!App.state.health) App.state.health = defaultState().health;
     if (!App.state.health.skincareProtocol || typeof App.state.health.skincareProtocol !== 'object') {
@@ -494,7 +749,174 @@
     }
     if (!Array.isArray(sp.products)) sp.products = [];
     if (!sp.activePlanFilter) sp.activePlanFilter = 'all';
+    if (!Array.isArray(sp.urticariaTriggers)) {
+      sp.urticariaTriggers = DEFAULT_URTICARIA_TRIGGERS.slice();
+    }
     return sp;
+  };
+
+  const ensureDiyBeautyLab = () => {
+    if (!App.state.health) App.state.health = defaultState().health;
+    if (!Array.isArray(App.state.health.diyBeautyLab)) {
+      App.state.health.diyBeautyLab = DEFAULT_DIY_BEAUTY_RECIPES.map((r) => ({
+        ...r,
+        ingredients: r.ingredients.slice()
+      }));
+    }
+    return App.state.health.diyBeautyLab;
+  };
+
+  const renderSkincareGoalGuide = () => {
+    const btnsBox = $('#skincareGoalButtons');
+    const detailPanel = $('#skincareGoalDetailPanel');
+    if (!btnsBox || !detailPanel) return;
+
+    const visibleGoals = SKINCARE_GOAL_GUIDE.filter((g) => selectedGoalCat === 'all' || g.cat === selectedGoalCat);
+    if (!visibleGoals.some((g) => g.id === selectedGoalId) && visibleGoals.length) {
+      selectedGoalId = visibleGoals[0].id;
+    }
+
+    btnsBox.innerHTML = visibleGoals
+      .map(
+        (g) => `
+      <button type="button" class="btn btn-sm skincare-goal-btn ${selectedGoalId === g.id ? 'active-state' : ''}" data-goal-select="${g.id}">
+        <span class="goal-num-pill">${g.num}</span>
+        <span>${escapeHtml(g.title)}</span>
+      </button>`
+      )
+      .join('');
+
+    const active = SKINCARE_GOAL_GUIDE.find((g) => g.id === selectedGoalId);
+    if (!active) {
+      detailPanel.classList.add('hidden');
+      return;
+    }
+
+    detailPanel.classList.remove('hidden');
+    detailPanel.innerHTML = `
+      <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+        <div>
+          <span class="badge badge-plum mb-4">${escapeHtml(active.catLabel)} • حالة #${active.num}</span>
+          <h4 class="skincare-goal-detail-title">${escapeHtml(active.title)}</h4>
+        </div>
+        <button type="button" class="btn btn-sm btn-gold" data-goal-grocery="${active.id}">+ أضف المادة المطلوبة لقائمة المقاضي 🛒</button>
+      </div>
+      <div class="skincare-goal-actives mb-8">
+        <strong>✨ المواد الفعالة الآمنة:</strong>
+        <p>${escapeHtml(active.actives)}</p>
+      </div>
+      <div class="skincare-goal-urticaria">
+        <strong>تنبيه الأرتيكاريا:</strong>
+        <span>${escapeHtml(active.urticariaAlert)}</span>
+      </div>`;
+  };
+
+  const renderUrticariaTriggers = () => {
+    const sp = ensureSkincareProtocol();
+    const listEl = $('#urticariaTriggersList');
+    if (!listEl) return;
+
+    if ($('#urticariaTriggersCountBadge')) {
+      $('#urticariaTriggersCountBadge').textContent = `${sp.urticariaTriggers.length} مهيّج`;
+    }
+
+    if (!sp.urticariaTriggers.length) {
+      listEl.innerHTML = '<span class="text-muted" style="font-size:0.82rem;">لا توجد مكونات مهيّجة مسجلة حالياً — أضيفي أي مكوّن يسبب لكِ تحسساً لتتذكريه دائماً 🛡️</span>';
+      return;
+    }
+
+    listEl.innerHTML = sp.urticariaTriggers
+      .map(
+        (tr, idx) => `
+      <span class="urticaria-trigger-chip">
+        <span>🔴 ${escapeHtml(tr)}</span>
+        <button type="button" class="btn-mini-del" data-del-trigger="${idx}" title="حذف المهيّج">✕</button>
+      </span>`
+      )
+      .join('');
+  };
+
+  const getDiyCategoryIcon = (cat) => {
+    if (cat === 'زيت جسم') return '🧴';
+    if (cat === 'مقشر لطيف') return '✨';
+    if (cat === 'ماسك شعر') return '💆‍♀️';
+    if (cat === 'عناية أظافر') return '💅';
+    return '🧪';
+  };
+
+  const sanitizeExternalUrl = (raw) => {
+    const s = String(raw || '').trim();
+    if (!s) return '';
+    if (/^https?:\/\//i.test(s)) return s;
+    if (/^(www\.|tiktok\.com|vm\.tiktok\.com|youtu\.be|youtube\.com|instagram\.com)/i.test(s)) return 'https://' + s;
+    return '';
+  };
+
+  const renderDiyBeautyLab = () => {
+    const recipes = ensureDiyBeautyLab();
+    const grid = $('#diyBeautyLabGrid');
+    if (!grid) return;
+
+    if ($('#diyBeautyLabCountBadge')) {
+      $('#diyBeautyLabCountBadge').textContent = `${recipes.length} وصفة محفوظة`;
+    }
+
+    const filtered = recipes.filter((r) => selectedDiyFilter === 'all' || r.category === selectedDiyFilter);
+    if (!filtered.length) {
+      grid.innerHTML =
+        '<div class="span-12"><p class="text-muted">لا توجد وصفات طبيعية في هذا التصنيف بعد — أضيفي خلطتكِ المفضلة مع رابط الفيديو المرجعي 🧪✨</p></div>';
+      return;
+    }
+
+    grid.innerHTML = filtered
+      .map((r) => {
+        const safeUrl = sanitizeExternalUrl(r.videoUrl);
+        const ingList = Array.isArray(r.ingredients) ? r.ingredients : [];
+        return `
+      <div class="diy-recipe-card span-6">
+        <div class="flex-between mb-8" style="align-items:flex-start; gap:8px;">
+          <div>
+            <span class="badge badge-plum mb-4">${getDiyCategoryIcon(r.category)} ${escapeHtml(r.category || 'زيت جسم')}</span>
+            <h4 class="diy-recipe-title">${escapeHtml(r.name)}</h4>
+          </div>
+          <button type="button" class="btn btn-sm" data-diy-del="${r.id}" title="حذف الوصفة">✕</button>
+        </div>
+
+        ${
+          ingList.length
+            ? `<div class="diy-recipe-section mb-8">
+                <strong style="font-size:0.84rem;">🌿 المكونات:</strong>
+                <div class="flex-gap mt-4">
+                  ${ingList.map((ing) => `<span class="diy-ing-pill">${escapeHtml(ing)}</span>`).join('')}
+                </div>
+              </div>`
+            : ''
+        }
+
+        ${
+          r.steps
+            ? `<div class="diy-recipe-section mb-8">
+                <strong style="font-size:0.84rem;">🥣 الطريقة والاستخدام:</strong>
+                <p class="diy-recipe-steps">${escapeHtml(r.steps)}</p>
+              </div>`
+            : ''
+        }
+
+        <div class="diy-recipe-guard-mini mb-8">
+          🛡️ ${escapeHtml(r.urticariaNote || 'استبدلي العطور الصناعية بزيوت حاملة نقية كالجوجوبا واللوز الحلو واختبري الخلطة على جزء صغير من الجلد أولاً.')}
+        </div>
+
+        <div class="flex-between mt-4" style="flex-wrap:wrap; gap:6px;">
+          <button type="button" class="btn btn-sm btn-gold" data-diy-grocery="${r.id}">🛒 أضف مكونات الخلطة للمقاضي</button>
+          ${
+            safeUrl
+              ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-sky">🎬 الفيديو المرجعي ↗</a>`
+              : ''
+          }
+        </div>
+      </div>`;
+      })
+      .join('');
   };
 
   const getCurrentWeekDates = () => {
@@ -607,6 +1029,9 @@
     const weekSet = new Set(weekDates.map((d) => d.iso));
     const today = todayISO();
 
+    renderSkincareGoalGuide();
+    renderUrticariaTriggers();
+
     // Populate plan select dropdown
     const planSelect = $('#skinProdPlanSelect');
     if (planSelect) {
@@ -695,6 +1120,8 @@
         const appliedToday = appliedDates.includes(today);
         const doneThisWeek = appliedDates.filter((d) => weekSet.has(d)).length;
         const hasConflict = conflictIds.has(p.id);
+        const uKey = getUrticariaSafetyKey(p.urticariaSafety, ingKey);
+        const uMeta = URTICARIA_SAFETY_META[uKey];
 
         return `
       <div class="skincare-prod-card span-6 ${appliedToday ? 'applied-today' : ''} ${hasConflict ? 'has-conflict' : ''}">
@@ -705,6 +1132,7 @@
               <span class="badge badge-sky">${escapeHtml(p.type || 'سيروم 💧')}</span>
               <span class="badge badge-gold">${meta.label}</span>
               <span class="badge badge-plum">${ingLabel}</span>
+              <button type="button" class="badge ${uMeta.badgeClass} urticaria-badge-btn" data-skin-cycle-urticaria="${p.id}" title="اضغطي لتغيير مستوى أمان الأرتيكاريا">${uMeta.label}</button>
               ${hasConflict ? '<span class="badge badge-peach">⚠️ راجعي التنبيه</span>' : ''}
             </div>
             ${plan ? `<div class="text-muted mt-4" style="font-size:0.8rem;">🎯 ${escapeHtml(plan.title)}</div>` : ''}
@@ -1363,8 +1791,53 @@
     showToast(`📅 تم تنزيل ملف التقويم (.ics) لموعد "${appt.title}" — افتحيه لإضافته مباشرة!`);
   };
 
+  const renderWorkoutsCycleBanner = () => {
+    const banner = $('#workoutsCycleBanner');
+    if (!banner) return;
+    const h = App.state.health || {};
+    const cycleLen = Math.min(40, Math.max(21, Number(h.cycleLength) || 28));
+    if (!h.lastPeriodDate) {
+      banner.className = 'workouts-cycle-banner cycle-phase-hint mb-12';
+      banner.innerHTML =
+        '<span>🌸 أدخلي تاريخ آخر دورة شهرية في بطاقة تتبع الدورة لتكييف توصيات التمارين تلقائياً مع طاقة جسمكِ.</span>';
+      return;
+    }
+
+    const start = new Date(h.lastPeriodDate + 'T00:00:00');
+    if (isNaN(start.getTime())) {
+      banner.classList.add('hidden');
+      return;
+    }
+
+    const now = new Date();
+    const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const diffDays = Math.floor((todayMid - start) / 86400000);
+    if (diffDays < 0) {
+      banner.classList.add('hidden');
+      return;
+    }
+
+    const cycleDay = (diffDays % cycleLen) + 1;
+    let phaseClass = 'cycle-phase-luteal';
+    let msg = '🌿 مرحلة ما قبل الدورة: ركّزي على تمارين شد الوجه، تصحيح الحوض والأكتاف، وشرب الماء الدافئ';
+
+    if (cycleDay >= 1 && cycleDay <= 5) {
+      phaseClass = 'cycle-phase-menstrual';
+      msg = '🌸 أيام الدورة: الأولوية للمشي الخفيف (15 دقيقة) وإطالة الظهر بالمنشفة بدون إجهاد عالٍ';
+    } else if (cycleDay >= 6 && cycleDay <= 17) {
+      phaseClass = 'cycle-phase-active';
+      msg = '⚡ طاقة الجسم في ذروتها: وقت مثالي لتمارين Planfit والنحت وتحدي القوام';
+    }
+
+    banner.className = `workouts-cycle-banner ${phaseClass} mb-12`;
+    banner.innerHTML = `
+      <span class="workouts-cycle-day-pill">اليوم ${cycleDay} من ${cycleLen}</span>
+      <span>${msg}</span>`;
+  };
+
   const renderFitness = () => {
     const f = App.state.fitness;
+    renderWorkoutsCycleBanner();
     $('#workoutsList').innerHTML = f.workouts
       .map((w) => {
         const minsMatch = String(w.name || '').match(/(\d+)\s*دقيق/);
@@ -1659,11 +2132,16 @@
                     : d > 0
                       ? `متبقي ${d} يوم`
                       : `حان وقت التجديد ✨`;
+              const uKey = getUrticariaSafetyKey(item.urticariaSafety, 'gentle');
+              const uMeta = URTICARIA_SAFETY_META[uKey];
               return `
           <div class="shop-renew-card ${item.purchased ? 'purchased' : ''} ${isDueSoon ? 'due-soon' : ''} span-6">
-            <div class="flex-between">
+            <div class="flex-between" style="flex-wrap:wrap; gap:6px;">
               <span class="badge badge-plum">${getShopRenewIcon(item.category)} ${escapeHtml(item.category)}</span>
-              <span class="badge ${item.purchased ? 'badge-mint' : isDueSoon ? 'badge-gold' : ''}">${cdText}</span>
+              <div class="flex-gap">
+                <button type="button" class="badge ${uMeta.badgeClass} urticaria-badge-btn" data-shoprenew-cycle-urticaria="${item.id}" title="اضغطي لتغيير مستوى أمان الأرتيكاريا">${uMeta.label}</button>
+                <span class="badge ${item.purchased ? 'badge-mint' : isDueSoon ? 'badge-gold' : ''}">${cdText}</span>
+              </div>
             </div>
             <strong style="font-size:0.98rem;">${escapeHtml(item.name)}</strong>
             ${item.date ? `<div class="text-muted" style="font-size:0.8rem;">📅 الموعد: ${escapeHtml(item.date)}</div>` : ''}
@@ -1980,11 +2458,13 @@
       App.state.health.lastPeriodDate = e.target.value;
       saveState();
       renderHealth();
+      renderFitness();
     });
     $('#cycleLengthInput').addEventListener('change', (e) => {
       App.state.health.cycleLength = Math.min(40, Math.max(21, Number(e.target.value) || 28));
       saveState();
       renderHealth();
+      renderFitness();
     });
 
     if ($('#cyclePrevMonthBtn')) {
@@ -2647,6 +3127,7 @@
           name,
           category: ($('#shopRenewCatSelect') && $('#shopRenewCatSelect').value) || 'مكياج وتجميل',
           date: ($('#shopRenewDateInput') && $('#shopRenewDateInput').value) || '',
+          urticariaSafety: ($('#shopRenewUrticariaSelect') && $('#shopRenewUrticariaSelect').value) || 'safe',
           note: ($('#shopRenewNoteInput') && $('#shopRenewNoteInput').value.trim()) || '',
           purchased: false
         });
@@ -2757,6 +3238,7 @@
         const planId = ($('#skinProdPlanSelect') && $('#skinProdPlanSelect').value) || (sp.plans[0] && sp.plans[0].id) || 'plan-spots';
         const ingredient = ($('#skinProdIngredientSelect') && $('#skinProdIngredientSelect').value) || 'gentle';
         const timing = ($('#skinProdTimingSelect') && $('#skinProdTimingSelect').value) || 'evening';
+        const urticariaSafety = ($('#skinProdUrticariaSelect') && $('#skinProdUrticariaSelect').value) || 'safe';
 
         sp.products.unshift({
           id: 'sp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
@@ -2765,6 +3247,7 @@
           planId,
           ingredient,
           timing,
+          urticariaSafety,
           appliedDates: []
         });
         if ($('#skinProdNameInput')) $('#skinProdNameInput').value = '';
@@ -2810,11 +3293,170 @@
           return;
         }
 
+        const cycleUrticariaBtn = e.target.closest('[data-skin-cycle-urticaria]');
+        if (cycleUrticariaBtn) {
+          const prod = sp.products.find((p) => p.id === cycleUrticariaBtn.dataset.skinCycleUrticaria);
+          if (prod) {
+            const cur = getUrticariaSafetyKey(prod.urticariaSafety, detectSkincareIngredient(prod));
+            prod.urticariaSafety = URTICARIA_SAFETY_META[cur].next;
+            saveState();
+            renderSkincareProtocol();
+            showToast(`🛡️ تم تحديث أمان الأرتيكاريا إلى: ${URTICARIA_SAFETY_META[prod.urticariaSafety].label}`);
+          }
+          return;
+        }
+
         const delBtn = e.target.closest('[data-skin-del]');
         if (delBtn) {
           sp.products = sp.products.filter((p) => p.id !== delBtn.dataset.skinDel);
           saveState();
           renderSkincareProtocol();
+        }
+      });
+    }
+
+    // ---- 19-Goal Skincare Product Selection Guide ----
+    if ($('#skincareGoalCatBar')) {
+      $('#skincareGoalCatBar').addEventListener('click', (e) => {
+        const catBtn = e.target.closest('[data-goal-cat]');
+        if (!catBtn) return;
+        selectedGoalCat = catBtn.dataset.goalCat || 'all';
+        $$('#skincareGoalCatBar [data-goal-cat]').forEach((b) => b.classList.toggle('active-state', b === catBtn));
+        renderSkincareGoalGuide();
+      });
+    }
+
+    if ($('#skincareGoalButtons')) {
+      $('#skincareGoalButtons').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-goal-select]');
+        if (!btn) return;
+        selectedGoalId = btn.dataset.goalSelect;
+        renderSkincareGoalGuide();
+      });
+    }
+
+    if ($('#skincareGoalDetailPanel')) {
+      $('#skincareGoalDetailPanel').addEventListener('click', (e) => {
+        const grocBtn = e.target.closest('[data-goal-grocery]');
+        if (!grocBtn) return;
+        const goal = SKINCARE_GOAL_GUIDE.find((g) => g.id === grocBtn.dataset.goalGrocery);
+        if (goal && addToGroceries) {
+          addToGroceries(`${goal.groceryItem} (${goal.title})`, 'mine');
+          burstSparkles(e.clientX, e.clientY);
+        }
+      });
+    }
+
+    // ---- Urticaria Triggers Guard List ----
+    const addUrticariaTrigger = () => {
+      const inp = $('#newUrticariaTriggerInput');
+      const val = inp ? inp.value.trim() : '';
+      if (!val) return showToast('🛡️ اكتبي اسم المكوّن المهيّج للأرتيكاريا أولاً');
+      const sp = ensureSkincareProtocol();
+      if (sp.urticariaTriggers.some((x) => x.toLowerCase() === val.toLowerCase())) {
+        return showToast('هذا المهيّج موجود بالفعل في القائمة 🛡️');
+      }
+      sp.urticariaTriggers.push(val);
+      if (inp) inp.value = '';
+      saveState();
+      renderUrticariaTriggers();
+      showToast(`🛡️ تمت إضافة "${val}" إلى قائمة المهيّجات`);
+    };
+
+    if ($('#addUrticariaTriggerBtn')) {
+      $('#addUrticariaTriggerBtn').addEventListener('click', addUrticariaTrigger);
+    }
+    if ($('#newUrticariaTriggerInput')) {
+      $('#newUrticariaTriggerInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addUrticariaTrigger();
+        }
+      });
+    }
+    if ($('#urticariaTriggersList')) {
+      $('#urticariaTriggersList').addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-del-trigger]');
+        if (!delBtn) return;
+        const idx = Number(delBtn.dataset.delTrigger);
+        const sp = ensureSkincareProtocol();
+        if (!Number.isNaN(idx) && idx >= 0 && idx < sp.urticariaTriggers.length) {
+          sp.urticariaTriggers.splice(idx, 1);
+          saveState();
+          renderUrticariaTriggers();
+        }
+      });
+    }
+
+    // ---- DIY Beauty Lab Events ----
+    if ($('#diyBeautyFilterBar')) {
+      $('#diyBeautyFilterBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-diy-filter]');
+        if (!btn) return;
+        selectedDiyFilter = btn.dataset.diyFilter || 'all';
+        $$('#diyBeautyFilterBar [data-diy-filter]').forEach((b) => b.classList.toggle('active-state', b === btn));
+        renderDiyBeautyLab();
+      });
+    }
+
+    if ($('#addDiyRecipeBtn')) {
+      $('#addDiyRecipeBtn').addEventListener('click', (e) => {
+        const name = ($('#diyRecipeNameInput') && $('#diyRecipeNameInput').value.trim()) || '';
+        if (!name) return showToast('🧪 اكتبي اسم الوصفة الطبيعية أولاً');
+        const category = ($('#diyRecipeCategorySelect') && $('#diyRecipeCategorySelect').value) || 'زيت جسم';
+        const videoUrl = ($('#diyRecipeVideoInput') && $('#diyRecipeVideoInput').value.trim()) || '';
+        const rawIngredients = ($('#diyRecipeIngredientsInput') && $('#diyRecipeIngredientsInput').value.trim()) || '';
+        const steps = ($('#diyRecipeStepsInput') && $('#diyRecipeStepsInput').value.trim()) || '';
+
+        const ingredients = rawIngredients
+          .split(/[\n،,]+/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+
+        const list = ensureDiyBeautyLab();
+        list.unshift({
+          id: 'diy-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          name,
+          category,
+          videoUrl,
+          ingredients,
+          steps,
+          urticariaNote: 'استبدلي العطور الصناعية بزيوت حاملة نقية كالجوجوبا واللوز الحلو واختبري الخلطة على جزء صغير من الجلد أولاً.'
+        });
+
+        if ($('#diyRecipeNameInput')) $('#diyRecipeNameInput').value = '';
+        if ($('#diyRecipeVideoInput')) $('#diyRecipeVideoInput').value = '';
+        if ($('#diyRecipeIngredientsInput')) $('#diyRecipeIngredientsInput').value = '';
+        if ($('#diyRecipeStepsInput')) $('#diyRecipeStepsInput').value = '';
+
+        saveState();
+        renderDiyBeautyLab();
+        burstSparkles(e.clientX, e.clientY);
+        showToast(`🧪 تم حفظ وصفة "${name}" في مختبر العناية الطبيعية!`);
+      });
+    }
+
+    if ($('#diyBeautyLabGrid')) {
+      $('#diyBeautyLabGrid').addEventListener('click', (e) => {
+        const list = ensureDiyBeautyLab();
+        const grocBtn = e.target.closest('[data-diy-grocery]');
+        if (grocBtn) {
+          const rec = list.find((r) => r.id === grocBtn.dataset.diyGrocery);
+          if (rec && addToGroceries) {
+            const ings = Array.isArray(rec.ingredients) && rec.ingredients.length ? rec.ingredients : [rec.name];
+            ings.forEach((ing) => addToGroceries(`${ing} (خلطة: ${rec.name})`, 'mine'));
+            burstSparkles(e.clientX, e.clientY);
+            showToast(`🛒 تمت إضافة ${ings.length} مكوّن من خلطة "${rec.name}" إلى قائمة المقاضي!`);
+          }
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-diy-del]');
+        if (delBtn) {
+          App.state.health.diyBeautyLab = list.filter((r) => r.id !== delBtn.dataset.diyDel);
+          saveState();
+          renderDiyBeautyLab();
+          showToast('🗑️ تم حذف الوصفة من المختبر');
         }
       });
     }
@@ -2864,7 +3506,7 @@
 
     // Delegated Clicks for Health, Fitness, Wardrobe & Vault
     document.addEventListener('click', (e) => {
-      const t = e.target.closest('[data-toggle-bag], [data-del-bag], [data-del-outfit], [data-toggle-shoprenew], [data-del-shoprenew], [data-toggle-audit], [data-del-audit], [data-mood-day], [data-toggle-supp], [data-supp-grocery], [data-del-supp], [data-renew-item], [data-toggle-workout], [data-edit-workout], [data-del-workout], [data-start-workout-timer], [data-view-inbody], [data-edit-inbody], [data-del-inbody], [data-toggle-prep], [data-edit-appt], [data-del-appt], [data-export-ics], [data-move-insp], [data-grocery-insp], [data-del-insp], [data-toggle-spot-verdict], [data-del-spot]');
+      const t = e.target.closest('[data-toggle-bag], [data-del-bag], [data-del-outfit], [data-toggle-shoprenew], [data-del-shoprenew], [data-shoprenew-cycle-urticaria], [data-toggle-audit], [data-del-audit], [data-mood-day], [data-toggle-supp], [data-supp-grocery], [data-del-supp], [data-renew-item], [data-toggle-workout], [data-edit-workout], [data-del-workout], [data-start-workout-timer], [data-view-inbody], [data-edit-inbody], [data-del-inbody], [data-toggle-prep], [data-edit-appt], [data-del-appt], [data-export-ics], [data-move-insp], [data-grocery-insp], [data-del-insp], [data-toggle-spot-verdict], [data-del-spot]');
       if (!t) return;
 
       if (t.dataset.editWorkout) {
@@ -3173,7 +3815,18 @@
           saveState();
           if (App.renderOverview) App.renderOverview();
           renderWardrobe();
+          if (App.renderShopping) App.renderShopping();
           showToast(item.purchased ? `✅ تم شراء / تجديد "${item.name}" بنجاح!` : `↺ أُعيد "${item.name}" إلى قائمة الانتظار`);
+        }
+      } else if (t.dataset.shoprenewCycleUrticaria) {
+        const list = (App.state.wardrobe && App.state.wardrobe.shoppingRenewals) || [];
+        const item = list.find((x) => String(x.id) === t.dataset.shoprenewCycleUrticaria);
+        if (item) {
+          const cur = getUrticariaSafetyKey(item.urticariaSafety, 'gentle');
+          item.urticariaSafety = URTICARIA_SAFETY_META[cur].next;
+          saveState();
+          renderWardrobe();
+          showToast(`🛡️ تم تحديث أمان الأرتيكاريا لـ "${item.name}": ${URTICARIA_SAFETY_META[item.urticariaSafety].label}`);
         }
       } else if (t.dataset.delShoprenew) {
         if (App.state.wardrobe && Array.isArray(App.state.wardrobe.shoppingRenewals)) {

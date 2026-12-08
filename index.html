@@ -274,20 +274,18 @@
       </div>
     </div>
 
-    <!-- ==================== NAVIGATION TABS ==================== -->
+    <!-- ==================== NAVIGATION TABS (9 PRIORITY TABS) ==================== -->
     <nav class="nav-tabs" id="mainNav" aria-label="أقسام التطبيق">
       <button type="button" class="nav-tab active" data-tab="overview">✨ لوحتي</button>
-      <button type="button" class="nav-tab" data-tab="spiritual">🕌 الروحانيات والصلاة</button>
-      <button type="button" class="nav-tab" data-tab="planner">🗓️ المخطط اليومي</button>
-      <button type="button" class="nav-tab work-only" data-tab="career">🎓 المسار وSTEP</button>
-      <button type="button" class="nav-tab" data-tab="home">🐱 البيت والطبيعة</button>
-      <button type="button" class="nav-tab" data-tab="finance">💰 المستشار المالي</button>
-      <button type="button" class="nav-tab" data-tab="kitchen">🍽️ المطبخ والماء</button>
-      <button type="button" class="nav-tab" data-tab="coffee">☕ الشاي والقهوة</button>
-      <button type="button" class="nav-tab" data-tab="health">🌸 الصحة والمكملات</button>
-      <button type="button" class="nav-tab" data-tab="fitness">🧘‍♀️ اللياقة والمواعيد</button>
-      <button type="button" class="nav-tab" data-tab="wardrobe">🛍️💄 الملابس والمكياج</button>
-      <button type="button" class="nav-tab" data-tab="vault">✨📍 الإلهام والأماكن</button>
+      <button type="button" class="nav-tab" data-tab="planner">🗓️ مخططي وروحي</button>
+      <button type="button" class="nav-tab" data-tab="kitchen">🍽️ مطبخي ومشروباتي</button>
+      <button type="button" class="nav-tab" data-tab="shopping">🛒 مشترياتي والمقاضي</button>
+      <button type="button" class="nav-tab" data-tab="library">📚 مكتبتي</button>
+      <button type="button" class="nav-tab" data-tab="health">🌸 صحتي وجمالي</button>
+      <button type="button" class="nav-tab" data-tab="home">🏡 بيتي وقطتي</button>
+      <button type="button" class="nav-tab work-only" data-tab="career">🎓 مساري وSTEP</button>
+      <button type="button" class="nav-tab" data-tab="finance">💰 ماليتي</button>
+      <button type="button" class="nav-tab" data-tab="vault">✨ خزنتي وأناقتي</button>
     </nav>
 
     <!-- ==================== TAB 0: BENTO OVERVIEW ==================== -->
@@ -444,7 +442,7 @@
             <div class="flex-gap" style="flex-wrap:wrap;">
               <strong id="overviewNextPrayerText">🕌 جاري حساب الصلاة القادمة...</strong>
             </div>
-            <button type="button" class="btn btn-sm btn-mint" data-goto="spiritual">🕌 الروحانيات والصلاة ←</button>
+            <button type="button" class="btn btn-sm btn-mint" data-goto="planner">🕌 مخططي وروحي ←</button>
           </div>
         </article>
 
@@ -474,7 +472,7 @@
             </div>
             <div class="flex-gap">
               <button type="button" class="btn btn-sm btn-mint" id="overviewSyncHealthBtn">🔄 مزامنة الآن</button>
-              <button type="button" class="btn btn-sm" data-goto="fitness">اللياقة ←</button>
+              <button type="button" class="btn btn-sm" data-goto="health">صحتي وجمالي ←</button>
             </div>
           </div>
 
@@ -583,7 +581,7 @@
               <h2 class="card-title">📅 المواعيد القادمة وSTEP</h2>
               <p class="card-sub">عدّ تنازلي واضح</p>
             </div>
-            <button type="button" class="btn btn-sm" data-goto="fitness">الكل ←</button>
+            <button type="button" class="btn btn-sm" data-goto="health">الكل ←</button>
           </div>
           <div id="overviewUpcomingList" class="check-list"></div>
         </article>
@@ -623,13 +621,13 @@
               <h2 class="card-title">🛍️💄 مواعيد الملابس والمكياج</h2>
               <p class="card-sub">متابعة مواعيد الشراء والتجديد بدون تشتت</p>
             </div>
-            <button type="button" class="btn btn-sm" data-goto="wardrobe">التفاصيل ←</button>
+            <button type="button" class="btn btn-sm" data-goto="vault">التفاصيل ←</button>
           </div>
           <div class="glass-card-inner mb-8" id="overviewShopRenewBox">
             لا توجد مواعيد شراء أو تجديد قريبة بعد — أضيفي أول عنصر من قسم الملابس والمكياج 🛍️
           </div>
           <div class="flex-between">
-            <button type="button" class="btn btn-sm btn-gold" data-goto="wardrobe">+ إضافة موعد شراء / تجديد</button>
+            <button type="button" class="btn btn-sm btn-gold" data-goto="vault">+ إضافة موعد شراء / تجديد</button>
             <span class="badge badge-plum" id="overviewWardrobeSummary">0 موعد شراء • 0 للجرد</span>
           </div>
         </article>
@@ -648,8 +646,8 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 0.5: SPIRITUAL & AL-AHSA PRAYER TIMES ==================== -->
-    <section class="section-view" id="tab-spiritual">
+    <!-- ==================== TAB 1: PLANNER & SPIRITUAL (مخططي وروحي) ==================== -->
+    <section class="section-view" id="tab-planner">
       <div class="bento-grid">
         <!-- Al-Ahsa Prayer Times (Ja'fari) & 5 Daily Prayers Tracker -->
         <article class="glass-card featured span-12 prayer-times-card" id="prayerTimesCard">
@@ -661,7 +659,8 @@
                 <p class="card-sub" id="prayerTimesSub">حسب توقيت الأحساء (المذهب الجعفري — Method 0) مع حفظ محلي للعمل بدون إنترنت</p>
               </div>
             </div>
-            <div class="flex-gap">
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-gold" data-open-recipe-book="religious">📚 فتح المكتبة الدينية</button>
               <span class="badge badge-gold" id="nextPrayerCountdown">⏳ جاري حساب الصلاة القادمة...</span>
               <span class="badge badge-mint" id="prayersDoneBadge">0 / 5 فرائض</span>
               <button type="button" class="btn btn-sm btn-sky" id="refreshPrayerTimesBtn" title="تحديث مواقيت الصلاة">🔄 تحديث المواقيت</button>
@@ -828,12 +827,7 @@
             </div>
           </div>
         </article>
-      </div>
-    </section>
 
-    <!-- ==================== TAB 1: DAILY & WEEKLY PLANNER ==================== -->
-    <section class="section-view" id="tab-planner">
-      <div class="bento-grid">
         <!-- Weekly Schedule Preview (Sunday - Saturday) -->
         <article class="glass-card featured span-12 weekly-preview-card" id="weeklySchedulePreviewCard">
           <div class="card-head">
@@ -1812,6 +1806,20 @@
             </div>
           </div>
 
+          <!-- Meal Preparation Style Toggle (Healthy vs Flexible) -->
+          <div class="glass-card-inner mb-12">
+            <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong>✨ أسلوب تحضير الوجبات اليوم:</strong>
+                <div class="text-muted" id="mealStyleDesc" style="font-size:0.78rem;">تحضير خفيف بالفرن/الشوي وتقليل الدهون والسكر</div>
+              </div>
+              <div class="segmented-control" id="mealStyleToggleGroup">
+                <button type="button" class="seg-btn active" data-mealstyle="healthy">🥗 بأكثر طريقة صحية</button>
+                <button type="button" class="seg-btn" data-mealstyle="flexible">😋 مرن / على راحتي</button>
+              </div>
+            </div>
+          </div>
+
           <div class="form-row mb-12">
             <div>
               <label class="text-muted">جدول وجباتي (يُحدّث الأحد)</label>
@@ -2003,21 +2011,6 @@
             </div>
             <div id="freezerStockList" class="check-list"></div>
           </div>
-        </article>
-
-        <!-- Happy Fitness Specialist Products Warehouse (Synced with Health Tab) -->
-        <article class="glass-card featured span-12 specialist-stock-card" id="kitchenSpecialistStockCard">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">🌿 مستودع منتجات الرشاقة السعيدة (منتجات الأخصائية)</h2>
-              <p class="card-sub">متابعة مخزون منتجات الأخصائية والتوقيت وإدراجها أو استبدالها في روتينكِ اليومي بضغطة زر</p>
-            </div>
-            <div class="flex-gap">
-              <span class="badge badge-mint" data-specialist-count-badge>7 منتجات</span>
-              <button type="button" class="btn btn-sm btn-gold" data-open-specialist-summary="stock">📋 ملخص لزيارة الأخصائية</button>
-            </div>
-          </div>
-          <div class="specialist-stock-container" data-specialist-stock-root="kitchen"></div>
         </article>
 
         <!-- Picky Eater Profile Panel (Collapsible • 4 Editable Lists • Quick Food Sorter) -->
@@ -2456,77 +2449,46 @@
           </div>
         </article>
 
-        <!-- Unified 3 Interactive Recipe Books (Open-Book Spread Design) -->
-        <article class="glass-card featured span-12 recipe-books-card" id="recipeBooksCard">
+        <!-- Quick Shortcuts to My Library + Fast Add Recipe Directly to Library -->
+        <article class="glass-card featured span-12 kitchen-library-bridge" id="kitchenLibraryBridgeCard">
           <div class="card-head">
             <div>
-              <h2 class="card-title">📚 كتبي التفاعلية الثلاثة</h2>
-              <p class="card-sub">مكتبتكِ الشخصية بتصميم الكتاب المفتوح — صفحة يمنى للمكونات والتحضير، وهامش أيسر لملاحظاتكِ وتعديلاتكِ</p>
+              <h2 class="card-title">📚 اختصارات مكتبتي وإضافة وصفة سريعة</h2>
+              <p class="card-sub">افتحي كتب الوصفات في «📚 مكتبتي» بلمسة واحدة أو أضيفي وصفة سريعة لتُحفظ مباشرة في الكتاب المناسب</p>
             </div>
             <div class="flex-gap" style="flex-wrap:wrap;">
-              <button type="button" class="btn btn-sm btn-plum" id="aiSuggestBookRecipeBtn">📖✨ اقتراح وصفة جديدة من مخزوني</button>
-              <button type="button" class="btn btn-sm btn-gold" id="openAddBookRecipeBtn">+ إضافة وصفة جديدة</button>
+              <button type="button" class="btn btn-sm btn-gold" data-open-recipe-book="meals">📖 كتاب الوجبات</button>
+              <button type="button" class="btn btn-sm btn-plum" data-open-recipe-book="desserts">🍰 كتاب الحلى</button>
+              <button type="button" class="btn btn-sm btn-mint" data-open-recipe-book="drinks">☕ كتاب المشروبات</button>
             </div>
           </div>
 
-          <!-- 3 Book Tabs -->
-          <div class="recipe-books-tabs mb-8" id="recipeBooksTabs" role="tablist" aria-label="الكتب التفاعلية الثلاثة">
-            <button type="button" class="recipe-book-tab active" data-book-key="meals">📖 كتاب الوجبات الرئيسية <span class="badge" id="bookCountMeals">0</span></button>
-            <button type="button" class="recipe-book-tab" data-book-key="desserts">🍰 كتاب الحلويات والسناك <span class="badge" id="bookCountDesserts">0</span></button>
-            <button type="button" class="recipe-book-tab" data-book-key="drinks">☕ كتاب القهوة والمشروبات <span class="badge" id="bookCountDrinks">0</span></button>
-          </div>
-
-          <!-- Active Book Category Pills -->
-          <div class="recipe-book-cats mb-12" id="recipeBookCatPills"></div>
-
-          <!-- Inline Add / Edit Recipe Drawer -->
-          <div class="glass-card-inner recipe-book-form hidden mb-12" id="recipeBookFormWrap">
-            <div class="flex-between mb-8">
-              <strong id="recipeBookFormTitle">➕ إضافة وصفة جديدة</strong>
-              <button type="button" class="btn btn-icon btn-sm" id="closeBookRecipeFormBtn">✕</button>
-            </div>
-            <input type="hidden" id="bookRecipeEditId" value="" />
+          <div class="glass-card-inner" id="kitchenQuickRecipeForm">
+            <div class="mb-8"><strong>➕ إضافة وصفة سريعة وحفظها مباشرة في «📚 مكتبتي»</strong></div>
             <div class="form-row mb-8">
-              <input type="text" id="bookRecipeTitleInput" placeholder="اسم الوصفة (مثلاً: ساندويتش ساوردو باللبنة، بانكيك بروتين...)" />
-              <select id="bookRecipeCatSelect" style="flex:0 0 175px;"></select>
-              <input type="text" id="bookRecipeTimeInput" placeholder="المدة (مثلاً: 15 دقيقة)" style="flex:0 0 140px;" />
-            </div>
-            <div class="mb-8">
-              <label class="text-muted">المكونات (افصليها بفاصلة أو سطر جديد — تُضاف للمقاضي بضغطة زر 🛒)</label>
-              <textarea id="bookRecipeIngredientsInput" rows="2" class="mt-4" placeholder="صدور دجاج، شريحة ساوردو، زيت زيتون، زعتر..."></textarea>
+              <input type="text" id="kqRecipeTitleInput" placeholder="اسم الوصفة (مثلاً: ساندويتش ساوردو باللبنة، بانكيك بروتين، لاتيه مثلج...)" />
+              <select id="kqRecipeBookSelect" style="flex:0.75 1 165px;" title="في أي كتاب تُحفظ؟">
+                <option value="meals">📖 كتاب الوجبات الرئيسية</option>
+                <option value="desserts">🍰 كتاب الحلويات والسناك</option>
+                <option value="drinks">☕ كتاب القهوة والمشروبات</option>
+              </select>
+              <select id="kqRecipeCatSelect" style="flex:0.65 1 145px;" title="التصنيف"></select>
+              <select id="kqRecipeStyleSelect" style="flex:0.55 1 130px;" title="طريقة التحضير">
+                <option value="healthy">🥗 صحية</option>
+                <option value="normal">😋 عادية</option>
+              </select>
             </div>
             <div class="form-row mb-8">
-              <div>
-                <label class="text-muted">طريقة التحضير</label>
-                <textarea id="bookRecipeStepsInput" rows="3" class="mt-4" placeholder="1. تبّلي المكونات...&#10;2. اشويها لمدة 12 دقيقة..."></textarea>
-              </div>
-              <div>
-                <label class="text-muted">هامش الملاحظات الشخصية والتعديلات</label>
-                <textarea id="bookRecipeNotesInput" rows="3" class="mt-4" placeholder="مثلاً: تقليل الملح، استبدال السكر بالعسل، يحبها زوجي مع صوص..."></textarea>
-              </div>
+              <textarea id="kqRecipeIngredientsInput" rows="2" placeholder="المكونات (افصلي بينها بفاصلة أو سطر جديد)..."></textarea>
+              <textarea id="kqRecipeStepsInput" rows="2" placeholder="خطوات التحضير المختصرة..."></textarea>
             </div>
-            <div class="flex-between">
-              <button type="button" class="btn btn-sm" id="cancelBookRecipeFormBtn">إلغاء</button>
-              <button type="button" class="btn btn-primary btn-sm" id="saveBookRecipeBtn">💾 حفظ الوصفة في الكتاب</button>
+            <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+              <span class="text-muted" style="font-size:0.8rem;">تُحفظ الوصفة فوراً بتصميم الكتاب المفتوح داخل تبويب «📚 مكتبتي» ✨</span>
+              <button type="button" class="btn btn-sm btn-primary" id="kqSaveRecipeBtn">💾 حفظ مباشرة في مكتبتي 📚</button>
             </div>
-          </div>
-
-          <!-- Open-Book Spread Container -->
-          <div id="openBookSpreadContainer"></div>
-
-          <!-- Page Flip Controls -->
-          <div class="open-book-pager mt-12" id="openBookPager">
-            <button type="button" class="btn btn-sm" id="bookPrevPageBtn">الصفحة السابقة ◀</button>
-            <span class="badge badge-gold" id="bookPageIndicator">صفحة 0 من 0</span>
-            <button type="button" class="btn btn-sm" id="bookNextPageBtn">▶ الصفحة التالية</button>
           </div>
         </article>
-      </div>
-    </section>
 
-    <!-- ==================== TAB 5B: POUR-OVER COFFEE & TEA CORNER ==================== -->
-    <section class="section-view" id="tab-coffee">
-      <div class="bento-grid">
         <!-- Smart Tea & Herbal Pharmacy (صيدلية الشاي والأعشاب الذكية) -->
         <article class="glass-card featured span-12 herbal-pharmacy-card" id="herbalPharmacyCard">
           <div class="card-head">
@@ -2703,7 +2665,232 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 6: FEMININE HEALTH, SUPPLEMENTS & EXPIRY ==================== -->
+    <!-- ==================== TAB 4: SHOPPING & GROCERIES HUB (مشترياتي والمقاضي) ==================== -->
+    <section class="section-view" id="tab-shopping">
+      <div class="bento-grid">
+        <!-- 1. Fast Supermarket & Pharmacy Groceries Card -->
+        <article class="glass-card featured span-12 shopping-hub-card" id="shoppingHubMainCard">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="skincare-emblem">🛒</div>
+              <div>
+                <h2 class="card-title">🛒 مشترياتي والمقاضي (السوبرماركت والصيدلية)</h2>
+                <p class="card-sub">إضافة سريعة وتصنيف ذكي حسب القسم والمالك مع نسخ فوري مرتب للواتساب وتنظيف المشتراة</p>
+              </div>
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-mint" id="shopCopyWhatsappBtn">📲 نسخ للواتساب مرتباً</button>
+              <button type="button" class="btn btn-sm btn-sky" id="shopAiOrganizeBtn">🤖 دمج وترتيب (Google AI)</button>
+              <button type="button" class="btn btn-sm btn-peach" id="shopClearDoneBtn">🧹 تنظيف المشتراة</button>
+            </div>
+          </div>
+
+          <!-- Quick Add Bar -->
+          <div class="glass-card-inner mb-12">
+            <div class="form-row">
+              <input type="text" id="shopQuickItemInput" placeholder="أضيفي غرضاً سريعاً (مثلاً: حليب، مطهر أرضيات، بانثينول، رمل قطة...)" />
+              <select id="shopQuickCatSelect" style="flex:0.65 1 150px;" title="القسم">
+                <option value="kitchen">🥗 مقاضي المطبخ</option>
+                <option value="cleaning">🧴 منظفات البيت</option>
+                <option value="pharmacy">💊 صيدلية وعناية</option>
+                <option value="cat">🐱 مستلزمات القطة</option>
+                <option value="fashion">👗💄 ملابس ومكياج</option>
+                <option value="crafts">🎨 خامات وهدايا</option>
+              </select>
+              <select id="shopQuickOwnerSelect" style="flex:0.45 1 115px;" title="المالك">
+                <option value="mine">👩 لي</option>
+                <option value="husband">👨 زوجي</option>
+              </select>
+              <button type="button" class="btn btn-primary" style="flex:0 0 auto;" id="shopQuickAddBtn">+ إضافة 🛒</button>
+            </div>
+          </div>
+
+          <!-- Category Filter Bar with Live Counts -->
+          <div class="flex-gap mb-12" id="shopCategoryFilterBar">
+            <button type="button" class="btn btn-sm active-state" data-shop-cat="all">الكل <span class="shop-cat-cnt" data-cat-cnt="all">0</span></button>
+            <button type="button" class="btn btn-sm" data-shop-cat="kitchen">🥗 مقاضي المطبخ <span class="shop-cat-cnt" data-cat-cnt="kitchen">0</span></button>
+            <button type="button" class="btn btn-sm" data-shop-cat="cleaning">🧴 منظفات البيت <span class="shop-cat-cnt" data-cat-cnt="cleaning">0</span></button>
+            <button type="button" class="btn btn-sm" data-shop-cat="pharmacy">💊 صيدلية وعناية <span class="shop-cat-cnt" data-cat-cnt="pharmacy">0</span></button>
+            <button type="button" class="btn btn-sm" data-shop-cat="cat">🐱 مستلزمات القطة <span class="shop-cat-cnt" data-cat-cnt="cat">0</span></button>
+            <button type="button" class="btn btn-sm" data-shop-cat="fashion">👗💄 ملابس ومكياج <span class="shop-cat-cnt" data-cat-cnt="fashion">0</span></button>
+            <button type="button" class="btn btn-sm" data-shop-cat="crafts">🎨 خامات وهدايا <span class="shop-cat-cnt" data-cat-cnt="crafts">0</span></button>
+          </div>
+
+          <!-- Active Groceries List -->
+          <div id="shoppingMainList" class="check-list"></div>
+        </article>
+
+        <!-- 2. Auto Stock Shortages Strip (Pantry + Cleaning + Specialist Stock) -->
+        <article class="glass-card span-6" id="shoppingAutoShortagesCard">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">⚠️ نواقص المخزون التلقائية</h3>
+              <p class="card-sub">الأصناف التي حالتها 🔴 نفد أو 🟡 قارب من المطبخ ومنظفات الشقة والرشاقة السعيدة</p>
+            </div>
+            <span class="badge badge-peach" id="shoppingShortagesCountBadge">0 نواقص</span>
+          </div>
+          <div id="shoppingAutoShortagesList" class="check-list"></div>
+        </article>
+
+        <!-- 3. Upcoming Renewals within 14 Days -->
+        <article class="glass-card span-6" id="shoppingUpcomingRenewalsCard">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">🔄 التجديدات القريبة (خلال 14 يوماً)</h3>
+              <p class="card-sub">مواعيد تجديد المكياج والملابس والأدوات الصحية القريبة مع تصفير فوري للعداد</p>
+            </div>
+            <span class="badge badge-gold" id="shoppingRenewalsCountBadge">0 قريبة</span>
+          </div>
+          <div id="shoppingUpcomingRenewalsList" class="check-list"></div>
+        </article>
+
+        <!-- 4. Wishlist: قائمة أخطط لشرائه -->
+        <article class="glass-card featured span-12 shopping-wishlist-card" id="shoppingWishlistCard">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="skincare-emblem">🎁</div>
+              <div>
+                <h2 class="card-title">🎁✨ قائمة أخطط لشرائه (Wishlist)</h2>
+                <p class="card-sub">مساحة أنيقة للأغراض المستقبلية بعيداً عن المقاضي اليومية — مع النقل الذكي للمقاضي أو صندوق الـ 72 ساعة أو تمارا المعكوسة</p>
+              </div>
+            </div>
+            <span class="badge badge-plum" id="shoppingWishlistCountBadge">0 غرض</span>
+          </div>
+
+          <div class="glass-card-inner mb-12">
+            <div class="form-row mb-8">
+              <input type="text" id="wishlistNameInput" placeholder="اسم الغرض (مثلاً: عباية صيفية، مجفف شعر، طقم أكواب زجاجية...)" />
+              <select id="wishlistCatSelect" style="flex:0.65 1 145px;">
+                <option value="ملابس/عبايات">👗 ملابس/عبايات</option>
+                <option value="مكياج وعناية">💄 مكياج وعناية</option>
+                <option value="بيت وديكور">🏡 بيت وديكور</option>
+                <option value="إلكترونيات">📱 إلكترونيات</option>
+                <option value="هدايا">🎁 هدايا</option>
+                <option value="أخرى">✨ أخرى</option>
+              </select>
+              <input type="number" id="wishlistPriceInput" min="0" step="1" placeholder="السعر التقديري (ر.س)" style="flex:0.5 1 130px;" />
+            </div>
+            <div class="form-row">
+              <input type="text" id="wishlistStoreInput" placeholder="المتجر أو الرابط (اختياري، مثلاً: نون، سيفورا، أو https://...)" />
+              <select id="wishlistPrioritySelect" style="flex:0.5 1 125px;">
+                <option value="soon">⭐ قريباً</option>
+                <option value="later">🌿 لاحقاً</option>
+              </select>
+              <button type="button" class="btn btn-gold" style="flex:0 0 auto;" id="addWishlistBtn">+ إضافة للقائمة 🎁</button>
+            </div>
+          </div>
+
+          <div id="shoppingWishlistGrid" class="bento-grid" style="gap:12px;"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4.5: MY LIBRARY (مكتبتي — 4 Open-Book Interactive Books) ==================== -->
+    <section class="section-view" id="tab-library">
+      <div class="bento-grid">
+        <article class="glass-card featured span-12 recipe-books-card" id="recipeBooksCard">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="skincare-emblem">📚</div>
+              <div>
+                <h2 class="card-title">📚 مكتبتي التفاعلية (Open Book Glass Spread)</h2>
+                <p class="card-sub">كتبكِ الأربعة في مكان واحد هادئ — 3 كتب وصفات بصفحتين + المكتبة الدينية والأدعية والقرآن الكريم</p>
+              </div>
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;" id="libraryRecipeActions">
+              <button type="button" class="btn btn-sm btn-plum" id="aiSuggestBookRecipeBtn">📖✨ اقتراح وصفة جديدة من مخزوني</button>
+              <button type="button" class="btn btn-sm btn-gold" id="openAddBookRecipeBtn">+ إضافة وصفة جديدة</button>
+            </div>
+          </div>
+
+          <!-- 4 Interactive Books Switcher -->
+          <div class="recipe-books-tabs mb-12" id="recipeBooksTabs" role="tablist" aria-label="كتب مكتبتي الأربعة">
+            <button type="button" class="recipe-book-tab active" data-book-key="meals">📖 كتاب الوجبات الرئيسية <span class="badge" id="bookCountMeals">0</span></button>
+            <button type="button" class="recipe-book-tab" data-book-key="desserts">🍰 كتاب الحلويات والسناك <span class="badge" id="bookCountDesserts">0</span></button>
+            <button type="button" class="recipe-book-tab" data-book-key="drinks">☕ كتاب القهوة والمشروبات <span class="badge" id="bookCountDrinks">0</span></button>
+            <button type="button" class="recipe-book-tab" data-book-key="religious">🕌📖 المكتبة الدينية والأدعية <span class="badge badge-mint">مرجعي</span></button>
+          </div>
+
+          <!-- ====== WORKSPACE A: 3 RECIPE BOOKS (OPEN-BOOK SPREAD) ====== -->
+          <div id="recipeBooksWorkspace">
+            <!-- Active Book Category Pills -->
+            <div class="recipe-book-cats mb-12" id="recipeBookCatPills"></div>
+
+            <!-- Inline Add / Edit Recipe Drawer -->
+            <div class="glass-card-inner recipe-book-form hidden mb-12" id="recipeBookFormWrap">
+              <div class="flex-between mb-8">
+                <strong id="recipeBookFormTitle">➕ إضافة وصفة جديدة</strong>
+                <button type="button" class="btn btn-icon btn-sm" id="closeBookRecipeFormBtn">✕</button>
+              </div>
+              <input type="hidden" id="bookRecipeEditId" value="" />
+              <div class="form-row mb-8">
+                <input type="text" id="bookRecipeTitleInput" placeholder="اسم الوصفة (مثلاً: ساندويتش ساوردو باللبنة، بانكيك بروتين...)" />
+                <select id="bookRecipeCatSelect" style="flex:0 0 165px;"></select>
+                <select id="bookRecipeStyleSelect" style="flex:0 0 130px;" title="طريقة التحضير">
+                  <option value="healthy">🥗 صحية</option>
+                  <option value="normal">😋 عادية</option>
+                </select>
+                <input type="text" id="bookRecipeTimeInput" placeholder="المدة (مثلاً: 15 دقيقة)" style="flex:0 0 135px;" />
+              </div>
+              <div class="mb-8">
+                <label class="text-muted">المكونات (افصليها بفاصلة أو سطر جديد — تُضاف للمقاضي بضغطة زر 🛒)</label>
+                <textarea id="bookRecipeIngredientsInput" rows="2" class="mt-4" placeholder="صدور دجاج، شريحة ساوردو، زيت زيتون، زعتر..."></textarea>
+              </div>
+              <div class="form-row mb-8">
+                <div>
+                  <label class="text-muted">طريقة التحضير</label>
+                  <textarea id="bookRecipeStepsInput" rows="3" class="mt-4" placeholder="1. تبّلي المكونات...&#10;2. اشويها لمدة 12 دقيقة..."></textarea>
+                </div>
+                <div>
+                  <label class="text-muted">هامش الملاحظات الشخصية والتعديلات</label>
+                  <textarea id="bookRecipeNotesInput" rows="3" class="mt-4" placeholder="مثلاً: تقليل الملح، استبدال السكر بالعسل، يحبها زوجي مع صوص..."></textarea>
+                </div>
+              </div>
+              <div class="flex-between">
+                <button type="button" class="btn btn-sm" id="cancelBookRecipeFormBtn">إلغاء</button>
+                <button type="button" class="btn btn-primary btn-sm" id="saveBookRecipeBtn">💾 حفظ الوصفة في الكتاب</button>
+              </div>
+            </div>
+
+            <!-- Open-Book Spread Container -->
+            <div id="openBookSpreadContainer"></div>
+
+            <!-- Page Flip Controls -->
+            <div class="open-book-pager mt-12" id="openBookPager">
+              <button type="button" class="btn btn-sm" id="bookPrevPageBtn">الصفحة السابقة ◀</button>
+              <span class="badge badge-gold" id="bookPageIndicator">صفحة 0 من 0</span>
+              <button type="button" class="btn btn-sm" id="bookNextPageBtn">▶ الصفحة التالية</button>
+            </div>
+          </div>
+
+          <!-- ====== WORKSPACE B: RELIGIOUS LIBRARY & DAILY REFERENCES (4TH BOOK) ====== -->
+          <div id="religiousLibraryWorkspace" class="hidden">
+            <!-- Saved Reading Bookmark Banner -->
+            <div class="religious-bookmark-bar glass-card-inner mb-12" id="relBookmarkBanner"></div>
+
+            <!-- Religious Shelf Sub-Tabs + Font Size Controls -->
+            <div class="flex-between mb-12" style="flex-wrap:wrap; gap:8px;">
+              <div class="flex-gap" id="religiousShelfTabs" style="flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm active-state" data-rel-shelf="mafatih">📖 مفاتيح الجنان (الأدعية والزيارات)</button>
+                <button type="button" class="btn btn-sm" data-rel-shelf="quran">🕋 القرآن الكريم (السور القصيرة)</button>
+                <button type="button" class="btn btn-sm" data-rel-shelf="fiqh">⚖️ رسالتي الفقهية المختصرة</button>
+                <button type="button" class="btn btn-sm" data-rel-shelf="mybooks">🔖 إشارة مرجعية وكتبي الخاصة</button>
+              </div>
+              <div class="flex-gap" aria-label="التحكم بحجم الخط">
+                <button type="button" class="btn btn-sm" id="relFontMinusBtn" title="تصغير الخط">A-</button>
+                <span class="badge badge-gold" id="relFontSizeLabel">100%</span>
+                <button type="button" class="btn btn-sm" id="relFontPlusBtn" title="تكبير الخط">A+</button>
+              </div>
+            </div>
+
+            <!-- Dynamic Religious Open-Book Content -->
+            <div id="religiousLibraryBody"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: HEALTH, BEAUTY & FITNESS (صحتي وجمالي) ==================== -->
     <section class="section-view" id="tab-health">
       <div class="bento-grid">
 
@@ -2860,6 +3047,41 @@
           <!-- Smart Ingredient Conflict Alert Banner -->
           <div class="skincare-conflict-banner hidden mb-12" id="skincareConflictBanner" role="alert"></div>
 
+          <!-- Interactive 19-Goal Product Selection Guide (Head to Toe) -->
+          <div class="glass-card-inner mb-12 skincare-goal-guide" id="skincareGoalGuideBox">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong>🧭 دليل اختيار المنتج حسب هدفي (19 حالة من الرأس إلى القدمين)</strong>
+                <div class="text-muted" style="font-size:0.8rem;">اختاري هدفكِ لتظهر المواد الفعالة الآمنة + تنبيه الأرتيكاريا + إضافة فورية للمقاضي</div>
+              </div>
+              <span class="badge badge-sky">19 حالة شاملة</span>
+            </div>
+            <div class="flex-gap mb-8" id="skincareGoalCatBar">
+              <button type="button" class="btn btn-sm active-state" data-goal-cat="all">✨ الكل (19)</button>
+              <button type="button" class="btn btn-sm" data-goal-cat="face">💧 الوجه والعيون والشفاه (6)</button>
+              <button type="button" class="btn btn-sm" data-goal-cat="body">🧴 الجسم والأطراف (7)</button>
+              <button type="button" class="btn btn-sm" data-goal-cat="hair">💆‍♀️ الفروة والشعر والأظافر والحماية (6)</button>
+            </div>
+            <div class="skincare-goal-buttons" id="skincareGoalButtons"></div>
+            <div class="skincare-goal-detail hidden mt-12" id="skincareGoalDetailPanel" aria-live="polite"></div>
+          </div>
+
+          <!-- Urticaria Triggers / Irritants Guard List -->
+          <div class="glass-card-inner mb-12 urticaria-triggers-box" id="urticariaTriggersBox">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong>🛡️ قائمة المهيّجات للأرتيكاريا (يُفضّل تجنبها)</strong>
+                <div class="text-muted" style="font-size:0.8rem;">مرجع سريع عند قراءة مكونات منتجات العناية والمكياج — قابلة للإضافة والحذف</div>
+              </div>
+              <span class="badge badge-peach" id="urticariaTriggersCountBadge">3 مهيّجات</span>
+            </div>
+            <div class="flex-gap mb-8" id="urticariaTriggersList"></div>
+            <div class="form-row">
+              <input type="text" id="newUrticariaTriggerInput" placeholder="أضيفي مكوناً مهيّجاً للأرتيكاريا (مثلاً: الزيوت العطرية، اللانولين، البارابين)..." />
+              <button type="button" class="btn btn-sm btn-peach" style="flex:0 0 auto;" id="addUrticariaTriggerBtn">+ إضافة مهيّج 🛡️</button>
+            </div>
+          </div>
+
           <!-- Care Plans Tabs + Add Custom Plan -->
           <div class="glass-card-inner mb-12">
             <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
@@ -2906,12 +3128,74 @@
                 <option value="thrice_weekly">📅 3 مرات أسبوعياً (مسائي)</option>
                 <option value="weekly">📅 مرة أسبوعياً</option>
               </select>
+              <select id="skinProdUrticariaSelect" style="flex:0.85 1 165px;" title="مستوى أمان المنتج للأرتيكاريا">
+                <option value="safe">🟢 آمن للأرتيكاريا</option>
+                <option value="caution">🟡 يُستخدم بحذر</option>
+                <option value="irritant">🔴 مهيّج / يُتجنب</option>
+              </select>
               <button type="button" class="btn btn-mint" style="flex:0 0 auto;" id="addSkinProdBtn">+ إضافة للبروتوكول ✨</button>
             </div>
           </div>
 
           <!-- Therapeutic Products List -->
           <div id="skincareProductsList" class="bento-grid skincare-products-grid"></div>
+        </article>
+
+        <!-- DIY Beauty Lab (Natural Homemade Skincare & Haircare Recipes) -->
+        <article class="glass-card featured span-12 diy-beauty-lab-card" id="diyBeautyLabCard">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="skincare-emblem">🧪</div>
+              <div>
+                <h2 class="card-title">🧪 مختبر وصفات العناية الطبيعية (DIY Beauty Lab)</h2>
+                <p class="card-sub">احفظي خلطاتكِ الطبيعية الآمنة للبشرة والشعر والأظافر مع رابط الفيديو المرجعي وإضافة المكونات للمقاضي بضغطة واحدة</p>
+              </div>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-mint" id="diyBeautyLabCountBadge">2 وصفة محفوظة</span>
+            </div>
+          </div>
+
+          <!-- Urticaria Guard Alert Banner -->
+          <div class="diy-urticaria-guard mb-12" role="note">
+            <span class="diy-guard-icon">🛡️</span>
+            <div>
+              <strong>تنبيه حارس الأرتيكاريا:</strong>
+              <span>استبدلي العطور الصناعية والزيوت العطرية المركّزة بزيوت حاملة نقية مثل <strong>زيت الجوجوبا</strong> و<strong>زيت اللوز الحلو</strong>، واحرصي دائماً على اختبار أي خلطة جديدة على جزء صغير من الجلد (Patch Test) لمدة 24 ساعة قبل الاستخدام الكامل.</span>
+            </div>
+          </div>
+
+          <!-- Add New DIY Recipe Form -->
+          <div class="glass-card-inner mb-12">
+            <div class="mb-8"><strong>✨ إضافة وصفة طبيعية جديدة للمختبر</strong></div>
+            <div class="form-row mb-8">
+              <input type="text" id="diyRecipeNameInput" placeholder="اسم الوصفة (مثلاً: ماسك السدر والزبادي، زيت الروزماري المخفف...)" />
+              <select id="diyRecipeCategorySelect" style="flex:0.65 1 140px;">
+                <option value="زيت جسم">🧴 زيت جسم</option>
+                <option value="مقشر لطيف">✨ مقشر لطيف</option>
+                <option value="ماسك شعر">💆‍♀️ ماسك شعر</option>
+                <option value="عناية أظافر">💅 عناية أظافر</option>
+              </select>
+              <input type="url" id="diyRecipeVideoInput" placeholder="رابط الفيديو المرجعي (تيك توك / يوتيوب - اختياري)..." />
+            </div>
+            <div class="form-row mb-8">
+              <textarea id="diyRecipeIngredientsInput" rows="2" placeholder="المكونات (افصلي بينها بفاصلة أو سطر جديد، مثلاً: زيت الجوجوبا، زيت اللوز الحلو، فيتامين E)..."></textarea>
+              <textarea id="diyRecipeStepsInput" rows="2" placeholder="طريقة التحضير والاستخدام وملاحظات الأمان..."></textarea>
+            </div>
+            <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+              <div class="flex-gap" id="diyBeautyFilterBar">
+                <button type="button" class="btn btn-sm active-state" data-diy-filter="all">الكل</button>
+                <button type="button" class="btn btn-sm" data-diy-filter="زيت جسم">🧴 زيت جسم</button>
+                <button type="button" class="btn btn-sm" data-diy-filter="مقشر لطيف">✨ مقشر لطيف</button>
+                <button type="button" class="btn btn-sm" data-diy-filter="ماسك شعر">💆‍♀️ ماسك شعر</button>
+                <button type="button" class="btn btn-sm" data-diy-filter="عناية أظافر">💅 عناية أظافر</button>
+              </div>
+              <button type="button" class="btn btn-mint" id="addDiyRecipeBtn">+ حفظ الوصفة في المختبر 🧪</button>
+            </div>
+          </div>
+
+          <!-- Saved DIY Recipes Grid -->
+          <div id="diyBeautyLabGrid" class="bento-grid" style="gap:12px;"></div>
         </article>
 
         <!-- Periodic Health Labs & Salon/Dental Care Budget Card (Synced with Fitness Tab) -->
@@ -2934,12 +3218,6 @@
 
           <div id="renewalsList" class="bento-grid" style="gap:10px;"></div>
         </article>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 7: FITNESS, INBODY & APPOINTMENTS ==================== -->
-    <section class="section-view" id="tab-fitness">
-      <div class="bento-grid">
 
         <!-- Planfit Shaping Plan (6 Weeks) + Face/Neck Routine + Back Reach Challenge -->
         <article class="glass-card featured span-6">
@@ -2951,6 +3229,7 @@
             <a href="https://planfit.ai/" target="_blank" rel="noopener" class="btn btn-sm btn-sky">فتح Planfit ↗</a>
           </div>
 
+          <div id="workoutsCycleBanner" class="workouts-cycle-banner hidden mb-12" aria-live="polite"></div>
           <div id="workoutsList" class="check-list mb-12"></div>
           <div class="form-row mb-12">
             <input type="text" id="newWorkoutInput" placeholder="أضيفي تمريناً جديداً (مثلاً: إطالة الكتفين 10 دقائق...)" />
@@ -3136,9 +3415,6 @@
             </div>
           </div>
         </article>
-
-        <!-- Daily Calories & Macros Tracker Card (Synced with Kitchen Tab) -->
-        <article class="glass-card featured span-12 calories-tracker-card" data-calories-card="fitness"></article>
 
         <!-- InBody Log, Smart Parser, Comparison & Interactive Line Chart -->
         <article class="glass-card span-12" id="inbodyCard">
@@ -3369,14 +3645,11 @@
 
           <div class="chart-box" id="weeklyHealthSvgBox"></div>
         </article>
-
-        <!-- Periodic Health Labs & Salon/Dental Care Budget Card (Synced with Health Tab) -->
-        <article class="glass-card featured span-12 periodic-health-care-card" data-periodic-health-card="fitness"></article>
       </div>
     </section>
 
-    <!-- ==================== TAB 8: WARDROBE & MAKEUP SHOPPING/RENEWAL ==================== -->
-    <section class="section-view" id="tab-wardrobe">
+    <!-- ==================== TAB 9: WARDROBE, ELEGANCE, INSPIRATION VAULT & SPOTS (خزنتي وأناقتي) ==================== -->
+    <section class="section-view" id="tab-vault">
       <div class="bento-grid">
         <!-- Wardrobe & Makeup Shopping / Renewal Schedule -->
         <article class="glass-card featured span-7">
@@ -3400,6 +3673,11 @@
             </div>
             <div class="form-row">
               <input type="date" id="shopRenewDateInput" style="flex:0.55 1 135px;" title="موعد الشراء أو التجديد" />
+              <select id="shopRenewUrticariaSelect" style="flex:0.75 1 155px;" title="مستوى أمان المنتج للأرتيكاريا">
+                <option value="safe">🟢 آمن للأرتيكاريا</option>
+                <option value="caution">🟡 يُستخدم بحذر</option>
+                <option value="irritant">🔴 مهيّج / يُتجنب</option>
+              </select>
               <input type="text" id="shopRenewNoteInput" placeholder="الميزانية / الماركة / ملاحظة (اختياري)..." />
               <button type="button" class="btn btn-primary" style="flex:0 0 auto;" id="addShopRenewBtn">+ إضافة موعد 🛍️</button>
             </div>
@@ -3470,12 +3748,7 @@
 
           <div id="closetAuditList" class="check-list"></div>
         </article>
-      </div>
-    </section>
 
-    <!-- ==================== TAB 9: INSPIRATION VAULT & MY SPOTS ==================== -->
-    <section class="section-view" id="tab-vault">
-      <div class="bento-grid">
         <!-- Header & Sleek Dual Sub-Tabs -->
         <article class="glass-card featured span-12">
           <div class="flex-between">
@@ -4137,15 +4410,15 @@
     </button>
     <button type="button" class="mobile-nav-btn" data-mobile-tab="planner">
       <span class="mobile-nav-icon">🗓️</span>
-      <span>المخطط</span>
+      <span>مخططي</span>
     </button>
     <button type="button" class="mobile-nav-btn" data-mobile-tab="kitchen">
       <span class="mobile-nav-icon">🍽️</span>
-      <span>المطبخ</span>
+      <span>مطبخي</span>
     </button>
-    <button type="button" class="mobile-nav-btn" data-mobile-tab="health">
-      <span class="mobile-nav-icon">🌸</span>
-      <span>الصحة</span>
+    <button type="button" class="mobile-nav-btn" data-mobile-tab="shopping">
+      <span class="mobile-nav-icon">🛒</span>
+      <span>مشترياتي</span>
     </button>
     <button type="button" class="mobile-nav-btn" id="mobileMoreBtn">
       <span class="mobile-nav-icon">☰</span>
@@ -4161,14 +4434,12 @@
         <button type="button" class="btn btn-icon btn-sm" id="closeMobileMoreBtn">✕</button>
       </div>
       <div class="mobile-more-grid">
-        <button type="button" class="btn" data-more-tab="spiritual">🕌 الروحانيات والصلاة</button>
-        <button type="button" class="btn work-only" data-more-tab="career">🎓 المسار وSTEP</button>
-        <button type="button" class="btn" data-more-tab="home">🐱 البيت والطبيعة</button>
-        <button type="button" class="btn" data-more-tab="finance">💰 المستشار المالي</button>
-        <button type="button" class="btn" data-more-tab="coffee">☕ الشاي والقهوة</button>
-        <button type="button" class="btn" data-more-tab="fitness">🧘‍♀️ اللياقة والمواعيد</button>
-        <button type="button" class="btn" data-more-tab="wardrobe">🛍️💄 الملابس والمكياج</button>
-        <button type="button" class="btn" data-more-tab="vault">✨📍 الإلهام والأماكن</button>
+        <button type="button" class="btn" data-more-tab="library">📚 مكتبتي</button>
+        <button type="button" class="btn" data-more-tab="health">🌸 صحتي وجمالي</button>
+        <button type="button" class="btn" data-more-tab="home">🏡 بيتي وقطتي</button>
+        <button type="button" class="btn work-only" data-more-tab="career">🎓 مساري وSTEP</button>
+        <button type="button" class="btn" data-more-tab="finance">💰 ماليتي</button>
+        <button type="button" class="btn" data-more-tab="vault">✨ خزنتي وأناقتي</button>
       </div>
     </div>
   </div>

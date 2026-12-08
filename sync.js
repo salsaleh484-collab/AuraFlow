@@ -170,6 +170,12 @@ window.AuraSync = (() => {
     if (merged.kitchen && !Array.isArray(merged.kitchen.waterPresets)) {
       merged.kitchen.waterPresets = base.kitchen.waterPresets;
     }
+    if (merged.kitchen && merged.kitchen.mealStyleMode !== 'healthy' && merged.kitchen.mealStyleMode !== 'flexible') {
+      merged.kitchen.mealStyleMode = 'healthy';
+    }
+    if (!Array.isArray(merged.shoppingWishlist)) {
+      merged.shoppingWishlist = [];
+    }
 
     // Ensure Reverse Tamara array stays intact
     if (merged.finance && !Array.isArray(merged.finance.reverseTamara)) {
@@ -460,6 +466,63 @@ window.AuraSync = (() => {
             merged.health.skincareProtocol.products.push({ ...bp, appliedDates: [] });
           }
         });
+      }
+      if (!Array.isArray(merged.health.skincareProtocol.urticariaTriggers)) {
+        merged.health.skincareProtocol.urticariaTriggers = [
+          'العطور القوية (Fragrance/Parfum)',
+          'الكحول المجفف',
+          'المقشرات القاسية'
+        ];
+      }
+    }
+
+    // Ensure DIY Beauty Lab (`health.diyBeautyLab`) stays intact across backups & cloud sync
+    if (merged.health) {
+      const parsedDiy = parsed.health && parsed.health.diyBeautyLab;
+      if (Array.isArray(parsedDiy)) {
+        merged.health.diyBeautyLab = parsedDiy
+          .filter((r) => r && typeof r === 'object' && r.name)
+          .map((r, idx) => ({
+            id: r.id || `diy-${idx + 1}`,
+            name: String(r.name || '').trim(),
+            category: String(r.category || 'زيت جسم'),
+            videoUrl: typeof r.videoUrl === 'string' ? r.videoUrl : '',
+            ingredients: Array.isArray(r.ingredients) ? r.ingredients.map((i) => String(i || '').trim()).filter(Boolean) : [],
+            steps: typeof r.steps === 'string' ? r.steps : '',
+            urticariaNote: typeof r.urticariaNote === 'string' ? r.urticariaNote : ''
+          }));
+      } else {
+        merged.health.diyBeautyLab = [
+          {
+            id: 'diy-winter-body-oil',
+            name: 'زيت الجسم الشتوي للترطيب العميق والحريري (آمن للأرتيكاريا)',
+            category: 'زيت جسم',
+            videoUrl: '',
+            ingredients: [
+              'زيت اللوز الحلو النقي (نصف كوب)',
+              'زيت الجوجوبا الطبيعي (ربع كوب)',
+              'فيتامين E - توكوفيرول (كبسولتان)',
+              'زبدة شيا خام غير معطرة (ملعقة اختيارية)'
+            ],
+            steps:
+              'اخلطي زيت اللوز الحلو مع زيت الجوجوبا ومحتوى كبسولتي فيتامين E في عبوة زجاجية داكنة محكمة الإغلاق. يُطبّق مباشرة على بشرة رطبة بعد الاستحمام الدافئ لحبس الترطيب ومنح الجسم نعومة حريرية بدون أي عطور مهيّجة.',
+            urticariaNote: 'خالٍ تماماً من العطور الصناعية والزيوت العطرية المركّزة — اختبري نقطة صغيرة على الساعد قبل الاستخدام الكامل.'
+          },
+          {
+            id: 'diy-nails-jojoba-oil',
+            name: 'زيت تقوية الأظافر واليدين بالجوجوبا وفيتامين E',
+            category: 'عناية أظافر',
+            videoUrl: '',
+            ingredients: [
+              'زيت الجوجوبا النقي (ملعقتان كبيرتان)',
+              'زيت اللوز الحلو النقي (ملعقة صغيرة)',
+              'زيت فيتامين E (كبسولتان)'
+            ],
+            steps:
+              'امزجي زيت الجوجوبا مع زيت اللوز الحلو وزيت فيتامين E في عبوة بفرشاة أو قطّارة نظيفة. دلّكي قطرة واحدة حول كل ظفر والجلد المحيط به واليدين يومياً قبل النوم لتقوية الأظافر ومنع الجفاف والتكسر.',
+            urticariaNote: 'زيوت حاملة نقية ولطيفة جداً على البشرة الحساسة وخالية من العطور.'
+          }
+        ];
       }
     }
 

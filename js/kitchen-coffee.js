@@ -379,6 +379,14 @@
     const k = App.state.kitchen;
     renderPrepStorageGuide();
     $$('[data-mealprep]').forEach((b) => b.classList.toggle('active', b.dataset.mealprep === k.mealPrepMode));
+    const mealStyle = k.mealStyleMode === 'flexible' ? 'flexible' : 'healthy';
+    $$('[data-mealstyle]').forEach((b) => b.classList.toggle('active', b.dataset.mealstyle === mealStyle));
+    if ($('#mealStyleDesc')) {
+      $('#mealStyleDesc').textContent =
+        mealStyle === 'flexible'
+          ? 'تحضير بالطريقة المعتادة اللذيذة بدون تقييد (مع الالتزام ببصمتكِ الغذائية)'
+          : 'تحضير خفيف بالفرن/الشوي وتقليل الدهون والسكر';
+    }
     $('#myMealsText').value = k.myMeals || '';
     $('#husbandMealsText').value = k.husbandMeals || '';
     $('#mealsLastUpdated').textContent = `تحديث جدولي: ${k.lastUpdatedMy || 'لم يُحدّث بعد'} | تحديث جدول زوجي: ${k.lastUpdatedHusband || 'لم يُحدّث بعد'}`;
@@ -1792,6 +1800,20 @@
         App.state.kitchen.mealPrepMode = btn.dataset.mealprep;
         saveState();
         renderKitchen();
+      });
+    });
+
+    $$('[data-mealstyle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.mealstyle === 'flexible' ? 'flexible' : 'healthy';
+        App.state.kitchen.mealStyleMode = mode;
+        saveState();
+        renderKitchen();
+        showToast(
+          mode === 'flexible'
+            ? '😋 تم تفعيل أسلوب الوجبات: مرن / على راحتي — سيُراعى في اقتراحات Google AI!'
+            : '🥗 تم تفعيل أسلوب الوجبات: بأكثر طريقة صحية — سيُراعى في اقتراحات Google AI!'
+        );
       });
     });
 
@@ -3567,6 +3589,7 @@
         const payload = {
           title,
           category: $('#bookRecipeCatSelect')?.value || RECIPE_BOOKS_CONFIG[activeRecipeBookKey].categories[0],
+          prepStyle: ($('#bookRecipeStyleSelect')?.value === 'normal') ? 'normal' : 'healthy',
           prepTime: ($('#bookRecipeTimeInput')?.value || '').trim(),
           ingredients: ($('#bookRecipeIngredientsInput')?.value || '').trim(),
           steps: ($('#bookRecipeStepsInput')?.value || '').trim(),
@@ -3685,16 +3708,76 @@
           }
         }
       });
+      let marginAutoSaveTimer = null;
+      $('#openBookSpreadContainer').addEventListener('input', (e) => {
+        if (!e.target || e.target.id !== 'openBookMarginNotesInput') return;
+        const recId = e.target.dataset.bookNotesRecId;
+        if (!recId) return;
+        clearTimeout(marginAutoSaveTimer);
+        marginAutoSaveTimer = setTimeout(() => {
+          const books = ensureRecipeBooksState();
+          const rec = (books[activeRecipeBookKey] || []).find((r) => String(r.id) === recId);
+          if (rec) {
+            rec.notes = e.target.value;
+            saveState();
+          }
+        }, 350);
+      });
     }
 
-    // Shortcut buttons to open a specific book from anywhere (Sourdough / Coffee tab)
+    // Kitchen Quick-Add Recipe Form -> saves directly into My Library (#tab-library)
+    const populateKitchenQuickBookCats = () => {
+      const bookSel = $('#kqRecipeBookSelect');
+      const catSel = $('#kqRecipeCatSelect');
+      if (!bookSel || !catSel) return;
+      const cfg = RECIPE_BOOKS_CONFIG[bookSel.value] || RECIPE_BOOKS_CONFIG.meals;
+      catSel.innerHTML = cfg.categories.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+    };
+    populateKitchenQuickBookCats();
+    if ($('#kqRecipeBookSelect')) {
+      $('#kqRecipeBookSelect').addEventListener('change', populateKitchenQuickBookCats);
+    }
+    if ($('#kqSaveRecipeBtn')) {
+      $('#kqSaveRecipeBtn').addEventListener('click', (e) => {
+        const title = ($('#kqRecipeTitleInput') && $('#kqRecipeTitleInput').value.trim()) || '';
+        if (!title) return showToast('📖 اكتبي اسم الوصفة أولاً لحفظها في مكتبتي');
+        const targetBook = ($('#kqRecipeBookSelect') && $('#kqRecipeBookSelect').value) || 'meals';
+        const cfg = RECIPE_BOOKS_CONFIG[targetBook] || RECIPE_BOOKS_CONFIG.meals;
+        const category = ($('#kqRecipeCatSelect') && $('#kqRecipeCatSelect').value) || cfg.categories[0];
+        const prepStyle = ($('#kqRecipeStyleSelect') && $('#kqRecipeStyleSelect').value === 'normal') ? 'normal' : 'healthy';
+        const ingredients = ($('#kqRecipeIngredientsInput') && $('#kqRecipeIngredientsInput').value.trim()) || '';
+        const steps = ($('#kqRecipeStepsInput') && $('#kqRecipeStepsInput').value.trim()) || '';
+
+        const books = ensureRecipeBooksState();
+        books[targetBook].unshift({
+          id: 'rb-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          title,
+          category,
+          prepStyle,
+          prepTime: '',
+          ingredients,
+          steps,
+          notes: '',
+          createdAt: todayISO()
+        });
+        if ($('#kqRecipeTitleInput')) $('#kqRecipeTitleInput').value = '';
+        if ($('#kqRecipeIngredientsInput')) $('#kqRecipeIngredientsInput').value = '';
+        if ($('#kqRecipeStepsInput')) $('#kqRecipeStepsInput').value = '';
+        saveState();
+        renderRecipeBooks();
+        burstSparkles(e.clientX, e.clientY);
+        showToast(`📚 تم حفظ «${title}» مباشرة في ${cfg.title}!`);
+      });
+    }
+
+    // Shortcut buttons to open a specific book directly in My Library (#tab-library)
     document.addEventListener('click', (e) => {
       const jumpBtn = e.target.closest('[data-open-recipe-book]');
       if (!jumpBtn) return;
       activeRecipeBookKey = jumpBtn.dataset.openRecipeBook || 'meals';
       activeRecipeBookCat = 'all';
       activeRecipeBookPage = 0;
-      if (App.switchTab) App.switchTab('kitchen');
+      if (App.switchTab) App.switchTab('library');
       renderRecipeBooks();
       setTimeout(() => {
         const card = $('#recipeBooksCard');
@@ -3974,6 +4057,9 @@
     $('#bookRecipeEditId').value = recipe ? String(recipe.id) : '';
     $('#bookRecipeTitleInput').value = recipe ? recipe.title || '' : '';
     if (catSel) catSel.value = recipe && recipe.category ? recipe.category : cfg.categories[0];
+    if ($('#bookRecipeStyleSelect')) {
+      $('#bookRecipeStyleSelect').value = recipe && recipe.prepStyle === 'normal' ? 'normal' : 'healthy';
+    }
     $('#bookRecipeTimeInput').value = recipe ? recipe.prepTime || '' : '';
     $('#bookRecipeIngredientsInput').value = recipe ? recipe.ingredients || '' : '';
     $('#bookRecipeStepsInput').value = recipe ? recipe.steps || '' : '';
@@ -4000,6 +4086,15 @@
     $$('#recipeBooksTabs [data-book-key]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.bookKey === activeRecipeBookKey);
     });
+
+    const isReligious = activeRecipeBookKey === 'religious';
+    if ($('#recipeBooksWorkspace')) $('#recipeBooksWorkspace').classList.toggle('hidden', isReligious);
+    if ($('#libraryRecipeActions')) $('#libraryRecipeActions').classList.toggle('hidden', isReligious);
+    if ($('#religiousLibraryWorkspace')) $('#religiousLibraryWorkspace').classList.toggle('hidden', !isReligious);
+    if (isReligious) {
+      if (App.renderReligiousLibrary) App.renderReligiousLibrary();
+      return;
+    }
 
     const cfg = RECIPE_BOOKS_CONFIG[activeRecipeBookKey] || RECIPE_BOOKS_CONFIG.meals;
     const catBar = $('#recipeBookCatPills');
@@ -4057,6 +4152,7 @@
             <div>
               <div class="flex-gap mb-4" style="flex-wrap:wrap;">
                 <span class="badge badge-gold">${escapeHtml(rec.category || cfg.categories[0])}</span>
+                <span class="badge ${rec.prepStyle === 'normal' ? 'badge-plum' : 'badge-mint'}">${rec.prepStyle === 'normal' ? '😋 عادية' : '🥗 صحية'}</span>
                 ${rec.prepTime ? `<span class="badge badge-sky">⏱️ ${escapeHtml(rec.prepTime)}</span>` : ''}
               </div>
               <h3 class="open-book-recipe-title">${escapeHtml(rec.title)}</h3>
@@ -4098,9 +4194,10 @@
           </div>
           <textarea
             id="openBookMarginNotesInput"
+            data-book-notes-rec-id="${escapeHtml(rec.id)}"
             class="open-book-margin-textarea"
             rows="7"
-            placeholder="دوّني تعديلاتكِ الخاصة هنا (مثلاً: تقليل السكر، إضافة قرفة، رأي زوجي في الطعم...)"
+            placeholder="دوّني تعديلاتكِ الخاصة هنا (تُحفظ تلقائياً ✨)..."
           >${escapeHtml(rec.notes || '')}</textarea>
           <div class="text-muted mt-8" style="font-size:0.76rem;">
             ✨ يُحفظ هامش الصفحة تلقائياً ضمن نسختكِ الاحتياطية والمزامنة السحابية.
@@ -4255,7 +4352,578 @@
       .join('');
   };
 
+  // =========================================================================
+  // Independent Lightweight Shopping Hub (#tab-shopping) + Wishlist
+  // =========================================================================
+  const SHOP_CATEGORIES = [
+    { key: 'kitchen', label: '🥗 مقاضي المطبخ' },
+    { key: 'cleaning', label: '🧴 منظفات البيت' },
+    { key: 'pharmacy', label: '💊 صيدلية وعناية' },
+    { key: 'cat', label: '🐱 مستلزمات القطة' },
+    { key: 'fashion', label: '👗💄 ملابس ومكياج' },
+    { key: 'crafts', label: '🎨 خامات وهدايا' }
+  ];
+
+  const SHOP_CAT_MAP = Object.fromEntries(SHOP_CATEGORIES.map((c) => [c.key, c.label]));
+  let activeShopCatFilter = 'all';
+
+  const inferGroceryCategory = (g) => {
+    if (g && g.category && SHOP_CAT_MAP[g.category]) return g.category;
+    const t = String((g && g.text) || '').toLowerCase();
+    if (/قطة|قطتي|ليتر|رمل|كات|أكل قطط|خدّاشة/.test(t)) return 'cat';
+    if (/مطهر|معقم|منظف|صابون|مذيب دهون|أكياس قمامة|قفازات|ملمع زجاج|مناديل مطبخ|تنظيف/.test(t)) return 'cleaning';
+    if (/صيدلية|فيتامين|مكمل|عناية بالبشرة|خلطة:|بانثينول|سيراميد|يوريا|واقي شمس|سيروم|كولاجين|أرتيكاريا|دواء|مرهم|شامبو|أسنان/.test(t)) return 'pharmacy';
+    if (/مكياج|ماسكارا|فاونديشن|عباية|ملابس|حذاء|حقيبة|عطر|إكسسوار|روج/.test(t)) return 'fashion';
+    if (/خامات|رسم|شمع|شموع|هدية|هدايا|تغليف|ألوان|إبداع/.test(t)) return 'crafts';
+    return 'kitchen';
+  };
+
+  const mapWishlistCatToShopCat = (wlCat) => {
+    if (wlCat === 'ملابس/عبايات') return 'fashion';
+    if (wlCat === 'مكياج وعناية') return 'pharmacy';
+    if (wlCat === 'بيت وديكور') return 'cleaning';
+    if (wlCat === 'هدايا') return 'crafts';
+    return 'crafts';
+  };
+
+  const ensureShoppingWishlist = () => {
+    if (!Array.isArray(App.state.shoppingWishlist)) {
+      App.state.shoppingWishlist = [];
+    }
+    return App.state.shoppingWishlist;
+  };
+
+  const daysUntilDate = (isoStr) => {
+    if (!isoStr) return null;
+    const dt = new Date(isoStr + 'T00:00:00');
+    if (isNaN(dt.getTime())) return null;
+    const now = new Date();
+    const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((dt - todayMid) / 86400000);
+  };
+
+  const collectAutoShortages = () => {
+    const shortages = [];
+    const s = App.state;
+
+    // 1. Kitchen Pantry
+    ((s.kitchen && s.kitchen.pantry && s.kitchen.pantry.categories) || []).forEach((cat) => {
+      (cat.items || []).forEach((it) => {
+        if (it && (it.status === 'out' || it.status === 'low') && it.name) {
+          shortages.push({
+            id: `pantry:${cat.id}:${it.id || it.name}`,
+            name: it.name,
+            status: it.status,
+            source: 'مخزون المطبخ',
+            category: 'kitchen'
+          });
+        }
+      });
+    });
+
+    // 2. Apartment Cleaning Supplies
+    ((s.home && s.home.cleaningSupplies) || []).forEach((cs) => {
+      if (cs && (cs.status === 'out' || cs.status === 'low') && cs.name) {
+        shortages.push({
+          id: `clean:${cs.id || cs.name}`,
+          name: cs.name,
+          status: cs.status,
+          source: 'منظفات الشقة',
+          category: 'cleaning'
+        });
+      }
+    });
+
+    // 3. Happy Slimming Specialist Stock
+    ((s.health && s.health.specialistStock) || []).forEach((sp) => {
+      if (sp && (sp.status === 'out' || sp.status === 'low') && sp.name) {
+        shortages.push({
+          id: `spec:${sp.id || sp.name}`,
+          name: sp.name,
+          status: sp.status,
+          source: 'الرشاقة السعيدة',
+          category: 'pharmacy'
+        });
+      }
+    });
+
+    return shortages.sort((a, b) => (a.status === 'out' ? 0 : 1) - (b.status === 'out' ? 0 : 1));
+  };
+
+  const collectUpcomingRenewals14 = () => {
+    const upcoming = [];
+    const s = App.state;
+
+    // Health Periodic Renewals
+    ((s.health && s.health.renewals) || []).forEach((r) => {
+      if (!r || !r.name) return;
+      const base = new Date((r.lastRenewed || todayISO()) + 'T00:00:00');
+      if (isNaN(base.getTime())) return;
+      const next = new Date(base);
+      next.setDate(next.getDate() + (Number(r.cycleDays) || 30));
+      const iso = `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, '0')}-${String(next.getDate()).padStart(2, '0')}`;
+      const rem = daysUntilDate(iso);
+      if (rem !== null && rem <= 14) {
+        upcoming.push({
+          type: 'health',
+          id: r.id,
+          name: r.name,
+          label: 'تجديد صحي/دوري',
+          rem
+        });
+      }
+    });
+
+    // Wardrobe & Makeup Shopping Renewals
+    ((s.wardrobe && s.wardrobe.shoppingRenewals) || []).forEach((item) => {
+      if (!item || item.purchased || !item.date) return;
+      const rem = daysUntilDate(item.date);
+      if (rem !== null && rem <= 14) {
+        upcoming.push({
+          type: 'wardrobe',
+          id: item.id,
+          name: item.name,
+          label: item.category || 'مكياج وتجميل',
+          rem
+        });
+      }
+    });
+
+    return upcoming.sort((a, b) => a.rem - b.rem);
+  };
+
+  const renderShopping = () => {
+    const listEl = $('#shoppingMainList');
+    if (!listEl) return;
+
+    const groceries = (App.state.kitchen && Array.isArray(App.state.kitchen.groceries)) ? App.state.kitchen.groceries : [];
+
+    // Update category filter counts (active unchecked items)
+    const counts = { all: 0, kitchen: 0, cleaning: 0, pharmacy: 0, cat: 0, fashion: 0, crafts: 0 };
+    groceries.forEach((g) => {
+      if (!g.done) {
+        const cat = inferGroceryCategory(g);
+        counts.all += 1;
+        counts[cat] = (counts[cat] || 0) + 1;
+      }
+    });
+    Object.entries(counts).forEach(([k, v]) => {
+      const el = document.querySelector(`[data-cat-cnt="${k}"]`);
+      if (el) el.textContent = v;
+    });
+
+    const filtered = groceries
+      .filter((g) => activeShopCatFilter === 'all' || inferGroceryCategory(g) === activeShopCatFilter)
+      .sort((a, b) => (a.done === b.done ? 0 : a.done ? 1 : -1));
+
+    listEl.innerHTML = filtered.length
+      ? filtered
+          .map((g) => {
+            const catKey = inferGroceryCategory(g);
+            const catLabel = SHOP_CAT_MAP[catKey] || '🥗 مقاضي المطبخ';
+            const ownerLabel = g.owner === 'husband' ? '👨 زوجي' : '👩 لي';
+            return `
+          <div class="check-item shop-check-item ${g.done ? 'checked' : ''}">
+            <div class="check-left" data-shop-toggle="${g.id}">
+              <span class="custom-check">${g.done ? '✓' : ''}</span>
+              <div>
+                <div class="check-text">${escapeHtml(g.text)}</div>
+                <div class="flex-gap mt-4">
+                  <span class="badge badge-sky" style="font-size:0.72rem;">${catLabel}</span>
+                  <span class="badge ${g.owner === 'husband' ? 'badge-gold' : 'badge-plum'}" style="font-size:0.72rem;">${ownerLabel}</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm" data-shop-del="${g.id}" title="حذف">✕</button>
+          </div>`;
+          })
+          .join('')
+      : '<p class="text-muted" style="padding:8px 0;">السلة نظيفة حالياً في هذا القسم ✨ أضيفي أول غرض من الشريط العلوي أو من النواقص التلقائية.</p>';
+
+    // 2. Render Auto Stock Shortages
+    const shortagesBox = $('#shoppingAutoShortagesList');
+    if (shortagesBox) {
+      const shortages = collectAutoShortages();
+      if ($('#shoppingShortagesCountBadge')) {
+        $('#shoppingShortagesCountBadge').textContent = `${shortages.length} نواقص`;
+      }
+      const activeNames = new Set(groceries.filter((g) => !g.done).map((g) => String(g.text || '').trim().toLowerCase()));
+      shortagesBox.innerHTML = shortages.length
+        ? shortages
+            .map((sh) => {
+              const alreadyInCart = activeNames.has(sh.name.trim().toLowerCase());
+              return `
+            <div class="check-item shortage-row">
+              <div>
+                <strong>${escapeHtml(sh.name)}</strong>
+                <div class="flex-gap mt-4">
+                  <span class="badge ${sh.status === 'out' ? 'badge-peach' : 'badge-gold'}" style="font-size:0.72rem;">${sh.status === 'out' ? '🔴 نفد' : '🟡 قارب'}</span>
+                  <span class="text-muted" style="font-size:0.76rem;">${escapeHtml(sh.source)}</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-sm ${alreadyInCart ? 'btn-mint' : 'btn-gold'}" data-shortage-add-name="${escapeHtml(sh.name)}" data-shortage-add-cat="${sh.category}" ${alreadyInCart ? 'disabled' : ''}>
+                ${alreadyInCart ? '✓ بالسلة' : '+ للسلة 🛒'}
+              </button>
+            </div>`;
+            })
+            .join('')
+        : '<p class="text-muted">مخزون المطبخ والمنظفات والرشاقة مكتمل حالياً ولا توجد نواقص 🟢✨</p>';
+    }
+
+    // 3. Render Upcoming Renewals (<= 14 days)
+    const renBox = $('#shoppingUpcomingRenewalsList');
+    if (renBox) {
+      const upcoming = collectUpcomingRenewals14();
+      if ($('#shoppingRenewalsCountBadge')) {
+        $('#shoppingRenewalsCountBadge').textContent = `${upcoming.length} قريبة`;
+      }
+      renBox.innerHTML = upcoming.length
+        ? upcoming
+            .map((r) => {
+              const badgeTxt = r.rem < 0 ? `متأخر ${Math.abs(r.rem)} يوم` : r.rem === 0 ? 'اليوم!' : `متبقي ${r.rem} يوم`;
+              return `
+            <div class="check-item">
+              <div>
+                <strong>${escapeHtml(r.name)}</strong>
+                <div class="flex-gap mt-4">
+                  <span class="badge ${r.rem <= 3 ? 'badge-peach' : 'badge-gold'}" style="font-size:0.72rem;">⏳ ${badgeTxt}</span>
+                  <span class="text-muted" style="font-size:0.76rem;">${escapeHtml(r.label)}</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-sm btn-mint" data-shop-renew-done="${r.type}:${r.id}">✓ تم الشراء</button>
+            </div>`;
+            })
+            .join('')
+        : '<p class="text-muted">لا توجد تجديدات مستحقة خلال الـ 14 يوماً القادمة ✨</p>';
+    }
+
+    // 4. Render Wishlist (قائمة أخطط لشرائه)
+    const wlGrid = $('#shoppingWishlistGrid');
+    if (wlGrid) {
+      const wl = ensureShoppingWishlist();
+      if ($('#shoppingWishlistCountBadge')) {
+        $('#shoppingWishlistCountBadge').textContent = `${wl.length} غرض`;
+      }
+      const sorted = [...wl].sort((a, b) => ((a.priority === 'soon' ? 0 : 1) - (b.priority === 'soon' ? 0 : 1)));
+      wlGrid.innerHTML = sorted.length
+        ? sorted
+            .map((item) => {
+              const storeRaw = String(item.store || '').trim();
+              const isUrl = /^https?:\/\//i.test(storeRaw) || /^(www\.)/i.test(storeRaw);
+              const safeHref = isUrl ? (/^https?:\/\//i.test(storeRaw) ? storeRaw : 'https://' + storeRaw) : '';
+              const priceNum = Number(item.price) || 0;
+              return `
+            <div class="wishlist-item-card span-6">
+              <div class="flex-between mb-8" style="align-items:flex-start; gap:8px;">
+                <div>
+                  <div class="flex-gap mb-4">
+                    <span class="badge badge-plum">${escapeHtml(item.category || 'أخرى')}</span>
+                    <span class="badge ${item.priority === 'soon' ? 'badge-gold' : 'badge-mint'}">${item.priority === 'soon' ? '⭐ قريباً' : '🌿 لاحقاً'}</span>
+                    ${priceNum > 0 ? `<span class="badge badge-sky">💰 ${priceNum} ر.س</span>` : ''}
+                  </div>
+                  <strong style="font-size:0.98rem;">${escapeHtml(item.name)}</strong>
+                  ${
+                    storeRaw
+                      ? `<div class="text-muted mt-4" style="font-size:0.8rem;">🏪 ${
+                          safeHref
+                            ? `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" class="text-gold">فتح الرابط / المتجر ↗</a>`
+                            : escapeHtml(storeRaw)
+                        }</div>`
+                      : ''
+                  }
+                </div>
+                <button type="button" class="btn btn-sm" data-wl-del="${item.id}" title="حذف">✕</button>
+              </div>
+              <div class="wishlist-smart-actions">
+                <button type="button" class="btn btn-sm btn-mint" data-wl-to-grocery="${item.id}">🛒 نقل للمقاضي العاجلة</button>
+                <button type="button" class="btn btn-sm btn-gold" data-wl-to-impulse="${item.id}">⏳ صندوق الـ 72 ساعة</button>
+                <button type="button" class="btn btn-sm btn-plum" data-wl-to-tamara="${item.id}">💳 تمارا المعكوسة (4 دفعات)</button>
+              </div>
+            </div>`;
+            })
+            .join('')
+        : '<div class="span-12"><p class="text-muted">قائمة «أخطط لشرائه» فارغة حالياً — دوّني هنا الأغراض المستقبلية لتخطيطها بذكاء دون تسرّع 🎁✨</p></div>';
+    }
+  };
+
+  const bindShoppingEvents = () => {
+    const addQuickShopItem = (e) => {
+      const inp = $('#shopQuickItemInput');
+      const text = inp ? inp.value.trim() : '';
+      if (!text) return showToast('🛒 اكتبي اسم الغرض أولاً');
+      const category = ($('#shopQuickCatSelect') && $('#shopQuickCatSelect').value) || 'kitchen';
+      const owner = ($('#shopQuickOwnerSelect') && $('#shopQuickOwnerSelect').value) || 'mine';
+      App.state.kitchen.groceries = App.state.kitchen.groceries || [];
+      App.state.kitchen.groceries.unshift({
+        id: Date.now() + Math.random(),
+        text,
+        owner,
+        category,
+        done: false
+      });
+      if (inp) inp.value = '';
+      saveState();
+      renderKitchen();
+      renderShopping();
+      if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      showToast(`🛒 تمت إضافة "${text}" إلى المقاضي!`);
+    };
+
+    if ($('#shopQuickAddBtn')) {
+      $('#shopQuickAddBtn').addEventListener('click', addQuickShopItem);
+    }
+    if ($('#shopQuickItemInput')) {
+      $('#shopQuickItemInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addQuickShopItem(e);
+        }
+      });
+    }
+
+    if ($('#shopCategoryFilterBar')) {
+      $('#shopCategoryFilterBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-shop-cat]');
+        if (!btn) return;
+        activeShopCatFilter = btn.dataset.shopCat || 'all';
+        $$('#shopCategoryFilterBar [data-shop-cat]').forEach((b) => b.classList.toggle('active-state', b === btn));
+        renderShopping();
+      });
+    }
+
+    if ($('#shopCopyWhatsappBtn')) {
+      $('#shopCopyWhatsappBtn').addEventListener('click', async () => {
+        const active = (App.state.kitchen.groceries || []).filter((g) => !g.done);
+        if (!active.length) return showToast('القائمة فارغة حالياً — لا توجد أغراض لنسخها 🛒');
+        const grouped = {};
+        active.forEach((g) => {
+          const cat = inferGroceryCategory(g);
+          if (!grouped[cat]) grouped[cat] = [];
+          const tag = g.owner === 'husband' ? ' (زوجي 👨)' : '';
+          grouped[cat].push(`▫️ ${g.text}${tag}`);
+        });
+        const lines = ['🛒 *قائمة مشتريات AuraFlow:*', ''];
+        SHOP_CATEGORIES.forEach((c) => {
+          if (grouped[c.key] && grouped[c.key].length) {
+            lines.push(`*${c.label}:*`);
+            lines.push(...grouped[c.key]);
+            lines.push('');
+          }
+        });
+        const finalTxt = lines.join('\n').trim();
+        try {
+          await navigator.clipboard.writeText(finalTxt);
+          showToast('📲 تم نسخ قائمة المشتريات مرتبة للواتساب بنجاح!');
+        } catch {
+          window.prompt('انسخي القائمة للواتساب:', finalTxt);
+        }
+      });
+    }
+
+    if ($('#shopAiOrganizeBtn')) {
+      $('#shopAiOrganizeBtn').addEventListener('click', () => {
+        const active = (App.state.kitchen.groceries || []).filter((g) => !g.done);
+        if (!active.length) return showToast('أضيفي أغراضاً للقائمة أولاً لترتيبها 🤖');
+        const mine = active.filter((g) => g.owner !== 'husband').map((g) => `${g.text} [${SHOP_CAT_MAP[inferGroceryCategory(g)]}]`);
+        const his = active.filter((g) => g.owner === 'husband').map((g) => `${g.text} [${SHOP_CAT_MAP[inferGroceryCategory(g)]}]`);
+        const prompt = `ادمج لي قائمة مشترياتي ومشتريات زوجي ورتبها حسب أقسام السوبرماركت والصيدلية بدون تكرار لتكون سهلة وسريعة أثناء التسوق:\nمشترياتي: ${mine.join('، ') || 'لا يوجد'}\nمشتريات زوجي: ${his.join('، ') || 'لا يوجد'}`;
+        if (App.triggerGoogleAI) App.triggerGoogleAI(prompt, 'دمج وترتيب المشتريات');
+      });
+    }
+
+    if ($('#shopClearDoneBtn')) {
+      $('#shopClearDoneBtn').addEventListener('click', () => {
+        const list = App.state.kitchen.groceries || [];
+        const removed = list.filter((g) => g.done);
+        if (!removed.length) return showToast('لا توجد أغراض مشتراة لتنظيفها 🧹');
+        App.state.kitchen.groceries = list.filter((g) => !g.done);
+        saveState();
+        renderKitchen();
+        renderShopping();
+        showToast(`🧹 تم تنظيف ${removed.length} غرض مشترى`, {
+          onUndo: () => {
+            App.state.kitchen.groceries = [...App.state.kitchen.groceries, ...removed];
+            saveState();
+            renderKitchen();
+            renderShopping();
+          }
+        });
+      });
+    }
+
+    if ($('#shoppingMainList')) {
+      $('#shoppingMainList').addEventListener('click', (e) => {
+        const toggleEl = e.target.closest('[data-shop-toggle]');
+        if (toggleEl) {
+          const item = (App.state.kitchen.groceries || []).find((g) => String(g.id) === toggleEl.dataset.shopToggle);
+          if (item) {
+            item.done = !item.done;
+            if (item.done) burstSparkles(e.clientX, e.clientY);
+            saveState();
+            renderKitchen();
+            renderShopping();
+          }
+          return;
+        }
+        const delEl = e.target.closest('[data-shop-del]');
+        if (delEl) {
+          App.state.kitchen.groceries = (App.state.kitchen.groceries || []).filter((g) => String(g.id) !== delEl.dataset.shopDel);
+          saveState();
+          renderKitchen();
+          renderShopping();
+        }
+      });
+    }
+
+    if ($('#shoppingAutoShortagesList')) {
+      $('#shoppingAutoShortagesList').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-shortage-add-name]');
+        if (!btn) return;
+        const name = btn.dataset.shortageAddName;
+        const cat = btn.dataset.shortageAddCat || 'kitchen';
+        addToGroceries(name, 'mine', cat);
+        burstSparkles(e.clientX, e.clientY);
+      });
+    }
+
+    if ($('#shoppingUpcomingRenewalsList')) {
+      $('#shoppingUpcomingRenewalsList').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-shop-renew-done]');
+        if (!btn) return;
+        const [type, rawId] = btn.dataset.shopRenewDone.split(':');
+        if (type === 'health') {
+          const r = ((App.state.health && App.state.health.renewals) || []).find((x) => String(x.id) === rawId);
+          if (r) {
+            r.lastRenewed = todayISO();
+            saveState();
+            burstSparkles(e.clientX, e.clientY);
+            if (App.renderHealth) App.renderHealth();
+            renderShopping();
+            showToast(`✅ تم تصفير عداد تجديد "${r.name}" بنجاح!`);
+          }
+        } else if (type === 'wardrobe') {
+          const item = ((App.state.wardrobe && App.state.wardrobe.shoppingRenewals) || []).find((x) => String(x.id) === rawId);
+          if (item) {
+            item.purchased = true;
+            saveState();
+            burstSparkles(e.clientX, e.clientY);
+            if (App.renderWardrobe) App.renderWardrobe();
+            if (App.renderOverview) App.renderOverview();
+            renderShopping();
+            showToast(`✅ تم تسجيل شراء / تجديد "${item.name}"!`);
+          }
+        }
+      });
+    }
+
+    // Wishlist Add & 3 Smart Buttons
+    if ($('#addWishlistBtn')) {
+      $('#addWishlistBtn').addEventListener('click', (e) => {
+        const name = ($('#wishlistNameInput') && $('#wishlistNameInput').value.trim()) || '';
+        if (!name) return showToast('🎁 اكتبي اسم الغرض أولاً');
+        const category = ($('#wishlistCatSelect') && $('#wishlistCatSelect').value) || 'أخرى';
+        const price = Math.max(0, Number($('#wishlistPriceInput') && $('#wishlistPriceInput').value) || 0);
+        const store = ($('#wishlistStoreInput') && $('#wishlistStoreInput').value.trim()) || '';
+        const priority = ($('#wishlistPrioritySelect') && $('#wishlistPrioritySelect').value) || 'soon';
+
+        const wl = ensureShoppingWishlist();
+        wl.unshift({
+          id: 'wl-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          name,
+          category,
+          price,
+          store,
+          priority
+        });
+        if ($('#wishlistNameInput')) $('#wishlistNameInput').value = '';
+        if ($('#wishlistPriceInput')) $('#wishlistPriceInput').value = '';
+        if ($('#wishlistStoreInput')) $('#wishlistStoreInput').value = '';
+        saveState();
+        renderShopping();
+        burstSparkles(e.clientX, e.clientY);
+        showToast(`🎁 تمت إضافة "${name}" إلى قائمة أخطط لشرائه!`);
+      });
+    }
+
+    if ($('#shoppingWishlistGrid')) {
+      $('#shoppingWishlistGrid').addEventListener('click', (e) => {
+        const wl = ensureShoppingWishlist();
+        const toGroc = e.target.closest('[data-wl-to-grocery]');
+        if (toGroc) {
+          const item = wl.find((x) => x.id === toGroc.dataset.wlToGrocery);
+          if (item) {
+            addToGroceries(item.name, 'mine', mapWishlistCatToShopCat(item.category));
+            App.state.shoppingWishlist = wl.filter((x) => x.id !== item.id);
+            saveState();
+            renderShopping();
+            burstSparkles(e.clientX, e.clientY);
+          }
+          return;
+        }
+
+        const toImpulse = e.target.closest('[data-wl-to-impulse]');
+        if (toImpulse) {
+          const item = wl.find((x) => x.id === toImpulse.dataset.wlToImpulse);
+          if (item) {
+            App.state.finance = App.state.finance || defaultState().finance;
+            App.state.finance.impulseBox = App.state.finance.impulseBox || [];
+            App.state.finance.impulseBox.unshift({
+              id: Date.now(),
+              name: item.name,
+              price: Number(item.price) || 0,
+              addedAt: Date.now()
+            });
+            App.state.shoppingWishlist = wl.filter((x) => x.id !== item.id);
+            saveState();
+            if (App.renderFinance) App.renderFinance();
+            renderShopping();
+            burstSparkles(e.clientX, e.clientY);
+            showToast(`⏳ تم نقل "${item.name}" إلى صندوق الـ 72 ساعة في الماليتي!`);
+          }
+          return;
+        }
+
+        const toTamara = e.target.closest('[data-wl-to-tamara]');
+        if (toTamara) {
+          const item = wl.find((x) => x.id === toTamara.dataset.wlToTamara);
+          if (item) {
+            let totalPrice = Number(item.price) || 0;
+            if (totalPrice <= 0) {
+              const asked = window.prompt(`أدخلي السعر الإجمالي لـ "${item.name}" (ر.س) لتقسيمه على 4 دفعات:`, '');
+              if (asked === null) return;
+              totalPrice = Math.max(0, Number(asked) || 0);
+              if (totalPrice <= 0) return showToast('أدخلي سعراً صحيحاً أكبر من 0 لتقسيمه في تمارا المعكوسة 💳');
+            }
+            App.state.finance = App.state.finance || defaultState().finance;
+            App.state.finance.reverseTamara = App.state.finance.reverseTamara || [];
+            App.state.finance.reverseTamara.unshift({
+              id: Date.now(),
+              name: item.name,
+              totalPrice,
+              paidMonths: [false, false, false, false]
+            });
+            App.state.shoppingWishlist = wl.filter((x) => x.id !== item.id);
+            saveState();
+            if (App.renderFinance) App.renderFinance();
+            renderShopping();
+            burstSparkles(e.clientX, e.clientY);
+            showToast(`💳 تم تقسيم "${item.name}" (${totalPrice} ر.س ÷ 4 دفعات) في تمارا المعكوسة!`);
+          }
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-wl-del]');
+        if (delBtn) {
+          App.state.shoppingWishlist = wl.filter((x) => x.id !== delBtn.dataset.wlDel);
+          saveState();
+          renderShopping();
+        }
+      });
+    }
+  };
+
   App.renderKitchen = renderKitchen;
+  App.renderShopping = renderShopping;
   App.renderSourdoughPantry = renderSourdoughPantry;
   App.renderDailyCalories = renderDailyCalories;
   App.renderFoodWisdom = renderFoodWisdom;
@@ -4264,8 +4932,10 @@
   App.renderCoffee = renderCoffee;
 
   App.registerRenderer(renderKitchen);
+  App.registerRenderer(renderShopping);
   App.registerRenderer(renderRecipeBooks);
   App.registerRenderer(renderHerbalPharmacy);
   App.registerRenderer(renderCoffee);
   App.registerBinder(bindKitchenCoffeeEvents);
+  App.registerBinder(bindShoppingEvents);
 })();

@@ -106,8 +106,9 @@ window.AuraApp = (() => {
       }
     ],
 
-    // Quick Ideas
+    // Quick Ideas & Shopping Wishlist
     ideas: [],
+    shoppingWishlist: [],
 
     // Win Jar
     wins: [],
@@ -340,6 +341,7 @@ window.AuraApp = (() => {
     // Kitchen, Dessert, Smart Hydration & Groceries
     kitchen: {
       mealPrepMode: 'full', // 'full' | 'split'
+      mealStyleMode: 'healthy', // 'healthy' | 'flexible'
       myMeals: '',
       husbandMeals: '',
       lastUpdatedMy: '',
@@ -1236,20 +1238,27 @@ window.AuraApp = (() => {
   };
   App.applyModes = applyModes;
 
-  const PRIMARY_MOBILE_TABS = new Set(['overview', 'planner', 'kitchen', 'health']);
+  const PRIMARY_MOBILE_TABS = new Set(['overview', 'planner', 'kitchen', 'shopping']);
+  const TAB_ALIASES = {
+    spiritual: 'planner',
+    coffee: 'kitchen',
+    fitness: 'health',
+    wardrobe: 'vault'
+  };
 
   const switchTab = (tabName) => {
-    $$('.nav-tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === tabName));
-    $$('.section-view').forEach((s) => s.classList.toggle('active', s.id === `tab-${tabName}`));
-    document.body.classList.toggle('on-overview-tab', tabName === 'overview');
+    const targetTab = TAB_ALIASES[tabName] || tabName;
+    $$('.nav-tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === targetTab));
+    $$('.section-view').forEach((s) => s.classList.toggle('active', s.id === `tab-${targetTab}`));
+    document.body.classList.toggle('on-overview-tab', targetTab === 'overview');
 
     // Sync Mobile Bottom Nav active state
     $$('#mobileBottomNav [data-mobile-tab]').forEach((b) => {
-      b.classList.toggle('active', b.dataset.mobileTab === tabName);
+      b.classList.toggle('active', b.dataset.mobileTab === targetTab);
     });
     const moreBtn = $('#mobileMoreBtn');
     if (moreBtn) {
-      moreBtn.classList.toggle('active', !PRIMARY_MOBILE_TABS.has(tabName));
+      moreBtn.classList.toggle('active', !PRIMARY_MOBILE_TABS.has(targetTab));
     }
     const moreSheet = $('#mobileMoreSheet');
     if (moreSheet) moreSheet.classList.remove('open');
@@ -1261,13 +1270,16 @@ window.AuraApp = (() => {
   // =========================================================================
   // Shared Grocery Helpers
   // =========================================================================
-  const addToGroceries = (text, owner = 'mine') => {
+  const addToGroceries = (text, owner = 'mine', category = '') => {
     const clean = String(text || '').trim();
     if (!clean) return;
     App.state.kitchen.groceries = App.state.kitchen.groceries || [];
-    App.state.kitchen.groceries.unshift({ id: Date.now() + Math.random(), text: clean, owner, done: false });
+    const entry = { id: Date.now() + Math.random(), text: clean, owner, done: false };
+    if (category) entry.category = category;
+    App.state.kitchen.groceries.unshift(entry);
     saveState();
     if (App.renderKitchen) App.renderKitchen();
+    if (App.renderShopping) App.renderShopping();
     showToast(`🛒 تمت إضافة "${clean}" إلى قائمة المقاضي الذكية!`);
   };
   App.addToGroceries = addToGroceries;
@@ -1511,7 +1523,7 @@ window.AuraApp = (() => {
         type: 'موعد 📅',
         title: a.title,
         sub: a.date || '',
-        tab: 'fitness',
+        tab: 'health',
         searchText: `${a.title} ${a.date || ''} موعد`.toLowerCase()
       });
     });
@@ -1551,7 +1563,7 @@ window.AuraApp = (() => {
         type: 'مقاضي 🛒',
         title: g.text,
         sub: g.done ? '✓ تم الشراء' : g.owner === 'husband' ? 'قائمة زوجي' : 'قائمة مقاضيي',
-        tab: 'kitchen',
+        tab: 'shopping',
         searchText: `${g.text} مقاضي مشتريات`.toLowerCase()
       });
     });
@@ -1576,7 +1588,7 @@ window.AuraApp = (() => {
         type: 'تمرين يومي 💪',
         title: w.name,
         sub: w.done ? '✓ منجز اليوم' : 'اللياقة والتمارين',
-        tab: 'fitness',
+        tab: 'health',
         searchText: `${w.name} تمرين لياقة رياضة`.toLowerCase()
       });
     });
@@ -1631,7 +1643,7 @@ window.AuraApp = (() => {
         type: 'صيدلية الأعشاب 🍵',
         title: h.name,
         sub: `${sLabel} • ${availLabel}${h.benefits ? ' • ' + h.benefits : ''}`,
-        tab: 'coffee',
+        tab: 'kitchen',
         searchText: `${h.name} ${h.benefits || ''} ${(h.conditions || []).join(' ')} ${sLabel} ${availLabel} شاي عشبة اعشاب أرتيكاريا`.toLowerCase()
       });
     });
@@ -1676,7 +1688,7 @@ window.AuraApp = (() => {
         type: 'وصفة قهوة / شاي ☕',
         title: r.name,
         sub: `${r.type || ''} ${r.notes || ''}`.trim(),
-        tab: 'coffee',
+        tab: 'kitchen',
         searchText: `${r.name} ${r.type || ''} ${r.notes || ''} قهوة شاي وصفة`.toLowerCase()
       });
     });
@@ -3027,9 +3039,17 @@ window.AuraApp = (() => {
       const allHerbs = Array.from(new Set([...herbalItems, ...availableHerbs, ...teaRecipes]));
       const herbsStr = allHerbs.length ? allHerbs.join('، ') : 'شاي فيدا، الأعشاب المتوفرة في المطبخ';
 
+      // Meal preparation style preference (Healthy vs Flexible)
+      const mealStyleMode = k.mealStyleMode === 'flexible' ? 'flexible' : 'healthy';
+      const mealStyleDirective =
+        mealStyleMode === 'flexible'
+          ? '😋 أسلوب تحضير الوجبات المختار لليوم: مرن / على راحتي — اقترح أطباقاً لذيذة ومريحة بالطريقة المعتادة بدون تقييد صارم مع الالتزام ببصمتي الغذائية والضوابط الفقهية.'
+          : '🥗 أسلوب تحضير الوجبات المختار لليوم: بأكثر طريقة صحية — التزم بالتحضير الخفيف بالفرن أو الشوي أو المقلاة الصحية مع تقليل الدهون والزيوت والسكريات المضافة.';
+
       // Shared dynamic context block (strictly excludes InBody & daily calories for meal/plan prompts)
       const dynamicContextBlock = [
         `🧭 الوضع النشط حالياً: ${activeModeStr}`,
+        mealStyleDirective,
         `⚖️ الضوابط الفقهية الجعفرية الإلزامية: ${fiqhRule}.`,
         `🫙 المكونات المتوفرة حالياً في مخزون مطبخي (🟢 متوفر):\n${pantryStr}`,
         `🍞 فائض خميرة الساوردو المتاح (Discard): ${discardGrams} جم`,

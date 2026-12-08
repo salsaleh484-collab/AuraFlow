@@ -1,35 +1,35 @@
 # الكود المصدري الكامل لمشروع AuraFlow
 
-يحتوي هذا الملف المرجعي الموحّد على **الكود المصدري الكامل والمحدّث** لجميع ملفات مشروع **AuraFlow** بصيغته الحية الحالية بعد جميع التعديلات والتقسيمات (بما في ذلك مجلد `js/` وتحديثات التقويم الجعفري وضوابط الفقه الجعفري، وتنظيف لوحتي، والتصنيف التلقائي لمخزون المطبخ، ومتتبع السعرات والماكروز، والربط الديناميكي مع Google AI Mode، والتحليل الدوري الصحي وجدول العناية بالأسعار، والاقتراح الذكي للمناسبات، وحكمة الغذاء، و`auraflow-cache-v45`) دون أي اختصار أو حذف.
+يحتوي هذا الملف المرجعي الموحّد على **الكود المصدري الكامل والمحدّث** لجميع ملفات مشروع **AuraFlow** بصيغته الحية الحالية بعد جميع التعديلات والتقسيمات (بما في ذلك مجلد `js/` وتحديثات مظهر Dark Pastel وتنظيف واجهة لوحتي، والتقويم الجعفري وضوابط الفقه الجعفري، والتصنيف التلقائي لمخزون المطبخ، ومتتبع السعرات والماكروز، والربط الديناميكي مع Google AI Mode، والتحليل الدوري الصحي وجدول العناية بالأسعار، والاقتراح الذكي للمناسبات، وحكمة الغذاء، و`auraflow-cache-v47`) دون أي اختصار أو حذف.
 
 - **عدد ملفات الكود المضمّنة:** 11 ملفاً
-- **إجمالي عدد الأسطر:** 27002 سطر
-- **الحجم الإجمالي للأكواد:** 1183 كيلوبايت
-- **ملاحظة:** الملفات الرسومية الثنائية (`icon-192.png`، `icon-512.png`) وملف إعدادات Git (`.gitattributes`) غير مضمّنة كنص برمجي.
+- **إجمالي عدد الأسطر:** 31624 سطر
+- **الحجم الإجمالي للأكواد:** 1390.32 كيلوبايت (حوالي 1390 كيلوبايت)
+- **ملاحظة:** الملفات الرسومية الثنائية (`icon-192.png`، `icon-512.png`، `icon-light.png`) وملف إعدادات Git (`.gitattributes`) غير مضمّنة كنص برمجي.
 
 ## فهرس المحتويات
 
 | # | اسم الملف ومساره | الوصف | عدد الأسطر | الحجم |
 |---:|---|---|---:|---:|
-| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق (لوحتي، الروحانيات، المخطط، البيت، المالية، المطبخ، الصحة، اللياقة، الخزنة) | 4065 | 238.56 KB |
-| 2 | [`styles.css`](#2-stylescss) | تنسيقات نظام الزجاج السائل، المظهران (النهاري باستيل والفيكتوري)، بطاقات المناسبات والفقه، والتجاوب مع الجوال | 5868 | 133.68 KB |
-| 3 | [`js/core.js`](#3-jscorejs) | النواة الأساسية للتطبيق، الحالة الافتراضية، التنقل، الطقس، الأجواء، نقطة تنبيه النسخ الاحتياطي، وربط Gemini الديناميكي | 3238 | 144.71 KB |
-| 4 | [`js/planner-spiritual.js`](#4-jsplanner-spiritualjs) | المخطط اليومي والأسبوعي، المسار وSTEP، مواقيت صلاة الأحساء، التقويم الهجري الجعفري (-1 يوم)، وبطاقة المناسبات | 3078 | 134.43 KB |
-| 5 | [`js/home-finance.js`](#5-jshome-financejs) | إدارة البيت، العناية بالقطة والطبيعة، والمستشار المالي والمحفظة المزدوجة | 1782 | 78.42 KB |
-| 6 | [`js/kitchen-coffee.js`](#6-jskitchen-coffeejs) | المطبخ، جداول الوجبات، بصمتي في الأكل بفلترة الفقه الجعفري، التصنيف التلقائي والتعبئة السريعة، السعرات والماكروز، الساوردو، والشاي والقهوة | 3531 | 165.08 KB |
-| 7 | [`js/health-lifestyle.js`](#7-jshealth-lifestylejs) | الصحة والمكملات، اللياقة والمواعيد، الملابس والمكياج، الإلهام والأماكن، والمزامنة الصحية | 3458 | 159.67 KB |
-| 8 | [`spiritual-data.js`](#8-spiritual-datajs) | بيانات التقويم الهجري الثلاثي، الأدعية والزيارات والأذكار، المناسبات الدينية، وضوابط الفقه الجعفري في الطعام | 876 | 82.43 KB |
-| 9 | [`sync.js`](#9-syncjs) | طبقة التخزين المحلي والمزامنة السحابية والترحيل الآمن للإعدادات وتصدير/استيراد JSON | 1021 | 43.81 KB |
-| 10 | [`sw.js`](#10-swjs) | ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v45) | 58 | 1.46 KB |
-| 11 | [`manifest.json`](#11-manifestjson) | إعدادات تطبيق الويب التقدمي (PWA Manifest) والأيقونات | 27 | 0.76 KB |
+| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق (لوحتي المنقّحة، الروحانيات، المخطط، البيت، المالية، المطبخ، الصحة، اللياقة، الخزنة) | 4485 | 270.00 KB |
+| 2 | [`styles.css`](#2-stylescss) | تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، بطاقات المناسبات والفقه، والتجاوب مع الجوال | 6763 | 155.10 KB |
+| 3 | [`js/core.js`](#3-jscorejs) | النواة الأساسية للتطبيق، الحالة الافتراضية، التنقل، الطقس، الأجواء، نقطة تنبيه النسخ الاحتياطي، وربط Gemini الديناميكي | 3622 | 160.07 KB |
+| 4 | [`js/planner-spiritual.js`](#4-jsplanner-spiritualjs) | المخطط اليومي والأسبوعي، المسار وSTEP، مواقيت صلاة الأحساء، التقويم الهجري الجعفري (-1 يوم)، وبطاقة المناسبات | 3459 | 151.35 KB |
+| 5 | [`js/home-finance.js`](#5-jshome-financejs) | إدارة البيت، العناية بالقطة والطبيعة، والمستشار المالي والمحفظة المزدوجة | 1898 | 84.30 KB |
+| 6 | [`js/kitchen-coffee.js`](#6-jskitchen-coffeejs) | المطبخ، جداول الوجبات، بصمتي في الأكل بفلترة الفقه الجعفري، التصنيف التلقائي والتعبئة السريعة، السعرات والماكروز، الساوردو، والشاي والقهوة | 4941 | 226.54 KB |
+| 7 | [`js/health-lifestyle.js`](#7-jshealth-lifestylejs) | الصحة والمكملات، اللياقة والمواعيد، الملابس والمكياج، الإلهام والأماكن، والمزامنة الصحية | 4266 | 200.53 KB |
+| 8 | [`spiritual-data.js`](#8-spiritual-datajs) | بيانات التقويم الهجري الثلاثي، الأدعية والزيارات والأذكار، المناسبات الدينية، وضوابط الفقه الجعفري في الطعام | 958 | 90.07 KB |
+| 9 | [`sync.js`](#9-syncjs) | طبقة التخزين المحلي والمزامنة السحابية والترحيل الآمن للإعدادات وتصدير/استيراد JSON | 1148 | 50.12 KB |
+| 10 | [`sw.js`](#10-swjs) | ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v47) | 58 | 1.48 KB |
+| 11 | [`manifest.json`](#11-manifestjson) | إعدادات تطبيق الويب التقدمي (PWA Manifest) والأيقونات | 26 | 0.76 KB |
 
 ---
 
 ## 1. index.html
 
 - **المسار:** `index.html`
-- **الوصف:** الهيكل الرئيسي وواجهات التطبيق (لوحتي، الروحانيات، المخطط، البيت، المالية، المطبخ، الصحة، اللياقة، الخزنة)
-- **عدد الأسطر:** 4065 سطر | **الحجم:** 238.56 KB
+- **الوصف:** الهيكل الرئيسي وواجهات التطبيق (لوحتي المنقّحة، الروحانيات، المخطط، البيت، المالية، المطبخ، الصحة، اللياقة، الخزنة)
+- **عدد الأسطر:** 4485 سطر | **الحجم:** 270.00 KB
 
 ```html
 <!DOCTYPE html>
@@ -37,7 +37,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0F1E2E" />
+  <meta name="theme-color" content="#FDFBF7" />
   <meta name="description" content="AuraFlow — لوحة التحكم الشخصية التفاعلية بنظام الزجاج السائل لإدارة اليوم، الأهداف، القطة، المالية، المطبخ، الصحة، واللياقة." />
   <title>AuraFlow | لوحتي الشخصية</title>
 
@@ -46,7 +46,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
 
-  <!-- Arabic & Victorian Serif Fonts -->
+  <!-- Arabic & Serif Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
@@ -60,7 +60,6 @@
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
   </div>
-  <div class="victorian-filigree" aria-hidden="true"></div>
 
   <!-- Hidden Reusable Cute Companion SVG Symbols -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -126,7 +125,7 @@
     <header class="glass-card featured smart-header">
       <div class="header-top-row">
         <div class="brand-wrap">
-          <img src="./icon-192.png" alt="AuraFlow" class="brand-icon" />
+          <img src="./icon-light.png" alt="AuraFlow" class="brand-icon" />
           <div>
             <h1 class="brand-title">AuraFlow</h1>
             <p class="brand-subtitle" id="todayGreeting">مساحتك اللطيفة للتوازن والإنجاز بهدوء ✨</p>
@@ -149,8 +148,8 @@
             🎯 وضع التركيز
           </button>
 
-          <!-- Dual Theme Switcher -->
-          <button type="button" class="btn btn-gold" id="themeToggleBtn" title="تبديل المظهر">
+          <!-- Dual Theme Switcher (Pastel / Dark Pastel) -->
+          <button type="button" class="btn btn-gold" id="themeToggleBtn" title="تبديل المظهر (نهاري باستيل / دارك باستيل)">
             <span id="themeToggleIcon">☀️</span>
             <span id="themeToggleLabel">نهاري باستيل</span>
           </button>
@@ -309,20 +308,18 @@
       </div>
     </div>
 
-    <!-- ==================== NAVIGATION TABS ==================== -->
+    <!-- ==================== NAVIGATION TABS (9 PRIORITY TABS) ==================== -->
     <nav class="nav-tabs" id="mainNav" aria-label="أقسام التطبيق">
       <button type="button" class="nav-tab active" data-tab="overview">✨ لوحتي</button>
-      <button type="button" class="nav-tab" data-tab="spiritual">🕌 الروحانيات والصلاة</button>
-      <button type="button" class="nav-tab" data-tab="planner">🗓️ المخطط اليومي</button>
-      <button type="button" class="nav-tab work-only" data-tab="career">🎓 المسار وSTEP</button>
-      <button type="button" class="nav-tab" data-tab="home">🐱 البيت والطبيعة</button>
-      <button type="button" class="nav-tab" data-tab="finance">💰 المستشار المالي</button>
-      <button type="button" class="nav-tab" data-tab="kitchen">🍽️ المطبخ والماء</button>
-      <button type="button" class="nav-tab" data-tab="coffee">☕ الشاي والقهوة</button>
-      <button type="button" class="nav-tab" data-tab="health">🌸 الصحة والمكملات</button>
-      <button type="button" class="nav-tab" data-tab="fitness">🧘‍♀️ اللياقة والمواعيد</button>
-      <button type="button" class="nav-tab" data-tab="wardrobe">🛍️💄 الملابس والمكياج</button>
-      <button type="button" class="nav-tab" data-tab="vault">✨📍 الإلهام والأماكن</button>
+      <button type="button" class="nav-tab" data-tab="planner">🗓️ مخططي وروحي</button>
+      <button type="button" class="nav-tab" data-tab="kitchen">🍽️ مطبخي ومشروباتي</button>
+      <button type="button" class="nav-tab" data-tab="shopping">🛒 مشترياتي والمقاضي</button>
+      <button type="button" class="nav-tab" data-tab="library">📚 مكتبتي</button>
+      <button type="button" class="nav-tab" data-tab="health">🌸 صحتي وجمالي</button>
+      <button type="button" class="nav-tab" data-tab="home">🏡 بيتي وقطتي</button>
+      <button type="button" class="nav-tab work-only" data-tab="career">🎓 مساري وSTEP</button>
+      <button type="button" class="nav-tab" data-tab="finance">💰 ماليتي</button>
+      <button type="button" class="nav-tab" data-tab="vault">✨ خزنتي وأناقتي</button>
     </nav>
 
     <!-- ==================== TAB 0: BENTO OVERVIEW ==================== -->
@@ -379,13 +376,107 @@
       </div>
 
       <div class="bento-grid" id="overviewActiveGrid">
+
+        <!-- Weekly Progress & Weekend Reward Card -->
+        <article class="glass-card featured span-4" id="overviewGoalsCard" data-dynamic-card="goals" data-overview-widget="goals">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="companion-avatar">
+                <svg width="38" height="38"><use href="#svg-panda"></use></svg>
+              </div>
+              <div>
+                <h2 class="card-title">تقدّم الأسبوع ومكافأة الويكند</h2>
+                <p class="card-sub">الوصول إلى 70% يفتح قسيمة المكافأة 🎁</p>
+              </div>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-mint hidden" id="overviewGoalsDoneBadge">✅ مكتمل</span>
+              <span class="badge" id="streakBadge">🔥 سلسلة 1 يوم</span>
+            </div>
+          </div>
+
+          <div class="flex-between">
+            <div class="ring-wrap">
+              <svg class="ring-svg" width="96" height="96" viewBox="0 0 96 96">
+                <circle class="ring-bg" cx="48" cy="48" r="39"></circle>
+                <circle class="ring-fg" id="overviewWeekRing" cx="48" cy="48" r="39" stroke-dasharray="245" stroke-dashoffset="245"></circle>
+              </svg>
+              <div class="ring-label" id="overviewWeekPct">0%</div>
+            </div>
+
+            <div style="flex:1; min-width: 170px;">
+              <div class="flex-between mb-8">
+                <span class="text-muted">إنجاز اليوم</span>
+                <strong id="overviewTodayCount">0 / 4 أهداف</strong>
+              </div>
+              <div class="progress-track mb-12">
+                <div class="progress-fill" id="overviewWeekBar" style="width:0%"></div>
+              </div>
+              <div id="weekendVoucherBox" class="glass-card-inner text-muted" style="font-size:0.82rem;">
+                🎁 تابعي بخطوات صغيرة للوصول إلى 70% وفتح قسيمة مكافأة نهاية الأسبوع!
+              </div>
+            </div>
+          </div>
+
+          <div class="flex-between mt-12">
+            <button type="button" class="btn btn-sm btn-gold" id="freshStartOverviewBtn">✨ بداية جديدة من هذه اللحظة</button>
+            <button type="button" class="btn btn-sm" data-goto="planner">فتح المخطط ←</button>
+          </div>
+        </article>
+
+        <!-- Quick Glass Water Tracker Widget -->
+        <article class="glass-card span-4" id="overviewWaterCard" data-dynamic-card="water" data-overview-widget="water">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">💧 أمواج الماء</h2>
+              <p class="card-sub" id="overviewWaterGoalSub">الهدف: 2.5 لتر</p>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-mint hidden" id="overviewWaterDoneBadge">✅ اكتمل الهدف</span>
+              <strong class="text-gold" id="overviewWaterText">0 مل</strong>
+            </div>
+          </div>
+          <div class="water-vessel" style="height:125px;">
+            <div class="water-level" id="overviewWaterLevel"></div>
+            <div class="water-overlay-info">
+              <strong style="font-size:1.25rem;" id="overviewWaterPct">0%</strong>
+              <span class="text-muted" style="font-size:0.76rem;">انتعاش البحر الزجاجي 🌊</span>
+            </div>
+          </div>
+          <div class="flex-between mt-12">
+            <button type="button" class="btn btn-sm btn-sky" id="quickAddWaterBtn">+ 250 مل 🥛</button>
+            <button type="button" class="btn btn-sm" id="quickResetWaterBtn">تصفير</button>
+          </div>
+        </article>
+
+        <!-- Kitten Quick Status & Pre-Arrival Prep Mode -->
+        <article class="glass-card span-4" id="overviewCatCard" data-dynamic-card="cat" data-overview-widget="cat">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="companion-avatar">
+                <svg width="38" height="38"><use href="#svg-kitten"></use></svg>
+              </div>
+              <div>
+                <h2 class="card-title" id="overviewCatCardTitle">بانتظار استلام قطتي 🐱</h2>
+                <p class="card-sub" id="overviewCatCardSub">وضع التجهيز والاستعداد</p>
+              </div>
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <span class="badge badge-peach" id="overviewCatStatusBadge">⏳ بانتظار الوصول</span>
+              <span class="badge badge-gold hidden" id="overviewCatCountdownBadge"></span>
+              <span class="badge badge-mint hidden" id="overviewCatDoneBadge">✅ مكتمل</span>
+              <button type="button" class="btn btn-sm" data-goto="home">التفاصيل ←</button>
+            </div>
+          </div>
+          <div id="overviewCatSummary" class="check-list"></div>
+        </article>
         <!-- Smart Compact Spiritual Strip (Next Prayer) -->
         <article class="glass-card span-12 overview-spiritual-strip" id="overviewSpiritualStrip" data-overview-widget="spiritualStrip">
           <div class="flex-between" style="flex-wrap:wrap; gap:10px;">
             <div class="flex-gap" style="flex-wrap:wrap;">
               <strong id="overviewNextPrayerText">🕌 جاري حساب الصلاة القادمة...</strong>
             </div>
-            <button type="button" class="btn btn-sm btn-mint" data-goto="spiritual">🕌 الروحانيات والصلاة ←</button>
+            <button type="button" class="btn btn-sm btn-mint" data-goto="planner">🕌 مخططي وروحي ←</button>
           </div>
         </article>
 
@@ -415,7 +506,7 @@
             </div>
             <div class="flex-gap">
               <button type="button" class="btn btn-sm btn-mint" id="overviewSyncHealthBtn">🔄 مزامنة الآن</button>
-              <button type="button" class="btn btn-sm" data-goto="fitness">اللياقة ←</button>
+              <button type="button" class="btn btn-sm" data-goto="health">صحتي وجمالي ←</button>
             </div>
           </div>
 
@@ -468,100 +559,6 @@
             <button type="button" class="btn btn-sm btn-gold" id="saveEveningSummaryBtn">✨ حفظ في خزنة الامتنان</button>
           </div>
           <div class="evening-stats-row" id="eveningSummaryStats"></div>
-        </article>
-
-        <!-- Weekly Progress & Weekend Reward Card -->
-        <article class="glass-card featured span-5" id="overviewGoalsCard" data-dynamic-card="goals" data-overview-widget="goals">
-          <div class="card-head">
-            <div class="card-title-wrap">
-              <div class="companion-avatar">
-                <svg width="38" height="38"><use href="#svg-panda"></use></svg>
-              </div>
-              <div>
-                <h2 class="card-title">تقدّم الأسبوع ومكافأة الويكند</h2>
-                <p class="card-sub">الوصول إلى 70% يفتح قسيمة المكافأة 🎁</p>
-              </div>
-            </div>
-            <div class="flex-gap">
-              <span class="badge badge-mint hidden" id="overviewGoalsDoneBadge">✅ مكتمل</span>
-              <span class="badge" id="streakBadge">🔥 سلسلة 1 يوم</span>
-            </div>
-          </div>
-
-          <div class="flex-between">
-            <div class="ring-wrap">
-              <svg class="ring-svg" width="96" height="96" viewBox="0 0 96 96">
-                <circle class="ring-bg" cx="48" cy="48" r="39"></circle>
-                <circle class="ring-fg" id="overviewWeekRing" cx="48" cy="48" r="39" stroke-dasharray="245" stroke-dashoffset="245"></circle>
-              </svg>
-              <div class="ring-label" id="overviewWeekPct">0%</div>
-            </div>
-
-            <div style="flex:1; min-width: 170px;">
-              <div class="flex-between mb-8">
-                <span class="text-muted">إنجاز اليوم</span>
-                <strong id="overviewTodayCount">0 / 4 أهداف</strong>
-              </div>
-              <div class="progress-track mb-12">
-                <div class="progress-fill" id="overviewWeekBar" style="width:0%"></div>
-              </div>
-              <div id="weekendVoucherBox" class="glass-card-inner text-muted" style="font-size:0.82rem;">
-                🎁 تابعي بخطوات صغيرة للوصول إلى 70% وفتح قسيمة مكافأة نهاية الأسبوع!
-              </div>
-            </div>
-          </div>
-
-          <div class="flex-between mt-12">
-            <button type="button" class="btn btn-sm btn-gold" id="freshStartOverviewBtn">✨ بداية جديدة من هذه اللحظة</button>
-            <button type="button" class="btn btn-sm" data-goto="planner">فتح المخطط ←</button>
-          </div>
-        </article>
-
-        <!-- Quick Glass Water Tracker Widget -->
-        <article class="glass-card span-3" id="overviewWaterCard" data-dynamic-card="water" data-overview-widget="water">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">💧 أمواج الماء</h2>
-              <p class="card-sub" id="overviewWaterGoalSub">الهدف: 2.5 لتر</p>
-            </div>
-            <div class="flex-gap">
-              <span class="badge badge-mint hidden" id="overviewWaterDoneBadge">✅ اكتمل الهدف</span>
-              <strong class="text-gold" id="overviewWaterText">0 مل</strong>
-            </div>
-          </div>
-          <div class="water-vessel" style="height:125px;">
-            <div class="water-level" id="overviewWaterLevel"></div>
-            <div class="water-overlay-info">
-              <strong style="font-size:1.25rem;" id="overviewWaterPct">0%</strong>
-              <span class="text-muted" style="font-size:0.76rem;">انتعاش البحر الزجاجي 🌊</span>
-            </div>
-          </div>
-          <div class="flex-between mt-12">
-            <button type="button" class="btn btn-sm btn-sky" id="quickAddWaterBtn">+ 250 مل 🥛</button>
-            <button type="button" class="btn btn-sm" id="quickResetWaterBtn">تصفير</button>
-          </div>
-        </article>
-
-        <!-- Kitten Quick Status & Pre-Arrival Prep Mode -->
-        <article class="glass-card span-4" id="overviewCatCard" data-dynamic-card="cat" data-overview-widget="cat">
-          <div class="card-head">
-            <div class="card-title-wrap">
-              <div class="companion-avatar">
-                <svg width="38" height="38"><use href="#svg-kitten"></use></svg>
-              </div>
-              <div>
-                <h2 class="card-title" id="overviewCatCardTitle">بانتظار استلام قطتي 🐱</h2>
-                <p class="card-sub" id="overviewCatCardSub">وضع التجهيز والاستعداد</p>
-              </div>
-            </div>
-            <div class="flex-gap" style="flex-wrap:wrap;">
-              <span class="badge badge-peach" id="overviewCatStatusBadge">⏳ بانتظار الوصول</span>
-              <span class="badge badge-gold hidden" id="overviewCatCountdownBadge"></span>
-              <span class="badge badge-mint hidden" id="overviewCatDoneBadge">✅ مكتمل</span>
-              <button type="button" class="btn btn-sm" data-goto="home">التفاصيل ←</button>
-            </div>
-          </div>
-          <div id="overviewCatSummary" class="check-list"></div>
         </article>
 
         <!-- Dual Wallet Quick Snapshot -->
@@ -618,7 +615,7 @@
               <h2 class="card-title">📅 المواعيد القادمة وSTEP</h2>
               <p class="card-sub">عدّ تنازلي واضح</p>
             </div>
-            <button type="button" class="btn btn-sm" data-goto="fitness">الكل ←</button>
+            <button type="button" class="btn btn-sm" data-goto="health">الكل ←</button>
           </div>
           <div id="overviewUpcomingList" class="check-list"></div>
         </article>
@@ -658,13 +655,13 @@
               <h2 class="card-title">🛍️💄 مواعيد الملابس والمكياج</h2>
               <p class="card-sub">متابعة مواعيد الشراء والتجديد بدون تشتت</p>
             </div>
-            <button type="button" class="btn btn-sm" data-goto="wardrobe">التفاصيل ←</button>
+            <button type="button" class="btn btn-sm" data-goto="vault">التفاصيل ←</button>
           </div>
           <div class="glass-card-inner mb-8" id="overviewShopRenewBox">
             لا توجد مواعيد شراء أو تجديد قريبة بعد — أضيفي أول عنصر من قسم الملابس والمكياج 🛍️
           </div>
           <div class="flex-between">
-            <button type="button" class="btn btn-sm btn-gold" data-goto="wardrobe">+ إضافة موعد شراء / تجديد</button>
+            <button type="button" class="btn btn-sm btn-gold" data-goto="vault">+ إضافة موعد شراء / تجديد</button>
             <span class="badge badge-plum" id="overviewWardrobeSummary">0 موعد شراء • 0 للجرد</span>
           </div>
         </article>
@@ -683,8 +680,8 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 0.5: SPIRITUAL & AL-AHSA PRAYER TIMES ==================== -->
-    <section class="section-view" id="tab-spiritual">
+    <!-- ==================== TAB 1: PLANNER & SPIRITUAL (مخططي وروحي) ==================== -->
+    <section class="section-view" id="tab-planner">
       <div class="bento-grid">
         <!-- Al-Ahsa Prayer Times (Ja'fari) & 5 Daily Prayers Tracker -->
         <article class="glass-card featured span-12 prayer-times-card" id="prayerTimesCard">
@@ -696,7 +693,8 @@
                 <p class="card-sub" id="prayerTimesSub">حسب توقيت الأحساء (المذهب الجعفري — Method 0) مع حفظ محلي للعمل بدون إنترنت</p>
               </div>
             </div>
-            <div class="flex-gap">
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-gold" data-open-recipe-book="religious">📚 فتح المكتبة الدينية</button>
               <span class="badge badge-gold" id="nextPrayerCountdown">⏳ جاري حساب الصلاة القادمة...</span>
               <span class="badge badge-mint" id="prayersDoneBadge">0 / 5 فرائض</span>
               <button type="button" class="btn btn-sm btn-sky" id="refreshPrayerTimesBtn" title="تحديث مواقيت الصلاة">🔄 تحديث المواقيت</button>
@@ -863,12 +861,24 @@
             </div>
           </div>
         </article>
-      </div>
-    </section>
 
-    <!-- ==================== TAB 1: DAILY & WEEKLY PLANNER ==================== -->
-    <section class="section-view" id="tab-planner">
-      <div class="bento-grid">
+        <!-- Weekly Schedule Preview (Sunday - Saturday) -->
+        <article class="glass-card featured span-12 weekly-preview-card" id="weeklySchedulePreviewCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">📅 مستعرض جداول الأسبوع (الأحد – السبت)</h2>
+              <p class="card-sub">استعرضي مهام التنظيف، المهام الذكية، والمواعيد لأي يوم في الأسبوع بلمسة واحدة</p>
+            </div>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-sm btn-mint hidden" id="weeklyPreviewBackTodayBtn">↩️ العودة لليوم</button>
+              <button type="button" class="btn btn-sm btn-gold" id="weeklyPreviewScheduleTaskBtn">+ جدولة مهمة لهذا اليوم</button>
+            </div>
+          </div>
+
+          <div class="week-preview-days-bar" id="weeklyPreviewDaysBar" role="tablist" aria-label="أيام الأسبوع"></div>
+          <div class="week-preview-body" id="weeklyDayPreviewBody" aria-live="polite"></div>
+        </article>
+
         <!-- Flexible Daily Routine, Supplements & Medical Reminders -->
         <article class="glass-card featured span-12 daily-routine-card" id="dailyRoutineCard">
           <div class="card-head">
@@ -943,6 +953,11 @@
               <span class="badge badge-peach" id="medicalRemindersCountBadge">3 تذكيرات</span>
             </div>
             <div id="medicalRemindersList" class="check-list"></div>
+            <div class="form-row mt-8">
+              <input type="text" id="newMedReminderInput" placeholder="أضيفي تذكيراً طبياً ثابتاً جديداً..." />
+              <input type="text" id="newMedReminderNoteInput" placeholder="ملاحظة (اختياري)" style="flex:0.75 1 130px;" />
+              <button type="button" class="btn btn-sm btn-peach" id="addMedReminderBtn" style="flex:0 0 auto;">+ إضافة تذكير</button>
+            </div>
           </div>
         </article>
 
@@ -1148,6 +1163,50 @@
     <!-- ==================== TAB 2: CAREER, STEP & DOROOB ==================== -->
     <section class="section-view" id="tab-career">
       <div class="bento-grid">
+
+        <!-- Smart Recurring Study Tasks -->
+        <article class="glass-card span-6 rest-deferrable">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🔄 مهام الدراسة المتكررة والذكية 📘</h2>
+              <p class="card-sub">جدولي مراجعات STEP أو الدورات بتكرار مرن أو تحديد تلقائي ذكي 🤖</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" data-open-smart-task="study">+ مهمة دراسة متكررة 🔄</button>
+          </div>
+          <div id="sectionSmartTasks-study" class="check-list"></div>
+        </article>
+
+        <!-- Mom's Store Assistance Schedule -->
+        <article class="glass-card featured span-6 rest-deferrable" id="momStoreCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🛍️ تأسيس متجر والدتي الإلكتروني</h2>
+              <p class="card-sub">مهام مجدولة بوقت محدد ومنفصلة بدون أن تطغى على وقتكِ الشخصي أو رياضتكِ 🌿</p>
+            </div>
+            <span class="badge badge-peach" id="momStoreCountBadge">0 / 0 منجز</span>
+          </div>
+
+          <div class="glass-card-inner mb-12 mom-store-boundary-note">
+            <span>🛡️ <strong>حدود متوازنة:</strong> حدّدي الأيام أو الساعات المخصصة للمتجر هنا فقط لتبقى واضحة ومحترمة لوقتكِ الخاص ورياضتكِ.</span>
+          </div>
+
+          <div class="form-row mb-8">
+            <input type="text" id="momStoreTaskInput" placeholder="المهمة المطلوبة (مثلاً: تصوير منتجات، ترتيب، رد على العملاء...)" />
+          </div>
+          <div class="form-row mb-12">
+            <input type="text" id="momStoreTimeInput" placeholder="اليوم / الساعات (مثلاً: الإثنين 4-5 م)" />
+            <select id="momStoreCatSelect" style="flex:0.65 1 130px;">
+              <option value="تصوير 📸">📸 تصوير</option>
+              <option value="ترتيب 📦">📦 ترتيب</option>
+              <option value="رد على العملاء 💬">💬 رد على العملاء</option>
+              <option value="تنسيق وطلبات 🎀">🎀 تنسيق وطلبات</option>
+              <option value="مهمة أخرى ✨">✨ أخرى</option>
+            </select>
+            <button type="button" class="btn btn-gold btn-sm" style="flex:0 0 auto;" id="addMomStoreTaskBtn">+ إضافة</button>
+          </div>
+
+          <div id="momStoreTasksList" class="check-list"></div>
+        </article>
         <!-- Career Path & Future Job Preparation -->
         <article class="glass-card featured span-6 rest-deferrable" id="careerPathCard">
           <div class="card-head">
@@ -1181,38 +1240,6 @@
           </div>
 
           <div id="careerSkillsList" class="check-list"></div>
-        </article>
-
-        <!-- Mom's Store Assistance Schedule -->
-        <article class="glass-card featured span-6 rest-deferrable" id="momStoreCard">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">🛍️ تأسيس متجر والدتي الإلكتروني</h2>
-              <p class="card-sub">مهام مجدولة بوقت محدد ومنفصلة بدون أن تطغى على وقتكِ الشخصي أو رياضتكِ 🌿</p>
-            </div>
-            <span class="badge badge-peach" id="momStoreCountBadge">0 / 0 منجز</span>
-          </div>
-
-          <div class="glass-card-inner mb-12 mom-store-boundary-note">
-            <span>🛡️ <strong>حدود متوازنة:</strong> حدّدي الأيام أو الساعات المخصصة للمتجر هنا فقط لتبقى واضحة ومحترمة لوقتكِ الخاص ورياضتكِ.</span>
-          </div>
-
-          <div class="form-row mb-8">
-            <input type="text" id="momStoreTaskInput" placeholder="المهمة المطلوبة (مثلاً: تصوير منتجات، ترتيب، رد على العملاء...)" />
-          </div>
-          <div class="form-row mb-12">
-            <input type="text" id="momStoreTimeInput" placeholder="اليوم / الساعات (مثلاً: الإثنين 4-5 م)" />
-            <select id="momStoreCatSelect" style="flex:0.65 1 130px;">
-              <option value="تصوير 📸">📸 تصوير</option>
-              <option value="ترتيب 📦">📦 ترتيب</option>
-              <option value="رد على العملاء 💬">💬 رد على العملاء</option>
-              <option value="تنسيق وطلبات 🎀">🎀 تنسيق وطلبات</option>
-              <option value="مهمة أخرى ✨">✨ أخرى</option>
-            </select>
-            <button type="button" class="btn btn-gold btn-sm" style="flex:0 0 auto;" id="addMomStoreTaskBtn">+ إضافة</button>
-          </div>
-
-          <div id="momStoreTasksList" class="check-list"></div>
         </article>
 
         <!-- STEP Readiness Gauge & Mock Scores -->
@@ -1279,20 +1306,8 @@
           <div id="activeCoursesList" class="check-list"></div>
         </article>
 
-        <!-- Smart Recurring Study Tasks -->
-        <article class="glass-card span-12 rest-deferrable">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">🔄 مهام الدراسة المتكررة والذكية 📘</h2>
-              <p class="card-sub">جدولي مراجعات STEP أو الدورات بتكرار مرن أو تحديد تلقائي ذكي 🤖</p>
-            </div>
-            <button type="button" class="btn btn-sm btn-primary" data-open-smart-task="study">+ مهمة دراسة متكررة 🔄</button>
-          </div>
-          <div id="sectionSmartTasks-study" class="check-list"></div>
-        </article>
-
         <!-- Certificates Vault -->
-        <article class="glass-card span-12">
+        <article class="glass-card span-6">
           <div class="card-head">
             <div>
               <h2 class="card-title">🎓 خزنة الشهادات المهنية المكتملة</h2>
@@ -1308,6 +1323,18 @@
     <!-- ==================== TAB 3: HOME CLEANING & 6-MONTH KITTEN ==================== -->
     <section class="section-view" id="tab-home">
       <div class="bento-grid">
+
+        <!-- Smart Recurring Cleaning Tasks -->
+        <article class="glass-card span-6 work-only rest-deferrable family-visit-hide">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🔄 مهام التنظيف المتكررة والذكية 🏡</h2>
+              <p class="card-sub">أضيفي أي مهمة تنظيف بتكرار (مرة واحدة، يومي، كل يومين، أسبوعي، شهري، أو تلقائي ذكي 🤖)</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" data-open-smart-task="cleaning">+ مهمة تنظيف متكررة 🔄</button>
+          </div>
+          <div id="sectionSmartTasks-cleaning" class="check-list"></div>
+        </article>
         <!-- Daily Fixed Kitten & Home Checklist / Pre-Arrival Prep Mode -->
         <article class="glass-card featured span-6" id="homeCatCard">
           <div class="card-head">
@@ -1359,26 +1386,11 @@
             </div>
 
             <div id="dailyCatHomeList" class="check-list"></div>
-          </div>
-        </article>
-
-        <!-- Kitten 6-Month Inventory & Health Tracker -->
-        <article class="glass-card span-6">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">📦 متتبع مخزون وصحة قطتي (6 شهور)</h2>
-              <p class="card-sub">تاريخ فتح الرمل والأكل، جرعات الوقاية والتطعيمات</p>
+            <div class="form-row mt-8">
+              <input type="text" id="newDailyCatTaskInput" placeholder="أضيفي مهمة يومية جديدة للقطة..." />
+              <button type="button" class="btn btn-sm btn-mint" id="addDailyCatTaskBtn" style="flex:0 0 auto;">+ إضافة مهمة</button>
             </div>
           </div>
-
-          <div class="form-row mb-12">
-            <input type="text" id="catInvName" placeholder="الصنف (رمل، أكل جاف، تطعيم...)" />
-            <input type="date" id="catInvDate" />
-            <input type="text" id="catInvNote" placeholder="ملاحظة (مثلاً: جرعة الديدان)" />
-            <button type="button" class="btn btn-peach" style="flex:0 0 auto;" id="addCatInvBtn">+ حفظ</button>
-          </div>
-
-          <div id="catInventoryList" class="check-list"></div>
         </article>
 
         <!-- Dual-Apartment Cleaning & Moving Organization Card -->
@@ -1545,16 +1557,23 @@
           <div class="room-days-grid" id="roomsScheduleGrid"></div>
         </article>
 
-        <!-- Smart Recurring Cleaning Tasks -->
-        <article class="glass-card span-12 work-only rest-deferrable family-visit-hide">
+        <!-- Kitten 6-Month Inventory & Health Tracker -->
+        <article class="glass-card span-12">
           <div class="card-head">
             <div>
-              <h2 class="card-title">🔄 مهام التنظيف المتكررة والذكية 🏡</h2>
-              <p class="card-sub">أضيفي أي مهمة تنظيف بتكرار (مرة واحدة، يومي، كل يومين، أسبوعي، شهري، أو تلقائي ذكي 🤖)</p>
+              <h2 class="card-title">📦 متتبع مخزون وصحة قطتي (6 شهور)</h2>
+              <p class="card-sub">تاريخ فتح الرمل والأكل، جرعات الوقاية والتطعيمات</p>
             </div>
-            <button type="button" class="btn btn-sm btn-primary" data-open-smart-task="cleaning">+ مهمة تنظيف متكررة 🔄</button>
           </div>
-          <div id="sectionSmartTasks-cleaning" class="check-list"></div>
+
+          <div class="form-row mb-12">
+            <input type="text" id="catInvName" placeholder="الصنف (رمل، أكل جاف، تطعيم...)" />
+            <input type="date" id="catInvDate" />
+            <input type="text" id="catInvNote" placeholder="ملاحظة (مثلاً: جرعة الديدان)" />
+            <button type="button" class="btn btn-peach" style="flex:0 0 auto;" id="addCatInvBtn">+ حفظ</button>
+          </div>
+
+          <div id="catInventoryList" class="check-list"></div>
         </article>
 
         <!-- My Plants Corner (Bamboo Activated by Default) -->
@@ -1693,6 +1712,18 @@
               </div>
             </div>
           </div>
+
+          <div class="glass-card-inner">
+            <div class="text-muted mb-8" style="font-size:0.82rem; font-weight:700;">➖ تسجيل مشتريات / خصم سريع من المحفظة الأولى:</div>
+            <div class="form-row mb-8">
+              <input type="number" id="wallet1DeductInput" min="1" placeholder="المبلغ المخصوم (ر.س)" />
+              <input type="text" id="wallet1DeductNoteInput" placeholder="الوصف (مثلاً: قهوة، عناية، مستلزمات القطة...)" />
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-peach" id="deductTreatBtn">- خصم من صندوق الدلع</button>
+              <button type="button" class="btn btn-sm btn-sky" id="deductEssentialsBtn">- خصم من الأساسيات والقطة</button>
+            </div>
+          </div>
         </article>
 
         <!-- Wallet 2: Home & Groceries Allowance from Husband -->
@@ -1784,11 +1815,6 @@
     <!-- ==================== TAB 5: SHARED KITCHEN, DESSERT & WATER ==================== -->
     <section class="section-view" id="tab-kitchen">
       <div class="bento-grid">
-        <!-- Daily Calories & Macros Tracker Card (Synced with Fitness Tab) -->
-        <article class="glass-card featured span-12 calories-tracker-card" data-calories-card="kitchen"></article>
-
-        <!-- Food Wisdom Card: Ahl al-Bayt (AS) Etiquette + Scientific Benefits (Collapsible) -->
-        <article class="glass-card featured span-12 food-wisdom-card" id="foodWisdomCard"></article>
 
         <!-- Meal Schedules & Husband Meal Prep -->
         <article class="glass-card featured span-7 family-visit-hide">
@@ -1814,6 +1840,20 @@
             </div>
           </div>
 
+          <!-- Meal Preparation Style Toggle (Healthy vs Flexible) -->
+          <div class="glass-card-inner mb-12">
+            <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong>✨ أسلوب تحضير الوجبات اليوم:</strong>
+                <div class="text-muted" id="mealStyleDesc" style="font-size:0.78rem;">تحضير خفيف بالفرن/الشوي وتقليل الدهون والسكر</div>
+              </div>
+              <div class="segmented-control" id="mealStyleToggleGroup">
+                <button type="button" class="seg-btn active" data-mealstyle="healthy">🥗 بأكثر طريقة صحية</button>
+                <button type="button" class="seg-btn" data-mealstyle="flexible">😋 مرن / على راحتي</button>
+              </div>
+            </div>
+          </div>
+
           <div class="form-row mb-12">
             <div>
               <label class="text-muted">جدول وجباتي (يُحدّث الأحد)</label>
@@ -1833,8 +1873,69 @@
           </div>
         </article>
 
-        <!-- Smart Dessert Allowance + Sugar Craving Emergency + Fast Food -->
+        <!-- Smart Checkable Grocery List (Mine & Husband's) -->
         <article class="glass-card span-5">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🛒 قائمة المشتريات الذكية</h2>
+              <p class="card-sub">مشترياتي + مشتريات زوجي</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-mint" id="copyGroceriesWhatsappBtn" title="نسخ نواقص المطبخ ومنظفات الشقة ومستلزمات القطة مرتبة للواتساب">📲 نسخ المقاضي مرتبة للواتساب</button>
+          </div>
+
+          <div class="form-row mb-8">
+            <input type="text" id="groceryItemInput" placeholder="أضيفي غرضاً..." />
+            <select id="groceryOwnerSelect" style="flex:0.55 1 95px;">
+              <option value="mine">مشترياتي</option>
+              <option value="husband">مشتريات زوجي</option>
+            </select>
+            <button type="button" class="btn btn-mint" style="flex:0 0 auto;" id="addGroceryBtn">+</button>
+          </div>
+
+          <div id="groceryList" class="check-list" style="max-height:260px; overflow-y:auto;"></div>
+        </article>
+
+        <!-- Smart Hydration Tracker (ml / L + Custom Presets) -->
+        <article class="glass-card span-5">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🌊 متتبع شرب الماء الذكي</h2>
+              <p class="card-sub">حدّدي هدفك بالمل أو اللتر مع أزرار إضافة سريعة قابلة للتعديل</p>
+            </div>
+            <strong class="text-gold" id="kitchenWaterPct">0%</strong>
+          </div>
+
+          <div class="form-row mb-8">
+            <input type="number" id="waterGoalInput" min="200" step="any" placeholder="الهدف اليومي" style="flex:1 1 90px;" />
+            <select id="waterGoalUnitSelect" style="flex:0 0 85px;">
+              <option value="ml">مل</option>
+              <option value="L">لتر</option>
+            </select>
+            <button type="button" class="btn btn-sm btn-sky" style="flex:0 0 auto;" id="saveWaterGoalBtn">حفظ الهدف</button>
+          </div>
+
+          <div class="water-vessel" style="height:155px;">
+            <div class="water-level" id="kitchenWaterLevel"></div>
+            <div class="water-overlay-info">
+              <strong style="font-size:1.35rem;" id="kitchenWaterText">0 مل</strong>
+              <span class="text-muted" id="kitchenWaterLiters">0.00 / 2.50 لتر</span>
+            </div>
+          </div>
+
+          <div class="hydration-presets-grid" id="hydrationPresetsGrid"></div>
+
+          <div class="form-row mt-8">
+            <input type="number" id="customBottleMlInput" min="10" placeholder="سعة قارورتي الخاصة (مل)..." />
+            <button type="button" class="btn btn-sm btn-sky" style="flex:0 0 auto;" id="addCustomBottleBtn">+ إضافة</button>
+            <button type="button" class="btn btn-sm" style="flex:0 0 auto;" id="toggleEditPresetsBtn" title="تعديل سعة الأزرار السريعة">✏️ تعديل الأزرار</button>
+            <button type="button" class="btn btn-sm" style="flex:0 0 auto;" id="resetKitchenWaterBtn" title="تصفير ماء اليوم">🔄</button>
+          </div>
+
+          <div id="editPresetsPanel" class="glass-card-inner mt-8 hidden"></div>
+        </article>
+
+        <!-- Smart Dessert Allowance + Sugar Craving Emergency + Fast Food -->
+        <article class="glass-card span-4">
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="companion-avatar">
@@ -1875,6 +1976,26 @@
             </div>
           </div>
         </article>
+
+        <!-- Favorite Dishes Archive -->
+        <article class="glass-card span-3">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">❤️ أرشيف أطباقنا المفضلة</h2>
+              <p class="card-sub">وصفات نحب تكرارها</p>
+            </div>
+          </div>
+          <div class="form-row mb-8">
+            <input type="text" id="favDishInput" placeholder="اسم الطبق..." />
+            <button type="button" class="btn btn-peach" style="flex:0 0 auto;" id="addFavDishBtn">+</button>
+          </div>
+          <div id="favDishesList" class="flex-gap"></div>
+        </article>
+        <!-- Daily Calories & Macros Tracker Card (Synced with Fitness Tab) -->
+        <article class="glass-card featured span-12 calories-tracker-card" data-calories-card="kitchen"></article>
+
+        <!-- Food Wisdom Card: Ahl al-Bayt (AS) Etiquette + Scientific Benefits (Collapsible) -->
+        <article class="glass-card featured span-12 food-wisdom-card" id="foodWisdomCard"></article>
 
         <!-- Prep & Fast Storage Guide + Freezer Stock Log (Alternative to Fast Food) -->
         <article class="glass-card featured span-12 prep-storage-card family-visit-hide" id="prepStorageGuideCard">
@@ -1924,97 +2045,6 @@
             </div>
             <div id="freezerStockList" class="check-list"></div>
           </div>
-        </article>
-
-        <!-- Happy Fitness Specialist Products Warehouse (Synced with Health Tab) -->
-        <article class="glass-card featured span-12 specialist-stock-card" id="kitchenSpecialistStockCard">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">🌿 مستودع منتجات الرشاقة السعيدة (منتجات الأخصائية)</h2>
-              <p class="card-sub">متابعة مخزون منتجات الأخصائية والتوقيت وإدراجها أو استبدالها في روتينكِ اليومي بضغطة زر</p>
-            </div>
-            <div class="flex-gap">
-              <span class="badge badge-mint" data-specialist-count-badge>7 منتجات</span>
-              <button type="button" class="btn btn-sm btn-gold" data-open-specialist-summary="stock">📋 ملخص لزيارة الأخصائية</button>
-            </div>
-          </div>
-          <div class="specialist-stock-container" data-specialist-stock-root="kitchen"></div>
-        </article>
-
-        <!-- Smart Hydration Tracker (ml / L + Custom Presets) -->
-        <article class="glass-card span-5">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">🌊 متتبع شرب الماء الذكي</h2>
-              <p class="card-sub">حدّدي هدفك بالمل أو اللتر مع أزرار إضافة سريعة قابلة للتعديل</p>
-            </div>
-            <strong class="text-gold" id="kitchenWaterPct">0%</strong>
-          </div>
-
-          <div class="form-row mb-8">
-            <input type="number" id="waterGoalInput" min="200" step="any" placeholder="الهدف اليومي" style="flex:1 1 90px;" />
-            <select id="waterGoalUnitSelect" style="flex:0 0 85px;">
-              <option value="ml">مل</option>
-              <option value="L">لتر</option>
-            </select>
-            <button type="button" class="btn btn-sm btn-sky" style="flex:0 0 auto;" id="saveWaterGoalBtn">حفظ الهدف</button>
-          </div>
-
-          <div class="water-vessel" style="height:155px;">
-            <div class="water-level" id="kitchenWaterLevel"></div>
-            <div class="water-overlay-info">
-              <strong style="font-size:1.35rem;" id="kitchenWaterText">0 مل</strong>
-              <span class="text-muted" id="kitchenWaterLiters">0.00 / 2.50 لتر</span>
-            </div>
-          </div>
-
-          <div class="hydration-presets-grid" id="hydrationPresetsGrid"></div>
-
-          <div class="form-row mt-8">
-            <input type="number" id="customBottleMlInput" min="10" placeholder="سعة قارورتي الخاصة (مل)..." />
-            <button type="button" class="btn btn-sm btn-sky" style="flex:0 0 auto;" id="addCustomBottleBtn">+ إضافة</button>
-            <button type="button" class="btn btn-sm" style="flex:0 0 auto;" id="toggleEditPresetsBtn" title="تعديل سعة الأزرار السريعة">✏️ تعديل الأزرار</button>
-            <button type="button" class="btn btn-sm" style="flex:0 0 auto;" id="resetKitchenWaterBtn" title="تصفير ماء اليوم">🔄</button>
-          </div>
-
-          <div id="editPresetsPanel" class="glass-card-inner mt-8 hidden"></div>
-        </article>
-
-        <!-- Smart Checkable Grocery List (Mine & Husband's) -->
-        <article class="glass-card span-4">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">🛒 قائمة المشتريات الذكية</h2>
-              <p class="card-sub">مشترياتي + مشتريات زوجي</p>
-            </div>
-            <button type="button" class="btn btn-sm btn-mint" id="copyGroceriesWhatsappBtn" title="نسخ نواقص المطبخ ومنظفات الشقة ومستلزمات القطة مرتبة للواتساب">📲 نسخ المقاضي مرتبة للواتساب</button>
-          </div>
-
-          <div class="form-row mb-8">
-            <input type="text" id="groceryItemInput" placeholder="أضيفي غرضاً..." />
-            <select id="groceryOwnerSelect" style="flex:0.55 1 95px;">
-              <option value="mine">مشترياتي</option>
-              <option value="husband">مشتريات زوجي</option>
-            </select>
-            <button type="button" class="btn btn-mint" style="flex:0 0 auto;" id="addGroceryBtn">+</button>
-          </div>
-
-          <div id="groceryList" class="check-list" style="max-height:260px; overflow-y:auto;"></div>
-        </article>
-
-        <!-- Favorite Dishes Archive -->
-        <article class="glass-card span-3">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">❤️ أرشيف أطباقنا المفضلة</h2>
-              <p class="card-sub">وصفات نحب تكرارها</p>
-            </div>
-          </div>
-          <div class="form-row mb-8">
-            <input type="text" id="favDishInput" placeholder="اسم الطبق..." />
-            <button type="button" class="btn btn-peach" style="flex:0 0 auto;" id="addFavDishBtn">+</button>
-          </div>
-          <div id="favDishesList" class="flex-gap"></div>
         </article>
 
         <!-- Picky Eater Profile Panel (Collapsible • 4 Editable Lists • Quick Food Sorter) -->
@@ -2383,36 +2413,15 @@
                 <div id="proteinTodayLogList" class="flex-gap"></div>
               </div>
 
-              <!-- 4. Sourdough & Protein Recipe Book -->
+              <!-- 4. Unified Recipe Books Shortcut -->
               <div class="glass-card-inner sp-box sp-recipes-box">
-                <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+                <div class="flex-between" style="flex-wrap:wrap; gap:10px;">
                   <div>
-                    <strong class="sp-box-title">📖 دفتر وصفات «ساوردو & بروتين» المفضلة</strong>
-                    <div class="text-muted">احفظي وصفاتكِ المفضلة وأرسلي مكوناتها للمقاضي بضغطة زر</div>
+                    <strong class="sp-box-title">📚 تم توحيد جميع وصفاتكِ في «كتبي التفاعلية الثلاثة»</strong>
+                    <div class="text-muted">وصفات الساوردو والبروتين محفوظة ومرحّلة تلقائياً بتصميم الكتاب المفتوح في الأسفل ✨</div>
                   </div>
-                  <div class="flex-gap" style="flex-wrap:wrap;">
-                    <button type="button" class="btn btn-sm btn-plum" id="aiSuggestBookRecipeBtn">📖✨ اقتراح وصفة جديدة لكتبي من مخزوني</button>
-                    <span class="badge badge-peach" id="spRecipesCountBadge">0 وصفات</span>
-                  </div>
+                  <button type="button" class="btn btn-sm btn-gold" data-open-recipe-book="desserts">🍰 فتح كتاب الحلويات والساوردو ←</button>
                 </div>
-
-                <div class="sp-recipe-form mb-12">
-                  <div class="form-row mb-8">
-                    <input type="text" id="spRecipeNameInput" placeholder="اسم الوصفة (مثلاً: بروتين بار الساوردو، بانكيك فائض الساوردو...)" />
-                    <select id="spRecipeTagSelect" style="flex:0 0 155px;">
-                      <option value="ساوردو & بروتين">🍞🥤 ساوردو & بروتين</option>
-                      <option value="فائض الساوردو">🫙 فائض الساوردو</option>
-                      <option value="حلى بروتين">🍪 حلى بروتين</option>
-                      <option value="خبز ساوردو">🥖 خبز ساوردو</option>
-                    </select>
-                  </div>
-                  <div class="form-row">
-                    <input type="text" id="spRecipeIngredientsInput" placeholder="المكونات (افصليها بفاصلة: شوفان، سكوب بروتين فانيلا، فائض ساوردو، عسل...)" />
-                    <button type="button" class="btn btn-gold" style="flex:0 0 auto;" id="addSpRecipeBtn">+ حفظ الوصفة</button>
-                  </div>
-                </div>
-
-                <div id="spRecipesList" class="sp-recipes-list"></div>
               </div>
             </div>
           </div>
@@ -2473,12 +2482,110 @@
             <div class="pantry-grid" id="pantryCategoriesGrid"></div>
           </div>
         </article>
-      </div>
-    </section>
 
-    <!-- ==================== TAB 5B: POUR-OVER COFFEE & TEA CORNER ==================== -->
-    <section class="section-view" id="tab-coffee">
-      <div class="bento-grid">
+        <!-- Quick Shortcuts to My Library + Fast Add Recipe Directly to Library -->
+        <article class="glass-card featured span-12 kitchen-library-bridge" id="kitchenLibraryBridgeCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">📚 اختصارات مكتبتي وإضافة وصفة سريعة</h2>
+              <p class="card-sub">افتحي كتب الوصفات في «📚 مكتبتي» بلمسة واحدة أو أضيفي وصفة سريعة لتُحفظ مباشرة في الكتاب المناسب</p>
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-gold" data-open-recipe-book="meals">📖 كتاب الوجبات</button>
+              <button type="button" class="btn btn-sm btn-plum" data-open-recipe-book="desserts">🍰 كتاب الحلى</button>
+              <button type="button" class="btn btn-sm btn-mint" data-open-recipe-book="drinks">☕ كتاب المشروبات</button>
+            </div>
+          </div>
+
+          <div class="glass-card-inner" id="kitchenQuickRecipeForm">
+            <div class="mb-8"><strong>➕ إضافة وصفة سريعة وحفظها مباشرة في «📚 مكتبتي»</strong></div>
+            <div class="form-row mb-8">
+              <input type="text" id="kqRecipeTitleInput" placeholder="اسم الوصفة (مثلاً: ساندويتش ساوردو باللبنة، بانكيك بروتين، لاتيه مثلج...)" />
+              <select id="kqRecipeBookSelect" style="flex:0.75 1 165px;" title="في أي كتاب تُحفظ؟">
+                <option value="meals">📖 كتاب الوجبات الرئيسية</option>
+                <option value="desserts">🍰 كتاب الحلويات والسناك</option>
+                <option value="drinks">☕ كتاب القهوة والمشروبات</option>
+              </select>
+              <select id="kqRecipeCatSelect" style="flex:0.65 1 145px;" title="التصنيف"></select>
+              <select id="kqRecipeStyleSelect" style="flex:0.55 1 130px;" title="طريقة التحضير">
+                <option value="healthy">🥗 صحية</option>
+                <option value="normal">😋 عادية</option>
+              </select>
+            </div>
+            <div class="form-row mb-8">
+              <textarea id="kqRecipeIngredientsInput" rows="2" placeholder="المكونات (افصلي بينها بفاصلة أو سطر جديد)..."></textarea>
+              <textarea id="kqRecipeStepsInput" rows="2" placeholder="خطوات التحضير المختصرة..."></textarea>
+            </div>
+            <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+              <span class="text-muted" style="font-size:0.8rem;">تُحفظ الوصفة فوراً بتصميم الكتاب المفتوح داخل تبويب «📚 مكتبتي» ✨</span>
+              <button type="button" class="btn btn-sm btn-primary" id="kqSaveRecipeBtn">💾 حفظ مباشرة في مكتبتي 📚</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Smart Tea & Herbal Pharmacy (صيدلية الشاي والأعشاب الذكية) -->
+        <article class="glass-card featured span-12 herbal-pharmacy-card" id="herbalPharmacyCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🍵🌿 صيدلية الشاي والأعشاب الذكية</h2>
+              <p class="card-sub">دليلكِ التفاعلي للأعشاب وفوائدها ودرجة أمانها للأرتيكاريا مع مؤقت نقع 4 دقائق</p>
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-mint" id="suggestSafeHerbBtn">🎲 اقتراح عشبة من المتوفر</button>
+              <button type="button" class="btn btn-sm btn-gold" id="startHerbSteepTimerBtn">⏱️ مؤقت نقع 4 دقائق</button>
+              <button type="button" class="btn btn-sm btn-plum" id="toggleAddHerbFormBtn">+ إضافة عشبة</button>
+            </div>
+          </div>
+
+          <div id="herbSuggestionBanner" class="spot-random-banner mb-12 hidden"></div>
+
+          <!-- Quick Condition Filters -->
+          <div class="herb-filter-bar mb-12" id="herbConditionFilterBar" role="tablist" aria-label="تصفية الأعشاب حسب الحالة">
+            <button type="button" class="btn btn-sm active-state" data-herb-filter="all">الكل ✨</button>
+            <button type="button" class="btn btn-sm" data-herb-filter="period">🌸 الدورة الشهرية</button>
+            <button type="button" class="btn btn-sm" data-herb-filter="cold">🤧 الزكام والمناعة</button>
+            <button type="button" class="btn btn-sm" data-herb-filter="digestion">🫃 الهضم والانتفاخ</button>
+            <button type="button" class="btn btn-sm" data-herb-filter="sleep">🌙 الاسترخاء والنوم</button>
+            <button type="button" class="btn btn-sm" data-herb-filter="focus">⚡ النشاط والتركيز</button>
+          </div>
+
+          <!-- Inline Add / Edit Herb Form -->
+          <div class="glass-card-inner hidden mb-12" id="herbFormWrap">
+            <div class="flex-between mb-8">
+              <strong id="herbFormTitle">➕ إضافة عشبة أو شاي جديد</strong>
+              <button type="button" class="btn btn-icon btn-sm" id="closeHerbFormBtn">✕</button>
+            </div>
+            <input type="hidden" id="herbEditId" value="" />
+            <div class="form-row mb-8">
+              <input type="text" id="herbNameInput" placeholder="اسم الشاي أو العشبة (مثلاً: كركديه، لويزة، شاي أخضر...)" />
+              <select id="herbSafetySelect" style="flex:0 0 215px;">
+                <option value="safe">🟢 آمن للأرتيكاريا</option>
+                <option value="caution">🟡 يُستخدم باعتدال/بحذر</option>
+                <option value="avoid">🔴 يُتجنب وقت تهيّج الأرتيكاريا</option>
+              </select>
+              <select id="herbAvailSelect" style="flex:0 0 155px;">
+                <option value="true">🟢 متوفر عندي</option>
+                <option value="false">⚪ غير متوفر</option>
+              </select>
+            </div>
+            <div class="mb-8">
+              <input type="text" id="herbBenefitsInput" placeholder="الفوائد والملاحظات (مثلاً: مهدئ للمعدة، مفيد للزكام...)" />
+            </div>
+            <div class="flex-gap mb-12" id="herbConditionCheckboxes" style="flex-wrap:wrap;">
+              <label class="herb-cond-check"><input type="checkbox" value="period" /> 🌸 الدورة الشهرية</label>
+              <label class="herb-cond-check"><input type="checkbox" value="cold" /> 🤧 الزكام والمناعة</label>
+              <label class="herb-cond-check"><input type="checkbox" value="digestion" /> 🫃 الهضم والانتفاخ</label>
+              <label class="herb-cond-check"><input type="checkbox" value="sleep" /> 🌙 الاسترخاء والنوم</label>
+              <label class="herb-cond-check"><input type="checkbox" value="focus" /> ⚡ النشاط والتركيز</label>
+            </div>
+            <div class="flex-between">
+              <button type="button" class="btn btn-sm" id="cancelHerbFormBtn">إلغاء</button>
+              <button type="button" class="btn btn-primary btn-sm" id="saveHerbBtn">💾 حفظ في الصيدلية</button>
+            </div>
+          </div>
+
+          <div class="herb-pharmacy-grid" id="herbalPharmacyGrid"></div>
+        </article>
         <!-- Pour-Over Calculator (V60 / Chemex) & Interactive Pour Timer -->
         <article class="glass-card featured span-7">
           <div class="card-head">
@@ -2575,97 +2682,251 @@
           </p>
         </article>
 
-        <!-- Tea & Coffee Recipes Notebook -->
+        <!-- Unified Drinks Recipe Book Shortcut + Random Drink Picker -->
         <article class="glass-card span-12">
-          <div class="card-head">
+          <div class="card-head" style="margin-bottom:0;">
             <div>
-              <h2 class="card-title">🍵📖 دفتر وصفات الشاي والقهوة</h2>
-              <p class="card-sub">احفظي نوع البن أو الشاي، درجة الحرارة، الإضافات، وتقييمك للطعم — مع الإضافة السريعة للمقاضي</p>
+              <h2 class="card-title">☕📖 كتاب القهوة والمشروبات</h2>
+              <p class="card-sub">تم توحيد جميع وصفات القهوة والشاي والمشروبات الباردة داخل «كتبي التفاعلية الثلاثة» بتصميم الكتاب المفتوح</p>
             </div>
-            <button type="button" class="btn btn-gold" id="whatToDrinkBtn">🎲 ماذا أحتسي اليوم؟</button>
-          </div>
-
-          <div id="whatToDrinkResult" class="spot-random-banner mb-12 hidden"></div>
-
-          <div class="glass-card-inner mb-12">
-            <div class="form-row mb-8">
-              <input type="text" id="recipeNameInput" placeholder="اسم البن أو الشاي (مثلاً: إثيوبي مغسول، شاي ياسمين...)" />
-              <select id="recipeTypeSelect" style="flex:0.55 1 130px;">
-                <option value="قهوة مقطرة">☕ قهوة مقطرة</option>
-                <option value="شاي">🍵 شاي</option>
-                <option value="إسبريسو">🤎 إسبريسو / لاتيه</option>
-                <option value="مشروب بارد">🧊 مشروب بارد</option>
-              </select>
-              <input type="number" id="recipeTempInput" min="4" max="100" placeholder="الحرارة °C (مثلاً 92)" style="flex:0.45 1 115px;" />
-            </div>
-            <div class="form-row">
-              <input type="text" id="recipeNotesInput" placeholder="الإضافات والملاحظات (مثلاً: حليب شوفان، هيل، عسل...)" />
-              <div class="star-picker" id="recipeStarPicker" aria-label="تقييم الطعم">
-                <button type="button" class="star-btn active" data-rstar="1">★</button>
-                <button type="button" class="star-btn active" data-rstar="2">★</button>
-                <button type="button" class="star-btn active" data-rstar="3">★</button>
-                <button type="button" class="star-btn active" data-rstar="4">★</button>
-                <button type="button" class="star-btn active" data-rstar="5">★</button>
-              </div>
-              <button type="button" class="btn btn-primary" style="flex:0 0 auto;" id="addCoffeeRecipeBtn">+ حفظ الوصفة ☕</button>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-gold" id="whatToDrinkBtn">🎲 ماذا أحتسي اليوم؟</button>
+              <button type="button" class="btn btn-sm btn-mint" data-open-recipe-book="drinks">☕ فتح كتاب القهوة والمشروبات ←</button>
             </div>
           </div>
-
-          <div id="coffeeRecipesList" class="bento-grid" style="gap:12px;"></div>
+          <div id="whatToDrinkResult" class="spot-random-banner mt-12 hidden"></div>
         </article>
       </div>
     </section>
 
-    <!-- ==================== TAB 6: FEMININE HEALTH, SUPPLEMENTS & EXPIRY ==================== -->
+    <!-- ==================== TAB 4: SHOPPING & GROCERIES HUB (مشترياتي والمقاضي) ==================== -->
+    <section class="section-view" id="tab-shopping">
+      <div class="bento-grid">
+        <!-- 1. Fast Supermarket & Pharmacy Groceries Card -->
+        <article class="glass-card featured span-12 shopping-hub-card" id="shoppingHubMainCard">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="skincare-emblem">🛒</div>
+              <div>
+                <h2 class="card-title">🛒 مشترياتي والمقاضي (السوبرماركت والصيدلية)</h2>
+                <p class="card-sub">إضافة سريعة وتصنيف ذكي حسب القسم والمالك مع نسخ فوري مرتب للواتساب وتنظيف المشتراة</p>
+              </div>
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-mint" id="shopCopyWhatsappBtn">📲 نسخ للواتساب مرتباً</button>
+              <button type="button" class="btn btn-sm btn-sky" id="shopAiOrganizeBtn">🤖 دمج وترتيب (Google AI)</button>
+              <button type="button" class="btn btn-sm btn-peach" id="shopClearDoneBtn">🧹 تنظيف المشتراة</button>
+            </div>
+          </div>
+
+          <!-- Quick Add Bar -->
+          <div class="glass-card-inner mb-12">
+            <div class="form-row">
+              <input type="text" id="shopQuickItemInput" placeholder="أضيفي غرضاً سريعاً (مثلاً: حليب، مطهر أرضيات، بانثينول، رمل قطة...)" />
+              <select id="shopQuickCatSelect" style="flex:0.65 1 150px;" title="القسم">
+                <option value="kitchen">🥗 مقاضي المطبخ</option>
+                <option value="cleaning">🧴 منظفات البيت</option>
+                <option value="pharmacy">💊 صيدلية وعناية</option>
+                <option value="cat">🐱 مستلزمات القطة</option>
+                <option value="fashion">👗💄 ملابس ومكياج</option>
+                <option value="crafts">🎨 خامات وهدايا</option>
+              </select>
+              <select id="shopQuickOwnerSelect" style="flex:0.45 1 115px;" title="المالك">
+                <option value="mine">👩 لي</option>
+                <option value="husband">👨 زوجي</option>
+              </select>
+              <button type="button" class="btn btn-primary" style="flex:0 0 auto;" id="shopQuickAddBtn">+ إضافة 🛒</button>
+            </div>
+          </div>
+
+          <!-- Category Filter Bar with Live Counts -->
+          <div class="flex-gap mb-12" id="shopCategoryFilterBar">
+            <button type="button" class="btn btn-sm active-state" data-shop-cat="all">الكل <span class="shop-cat-cnt" data-cat-cnt="all">0</span></button>
+            <button type="button" class="btn btn-sm" data-shop-cat="kitchen">🥗 مقاضي المطبخ <span class="shop-cat-cnt" data-cat-cnt="kitchen">0</span></button>
+            <button type="button" class="btn btn-sm" data-shop-cat="cleaning">🧴 منظفات البيت <span class="shop-cat-cnt" data-cat-cnt="cleaning">0</span></button>
+            <button type="button" class="btn btn-sm" data-shop-cat="pharmacy">💊 صيدلية وعناية <span class="shop-cat-cnt" data-cat-cnt="pharmacy">0</span></button>
+            <button type="button" class="btn btn-sm" data-shop-cat="cat">🐱 مستلزمات القطة <span class="shop-cat-cnt" data-cat-cnt="cat">0</span></button>
+            <button type="button" class="btn btn-sm" data-shop-cat="fashion">👗💄 ملابس ومكياج <span class="shop-cat-cnt" data-cat-cnt="fashion">0</span></button>
+            <button type="button" class="btn btn-sm" data-shop-cat="crafts">🎨 خامات وهدايا <span class="shop-cat-cnt" data-cat-cnt="crafts">0</span></button>
+          </div>
+
+          <!-- Active Groceries List -->
+          <div id="shoppingMainList" class="check-list"></div>
+        </article>
+
+        <!-- 2. Auto Stock Shortages Strip (Pantry + Cleaning + Specialist Stock) -->
+        <article class="glass-card span-6" id="shoppingAutoShortagesCard">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">⚠️ نواقص المخزون التلقائية</h3>
+              <p class="card-sub">الأصناف التي حالتها 🔴 نفد أو 🟡 قارب من المطبخ ومنظفات الشقة والرشاقة السعيدة</p>
+            </div>
+            <span class="badge badge-peach" id="shoppingShortagesCountBadge">0 نواقص</span>
+          </div>
+          <div id="shoppingAutoShortagesList" class="check-list"></div>
+        </article>
+
+        <!-- 3. Upcoming Renewals within 14 Days -->
+        <article class="glass-card span-6" id="shoppingUpcomingRenewalsCard">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">🔄 التجديدات القريبة (خلال 14 يوماً)</h3>
+              <p class="card-sub">مواعيد تجديد المكياج والملابس والأدوات الصحية القريبة مع تصفير فوري للعداد</p>
+            </div>
+            <span class="badge badge-gold" id="shoppingRenewalsCountBadge">0 قريبة</span>
+          </div>
+          <div id="shoppingUpcomingRenewalsList" class="check-list"></div>
+        </article>
+
+        <!-- 4. Wishlist: قائمة أخطط لشرائه -->
+        <article class="glass-card featured span-12 shopping-wishlist-card" id="shoppingWishlistCard">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="skincare-emblem">🎁</div>
+              <div>
+                <h2 class="card-title">🎁✨ قائمة أخطط لشرائه (Wishlist)</h2>
+                <p class="card-sub">مساحة أنيقة للأغراض المستقبلية بعيداً عن المقاضي اليومية — مع النقل الذكي للمقاضي أو صندوق الـ 72 ساعة أو تمارا المعكوسة</p>
+              </div>
+            </div>
+            <span class="badge badge-plum" id="shoppingWishlistCountBadge">0 غرض</span>
+          </div>
+
+          <div class="glass-card-inner mb-12">
+            <div class="form-row mb-8">
+              <input type="text" id="wishlistNameInput" placeholder="اسم الغرض (مثلاً: عباية صيفية، مجفف شعر، طقم أكواب زجاجية...)" />
+              <select id="wishlistCatSelect" style="flex:0.65 1 145px;">
+                <option value="ملابس/عبايات">👗 ملابس/عبايات</option>
+                <option value="مكياج وعناية">💄 مكياج وعناية</option>
+                <option value="بيت وديكور">🏡 بيت وديكور</option>
+                <option value="إلكترونيات">📱 إلكترونيات</option>
+                <option value="هدايا">🎁 هدايا</option>
+                <option value="أخرى">✨ أخرى</option>
+              </select>
+              <input type="number" id="wishlistPriceInput" min="0" step="1" placeholder="السعر التقديري (ر.س)" style="flex:0.5 1 130px;" />
+            </div>
+            <div class="form-row">
+              <input type="text" id="wishlistStoreInput" placeholder="المتجر أو الرابط (اختياري، مثلاً: نون، سيفورا، أو https://...)" />
+              <select id="wishlistPrioritySelect" style="flex:0.5 1 125px;">
+                <option value="soon">⭐ قريباً</option>
+                <option value="later">🌿 لاحقاً</option>
+              </select>
+              <button type="button" class="btn btn-gold" style="flex:0 0 auto;" id="addWishlistBtn">+ إضافة للقائمة 🎁</button>
+            </div>
+          </div>
+
+          <div id="shoppingWishlistGrid" class="bento-grid" style="gap:12px;"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4.5: MY LIBRARY (مكتبتي — 4 Open-Book Interactive Books) ==================== -->
+    <section class="section-view" id="tab-library">
+      <div class="bento-grid">
+        <article class="glass-card featured span-12 recipe-books-card" id="recipeBooksCard">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="skincare-emblem">📚</div>
+              <div>
+                <h2 class="card-title">📚 مكتبتي التفاعلية (Open Book Glass Spread)</h2>
+                <p class="card-sub">كتبكِ الأربعة في مكان واحد هادئ — 3 كتب وصفات بصفحتين + المكتبة الدينية والأدعية والقرآن الكريم</p>
+              </div>
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;" id="libraryRecipeActions">
+              <button type="button" class="btn btn-sm btn-plum" id="aiSuggestBookRecipeBtn">📖✨ اقتراح وصفة جديدة من مخزوني</button>
+              <button type="button" class="btn btn-sm btn-gold" id="openAddBookRecipeBtn">+ إضافة وصفة جديدة</button>
+            </div>
+          </div>
+
+          <!-- 4 Interactive Books Switcher -->
+          <div class="recipe-books-tabs mb-12" id="recipeBooksTabs" role="tablist" aria-label="كتب مكتبتي الأربعة">
+            <button type="button" class="recipe-book-tab active" data-book-key="meals">📖 كتاب الوجبات الرئيسية <span class="badge" id="bookCountMeals">0</span></button>
+            <button type="button" class="recipe-book-tab" data-book-key="desserts">🍰 كتاب الحلويات والسناك <span class="badge" id="bookCountDesserts">0</span></button>
+            <button type="button" class="recipe-book-tab" data-book-key="drinks">☕ كتاب القهوة والمشروبات <span class="badge" id="bookCountDrinks">0</span></button>
+            <button type="button" class="recipe-book-tab" data-book-key="religious">🕌📖 المكتبة الدينية والأدعية <span class="badge badge-mint">مرجعي</span></button>
+          </div>
+
+          <!-- ====== WORKSPACE A: 3 RECIPE BOOKS (OPEN-BOOK SPREAD) ====== -->
+          <div id="recipeBooksWorkspace">
+            <!-- Active Book Category Pills -->
+            <div class="recipe-book-cats mb-12" id="recipeBookCatPills"></div>
+
+            <!-- Inline Add / Edit Recipe Drawer -->
+            <div class="glass-card-inner recipe-book-form hidden mb-12" id="recipeBookFormWrap">
+              <div class="flex-between mb-8">
+                <strong id="recipeBookFormTitle">➕ إضافة وصفة جديدة</strong>
+                <button type="button" class="btn btn-icon btn-sm" id="closeBookRecipeFormBtn">✕</button>
+              </div>
+              <input type="hidden" id="bookRecipeEditId" value="" />
+              <div class="form-row mb-8">
+                <input type="text" id="bookRecipeTitleInput" placeholder="اسم الوصفة (مثلاً: ساندويتش ساوردو باللبنة، بانكيك بروتين...)" />
+                <select id="bookRecipeCatSelect" style="flex:0 0 165px;"></select>
+                <select id="bookRecipeStyleSelect" style="flex:0 0 130px;" title="طريقة التحضير">
+                  <option value="healthy">🥗 صحية</option>
+                  <option value="normal">😋 عادية</option>
+                </select>
+                <input type="text" id="bookRecipeTimeInput" placeholder="المدة (مثلاً: 15 دقيقة)" style="flex:0 0 135px;" />
+              </div>
+              <div class="mb-8">
+                <label class="text-muted">المكونات (افصليها بفاصلة أو سطر جديد — تُضاف للمقاضي بضغطة زر 🛒)</label>
+                <textarea id="bookRecipeIngredientsInput" rows="2" class="mt-4" placeholder="صدور دجاج، شريحة ساوردو، زيت زيتون، زعتر..."></textarea>
+              </div>
+              <div class="form-row mb-8">
+                <div>
+                  <label class="text-muted">طريقة التحضير</label>
+                  <textarea id="bookRecipeStepsInput" rows="3" class="mt-4" placeholder="1. تبّلي المكونات...&#10;2. اشويها لمدة 12 دقيقة..."></textarea>
+                </div>
+                <div>
+                  <label class="text-muted">هامش الملاحظات الشخصية والتعديلات</label>
+                  <textarea id="bookRecipeNotesInput" rows="3" class="mt-4" placeholder="مثلاً: تقليل الملح، استبدال السكر بالعسل، يحبها زوجي مع صوص..."></textarea>
+                </div>
+              </div>
+              <div class="flex-between">
+                <button type="button" class="btn btn-sm" id="cancelBookRecipeFormBtn">إلغاء</button>
+                <button type="button" class="btn btn-primary btn-sm" id="saveBookRecipeBtn">💾 حفظ الوصفة في الكتاب</button>
+              </div>
+            </div>
+
+            <!-- Open-Book Spread Container -->
+            <div id="openBookSpreadContainer"></div>
+
+            <!-- Page Flip Controls -->
+            <div class="open-book-pager mt-12" id="openBookPager">
+              <button type="button" class="btn btn-sm" id="bookPrevPageBtn">الصفحة السابقة ◀</button>
+              <span class="badge badge-gold" id="bookPageIndicator">صفحة 0 من 0</span>
+              <button type="button" class="btn btn-sm" id="bookNextPageBtn">▶ الصفحة التالية</button>
+            </div>
+          </div>
+
+          <!-- ====== WORKSPACE B: RELIGIOUS LIBRARY & DAILY REFERENCES (4TH BOOK) ====== -->
+          <div id="religiousLibraryWorkspace" class="hidden">
+            <!-- Saved Reading Bookmark Banner -->
+            <div class="religious-bookmark-bar glass-card-inner mb-12" id="relBookmarkBanner"></div>
+
+            <!-- Religious Shelf Sub-Tabs + Font Size Controls -->
+            <div class="flex-between mb-12" style="flex-wrap:wrap; gap:8px;">
+              <div class="flex-gap" id="religiousShelfTabs" style="flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm active-state" data-rel-shelf="mafatih">📖 مفاتيح الجنان (الأدعية والزيارات)</button>
+                <button type="button" class="btn btn-sm" data-rel-shelf="quran">🕋 القرآن الكريم (السور القصيرة)</button>
+                <button type="button" class="btn btn-sm" data-rel-shelf="fiqh">⚖️ رسالتي الفقهية المختصرة</button>
+                <button type="button" class="btn btn-sm" data-rel-shelf="mybooks">🔖 إشارة مرجعية وكتبي الخاصة</button>
+              </div>
+              <div class="flex-gap" aria-label="التحكم بحجم الخط">
+                <button type="button" class="btn btn-sm" id="relFontMinusBtn" title="تصغير الخط">A-</button>
+                <span class="badge badge-gold" id="relFontSizeLabel">100%</span>
+                <button type="button" class="btn btn-sm" id="relFontPlusBtn" title="تكبير الخط">A+</button>
+              </div>
+            </div>
+
+            <!-- Dynamic Religious Open-Book Content -->
+            <div id="religiousLibraryBody"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: HEALTH, BEAUTY & FITNESS (صحتي وجمالي) ==================== -->
     <section class="section-view" id="tab-health">
       <div class="bento-grid">
-        <!-- Happy Fitness Specialist Products Warehouse (7 Pre-filled Products) -->
-        <article class="glass-card featured span-12 specialist-stock-card" id="healthSpecialistStockCard">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">🌿 مستودع منتجات الرشاقة السعيدة (منتجات الأخصائية)</h2>
-              <p class="card-sub">تعديل الكميات والحالة وإدراج أو استبدال أي منتج في روتينكِ اليومي مباشرة</p>
-            </div>
-            <div class="flex-gap">
-              <span class="badge badge-mint" data-specialist-count-badge>7 منتجات</span>
-              <button type="button" class="btn btn-sm btn-gold" data-open-specialist-summary="stock">📋 ملخص لزيارة الأخصائية</button>
-            </div>
-          </div>
-          <div class="specialist-stock-container" data-specialist-stock-root="health"></div>
-        </article>
-
-        <!-- Cycle, Ovulation & Mood Calendar -->
-        <article class="glass-card featured span-6">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">🌸 متتبع الدورة والخصوبة والمزاج</h2>
-              <p class="card-sub">تحديد أيام الدورة والتبويض (للتخطيط للحمل) وأنماط المزاج</p>
-            </div>
-          </div>
-
-          <div class="form-row mb-12">
-            <div>
-              <label class="text-muted">تاريخ بداية آخر دورة</label>
-              <input type="date" id="lastPeriodDate" />
-            </div>
-            <div>
-              <label class="text-muted">طول الدورة (أيام)</label>
-              <input type="number" id="cycleLengthInput" value="28" min="21" max="40" />
-            </div>
-          </div>
-
-          <div class="glass-card-inner mb-12 flex-between" id="fertilitySummaryBox">
-            <span>حدّدي تاريخ آخر دورة لحساب أيام التبويض والخصوبة 🌸</span>
-          </div>
-
-          <div class="calendar-grid" id="cycleCalendarGrid"></div>
-
-          <div class="legend-row">
-            <span class="legend-chip"><span class="legend-dot" style="background:var(--accent-rose)"></span>أيام الدورة</span>
-            <span class="legend-chip"><span class="legend-dot" style="background:var(--accent-mint)"></span>نافذة الخصوبة</span>
-            <span class="legend-chip"><span class="legend-dot" style="background:var(--gold)"></span>يوم التبويض</span>
-          </div>
-        </article>
 
         <!-- Time-Slotted Supplements & Products -->
         <article class="glass-card span-6">
@@ -2689,6 +2950,70 @@
           </div>
 
           <div id="supplementsList" class="check-list"></div>
+        </article>
+
+        <!-- Smart Recurring Self-Care Tasks -->
+        <article class="glass-card span-6">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🔄 مهام العناية المتكررة والذكية 🌸</h2>
+              <p class="card-sub">روتينات البشرة، الشعر، والماسكات بتكرار مرن (يومي، كل يومين، أسبوعي، شهري، أو تلقائي ذكي 🤖)</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" data-open-smart-task="care">+ مهمة عناية متكررة 🔄</button>
+          </div>
+          <div id="sectionSmartTasks-care" class="check-list"></div>
+        </article>
+        <!-- Happy Fitness Specialist Products Warehouse (7 Pre-filled Products) -->
+        <article class="glass-card featured span-12 specialist-stock-card" id="healthSpecialistStockCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🌿 مستودع منتجات الرشاقة السعيدة (منتجات الأخصائية)</h2>
+              <p class="card-sub">تعديل الكميات والحالة وإدراج أو استبدال أي منتج في روتينكِ اليومي مباشرة</p>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-mint" data-specialist-count-badge>7 منتجات</span>
+              <button type="button" class="btn btn-sm btn-gold" data-open-specialist-summary="stock">📋 ملخص لزيارة الأخصائية</button>
+            </div>
+          </div>
+          <div class="specialist-stock-container" data-specialist-stock-root="health"></div>
+        </article>
+
+        <!-- Cycle, Ovulation & Mood Calendar -->
+        <article class="glass-card featured span-12">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🌸 متتبع الدورة والخصوبة والمزاج</h2>
+              <p class="card-sub">تحديد أيام الدورة والتبويض (للتخطيط للحمل) وأنماط المزاج</p>
+            </div>
+          </div>
+
+          <div class="form-row mb-12">
+            <div>
+              <label class="text-muted">تاريخ بداية آخر دورة</label>
+              <input type="date" id="lastPeriodDate" />
+            </div>
+            <div>
+              <label class="text-muted">طول الدورة (أيام)</label>
+              <input type="number" id="cycleLengthInput" value="28" min="21" max="40" />
+            </div>
+          </div>
+
+          <div class="glass-card-inner mb-12 flex-between" id="fertilitySummaryBox">
+            <span>حدّدي تاريخ آخر دورة لحساب أيام التبويض والخصوبة 🌸</span>
+          </div>
+
+          <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn btn-sm" id="cyclePrevMonthBtn">◀ الشهر السابق</button>
+            <strong id="cycleMonthLabel" class="text-gold">--</strong>
+            <button type="button" class="btn btn-sm" id="cycleNextMonthBtn">الشهر القادم ▶</button>
+          </div>
+          <div class="calendar-grid" id="cycleCalendarGrid"></div>
+
+          <div class="legend-row">
+            <span class="legend-chip"><span class="legend-dot" style="background:var(--accent-rose)"></span>أيام الدورة</span>
+            <span class="legend-chip"><span class="legend-dot" style="background:var(--accent-mint)"></span>نافذة الخصوبة</span>
+            <span class="legend-chip"><span class="legend-dot" style="background:var(--gold)"></span>يوم التبويض</span>
+          </div>
         </article>
 
         <!-- Pregnancy Preparation & Medical Follow-up Plan -->
@@ -2727,18 +3052,6 @@
           </div>
         </article>
 
-        <!-- Smart Recurring Self-Care Tasks -->
-        <article class="glass-card span-12">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">🔄 مهام العناية المتكررة والذكية 🌸</h2>
-              <p class="card-sub">روتينات البشرة، الشعر، والماسكات بتكرار مرن (يومي، كل يومين، أسبوعي، شهري، أو تلقائي ذكي 🤖)</p>
-            </div>
-            <button type="button" class="btn btn-sm btn-primary" data-open-smart-task="care">+ مهمة عناية متكررة 🔄</button>
-          </div>
-          <div id="sectionSmartTasks-care" class="check-list"></div>
-        </article>
-
         <!-- Therapeutic Skincare & Body Renewal Protocol -->
         <article class="glass-card featured span-12 skincare-protocol-card" id="skincareProtocolCard">
           <div class="card-head">
@@ -2767,6 +3080,41 @@
 
           <!-- Smart Ingredient Conflict Alert Banner -->
           <div class="skincare-conflict-banner hidden mb-12" id="skincareConflictBanner" role="alert"></div>
+
+          <!-- Interactive 19-Goal Product Selection Guide (Head to Toe) -->
+          <div class="glass-card-inner mb-12 skincare-goal-guide" id="skincareGoalGuideBox">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong>🧭 دليل اختيار المنتج حسب هدفي (19 حالة من الرأس إلى القدمين)</strong>
+                <div class="text-muted" style="font-size:0.8rem;">اختاري هدفكِ لتظهر المواد الفعالة الآمنة + تنبيه الأرتيكاريا + إضافة فورية للمقاضي</div>
+              </div>
+              <span class="badge badge-sky">19 حالة شاملة</span>
+            </div>
+            <div class="flex-gap mb-8" id="skincareGoalCatBar">
+              <button type="button" class="btn btn-sm active-state" data-goal-cat="all">✨ الكل (19)</button>
+              <button type="button" class="btn btn-sm" data-goal-cat="face">💧 الوجه والعيون والشفاه (6)</button>
+              <button type="button" class="btn btn-sm" data-goal-cat="body">🧴 الجسم والأطراف (7)</button>
+              <button type="button" class="btn btn-sm" data-goal-cat="hair">💆‍♀️ الفروة والشعر والأظافر والحماية (6)</button>
+            </div>
+            <div class="skincare-goal-buttons" id="skincareGoalButtons"></div>
+            <div class="skincare-goal-detail hidden mt-12" id="skincareGoalDetailPanel" aria-live="polite"></div>
+          </div>
+
+          <!-- Urticaria Triggers / Irritants Guard List -->
+          <div class="glass-card-inner mb-12 urticaria-triggers-box" id="urticariaTriggersBox">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong>🛡️ قائمة المهيّجات للأرتيكاريا (يُفضّل تجنبها)</strong>
+                <div class="text-muted" style="font-size:0.8rem;">مرجع سريع عند قراءة مكونات منتجات العناية والمكياج — قابلة للإضافة والحذف</div>
+              </div>
+              <span class="badge badge-peach" id="urticariaTriggersCountBadge">3 مهيّجات</span>
+            </div>
+            <div class="flex-gap mb-8" id="urticariaTriggersList"></div>
+            <div class="form-row">
+              <input type="text" id="newUrticariaTriggerInput" placeholder="أضيفي مكوناً مهيّجاً للأرتيكاريا (مثلاً: الزيوت العطرية، اللانولين، البارابين)..." />
+              <button type="button" class="btn btn-sm btn-peach" style="flex:0 0 auto;" id="addUrticariaTriggerBtn">+ إضافة مهيّج 🛡️</button>
+            </div>
+          </div>
 
           <!-- Care Plans Tabs + Add Custom Plan -->
           <div class="glass-card-inner mb-12">
@@ -2814,12 +3162,74 @@
                 <option value="thrice_weekly">📅 3 مرات أسبوعياً (مسائي)</option>
                 <option value="weekly">📅 مرة أسبوعياً</option>
               </select>
+              <select id="skinProdUrticariaSelect" style="flex:0.85 1 165px;" title="مستوى أمان المنتج للأرتيكاريا">
+                <option value="safe">🟢 آمن للأرتيكاريا</option>
+                <option value="caution">🟡 يُستخدم بحذر</option>
+                <option value="irritant">🔴 مهيّج / يُتجنب</option>
+              </select>
               <button type="button" class="btn btn-mint" style="flex:0 0 auto;" id="addSkinProdBtn">+ إضافة للبروتوكول ✨</button>
             </div>
           </div>
 
           <!-- Therapeutic Products List -->
           <div id="skincareProductsList" class="bento-grid skincare-products-grid"></div>
+        </article>
+
+        <!-- DIY Beauty Lab (Natural Homemade Skincare & Haircare Recipes) -->
+        <article class="glass-card featured span-12 diy-beauty-lab-card" id="diyBeautyLabCard">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="skincare-emblem">🧪</div>
+              <div>
+                <h2 class="card-title">🧪 مختبر وصفات العناية الطبيعية (DIY Beauty Lab)</h2>
+                <p class="card-sub">احفظي خلطاتكِ الطبيعية الآمنة للبشرة والشعر والأظافر مع رابط الفيديو المرجعي وإضافة المكونات للمقاضي بضغطة واحدة</p>
+              </div>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-mint" id="diyBeautyLabCountBadge">2 وصفة محفوظة</span>
+            </div>
+          </div>
+
+          <!-- Urticaria Guard Alert Banner -->
+          <div class="diy-urticaria-guard mb-12" role="note">
+            <span class="diy-guard-icon">🛡️</span>
+            <div>
+              <strong>تنبيه حارس الأرتيكاريا:</strong>
+              <span>استبدلي العطور الصناعية والزيوت العطرية المركّزة بزيوت حاملة نقية مثل <strong>زيت الجوجوبا</strong> و<strong>زيت اللوز الحلو</strong>، واحرصي دائماً على اختبار أي خلطة جديدة على جزء صغير من الجلد (Patch Test) لمدة 24 ساعة قبل الاستخدام الكامل.</span>
+            </div>
+          </div>
+
+          <!-- Add New DIY Recipe Form -->
+          <div class="glass-card-inner mb-12">
+            <div class="mb-8"><strong>✨ إضافة وصفة طبيعية جديدة للمختبر</strong></div>
+            <div class="form-row mb-8">
+              <input type="text" id="diyRecipeNameInput" placeholder="اسم الوصفة (مثلاً: ماسك السدر والزبادي، زيت الروزماري المخفف...)" />
+              <select id="diyRecipeCategorySelect" style="flex:0.65 1 140px;">
+                <option value="زيت جسم">🧴 زيت جسم</option>
+                <option value="مقشر لطيف">✨ مقشر لطيف</option>
+                <option value="ماسك شعر">💆‍♀️ ماسك شعر</option>
+                <option value="عناية أظافر">💅 عناية أظافر</option>
+              </select>
+              <input type="url" id="diyRecipeVideoInput" placeholder="رابط الفيديو المرجعي (تيك توك / يوتيوب - اختياري)..." />
+            </div>
+            <div class="form-row mb-8">
+              <textarea id="diyRecipeIngredientsInput" rows="2" placeholder="المكونات (افصلي بينها بفاصلة أو سطر جديد، مثلاً: زيت الجوجوبا، زيت اللوز الحلو، فيتامين E)..."></textarea>
+              <textarea id="diyRecipeStepsInput" rows="2" placeholder="طريقة التحضير والاستخدام وملاحظات الأمان..."></textarea>
+            </div>
+            <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+              <div class="flex-gap" id="diyBeautyFilterBar">
+                <button type="button" class="btn btn-sm active-state" data-diy-filter="all">الكل</button>
+                <button type="button" class="btn btn-sm" data-diy-filter="زيت جسم">🧴 زيت جسم</button>
+                <button type="button" class="btn btn-sm" data-diy-filter="مقشر لطيف">✨ مقشر لطيف</button>
+                <button type="button" class="btn btn-sm" data-diy-filter="ماسك شعر">💆‍♀️ ماسك شعر</button>
+                <button type="button" class="btn btn-sm" data-diy-filter="عناية أظافر">💅 عناية أظافر</button>
+              </div>
+              <button type="button" class="btn btn-mint" id="addDiyRecipeBtn">+ حفظ الوصفة في المختبر 🧪</button>
+            </div>
+          </div>
+
+          <!-- Saved DIY Recipes Grid -->
+          <div id="diyBeautyLabGrid" class="bento-grid" style="gap:12px;"></div>
         </article>
 
         <!-- Periodic Health Labs & Salon/Dental Care Budget Card (Synced with Fitness Tab) -->
@@ -2842,12 +3252,118 @@
 
           <div id="renewalsList" class="bento-grid" style="gap:10px;"></div>
         </article>
-      </div>
-    </section>
 
-    <!-- ==================== TAB 7: FITNESS, INBODY & APPOINTMENTS ==================== -->
-    <section class="section-view" id="tab-fitness">
-      <div class="bento-grid">
+        <!-- Planfit Shaping Plan (6 Weeks) + Face/Neck Routine + Back Reach Challenge -->
+        <article class="glass-card featured span-6">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">💪 التمارين (خطة Planfit وشد الوجه)</h2>
+              <p class="card-sub">Shaping Plan (6 أسابيع) • القوام • روتين الوجه والرقبة</p>
+            </div>
+            <a href="https://planfit.ai/" target="_blank" rel="noopener" class="btn btn-sm btn-sky">فتح Planfit ↗</a>
+          </div>
+
+          <div id="workoutsCycleBanner" class="workouts-cycle-banner hidden mb-12" aria-live="polite"></div>
+          <div id="workoutsList" class="check-list mb-12"></div>
+          <div class="form-row mb-12">
+            <input type="text" id="newWorkoutInput" placeholder="أضيفي تمريناً جديداً (مثلاً: إطالة الكتفين 10 دقائق...)" />
+            <button type="button" class="btn btn-sm btn-mint" id="addWorkoutBtn" style="flex:0 0 auto;">+ إضافة تمرين</button>
+          </div>
+
+          <!-- Back Reach Flexibility Challenge Meter -->
+          <div class="glass-card-inner back-reach-box mb-12" id="backReachMeter">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+              <strong>🧘‍♀️ تحدي مرونة الوصول للظهر</strong>
+              <span class="badge badge-mint" id="backReachBadge">بداية التمرين 🌱</span>
+            </div>
+            <div class="progress-track mb-8">
+              <div class="progress-fill" id="backReachProgressBar" style="width:33%"></div>
+            </div>
+            <div class="back-reach-steps" role="group" aria-label="مستوى تحدي مرونة الوصول للظهر">
+              <button type="button" class="back-reach-btn active" data-back-reach="start">🌱 بداية التمرين</button>
+              <button type="button" class="back-reach-btn" data-back-reach="fingertips">🤏 لمس أطراف الأصابع</button>
+              <button type="button" class="back-reach-btn" data-back-reach="full_palm">🙌 راحة اليد كاملة</button>
+            </div>
+            <p class="text-muted mt-8" id="backReachStatusText" style="font-size:0.78rem;">استمري على إطالة المنشفة بلطف — كل يوم خطوة أقرب للمرونة الكاملة ✨</p>
+          </div>
+
+          <div class="glass-card-inner">
+            <div class="flex-between mb-8">
+              <div class="flex-gap">
+                <svg width="26" height="26"><use href="#svg-panda"></use></svg>
+                <strong>النوم والخطوات اليومية</strong>
+              </div>
+              <button type="button" class="btn btn-sm btn-mint" id="syncHealthSupabaseBtn" title="جلب الخطوات وساعات النوم اليومية من Supabase">🔄 مزامنة صحتي</button>
+            </div>
+            <div class="form-row">
+              <div>
+                <label class="text-muted">ساعات النوم 🌙</label>
+                <input type="number" id="sleepHoursInput" step="0.5" min="0" max="16" value="7.5" />
+              </div>
+              <div>
+                <label class="text-muted">الخطوات اليومية 👟</label>
+                <input type="number" id="dailyStepsInput" step="100" min="0" value="5000" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3-Color Appointments, Events & Guest Hosting Prep -->
+        <article class="glass-card span-6">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">📅 المواعيد والمناسبات واستقبال الضيوف</h2>
+              <p class="card-sub">🔵 طبي وInBody • 🍑 بيطري للقطة • 🟡 مناسبة سعيدة / عيد / STEP • 🫖 تحضير استقبال ضيوف</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-peach" id="quickGuestPrepBtn">🫖 تحضير استقبال ضيوف</button>
+          </div>
+
+          <div class="form-row mb-12">
+            <input type="text" id="apptTitleInput" placeholder="عنوان الموعد أو المناسبة (مثلاً: استقبال أهلي / صديقاتي)..." />
+            <input type="date" id="apptDateInput" />
+            <select id="apptCatSelect">
+              <option value="medical">🔵 طبي / InBody</option>
+              <option value="vet">🍑 بيطري لقطتي</option>
+              <option value="event">🟡 مناسبة سعيدة / عيد / عزيمة</option>
+              <option value="guests">🫖 تحضير استقبال ضيوف</option>
+            </select>
+            <input type="text" id="apptPrepInput" placeholder="تجهيزات إضافية مفصولة بفاصلة (اختياري)..." />
+            <button type="button" class="btn btn-gold" style="flex:0 0 auto;" id="addApptBtn">+ إضافة موعد</button>
+          </div>
+
+          <!-- Guest Hosting Hospitality Type & Majlis Quick Prep Panel -->
+          <div id="guestPrepPanel" class="glass-card-inner guest-prep-panel mb-12 hidden">
+            <div class="flex-between mb-8">
+              <strong>🫖 إعدادات استقبال الضيوف ومجلس الضيوف</strong>
+              <span class="badge badge-peach">تُضاف قائمة تجهيز المجلس تلقائياً</span>
+            </div>
+            <div class="form-row mb-8" style="align-items:center;">
+              <span class="text-muted" style="flex:0 0 auto;">نوع الضيافة:</span>
+              <div class="flex-gap" id="guestHospitalityPicker">
+                <button type="button" class="btn btn-sm active-state" data-hosp-type="طبخ منزلي">🍲 طبخ منزلي</button>
+                <button type="button" class="btn btn-sm" data-hosp-type="طلب جاهز">🛵 طلب جاهز</button>
+                <button type="button" class="btn btn-sm" data-hosp-type="قهوة وحلى">☕🍰 قهوة وحلى</button>
+              </div>
+            </div>
+            <div class="text-muted" id="guestMajlisPreview" style="font-size:0.82rem;"></div>
+          </div>
+
+          <!-- Smart Event Prep Suggestion Banner (Auto-shown when adding a happy event) -->
+          <div id="smartEventPrepBanner" class="glass-card-inner smart-event-prep-banner mb-12 hidden" aria-live="polite">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+              <strong id="smartEventPrepText">✨ مناسبة سعيدة! هل تودين تجهيز موعد (مشغل / أظافر / حنّاء) قبل المناسبة؟</strong>
+              <span class="badge badge-gold" id="smartEventPrepDateBadge"></span>
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-peach" data-event-prep-opt="nails">💅 أظافر ومشغل (150 ر.س)</button>
+              <button type="button" class="btn btn-sm btn-mint" data-event-prep-opt="henna">🌿 نقش حنّاء (120 ر.س)</button>
+              <button type="button" class="btn btn-sm btn-gold" data-event-prep-opt="full">✨ باقة كاملة (320 ر.س)</button>
+              <button type="button" class="btn btn-sm" data-event-prep-opt="skip">تخطي</button>
+            </div>
+          </div>
+
+          <div id="appointmentsList" class="bento-grid" style="gap:10px;"></div>
+        </article>
         <!-- Personal Biometrics & BMI Card (state.profile) -->
         <article class="glass-card featured span-12 biometrics-card" id="biometricsCard">
           <div class="card-head">
@@ -2934,61 +3450,8 @@
           </div>
         </article>
 
-        <!-- Daily Calories & Macros Tracker Card (Synced with Kitchen Tab) -->
-        <article class="glass-card featured span-12 calories-tracker-card" data-calories-card="fitness"></article>
-
-        <!-- Planfit Shaping Plan (6 Weeks) + Face/Neck Routine + Back Reach Challenge -->
-        <article class="glass-card featured span-5">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">💪 التمارين (خطة Planfit وشد الوجه)</h2>
-              <p class="card-sub">Shaping Plan (6 أسابيع) • القوام • روتين الوجه والرقبة</p>
-            </div>
-            <a href="https://planfit.ai/" target="_blank" rel="noopener" class="btn btn-sm btn-sky">فتح Planfit ↗</a>
-          </div>
-
-          <div id="workoutsList" class="check-list mb-12"></div>
-
-          <!-- Back Reach Flexibility Challenge Meter -->
-          <div class="glass-card-inner back-reach-box mb-12" id="backReachMeter">
-            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
-              <strong>🧘‍♀️ تحدي مرونة الوصول للظهر</strong>
-              <span class="badge badge-mint" id="backReachBadge">بداية التمرين 🌱</span>
-            </div>
-            <div class="progress-track mb-8">
-              <div class="progress-fill" id="backReachProgressBar" style="width:33%"></div>
-            </div>
-            <div class="back-reach-steps" role="group" aria-label="مستوى تحدي مرونة الوصول للظهر">
-              <button type="button" class="back-reach-btn active" data-back-reach="start">🌱 بداية التمرين</button>
-              <button type="button" class="back-reach-btn" data-back-reach="fingertips">🤏 لمس أطراف الأصابع</button>
-              <button type="button" class="back-reach-btn" data-back-reach="full_palm">🙌 راحة اليد كاملة</button>
-            </div>
-            <p class="text-muted mt-8" id="backReachStatusText" style="font-size:0.78rem;">استمري على إطالة المنشفة بلطف — كل يوم خطوة أقرب للمرونة الكاملة ✨</p>
-          </div>
-
-          <div class="glass-card-inner">
-            <div class="flex-between mb-8">
-              <div class="flex-gap">
-                <svg width="26" height="26"><use href="#svg-panda"></use></svg>
-                <strong>النوم والخطوات اليومية</strong>
-              </div>
-              <button type="button" class="btn btn-sm btn-mint" id="syncHealthSupabaseBtn" title="جلب الخطوات وساعات النوم اليومية من Supabase">🔄 مزامنة صحتي</button>
-            </div>
-            <div class="form-row">
-              <div>
-                <label class="text-muted">ساعات النوم 🌙</label>
-                <input type="number" id="sleepHoursInput" step="0.5" min="0" max="16" value="7.5" />
-              </div>
-              <div>
-                <label class="text-muted">الخطوات اليومية 👟</label>
-                <input type="number" id="dailyStepsInput" step="100" min="0" value="5000" />
-              </div>
-            </div>
-          </div>
-        </article>
-
         <!-- InBody Log, Smart Parser, Comparison & Interactive Line Chart -->
-        <article class="glass-card span-7" id="inbodyCard">
+        <article class="glass-card span-12" id="inbodyCard">
           <div class="card-head">
             <div>
               <h2 class="card-title">📈 سجل قياسات الـ InBody التفصيلي</h2>
@@ -3216,71 +3679,11 @@
 
           <div class="chart-box" id="weeklyHealthSvgBox"></div>
         </article>
-
-        <!-- Periodic Health Labs & Salon/Dental Care Budget Card (Synced with Health Tab) -->
-        <article class="glass-card featured span-12 periodic-health-care-card" data-periodic-health-card="fitness"></article>
-
-        <!-- 3-Color Appointments, Events & Guest Hosting Prep -->
-        <article class="glass-card span-12">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">📅 المواعيد والمناسبات واستقبال الضيوف</h2>
-              <p class="card-sub">🔵 طبي وInBody • 🍑 بيطري للقطة • 🟡 مناسبة سعيدة / عيد / STEP • 🫖 تحضير استقبال ضيوف</p>
-            </div>
-            <button type="button" class="btn btn-sm btn-peach" id="quickGuestPrepBtn">🫖 تحضير استقبال ضيوف</button>
-          </div>
-
-          <div class="form-row mb-12">
-            <input type="text" id="apptTitleInput" placeholder="عنوان الموعد أو المناسبة (مثلاً: استقبال أهلي / صديقاتي)..." />
-            <input type="date" id="apptDateInput" />
-            <select id="apptCatSelect">
-              <option value="medical">🔵 طبي / InBody</option>
-              <option value="vet">🍑 بيطري لقطتي</option>
-              <option value="event">🟡 مناسبة سعيدة / عيد / عزيمة</option>
-              <option value="guests">🫖 تحضير استقبال ضيوف</option>
-            </select>
-            <input type="text" id="apptPrepInput" placeholder="تجهيزات إضافية مفصولة بفاصلة (اختياري)..." />
-            <button type="button" class="btn btn-gold" style="flex:0 0 auto;" id="addApptBtn">+ إضافة موعد</button>
-          </div>
-
-          <!-- Guest Hosting Hospitality Type & Majlis Quick Prep Panel -->
-          <div id="guestPrepPanel" class="glass-card-inner guest-prep-panel mb-12 hidden">
-            <div class="flex-between mb-8">
-              <strong>🫖 إعدادات استقبال الضيوف ومجلس الضيوف</strong>
-              <span class="badge badge-peach">تُضاف قائمة تجهيز المجلس تلقائياً</span>
-            </div>
-            <div class="form-row mb-8" style="align-items:center;">
-              <span class="text-muted" style="flex:0 0 auto;">نوع الضيافة:</span>
-              <div class="flex-gap" id="guestHospitalityPicker">
-                <button type="button" class="btn btn-sm active-state" data-hosp-type="طبخ منزلي">🍲 طبخ منزلي</button>
-                <button type="button" class="btn btn-sm" data-hosp-type="طلب جاهز">🛵 طلب جاهز</button>
-                <button type="button" class="btn btn-sm" data-hosp-type="قهوة وحلى">☕🍰 قهوة وحلى</button>
-              </div>
-            </div>
-            <div class="text-muted" id="guestMajlisPreview" style="font-size:0.82rem;"></div>
-          </div>
-
-          <!-- Smart Event Prep Suggestion Banner (Auto-shown when adding a happy event) -->
-          <div id="smartEventPrepBanner" class="glass-card-inner smart-event-prep-banner mb-12 hidden" aria-live="polite">
-            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
-              <strong id="smartEventPrepText">✨ مناسبة سعيدة! هل تودين تجهيز موعد (مشغل / أظافر / حنّاء) قبل المناسبة؟</strong>
-              <span class="badge badge-gold" id="smartEventPrepDateBadge"></span>
-            </div>
-            <div class="flex-gap" style="flex-wrap:wrap;">
-              <button type="button" class="btn btn-sm btn-peach" data-event-prep-opt="nails">💅 أظافر ومشغل (150 ر.س)</button>
-              <button type="button" class="btn btn-sm btn-mint" data-event-prep-opt="henna">🌿 نقش حنّاء (120 ر.س)</button>
-              <button type="button" class="btn btn-sm btn-gold" data-event-prep-opt="full">✨ باقة كاملة (320 ر.س)</button>
-              <button type="button" class="btn btn-sm" data-event-prep-opt="skip">تخطي</button>
-            </div>
-          </div>
-
-          <div id="appointmentsList" class="bento-grid" style="gap:10px;"></div>
-        </article>
       </div>
     </section>
 
-    <!-- ==================== TAB 8: WARDROBE & MAKEUP SHOPPING/RENEWAL ==================== -->
-    <section class="section-view" id="tab-wardrobe">
+    <!-- ==================== TAB 9: WARDROBE, ELEGANCE, INSPIRATION VAULT & SPOTS (خزنتي وأناقتي) ==================== -->
+    <section class="section-view" id="tab-vault">
       <div class="bento-grid">
         <!-- Wardrobe & Makeup Shopping / Renewal Schedule -->
         <article class="glass-card featured span-7">
@@ -3304,6 +3707,11 @@
             </div>
             <div class="form-row">
               <input type="date" id="shopRenewDateInput" style="flex:0.55 1 135px;" title="موعد الشراء أو التجديد" />
+              <select id="shopRenewUrticariaSelect" style="flex:0.75 1 155px;" title="مستوى أمان المنتج للأرتيكاريا">
+                <option value="safe">🟢 آمن للأرتيكاريا</option>
+                <option value="caution">🟡 يُستخدم بحذر</option>
+                <option value="irritant">🔴 مهيّج / يُتجنب</option>
+              </select>
               <input type="text" id="shopRenewNoteInput" placeholder="الميزانية / الماركة / ملاحظة (اختياري)..." />
               <button type="button" class="btn btn-primary" style="flex:0 0 auto;" id="addShopRenewBtn">+ إضافة موعد 🛍️</button>
             </div>
@@ -3320,8 +3728,29 @@
           <div id="shopRenewGrid" class="bento-grid" style="gap:12px;"></div>
         </article>
 
+        <!-- Weekend Bag Packing Checklist -->
+        <article class="glass-card featured span-5">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🧳 قائمة 'حقيبة الويكند'</h2>
+              <p class="card-sub">قائمة تجهيز سريعة قابلة للتعديل والتصفير لأساسيات السفر القصير</p>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-mint" id="weekendBagCountBadge">0 / 4 جاهز</span>
+              <button type="button" class="btn btn-sm btn-gold" id="resetWeekendBagBtn">🔄 تصفير الحقيبة</button>
+            </div>
+          </div>
+
+          <div class="form-row mb-12">
+            <input type="text" id="weekendBagInput" placeholder="أضيفي غرضاً لحقيبة الويكند (مثلاً: عطر، نظارة شمسية...)" />
+            <button type="button" class="btn btn-primary" style="flex:0 0 auto;" id="addWeekendBagBtn">+ إضافة للحقيبة 🧳</button>
+          </div>
+
+          <div id="weekendBagList" class="bento-grid" style="gap:10px;"></div>
+        </article>
+
         <!-- Closet Audit & Organization Tracker -->
-        <article class="glass-card span-5">
+        <article class="glass-card span-12">
           <div class="card-head">
             <div>
               <h2 class="card-title">🧺 متتبع جرد وتنظيم غرفة الملابس</h2>
@@ -3354,32 +3783,6 @@
           <div id="closetAuditList" class="check-list"></div>
         </article>
 
-        <!-- Weekend Bag Packing Checklist -->
-        <article class="glass-card featured span-12">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">🧳 قائمة 'حقيبة الويكند'</h2>
-              <p class="card-sub">قائمة تجهيز سريعة قابلة للتعديل والتصفير لأساسيات السفر القصير</p>
-            </div>
-            <div class="flex-gap">
-              <span class="badge badge-mint" id="weekendBagCountBadge">0 / 4 جاهز</span>
-              <button type="button" class="btn btn-sm btn-gold" id="resetWeekendBagBtn">🔄 تصفير الحقيبة</button>
-            </div>
-          </div>
-
-          <div class="form-row mb-12">
-            <input type="text" id="weekendBagInput" placeholder="أضيفي غرضاً لحقيبة الويكند (مثلاً: عطر، نظارة شمسية...)" />
-            <button type="button" class="btn btn-primary" style="flex:0 0 auto;" id="addWeekendBagBtn">+ إضافة للحقيبة 🧳</button>
-          </div>
-
-          <div id="weekendBagList" class="bento-grid" style="gap:10px;"></div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 9: INSPIRATION VAULT & MY SPOTS ==================== -->
-    <section class="section-view" id="tab-vault">
-      <div class="bento-grid">
         <!-- Header & Sleek Dual Sub-Tabs -->
         <article class="glass-card featured span-12">
           <div class="flex-between">
@@ -3625,6 +4028,19 @@
         بنية البيانات في AuraFlow تحفظ تلقائياً في السحابة عبر <strong>Supabase</strong> (بتهدئة ذكية 3 ثوانٍ) وتجلب أحدث نسخة عند فتح التطبيق على الآيباد أو الجوال بدون فقدان أي بيانات.
       </p>
       <div class="check-list mb-12">
+        <div class="glass-card-inner" id="cloudSyncKeyBox">
+          <div class="flex-between mb-4" style="flex-wrap:wrap; gap:6px;">
+            <strong style="font-size:0.88rem;">🔑 معرّف المزامنة السحابي الخاص (لربط الآيباد والجوال بأمان)</strong>
+            <span class="badge badge-mint">خاص ومشفّر</span>
+          </div>
+          <p class="text-muted mb-8" style="font-size:0.78rem;">انسخي هذا المعرّف والصقيه في جهازكِ الآخر لمزامنة بياناتكِ بخصوصية تامة بدلاً من المعرّف العام.</p>
+          <div class="form-row">
+            <input type="text" id="cloudSyncKeyInput" placeholder="af-key-..." dir="ltr" autocomplete="off" />
+            <button type="button" class="btn btn-sm btn-sky" id="copyCloudSyncKeyBtn" style="flex:0 0 auto;">📋 نسخ</button>
+            <button type="button" class="btn btn-sm btn-gold" id="saveCloudSyncKeyBtn" style="flex:0 0 auto;">🔑 حفظ المعرّف</button>
+          </div>
+        </div>
+
         <strong style="font-size:0.9rem;">⌚ ربط صحة الآيفون السحابي (Supabase `daily_health`)</strong>
         <input type="text" id="supabaseUrlInput" placeholder="Supabase Project URL (مثلاً: https://xxxx.supabase.co)" dir="ltr" />
         <input type="text" id="supabaseAnonKeyInput" placeholder="Supabase Anon / Publishable Key" dir="ltr" />
@@ -3812,11 +4228,18 @@
       <div class="card-head">
         <div>
           <h3 class="card-title">🔍 البحث الشامل السريع</h3>
-          <p class="card-sub">ابحثي في الأفكار السريعة، الوصفات، المهام (بما فيها متجر الشموع)، والأماكن المحفوظة</p>
+          <p class="card-sub">ابحثي في المهام والروتين، المطبخ والمخزون، الصحة والأعشاب، والوصفات والأماكن</p>
         </div>
         <button type="button" class="btn btn-icon btn-sm" data-close-modal="quickSearchModal">✕</button>
       </div>
-      <input type="search" id="quickSearchInput" placeholder="اكتبي كلمة للبحث الفوري (مثلاً: شموع، ساوردو، قهوة، موعد...)" class="mb-12" autocomplete="off" />
+      <div class="quick-search-filter-bar mb-8" id="quickSearchFilterBar" role="tablist" aria-label="تصفية نتائج البحث">
+        <button type="button" class="btn btn-sm active-state" data-qs-filter="all">الكل ✨</button>
+        <button type="button" class="btn btn-sm" data-qs-filter="tasks">📋 مهام وروتين</button>
+        <button type="button" class="btn btn-sm" data-qs-filter="kitchen">🍽️ مطبخ ومخزون</button>
+        <button type="button" class="btn btn-sm" data-qs-filter="health">🌸 صحة وأعشاب</button>
+        <button type="button" class="btn btn-sm" data-qs-filter="vault">📖 وصفات وأماكن</button>
+      </div>
+      <input type="search" id="quickSearchInput" placeholder="اكتبي كلمة للبحث الفوري (مثلاً: حديد، كولاجين، دجاج، ساوردو، موعد...)" class="mb-12" autocomplete="off" />
       <div id="quickSearchResults" class="quick-search-results"></div>
     </div>
   </div>
@@ -4021,15 +4444,15 @@
     </button>
     <button type="button" class="mobile-nav-btn" data-mobile-tab="planner">
       <span class="mobile-nav-icon">🗓️</span>
-      <span>المخطط</span>
+      <span>مخططي</span>
     </button>
     <button type="button" class="mobile-nav-btn" data-mobile-tab="kitchen">
       <span class="mobile-nav-icon">🍽️</span>
-      <span>المطبخ</span>
+      <span>مطبخي</span>
     </button>
-    <button type="button" class="mobile-nav-btn" data-mobile-tab="health">
-      <span class="mobile-nav-icon">🌸</span>
-      <span>الصحة</span>
+    <button type="button" class="mobile-nav-btn" data-mobile-tab="shopping">
+      <span class="mobile-nav-icon">🛒</span>
+      <span>مشترياتي</span>
     </button>
     <button type="button" class="mobile-nav-btn" id="mobileMoreBtn">
       <span class="mobile-nav-icon">☰</span>
@@ -4045,14 +4468,12 @@
         <button type="button" class="btn btn-icon btn-sm" id="closeMobileMoreBtn">✕</button>
       </div>
       <div class="mobile-more-grid">
-        <button type="button" class="btn" data-more-tab="spiritual">🕌 الروحانيات والصلاة</button>
-        <button type="button" class="btn work-only" data-more-tab="career">🎓 المسار وSTEP</button>
-        <button type="button" class="btn" data-more-tab="home">🐱 البيت والطبيعة</button>
-        <button type="button" class="btn" data-more-tab="finance">💰 المستشار المالي</button>
-        <button type="button" class="btn" data-more-tab="coffee">☕ الشاي والقهوة</button>
-        <button type="button" class="btn" data-more-tab="fitness">🧘‍♀️ اللياقة والمواعيد</button>
-        <button type="button" class="btn" data-more-tab="wardrobe">🛍️💄 الملابس والمكياج</button>
-        <button type="button" class="btn" data-more-tab="vault">✨📍 الإلهام والأماكن</button>
+        <button type="button" class="btn" data-more-tab="library">📚 مكتبتي</button>
+        <button type="button" class="btn" data-more-tab="health">🌸 صحتي وجمالي</button>
+        <button type="button" class="btn" data-more-tab="home">🏡 بيتي وقطتي</button>
+        <button type="button" class="btn work-only" data-more-tab="career">🎓 مساري وSTEP</button>
+        <button type="button" class="btn" data-more-tab="finance">💰 ماليتي</button>
+        <button type="button" class="btn" data-more-tab="vault">✨ خزنتي وأناقتي</button>
       </div>
     </div>
   </div>
@@ -4101,13 +4522,13 @@
 ## 2. styles.css
 
 - **المسار:** `styles.css`
-- **الوصف:** تنسيقات نظام الزجاج السائل، المظهران (النهاري باستيل والفيكتوري)، بطاقات المناسبات والفقه، والتجاوب مع الجوال
-- **عدد الأسطر:** 5868 سطر | **الحجم:** 133.68 KB
+- **الوصف:** تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، بطاقات المناسبات والفقه، والتجاوب مع الجوال
+- **عدد الأسطر:** 6763 سطر | **الحجم:** 155.10 KB
 
 ```css
 /* ==========================================================================
    AuraFlow — Liquid Glass & Bento Grid Personal Dashboard (RTL Arabic)
-   Dual Themes: Pastel Panda & Pearl (Default) | Midnight Victorian Glass
+   Dual Themes: Pastel Panda & Pearl (Default) | Dark Pastel Glass
    ========================================================================== */
 
 :root {
@@ -4186,64 +4607,65 @@
   --spend-7: #E8B4C8;
 }
 
-/* ---- MIDNIGHT VICTORIAN GLASS (Dark Theme) ---- */
+/* ---- DARK PASTEL GLASS (Dark Theme + Legacy Victorian Alias) ---- */
+[data-theme="dark-pastel"],
 [data-theme="victorian"] {
-  --bg-base: #0F1E2E;
+  --bg-base: #161522;
   --bg-mesh:
-    radial-gradient(circle at 15% 12%, rgba(26, 17, 34, 0.92) 0%, transparent 48%),
-    radial-gradient(circle at 86% 18%, rgba(16, 42, 36, 0.90) 0%, transparent 50%),
-    radial-gradient(circle at 75% 84%, rgba(15, 30, 46, 0.95) 0%, transparent 52%),
-    radial-gradient(circle at 20% 82%, rgba(36, 20, 48, 0.82) 0%, transparent 48%),
-    linear-gradient(145deg, #0D1927 0%, #102A24 48%, #1A1122 100%);
+    radial-gradient(circle at 14% 12%, rgba(201, 184, 255, 0.14) 0%, transparent 46%),
+    radial-gradient(circle at 86% 16%, rgba(152, 226, 206, 0.12) 0%, transparent 48%),
+    radial-gradient(circle at 78% 84%, rgba(244, 184, 200, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 18% 84%, rgba(248, 200, 168, 0.11) 0%, transparent 48%),
+    linear-gradient(145deg, #161522 0%, #1C1A2D 50%, #141320 100%);
 
-  --glass-bg: rgba(18, 32, 46, 0.64);
-  --glass-bg-strong: rgba(20, 36, 52, 0.82);
-  --glass-bg-soft: rgba(24, 42, 58, 0.42);
-  --glass-border: rgba(212, 175, 55, 0.36);
-  --glass-border-strong: rgba(212, 175, 55, 0.68);
-  --glass-specular: inset 0 1.5px 0 rgba(246, 224, 156, 0.28), inset 0 -1px 0 rgba(212, 175, 55, 0.16);
-  --glass-shadow: 0 14px 40px -10px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(212, 175, 55, 0.08);
-  --glass-shadow-hover: 0 20px 48px -10px rgba(0, 0, 0, 0.65), 0 0 22px -6px rgba(212, 175, 55, 0.24);
+  --glass-bg: rgba(34, 32, 52, 0.68);
+  --glass-bg-strong: rgba(40, 38, 62, 0.84);
+  --glass-bg-soft: rgba(46, 43, 68, 0.46);
+  --glass-border: rgba(201, 184, 255, 0.24);
+  --glass-border-strong: rgba(244, 184, 200, 0.48);
+  --glass-specular: inset 0 1.5px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(201, 184, 255, 0.12);
+  --glass-shadow: 0 14px 40px -10px rgba(8, 7, 16, 0.56), 0 0 0 1px rgba(201, 184, 255, 0.08);
+  --glass-shadow-hover: 0 20px 48px -10px rgba(8, 7, 16, 0.66), 0 0 24px -6px rgba(201, 184, 255, 0.22);
 
-  --text-primary: #F5EFE2;
-  --text-secondary: #CFC5B4;
-  --text-muted: #989088;
+  --text-primary: #F4F1FA;
+  --text-secondary: #CFC9DF;
+  --text-muted: #9D96B2;
 
-  --gold: #D4AF37;
-  --gold-soft: rgba(212, 175, 55, 0.18);
-  --accent-peach: #E8A594;
-  --accent-peach-soft: rgba(232, 165, 148, 0.18);
-  --accent-mint: #5EC2A8;
-  --accent-mint-soft: rgba(94, 194, 168, 0.16);
-  --accent-sky: #7EB3E2;
-  --accent-sky-soft: rgba(126, 179, 226, 0.18);
-  --accent-plum: #C29BE0;
-  --accent-plum-soft: rgba(194, 155, 224, 0.18);
-  --accent-rose: #E58DA0;
-  --accent-rose-soft: rgba(229, 141, 160, 0.18);
+  --gold: #C9B8FF;
+  --gold-soft: rgba(201, 184, 255, 0.18);
+  --accent-peach: #F8C8A8;
+  --accent-peach-soft: rgba(248, 200, 168, 0.18);
+  --accent-mint: #98E2CE;
+  --accent-mint-soft: rgba(152, 226, 206, 0.16);
+  --accent-sky: #A6D2F7;
+  --accent-sky-soft: rgba(166, 210, 247, 0.18);
+  --accent-plum: #C9B8FF;
+  --accent-plum-soft: rgba(201, 184, 255, 0.18);
+  --accent-rose: #F4B8C8;
+  --accent-rose-soft: rgba(244, 184, 200, 0.18);
 
-  --input-bg: rgba(11, 22, 34, 0.72);
-  --input-border: rgba(212, 175, 55, 0.34);
-  --pill-bg: rgba(16, 30, 44, 0.65);
-  --pill-active-bg: linear-gradient(135deg, rgba(212, 175, 55, 0.30) 0%, rgba(16, 42, 36, 0.75) 100%);
-  --pill-active-text: #F9E6AC;
+  --input-bg: rgba(22, 21, 34, 0.74);
+  --input-border: rgba(201, 184, 255, 0.28);
+  --pill-bg: rgba(34, 32, 52, 0.68);
+  --pill-active-bg: linear-gradient(135deg, rgba(201, 184, 255, 0.28) 0%, rgba(244, 184, 200, 0.22) 100%);
+  --pill-active-text: #FAF7FF;
 
-  --water-bg: linear-gradient(180deg, rgba(15, 36, 56, 0.72) 0%, rgba(16, 42, 52, 0.62) 100%);
-  --water-wave-1: rgba(74, 154, 196, 0.65);
-  --water-wave-2: rgba(68, 168, 154, 0.52);
+  --water-bg: linear-gradient(180deg, rgba(28, 42, 66, 0.72) 0%, rgba(26, 48, 58, 0.62) 100%);
+  --water-wave-1: rgba(152, 226, 206, 0.52);
+  --water-wave-2: rgba(166, 210, 247, 0.48);
 
-  --filigree-opacity: 0.14;
-  --ornament-color: rgba(212, 175, 55, 0.52);
+  --filigree-opacity: 0;
+  --ornament-color: rgba(201, 184, 255, 0.32);
 
-  /* Spending brackets (Victorian) */
-  --spend-0: rgba(94, 194, 168, 0.34);
-  --spend-1: rgba(126, 179, 226, 0.30);
-  --spend-2: rgba(132, 196, 138, 0.28);
-  --spend-3: rgba(212, 175, 55, 0.32);
-  --spend-4: rgba(232, 154, 110, 0.34);
-  --spend-5: rgba(230, 126, 116, 0.38);
-  --spend-6: rgba(214, 102, 134, 0.42);
-  --spend-7: rgba(178, 86, 146, 0.48);
+  /* Spending brackets (Dark Pastel) */
+  --spend-0: rgba(152, 226, 206, 0.30);
+  --spend-1: rgba(166, 210, 247, 0.28);
+  --spend-2: rgba(178, 228, 186, 0.28);
+  --spend-3: rgba(248, 224, 168, 0.30);
+  --spend-4: rgba(248, 200, 168, 0.32);
+  --spend-5: rgba(246, 182, 182, 0.36);
+  --spend-6: rgba(244, 184, 200, 0.40);
+  --spend-7: rgba(201, 184, 255, 0.42);
 }
 
 /* ==========================================================================
@@ -4273,16 +4695,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Victorian Botanical Filigree Background Layer */
+/* Victorian Botanical Filigree Background Layer (disabled in Dark Pastel) */
 .victorian-filigree {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: var(--filigree-opacity);
-  transition: opacity 480ms ease;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-width='0.9'%3E%3Cpath d='M110 10 C130 40 130 70 110 110 C90 70 90 40 110 10 Z'/%3E%3Cpath d='M110 210 C130 180 130 150 110 110 C90 150 90 180 110 210 Z'/%3E%3Cpath d='M10 110 C40 90 70 90 110 110 C70 130 40 130 10 110 Z'/%3E%3Cpath d='M210 110 C180 90 150 90 110 110 C150 130 180 130 210 110 Z'/%3E%3Ccircle cx='110' cy='110' r='16'/%3E%3Ccircle cx='110' cy='110' r='4' fill='%23D4AF37'/%3E%3Cpath d='M36 36 Q65 45 72 72 Q45 65 36 36 Z'/%3E%3Cpath d='M184 36 Q155 45 148 72 Q175 65 184 36 Z'/%3E%3Cpath d='M36 184 Q65 175 72 148 Q45 155 36 184 Z'/%3E%3Cpath d='M184 184 Q155 175 148 148 Q175 155 184 184 Z'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 220px 220px;
+  display: none;
 }
 
 /* Ambient Liquid Orbs */
@@ -4350,18 +4765,7 @@ body {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
-/* Victorian Corner Filigree Accent on Featured Cards */
-[data-theme="victorian"] .glass-card.featured::before,
-[data-theme="victorian"] .glass-card.featured::after {
-  content: '✦';
-  position: absolute;
-  color: var(--gold);
-  opacity: 0.55;
-  font-size: 11px;
-  pointer-events: none;
-}
-[data-theme="victorian"] .glass-card.featured::before { top: 10px; right: 12px; }
-[data-theme="victorian"] .glass-card.featured::after { bottom: 10px; left: 12px; }
+/* Clean Dark Pastel Featured Cards (no corner filigree ornaments) */
 
 /* ==========================================================================
    Smart Header
@@ -4369,9 +4773,9 @@ body {
 .smart-header {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-bottom: 18px;
-  padding: 16px 20px;
+  gap: 9px;
+  margin-bottom: 12px;
+  padding: 11px 15px;
 }
 
 .header-top-row {
@@ -4379,7 +4783,7 @@ body {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 8px;
 }
 
 .brand-wrap {
@@ -4391,11 +4795,12 @@ body {
 .brand-icon {
   width: 48px;
   height: 48px;
-  border-radius: 15px;
-  border: 1.5px solid var(--gold);
-  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.24);
+  border-radius: 16px;
+  border: 1.5px solid rgba(212, 175, 55, 0.45);
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.22), 0 2px 6px rgba(212, 175, 55, 0.12);
   object-fit: cover;
-  background: linear-gradient(135deg, #0F1E2E, #1A1122);
+  background: transparent;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 
 .brand-title {
@@ -4426,8 +4831,8 @@ body {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px;
-  padding-top: 12px;
+  gap: 7px;
+  padding-top: 8px;
   border-top: 1px solid var(--glass-border);
 }
 
@@ -4435,7 +4840,7 @@ body {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 /* Segmented Toggle */
@@ -4658,6 +5063,20 @@ body {
 .span-5  { grid-column: span 5; }
 .span-4  { grid-column: span 4; }
 .span-3  { grid-column: span 3; }
+
+/* Equal-width top 3 daily progress cards in Overview + dynamic expansion */
+#overviewActiveGrid > [data-dynamic-card],
+#overviewCompletedGrid > [data-dynamic-card] {
+  grid-column: span 4;
+}
+#overviewActiveGrid > [data-dynamic-card].span-6,
+#overviewCompletedGrid > [data-dynamic-card].span-6 {
+  grid-column: span 6;
+}
+#overviewActiveGrid > [data-dynamic-card].span-12,
+#overviewCompletedGrid > [data-dynamic-card].span-12 {
+  grid-column: span 12;
+}
 
 /* Card Headers */
 .card-head {
@@ -5234,6 +5653,11 @@ input:focus, select:focus, textarea:focus {
   box-shadow: 0 12px 28px rgba(200, 159, 60, 0.42);
 }
 
+body.on-overview-tab .fab-idea {
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* ==========================================================================
    Modals & Toasts
    ========================================================================== */
@@ -5584,8 +6008,9 @@ body.husband-mode .husband-only {
   font-weight: 700;
 }
 
+[data-theme="dark-pastel"] .picky-sorter-cat-pill.active,
 [data-theme="victorian"] .picky-sorter-cat-pill.active {
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.28) 0%, rgba(24, 42, 58, 0.88) 100%);
+  background: linear-gradient(135deg, rgba(201, 184, 255, 0.28) 0%, rgba(244, 184, 200, 0.24) 100%);
   color: var(--text-primary);
 }
 
@@ -6590,6 +7015,14 @@ body.focus-mode .focus-secondary {
   .span-8, .span-7, .span-6, .span-5, .span-4, .span-3 {
     grid-column: span 6;
   }
+  #overviewActiveGrid > [data-dynamic-card],
+  #overviewCompletedGrid > [data-dynamic-card] {
+    grid-column: span 6;
+  }
+  #overviewActiveGrid > [data-dynamic-card].span-12,
+  #overviewCompletedGrid > [data-dynamic-card].span-12 {
+    grid-column: span 12;
+  }
   .room-days-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -6607,10 +7040,16 @@ body.focus-mode .focus-secondary {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 767px) {
   html { font-size: 14px; }
   .app-shell { padding: 12px 12px 110px; }
   .span-12, .span-8, .span-7, .span-6, .span-5, .span-4, .span-3 {
+    grid-column: span 12;
+  }
+  #overviewActiveGrid > [data-dynamic-card],
+  #overviewCompletedGrid > [data-dynamic-card],
+  #overviewActiveGrid > [data-dynamic-card].span-6,
+  #overviewCompletedGrid > [data-dynamic-card].span-6 {
     grid-column: span 12;
   }
   .goal-grid {
@@ -6652,15 +7091,38 @@ body.focus-mode .focus-secondary {
   .pour-stages-grid {
     grid-template-columns: 1fr;
   }
-  .fab-idea {
-    bottom: 16px;
-    left: 14px;
-    padding: 6px 11px;
-    font-size: 0.74rem;
-  }
   .header-top-row {
     flex-direction: column;
     align-items: flex-start;
+  }
+  .header-controls-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+    padding-top: 8px;
+    padding-bottom: 2px;
+  }
+  .header-controls-row::-webkit-scrollbar {
+    display: none;
+  }
+  .control-group {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 6px;
+  }
+  .control-group::-webkit-scrollbar {
+    display: none;
+  }
+  .header-controls-row .segmented-control,
+  .header-controls-row .btn,
+  .header-controls-row .seg-btn,
+  .control-group > span {
+    flex-shrink: 0;
+    white-space: nowrap;
   }
   .water-cups-grid {
     grid-template-columns: repeat(4, 1fr);
@@ -6674,18 +7136,18 @@ body.focus-mode .focus-secondary {
 .triple-date-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin: 14px 0 12px;
+  gap: 7px;
+  margin: 2px 0;
 }
 
 .date-pill {
   background: var(--glass-bg-soft);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
-  padding: 10px 14px;
+  padding: 6px 10px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
   transition: border-color var(--trans-fast), transform var(--trans-fast), background var(--trans-fast);
 }
@@ -6770,8 +7232,8 @@ body.focus-mode .focus-secondary {
 
 /* Daily Religious Occasion Card (Directly below the Calendar) */
 .header-occasion-card {
-  margin: 0 0 12px;
-  padding: 10px 14px;
+  margin: 0;
+  padding: 8px 12px;
   border-radius: var(--radius-md);
   background: var(--glass-bg-soft);
   border: 1px solid var(--glass-border);
@@ -6833,32 +7295,40 @@ body.focus-mode .focus-secondary {
 
 /* Tone: Joy (فرح) */
 .header-occasion-card[data-occasion-tone="joy"] {
-  border-color: var(--gold);
-  border-right: 3px solid var(--gold);
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.16) 0%, var(--glass-bg-soft) 100%);
+  border-color: rgba(226, 169, 59, 0.78);
+  border-right: 3px solid #E2A93B;
+  background: linear-gradient(135deg, rgba(226, 169, 59, 0.18) 0%, rgba(255, 141, 168, 0.14) 55%, rgba(82, 201, 166, 0.14) 100%);
+  box-shadow: 0 8px 26px -6px rgba(226, 169, 59, 0.28), 0 0 18px -4px rgba(255, 141, 168, 0.20);
 }
 
 .header-occasion-card[data-occasion-tone="joy"] .header-occasion-tone-badge {
-  background: var(--gold-soft);
-  color: var(--gold);
-  border-color: rgba(200, 159, 60, 0.45);
+  background: rgba(226, 169, 59, 0.20);
+  color: #E2A93B;
+  border-color: rgba(226, 169, 59, 0.55);
 }
 
-/* Tone: Mourning (عزاء) */
+/* Tone: Mourning (عزاء حسيني) */
 .header-occasion-card[data-occasion-tone="mourning"] {
-  border-color: rgba(120, 134, 156, 0.45);
-  border-right: 3px solid #6F7F96;
-  background: linear-gradient(135deg, rgba(84, 96, 118, 0.14) 0%, var(--glass-bg-soft) 100%);
+  border-color: rgba(168, 50, 62, 0.58);
+  border-right: 3px solid #A8323E;
+  background: linear-gradient(135deg, rgba(122, 28, 36, 0.34) 0%, rgba(17, 16, 21, 0.82) 60%, rgba(26, 51, 42, 0.36) 100%);
+  color: #ECE8F0;
 }
 
+[data-theme="dark-pastel"] .header-occasion-card[data-occasion-tone="mourning"],
 [data-theme="victorian"] .header-occasion-card[data-occasion-tone="mourning"] {
-  background: linear-gradient(135deg, rgba(40, 50, 68, 0.42) 0%, var(--glass-bg-soft) 100%);
+  background: linear-gradient(135deg, rgba(122, 28, 36, 0.38) 0%, rgba(17, 16, 21, 0.86) 60%, rgba(26, 51, 42, 0.40) 100%);
+}
+
+.header-occasion-card[data-occasion-tone="mourning"] .header-occasion-title,
+.header-occasion-card[data-occasion-tone="mourning"] .header-occasion-msg {
+  color: #ECE8F0;
 }
 
 .header-occasion-card[data-occasion-tone="mourning"] .header-occasion-tone-badge {
-  background: rgba(111, 127, 150, 0.18);
-  color: var(--text-primary);
-  border-color: rgba(111, 127, 150, 0.4);
+  background: rgba(122, 28, 36, 0.42);
+  color: #ECE8F0;
+  border-color: rgba(168, 50, 62, 0.58);
 }
 
 /* Tone: Fasting / White Days (مستحب الصيام) */
@@ -6887,13 +7357,9 @@ body.focus-mode .focus-secondary {
   border-color: rgba(107, 182, 232, 0.4);
 }
 
-/* Tone: Normal (يوم عادي) */
+/* Tone: Normal (يوم عادي — مخفية تلقائياً لتوفير المساحة الرأسية) */
 .header-occasion-card[data-occasion-tone="normal"] {
-  padding: 8px 14px;
-}
-
-.header-occasion-card[data-occasion-tone="normal"] .header-occasion-msg {
-  display: none;
+  display: none !important;
 }
 
 /* ==========================================================================
@@ -6968,10 +7434,11 @@ body.focus-mode .focus-secondary {
   white-space: nowrap;
 }
 
+[data-theme="dark-pastel"] .fiqh-haram-badge,
 [data-theme="victorian"] .fiqh-haram-badge {
-  background: rgba(217, 107, 107, 0.22);
-  color: #F6A5A5;
-  border-color: rgba(246, 165, 165, 0.4);
+  background: rgba(244, 184, 200, 0.20);
+  color: #F4B8C8;
+  border-color: rgba(244, 184, 200, 0.45);
 }
 
 .picky-sorter-row-haram {
@@ -7038,54 +7505,59 @@ body.focus-mode .focus-secondary {
   margin: 0;
 }
 
-/* State 1: Joy / Birthdays / Eids (Golden Celebratory Touch) */
+/* State 1: Joy / Birthdays / Eids (Bright Celebratory Glow) */
 .spiritual-card[data-occasion="joy"] {
-  border-color: rgba(212, 175, 55, 0.72);
+  border-color: rgba(226, 169, 59, 0.82);
   box-shadow:
-    0 14px 40px -10px rgba(212, 175, 55, 0.24),
-    0 0 24px -6px rgba(212, 175, 55, 0.28),
+    0 14px 40px -10px rgba(226, 169, 59, 0.28),
+    0 0 26px -6px rgba(255, 141, 168, 0.24),
+    0 0 18px -6px rgba(82, 201, 166, 0.20),
     var(--glass-specular);
 }
 
 .spiritual-card[data-occasion="joy"] .spiritual-occasion-banner {
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.22) 0%, rgba(252, 238, 212, 0.36) 100%);
-  border-color: rgba(212, 175, 55, 0.58);
+  background: linear-gradient(135deg, rgba(226, 169, 59, 0.24) 0%, rgba(255, 141, 168, 0.20) 52%, rgba(82, 201, 166, 0.20) 100%);
+  border-color: rgba(226, 169, 59, 0.65);
 }
 
+[data-theme="dark-pastel"] .spiritual-card[data-occasion="joy"] .spiritual-occasion-banner,
 [data-theme="victorian"] .spiritual-card[data-occasion="joy"] .spiritual-occasion-banner {
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.24) 0%, rgba(44, 34, 16, 0.55) 100%);
+  background: linear-gradient(135deg, rgba(226, 169, 59, 0.26) 0%, rgba(255, 141, 168, 0.18) 55%, rgba(82, 201, 166, 0.18) 100%);
 }
 
-/* State 2: Mourning / Martyrdoms (Calm, Dignified, Suppresses Celebratory Animations) */
+/* State 2: Mourning / Martyrdoms (Husayni Symbolic Palette, Calm & Dignified) */
 .spiritual-card[data-occasion="mourning"] {
-  border-color: rgba(120, 126, 138, 0.45);
-  background: linear-gradient(155deg, rgba(235, 236, 240, 0.72) 0%, rgba(224, 226, 232, 0.62) 100%);
+  border-color: rgba(168, 50, 62, 0.52);
+  background: linear-gradient(155deg, rgba(22, 18, 25, 0.88) 0%, rgba(17, 16, 21, 0.90) 60%, rgba(26, 51, 42, 0.45) 100%);
+  color: #ECE8F0;
 }
 
+[data-theme="dark-pastel"] .spiritual-card[data-occasion="mourning"],
 [data-theme="victorian"] .spiritual-card[data-occasion="mourning"] {
-  background: linear-gradient(155deg, rgba(20, 24, 32, 0.78) 0%, rgba(28, 32, 42, 0.72) 100%);
-  border-color: rgba(160, 168, 182, 0.32);
+  background: linear-gradient(155deg, rgba(22, 18, 25, 0.90) 0%, rgba(17, 16, 21, 0.92) 60%, rgba(26, 51, 42, 0.48) 100%);
+  border-color: rgba(168, 50, 62, 0.56);
 }
 
 .spiritual-card[data-occasion="mourning"] .spiritual-emblem {
-  background: rgba(90, 96, 108, 0.16);
-  border-color: rgba(120, 126, 138, 0.35);
+  background: rgba(122, 28, 36, 0.34);
+  border-color: rgba(168, 50, 62, 0.52);
 }
 
 .spiritual-card[data-occasion="mourning"] .spiritual-occasion-banner {
-  background: rgba(70, 74, 84, 0.12);
-  border-color: rgba(110, 116, 128, 0.38);
+  background: linear-gradient(135deg, rgba(122, 28, 36, 0.36) 0%, rgba(26, 51, 42, 0.42) 100%);
+  border-color: rgba(168, 50, 62, 0.54);
 }
 
+[data-theme="dark-pastel"] .spiritual-card[data-occasion="mourning"] .spiritual-occasion-banner,
 [data-theme="victorian"] .spiritual-card[data-occasion="mourning"] .spiritual-occasion-banner {
-  background: rgba(12, 14, 20, 0.55);
-  border-color: rgba(160, 168, 182, 0.28);
+  background: linear-gradient(135deg, rgba(122, 28, 36, 0.42) 0%, rgba(26, 51, 42, 0.46) 100%);
+  border-color: rgba(168, 50, 62, 0.58);
 }
 
 /* Global calm mode on mourning days: pause ambient floating orbs & hide sparkles */
 html[data-occasion-mood="mourning"] .orb {
   animation-play-state: paused !important;
-  opacity: 0.18;
+  opacity: 0.22;
 }
 
 html[data-occasion-mood="mourning"] .sparkle-particle {
@@ -7897,7 +8369,26 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
 
 /* Quick Search Modal (Ctrl+K) */
 .quick-search-box {
-  max-width: 580px;
+  max-width: 600px;
+}
+
+.quick-search-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.quick-search-filter-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.quick-search-filter-bar .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .quick-search-results {
@@ -8013,7 +8504,7 @@ html[data-occasion-mood="mourning"] .sparkle-particle {
   }
 
   .fab-idea {
-    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
     left: 12px;
     padding: 6px 11px;
     font-size: 0.74rem;
@@ -8139,13 +8630,65 @@ html[data-atmosphere="warm"] .orb-2 {
 }
 
 /* ==========================================================================
-   Global Religious Occasion Moods (Mourning Priority & Joy Glow)
+   Global Religious Occasion Moods (Husayni Mourning Palette & Bright Joy Glow)
    Note: Never apply filter to html/body so position:fixed stays anchored!
    ========================================================================== */
-html[data-occasion-mood="mourning"] .app-shell,
-html[data-occasion-mood="mourning"] .ambient-orbs {
-  filter: grayscale(88%) contrast(1.04);
-  transition: filter 0.45s ease;
+
+/* ---- 1. SHIA RELIGIOUS MOURNING DAYS (لوحة الألوان الرمزية للعزاء الحسيني) ---- */
+html[data-occasion-mood="mourning"],
+html[data-occasion-mood="mourning"][data-theme="dark-pastel"],
+html[data-occasion-mood="mourning"][data-theme="victorian"] {
+  --bg-base: #111015;
+  --bg-mesh:
+    radial-gradient(circle at 15% 14%, rgba(122, 28, 36, 0.32) 0%, transparent 48%),
+    radial-gradient(circle at 86% 18%, rgba(26, 51, 42, 0.34) 0%, transparent 50%),
+    radial-gradient(circle at 76% 84%, rgba(168, 50, 62, 0.20) 0%, transparent 52%),
+    radial-gradient(circle at 18% 86%, rgba(26, 51, 42, 0.28) 0%, transparent 48%),
+    linear-gradient(145deg, #111015 0%, #161219 52%, #0D0C10 100%);
+
+  --glass-bg: rgba(23, 21, 28, 0.78);
+  --glass-bg-strong: rgba(29, 26, 35, 0.90);
+  --glass-bg-soft: rgba(34, 29, 39, 0.56);
+  --glass-border: rgba(168, 50, 62, 0.34);
+  --glass-border-strong: rgba(168, 50, 62, 0.62);
+  --glass-specular: inset 0 1px 0 rgba(236, 232, 240, 0.10), inset 0 -1px 0 rgba(122, 28, 36, 0.24);
+  --glass-shadow: 0 14px 40px -10px rgba(0, 0, 0, 0.74), 0 0 0 1px rgba(122, 28, 36, 0.18);
+  --glass-shadow-hover: 0 18px 46px -10px rgba(0, 0, 0, 0.82), 0 0 22px -6px rgba(168, 50, 62, 0.32);
+
+  --text-primary: #ECE8F0;
+  --text-secondary: #C6C0CE;
+  --text-muted: #948D9E;
+
+  --gold: #A8323E;
+  --gold-soft: rgba(122, 28, 36, 0.28);
+  --accent-rose: #A8323E;
+  --accent-rose-soft: rgba(168, 50, 62, 0.22);
+  --accent-peach: #9E3843;
+  --accent-peach-soft: rgba(122, 28, 36, 0.22);
+  --accent-mint: #4A826D;
+  --accent-mint-soft: rgba(26, 51, 42, 0.62);
+  --accent-sky: #8392A3;
+  --accent-sky-soft: rgba(26, 51, 42, 0.40);
+  --accent-plum: #9A7D92;
+  --accent-plum-soft: rgba(122, 28, 36, 0.22);
+
+  --input-bg: rgba(17, 16, 21, 0.86);
+  --input-border: rgba(168, 50, 62, 0.38);
+  --pill-bg: rgba(25, 22, 31, 0.76);
+  --pill-active-bg: linear-gradient(135deg, rgba(122, 28, 36, 0.68) 0%, rgba(26, 51, 42, 0.68) 100%);
+  --pill-active-text: #ECE8F0;
+}
+
+html[data-occasion-mood="mourning"] .orb-1 {
+  background: rgba(122, 28, 36, 0.45);
+}
+
+html[data-occasion-mood="mourning"] .orb-2 {
+  background: rgba(26, 51, 42, 0.52);
+}
+
+html[data-occasion-mood="mourning"] .orb-3 {
+  background: rgba(168, 50, 62, 0.32);
 }
 
 html[data-occasion-mood="mourning"] .frost-snow-layer,
@@ -8153,12 +8696,59 @@ html[data-occasion-mood="mourning"] .birthday-greeting-card {
   display: none !important;
 }
 
+/* ---- 2. RELIGIOUS JOY DAYS (أيام الفرح والمناسبات السعيدة) ---- */
+html[data-occasion-mood="joy"] {
+  --bg-mesh:
+    radial-gradient(circle at 14% 12%, rgba(226, 169, 59, 0.26) 0%, transparent 46%),
+    radial-gradient(circle at 86% 14%, rgba(255, 141, 168, 0.24) 0%, transparent 48%),
+    radial-gradient(circle at 76% 84%, rgba(82, 201, 166, 0.24) 0%, transparent 50%),
+    radial-gradient(circle at 18% 84%, rgba(226, 169, 59, 0.20) 0%, transparent 48%),
+    linear-gradient(135deg, #FFFDF7 0%, #FFF7EE 50%, #F2FBF7 100%);
+  --gold: #E2A93B;
+  --gold-soft: rgba(226, 169, 59, 0.22);
+  --accent-rose: #FF8DA8;
+  --accent-rose-soft: rgba(255, 141, 168, 0.22);
+  --accent-mint: #52C9A6;
+  --accent-mint-soft: rgba(82, 201, 166, 0.22);
+}
+
+html[data-occasion-mood="joy"][data-theme="dark-pastel"],
+html[data-occasion-mood="joy"][data-theme="victorian"] {
+  --bg-mesh:
+    radial-gradient(circle at 14% 12%, rgba(226, 169, 59, 0.24) 0%, transparent 48%),
+    radial-gradient(circle at 86% 16%, rgba(255, 141, 168, 0.20) 0%, transparent 48%),
+    radial-gradient(circle at 78% 84%, rgba(82, 201, 166, 0.20) 0%, transparent 50%),
+    radial-gradient(circle at 18% 84%, rgba(226, 169, 59, 0.16) 0%, transparent 48%),
+    linear-gradient(145deg, #181624 0%, #201A2C 50%, #151722 100%);
+}
+
+html[data-occasion-mood="joy"] .orb-1 {
+  background: rgba(226, 169, 59, 0.42);
+}
+
+html[data-occasion-mood="joy"] .orb-2 {
+  background: rgba(255, 141, 168, 0.36);
+}
+
+html[data-occasion-mood="joy"] .orb-3 {
+  background: rgba(82, 201, 166, 0.36);
+}
+
 html[data-occasion-mood="joy"] .glass-card.featured {
   position: relative;
-  border-color: rgba(212, 175, 55, 0.88) !important;
+  border-color: rgba(226, 169, 59, 0.88) !important;
   box-shadow:
-    0 12px 34px rgba(212, 175, 55, 0.22),
-    inset 0 0 20px rgba(246, 216, 120, 0.16);
+    0 12px 36px -6px rgba(226, 169, 59, 0.28),
+    0 0 24px -6px rgba(255, 141, 168, 0.22),
+    inset 0 0 20px rgba(226, 169, 59, 0.16);
+}
+
+html[data-occasion-mood="joy"] .header-occasion-card {
+  border-color: rgba(226, 169, 59, 0.90) !important;
+  box-shadow:
+    0 10px 30px -6px rgba(226, 169, 59, 0.30),
+    0 0 22px -4px rgba(255, 141, 168, 0.24),
+    inset 0 0 18px rgba(82, 201, 166, 0.14);
 }
 
 html[data-occasion-mood="joy"] .glass-card.featured::before {
@@ -8167,9 +8757,9 @@ html[data-occasion-mood="joy"] .glass-card.featured::before {
   top: 8px;
   left: 12px;
   font-size: 0.92rem;
-  color: rgba(212, 175, 55, 0.85);
+  color: rgba(226, 169, 59, 0.92);
   pointer-events: none;
-  text-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
+  text-shadow: 0 0 10px rgba(226, 169, 59, 0.78);
 }
 
 
@@ -9075,9 +9665,10 @@ body.family-visit-mode .family-visit-hide {
   box-shadow: 0 8px 24px rgba(232, 154, 135, 0.16);
 }
 
+[data-theme="dark-pastel"] .mode-banner.family-visit-banner,
 [data-theme="victorian"] .mode-banner.family-visit-banner {
-  background: linear-gradient(135deg, rgba(138, 72, 92, 0.42), rgba(146, 92, 76, 0.38));
-  border: 1px solid rgba(236, 174, 162, 0.45);
+  background: linear-gradient(135deg, rgba(244, 184, 200, 0.20), rgba(248, 200, 168, 0.18));
+  border: 1px solid rgba(244, 184, 200, 0.45);
 }
 
 .cleaning-supplies-grid {
@@ -9131,9 +9722,10 @@ body.family-visit-mode .family-visit-hide {
   box-shadow: 0 8px 24px rgba(132, 178, 224, 0.16);
 }
 
+[data-theme="dark-pastel"] .mode-banner.late-wakeup-banner,
 [data-theme="victorian"] .mode-banner.late-wakeup-banner {
-  background: linear-gradient(135deg, rgba(64, 96, 140, 0.44), rgba(92, 74, 134, 0.42));
-  border: 1px solid rgba(154, 192, 236, 0.42);
+  background: linear-gradient(135deg, rgba(166, 210, 247, 0.20), rgba(201, 184, 255, 0.22));
+  border: 1px solid rgba(201, 184, 255, 0.42);
 }
 
 .privacy-lock-overlay {
@@ -9150,8 +9742,9 @@ body.family-visit-mode .family-visit-hide {
   animation: fadeIn 220ms ease;
 }
 
+[data-theme="dark-pastel"] .privacy-lock-overlay,
 [data-theme="victorian"] .privacy-lock-overlay {
-  background: rgba(11, 22, 34, 0.84);
+  background: rgba(22, 21, 34, 0.84);
 }
 
 .privacy-lock-overlay.hidden {
@@ -9288,9 +9881,10 @@ body.family-visit-mode .family-visit-hide {
   -webkit-backdrop-filter: blur(14px);
 }
 
+[data-theme="dark-pastel"] .iron-coffee-alert-strip,
 [data-theme="victorian"] .iron-coffee-alert-strip {
-  background: linear-gradient(135deg, rgba(164, 78, 72, 0.34), rgba(132, 86, 62, 0.3));
-  border-color: rgba(238, 162, 148, 0.44);
+  background: linear-gradient(135deg, rgba(244, 184, 200, 0.20), rgba(248, 200, 168, 0.18));
+  border-color: rgba(244, 184, 200, 0.45);
 }
 
 .iron-coffee-alert-strip.iron-ready {
@@ -9401,9 +9995,10 @@ body.family-visit-mode .family-visit-hide {
   box-shadow: 0 4px 14px rgba(90, 170, 140, 0.18);
 }
 
+[data-theme="dark-pastel"] .habit-pill-btn.done,
 [data-theme="victorian"] .habit-pill-btn.done {
-  background: linear-gradient(135deg, rgba(56, 126, 102, 0.45), rgba(76, 152, 126, 0.32));
-  border-color: rgba(128, 212, 182, 0.55);
+  background: linear-gradient(135deg, rgba(152, 226, 206, 0.24), rgba(152, 226, 206, 0.14));
+  border-color: rgba(152, 226, 206, 0.55);
 }
 
 .habit-pill-check {
@@ -9972,13 +10567,735 @@ body.family-visit-mode .family-visit-hide {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Weekly Schedule Preview Card (مستعرض جداول الأسبوع: الأحد – السبت)
+   ========================================================================== */
+.week-preview-days-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 2px 2px 12px;
+}
+
+.week-preview-days-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.week-day-pill {
+  flex: 1 0 auto;
+  min-width: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-soft);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: transform var(--trans-fast), background var(--trans-fast), border-color var(--trans-fast), box-shadow var(--trans-fast), color var(--trans-fast);
+}
+
+.week-day-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--glass-border-strong);
+  color: var(--text-primary);
+}
+
+.week-day-pill.is-today {
+  border-color: rgba(200, 159, 60, 0.55);
+  box-shadow: inset 0 0 0 1px var(--gold-soft);
+}
+
+.week-day-pill.active {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  border-color: var(--gold);
+  box-shadow: 0 6px 18px -6px var(--gold-soft), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.week-day-pill.is-husband-day:not(.active) {
+  background: linear-gradient(135deg, var(--accent-peach-soft) 0%, var(--glass-bg-soft) 100%);
+  border-color: rgba(232, 154, 135, 0.36);
+}
+
+.week-day-name {
+  font-size: 0.86rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.week-day-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  opacity: 0.86;
+  white-space: nowrap;
+}
+
+.week-today-dot {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.week-husband-tag {
+  font-size: 0.74rem;
+  line-height: 1;
+}
+
+.week-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.week-preview-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+}
+
+.week-preview-box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.week-preview-date-str {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.week-preview-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.week-preview-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.week-preview-item-text {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-primary);
+}
+
+.week-preview-empty {
+  font-size: 0.8rem;
+  padding: 6px 2px;
+}
+
+@media (max-width: 767px) {
+  .week-preview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .week-day-pill {
+    min-width: 78px;
+    padding: 7px 10px;
+  }
+}
+
+/* ==========================================================================
+   Unified 3 Interactive Recipe Books (Open-Book Spread Design)
+   ========================================================================== */
+.recipe-books-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+
+.recipe-books-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.recipe-book-tab {
+  flex: 1 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-soft);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--trans-fast);
+}
+
+.recipe-book-tab:hover {
+  border-color: var(--glass-border-strong);
+  color: var(--text-primary);
+}
+
+.recipe-book-tab.active {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  border-color: var(--gold);
+  box-shadow: 0 6px 18px -6px var(--gold-soft), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.recipe-book-cats {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.open-book-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) 12px minmax(0, 1fr);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--glass-border-strong);
+  background: var(--glass-bg-soft);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+  min-height: 290px;
+}
+
+.open-book-page {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.open-book-page-right {
+  background: linear-gradient(270deg, var(--glass-bg) 0%, var(--glass-bg-soft) 100%);
+}
+
+.open-book-page-left {
+  background: linear-gradient(90deg, var(--glass-bg) 0%, var(--glass-bg-soft) 100%);
+}
+
+.open-book-spine {
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.08) 0%, rgba(200, 159, 60, 0.22) 50%, rgba(0, 0, 0, 0.08) 100%);
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.14);
+}
+
+.open-book-page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--glass-border-strong);
+}
+
+.open-book-recipe-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.open-book-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.open-book-sec-label {
+  font-size: 0.86rem;
+  color: var(--gold);
+}
+
+.open-book-ing-list {
+  margin: 0;
+  padding: 0 18px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 5px 14px;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.open-book-steps {
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.open-book-margin-textarea {
+  flex: 1;
+  min-height: 155px;
+  resize: vertical;
+  line-height: 1.65;
+  background: var(--input-bg);
+}
+
+.open-book-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.open-book-pager .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.open-book-empty {
+  text-align: center;
+  padding: 28px 18px;
+}
+
+/* ==========================================================================
+   Smart Tea & Herbal Pharmacy (صيدلية الشاي والأعشاب الذكية)
+   ========================================================================== */
+.herb-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.herb-filter-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.herb-cond-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-soft);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.herb-cond-check input {
+  width: auto;
+}
+
+.herb-pharmacy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.herb-item-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  transition: transform var(--trans-fast), border-color var(--trans-fast), opacity var(--trans-fast);
+}
+
+.herb-item-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--glass-border-strong);
+}
+
+.herb-item-card.is-unavailable {
+  opacity: 0.72;
+}
+
+.herb-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.herb-item-name {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.herb-item-benefits {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin: 0;
+  flex: 1;
+}
+
+.herb-cond-badges {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.herb-safety-pill {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.herb-safety-safe {
+  background: var(--accent-mint-soft);
+  color: var(--text-primary);
+  border-color: rgba(90, 168, 151, 0.45);
+}
+
+.herb-safety-caution {
+  background: var(--gold-soft);
+  color: var(--text-primary);
+  border-color: rgba(212, 175, 55, 0.48);
+}
+
+.herb-safety-avoid {
+  background: var(--accent-rose-soft);
+  color: var(--text-primary);
+  border-color: rgba(217, 119, 138, 0.52);
+}
+
+.herb-item-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--glass-border);
+}
+
+@media (max-width: 820px) {
+  .open-book-spread {
+    grid-template-columns: 1fr;
+  }
+
+  .open-book-spine {
+    height: 8px;
+    width: 100%;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(200, 159, 60, 0.22) 50%, rgba(0, 0, 0, 0.08) 100%);
+  }
+}
+
+/* ==========================================================================
+   19-Goal Skincare Product Guide, Urticaria Safety & DIY Beauty Lab
+   ========================================================================== */
+.skincare-goal-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  max-height: 210px;
+  overflow-y: auto;
+  padding: 2px 0;
+}
+
+.skincare-goal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-align: right;
+  font-size: 0.8rem;
+  padding: 6px 10px;
+}
+
+.goal-num-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+}
+
+.skincare-goal-detail {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border-strong);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.14);
+}
+
+.skincare-goal-detail-title {
+  margin: 4px 0 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.skincare-goal-actives p {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+}
+
+.skincare-goal-urticaria {
+  background: var(--accent-mint-soft);
+  border: 1px solid rgba(107, 184, 156, 0.42);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  font-size: 0.83rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.urticaria-trigger-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  background: var(--accent-rose-soft);
+  border: 1px solid rgba(217, 119, 138, 0.45);
+  color: var(--text-primary);
+}
+
+.urticaria-badge-btn {
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform var(--trans-fast), box-shadow var(--trans-fast);
+}
+
+.urticaria-badge-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.2);
+}
+
+.badge-urticaria-safe {
+  background: var(--accent-mint-soft);
+  color: var(--text-primary);
+  border-color: rgba(107, 184, 156, 0.55);
+}
+
+.badge-urticaria-caution {
+  background: var(--gold-soft);
+  color: var(--text-primary);
+  border-color: rgba(212, 175, 55, 0.55);
+}
+
+.badge-urticaria-irritant {
+  background: var(--accent-rose-soft);
+  color: var(--text-primary);
+  border-color: rgba(217, 119, 138, 0.6);
+}
+
+.diy-urticaria-guard {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--accent-mint-soft) 0%, var(--gold-soft) 100%);
+  border: 1px solid rgba(107, 184, 156, 0.48);
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+}
+
+.diy-guard-icon {
+  font-size: 1.25rem;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+.diy-recipe-card {
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform var(--trans-fast), border-color var(--trans-fast);
+}
+
+.diy-recipe-card:hover {
+  border-color: var(--glass-border-strong);
+  transform: translateY(-2px);
+}
+
+.diy-recipe-title {
+  margin: 4px 0 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.diy-ing-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+}
+
+.diy-recipe-steps {
+  margin: 4px 0 0;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.diy-recipe-guard-mini {
+  background: var(--accent-mint-soft);
+  border: 1px solid rgba(107, 184, 156, 0.35);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Cycle-Synced Workouts Guidance Banner
+   ========================================================================== */
+.workouts-cycle-banner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+}
+
+.workouts-cycle-day-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border-strong);
+  flex-shrink: 0;
+}
+
+.workouts-cycle-banner.cycle-phase-menstrual {
+  background: linear-gradient(135deg, rgba(244, 184, 200, 0.28) 0%, var(--accent-rose-soft) 100%);
+  border-color: rgba(217, 119, 138, 0.45);
+}
+
+.workouts-cycle-banner.cycle-phase-active {
+  background: linear-gradient(135deg, rgba(152, 226, 206, 0.28) 0%, var(--accent-mint-soft) 100%);
+  border-color: rgba(107, 184, 156, 0.5);
+}
+
+.workouts-cycle-banner.cycle-phase-luteal {
+  background: linear-gradient(135deg, rgba(242, 198, 148, 0.28) 0%, var(--gold-soft) 100%);
+  border-color: rgba(212, 175, 55, 0.48);
+}
+
+.workouts-cycle-banner.cycle-phase-hint {
+  background: var(--glass-bg-soft);
+  border-color: var(--glass-border);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+/* ==========================================================================
+   Independent Shopping Hub (#tab-shopping) & Wishlist Cards
+   ========================================================================== */
+.shop-cat-cnt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  margin-inline-start: 4px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+}
+
+.shop-check-item {
+  padding: 10px 12px;
+}
+
+.shortage-row {
+  padding: 10px 12px;
+}
+
+.wishlist-item-card {
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform var(--trans-fast), border-color var(--trans-fast);
+}
+
+.wishlist-item-card:hover {
+  border-color: var(--glass-border-strong);
+  transform: translateY(-2px);
+}
+
+.wishlist-smart-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--glass-border);
+}
+
+.wishlist-smart-actions .btn {
+  flex: 1 1 auto;
+  justify-content: center;
+  font-size: 0.78rem;
+}
 ```
 
 ## 3. js/core.js
 
 - **المسار:** `js/core.js`
 - **الوصف:** النواة الأساسية للتطبيق، الحالة الافتراضية، التنقل، الطقس، الأجواء، نقطة تنبيه النسخ الاحتياطي، وربط Gemini الديناميكي
-- **عدد الأسطر:** 3238 سطر | **الحجم:** 144.71 KB
+- **عدد الأسطر:** 3622 سطر | **الحجم:** 160.07 KB
 
 ```javascript
 /* ==========================================================================
@@ -10004,7 +11321,7 @@ window.AuraApp = (() => {
   };
 
   const defaultState = () => ({
-    theme: 'pastel', // 'pastel' | 'victorian'
+    theme: 'pastel', // 'pastel' | 'dark-pastel'
     atmosphere: 'auto', // 'auto' | 'frost' | 'spring' | 'warm'
     weekMode: 'achievement', // 'achievement' | 'husband'
     energy: 'medium', // 'low' | 'medium' | 'high'
@@ -10089,8 +11406,9 @@ window.AuraApp = (() => {
       }
     ],
 
-    // Quick Ideas
+    // Quick Ideas & Shopping Wishlist
     ideas: [],
+    shoppingWishlist: [],
 
     // Win Jar
     wins: [],
@@ -10323,6 +11641,7 @@ window.AuraApp = (() => {
     // Kitchen, Dessert, Smart Hydration & Groceries
     kitchen: {
       mealPrepMode: 'full', // 'full' | 'split'
+      mealStyleMode: 'healthy', // 'healthy' | 'flexible'
       myMeals: '',
       husbandMeals: '',
       lastUpdatedMy: '',
@@ -10437,6 +11756,12 @@ window.AuraApp = (() => {
         collapsed: false,
         meals: [],
         historyByDay: {}
+      },
+      recipeBooks: {
+        migrated: false,
+        meals: [],
+        desserts: [],
+        drinks: []
       }
     },
 
@@ -10665,7 +11990,73 @@ window.AuraApp = (() => {
             appliedDates: []
           }
         ]
-      }
+      },
+      herbalPharmacy: [
+        {
+          id: 'herb-chamomile',
+          name: 'البابونج 🌼',
+          benefits: 'يهدّئ الأعصاب ويساعد على النوم العميق، يخفف تقلصات الدورة والانتفاخ، ولطيف جداً على البشرة.',
+          conditions: ['sleep', 'digestion', 'period'],
+          safety: 'safe',
+          available: true
+        },
+        {
+          id: 'herb-mint',
+          name: 'النعناع 🌿',
+          benefits: 'يريح القولون ويخفف الغازات والانتفاخ، وينعش التنفس والتركيز بهدوء.',
+          conditions: ['digestion', 'focus', 'cold'],
+          safety: 'safe',
+          available: true
+        },
+        {
+          id: 'herb-anise',
+          name: 'اليانسون ⭐',
+          benefits: 'يهدّئ المغص والغازات وآلام الدورة الشهرية، ويساعد على الاسترخاء قبل النوم.',
+          conditions: ['digestion', 'period', 'sleep'],
+          safety: 'safe',
+          available: true
+        },
+        {
+          id: 'herb-ginger',
+          name: 'الزنجبيل 🫚',
+          benefits: 'يدعم المناعة ويدفئ الجسم وقت الزكام ويخفف الغثيان — يُستخدم بكمية معتدلة.',
+          conditions: ['cold', 'digestion', 'period', 'focus'],
+          safety: 'caution',
+          available: true
+        },
+        {
+          id: 'herb-cinnamon',
+          name: 'القرفة 🪵',
+          benefits: 'تدفئ الجسم وتخفف تقلصات الدورة وتدعم توازن السكر — يُنصح بتجنبها وقت تهيّج الأرتيكاريا.',
+          conditions: ['period', 'focus', 'cold'],
+          safety: 'avoid',
+          available: true
+        },
+        {
+          id: 'herb-sage',
+          name: 'الميرمية 🍃',
+          benefits: 'تدعم التوازن الهرموني وتخفف تقلصات الدورة وتهدّئ اضطراب المعدة.',
+          conditions: ['period', 'digestion', 'focus'],
+          safety: 'safe',
+          available: true
+        },
+        {
+          id: 'herb-vida',
+          name: 'شاي فيدا 🍵',
+          benefits: 'من مستودع الرشاقة السعيدة — يخفف الانتفاخ ويدعم الهضم المريح بعد الوجبات.',
+          conditions: ['digestion', 'focus'],
+          safety: 'safe',
+          available: true
+        },
+        {
+          id: 'herb-cardamom',
+          name: 'الهيل 🌱',
+          benefits: 'يحسّن الهضم وينعش المزاج والتركيز مع القهوة أو الشاي — يُستخدم باعتدال وقت الحساسية.',
+          conditions: ['digestion', 'focus', 'cold'],
+          safety: 'caution',
+          available: true
+        }
+      ]
     },
 
     // Art & DIY Crafts Studio (Passion Revival)
@@ -11066,12 +12457,17 @@ window.AuraApp = (() => {
   App.fetchAhsaWeather = fetchAhsaWeather;
 
   const applyTheme = () => {
-    document.documentElement.setAttribute('data-theme', App.state.theme);
-    const isVic = App.state.theme === 'victorian';
-    if ($('#themeToggleIcon')) $('#themeToggleIcon').textContent = isVic ? '🌙' : '☀️';
-    if ($('#themeToggleLabel')) $('#themeToggleLabel').textContent = isVic ? 'ليلي فيكتوري' : 'نهاري باستيل';
+    if (App.state.theme === 'victorian') {
+      App.state.theme = 'dark-pastel';
+    }
+    const isDark = App.state.theme === 'dark-pastel';
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark-pastel' : 'pastel');
+    if ($('#themeToggleIcon')) $('#themeToggleIcon').textContent = isDark ? '🌙' : '☀️';
+    if ($('#themeToggleLabel')) $('#themeToggleLabel').textContent = isDark ? 'دارك باستيل' : 'نهاري باستيل';
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', isVic ? '#0F1E2E' : '#FDFBF7');
+    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#161522' : '#FDFBF7');
+    const brandIcon = document.querySelector('.brand-icon');
+    if (brandIcon) brandIcon.setAttribute('src', isDark ? './icon-192.png' : './icon-light.png');
   };
   App.applyTheme = applyTheme;
 
@@ -11142,19 +12538,27 @@ window.AuraApp = (() => {
   };
   App.applyModes = applyModes;
 
-  const PRIMARY_MOBILE_TABS = new Set(['overview', 'planner', 'kitchen', 'health']);
+  const PRIMARY_MOBILE_TABS = new Set(['overview', 'planner', 'kitchen', 'shopping']);
+  const TAB_ALIASES = {
+    spiritual: 'planner',
+    coffee: 'kitchen',
+    fitness: 'health',
+    wardrobe: 'vault'
+  };
 
   const switchTab = (tabName) => {
-    $$('.nav-tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === tabName));
-    $$('.section-view').forEach((s) => s.classList.toggle('active', s.id === `tab-${tabName}`));
+    const targetTab = TAB_ALIASES[tabName] || tabName;
+    $$('.nav-tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === targetTab));
+    $$('.section-view').forEach((s) => s.classList.toggle('active', s.id === `tab-${targetTab}`));
+    document.body.classList.toggle('on-overview-tab', targetTab === 'overview');
 
     // Sync Mobile Bottom Nav active state
     $$('#mobileBottomNav [data-mobile-tab]').forEach((b) => {
-      b.classList.toggle('active', b.dataset.mobileTab === tabName);
+      b.classList.toggle('active', b.dataset.mobileTab === targetTab);
     });
     const moreBtn = $('#mobileMoreBtn');
     if (moreBtn) {
-      moreBtn.classList.toggle('active', !PRIMARY_MOBILE_TABS.has(tabName));
+      moreBtn.classList.toggle('active', !PRIMARY_MOBILE_TABS.has(targetTab));
     }
     const moreSheet = $('#mobileMoreSheet');
     if (moreSheet) moreSheet.classList.remove('open');
@@ -11166,13 +12570,16 @@ window.AuraApp = (() => {
   // =========================================================================
   // Shared Grocery Helpers
   // =========================================================================
-  const addToGroceries = (text, owner = 'mine') => {
+  const addToGroceries = (text, owner = 'mine', category = '') => {
     const clean = String(text || '').trim();
     if (!clean) return;
     App.state.kitchen.groceries = App.state.kitchen.groceries || [];
-    App.state.kitchen.groceries.unshift({ id: Date.now() + Math.random(), text: clean, owner, done: false });
+    const entry = { id: Date.now() + Math.random(), text: clean, owner, done: false };
+    if (category) entry.category = category;
+    App.state.kitchen.groceries.unshift(entry);
     saveState();
     if (App.renderKitchen) App.renderKitchen();
+    if (App.renderShopping) App.renderShopping();
     showToast(`🛒 تمت إضافة "${clean}" إلى قائمة المقاضي الذكية!`);
   };
   App.addToGroceries = addToGroceries;
@@ -11290,24 +12697,48 @@ window.AuraApp = (() => {
   // =========================================================================
   // Global Quick Search (Ctrl+K / Top Bar Search Button)
   // =========================================================================
+  let currentQuickSearchFilter = 'all';
+
   const buildSearchIndex = () => {
     const s = App.state;
     const results = [];
+    const statusLabel = (st) => {
+      if (st === 'out') return '🔴 نفد';
+      if (st === 'low' || st === 'half') return '🟡 قارب';
+      return '🟢 متوفر';
+    };
 
-    // 1. Quick Ideas
-    (s.ideas || []).forEach((idea) => {
-      results.push({
-        type: 'فكرة سريعة 💡',
-        title: idea.text,
-        sub: `التصنيف: ${idea.category || 'عام'}`,
-        tab: 'overview',
-        searchText: `${idea.text} ${idea.category || ''}`.toLowerCase()
+    // ---- GROUP 1: TASKS & ROUTINE (مهام وروتين) ----
+    // Daily Routine Tasks with times
+    ((s.dailyRoutine && s.dailyRoutine.phases) || []).forEach((ph) => {
+      (ph.tasks || []).forEach((t) => {
+        results.push({
+          group: 'tasks',
+          type: 'روتين يومي 🌸',
+          title: t.text,
+          sub: `${ph.title || 'الروتين'}${t.time ? ' • ⏰ ' + t.time : ''}`,
+          tab: 'planner',
+          searchText: `${t.text} ${t.time || ''} ${ph.title || ''} روتين يومي`.toLowerCase()
+        });
       });
     });
 
-    // 2. Core Goals (including Candle Store)
+    // Pinned Medical Reminders
+    ((s.dailyRoutine && s.dailyRoutine.medicalReminders) || []).forEach((mr) => {
+      results.push({
+        group: 'tasks',
+        type: 'تذكير طبي 🩺',
+        title: mr.text,
+        sub: mr.note || 'تذكير طبي مثبت',
+        tab: 'planner',
+        searchText: `${mr.text} ${mr.note || ''} طبي تذكير`.toLowerCase()
+      });
+    });
+
+    // Core Goals (including Candle Store)
     (s.coreGoals || []).forEach((g) => {
       results.push({
+        group: 'tasks',
         type: 'هدف يومي 🎯',
         title: g.title,
         sub: g.normalDesc || '',
@@ -11316,9 +12747,10 @@ window.AuraApp = (() => {
       });
     });
 
-    // 3. Smart Tasks & Daily Moved Tasks
+    // Smart Tasks & Daily Moved Tasks
     (s.smartTasks || []).forEach((t) => {
       results.push({
+        group: 'tasks',
         type: 'مهمة متكررة 🔄',
         title: t.title,
         sub: `القسم: ${t.section || 'عام'}`,
@@ -11328,6 +12760,7 @@ window.AuraApp = (() => {
     });
     (s.dailyMovedTasks || []).forEach((t) => {
       results.push({
+        group: 'tasks',
         type: 'مهمة اليوم ⚡',
         title: t.title,
         sub: t.category || 'المخطط اليومي',
@@ -11336,9 +12769,22 @@ window.AuraApp = (() => {
       });
     });
 
-    // 4. Cat & Home Tasks
+    // Quick Ideas
+    (s.ideas || []).forEach((idea) => {
+      results.push({
+        group: 'tasks',
+        type: 'فكرة سريعة 💡',
+        title: idea.text,
+        sub: `التصنيف: ${idea.category || 'عام'}`,
+        tab: 'overview',
+        searchText: `${idea.text} ${idea.category || ''}`.toLowerCase()
+      });
+    });
+
+    // Cat Prep & Daily Cat Tasks
     (s.catPrepChecklist || []).forEach((c) => {
       results.push({
+        group: 'tasks',
         type: 'تجهيز القطة 🐱',
         title: c.text,
         sub: 'البيت والطبيعة',
@@ -11346,64 +12792,226 @@ window.AuraApp = (() => {
         searchText: `${c.text} قطة تجهيز`.toLowerCase()
       });
     });
+    (s.dailyCatHome || []).forEach((c) => {
+      results.push({
+        group: 'tasks',
+        type: 'عناية القطة والبيت 🐱',
+        title: c.text,
+        sub: 'البيت والطبيعة',
+        tab: 'home',
+        searchText: `${c.text} قطة بيت يومي`.toLowerCase()
+      });
+    });
 
-    // 5. Recipes (Favorite Dishes, Sourdough Recipes, Coffee & Tea Recipes)
+    // Cleaning Supplies & Status
+    ((s.home && s.home.cleaningSupplies) || []).forEach((sup) => {
+      const stTxt = statusLabel(sup.status);
+      results.push({
+        group: 'tasks',
+        type: 'منظفات الشقة 🧴',
+        title: sup.name,
+        sub: `الحالة: ${stTxt}`,
+        tab: 'home',
+        searchText: `${sup.name} ${stTxt} منظفات تنظيف شقة`.toLowerCase()
+      });
+    });
+
+    // Appointments
+    ((s.fitness && s.fitness.appointments) || []).forEach((a) => {
+      results.push({
+        group: 'tasks',
+        type: 'موعد 📅',
+        title: a.title,
+        sub: a.date || '',
+        tab: 'health',
+        searchText: `${a.title} ${a.date || ''} موعد`.toLowerCase()
+      });
+    });
+
+    // ---- GROUP 2: KITCHEN & PANTRY (مطبخ ومخزون) ----
+    // Pantry Categories & Items with Status
+    ((s.kitchen && s.kitchen.pantry && s.kitchen.pantry.categories) || []).forEach((cat) => {
+      (cat.items || []).forEach((it) => {
+        const stTxt = statusLabel(it.status);
+        results.push({
+          group: 'kitchen',
+          type: 'مخزون المطبخ 🫙',
+          title: it.name,
+          sub: `${cat.name || 'المطبخ'} • ${stTxt}`,
+          tab: 'kitchen',
+          searchText: `${it.name} ${cat.name || ''} ${stTxt} مخزون مطبخ`.toLowerCase()
+        });
+      });
+    });
+
+    // Freezer Stock
+    ((s.kitchen && s.kitchen.prepStorageGuide && s.kitchen.prepStorageGuide.freezerStock) || []).forEach((frz) => {
+      results.push({
+        group: 'kitchen',
+        type: 'الفريزر 🧊',
+        title: frz.name,
+        sub: `${frz.qty || ''}${frz.date ? ' • ' + frz.date : ''}`.trim() || 'ملصق الفريزر',
+        tab: 'kitchen',
+        searchText: `${frz.name} ${frz.qty || ''} فريزر مخزون`.toLowerCase()
+      });
+    });
+
+    // Groceries List
+    ((s.kitchen && s.kitchen.groceries) || []).forEach((g) => {
+      results.push({
+        group: 'kitchen',
+        type: 'مقاضي 🛒',
+        title: g.text,
+        sub: g.done ? '✓ تم الشراء' : g.owner === 'husband' ? 'قائمة زوجي' : 'قائمة مقاضيي',
+        tab: 'shopping',
+        searchText: `${g.text} مقاضي مشتريات`.toLowerCase()
+      });
+    });
+
+    // Favorite Dishes
     ((s.kitchen && s.kitchen.favDishes) || []).forEach((dish) => {
       results.push({
+        group: 'kitchen',
         type: 'طبق مفضل 🍽️',
         title: dish,
         sub: 'المطبخ والماء',
         tab: 'kitchen',
-        searchText: `${dish} مطبخ وصفة`.toLowerCase()
+        searchText: `${dish} مطبخ طبق وصفة`.toLowerCase()
       });
     });
+
+    // ---- GROUP 3: HEALTH & FITNESS (صحة وأعشاب) ----
+    // Daily Workouts
+    ((s.fitness && s.fitness.workouts) || []).forEach((w) => {
+      results.push({
+        group: 'health',
+        type: 'تمرين يومي 💪',
+        title: w.name,
+        sub: w.done ? '✓ منجز اليوم' : 'اللياقة والتمارين',
+        tab: 'health',
+        searchText: `${w.name} تمرين لياقة رياضة`.toLowerCase()
+      });
+    });
+
+    // Specialist Stock (7 Happy Slimming Products)
+    ((s.health && s.health.specialistStock) || []).forEach((sp) => {
+      results.push({
+        group: 'health',
+        type: 'الرشاقة السعيدة 🌿',
+        title: sp.name,
+        sub: `${sp.qty || ''}${sp.timing ? ' • ' + sp.timing : ''}`.trim(),
+        tab: 'health',
+        searchText: `${sp.name} ${sp.qty || ''} ${sp.timing || ''} اعشاب رشاقة أخصائية`.toLowerCase()
+      });
+    });
+
+    // Supplements
+    ((s.health && s.health.supplements) || []).forEach((sup) => {
+      results.push({
+        group: 'health',
+        type: 'مكمل غذائي 💊',
+        title: sup.name,
+        sub: sup.timing || 'الصحة والمكملات',
+        tab: 'health',
+        searchText: `${sup.name} ${sup.timing || ''} مكمل فيتامين صحة`.toLowerCase()
+      });
+    });
+
+    // Skincare Protocol Products
+    ((s.health && s.health.skincareProtocol && s.health.skincareProtocol.products) || []).forEach((p) => {
+      results.push({
+        group: 'health',
+        type: 'عناية بالبشرة 🧴',
+        title: p.name,
+        sub: `${p.type || 'منتج عناية'}${p.timing ? ' • ' + p.timing : ''}`,
+        tab: 'health',
+        searchText: `${p.name} ${p.type || ''} ${p.timing || ''} بشرة عناية`.toLowerCase()
+      });
+    });
+
+    // Herbal Pharmacy (صيدلية الشاي والأعشاب)
+    const safetyLabels = {
+      safe: '🟢 آمن للأرتيكاريا',
+      caution: '🟡 يُستخدم باعتدال',
+      avoid: '🔴 يُتجنب وقت تهيّج الأرتيكاريا'
+    };
+    ((s.health && s.health.herbalPharmacy) || []).forEach((h) => {
+      const sLabel = safetyLabels[h.safety] || safetyLabels.safe;
+      const availLabel = h.available ? '🟢 متوفر' : '⚪ غير متوفر';
+      results.push({
+        group: 'health',
+        type: 'صيدلية الأعشاب 🍵',
+        title: h.name,
+        sub: `${sLabel} • ${availLabel}${h.benefits ? ' • ' + h.benefits : ''}`,
+        tab: 'kitchen',
+        searchText: `${h.name} ${h.benefits || ''} ${(h.conditions || []).join(' ')} ${sLabel} ${availLabel} شاي عشبة اعشاب أرتيكاريا`.toLowerCase()
+      });
+    });
+
+    // ---- GROUP 4: RECIPES & PLACES (وصفات وأماكن) ----
+    // Interactive 3 Recipe Books (كتبي التفاعلية الثلاثة)
+    const bookMeta = [
+      { key: 'meals', label: 'كتاب الوجبات 📖' },
+      { key: 'desserts', label: 'كتاب الحلويات 🍰' },
+      { key: 'drinks', label: 'كتاب المشروبات ☕' }
+    ];
+    if (s.kitchen && s.kitchen.recipeBooks) {
+      bookMeta.forEach(({ key, label }) => {
+        (s.kitchen.recipeBooks[key] || []).forEach((r) => {
+          results.push({
+            group: 'vault',
+            type: label,
+            title: r.title || r.name || 'وصفة',
+            sub: `${r.category || ''}${r.ingredients ? ' • ' + r.ingredients : ''}`.trim(),
+            tab: 'kitchen',
+            searchText: `${r.title || ''} ${r.category || ''} ${r.ingredients || ''} ${r.steps || ''} ${r.notes || ''} كتاب وصفة`.toLowerCase()
+          });
+        });
+      });
+    }
+    // Sourdough & Protein Recipes
     ((s.kitchen && s.kitchen.sourdough && s.kitchen.sourdough.recipes) || []).forEach((r) => {
       results.push({
+        group: 'vault',
         type: 'وصفة ساوردو / بروتين 🍞',
         title: r.name,
         sub: r.ingredients || r.notes || 'المطبخ',
         tab: 'kitchen',
-        searchText: `${r.name} ${r.ingredients || ''} ${r.notes || ''}`.toLowerCase()
-      });
-    });
-    ((s.coffeeTea && s.coffeeTea.recipes) || []).forEach((r) => {
-      results.push({
-        type: 'وصفة قهوة / شاي ☕',
-        title: r.name,
-        sub: `${r.type || ''} ${r.notes || ''}`.trim(),
-        tab: 'coffee',
-        searchText: `${r.name} ${r.type || ''} ${r.notes || ''}`.toLowerCase()
+        searchText: `${r.name} ${r.ingredients || ''} ${r.notes || ''} ساوردو بروتين وصفة`.toLowerCase()
       });
     });
 
-    // 6. Saved Places & Inspirations
+    // Coffee & Tea Recipes
+    ((s.coffeeTea && s.coffeeTea.recipes) || []).forEach((r) => {
+      results.push({
+        group: 'vault',
+        type: 'وصفة قهوة / شاي ☕',
+        title: r.name,
+        sub: `${r.type || ''} ${r.notes || ''}`.trim(),
+        tab: 'kitchen',
+        searchText: `${r.name} ${r.type || ''} ${r.notes || ''} قهوة شاي وصفة`.toLowerCase()
+      });
+    });
+
+    // Saved Places & Inspirations
     (s.spots || []).forEach((sp) => {
       results.push({
+        group: 'vault',
         type: 'مكان محفوظ 📍',
         title: sp.name,
         sub: `${sp.type || ''} ${sp.favOrder ? '• ' + sp.favOrder : ''}`.trim(),
         tab: 'vault',
-        searchText: `${sp.name} ${sp.type || ''} ${sp.favOrder || ''} ${sp.notes || ''}`.toLowerCase()
+        searchText: `${sp.name} ${sp.type || ''} ${sp.favOrder || ''} ${sp.notes || ''} مكان`.toLowerCase()
       });
     });
     (s.inspirations || []).forEach((insp) => {
       results.push({
+        group: 'vault',
         type: 'إلهام محفوظ ✨',
         title: insp.title,
         sub: insp.category || 'خزنة الإلهام',
         tab: 'vault',
-        searchText: `${insp.title} ${insp.category || ''}`.toLowerCase()
-      });
-    });
-
-    // 7. Appointments
-    ((s.fitness && s.fitness.appointments) || []).forEach((a) => {
-      results.push({
-        type: 'موعد 📅',
-        title: a.title,
-        sub: a.date || '',
-        tab: 'fitness',
-        searchText: `${a.title} ${a.date || ''}`.toLowerCase()
+        searchText: `${insp.title} ${insp.category || ''} إلهام`.toLowerCase()
       });
     });
 
@@ -11415,10 +13023,16 @@ window.AuraApp = (() => {
     if (!box) return;
     const q = String(query || '').trim().toLowerCase();
     const index = buildSearchIndex();
-    const matches = q ? index.filter((item) => item.searchText.includes(q)).slice(0, 20) : index.slice(0, 10);
+    const filteredByGroup =
+      currentQuickSearchFilter === 'all'
+        ? index
+        : index.filter((item) => item.group === currentQuickSearchFilter);
+    const matches = q
+      ? filteredByGroup.filter((item) => item.searchText.includes(q)).slice(0, 30)
+      : filteredByGroup.slice(0, 15);
 
     if (!matches.length) {
-      box.innerHTML = `<div class="glass-card-inner text-muted" style="text-align:center; padding:18px;">لا توجد نتائج مطابقة لـ "${escapeHtml(query)}" 🔍</div>`;
+      box.innerHTML = `<div class="glass-card-inner text-muted" style="text-align:center; padding:18px;">لا توجد نتائج مطابقة ${q ? `لـ "${escapeHtml(query)}"` : 'في هذا القسم حالياً'} 🔍</div>`;
       return;
     }
 
@@ -11437,6 +13051,10 @@ window.AuraApp = (() => {
   };
 
   const openQuickSearch = () => {
+    currentQuickSearchFilter = 'all';
+    $$('#quickSearchFilterBar [data-qs-filter]').forEach((b) =>
+      b.classList.toggle('active-state', b.dataset.qsFilter === 'all')
+    );
     openModal('quickSearchModal');
     const inp = $('#quickSearchInput');
     if (inp) {
@@ -12373,13 +13991,14 @@ window.AuraApp = (() => {
       });
     }
 
-    // Dual Theme Switcher
+    // Dual Theme Switcher (Pastel / Dark Pastel)
     if ($('#themeToggleBtn')) {
       $('#themeToggleBtn').addEventListener('click', () => {
-        App.state.theme = App.state.theme === 'pastel' ? 'victorian' : 'pastel';
+        const isDark = App.state.theme === 'dark-pastel' || App.state.theme === 'victorian';
+        App.state.theme = isDark ? 'pastel' : 'dark-pastel';
         saveState();
         applyTheme();
-        showToast(App.state.theme === 'victorian' ? '🌙 تم تفعيل الوضع الليلي الفيكتوري' : '☀️ تم تفعيل الوضع النهاري الباستيل');
+        showToast(App.state.theme === 'dark-pastel' ? '🌙 تم تفعيل مظهر دارك باستيل' : '☀️ تم تفعيل المظهر النهاري الباستيل');
       });
     }
 
@@ -12411,6 +14030,17 @@ window.AuraApp = (() => {
         if ($('#mobileMoreSheet')) $('#mobileMoreSheet').classList.remove('open');
       }
     });
+    if ($('#quickSearchFilterBar')) {
+      $('#quickSearchFilterBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-qs-filter]');
+        if (!btn) return;
+        currentQuickSearchFilter = btn.dataset.qsFilter || 'all';
+        $$('#quickSearchFilterBar [data-qs-filter]').forEach((b) =>
+          b.classList.toggle('active-state', b.dataset.qsFilter === currentQuickSearchFilter)
+        );
+        renderQuickSearchResults($('#quickSearchInput') ? $('#quickSearchInput').value : '');
+      });
+    }
     if ($('#quickSearchInput')) {
       $('#quickSearchInput').addEventListener('input', (e) => {
         renderQuickSearchResults(e.target.value);
@@ -12709,9 +14339,17 @@ window.AuraApp = (() => {
       const allHerbs = Array.from(new Set([...herbalItems, ...availableHerbs, ...teaRecipes]));
       const herbsStr = allHerbs.length ? allHerbs.join('، ') : 'شاي فيدا، الأعشاب المتوفرة في المطبخ';
 
+      // Meal preparation style preference (Healthy vs Flexible)
+      const mealStyleMode = k.mealStyleMode === 'flexible' ? 'flexible' : 'healthy';
+      const mealStyleDirective =
+        mealStyleMode === 'flexible'
+          ? '😋 أسلوب تحضير الوجبات المختار لليوم: مرن / على راحتي — اقترح أطباقاً لذيذة ومريحة بالطريقة المعتادة بدون تقييد صارم مع الالتزام ببصمتي الغذائية والضوابط الفقهية.'
+          : '🥗 أسلوب تحضير الوجبات المختار لليوم: بأكثر طريقة صحية — التزم بالتحضير الخفيف بالفرن أو الشوي أو المقلاة الصحية مع تقليل الدهون والزيوت والسكريات المضافة.';
+
       // Shared dynamic context block (strictly excludes InBody & daily calories for meal/plan prompts)
       const dynamicContextBlock = [
         `🧭 الوضع النشط حالياً: ${activeModeStr}`,
+        mealStyleDirective,
         `⚖️ الضوابط الفقهية الجعفرية الإلزامية: ${fiqhRule}.`,
         `🫙 المكونات المتوفرة حالياً في مخزون مطبخي (🟢 متوفر):\n${pantryStr}`,
         `🍞 فائض خميرة الساوردو المتاح (Discard): ${discardGrams} جم`,
@@ -12999,6 +14637,7 @@ window.AuraApp = (() => {
     }
     coreGoals.forEach((g) => { g.done = false; });
     catTasks.forEach((c) => { c.done = false; });
+    workouts.forEach((w) => { w.done = false; });
     phases.forEach((ph) => {
       (ph.tasks || []).forEach((t) => {
         t.done = false;
@@ -13030,10 +14669,69 @@ window.AuraApp = (() => {
     });
   };
 
+  const isPrivacyPinConfigured = (storedPin = App.state.privacyPin) => {
+    const p = String(storedPin || '');
+    return /^\d{4}$/.test(p) || /^sha256:[a-f0-9]{64}$/i.test(p) || /^h1:[a-z0-9]+$/i.test(p);
+  };
+  App.isPrivacyPinConfigured = isPrivacyPinConfigured;
+
+  const fallbackHashPin = (rawPin) => {
+    const salted = `AuraFlow::PIN::${rawPin}::v46`;
+    let h1 = 0x811c9dc5;
+    let h2 = 0x9e3779b9;
+    for (let i = 0; i < salted.length; i++) {
+      const ch = salted.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 0x01000193);
+      h2 = Math.imul(h2 ^ (ch + i), 0x85ebca6b);
+    }
+    return 'h1:' + (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
+  };
+
+  const hashPrivacyPin = async (rawPin) => {
+    const clean = String(rawPin || '').trim();
+    if (!/^\d{4}$/.test(clean)) return '';
+    try {
+      if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
+        const data = new TextEncoder().encode(`AuraFlow::PIN::${clean}::v46`);
+        const digest = await window.crypto.subtle.digest('SHA-256', data);
+        const hex = Array.from(new Uint8Array(digest))
+          .map((b) => b.toString(16).padStart(2, '0'))
+          .join('');
+        return `sha256:${hex}`;
+      }
+    } catch {}
+    return fallbackHashPin(clean);
+  };
+  App.hashPrivacyPin = hashPrivacyPin;
+
+  const verifyPrivacyPin = async (entered4Digits, storedPin = App.state.privacyPin) => {
+    const target = String(storedPin || '');
+    if (!target) return true;
+    // Backward compatibility with legacy plain-text 4-digit PINs (auto-upgrade to hash on match)
+    if (/^\d{4}$/.test(target)) {
+      if (entered4Digits === target) {
+        try {
+          App.state.privacyPin = await hashPrivacyPin(entered4Digits);
+          saveState();
+        } catch {}
+        return true;
+      }
+      return false;
+    }
+    if (/^sha256:/i.test(target)) {
+      const hashed = await hashPrivacyPin(entered4Digits);
+      return hashed.toLowerCase() === target.toLowerCase();
+    }
+    if (/^h1:/i.test(target)) {
+      return fallbackHashPin(entered4Digits) === target;
+    }
+    return false;
+  };
+  App.verifyPrivacyPin = verifyPrivacyPin;
+
   const showPrivacyLock = (forceLock = false) => {
-    const pin = String(App.state.privacyPin || '');
     const overlay = $('#privacyLockOverlay');
-    if (!overlay || !/^\d{4}$/.test(pin)) return;
+    if (!overlay || !isPrivacyPinConfigured(App.state.privacyPin)) return;
     if (!forceLock) {
       try {
         if (sessionStorage.getItem(PIN_SESSION_KEY) === '1') return;
@@ -13050,7 +14748,7 @@ window.AuraApp = (() => {
   };
   App.showPrivacyLock = showPrivacyLock;
 
-  const handlePinDigitInput = (digit) => {
+  const handlePinDigitInput = async (digit) => {
     const overlay = $('#privacyLockOverlay');
     if (!overlay || overlay.classList.contains('hidden')) return;
     if (!/^\d$/.test(digit) || enteredPinBuffer.length >= 4) return;
@@ -13059,8 +14757,9 @@ window.AuraApp = (() => {
     if ($('#pinErrorMsg')) $('#pinErrorMsg').textContent = '';
 
     if (enteredPinBuffer.length === 4) {
-      const targetPin = String(App.state.privacyPin || '');
-      if (enteredPinBuffer === targetPin) {
+      const attempt = enteredPinBuffer;
+      const ok = await verifyPrivacyPin(attempt, App.state.privacyPin);
+      if (ok) {
         try {
           sessionStorage.setItem(PIN_SESSION_KEY, '1');
         } catch {}
@@ -13156,6 +14855,9 @@ window.AuraApp = (() => {
       console.warn('Initial renderAll error:', err);
     }
 
+    const tabName = $('.section-view.active')?.id?.replace(/^tab-/, '') || 'overview';
+    document.body.classList.toggle('on-overview-tab', tabName === 'overview');
+
     // Show optional 4-digit Privacy PIN Lock Screen if enabled
     try {
       showPrivacyLock(false);
@@ -13224,7 +14926,7 @@ window.AuraApp = (() => {
 
 - **المسار:** `js/planner-spiritual.js`
 - **الوصف:** المخطط اليومي والأسبوعي، المسار وSTEP، مواقيت صلاة الأحساء، التقويم الهجري الجعفري (-1 يوم)، وبطاقة المناسبات
-- **عدد الأسطر:** 3078 سطر | **الحجم:** 134.43 KB
+- **عدد الأسطر:** 3459 سطر | **الحجم:** 151.35 KB
 
 ```javascript
 /* ==========================================================================
@@ -13400,27 +15102,45 @@ window.AuraApp = (() => {
         { el: $('#overviewCatCard'), badge: $('#overviewCatDoneBadge'), done: catDone }
       ];
 
-      const anchorCard = activeGrid.querySelector('.focus-secondary') || null;
-      let completedCount = 0;
+      const firstStaticChild = Array.from(activeGrid.children).find((c) => !c.hasAttribute('data-dynamic-card')) || null;
+      const remainingActive = [];
+      const completedCards = [];
 
       dynamicMap.forEach(({ el, badge, done }) => {
         if (!el) return;
         if (badge) badge.classList.toggle('hidden', !done);
         el.classList.toggle('overview-card-completed', done);
         if (done) {
-          completedCount++;
+          completedCards.push(el);
           if (el.parentElement !== completedGrid) {
             completedGrid.appendChild(el);
           }
-        } else if (el.parentElement !== activeGrid) {
-          if (anchorCard && anchorCard.parentElement === activeGrid) {
-            activeGrid.insertBefore(el, anchorCard);
-          } else {
-            activeGrid.appendChild(el);
+        } else {
+          if (!el.classList.contains('hidden')) {
+            remainingActive.push(el);
+          }
+          if (el.parentElement !== activeGrid) {
+            if (firstStaticChild && firstStaticChild.parentElement === activeGrid) {
+              activeGrid.insertBefore(el, firstStaticChild);
+            } else {
+              activeGrid.prepend(el);
+            }
           }
         }
       });
 
+      const applyDynamicSpan = (cards) => {
+        const spanClass = cards.length === 1 ? 'span-12' : cards.length === 2 ? 'span-6' : 'span-4';
+        cards.forEach((card) => {
+          card.classList.remove('span-3', 'span-4', 'span-5', 'span-6', 'span-12');
+          card.classList.add(spanClass);
+        });
+      };
+
+      applyDynamicSpan(remainingActive);
+      applyDynamicSpan(completedCards);
+
+      const completedCount = completedCards.length;
       completedSection.classList.toggle('hidden', completedCount === 0);
       if ($('#overviewCompletedCountText')) {
         $('#overviewCompletedCountText').textContent = `${completedCount} بطاقات مكتملة اليوم ✨`;
@@ -13985,7 +15705,11 @@ window.AuraApp = (() => {
                 ${m.note ? `<div class="text-muted" style="font-size:0.78rem; margin-top:2px;">${escapeHtml(m.note)}</div>` : ''}
               </div>
             </div>
-            <span class="badge ${m.done ? 'badge-mint' : 'badge-gold'}">${m.done ? 'تم ✓' : 'ثابت 📌'}</span>
+            <div class="flex-gap" style="flex-shrink:0;">
+              <span class="badge ${m.done ? 'badge-mint' : 'badge-gold'}">${m.done ? 'تم ✓' : 'ثابت 📌'}</span>
+              <button type="button" class="btn btn-icon btn-sm" data-edit-med="${m.id}" title="تعديل التذكير">✏️</button>
+              <button type="button" class="btn btn-icon btn-sm" data-del-med="${m.id}" title="حذف التذكير">✕</button>
+            </div>
           </div>`
         )
         .join('');
@@ -13993,6 +15717,7 @@ window.AuraApp = (() => {
   };
 
   const renderPlanner = () => {
+    renderWeeklySchedulePreview();
     renderDailyRoutine();
     const grid = $('#coreGoalsGrid');
     grid.innerHTML = App.state.coreGoals
@@ -14005,9 +15730,12 @@ window.AuraApp = (() => {
             <strong>${escapeHtml(g.title)}</strong>
             <p class="text-muted" style="margin-top:3px;">${escapeHtml(g.normalDesc)}</p>
           </div>
-          <button type="button" class="btn btn-sm ${g.done ? 'btn-mint' : ''}" data-toggle-goal="${g.id}">
-            ${g.done ? '✓ أُنجز' : 'إتمام'}
-          </button>
+          <div class="flex-gap" style="flex-shrink:0;">
+            <button type="button" class="btn btn-icon btn-sm" data-edit-goal="${g.id}" title="تعديل الهدف">✏️</button>
+            <button type="button" class="btn btn-sm ${g.done ? 'btn-mint' : ''}" data-toggle-goal="${g.id}">
+              ${g.done ? '✓ أُنجز' : 'إتمام'}
+            </button>
+          </div>
         </div>
 
         <div class="text-muted" style="font-size:0.78rem; padding:6px 10px; border-radius:10px; background:var(--glass-bg-soft);">
@@ -14708,6 +16436,256 @@ window.AuraApp = (() => {
     return { dayIndex: bestDay, dayName, load: bestLoad, reason };
   };
 
+  const isSmartTaskDueOnDate = (task, targetDate = new Date()) => {
+    const y = targetDate.getFullYear();
+    const m = String(targetDate.getMonth() + 1).padStart(2, '0');
+    const day = String(targetDate.getDate()).padStart(2, '0');
+    const targetStr = `${y}-${m}-${day}`;
+    const dow = targetDate.getDay();
+    const dom = targetDate.getDate();
+
+    switch (task.recurrence) {
+      case 'daily':
+        return true;
+      case 'every2days': {
+        if (!task.startDate) return true;
+        const start = new Date(task.startDate + 'T00:00:00');
+        const cur = new Date(targetStr + 'T00:00:00');
+        const diffDays = Math.round((cur - start) / 86400000);
+        return diffDays >= 0 && diffDays % 2 === 0;
+      }
+      case 'weekly':
+      case 'smart':
+        return dow === Number(task.weekDay);
+      case 'monthly':
+        return dom === Number(task.monthDay);
+      case 'once':
+      default: {
+        const doneAny = task.completedDates && Object.keys(task.completedDates).length > 0;
+        if (doneAny && !(task.completedDates && task.completedDates[targetStr])) return false;
+        if (targetStr === todayISO()) {
+          return !task.startDate || task.startDate <= targetStr;
+        }
+        return task.startDate === targetStr;
+      }
+    }
+  };
+
+  let selectedWeeklyPreviewDay = new Date().getDay();
+
+  const renderWeeklySchedulePreview = (selectedDayIndex) => {
+    const daysBar = $('#weeklyPreviewDaysBar');
+    const body = $('#weeklyDayPreviewBody');
+    if (!daysBar || !body) return;
+
+    const now = new Date();
+    const todayDow = now.getDay();
+    if (selectedDayIndex !== undefined && selectedDayIndex !== null && !Number.isNaN(Number(selectedDayIndex))) {
+      selectedWeeklyPreviewDay = Math.max(0, Math.min(6, Number(selectedDayIndex)));
+    }
+    const dayIdx = selectedWeeklyPreviewDay;
+
+    const weekdays = (window.AuraSpiritual && window.AuraSpiritual.ARABIC_WEEKDAYS) || [
+      'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'
+    ];
+    const husbandSet = new Set((App.state.husbandDays || [5, 6]).map(Number));
+
+    const getDateForDow = (dIdx) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + (dIdx - todayDow));
+    const toLocalISO = (d) =>
+      `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+    // Render 7-day interactive bar
+    daysBar.innerHTML = weekdays
+      .map((name, i) => {
+        const dObj = getDateForDow(i);
+        const isToday = i === todayDow;
+        const isActive = i === dayIdx;
+        const isHusband = husbandSet.has(i);
+        return `
+          <button
+            type="button"
+            class="week-day-pill ${isActive ? 'active' : ''} ${isToday ? 'is-today' : ''} ${isHusband ? 'is-husband-day' : ''}"
+            data-preview-day-idx="${i}"
+            role="tab"
+            aria-selected="${isActive ? 'true' : 'false'}"
+          >
+            <span class="week-day-name">${name}</span>
+            <span class="week-day-meta">
+              <span>${dObj.getDate()}/${dObj.getMonth() + 1}</span>
+              ${isToday ? '<span class="week-today-dot" title="اليوم">• اليوم</span>' : ''}
+              ${isHusband ? '<span class="week-husband-tag" title="يوم تواجد زوجي / ويكند">🤍</span>' : ''}
+            </span>
+          </button>`;
+      })
+      .join('');
+
+    const backBtn = $('#weeklyPreviewBackTodayBtn');
+    if (backBtn) backBtn.classList.toggle('hidden', dayIdx === todayDow);
+
+    const scheduleBtn = $('#weeklyPreviewScheduleTaskBtn');
+    if (scheduleBtn) {
+      scheduleBtn.dataset.previewDay = String(dayIdx);
+      scheduleBtn.textContent = `+ جدولة مهمة ليوم ${weekdays[dayIdx]}`;
+    }
+
+    const targetDate = getDateForDow(dayIdx);
+    const targetISO = toLocalISO(targetDate);
+    const isToday = dayIdx === todayDow;
+    const dayName = weekdays[dayIdx];
+    const altDayName = dayName.replace('إ', 'ا');
+
+    let formattedDate = targetISO;
+    try {
+      formattedDate = new Intl.DateTimeFormat('ar-SA', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      }).format(targetDate);
+    } catch {}
+
+    // 1. Day Status
+    const isHusbandDay = husbandSet.has(dayIdx) || (isToday && App.state.weekMode === 'husband');
+    const isRestDay = dayIdx === 5 || (isToday && App.state.restDay);
+    const statusBadges = [];
+    if (isHusbandDay) statusBadges.push('<span class="badge badge-peach">🤍 يوم تواجد زوجي / ويكند</span>');
+    if (isRestDay) statusBadges.push('<span class="badge badge-mint">🌿 يوم راحة من التنظيف الثقيل</span>');
+    if (!isHusbandDay && !isRestDay) statusBadges.push('<span class="badge badge-gold">✨ يوم إنجاز</span>');
+
+    const statusDesc = isHusbandDay
+      ? 'يوم هادئ للويكند والتواجد العائلي — تُخفّف فيه مهام العمل والتنظيف الثقيل.'
+      : isRestDay
+        ? 'راحة لطيفة ومستحقة من التنظيف الثقيل لاستعادة نشاطكِ بهدوء.'
+        : 'يوم مناسب للتركيز على الأهداف والمهام المجدولة بخطوات هادئة ومنظمة.';
+
+    // 2. Scheduled Cleaning Tasks (regularSchedule.weekly + roomsSchedule)
+    const cleaningItems = [];
+    const weeklyClean = (App.state.home && App.state.home.regularSchedule && App.state.home.regularSchedule.weekly) || [];
+    weeklyClean.forEach((task) => {
+      const freq = String(task.frequency || '');
+      if (freq.includes(dayName) || freq.includes(altDayName)) {
+        cleaningItems.push({
+          text: task.text,
+          duration: task.duration || '',
+          source: task.isRestDay ? '🌿 راحة أسبوعية' : '✨ جدول الشقة'
+        });
+      }
+    });
+
+    const roomDay = (App.state.roomsSchedule || []).find((r) => Number(r.dayIndex) === dayIdx);
+    if (roomDay && Array.isArray(roomDay.tasks)) {
+      roomDay.tasks.forEach((rt) => {
+        cleaningItems.push({
+          text: rt.text,
+          duration: 'جدول الغرف',
+          source: '🏡 تنظيف الغرف'
+        });
+      });
+    }
+
+    // 3. Smart Recurring Tasks due on targetDate
+    const dueSmartTasks = (App.state.smartTasks || []).filter((t) => isSmartTaskDueOnDate(t, targetDate));
+
+    // 4. Appointments & Husband Corner Occasions on targetISO
+    const dayAppointments = ((App.state.fitness && App.state.fitness.appointments) || []).filter(
+      (a) => a.date === targetISO
+    );
+    const dayOccasions = ((App.state.husbandCorner && App.state.husbandCorner.occasions) || []).filter(
+      (o) => o.date === targetISO
+    );
+
+    const apptIcons = { medical: '🏥', exam: '📘', personal: '🌸', guests: '🏡', other: '📌' };
+    const eventsHtml = [
+      ...dayAppointments.map(
+        (a) => `
+          <div class="week-preview-item">
+            <span class="week-preview-item-text">${apptIcons[a.category] || '📅'} ${escapeHtml(a.title)}</span>
+            <span class="badge badge-sky">موعد</span>
+          </div>`
+      ),
+      ...dayOccasions.map(
+        (o) => `
+          <div class="week-preview-item">
+            <span class="week-preview-item-text">🎉 ${escapeHtml(o.title)}${o.note ? ` — <span class="text-muted">${escapeHtml(o.note)}</span>` : ''}</span>
+            <span class="badge badge-peach">مناسبة 🤍</span>
+          </div>`
+      )
+    ].join('');
+
+    body.innerHTML = `
+      <div class="week-preview-grid">
+        <!-- 1. Day Status -->
+        <div class="glass-card-inner week-preview-box">
+          <div class="week-preview-box-head">
+            <strong>📌 حالة اليوم</strong>
+            <span class="badge">${isToday ? 'اليوم الحالي' : dayName}</span>
+          </div>
+          <div class="week-preview-date-str">${escapeHtml(formattedDate)}</div>
+          <div class="flex-gap mt-4" style="flex-wrap:wrap;">${statusBadges.join('')}</div>
+          <p class="text-muted mt-8" style="font-size:0.8rem; line-height:1.5;">${statusDesc}</p>
+        </div>
+
+        <!-- 2. Scheduled Cleaning Tasks -->
+        <div class="glass-card-inner week-preview-box">
+          <div class="week-preview-box-head">
+            <strong>🧹 مهام التنظيف المجدولة</strong>
+            <span class="badge badge-mint">${cleaningItems.length}</span>
+          </div>
+          <div class="week-preview-list">
+            ${
+              cleaningItems.length
+                ? cleaningItems
+                    .map(
+                      (c) => `
+                <div class="week-preview-item">
+                  <span class="week-preview-item-text">${escapeHtml(c.text)}</span>
+                  ${c.duration ? `<span class="badge badge-sky">⏱️ ${escapeHtml(c.duration)}</span>` : ''}
+                </div>`
+                    )
+                    .join('')
+                : '<p class="text-muted week-preview-empty">لا توجد مهام تنظيف مجدولة لهذا اليوم 🌿</p>'
+            }
+          </div>
+        </div>
+
+        <!-- 3. Smart Recurring Tasks -->
+        <div class="glass-card-inner week-preview-box">
+          <div class="week-preview-box-head">
+            <strong>🔄 المهام المتكررة والذكية</strong>
+            <span class="badge badge-plum">${dueSmartTasks.length}</span>
+          </div>
+          <div class="week-preview-list">
+            ${
+              dueSmartTasks.length
+                ? dueSmartTasks
+                    .map((task) => {
+                      const sec = SECTION_META[task.section] || SECTION_META.general;
+                      return `
+                <div class="week-preview-item">
+                  <span class="week-preview-item-text">${escapeHtml(task.title)}</span>
+                  <span class="badge ${sec.badgeClass}">${sec.icon} ${sec.label}</span>
+                </div>`;
+                    })
+                    .join('')
+                : '<p class="text-muted week-preview-empty">لا توجد مهام ذكية مستحقة في هذا اليوم ✨</p>'
+            }
+          </div>
+        </div>
+
+        <!-- 4. Appointments & Occasions -->
+        <div class="glass-card-inner week-preview-box">
+          <div class="week-preview-box-head">
+            <strong>📅 المواعيد والمناسبات</strong>
+            <span class="badge badge-peach">${dayAppointments.length + dayOccasions.length}</span>
+          </div>
+          <div class="week-preview-list">
+            ${eventsHtml || '<p class="text-muted week-preview-empty">لا توجد مواعيد أو مناسبات مسجّلة في هذا التاريخ 🕊️</p>'}
+          </div>
+        </div>
+      </div>
+    `;
+  };
+
   const isSmartTaskDueToday = (task, now = new Date()) => {
     const todayStr = todayISO();
     const dow = now.getDay();
@@ -15390,6 +17368,7 @@ window.AuraApp = (() => {
         saveState();
         closeModal('smartTaskModal');
         renderSmartTasks();
+        renderWeeklySchedulePreview();
         burstSparkles(e.clientX, e.clientY);
 
         if (recurrence === 'smart') {
@@ -15932,8 +17911,75 @@ window.AuraApp = (() => {
           saveState();
           renderDailyRoutine();
         }
+        return;
+      }
+
+      const editMedBtn = e.target.closest('[data-edit-med]');
+      if (editMedBtn) {
+        const dr = ensureDailyRoutineState();
+        const med = (dr.medicalReminders || []).find((m) => m.id === editMedBtn.dataset.editMed);
+        if (med) {
+          const newText = prompt('تعديل نص التذكير الطبي:', med.text || '');
+          if (newText === null) return;
+          const cleanText = newText.trim();
+          if (!cleanText) return;
+          const newNote = prompt('تعديل الملاحظة (اختياري):', med.note || '');
+          med.text = cleanText;
+          if (newNote !== null) med.note = newNote.trim();
+          saveState();
+          renderDailyRoutine();
+          showToast('✏️ تم تحديث التذكير الطبي بنجاح ✨');
+        }
+        return;
+      }
+
+      const delMedBtn = e.target.closest('[data-del-med]');
+      if (delMedBtn) {
+        const dr = ensureDailyRoutineState();
+        const list = dr.medicalReminders || [];
+        const removed = list.find((m) => m.id === delMedBtn.dataset.delMed);
+        if (!removed) return;
+        const idx = list.indexOf(removed);
+        dr.medicalReminders = list.filter((m) => m.id !== delMedBtn.dataset.delMed);
+        saveState();
+        renderDailyRoutine();
+        showToast(`🗑️ تم حذف التذكير "${removed.text}"`, {
+          onUndo: () => {
+            dr.medicalReminders.splice(idx, 0, removed);
+            saveState();
+            renderDailyRoutine();
+            showToast('↩️ تمت استعادة التذكير الطبي ✨');
+          }
+        });
       }
     });
+
+    // Add New Pinned Medical Reminder
+    if ($('#addMedReminderBtn')) {
+      $('#addMedReminderBtn').addEventListener('click', (e) => {
+        const text = ($('#newMedReminderInput') && $('#newMedReminderInput').value.trim()) || '';
+        const note = ($('#newMedReminderNoteInput') && $('#newMedReminderNoteInput').value.trim()) || '';
+        if (!text) {
+          showToast('اكتبي نص التذكير الطبي أولاً 🩺');
+          return;
+        }
+        const dr = ensureDailyRoutineState();
+        if (!Array.isArray(dr.medicalReminders)) dr.medicalReminders = [];
+        dr.medicalReminders.push({
+          id: 'med-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          icon: '🩺',
+          text,
+          note: note || 'تذكير طبي ثابت',
+          done: false
+        });
+        if ($('#newMedReminderInput')) $('#newMedReminderInput').value = '';
+        if ($('#newMedReminderNoteInput')) $('#newMedReminderNoteInput').value = '';
+        saveState();
+        renderDailyRoutine();
+        burstSparkles(e.clientX, e.clientY);
+        showToast('🩺 تم تثبيت التذكير الطبي بنجاح ✨');
+      });
+    }
 
     // Add New Routine Task (with Optional Time & Priority)
     if ($('#addRoutineTaskBtn')) {
@@ -16139,8 +18185,28 @@ window.AuraApp = (() => {
 
     // Delegated Clicks for Planner, Career, Ideas, Smart Tasks & Spiritual
     document.addEventListener('click', (e) => {
-      const t = e.target.closest('[data-toggle-goal], [data-start-timer], [data-course-step], [data-del-course], [data-del-idea], [data-toggle-moved], [data-del-moved], [data-read-extra], [data-open-smart-task], [data-toggle-st], [data-del-st], [data-toggle-hday], [data-st-filter]');
+      const t = e.target.closest('[data-toggle-goal], [data-edit-goal], [data-start-timer], [data-course-step], [data-del-course], [data-del-idea], [data-toggle-moved], [data-del-moved], [data-read-extra], [data-preview-day-idx], #weeklyPreviewBackTodayBtn, #weeklyPreviewScheduleTaskBtn, [data-open-smart-task], [data-toggle-st], [data-del-st], [data-toggle-hday], [data-st-filter]');
       if (!t) return;
+
+      if (t.dataset.editGoal) {
+        const g = App.state.coreGoals.find((x) => x.id === t.dataset.editGoal);
+        if (g) {
+          const newTitle = prompt('تعديل عنوان الهدف:', g.title || '');
+          if (newTitle === null) return;
+          const cleanTitle = newTitle.trim();
+          if (!cleanTitle) return;
+          const newDesc = prompt('تعديل وصف الهدف (النسخة العادية):', g.normalDesc || '');
+          const newMinsStr = prompt('تعديل المدة بالدقائق (مثلاً 15 أو 20):', String(g.normalMin || 15));
+          g.title = cleanTitle;
+          if (newDesc !== null && newDesc.trim()) g.normalDesc = newDesc.trim();
+          const parsedMins = Number(newMinsStr);
+          if (Number.isFinite(parsedMins) && parsedMins > 0) g.normalMin = Math.round(parsedMins);
+          saveState();
+          renderAll();
+          showToast(`✏️ تم تحديث الهدف "${g.title}" بنجاح ✨`);
+        }
+        return;
+      }
 
       if (t.dataset.toggleGoal) {
         const g = App.state.coreGoals.find((x) => x.id === t.dataset.toggleGoal);
@@ -16226,6 +18292,19 @@ window.AuraApp = (() => {
       } else if (t.dataset.readExtra) {
         const extra = window.AuraSpiritual && window.AuraSpiritual.EXTRA_TEXTS && window.AuraSpiritual.EXTRA_TEXTS[t.dataset.readExtra];
         if (extra) openSpiritualReader(extra.title, extra.source, extra.fullText);
+      } else if (t.dataset.previewDayIdx !== undefined) {
+        renderWeeklySchedulePreview(Number(t.dataset.previewDayIdx));
+      } else if (t.id === 'weeklyPreviewBackTodayBtn') {
+        renderWeeklySchedulePreview(new Date().getDay());
+      } else if (t.id === 'weeklyPreviewScheduleTaskBtn') {
+        const dIdx = t.dataset.previewDay !== undefined ? t.dataset.previewDay : String(selectedWeeklyPreviewDay);
+        if ($('#smartTaskTitleInput')) $('#smartTaskTitleInput').value = '';
+        if ($('#smartTaskSectionSelect')) $('#smartTaskSectionSelect').value = 'general';
+        if ($('#smartTaskRecurrenceSelect')) $('#smartTaskRecurrenceSelect').value = 'weekly';
+        if ($('#smartTaskWeekDaySelect')) $('#smartTaskWeekDaySelect').value = String(dIdx);
+        updateSmartAutoPreviewUI();
+        openModal('smartTaskModal');
+        setTimeout(() => { if ($('#smartTaskTitleInput')) $('#smartTaskTitleInput').focus(); }, 60);
       } else if (t.dataset.openSmartTask) {
         const sec = t.dataset.openSmartTask;
         if ($('#smartTaskSectionSelect')) $('#smartTaskSectionSelect').value = sec;
@@ -16258,11 +18337,13 @@ window.AuraApp = (() => {
         App.state.smartTasks = list.filter((x) => String(x.id) !== t.dataset.delSt);
         saveState();
         renderSmartTasks();
+        renderWeeklySchedulePreview();
         showToast(`🗑️ تم حذف المهمة "${removed.title}"`, {
           onUndo: () => {
             App.state.smartTasks.splice(idx, 0, removed);
             saveState();
             renderSmartTasks();
+            renderWeeklySchedulePreview();
             showToast('↩️ تمت استعادة المهمة المتكررة ✨');
           }
         });
@@ -16275,6 +18356,7 @@ window.AuraApp = (() => {
         App.state.husbandDays = Array.from(set).sort((a, b) => a - b);
         saveState();
         renderSmartTasks();
+        renderWeeklySchedulePreview();
         updateSmartAutoPreviewUI();
         showToast('🤍 تم تحديث أيام تواجد زوجك للجدولة الذكية');
       } else if (t.dataset.stFilter) {
@@ -16289,6 +18371,7 @@ window.AuraApp = (() => {
 
   App.renderOverview = renderOverview;
   App.renderPlanner = renderPlanner;
+  App.renderWeeklySchedulePreview = renderWeeklySchedulePreview;
   App.renderCareer = renderCareer;
   App.renderArtStudio = renderArtStudio;
   App.renderSpiritualAndDates = renderSpiritualAndDates;
@@ -16311,7 +18394,7 @@ window.AuraApp = (() => {
 
 - **المسار:** `js/home-finance.js`
 - **الوصف:** إدارة البيت، العناية بالقطة والطبيعة، والمستشار المالي والمحفظة المزدوجة
-- **عدد الأسطر:** 1782 سطر | **الحجم:** 78.42 KB
+- **عدد الأسطر:** 1898 سطر | **الحجم:** 84.30 KB
 
 ```javascript
 /* ==========================================================================
@@ -16674,6 +18757,10 @@ window.AuraApp = (() => {
         <div class="check-left" data-toggle-cat="${item.id}">
           <span class="custom-check">${item.done ? '✓' : ''}</span>
           <span class="check-text">${escapeHtml(item.text)}</span>
+        </div>
+        <div class="flex-gap" style="flex-shrink:0;">
+          <button type="button" class="btn btn-icon btn-sm" data-edit-cat="${item.id}" title="تعديل المهمة">✏️</button>
+          <button type="button" class="btn btn-icon btn-sm" data-del-cat="${item.id}" title="حذف المهمة">✕</button>
         </div>
       </div>`
       )
@@ -17059,12 +19146,15 @@ window.AuraApp = (() => {
     $('#homeWalletLog').innerHTML = f.homeWalletLog
       .slice()
       .reverse()
-      .slice(0, 8)
+      .slice(0, 12)
       .map(
         (item) => `
       <div class="check-item">
         <span>${item.type === 'add' ? '➕' : item.type === 'gift' ? '🎁' : '➖'} ${escapeHtml(item.note)}</span>
-        <strong class="${item.type === 'deduct' ? '' : 'text-gold'}">${item.amount} ر.س</strong>
+        <div class="flex-gap" style="flex-shrink:0;">
+          <strong class="${item.type === 'deduct' ? '' : 'text-gold'}">${item.amount} ر.س</strong>
+          <button type="button" class="btn btn-icon btn-sm" data-del-hlog="${item.id}" title="حذف العملية">✕</button>
+        </div>
       </div>`
       )
       .join('');
@@ -17232,6 +19322,49 @@ window.AuraApp = (() => {
     $('#addHomeFundBtn').addEventListener('click', () => handleHomeWallet('add'));
     $('#deductHomeFundBtn').addEventListener('click', () => handleHomeWallet('deduct'));
     $('#giftToTreatBtn').addEventListener('click', () => handleHomeWallet('gift'));
+
+    // Finance: Wallet 1 Quick Deduct (Treat / Essentials)
+    const handleWallet1Deduct = (bucket) => {
+      const amount = Number($('#wallet1DeductInput') && $('#wallet1DeductInput').value);
+      if (!amount || amount <= 0) return showToast('أدخلي مبلغ الخصم أولاً 💸');
+      const note = ($('#wallet1DeductNoteInput') && $('#wallet1DeductNoteInput').value.trim()) || (bucket === 'treat' ? 'مشتريات دلع' : 'أساسيات والقطة');
+      if (bucket === 'treat') {
+        App.state.finance.treatBalance = Math.max(0, (Number(App.state.finance.treatBalance) || 0) - amount);
+      } else {
+        App.state.finance.essentialsBalance = Math.max(0, (Number(App.state.finance.essentialsBalance) || 0) - amount);
+      }
+      if ($('#wallet1DeductInput')) $('#wallet1DeductInput').value = '';
+      if ($('#wallet1DeductNoteInput')) $('#wallet1DeductNoteInput').value = '';
+      saveState();
+      renderAll();
+      showToast(
+        bucket === 'treat'
+          ? `🎀 تم خصم ${amount} ر.س (${note}) من صندوق الدلع`
+          : `🐱 تم خصم ${amount} ر.س (${note}) من رصيد الأساسيات والقطة`
+      );
+    };
+    if ($('#deductTreatBtn')) $('#deductTreatBtn').addEventListener('click', () => handleWallet1Deduct('treat'));
+    if ($('#deductEssentialsBtn')) $('#deductEssentialsBtn').addEventListener('click', () => handleWallet1Deduct('essentials'));
+
+    // Add New Daily Cat Task
+    if ($('#addDailyCatTaskBtn')) {
+      $('#addDailyCatTaskBtn').addEventListener('click', (e) => {
+        const text = ($('#newDailyCatTaskInput') && $('#newDailyCatTaskInput').value.trim()) || '';
+        if (!text) return showToast('اكتبي اسم المهمة اليومية للقطة أولاً 🐱');
+        if (!Array.isArray(App.state.dailyCatHome)) App.state.dailyCatHome = [];
+        App.state.dailyCatHome.push({
+          id: 'cat-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          text,
+          done: false
+        });
+        if ($('#newDailyCatTaskInput')) $('#newDailyCatTaskInput').value = '';
+        saveState();
+        if (App.renderOverview) App.renderOverview();
+        renderHome();
+        burstSparkles(e.clientX, e.clientY);
+        showToast('🐱 تمت إضافة مهمة عناية يومية جديدة ✨');
+      });
+    }
 
     // Finance: 72-Hour Impulse Box
     $('#addImpulseBtn').addEventListener('click', () => {
@@ -17575,8 +19708,74 @@ window.AuraApp = (() => {
 
     // Delegated Clicks for Home, Cat, Rooms, Plants, Fish & Finance
     document.addEventListener('click', (e) => {
-      const t = e.target.closest('[data-toggle-cat], [data-toggle-room], [data-del-catinv], [data-spend-day], [data-del-impulse], [data-toggle-tamara], [data-del-tamara], [data-water-plant], [data-fert-plant], [data-grocery-plant], [data-del-plant], [data-feed-fish], [data-water-fish], [data-filter-fish], [data-grocery-fish], [data-del-fish]');
+      const t = e.target.closest('[data-toggle-cat], [data-edit-cat], [data-del-cat], [data-del-hlog], [data-toggle-room], [data-del-catinv], [data-spend-day], [data-del-impulse], [data-toggle-tamara], [data-del-tamara], [data-water-plant], [data-fert-plant], [data-grocery-plant], [data-del-plant], [data-feed-fish], [data-water-fish], [data-filter-fish], [data-grocery-fish], [data-del-fish]');
       if (!t) return;
+
+      if (t.dataset.editCat) {
+        const item = App.state.dailyCatHome.find((x) => x.id === t.dataset.editCat);
+        if (item) {
+          const updated = prompt('تعديل مهمة العناية اليومية للقطة:', item.text || '');
+          if (updated === null || !updated.trim()) return;
+          item.text = updated.trim();
+          saveState();
+          if (App.renderOverview) App.renderOverview();
+          renderHome();
+          showToast('✏️ تم تعديل المهمة بنجاح ✨');
+        }
+        return;
+      }
+      if (t.dataset.delCat) {
+        const list = App.state.dailyCatHome || [];
+        const removed = list.find((x) => x.id === t.dataset.delCat);
+        if (!removed) return;
+        const idx = list.indexOf(removed);
+        App.state.dailyCatHome = list.filter((x) => x.id !== t.dataset.delCat);
+        saveState();
+        if (App.renderOverview) App.renderOverview();
+        renderHome();
+        showToast(`🗑️ تم حذف المهمة "${removed.text}"`, {
+          onUndo: () => {
+            App.state.dailyCatHome.splice(idx, 0, removed);
+            saveState();
+            if (App.renderOverview) App.renderOverview();
+            renderHome();
+            showToast('↩️ تمت استعادة المهمة ✨');
+          }
+        });
+        return;
+      }
+      if (t.dataset.delHlog) {
+        const log = App.state.finance.homeWalletLog || [];
+        const removed = log.find((x) => String(x.id) === t.dataset.delHlog);
+        if (!removed) return;
+        const idx = log.indexOf(removed);
+        App.state.finance.homeWalletLog = log.filter((x) => String(x.id) !== t.dataset.delHlog);
+        if (removed.type === 'add') {
+          App.state.finance.homeWalletBalance = Math.max(0, (Number(App.state.finance.homeWalletBalance) || 0) - Number(removed.amount || 0));
+        } else if (removed.type === 'deduct') {
+          App.state.finance.homeWalletBalance = (Number(App.state.finance.homeWalletBalance) || 0) + Number(removed.amount || 0);
+        } else if (removed.type === 'gift') {
+          App.state.finance.treatBalance = Math.max(0, (Number(App.state.finance.treatBalance) || 0) - Number(removed.amount || 0));
+        }
+        saveState();
+        renderAll();
+        showToast(`🗑️ تم حذف العملية "${removed.note}"`, {
+          onUndo: () => {
+            App.state.finance.homeWalletLog.splice(idx, 0, removed);
+            if (removed.type === 'add') {
+              App.state.finance.homeWalletBalance += Number(removed.amount || 0);
+            } else if (removed.type === 'deduct') {
+              App.state.finance.homeWalletBalance = Math.max(0, App.state.finance.homeWalletBalance - Number(removed.amount || 0));
+            } else if (removed.type === 'gift') {
+              App.state.finance.treatBalance += Number(removed.amount || 0);
+            }
+            saveState();
+            renderAll();
+            showToast('↩️ تمت استعادة العملية بنجاح ✨');
+          }
+        });
+        return;
+      }
 
       if (t.dataset.toggleCat) {
         const item = App.state.dailyCatHome.find((x) => x.id === t.dataset.toggleCat);
@@ -18102,7 +20301,7 @@ window.AuraApp = (() => {
 
 - **المسار:** `js/kitchen-coffee.js`
 - **الوصف:** المطبخ، جداول الوجبات، بصمتي في الأكل بفلترة الفقه الجعفري، التصنيف التلقائي والتعبئة السريعة، السعرات والماكروز، الساوردو، والشاي والقهوة
-- **عدد الأسطر:** 3531 سطر | **الحجم:** 165.08 KB
+- **عدد الأسطر:** 4941 سطر | **الحجم:** 226.54 KB
 
 ```javascript
 /* ==========================================================================
@@ -18486,6 +20685,14 @@ window.AuraApp = (() => {
     const k = App.state.kitchen;
     renderPrepStorageGuide();
     $$('[data-mealprep]').forEach((b) => b.classList.toggle('active', b.dataset.mealprep === k.mealPrepMode));
+    const mealStyle = k.mealStyleMode === 'flexible' ? 'flexible' : 'healthy';
+    $$('[data-mealstyle]').forEach((b) => b.classList.toggle('active', b.dataset.mealstyle === mealStyle));
+    if ($('#mealStyleDesc')) {
+      $('#mealStyleDesc').textContent =
+        mealStyle === 'flexible'
+          ? 'تحضير بالطريقة المعتادة اللذيذة بدون تقييد (مع الالتزام ببصمتكِ الغذائية)'
+          : 'تحضير خفيف بالفرن/الشوي وتقليل الدهون والسكر';
+    }
     $('#myMealsText').value = k.myMeals || '';
     $('#husbandMealsText').value = k.husbandMeals || '';
     $('#mealsLastUpdated').textContent = `تحديث جدولي: ${k.lastUpdatedMy || 'لم يُحدّث بعد'} | تحديث جدول زوجي: ${k.lastUpdatedHusband || 'لم يُحدّث بعد'}`;
@@ -19124,7 +21331,9 @@ window.AuraApp = (() => {
       });
     });
     const grocerySet = new Set(
-      ((App.state.kitchen && App.state.kitchen.groceriesMine) || []).map((g) => normalizeFoodKey(g.text))
+      ((App.state.kitchen && App.state.kitchen.groceries) || [])
+        .filter((g) => !g.done)
+        .map((g) => normalizeFoodKey(g.text))
     );
 
     $$('#pantryQuickFillModeGroup [data-qf-mode]').forEach((b) => {
@@ -19897,6 +22106,20 @@ window.AuraApp = (() => {
         App.state.kitchen.mealPrepMode = btn.dataset.mealprep;
         saveState();
         renderKitchen();
+      });
+    });
+
+    $$('[data-mealstyle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.mealstyle === 'flexible' ? 'flexible' : 'healthy';
+        App.state.kitchen.mealStyleMode = mode;
+        saveState();
+        renderKitchen();
+        showToast(
+          mode === 'flexible'
+            ? '😋 تم تفعيل أسلوب الوجبات: مرن / على راحتي — سيُراعى في اقتراحات Google AI!'
+            : '🥗 تم تفعيل أسلوب الوجبات: بأكثر طريقة صحية — سيُراعى في اقتراحات Google AI!'
+        );
       });
     });
 
@@ -21624,17 +23847,1403 @@ window.AuraApp = (() => {
         }
       });
     }
+
+    // =========================================================================
+    // 1. Unified 3 Interactive Recipe Books Events
+    // =========================================================================
+    if ($('#recipeBooksTabs')) {
+      $('#recipeBooksTabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-book-key]');
+        if (!btn) return;
+        activeRecipeBookKey = btn.dataset.bookKey || 'meals';
+        activeRecipeBookCat = 'all';
+        activeRecipeBookPage = 0;
+        renderRecipeBooks();
+      });
+    }
+
+    if ($('#recipeBookCatPills')) {
+      $('#recipeBookCatPills').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-book-cat]');
+        if (!btn) return;
+        activeRecipeBookCat = btn.dataset.bookCat || 'all';
+        activeRecipeBookPage = 0;
+        renderRecipeBooks();
+      });
+    }
+
+    if ($('#openAddBookRecipeBtn')) {
+      $('#openAddBookRecipeBtn').addEventListener('click', () => openBookRecipeForm(null));
+    }
+    if ($('#closeBookRecipeFormBtn')) {
+      $('#closeBookRecipeFormBtn').addEventListener('click', closeBookRecipeForm);
+    }
+    if ($('#cancelBookRecipeFormBtn')) {
+      $('#cancelBookRecipeFormBtn').addEventListener('click', closeBookRecipeForm);
+    }
+
+    if ($('#saveBookRecipeBtn')) {
+      $('#saveBookRecipeBtn').addEventListener('click', (e) => {
+        const title = ($('#bookRecipeTitleInput')?.value || '').trim();
+        if (!title) {
+          showToast('اكتبي اسم الوصفة أولاً 📖');
+          return;
+        }
+        const books = ensureRecipeBooksState();
+        const list = books[activeRecipeBookKey] || [];
+        const editId = ($('#bookRecipeEditId')?.value || '').trim();
+        const payload = {
+          title,
+          category: $('#bookRecipeCatSelect')?.value || RECIPE_BOOKS_CONFIG[activeRecipeBookKey].categories[0],
+          prepStyle: ($('#bookRecipeStyleSelect')?.value === 'normal') ? 'normal' : 'healthy',
+          prepTime: ($('#bookRecipeTimeInput')?.value || '').trim(),
+          ingredients: ($('#bookRecipeIngredientsInput')?.value || '').trim(),
+          steps: ($('#bookRecipeStepsInput')?.value || '').trim(),
+          notes: ($('#bookRecipeNotesInput')?.value || '').trim()
+        };
+
+        if (editId) {
+          const existing = list.find((r) => String(r.id) === editId);
+          if (existing) {
+            Object.assign(existing, payload);
+            showToast(`✏️ تم تحديث وصفة "${title}" بنجاح ✨`);
+          }
+        } else {
+          list.unshift({
+            id: 'rb-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+            ...payload,
+            createdAt: todayISO()
+          });
+          activeRecipeBookPage = 0;
+          burstSparkles(e.clientX, e.clientY);
+          showToast(`📖 تمت إضافة "${title}" إلى ${RECIPE_BOOKS_CONFIG[activeRecipeBookKey].title} ✨`);
+        }
+
+        books[activeRecipeBookKey] = list;
+        saveState();
+        closeBookRecipeForm();
+        renderRecipeBooks();
+      });
+    }
+
+    if ($('#bookPrevPageBtn')) {
+      $('#bookPrevPageBtn').addEventListener('click', () => {
+        if (activeRecipeBookPage > 0) {
+          activeRecipeBookPage--;
+          renderRecipeBooks();
+        }
+      });
+    }
+    if ($('#bookNextPageBtn')) {
+      $('#bookNextPageBtn').addEventListener('click', () => {
+        activeRecipeBookPage++;
+        renderRecipeBooks();
+      });
+    }
+
+    if ($('#openBookSpreadContainer')) {
+      $('#openBookSpreadContainer').addEventListener('click', (e) => {
+        const editBtn = e.target.closest('[data-book-edit]');
+        if (editBtn) {
+          const books = ensureRecipeBooksState();
+          const rec = (books[activeRecipeBookKey] || []).find((r) => String(r.id) === editBtn.dataset.bookEdit);
+          if (rec) openBookRecipeForm(rec);
+          return;
+        }
+
+        const grocBtn = e.target.closest('[data-book-groceries]');
+        if (grocBtn) {
+          const books = ensureRecipeBooksState();
+          const rec = (books[activeRecipeBookKey] || []).find((r) => String(r.id) === grocBtn.dataset.bookGroceries);
+          if (!rec || !rec.ingredients) {
+            showToast('أضيفي مكونات لهذه الوصفة أولاً لإرسالها للمقاضي 🛒');
+            return;
+          }
+          const parts = rec.ingredients
+            .split(/[،,\n]+/)
+            .map((s) => s.trim())
+            .filter(Boolean);
+          let added = 0;
+          parts.forEach((item) => {
+            if (addGroceryUnique) {
+              if (addGroceryUnique(item, 'mine')) added++;
+            } else {
+              addToGroceries(item, 'mine');
+              added++;
+            }
+          });
+          burstSparkles(e.clientX, e.clientY);
+          showToast(
+            added > 0
+              ? `🛒 تمت إضافة ${added} مكون من "${rec.title}" إلى قائمة المقاضي ✨`
+              : `✅ جميع مكونات "${rec.title}" موجودة بالفعل في قائمة المقاضي`
+          );
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-book-del]');
+        if (delBtn) {
+          const books = ensureRecipeBooksState();
+          const list = books[activeRecipeBookKey] || [];
+          const removed = list.find((r) => String(r.id) === delBtn.dataset.bookDel);
+          if (!removed) return;
+          const idx = list.indexOf(removed);
+          books[activeRecipeBookKey] = list.filter((r) => String(r.id) !== delBtn.dataset.bookDel);
+          saveState();
+          renderRecipeBooks();
+          showToast(`🗑️ تم حذف وصفة "${removed.title}"`, {
+            onUndo: () => {
+              books[activeRecipeBookKey].splice(idx, 0, removed);
+              saveState();
+              renderRecipeBooks();
+              showToast('↩️ تمت استعادة الوصفة ✨');
+            }
+          });
+          return;
+        }
+
+        const saveMarginBtn = e.target.closest('[data-book-save-notes]');
+        if (saveMarginBtn) {
+          const books = ensureRecipeBooksState();
+          const rec = (books[activeRecipeBookKey] || []).find((r) => String(r.id) === saveMarginBtn.dataset.bookSaveNotes);
+          const ta = $('#openBookMarginNotesInput');
+          if (rec && ta) {
+            rec.notes = ta.value.trim();
+            saveState();
+            showToast('📝 تم حفظ ملاحظاتكِ الشخصية في هامش الصفحة ✨');
+          }
+        }
+      });
+      let marginAutoSaveTimer = null;
+      $('#openBookSpreadContainer').addEventListener('input', (e) => {
+        if (!e.target || e.target.id !== 'openBookMarginNotesInput') return;
+        const recId = e.target.dataset.bookNotesRecId;
+        if (!recId) return;
+        clearTimeout(marginAutoSaveTimer);
+        marginAutoSaveTimer = setTimeout(() => {
+          const books = ensureRecipeBooksState();
+          const rec = (books[activeRecipeBookKey] || []).find((r) => String(r.id) === recId);
+          if (rec) {
+            rec.notes = e.target.value;
+            saveState();
+          }
+        }, 350);
+      });
+    }
+
+    // Kitchen Quick-Add Recipe Form -> saves directly into My Library (#tab-library)
+    const populateKitchenQuickBookCats = () => {
+      const bookSel = $('#kqRecipeBookSelect');
+      const catSel = $('#kqRecipeCatSelect');
+      if (!bookSel || !catSel) return;
+      const cfg = RECIPE_BOOKS_CONFIG[bookSel.value] || RECIPE_BOOKS_CONFIG.meals;
+      catSel.innerHTML = cfg.categories.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+    };
+    populateKitchenQuickBookCats();
+    if ($('#kqRecipeBookSelect')) {
+      $('#kqRecipeBookSelect').addEventListener('change', populateKitchenQuickBookCats);
+    }
+    if ($('#kqSaveRecipeBtn')) {
+      $('#kqSaveRecipeBtn').addEventListener('click', (e) => {
+        const title = ($('#kqRecipeTitleInput') && $('#kqRecipeTitleInput').value.trim()) || '';
+        if (!title) return showToast('📖 اكتبي اسم الوصفة أولاً لحفظها في مكتبتي');
+        const targetBook = ($('#kqRecipeBookSelect') && $('#kqRecipeBookSelect').value) || 'meals';
+        const cfg = RECIPE_BOOKS_CONFIG[targetBook] || RECIPE_BOOKS_CONFIG.meals;
+        const category = ($('#kqRecipeCatSelect') && $('#kqRecipeCatSelect').value) || cfg.categories[0];
+        const prepStyle = ($('#kqRecipeStyleSelect') && $('#kqRecipeStyleSelect').value === 'normal') ? 'normal' : 'healthy';
+        const ingredients = ($('#kqRecipeIngredientsInput') && $('#kqRecipeIngredientsInput').value.trim()) || '';
+        const steps = ($('#kqRecipeStepsInput') && $('#kqRecipeStepsInput').value.trim()) || '';
+
+        const books = ensureRecipeBooksState();
+        books[targetBook].unshift({
+          id: 'rb-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          title,
+          category,
+          prepStyle,
+          prepTime: '',
+          ingredients,
+          steps,
+          notes: '',
+          createdAt: todayISO()
+        });
+        if ($('#kqRecipeTitleInput')) $('#kqRecipeTitleInput').value = '';
+        if ($('#kqRecipeIngredientsInput')) $('#kqRecipeIngredientsInput').value = '';
+        if ($('#kqRecipeStepsInput')) $('#kqRecipeStepsInput').value = '';
+        saveState();
+        renderRecipeBooks();
+        burstSparkles(e.clientX, e.clientY);
+        showToast(`📚 تم حفظ «${title}» مباشرة في ${cfg.title}!`);
+      });
+    }
+
+    // Shortcut buttons to open a specific book directly in My Library (#tab-library)
+    document.addEventListener('click', (e) => {
+      const jumpBtn = e.target.closest('[data-open-recipe-book]');
+      if (!jumpBtn) return;
+      activeRecipeBookKey = jumpBtn.dataset.openRecipeBook || 'meals';
+      activeRecipeBookCat = 'all';
+      activeRecipeBookPage = 0;
+      if (App.switchTab) App.switchTab('library');
+      renderRecipeBooks();
+      setTimeout(() => {
+        const card = $('#recipeBooksCard');
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    });
+
+    // =========================================================================
+    // 2. Smart Tea & Herbal Pharmacy Events
+    // =========================================================================
+    if ($('#herbConditionFilterBar')) {
+      $('#herbConditionFilterBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-herb-filter]');
+        if (!btn) return;
+        activeHerbFilter = btn.dataset.herbFilter || 'all';
+        renderHerbalPharmacy();
+      });
+    }
+
+    if ($('#suggestSafeHerbBtn')) {
+      $('#suggestSafeHerbBtn').addEventListener('click', (e) => {
+        const herbs = ensureHerbalPharmacyState();
+        const pool = herbs.filter((h) => h.available && h.safety === 'safe');
+        const banner = $('#herbSuggestionBanner');
+        if (!pool.length) {
+          showToast('لا توجد أعشاب متوفرة وآمنة للأرتيكاريا حالياً — فعّلي التوفر من البطاقات 🌿');
+          return;
+        }
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        if (banner) {
+          banner.classList.remove('hidden');
+          banner.innerHTML = `
+            <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong>🎲 اقتراح الصيدلية الآمن لكِ الآن: ${escapeHtml(pick.name)}</strong>
+                <div class="text-muted" style="font-size:0.84rem; margin-top:2px;">🟢 آمن للأرتيكاريا • ${escapeHtml(pick.benefits || '')}</div>
+              </div>
+              <button type="button" class="btn btn-sm btn-gold" data-steep-herb="${escapeHtml(pick.name)}">⏱️ نقع 4 دقائق</button>
+            </div>`;
+        }
+        burstSparkles(e.clientX, e.clientY);
+        showToast(`🍵 اقتراح آمن ومريح: ${pick.name}`);
+      });
+    }
+
+    if ($('#startHerbSteepTimerBtn')) {
+      $('#startHerbSteepTimerBtn').addEventListener('click', () => startHerbSteepTimer('الشاي والأعشاب'));
+    }
+
+    if ($('#toggleAddHerbFormBtn')) {
+      $('#toggleAddHerbFormBtn').addEventListener('click', () => openHerbForm(null));
+    }
+    if ($('#closeHerbFormBtn')) {
+      $('#closeHerbFormBtn').addEventListener('click', closeHerbForm);
+    }
+    if ($('#cancelHerbFormBtn')) {
+      $('#cancelHerbFormBtn').addEventListener('click', closeHerbForm);
+    }
+
+    if ($('#saveHerbBtn')) {
+      $('#saveHerbBtn').addEventListener('click', (e) => {
+        const name = ($('#herbNameInput')?.value || '').trim();
+        if (!name) {
+          showToast('اكتبي اسم الشاي أو العشبة أولاً 🍵');
+          return;
+        }
+        const herbs = ensureHerbalPharmacyState();
+        const editId = ($('#herbEditId')?.value || '').trim();
+        const conditions = Array.from($$('#herbConditionCheckboxes input[type="checkbox"]:checked')).map((cb) => cb.value);
+        const payload = {
+          name,
+          safety: $('#herbSafetySelect')?.value || 'safe',
+          available: ($('#herbAvailSelect')?.value || 'true') === 'true',
+          benefits: ($('#herbBenefitsInput')?.value || '').trim(),
+          conditions
+        };
+
+        if (editId) {
+          const existing = herbs.find((h) => String(h.id) === editId);
+          if (existing) {
+            Object.assign(existing, payload);
+            showToast(`✏️ تم تحديث "${name}" في الصيدلية ✨`);
+          }
+        } else {
+          herbs.unshift({
+            id: 'herb-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+            ...payload
+          });
+          burstSparkles(e.clientX, e.clientY);
+          showToast(`🌿 تمت إضافة "${name}" إلى صيدلية الأعشاب ✨`);
+        }
+
+        saveState();
+        closeHerbForm();
+        renderHerbalPharmacy();
+      });
+    }
+
+    if ($('#herbalPharmacyCard')) {
+      $('#herbalPharmacyCard').addEventListener('click', (e) => {
+        const steepBtn = e.target.closest('[data-steep-herb]');
+        if (steepBtn) {
+          startHerbSteepTimer(steepBtn.dataset.steepHerb);
+          return;
+        }
+
+        const availBtn = e.target.closest('[data-herb-toggle-avail]');
+        if (availBtn) {
+          const herbs = ensureHerbalPharmacyState();
+          const h = herbs.find((x) => String(x.id) === availBtn.dataset.herbToggleAvail);
+          if (h) {
+            h.available = !h.available;
+            saveState();
+            renderHerbalPharmacy();
+            showToast(h.available ? `🟢 تم تحديد "${h.name}" كمتوفر` : `⚪ تم تحديد "${h.name}" كغير متوفر`);
+          }
+          return;
+        }
+
+        const editBtn = e.target.closest('[data-herb-edit]');
+        if (editBtn) {
+          const herbs = ensureHerbalPharmacyState();
+          const h = herbs.find((x) => String(x.id) === editBtn.dataset.herbEdit);
+          if (h) openHerbForm(h);
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-herb-del]');
+        if (delBtn) {
+          const herbs = ensureHerbalPharmacyState();
+          const removed = herbs.find((x) => String(x.id) === delBtn.dataset.herbDel);
+          if (!removed) return;
+          const idx = herbs.indexOf(removed);
+          App.state.health.herbalPharmacy = herbs.filter((x) => String(x.id) !== delBtn.dataset.herbDel);
+          saveState();
+          renderHerbalPharmacy();
+          showToast(`🗑️ تم حذف "${removed.name}"`, {
+            onUndo: () => {
+              App.state.health.herbalPharmacy.splice(idx, 0, removed);
+              saveState();
+              renderHerbalPharmacy();
+              showToast('↩️ تمت استعادة العشبة ✨');
+            }
+          });
+        }
+      });
+    }
+  };
+
+  // =========================================================================
+  // 1. Unified 3 Interactive Recipe Books (Open-Book Spread Renderer & Migration)
+  // =========================================================================
+  const RECIPE_BOOKS_CONFIG = {
+    meals: {
+      title: '📖 كتاب الوجبات الرئيسية',
+      categories: ['فطور', 'غداء', 'عشاء', 'وجبات 5 دقائق', 'ساوردو']
+    },
+    desserts: {
+      title: '🍰 كتاب الحلويات والسناك',
+      categories: ['حلى صحي', 'وصفات بروتين', 'فائض الساوردو', 'سناك سريع']
+    },
+    drinks: {
+      title: '☕ كتاب القهوة والمشروبات',
+      categories: ['ديتوكس', 'خليط أعشاب', 'قهوة مقطرة', 'شاي', 'مشروبات باردة']
+    }
+  };
+
+  let activeRecipeBookKey = 'meals';
+  let activeRecipeBookCat = 'all';
+  let activeRecipeBookPage = 0;
+
+  const ensureRecipeBooksState = () => {
+    if (!App.state.kitchen) App.state.kitchen = defaultState().kitchen;
+    if (!App.state.kitchen.recipeBooks || typeof App.state.kitchen.recipeBooks !== 'object') {
+      App.state.kitchen.recipeBooks = { migrated: false, meals: [], desserts: [], drinks: [] };
+    }
+    const rb = App.state.kitchen.recipeBooks;
+    if (!Array.isArray(rb.meals)) rb.meals = [];
+    if (!Array.isArray(rb.desserts)) rb.desserts = [];
+    if (!Array.isArray(rb.drinks)) rb.drinks = [];
+
+    // One-time safe migration of legacy recipes without losing any saved items
+    if (!rb.migrated) {
+      let changed = false;
+      const existingTitles = new Set(
+        [...rb.meals, ...rb.desserts, ...rb.drinks].map((r) => String(r.title || '').trim().toLowerCase())
+      );
+
+      // Migrate sourdough & protein recipes
+      const legacySd = (App.state.kitchen.sourdough && App.state.kitchen.sourdough.recipes) || [];
+      legacySd.forEach((r) => {
+        const title = String(r.name || r.title || '').trim();
+        if (!title || existingTitles.has(title.toLowerCase())) return;
+        existingTitles.add(title.toLowerCase());
+        const tag = String(r.tag || '');
+        const isDessert = tag.includes('فائض') || tag.includes('حلى') || tag.includes('بروتين');
+        const targetBook = isDessert ? rb.desserts : rb.meals;
+        const cat = tag.includes('فائض')
+          ? 'فائض الساوردو'
+          : tag.includes('حلى')
+            ? 'حلى صحي'
+            : tag.includes('بروتين')
+              ? 'وصفات بروتين'
+              : 'ساوردو';
+        targetBook.push({
+          id: 'rb-mig-sd-' + (r.id || Date.now() + Math.random()),
+          title,
+          category: cat,
+          ingredients: r.ingredients || '',
+          steps: r.steps || '',
+          notes: r.notes || (tag ? `مرحّلة من: ${tag}` : ''),
+          prepTime: r.prepTime || '',
+          createdAt: todayISO()
+        });
+        changed = true;
+      });
+
+      // Migrate coffee & tea recipes
+      const legacyCoffee = (App.state.coffeeTea && App.state.coffeeTea.recipes) || [];
+      legacyCoffee.forEach((r) => {
+        const title = String(r.name || r.title || '').trim();
+        if (!title || existingTitles.has(title.toLowerCase())) return;
+        existingTitles.add(title.toLowerCase());
+        const rType = String(r.type || '');
+        const cat = rType.includes('شاي')
+          ? 'شاي'
+          : rType.includes('بارد')
+            ? 'مشروبات باردة'
+            : 'قهوة مقطرة';
+        rb.drinks.push({
+          id: 'rb-mig-ct-' + (r.id || Date.now() + Math.random()),
+          title,
+          category: cat,
+          ingredients: r.notes || '',
+          steps: r.temp ? `درجة الحرارة المفضلة: ${r.temp}°C` : '',
+          notes: r.rating ? `التقييم: ${'★'.repeat(r.rating)}` : '',
+          prepTime: '',
+          createdAt: todayISO()
+        });
+        changed = true;
+      });
+
+      // Migrate favorite dishes strings
+      const legacyFavs = App.state.kitchen.favDishes || [];
+      legacyFavs.forEach((dish) => {
+        const title = String(dish || '').trim();
+        if (!title || existingTitles.has(title.toLowerCase())) return;
+        existingTitles.add(title.toLowerCase());
+        rb.meals.push({
+          id: 'rb-mig-fav-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          title,
+          category: 'غداء',
+          ingredients: '',
+          steps: '',
+          notes: 'مرحّلة من أرشيف أطباقنا المفضلة ❤️',
+          prepTime: '',
+          createdAt: todayISO()
+        });
+        changed = true;
+      });
+
+      rb.migrated = true;
+      if (changed) saveState();
+    }
+    return rb;
+  };
+
+  const openBookRecipeForm = (recipe = null) => {
+    const wrap = $('#recipeBookFormWrap');
+    if (!wrap) return;
+    const cfg = RECIPE_BOOKS_CONFIG[activeRecipeBookKey] || RECIPE_BOOKS_CONFIG.meals;
+    const catSel = $('#bookRecipeCatSelect');
+    if (catSel) {
+      catSel.innerHTML = cfg.categories.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+    }
+    $('#recipeBookFormTitle').textContent = recipe ? `✏️ تعديل وصفة: ${recipe.title}` : `➕ إضافة وصفة جديدة إلى ${cfg.title}`;
+    $('#bookRecipeEditId').value = recipe ? String(recipe.id) : '';
+    $('#bookRecipeTitleInput').value = recipe ? recipe.title || '' : '';
+    if (catSel) catSel.value = recipe && recipe.category ? recipe.category : cfg.categories[0];
+    if ($('#bookRecipeStyleSelect')) {
+      $('#bookRecipeStyleSelect').value = recipe && recipe.prepStyle === 'normal' ? 'normal' : 'healthy';
+    }
+    $('#bookRecipeTimeInput').value = recipe ? recipe.prepTime || '' : '';
+    $('#bookRecipeIngredientsInput').value = recipe ? recipe.ingredients || '' : '';
+    $('#bookRecipeStepsInput').value = recipe ? recipe.steps || '' : '';
+    $('#bookRecipeNotesInput').value = recipe ? recipe.notes || '' : '';
+    wrap.classList.remove('hidden');
+    setTimeout(() => { if ($('#bookRecipeTitleInput')) $('#bookRecipeTitleInput').focus(); }, 40);
+  };
+
+  const closeBookRecipeForm = () => {
+    const wrap = $('#recipeBookFormWrap');
+    if (wrap) wrap.classList.add('hidden');
+    if ($('#bookRecipeEditId')) $('#bookRecipeEditId').value = '';
+  };
+
+  const renderRecipeBooks = () => {
+    const spreadBox = $('#openBookSpreadContainer');
+    if (!spreadBox) return;
+
+    const books = ensureRecipeBooksState();
+    if ($('#bookCountMeals')) $('#bookCountMeals').textContent = String(books.meals.length);
+    if ($('#bookCountDesserts')) $('#bookCountDesserts').textContent = String(books.desserts.length);
+    if ($('#bookCountDrinks')) $('#bookCountDrinks').textContent = String(books.drinks.length);
+
+    $$('#recipeBooksTabs [data-book-key]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.bookKey === activeRecipeBookKey);
+    });
+
+    const isReligious = activeRecipeBookKey === 'religious';
+    if ($('#recipeBooksWorkspace')) $('#recipeBooksWorkspace').classList.toggle('hidden', isReligious);
+    if ($('#libraryRecipeActions')) $('#libraryRecipeActions').classList.toggle('hidden', isReligious);
+    if ($('#religiousLibraryWorkspace')) $('#religiousLibraryWorkspace').classList.toggle('hidden', !isReligious);
+    if (isReligious) {
+      if (App.renderReligiousLibrary) App.renderReligiousLibrary();
+      return;
+    }
+
+    const cfg = RECIPE_BOOKS_CONFIG[activeRecipeBookKey] || RECIPE_BOOKS_CONFIG.meals;
+    const catBar = $('#recipeBookCatPills');
+    if (catBar) {
+      catBar.innerHTML = [
+        `<button type="button" class="btn btn-sm ${activeRecipeBookCat === 'all' ? 'active-state' : ''}" data-book-cat="all">الكل ✨</button>`,
+        ...cfg.categories.map(
+          (cat) =>
+            `<button type="button" class="btn btn-sm ${activeRecipeBookCat === cat ? 'active-state' : ''}" data-book-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`
+        )
+      ].join('');
+    }
+
+    const allInBook = books[activeRecipeBookKey] || [];
+    const filtered =
+      activeRecipeBookCat === 'all'
+        ? allInBook
+        : allInBook.filter((r) => r.category === activeRecipeBookCat);
+
+    const total = filtered.length;
+    if (activeRecipeBookPage >= total) activeRecipeBookPage = Math.max(0, total - 1);
+    if (activeRecipeBookPage < 0) activeRecipeBookPage = 0;
+
+    const prevBtn = $('#bookPrevPageBtn');
+    const nextBtn = $('#bookNextPageBtn');
+    const indicator = $('#bookPageIndicator');
+
+    if (indicator) {
+      indicator.textContent = total ? `صفحة ${activeRecipeBookPage + 1} من ${total}` : 'لا توجد صفحات بعد';
+    }
+    if (prevBtn) prevBtn.disabled = activeRecipeBookPage <= 0;
+    if (nextBtn) nextBtn.disabled = activeRecipeBookPage >= total - 1 || total === 0;
+
+    if (!total) {
+      spreadBox.innerHTML = `
+        <div class="open-book-empty glass-card-inner">
+          <div style="font-size:2rem; margin-bottom:6px;">📖✨</div>
+          <strong>${cfg.title} فارغ في هذا التصنيف حالياً</strong>
+          <p class="text-muted mt-4">اضغطي على «+ إضافة وصفة جديدة» لتدوين أول وصفة بأسلوب الكتاب المفتوح!</p>
+        </div>`;
+      return;
+    }
+
+    const rec = filtered[activeRecipeBookPage];
+    const ingList = String(rec.ingredients || '')
+      .split(/[،,\n]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    spreadBox.innerHTML = `
+      <div class="open-book-spread">
+        <!-- Right Page: Recipe Ingredients & Steps -->
+        <div class="open-book-page open-book-page-right">
+          <div class="open-book-page-head">
+            <div>
+              <div class="flex-gap mb-4" style="flex-wrap:wrap;">
+                <span class="badge badge-gold">${escapeHtml(rec.category || cfg.categories[0])}</span>
+                <span class="badge ${rec.prepStyle === 'normal' ? 'badge-plum' : 'badge-mint'}">${rec.prepStyle === 'normal' ? '😋 عادية' : '🥗 صحية'}</span>
+                ${rec.prepTime ? `<span class="badge badge-sky">⏱️ ${escapeHtml(rec.prepTime)}</span>` : ''}
+              </div>
+              <h3 class="open-book-recipe-title">${escapeHtml(rec.title)}</h3>
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-mint" data-book-groceries="${escapeHtml(rec.id)}" title="إرسال المكونات إلى قائمة المقاضي">🛒 أضف المكونات للمقاضي</button>
+              <button type="button" class="btn btn-sm" data-book-edit="${escapeHtml(rec.id)}" title="تعديل الوصفة">✏️ تعديل</button>
+              <button type="button" class="btn btn-icon btn-sm" data-book-del="${escapeHtml(rec.id)}" title="حذف الوصفة">✕</button>
+            </div>
+          </div>
+
+          <div class="open-book-section">
+            <strong class="open-book-sec-label">🧺 المكونات</strong>
+            ${
+              ingList.length
+                ? `<ul class="open-book-ing-list">${ingList.map((i) => `<li>${escapeHtml(i)}</li>`).join('')}</ul>`
+                : '<p class="text-muted">لم تُسجّل مكونات بعد — اضغطي ✏️ لإضافتها.</p>'
+            }
+          </div>
+
+          <div class="open-book-section">
+            <strong class="open-book-sec-label">👩‍🍳 طريقة التحضير</strong>
+            <div class="open-book-steps">${
+              rec.steps
+                ? escapeHtml(rec.steps).replace(/\n/g, '<br/>')
+                : '<span class="text-muted">لم تُسجّل خطوات التحضير بعد — يمكنكِ إضافتها عبر زر التعديل ✏️.</span>'
+            }</div>
+          </div>
+        </div>
+
+        <!-- Book Spine Divider -->
+        <div class="open-book-spine" aria-hidden="true"></div>
+
+        <!-- Left Margin Page: Personal Notes & Tweaks -->
+        <div class="open-book-page open-book-page-left">
+          <div class="flex-between mb-8">
+            <strong class="open-book-sec-label">📝 هامش الملاحظات والتعديلات الشخصية</strong>
+            <button type="button" class="btn btn-sm btn-gold" data-book-save-notes="${escapeHtml(rec.id)}">💾 حفظ الهامش</button>
+          </div>
+          <textarea
+            id="openBookMarginNotesInput"
+            data-book-notes-rec-id="${escapeHtml(rec.id)}"
+            class="open-book-margin-textarea"
+            rows="7"
+            placeholder="دوّني تعديلاتكِ الخاصة هنا (تُحفظ تلقائياً ✨)..."
+          >${escapeHtml(rec.notes || '')}</textarea>
+          <div class="text-muted mt-8" style="font-size:0.76rem;">
+            ✨ يُحفظ هامش الصفحة تلقائياً ضمن نسختكِ الاحتياطية والمزامنة السحابية.
+          </div>
+        </div>
+      </div>
+    `;
+  };
+
+  // =========================================================================
+  // 2. Smart Tea & Herbal Pharmacy (صيدلية الشاي والأعشاب الذكية)
+  // =========================================================================
+  const HERB_CONDITION_META = {
+    period: { label: '🌸 الدورة الشهرية', badge: 'badge-rose' },
+    cold: { label: '🤧 الزكام والمناعة', badge: 'badge-sky' },
+    digestion: { label: '🫃 الهضم والانتفاخ', badge: 'badge-mint' },
+    sleep: { label: '🌙 الاسترخاء والنوم', badge: 'badge-plum' },
+    focus: { label: '⚡ النشاط والتركيز', badge: 'badge-gold' }
+  };
+
+  const HERB_SAFETY_META = {
+    safe: { label: '🟢 آمن للأرتيكاريا', cls: 'herb-safety-safe' },
+    caution: { label: '🟡 يُستخدم باعتدال/بحذر', cls: 'herb-safety-caution' },
+    avoid: { label: '🔴 يُتجنب وقت تهيّج الأرتيكاريا', cls: 'herb-safety-avoid' }
+  };
+
+  let activeHerbFilter = 'all';
+
+  const ensureHerbalPharmacyState = () => {
+    if (!App.state.health) App.state.health = defaultState().health;
+    if (!Array.isArray(App.state.health.herbalPharmacy) || !App.state.health.herbalPharmacy.length) {
+      App.state.health.herbalPharmacy = defaultState().health.herbalPharmacy.map((h) => ({
+        ...h,
+        conditions: Array.isArray(h.conditions) ? h.conditions.slice() : []
+      }));
+    }
+    return App.state.health.herbalPharmacy;
+  };
+
+  const playGentleSteepChime = () => {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      [523.25, 659.25, 783.99].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        const start = ctx.currentTime + i * 0.16;
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.exponentialRampToValueAtTime(0.14, start + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.55);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.58);
+      });
+    } catch {}
+  };
+
+  const startHerbSteepTimer = (herbLabel = 'الشاي والأعشاب') => {
+    if (App.startFloatingTimer) {
+      App.startFloatingTimer(
+        `🍵 نقع ${herbLabel} (4 دقائق)`,
+        240,
+        () => {
+          playGentleSteepChime();
+          showToast(`🍵✨ انتهى وقت نقع ${herbLabel} (4 دقائق) — كوبكِ جاهز بالعافية!`);
+        },
+        { category: 'cooking' }
+      );
+      showToast(`⏱️ بدأ مؤقت نقع ${herbLabel} لمدة 4 دقائق 🍵`);
+    }
+  };
+
+  const openHerbForm = (herb = null) => {
+    const wrap = $('#herbFormWrap');
+    if (!wrap) return;
+    $('#herbFormTitle').textContent = herb ? `✏️ تعديل: ${herb.name}` : '➕ إضافة عشبة أو شاي جديد';
+    $('#herbEditId').value = herb ? String(herb.id) : '';
+    $('#herbNameInput').value = herb ? herb.name || '' : '';
+    $('#herbSafetySelect').value = herb ? herb.safety || 'safe' : 'safe';
+    $('#herbAvailSelect').value = herb ? String(Boolean(herb.available)) : 'true';
+    $('#herbBenefitsInput').value = herb ? herb.benefits || '' : '';
+    const condSet = new Set((herb && herb.conditions) || []);
+    $$('#herbConditionCheckboxes input[type="checkbox"]').forEach((cb) => {
+      cb.checked = condSet.has(cb.value);
+    });
+    wrap.classList.remove('hidden');
+    setTimeout(() => { if ($('#herbNameInput')) $('#herbNameInput').focus(); }, 40);
+  };
+
+  const closeHerbForm = () => {
+    const wrap = $('#herbFormWrap');
+    if (wrap) wrap.classList.add('hidden');
+    if ($('#herbEditId')) $('#herbEditId').value = '';
+  };
+
+  const renderHerbalPharmacy = () => {
+    const grid = $('#herbalPharmacyGrid');
+    if (!grid) return;
+
+    const herbs = ensureHerbalPharmacyState();
+    $$('#herbConditionFilterBar [data-herb-filter]').forEach((b) => {
+      b.classList.toggle('active-state', b.dataset.herbFilter === activeHerbFilter);
+    });
+
+    const filtered =
+      activeHerbFilter === 'all'
+        ? herbs
+        : herbs.filter((h) => Array.isArray(h.conditions) && h.conditions.includes(activeHerbFilter));
+
+    if (!filtered.length) {
+      grid.innerHTML = '<div class="glass-card-inner text-muted" style="grid-column:1/-1; text-align:center; padding:16px;">لا توجد أعشاب مطابقة لهذه الحالة حالياً — يمكنكِ إضافة عشبة جديدة 🌿</div>';
+      return;
+    }
+
+    grid.innerHTML = filtered
+      .map((h) => {
+        const sMeta = HERB_SAFETY_META[h.safety] || HERB_SAFETY_META.safe;
+        const condBadges = (h.conditions || [])
+          .map((c) => {
+            const cm = HERB_CONDITION_META[c];
+            return cm ? `<span class="badge ${cm.badge}">${cm.label}</span>` : '';
+          })
+          .join('');
+        return `
+          <div class="glass-card-inner herb-item-card ${h.available ? 'is-available' : 'is-unavailable'}">
+            <div class="herb-item-head">
+              <strong class="herb-item-name">${escapeHtml(h.name)}</strong>
+              <div class="flex-gap">
+                <button type="button" class="btn btn-icon btn-sm" data-herb-edit="${escapeHtml(h.id)}" title="تعديل">✏️</button>
+                <button type="button" class="btn btn-icon btn-sm" data-herb-del="${escapeHtml(h.id)}" title="حذف">✕</button>
+              </div>
+            </div>
+
+            <p class="herb-item-benefits">${escapeHtml(h.benefits || 'عشبة طبيعية مفيدة.')}</p>
+
+            ${condBadges ? `<div class="flex-gap herb-cond-badges">${condBadges}</div>` : ''}
+
+            <div class="herb-safety-pill ${sMeta.cls}">${sMeta.label}</div>
+
+            <div class="herb-item-footer">
+              <button type="button" class="btn btn-sm ${h.available ? 'btn-mint' : ''}" data-herb-toggle-avail="${escapeHtml(h.id)}">
+                ${h.available ? '🟢 متوفر عندي' : '⚪ غير متوفر'}
+              </button>
+              <button type="button" class="btn btn-sm btn-gold" data-steep-herb="${escapeHtml(h.name)}">⏱️ نقع 4 د</button>
+            </div>
+          </div>`;
+      })
+      .join('');
+  };
+
+  // =========================================================================
+  // Independent Lightweight Shopping Hub (#tab-shopping) + Wishlist
+  // =========================================================================
+  const SHOP_CATEGORIES = [
+    { key: 'kitchen', label: '🥗 مقاضي المطبخ' },
+    { key: 'cleaning', label: '🧴 منظفات البيت' },
+    { key: 'pharmacy', label: '💊 صيدلية وعناية' },
+    { key: 'cat', label: '🐱 مستلزمات القطة' },
+    { key: 'fashion', label: '👗💄 ملابس ومكياج' },
+    { key: 'crafts', label: '🎨 خامات وهدايا' }
+  ];
+
+  const SHOP_CAT_MAP = Object.fromEntries(SHOP_CATEGORIES.map((c) => [c.key, c.label]));
+  let activeShopCatFilter = 'all';
+
+  const inferGroceryCategory = (g) => {
+    if (g && g.category && SHOP_CAT_MAP[g.category]) return g.category;
+    const t = String((g && g.text) || '').toLowerCase();
+    if (/قطة|قطتي|ليتر|رمل|كات|أكل قطط|خدّاشة/.test(t)) return 'cat';
+    if (/مطهر|معقم|منظف|صابون|مذيب دهون|أكياس قمامة|قفازات|ملمع زجاج|مناديل مطبخ|تنظيف/.test(t)) return 'cleaning';
+    if (/صيدلية|فيتامين|مكمل|عناية بالبشرة|خلطة:|بانثينول|سيراميد|يوريا|واقي شمس|سيروم|كولاجين|أرتيكاريا|دواء|مرهم|شامبو|أسنان/.test(t)) return 'pharmacy';
+    if (/مكياج|ماسكارا|فاونديشن|عباية|ملابس|حذاء|حقيبة|عطر|إكسسوار|روج/.test(t)) return 'fashion';
+    if (/خامات|رسم|شمع|شموع|هدية|هدايا|تغليف|ألوان|إبداع/.test(t)) return 'crafts';
+    return 'kitchen';
+  };
+
+  const mapWishlistCatToShopCat = (wlCat) => {
+    if (wlCat === 'ملابس/عبايات') return 'fashion';
+    if (wlCat === 'مكياج وعناية') return 'pharmacy';
+    if (wlCat === 'بيت وديكور') return 'cleaning';
+    if (wlCat === 'هدايا') return 'crafts';
+    return 'crafts';
+  };
+
+  const ensureShoppingWishlist = () => {
+    if (!Array.isArray(App.state.shoppingWishlist)) {
+      App.state.shoppingWishlist = [];
+    }
+    return App.state.shoppingWishlist;
+  };
+
+  const daysUntilDate = (isoStr) => {
+    if (!isoStr) return null;
+    const dt = new Date(isoStr + 'T00:00:00');
+    if (isNaN(dt.getTime())) return null;
+    const now = new Date();
+    const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((dt - todayMid) / 86400000);
+  };
+
+  const collectAutoShortages = () => {
+    const shortages = [];
+    const s = App.state;
+
+    // 1. Kitchen Pantry
+    ((s.kitchen && s.kitchen.pantry && s.kitchen.pantry.categories) || []).forEach((cat) => {
+      (cat.items || []).forEach((it) => {
+        if (it && (it.status === 'out' || it.status === 'low') && it.name) {
+          shortages.push({
+            id: `pantry:${cat.id}:${it.id || it.name}`,
+            name: it.name,
+            status: it.status,
+            source: 'مخزون المطبخ',
+            category: 'kitchen'
+          });
+        }
+      });
+    });
+
+    // 2. Apartment Cleaning Supplies
+    ((s.home && s.home.cleaningSupplies) || []).forEach((cs) => {
+      if (cs && (cs.status === 'out' || cs.status === 'low') && cs.name) {
+        shortages.push({
+          id: `clean:${cs.id || cs.name}`,
+          name: cs.name,
+          status: cs.status,
+          source: 'منظفات الشقة',
+          category: 'cleaning'
+        });
+      }
+    });
+
+    // 3. Happy Slimming Specialist Stock
+    ((s.health && s.health.specialistStock) || []).forEach((sp) => {
+      if (sp && (sp.status === 'out' || sp.status === 'low') && sp.name) {
+        shortages.push({
+          id: `spec:${sp.id || sp.name}`,
+          name: sp.name,
+          status: sp.status,
+          source: 'الرشاقة السعيدة',
+          category: 'pharmacy'
+        });
+      }
+    });
+
+    return shortages.sort((a, b) => (a.status === 'out' ? 0 : 1) - (b.status === 'out' ? 0 : 1));
+  };
+
+  const collectUpcomingRenewals14 = () => {
+    const upcoming = [];
+    const s = App.state;
+
+    // Health Periodic Renewals
+    ((s.health && s.health.renewals) || []).forEach((r) => {
+      if (!r || !r.name) return;
+      const base = new Date((r.lastRenewed || todayISO()) + 'T00:00:00');
+      if (isNaN(base.getTime())) return;
+      const next = new Date(base);
+      next.setDate(next.getDate() + (Number(r.cycleDays) || 30));
+      const iso = `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, '0')}-${String(next.getDate()).padStart(2, '0')}`;
+      const rem = daysUntilDate(iso);
+      if (rem !== null && rem <= 14) {
+        upcoming.push({
+          type: 'health',
+          id: r.id,
+          name: r.name,
+          label: 'تجديد صحي/دوري',
+          rem
+        });
+      }
+    });
+
+    // Wardrobe & Makeup Shopping Renewals
+    ((s.wardrobe && s.wardrobe.shoppingRenewals) || []).forEach((item) => {
+      if (!item || item.purchased || !item.date) return;
+      const rem = daysUntilDate(item.date);
+      if (rem !== null && rem <= 14) {
+        upcoming.push({
+          type: 'wardrobe',
+          id: item.id,
+          name: item.name,
+          label: item.category || 'مكياج وتجميل',
+          rem
+        });
+      }
+    });
+
+    return upcoming.sort((a, b) => a.rem - b.rem);
+  };
+
+  const renderShopping = () => {
+    const listEl = $('#shoppingMainList');
+    if (!listEl) return;
+
+    const groceries = (App.state.kitchen && Array.isArray(App.state.kitchen.groceries)) ? App.state.kitchen.groceries : [];
+
+    // Update category filter counts (active unchecked items)
+    const counts = { all: 0, kitchen: 0, cleaning: 0, pharmacy: 0, cat: 0, fashion: 0, crafts: 0 };
+    groceries.forEach((g) => {
+      if (!g.done) {
+        const cat = inferGroceryCategory(g);
+        counts.all += 1;
+        counts[cat] = (counts[cat] || 0) + 1;
+      }
+    });
+    Object.entries(counts).forEach(([k, v]) => {
+      const el = document.querySelector(`[data-cat-cnt="${k}"]`);
+      if (el) el.textContent = v;
+    });
+
+    const filtered = groceries
+      .filter((g) => activeShopCatFilter === 'all' || inferGroceryCategory(g) === activeShopCatFilter)
+      .sort((a, b) => (a.done === b.done ? 0 : a.done ? 1 : -1));
+
+    listEl.innerHTML = filtered.length
+      ? filtered
+          .map((g) => {
+            const catKey = inferGroceryCategory(g);
+            const catLabel = SHOP_CAT_MAP[catKey] || '🥗 مقاضي المطبخ';
+            const ownerLabel = g.owner === 'husband' ? '👨 زوجي' : '👩 لي';
+            return `
+          <div class="check-item shop-check-item ${g.done ? 'checked' : ''}">
+            <div class="check-left" data-shop-toggle="${g.id}">
+              <span class="custom-check">${g.done ? '✓' : ''}</span>
+              <div>
+                <div class="check-text">${escapeHtml(g.text)}</div>
+                <div class="flex-gap mt-4">
+                  <span class="badge badge-sky" style="font-size:0.72rem;">${catLabel}</span>
+                  <span class="badge ${g.owner === 'husband' ? 'badge-gold' : 'badge-plum'}" style="font-size:0.72rem;">${ownerLabel}</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm" data-shop-del="${g.id}" title="حذف">✕</button>
+          </div>`;
+          })
+          .join('')
+      : '<p class="text-muted" style="padding:8px 0;">السلة نظيفة حالياً في هذا القسم ✨ أضيفي أول غرض من الشريط العلوي أو من النواقص التلقائية.</p>';
+
+    // 2. Render Auto Stock Shortages
+    const shortagesBox = $('#shoppingAutoShortagesList');
+    if (shortagesBox) {
+      const shortages = collectAutoShortages();
+      if ($('#shoppingShortagesCountBadge')) {
+        $('#shoppingShortagesCountBadge').textContent = `${shortages.length} نواقص`;
+      }
+      const activeNames = new Set(groceries.filter((g) => !g.done).map((g) => String(g.text || '').trim().toLowerCase()));
+      shortagesBox.innerHTML = shortages.length
+        ? shortages
+            .map((sh) => {
+              const alreadyInCart = activeNames.has(sh.name.trim().toLowerCase());
+              return `
+            <div class="check-item shortage-row">
+              <div>
+                <strong>${escapeHtml(sh.name)}</strong>
+                <div class="flex-gap mt-4">
+                  <span class="badge ${sh.status === 'out' ? 'badge-peach' : 'badge-gold'}" style="font-size:0.72rem;">${sh.status === 'out' ? '🔴 نفد' : '🟡 قارب'}</span>
+                  <span class="text-muted" style="font-size:0.76rem;">${escapeHtml(sh.source)}</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-sm ${alreadyInCart ? 'btn-mint' : 'btn-gold'}" data-shortage-add-name="${escapeHtml(sh.name)}" data-shortage-add-cat="${sh.category}" ${alreadyInCart ? 'disabled' : ''}>
+                ${alreadyInCart ? '✓ بالسلة' : '+ للسلة 🛒'}
+              </button>
+            </div>`;
+            })
+            .join('')
+        : '<p class="text-muted">مخزون المطبخ والمنظفات والرشاقة مكتمل حالياً ولا توجد نواقص 🟢✨</p>';
+    }
+
+    // 3. Render Upcoming Renewals (<= 14 days)
+    const renBox = $('#shoppingUpcomingRenewalsList');
+    if (renBox) {
+      const upcoming = collectUpcomingRenewals14();
+      if ($('#shoppingRenewalsCountBadge')) {
+        $('#shoppingRenewalsCountBadge').textContent = `${upcoming.length} قريبة`;
+      }
+      renBox.innerHTML = upcoming.length
+        ? upcoming
+            .map((r) => {
+              const badgeTxt = r.rem < 0 ? `متأخر ${Math.abs(r.rem)} يوم` : r.rem === 0 ? 'اليوم!' : `متبقي ${r.rem} يوم`;
+              return `
+            <div class="check-item">
+              <div>
+                <strong>${escapeHtml(r.name)}</strong>
+                <div class="flex-gap mt-4">
+                  <span class="badge ${r.rem <= 3 ? 'badge-peach' : 'badge-gold'}" style="font-size:0.72rem;">⏳ ${badgeTxt}</span>
+                  <span class="text-muted" style="font-size:0.76rem;">${escapeHtml(r.label)}</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-sm btn-mint" data-shop-renew-done="${r.type}:${r.id}">✓ تم الشراء</button>
+            </div>`;
+            })
+            .join('')
+        : '<p class="text-muted">لا توجد تجديدات مستحقة خلال الـ 14 يوماً القادمة ✨</p>';
+    }
+
+    // 4. Render Wishlist (قائمة أخطط لشرائه)
+    const wlGrid = $('#shoppingWishlistGrid');
+    if (wlGrid) {
+      const wl = ensureShoppingWishlist();
+      if ($('#shoppingWishlistCountBadge')) {
+        $('#shoppingWishlistCountBadge').textContent = `${wl.length} غرض`;
+      }
+      const sorted = [...wl].sort((a, b) => ((a.priority === 'soon' ? 0 : 1) - (b.priority === 'soon' ? 0 : 1)));
+      wlGrid.innerHTML = sorted.length
+        ? sorted
+            .map((item) => {
+              const storeRaw = String(item.store || '').trim();
+              const isUrl = /^https?:\/\//i.test(storeRaw) || /^(www\.)/i.test(storeRaw);
+              const safeHref = isUrl ? (/^https?:\/\//i.test(storeRaw) ? storeRaw : 'https://' + storeRaw) : '';
+              const priceNum = Number(item.price) || 0;
+              return `
+            <div class="wishlist-item-card span-6">
+              <div class="flex-between mb-8" style="align-items:flex-start; gap:8px;">
+                <div>
+                  <div class="flex-gap mb-4">
+                    <span class="badge badge-plum">${escapeHtml(item.category || 'أخرى')}</span>
+                    <span class="badge ${item.priority === 'soon' ? 'badge-gold' : 'badge-mint'}">${item.priority === 'soon' ? '⭐ قريباً' : '🌿 لاحقاً'}</span>
+                    ${priceNum > 0 ? `<span class="badge badge-sky">💰 ${priceNum} ر.س</span>` : ''}
+                  </div>
+                  <strong style="font-size:0.98rem;">${escapeHtml(item.name)}</strong>
+                  ${
+                    storeRaw
+                      ? `<div class="text-muted mt-4" style="font-size:0.8rem;">🏪 ${
+                          safeHref
+                            ? `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" class="text-gold">فتح الرابط / المتجر ↗</a>`
+                            : escapeHtml(storeRaw)
+                        }</div>`
+                      : ''
+                  }
+                </div>
+                <button type="button" class="btn btn-sm" data-wl-del="${item.id}" title="حذف">✕</button>
+              </div>
+              <div class="wishlist-smart-actions">
+                <button type="button" class="btn btn-sm btn-mint" data-wl-to-grocery="${item.id}">🛒 نقل للمقاضي العاجلة</button>
+                <button type="button" class="btn btn-sm btn-gold" data-wl-to-impulse="${item.id}">⏳ صندوق الـ 72 ساعة</button>
+                <button type="button" class="btn btn-sm btn-plum" data-wl-to-tamara="${item.id}">💳 تمارا المعكوسة (4 دفعات)</button>
+              </div>
+            </div>`;
+            })
+            .join('')
+        : '<div class="span-12"><p class="text-muted">قائمة «أخطط لشرائه» فارغة حالياً — دوّني هنا الأغراض المستقبلية لتخطيطها بذكاء دون تسرّع 🎁✨</p></div>';
+    }
+  };
+
+  const bindShoppingEvents = () => {
+    const addQuickShopItem = (e) => {
+      const inp = $('#shopQuickItemInput');
+      const text = inp ? inp.value.trim() : '';
+      if (!text) return showToast('🛒 اكتبي اسم الغرض أولاً');
+      const category = ($('#shopQuickCatSelect') && $('#shopQuickCatSelect').value) || 'kitchen';
+      const owner = ($('#shopQuickOwnerSelect') && $('#shopQuickOwnerSelect').value) || 'mine';
+      App.state.kitchen.groceries = App.state.kitchen.groceries || [];
+      App.state.kitchen.groceries.unshift({
+        id: Date.now() + Math.random(),
+        text,
+        owner,
+        category,
+        done: false
+      });
+      if (inp) inp.value = '';
+      saveState();
+      renderKitchen();
+      renderShopping();
+      if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      showToast(`🛒 تمت إضافة "${text}" إلى المقاضي!`);
+    };
+
+    if ($('#shopQuickAddBtn')) {
+      $('#shopQuickAddBtn').addEventListener('click', addQuickShopItem);
+    }
+    if ($('#shopQuickItemInput')) {
+      $('#shopQuickItemInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addQuickShopItem(e);
+        }
+      });
+    }
+
+    if ($('#shopCategoryFilterBar')) {
+      $('#shopCategoryFilterBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-shop-cat]');
+        if (!btn) return;
+        activeShopCatFilter = btn.dataset.shopCat || 'all';
+        $$('#shopCategoryFilterBar [data-shop-cat]').forEach((b) => b.classList.toggle('active-state', b === btn));
+        renderShopping();
+      });
+    }
+
+    if ($('#shopCopyWhatsappBtn')) {
+      $('#shopCopyWhatsappBtn').addEventListener('click', async () => {
+        const active = (App.state.kitchen.groceries || []).filter((g) => !g.done);
+        if (!active.length) return showToast('القائمة فارغة حالياً — لا توجد أغراض لنسخها 🛒');
+        const grouped = {};
+        active.forEach((g) => {
+          const cat = inferGroceryCategory(g);
+          if (!grouped[cat]) grouped[cat] = [];
+          const tag = g.owner === 'husband' ? ' (زوجي 👨)' : '';
+          grouped[cat].push(`▫️ ${g.text}${tag}`);
+        });
+        const lines = ['🛒 *قائمة مشتريات AuraFlow:*', ''];
+        SHOP_CATEGORIES.forEach((c) => {
+          if (grouped[c.key] && grouped[c.key].length) {
+            lines.push(`*${c.label}:*`);
+            lines.push(...grouped[c.key]);
+            lines.push('');
+          }
+        });
+        const finalTxt = lines.join('\n').trim();
+        try {
+          await navigator.clipboard.writeText(finalTxt);
+          showToast('📲 تم نسخ قائمة المشتريات مرتبة للواتساب بنجاح!');
+        } catch {
+          window.prompt('انسخي القائمة للواتساب:', finalTxt);
+        }
+      });
+    }
+
+    if ($('#shopAiOrganizeBtn')) {
+      $('#shopAiOrganizeBtn').addEventListener('click', () => {
+        const active = (App.state.kitchen.groceries || []).filter((g) => !g.done);
+        if (!active.length) return showToast('أضيفي أغراضاً للقائمة أولاً لترتيبها 🤖');
+        const mine = active.filter((g) => g.owner !== 'husband').map((g) => `${g.text} [${SHOP_CAT_MAP[inferGroceryCategory(g)]}]`);
+        const his = active.filter((g) => g.owner === 'husband').map((g) => `${g.text} [${SHOP_CAT_MAP[inferGroceryCategory(g)]}]`);
+        const prompt = `ادمج لي قائمة مشترياتي ومشتريات زوجي ورتبها حسب أقسام السوبرماركت والصيدلية بدون تكرار لتكون سهلة وسريعة أثناء التسوق:\nمشترياتي: ${mine.join('، ') || 'لا يوجد'}\nمشتريات زوجي: ${his.join('، ') || 'لا يوجد'}`;
+        if (App.triggerGoogleAI) App.triggerGoogleAI(prompt, 'دمج وترتيب المشتريات');
+      });
+    }
+
+    if ($('#shopClearDoneBtn')) {
+      $('#shopClearDoneBtn').addEventListener('click', () => {
+        const list = App.state.kitchen.groceries || [];
+        const removed = list.filter((g) => g.done);
+        if (!removed.length) return showToast('لا توجد أغراض مشتراة لتنظيفها 🧹');
+        App.state.kitchen.groceries = list.filter((g) => !g.done);
+        saveState();
+        renderKitchen();
+        renderShopping();
+        showToast(`🧹 تم تنظيف ${removed.length} غرض مشترى`, {
+          onUndo: () => {
+            App.state.kitchen.groceries = [...App.state.kitchen.groceries, ...removed];
+            saveState();
+            renderKitchen();
+            renderShopping();
+          }
+        });
+      });
+    }
+
+    if ($('#shoppingMainList')) {
+      $('#shoppingMainList').addEventListener('click', (e) => {
+        const toggleEl = e.target.closest('[data-shop-toggle]');
+        if (toggleEl) {
+          const item = (App.state.kitchen.groceries || []).find((g) => String(g.id) === toggleEl.dataset.shopToggle);
+          if (item) {
+            item.done = !item.done;
+            if (item.done) burstSparkles(e.clientX, e.clientY);
+            saveState();
+            renderKitchen();
+            renderShopping();
+          }
+          return;
+        }
+        const delEl = e.target.closest('[data-shop-del]');
+        if (delEl) {
+          App.state.kitchen.groceries = (App.state.kitchen.groceries || []).filter((g) => String(g.id) !== delEl.dataset.shopDel);
+          saveState();
+          renderKitchen();
+          renderShopping();
+        }
+      });
+    }
+
+    if ($('#shoppingAutoShortagesList')) {
+      $('#shoppingAutoShortagesList').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-shortage-add-name]');
+        if (!btn) return;
+        const name = btn.dataset.shortageAddName;
+        const cat = btn.dataset.shortageAddCat || 'kitchen';
+        addToGroceries(name, 'mine', cat);
+        burstSparkles(e.clientX, e.clientY);
+      });
+    }
+
+    if ($('#shoppingUpcomingRenewalsList')) {
+      $('#shoppingUpcomingRenewalsList').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-shop-renew-done]');
+        if (!btn) return;
+        const [type, rawId] = btn.dataset.shopRenewDone.split(':');
+        if (type === 'health') {
+          const r = ((App.state.health && App.state.health.renewals) || []).find((x) => String(x.id) === rawId);
+          if (r) {
+            r.lastRenewed = todayISO();
+            saveState();
+            burstSparkles(e.clientX, e.clientY);
+            if (App.renderHealth) App.renderHealth();
+            renderShopping();
+            showToast(`✅ تم تصفير عداد تجديد "${r.name}" بنجاح!`);
+          }
+        } else if (type === 'wardrobe') {
+          const item = ((App.state.wardrobe && App.state.wardrobe.shoppingRenewals) || []).find((x) => String(x.id) === rawId);
+          if (item) {
+            item.purchased = true;
+            saveState();
+            burstSparkles(e.clientX, e.clientY);
+            if (App.renderWardrobe) App.renderWardrobe();
+            if (App.renderOverview) App.renderOverview();
+            renderShopping();
+            showToast(`✅ تم تسجيل شراء / تجديد "${item.name}"!`);
+          }
+        }
+      });
+    }
+
+    // Wishlist Add & 3 Smart Buttons
+    if ($('#addWishlistBtn')) {
+      $('#addWishlistBtn').addEventListener('click', (e) => {
+        const name = ($('#wishlistNameInput') && $('#wishlistNameInput').value.trim()) || '';
+        if (!name) return showToast('🎁 اكتبي اسم الغرض أولاً');
+        const category = ($('#wishlistCatSelect') && $('#wishlistCatSelect').value) || 'أخرى';
+        const price = Math.max(0, Number($('#wishlistPriceInput') && $('#wishlistPriceInput').value) || 0);
+        const store = ($('#wishlistStoreInput') && $('#wishlistStoreInput').value.trim()) || '';
+        const priority = ($('#wishlistPrioritySelect') && $('#wishlistPrioritySelect').value) || 'soon';
+
+        const wl = ensureShoppingWishlist();
+        wl.unshift({
+          id: 'wl-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          name,
+          category,
+          price,
+          store,
+          priority
+        });
+        if ($('#wishlistNameInput')) $('#wishlistNameInput').value = '';
+        if ($('#wishlistPriceInput')) $('#wishlistPriceInput').value = '';
+        if ($('#wishlistStoreInput')) $('#wishlistStoreInput').value = '';
+        saveState();
+        renderShopping();
+        burstSparkles(e.clientX, e.clientY);
+        showToast(`🎁 تمت إضافة "${name}" إلى قائمة أخطط لشرائه!`);
+      });
+    }
+
+    if ($('#shoppingWishlistGrid')) {
+      $('#shoppingWishlistGrid').addEventListener('click', (e) => {
+        const wl = ensureShoppingWishlist();
+        const toGroc = e.target.closest('[data-wl-to-grocery]');
+        if (toGroc) {
+          const item = wl.find((x) => x.id === toGroc.dataset.wlToGrocery);
+          if (item) {
+            addToGroceries(item.name, 'mine', mapWishlistCatToShopCat(item.category));
+            App.state.shoppingWishlist = wl.filter((x) => x.id !== item.id);
+            saveState();
+            renderShopping();
+            burstSparkles(e.clientX, e.clientY);
+          }
+          return;
+        }
+
+        const toImpulse = e.target.closest('[data-wl-to-impulse]');
+        if (toImpulse) {
+          const item = wl.find((x) => x.id === toImpulse.dataset.wlToImpulse);
+          if (item) {
+            App.state.finance = App.state.finance || defaultState().finance;
+            App.state.finance.impulseBox = App.state.finance.impulseBox || [];
+            App.state.finance.impulseBox.unshift({
+              id: Date.now(),
+              name: item.name,
+              price: Number(item.price) || 0,
+              addedAt: Date.now()
+            });
+            App.state.shoppingWishlist = wl.filter((x) => x.id !== item.id);
+            saveState();
+            if (App.renderFinance) App.renderFinance();
+            renderShopping();
+            burstSparkles(e.clientX, e.clientY);
+            showToast(`⏳ تم نقل "${item.name}" إلى صندوق الـ 72 ساعة في الماليتي!`);
+          }
+          return;
+        }
+
+        const toTamara = e.target.closest('[data-wl-to-tamara]');
+        if (toTamara) {
+          const item = wl.find((x) => x.id === toTamara.dataset.wlToTamara);
+          if (item) {
+            let totalPrice = Number(item.price) || 0;
+            if (totalPrice <= 0) {
+              const asked = window.prompt(`أدخلي السعر الإجمالي لـ "${item.name}" (ر.س) لتقسيمه على 4 دفعات:`, '');
+              if (asked === null) return;
+              totalPrice = Math.max(0, Number(asked) || 0);
+              if (totalPrice <= 0) return showToast('أدخلي سعراً صحيحاً أكبر من 0 لتقسيمه في تمارا المعكوسة 💳');
+            }
+            App.state.finance = App.state.finance || defaultState().finance;
+            App.state.finance.reverseTamara = App.state.finance.reverseTamara || [];
+            App.state.finance.reverseTamara.unshift({
+              id: Date.now(),
+              name: item.name,
+              totalPrice,
+              paidMonths: [false, false, false, false]
+            });
+            App.state.shoppingWishlist = wl.filter((x) => x.id !== item.id);
+            saveState();
+            if (App.renderFinance) App.renderFinance();
+            renderShopping();
+            burstSparkles(e.clientX, e.clientY);
+            showToast(`💳 تم تقسيم "${item.name}" (${totalPrice} ر.س ÷ 4 دفعات) في تمارا المعكوسة!`);
+          }
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-wl-del]');
+        if (delBtn) {
+          App.state.shoppingWishlist = wl.filter((x) => x.id !== delBtn.dataset.wlDel);
+          saveState();
+          renderShopping();
+        }
+      });
+    }
   };
 
   App.renderKitchen = renderKitchen;
+  App.renderShopping = renderShopping;
   App.renderSourdoughPantry = renderSourdoughPantry;
   App.renderDailyCalories = renderDailyCalories;
   App.renderFoodWisdom = renderFoodWisdom;
+  App.renderRecipeBooks = renderRecipeBooks;
+  App.renderHerbalPharmacy = renderHerbalPharmacy;
   App.renderCoffee = renderCoffee;
 
   App.registerRenderer(renderKitchen);
+  App.registerRenderer(renderShopping);
+  App.registerRenderer(renderRecipeBooks);
+  App.registerRenderer(renderHerbalPharmacy);
   App.registerRenderer(renderCoffee);
   App.registerBinder(bindKitchenCoffeeEvents);
+  App.registerBinder(bindShoppingEvents);
 })();
 ```
 
@@ -21642,7 +25251,7 @@ window.AuraApp = (() => {
 
 - **المسار:** `js/health-lifestyle.js`
 - **الوصف:** الصحة والمكملات، اللياقة والمواعيد، الملابس والمكياج، الإلهام والأماكن، والمزامنة الصحية
-- **عدد الأسطر:** 3458 سطر | **الحجم:** 159.67 KB
+- **عدد الأسطر:** 4266 سطر | **الحجم:** 200.53 KB
 
 ```javascript
 /* ==========================================================================
@@ -21945,6 +25554,9 @@ window.AuraApp = (() => {
     openModal('visitSummaryModal');
   };
 
+  let cycleViewYear = new Date().getFullYear();
+  let cycleViewMonth = new Date().getMonth();
+
   const renderHealth = () => {
     const h = App.state.health;
     renderSpecialistStock();
@@ -21969,12 +25581,20 @@ window.AuraApp = (() => {
       $('#fertilitySummaryBox').innerHTML = '<span>حدّدي تاريخ آخر دورة لحساب أيام التبويض والخصوبة 🌸</span>';
     }
 
-    // Cycle calendar for current month
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = now.getMonth();
+    // Cycle calendar for selected month
+    const year = cycleViewYear;
+    const month = cycleViewMonth;
     const firstDay = new Date(year, month, 1).getDay();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
+    if ($('#cycleMonthLabel')) {
+      try {
+        $('#cycleMonthLabel').textContent = new Intl.DateTimeFormat('ar-SA', { month: 'long', year: 'numeric' }).format(
+          new Date(year, month, 1)
+        );
+      } catch {
+        $('#cycleMonthLabel').textContent = `${year}-${String(month + 1).padStart(2, '0')}`;
+      }
+    }
     const dayNames = ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
 
     let html = dayNames.map((d) => `<div class="cal-day-head">${d}</div>`).join('');
@@ -22042,7 +25662,9 @@ window.AuraApp = (() => {
       .join('');
 
     renderSkincareProtocol();
+    renderDiyBeautyLab();
     renderPregnancyPrep();
+    if (App.renderShopping) App.renderShopping();
   };
 
   // =========================================================================
@@ -22119,6 +25741,259 @@ window.AuraApp = (() => {
     exfoliant: '✨ مقشر / سنفرة'
   };
 
+  const URTICARIA_SAFETY_META = {
+    safe: { label: '🟢 آمن للأرتيكاريا', badgeClass: 'badge-urticaria-safe', next: 'caution' },
+    caution: { label: '🟡 يُستخدم بحذر', badgeClass: 'badge-urticaria-caution', next: 'irritant' },
+    irritant: { label: '🔴 مهيّج / يُتجنب', badgeClass: 'badge-urticaria-irritant', next: 'safe' }
+  };
+
+  const getUrticariaSafetyKey = (val, fallbackIng) => {
+    if (val && URTICARIA_SAFETY_META[val]) return val;
+    if (fallbackIng === 'acids' || fallbackIng === 'retinol' || fallbackIng === 'exfoliant' || fallbackIng === 'benzoyl') {
+      return 'caution';
+    }
+    return 'safe';
+  };
+
+  const DEFAULT_URTICARIA_TRIGGERS = [
+    'العطور القوية (Fragrance/Parfum)',
+    'الكحول المجفف',
+    'المقشرات القاسية'
+  ];
+
+  const SKINCARE_GOAL_GUIDE = [
+    // الوجه والعيون والشفاه (1–6)
+    {
+      id: 'goal-1',
+      num: 1,
+      cat: 'face',
+      catLabel: 'الوجه والعيون والشفاه',
+      title: '💧 الترطيب العميق وإصلاح الحاجز',
+      actives: 'السيراميد (Ceramides)، البانثينول (Panthenol)، حمض الهيالورونيك، الجلسرين.',
+      groceryItem: 'كريم بالسيراميد والبانثينول وحمض الهيالورونيك (خالٍ من العطور)',
+      urticariaAlert: '🛡️ آمن جداً للأرتيكاريا — اختاري تركيبة Fragrance-Free خالية من الكحول المجفف، ويُفضّل تطبيقه على بشرة رطبة قليلاً لتقوية الحاجز.'
+    },
+    {
+      id: 'goal-2',
+      num: 2,
+      cat: 'face',
+      catLabel: 'الوجه والعيون والشفاه',
+      title: '🫧 علاج البثور والحبوب',
+      actives: 'حمض الساليسيليك (BHA)، النياسيناميد، حمض الأزيليك، لصقات الهيدروكولويد (مع تجنب الزيوت الثقيلة).',
+      groceryItem: 'علاج حبوب (حمض أزيليك / نياسيناميد / لصقات هيدروكولويد)',
+      urticariaAlert: '⚠️ للأرتيكاريا: ابدئي بحمض الأزيليك أو النياسيناميد ولصقات الهيدروكولويد لأنها ألطف، واستخدمي BHA موضعياً مرتين أسبوعياً فقط دون إفراط.'
+    },
+    {
+      id: 'goal-3',
+      num: 3,
+      cat: 'face',
+      catLabel: 'الوجه والعيون والشفاه',
+      title: '✨ تفتيح البقع والتصبغات',
+      actives: 'ألفا أربوتين، النياسيناميد، فيتامين C اللطيف، حمض الأزيليك + واقي شمس.',
+      groceryItem: 'سيروم ألفا أربوتين / نياسيناميد لتفتيح البقع',
+      urticariaAlert: '🛡️ للأرتيكاريا: ألفا أربوتين والنياسيناميد خياران لطيفان جداً؛ اختاري مشتقات فيتامين C اللطيفة (مثل SAP أو MAP) وتأكدي من خلو المنتج من العطور.'
+    },
+    {
+      id: 'goal-4',
+      num: 4,
+      cat: 'face',
+      catLabel: 'الوجه والعيون والشفاه',
+      title: '👁️ الهالات وانتفاخ العين',
+      actives: 'الكافيين، الببتيدات (Peptides)، فيتامين K (مع إبعاد الأحماض القوية عن العين).',
+      groceryItem: 'كريم عين بالكافيين والببتيدات (خالٍ من العطور)',
+      urticariaAlert: '🛡️ للأرتيكاريا: منطقة العين رقيقة جداً — تجنبي أي كريم عين يحتوي على عطور أو زيوت عطرية، وطبّقيه بالتربيت الخفيف فقط.'
+    },
+    {
+      id: 'goal-5',
+      num: 5,
+      cat: 'face',
+      catLabel: 'الوجه والعيون والشفاه',
+      title: '👃 الرؤوس السوداء والمسام',
+      actives: 'حمض الساليسيليك (BHA)، النياسيناميد، الطين الأبيض (Kaolin).',
+      groceryItem: 'ماسك الطين الأبيض (Kaolin) + سيروم نياسيناميد للمسام',
+      urticariaAlert: '⚠️ للأرتيكاريا: الطين الأبيض (Kaolin) ألطف من الطين الأخضر/البنتونيت؛ لا تتركيه يجف ويتشقق بالكامل على البشرة، ورطّبي فوراً بعده.'
+    },
+    {
+      id: 'goal-6',
+      num: 6,
+      cat: 'face',
+      catLabel: 'الوجه والعيون والشفاه',
+      title: '💋 جفاف وتشقق الشفاه',
+      actives: 'البانثينول، السيراميد، مرطب طبي خالٍ من العطور والنكهات.',
+      groceryItem: 'مرطب شفاه طبي بالبانثينول والسيراميد (بدون عطور ونكهات)',
+      urticariaAlert: '🛡️ للأرتيكاريا: تجنبي تماماً مرطبات الشفاه بالنعناع (Menthol) أو القرفة أو النكهات والعطور الصناعية لأنها من أشهر مهيّجات التحسس.'
+    },
+    // الجسم والأطراف (7–13)
+    {
+      id: 'goal-7',
+      num: 7,
+      cat: 'body',
+      catLabel: 'الجسم والأطراف',
+      title: '🧴 علامات التمدد وترطيب الجسم',
+      actives: 'زبدة الشيا غير المعطرة، زيت اللوز الحلو/الجوجوبا، السنتيلا.',
+      groceryItem: 'زبدة شيا خام غير معطرة + زيت جوجوبا / لوز حلو نقي',
+      urticariaAlert: '🛡️ آمن للأرتيكاريا: استخدمي زيوتاً حاملة نقية 100% وزبدة شيا غير معطرة (Unscented) مباشرة بعد الاستحمام الدافئ مع تدليك لطيف.'
+    },
+    {
+      id: 'goal-8',
+      num: 8,
+      cat: 'body',
+      catLabel: 'الجسم والأطراف',
+      title: '✨ شد البشرة (مع نزول الوزن)',
+      actives: 'الببتيدات، الباكوتشيول (البديل النباتي اللطيف للريتينول)، فيتامين C.',
+      groceryItem: 'لوشن شد الجسم بالببتيدات والباكوتشيول (خالٍ من العطور)',
+      urticariaAlert: '🛡️ للأرتيكاريا: الباكوتشيول والببتيدات مثاليان لأنهما يعطيان دعم الكولاجين دون تهيّج الريتينول القوي — اختبري المنتج على جزء صغير أولاً.'
+    },
+    {
+      id: 'goal-9',
+      num: 9,
+      cat: 'body',
+      catLabel: 'الجسم والأطراف',
+      title: '🩹 آثار الجروح والحروق القديمة',
+      actives: 'جل السيليكون الطبي (Silicone Gel)، البانثينول، الألانتوين.',
+      groceryItem: 'جل سيليكون طبي لآثار الجروح والحروق + كريم بانثينول',
+      urticariaAlert: '🛡️ آمن جداً للأرتيكاريا: جل السيليكون الطبي خامل ولطيف ولا يسبب تحسساً عادةً؛ يُستخدم فقط على الجلد الملتئم تماماً دون جروح مفتوحة.'
+    },
+    {
+      id: 'goal-10',
+      num: 10,
+      cat: 'body',
+      catLabel: 'الجسم والأطراف',
+      title: '🍓 جلد الدجاجة والشعر تحت الجلد',
+      actives: 'اليوريا أو حمض اللاكتيك اللطيف مع ترطيب كثيف (اليوريا ألطف للأرتيكاريا).',
+      groceryItem: 'لوشن يوريا 10% لجلد الدجاجة (خالٍ من العطور)',
+      urticariaAlert: '🛡️ للأرتيكاريا: اليوريا (5%–10%) خيار ألطف بكثير من الأحماض والفرك الخشن لأنها ترطّب وتنعّم بلطف دون إثارة الحكة أو الاحمرار.'
+    },
+    {
+      id: 'goal-11',
+      num: 11,
+      cat: 'body',
+      catLabel: 'الجسم والأطراف',
+      title: '🛁 تقشير الجسم وتجديد الخلايا',
+      actives: 'مقشر كيميائي لطيف (جليكوليك/لاكتيك أو يوريا 10%) بدلاً من الليفة الخشنة والمقشرات المعطرة.',
+      groceryItem: 'مقشر جسم كيميائي لطيف (يوريا 10% أو لاكتيك غير معطر)',
+      urticariaAlert: '⚠️ للأرتيكاريا: الاحتكاك القاسي بالليفة المغربية أو مقشرات السكر المعطرة قد يثير نوبة أرتيكاريا (الضغط/الاحتكاك) — اعتمدي التقشير الكيميائي اللطيف فقط.'
+    },
+    {
+      id: 'goal-12',
+      num: 12,
+      cat: 'body',
+      catLabel: 'الجسم والأطراف',
+      title: '🦶 خشونة الكعبين والركب والمرفقين',
+      actives: 'كريم اليوريا (20%–30%) + السيراميد أو زبدة الشيا غير المعطرة.',
+      groceryItem: 'كريم يوريا 20%–30% للقدمين والكعبين + سيراميد',
+      urticariaAlert: '🛡️ للأرتيكاريا: اختاري كريم يوريا طبي خالياً من العطور والمنثول، وطبّقيه مساءً مع جوارب قطنية ناعمة لنتيجة فورية بدون تهيّج.'
+    },
+    {
+      id: 'goal-13',
+      num: 13,
+      cat: 'body',
+      catLabel: 'الجسم والأطراف',
+      title: '🌸 المنطقة الحساسة ومزيل العرق الآمن',
+      actives: 'غسول متوازن الحموضة خالٍ من العطور والصابون، ومزيل عرق لطيف بالمغنيسيوم أو الزنك بدون عطور أو كحول.',
+      groceryItem: 'غسول لطيف بدون عطور + مزيل عرق طبي بالمغنيسيوم/الزنك (Fragrance-Free)',
+      urticariaAlert: '🛡️ للأرتيكاريا: تجنبي تماماً مزيلات العرق بالكحول أو العطور أو بيكربونات الصوديوم القوية، واستخدمي غسولاً خالياً من الصابون والعطور.'
+    },
+    // الفروة، الشعر، الأظافر، والحماية (14–19)
+    {
+      id: 'goal-14',
+      num: 14,
+      cat: 'hair',
+      catLabel: 'الفروة، الشعر، الأظافر، والحماية',
+      title: '💆‍♀️ تقشير وتنقية فروة الرأس',
+      actives: 'حمض الساليسيليك للفروة (BHA)، بيروكتون أولامين، أو ماء إكليل الجبل المخفف (تجنب الفرك القاسي والزيوت العطرية المركزة).',
+      groceryItem: 'شامبو/تونيك تنقية الفروة بـ BHA أو بيروكتون أولامين',
+      urticariaAlert: '⚠️ للأرتيكاريا: تجنبي الفرك القاسي بأظافر اليد أو الزيوت العطرية المركّزة غير المخففة لأنها قد تسبب حكة وتهيّجاً في الفروة والرقبة.'
+    },
+    {
+      id: 'goal-15',
+      num: 15,
+      cat: 'hair',
+      catLabel: 'الفروة، الشعر، الأظافر، والحماية',
+      title: '💇‍♀️ جفاف وتقصف أطراف الشعر',
+      actives: 'زيت الأرجان النقي، زيت الجوجوبا، بلسم Leave-in خفيف غير معطر.',
+      groceryItem: 'زيت أرجان/جوجوبا نقي + بلسم Leave-in غير معطر للأطراف',
+      urticariaAlert: '🛡️ للأرتيكاريا: طبّقي الزيت والبلسم على الأطراف فقط بعيداً عن الرقبة والوجه، واختاري منتجات شعر خالية من العطور القوية.'
+    },
+    {
+      id: 'goal-16',
+      num: 16,
+      cat: 'hair',
+      catLabel: 'الفروة، الشعر، الأظافر، والحماية',
+      title: '💅 تقوية الشعر والأظافر',
+      actives: 'تدليك الفروة يومياً، البيوتين والكولاجين، زيت الجوجوبا وفيتامين E للأظافر.',
+      groceryItem: 'زيت جوجوبا نقي + كبسولات فيتامين E لتقوية الأظافر',
+      urticariaAlert: '🛡️ آمن للأرتيكاريا: زيت الجوجوبا وفيتامين E لطيفان جداً على الجلد المحيط بالأظافر، والتدليك اليومي اللطيف بأطراف الأصابع آمن ومريح.'
+    },
+    {
+      id: 'goal-17',
+      num: 17,
+      cat: 'hair',
+      catLabel: 'الفروة، الشعر، الأظافر، والحماية',
+      title: '🪒 تهدئة ما بعد الليزر وإزالة الشعر',
+      actives: 'البانثينول (5%)، السنتيلا (Cica)، جل الصبار النقي الخالي من الكحول والعطور.',
+      groceryItem: 'كريم بانثينول 5% أو سنتيلا (Cica) لتهدئة ما بعد الليزر',
+      urticariaAlert: '🛡️ مهم للأرتيكاريا: بعد الليزر يكون الجلد حساساً للحرارة والاحمرار — استخدمي كمادات باردة لطيفة ثم بانثينول أو Cica خالياً من الكحول والعطور.'
+    },
+    {
+      id: 'goal-18',
+      num: 18,
+      cat: 'hair',
+      catLabel: 'الفروة، الشعر، الأظافر، والحماية',
+      title: '☀️ الحماية من الشمس (للبشرة الحساسة)',
+      actives: 'واقي شمس معدني/فيزيائي (Zinc Oxide / Titanium Dioxide) خالٍ من العطور والكحول.',
+      groceryItem: 'واقي شمس فيزيائي/معدني (Zinc Oxide) خالٍ من العطور والكحول',
+      urticariaAlert: '🛡️ للأرتيكاريا: الفلاتر المعدنية (أكسيد الزنك) ألطف بكثير من الواقيات الكيميائية وتقلل احتمالية التحسس والحرارة على البشرة.'
+    },
+    {
+      id: 'goal-19',
+      num: 19,
+      cat: 'hair',
+      catLabel: 'الفروة، الشعر، الأظافر، والحماية',
+      title: '🌿 تهدئة الأرتيكاريا والبشرة الحساسة',
+      actives: 'منتجات Fragrance-Free بالشوفان الغروي أو السنتيلا أو البانثينول.',
+      groceryItem: 'كريم مهدئ للأرتيكاريا بالشوفان الغروي / السنتيلا (Fragrance-Free)',
+      urticariaAlert: '🛡️ الأولوية القصوى: اكتفي بروتين بسيط جداً (غسول لطيف + مرطب بالشوفان الغروي أو البانثينول) وتوقفي مؤقتاً عن أي أحماض أو مقشرات وقت التهيّج.'
+    }
+  ];
+
+  let selectedGoalCat = 'all';
+  let selectedGoalId = 'goal-1';
+
+  const DEFAULT_DIY_BEAUTY_RECIPES = [
+    {
+      id: 'diy-winter-body-oil',
+      name: 'زيت الجسم الشتوي للترطيب العميق والحريري (آمن للأرتيكاريا)',
+      category: 'زيت جسم',
+      videoUrl: '',
+      ingredients: [
+        'زيت اللوز الحلو النقي (نصف كوب)',
+        'زيت الجوجوبا الطبيعي (ربع كوب)',
+        'فيتامين E - توكوفيرول (كبسولتان)',
+        'زبدة شيا خام غير معطرة (ملعقة اختيارية)'
+      ],
+      steps:
+        'اخلطي زيت اللوز الحلو مع زيت الجوجوبا ومحتوى كبسولتي فيتامين E في عبوة زجاجية داكنة محكمة الإغلاق. يُطبّق مباشرة على بشرة رطبة بعد الاستحمام الدافئ لحبس الترطيب ومنح الجسم نعومة حريرية بدون أي عطور مهيّجة.',
+      urticariaNote: 'خالٍ تماماً من العطور الصناعية والزيوت العطرية المركّزة — اختبري نقطة صغيرة على الساعد قبل الاستخدام الكامل.'
+    },
+    {
+      id: 'diy-nails-jojoba-oil',
+      name: 'زيت تقوية الأظافر واليدين بالجوجوبا وفيتامين E',
+      category: 'عناية أظافر',
+      videoUrl: '',
+      ingredients: [
+        'زيت الجوجوبا النقي (ملعقتان كبيرتان)',
+        'زيت اللوز الحلو النقي (ملعقة صغيرة)',
+        'زيت فيتامين E (كبسولتان)'
+      ],
+      steps:
+        'امزجي زيت الجوجوبا مع زيت اللوز الحلو وزيت فيتامين E في عبوة بفرشاة أو قطّارة نظيفة. دلّكي قطرة واحدة حول كل ظفر والجلد المحيط به واليدين يومياً قبل النوم لتقوية الأظافر ومنع الجفاف والتكسر.',
+      urticariaNote: 'زيوت حاملة نقية ولطيفة جداً على البشرة الحساسة وخالية من العطور.'
+    }
+  ];
+
+  let selectedDiyFilter = 'all';
+
   const ensureSkincareProtocol = () => {
     if (!App.state.health) App.state.health = defaultState().health;
     if (!App.state.health.skincareProtocol || typeof App.state.health.skincareProtocol !== 'object') {
@@ -22130,7 +26005,174 @@ window.AuraApp = (() => {
     }
     if (!Array.isArray(sp.products)) sp.products = [];
     if (!sp.activePlanFilter) sp.activePlanFilter = 'all';
+    if (!Array.isArray(sp.urticariaTriggers)) {
+      sp.urticariaTriggers = DEFAULT_URTICARIA_TRIGGERS.slice();
+    }
     return sp;
+  };
+
+  const ensureDiyBeautyLab = () => {
+    if (!App.state.health) App.state.health = defaultState().health;
+    if (!Array.isArray(App.state.health.diyBeautyLab)) {
+      App.state.health.diyBeautyLab = DEFAULT_DIY_BEAUTY_RECIPES.map((r) => ({
+        ...r,
+        ingredients: r.ingredients.slice()
+      }));
+    }
+    return App.state.health.diyBeautyLab;
+  };
+
+  const renderSkincareGoalGuide = () => {
+    const btnsBox = $('#skincareGoalButtons');
+    const detailPanel = $('#skincareGoalDetailPanel');
+    if (!btnsBox || !detailPanel) return;
+
+    const visibleGoals = SKINCARE_GOAL_GUIDE.filter((g) => selectedGoalCat === 'all' || g.cat === selectedGoalCat);
+    if (!visibleGoals.some((g) => g.id === selectedGoalId) && visibleGoals.length) {
+      selectedGoalId = visibleGoals[0].id;
+    }
+
+    btnsBox.innerHTML = visibleGoals
+      .map(
+        (g) => `
+      <button type="button" class="btn btn-sm skincare-goal-btn ${selectedGoalId === g.id ? 'active-state' : ''}" data-goal-select="${g.id}">
+        <span class="goal-num-pill">${g.num}</span>
+        <span>${escapeHtml(g.title)}</span>
+      </button>`
+      )
+      .join('');
+
+    const active = SKINCARE_GOAL_GUIDE.find((g) => g.id === selectedGoalId);
+    if (!active) {
+      detailPanel.classList.add('hidden');
+      return;
+    }
+
+    detailPanel.classList.remove('hidden');
+    detailPanel.innerHTML = `
+      <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+        <div>
+          <span class="badge badge-plum mb-4">${escapeHtml(active.catLabel)} • حالة #${active.num}</span>
+          <h4 class="skincare-goal-detail-title">${escapeHtml(active.title)}</h4>
+        </div>
+        <button type="button" class="btn btn-sm btn-gold" data-goal-grocery="${active.id}">+ أضف المادة المطلوبة لقائمة المقاضي 🛒</button>
+      </div>
+      <div class="skincare-goal-actives mb-8">
+        <strong>✨ المواد الفعالة الآمنة:</strong>
+        <p>${escapeHtml(active.actives)}</p>
+      </div>
+      <div class="skincare-goal-urticaria">
+        <strong>تنبيه الأرتيكاريا:</strong>
+        <span>${escapeHtml(active.urticariaAlert)}</span>
+      </div>`;
+  };
+
+  const renderUrticariaTriggers = () => {
+    const sp = ensureSkincareProtocol();
+    const listEl = $('#urticariaTriggersList');
+    if (!listEl) return;
+
+    if ($('#urticariaTriggersCountBadge')) {
+      $('#urticariaTriggersCountBadge').textContent = `${sp.urticariaTriggers.length} مهيّج`;
+    }
+
+    if (!sp.urticariaTriggers.length) {
+      listEl.innerHTML = '<span class="text-muted" style="font-size:0.82rem;">لا توجد مكونات مهيّجة مسجلة حالياً — أضيفي أي مكوّن يسبب لكِ تحسساً لتتذكريه دائماً 🛡️</span>';
+      return;
+    }
+
+    listEl.innerHTML = sp.urticariaTriggers
+      .map(
+        (tr, idx) => `
+      <span class="urticaria-trigger-chip">
+        <span>🔴 ${escapeHtml(tr)}</span>
+        <button type="button" class="btn-mini-del" data-del-trigger="${idx}" title="حذف المهيّج">✕</button>
+      </span>`
+      )
+      .join('');
+  };
+
+  const getDiyCategoryIcon = (cat) => {
+    if (cat === 'زيت جسم') return '🧴';
+    if (cat === 'مقشر لطيف') return '✨';
+    if (cat === 'ماسك شعر') return '💆‍♀️';
+    if (cat === 'عناية أظافر') return '💅';
+    return '🧪';
+  };
+
+  const sanitizeExternalUrl = (raw) => {
+    const s = String(raw || '').trim();
+    if (!s) return '';
+    if (/^https?:\/\//i.test(s)) return s;
+    if (/^(www\.|tiktok\.com|vm\.tiktok\.com|youtu\.be|youtube\.com|instagram\.com)/i.test(s)) return 'https://' + s;
+    return '';
+  };
+
+  const renderDiyBeautyLab = () => {
+    const recipes = ensureDiyBeautyLab();
+    const grid = $('#diyBeautyLabGrid');
+    if (!grid) return;
+
+    if ($('#diyBeautyLabCountBadge')) {
+      $('#diyBeautyLabCountBadge').textContent = `${recipes.length} وصفة محفوظة`;
+    }
+
+    const filtered = recipes.filter((r) => selectedDiyFilter === 'all' || r.category === selectedDiyFilter);
+    if (!filtered.length) {
+      grid.innerHTML =
+        '<div class="span-12"><p class="text-muted">لا توجد وصفات طبيعية في هذا التصنيف بعد — أضيفي خلطتكِ المفضلة مع رابط الفيديو المرجعي 🧪✨</p></div>';
+      return;
+    }
+
+    grid.innerHTML = filtered
+      .map((r) => {
+        const safeUrl = sanitizeExternalUrl(r.videoUrl);
+        const ingList = Array.isArray(r.ingredients) ? r.ingredients : [];
+        return `
+      <div class="diy-recipe-card span-6">
+        <div class="flex-between mb-8" style="align-items:flex-start; gap:8px;">
+          <div>
+            <span class="badge badge-plum mb-4">${getDiyCategoryIcon(r.category)} ${escapeHtml(r.category || 'زيت جسم')}</span>
+            <h4 class="diy-recipe-title">${escapeHtml(r.name)}</h4>
+          </div>
+          <button type="button" class="btn btn-sm" data-diy-del="${r.id}" title="حذف الوصفة">✕</button>
+        </div>
+
+        ${
+          ingList.length
+            ? `<div class="diy-recipe-section mb-8">
+                <strong style="font-size:0.84rem;">🌿 المكونات:</strong>
+                <div class="flex-gap mt-4">
+                  ${ingList.map((ing) => `<span class="diy-ing-pill">${escapeHtml(ing)}</span>`).join('')}
+                </div>
+              </div>`
+            : ''
+        }
+
+        ${
+          r.steps
+            ? `<div class="diy-recipe-section mb-8">
+                <strong style="font-size:0.84rem;">🥣 الطريقة والاستخدام:</strong>
+                <p class="diy-recipe-steps">${escapeHtml(r.steps)}</p>
+              </div>`
+            : ''
+        }
+
+        <div class="diy-recipe-guard-mini mb-8">
+          🛡️ ${escapeHtml(r.urticariaNote || 'استبدلي العطور الصناعية بزيوت حاملة نقية كالجوجوبا واللوز الحلو واختبري الخلطة على جزء صغير من الجلد أولاً.')}
+        </div>
+
+        <div class="flex-between mt-4" style="flex-wrap:wrap; gap:6px;">
+          <button type="button" class="btn btn-sm btn-gold" data-diy-grocery="${r.id}">🛒 أضف مكونات الخلطة للمقاضي</button>
+          ${
+            safeUrl
+              ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-sky">🎬 الفيديو المرجعي ↗</a>`
+              : ''
+          }
+        </div>
+      </div>`;
+      })
+      .join('');
   };
 
   const getCurrentWeekDates = () => {
@@ -22243,6 +26285,9 @@ window.AuraApp = (() => {
     const weekSet = new Set(weekDates.map((d) => d.iso));
     const today = todayISO();
 
+    renderSkincareGoalGuide();
+    renderUrticariaTriggers();
+
     // Populate plan select dropdown
     const planSelect = $('#skinProdPlanSelect');
     if (planSelect) {
@@ -22331,6 +26376,8 @@ window.AuraApp = (() => {
         const appliedToday = appliedDates.includes(today);
         const doneThisWeek = appliedDates.filter((d) => weekSet.has(d)).length;
         const hasConflict = conflictIds.has(p.id);
+        const uKey = getUrticariaSafetyKey(p.urticariaSafety, ingKey);
+        const uMeta = URTICARIA_SAFETY_META[uKey];
 
         return `
       <div class="skincare-prod-card span-6 ${appliedToday ? 'applied-today' : ''} ${hasConflict ? 'has-conflict' : ''}">
@@ -22341,6 +26388,7 @@ window.AuraApp = (() => {
               <span class="badge badge-sky">${escapeHtml(p.type || 'سيروم 💧')}</span>
               <span class="badge badge-gold">${meta.label}</span>
               <span class="badge badge-plum">${ingLabel}</span>
+              <button type="button" class="badge ${uMeta.badgeClass} urticaria-badge-btn" data-skin-cycle-urticaria="${p.id}" title="اضغطي لتغيير مستوى أمان الأرتيكاريا">${uMeta.label}</button>
               ${hasConflict ? '<span class="badge badge-peach">⚠️ راجعي التنبيه</span>' : ''}
             </div>
             ${plan ? `<div class="text-muted mt-4" style="font-size:0.8rem;">🎯 ${escapeHtml(plan.title)}</div>` : ''}
@@ -22999,8 +27047,53 @@ window.AuraApp = (() => {
     showToast(`📅 تم تنزيل ملف التقويم (.ics) لموعد "${appt.title}" — افتحيه لإضافته مباشرة!`);
   };
 
+  const renderWorkoutsCycleBanner = () => {
+    const banner = $('#workoutsCycleBanner');
+    if (!banner) return;
+    const h = App.state.health || {};
+    const cycleLen = Math.min(40, Math.max(21, Number(h.cycleLength) || 28));
+    if (!h.lastPeriodDate) {
+      banner.className = 'workouts-cycle-banner cycle-phase-hint mb-12';
+      banner.innerHTML =
+        '<span>🌸 أدخلي تاريخ آخر دورة شهرية في بطاقة تتبع الدورة لتكييف توصيات التمارين تلقائياً مع طاقة جسمكِ.</span>';
+      return;
+    }
+
+    const start = new Date(h.lastPeriodDate + 'T00:00:00');
+    if (isNaN(start.getTime())) {
+      banner.classList.add('hidden');
+      return;
+    }
+
+    const now = new Date();
+    const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const diffDays = Math.floor((todayMid - start) / 86400000);
+    if (diffDays < 0) {
+      banner.classList.add('hidden');
+      return;
+    }
+
+    const cycleDay = (diffDays % cycleLen) + 1;
+    let phaseClass = 'cycle-phase-luteal';
+    let msg = '🌿 مرحلة ما قبل الدورة: ركّزي على تمارين شد الوجه، تصحيح الحوض والأكتاف، وشرب الماء الدافئ';
+
+    if (cycleDay >= 1 && cycleDay <= 5) {
+      phaseClass = 'cycle-phase-menstrual';
+      msg = '🌸 أيام الدورة: الأولوية للمشي الخفيف (15 دقيقة) وإطالة الظهر بالمنشفة بدون إجهاد عالٍ';
+    } else if (cycleDay >= 6 && cycleDay <= 17) {
+      phaseClass = 'cycle-phase-active';
+      msg = '⚡ طاقة الجسم في ذروتها: وقت مثالي لتمارين Planfit والنحت وتحدي القوام';
+    }
+
+    banner.className = `workouts-cycle-banner ${phaseClass} mb-12`;
+    banner.innerHTML = `
+      <span class="workouts-cycle-day-pill">اليوم ${cycleDay} من ${cycleLen}</span>
+      <span>${msg}</span>`;
+  };
+
   const renderFitness = () => {
     const f = App.state.fitness;
+    renderWorkoutsCycleBanner();
     $('#workoutsList').innerHTML = f.workouts
       .map((w) => {
         const minsMatch = String(w.name || '').match(/(\d+)\s*دقيق/);
@@ -23011,7 +27104,11 @@ window.AuraApp = (() => {
           <span class="custom-check">${w.done ? '✓' : ''}</span>
           <span class="check-text">${escapeHtml(w.name)}</span>
         </div>
-        <button type="button" class="btn btn-sm btn-sky" data-start-workout-timer="${w.id}" data-workout-mins="${defaultMins}" title="تشغيل المؤقت العائم وملء الشاشة للتمرين">⏱️ ${defaultMins} د</button>
+        <div class="flex-gap" style="flex-shrink:0;">
+          <button type="button" class="btn btn-sm btn-sky" data-start-workout-timer="${w.id}" data-workout-mins="${defaultMins}" title="تشغيل المؤقت العائم وملء الشاشة للتمرين">⏱️ ${defaultMins} د</button>
+          <button type="button" class="btn btn-icon btn-sm" data-edit-workout="${w.id}" title="تعديل التمرين">✏️</button>
+          <button type="button" class="btn btn-icon btn-sm" data-del-workout="${w.id}" title="حذف التمرين">✕</button>
+        </div>
       </div>`;
       })
       .join('');
@@ -23079,6 +27176,7 @@ window.AuraApp = (() => {
           </div>
           <div class="flex-gap">
             <button type="button" class="btn btn-sm btn-sky" data-export-ics="${a.id}" title="تنزيل ملف تقويم .ics للآيفون وجوجل">📅 أضف لتقويم الجوال</button>
+            <button type="button" class="btn btn-icon btn-sm" data-edit-appt="${a.id}" title="تعديل الموعد">✏️</button>
             <button type="button" class="btn btn-sm" data-del-appt="${a.id}">حذف</button>
           </div>
         </div>
@@ -23290,11 +27388,16 @@ window.AuraApp = (() => {
                     : d > 0
                       ? `متبقي ${d} يوم`
                       : `حان وقت التجديد ✨`;
+              const uKey = getUrticariaSafetyKey(item.urticariaSafety, 'gentle');
+              const uMeta = URTICARIA_SAFETY_META[uKey];
               return `
           <div class="shop-renew-card ${item.purchased ? 'purchased' : ''} ${isDueSoon ? 'due-soon' : ''} span-6">
-            <div class="flex-between">
+            <div class="flex-between" style="flex-wrap:wrap; gap:6px;">
               <span class="badge badge-plum">${getShopRenewIcon(item.category)} ${escapeHtml(item.category)}</span>
-              <span class="badge ${item.purchased ? 'badge-mint' : isDueSoon ? 'badge-gold' : ''}">${cdText}</span>
+              <div class="flex-gap">
+                <button type="button" class="badge ${uMeta.badgeClass} urticaria-badge-btn" data-shoprenew-cycle-urticaria="${item.id}" title="اضغطي لتغيير مستوى أمان الأرتيكاريا">${uMeta.label}</button>
+                <span class="badge ${item.purchased ? 'badge-mint' : isDueSoon ? 'badge-gold' : ''}">${cdText}</span>
+              </div>
             </div>
             <strong style="font-size:0.98rem;">${escapeHtml(item.name)}</strong>
             ${item.date ? `<div class="text-muted" style="font-size:0.8rem;">📅 الموعد: ${escapeHtml(item.date)}</div>` : ''}
@@ -23441,7 +27544,9 @@ window.AuraApp = (() => {
     const cfg = window.AuraSync.getCloudConfig() || {};
     const sb = App.state.supabaseConfig || {};
     const prof = App.state.profile || {};
-    const hasPin = /^\d{4}$/.test(String(App.state.privacyPin || ''));
+    const hasPin = App.isPrivacyPinConfigured
+      ? App.isPrivacyPinConfigured(App.state.privacyPin)
+      : /^\d{4}$/.test(String(App.state.privacyPin || ''));
     const archiveCount = Array.isArray(App.state.dailyArchive) ? App.state.dailyArchive.length : 0;
     const statusText =
       st.mode === 'connected'
@@ -23456,6 +27561,9 @@ window.AuraApp = (() => {
       <div class="text-muted mt-8">آخر مزامنة سحابية: ${st.lastCloudSync ? new Date(st.lastCloudSync).toLocaleString('ar-SA') : 'لم تتم بعد'}</div>
       ${st.lastCloudError ? `<div class="text-muted mt-8" style="color:var(--accent-rose);">ملاحظة سحابية: ${escapeHtml(st.lastCloudError)}</div>` : ''}
     `;
+    if ($('#cloudSyncKeyInput') && window.AuraSync && typeof window.AuraSync.getCloudSyncKey === 'function') {
+      $('#cloudSyncKeyInput').value = window.AuraSync.getCloudSyncKey();
+    }
     if ($('#firebaseProjectIdInput')) $('#firebaseProjectIdInput').value = cfg.projectId || '';
     if ($('#firebaseApiKeyInput')) $('#firebaseApiKeyInput').value = cfg.apiKey || '';
     if ($('#supabaseUrlInput')) $('#supabaseUrlInput').value = sb.url || '';
@@ -23606,12 +27714,54 @@ window.AuraApp = (() => {
       App.state.health.lastPeriodDate = e.target.value;
       saveState();
       renderHealth();
+      renderFitness();
     });
     $('#cycleLengthInput').addEventListener('change', (e) => {
       App.state.health.cycleLength = Math.min(40, Math.max(21, Number(e.target.value) || 28));
       saveState();
       renderHealth();
+      renderFitness();
     });
+
+    if ($('#cyclePrevMonthBtn')) {
+      $('#cyclePrevMonthBtn').addEventListener('click', () => {
+        cycleViewMonth -= 1;
+        if (cycleViewMonth < 0) {
+          cycleViewMonth = 11;
+          cycleViewYear -= 1;
+        }
+        renderHealth();
+      });
+    }
+    if ($('#cycleNextMonthBtn')) {
+      $('#cycleNextMonthBtn').addEventListener('click', () => {
+        cycleViewMonth += 1;
+        if (cycleViewMonth > 11) {
+          cycleViewMonth = 0;
+          cycleViewYear += 1;
+        }
+        renderHealth();
+      });
+    }
+
+    // Add New Workout
+    if ($('#addWorkoutBtn')) {
+      $('#addWorkoutBtn').addEventListener('click', (e) => {
+        const name = ($('#newWorkoutInput') && $('#newWorkoutInput').value.trim()) || '';
+        if (!name) return showToast('اكتبي اسم التمرين أولاً 💪');
+        if (!Array.isArray(App.state.fitness.workouts)) App.state.fitness.workouts = [];
+        App.state.fitness.workouts.push({
+          id: 'w-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          name,
+          done: false
+        });
+        if ($('#newWorkoutInput')) $('#newWorkoutInput').value = '';
+        saveState();
+        renderFitness();
+        burstSparkles(e.clientX, e.clientY);
+        showToast('💪 تمت إضافة التمرين بنجاح ✨');
+      });
+    }
 
     let editingMoodDay = null;
     $$('.mood-pick').forEach((btn) => {
@@ -24036,20 +28186,53 @@ window.AuraApp = (() => {
       });
     }
 
-    // Optional 4-Digit Privacy PIN Lock Controls
+    // Private Cloud Sync Key Controls (iPad <-> iPhone)
+    if ($('#copyCloudSyncKeyBtn')) {
+      $('#copyCloudSyncKeyBtn').addEventListener('click', async () => {
+        const keyVal = ($('#cloudSyncKeyInput') && $('#cloudSyncKeyInput').value.trim()) || (window.AuraSync && window.AuraSync.getCloudSyncKey ? window.AuraSync.getCloudSyncKey() : '');
+        if (!keyVal) return;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(keyVal);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = keyVal;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          showToast('📋 تم نسخ معرّف المزامنة السحابي الخاص — الصقيه في جهازكِ الآخر ✨');
+        } catch {
+          showToast('انسخي المعرّف يدوياً من الحقل 🔑');
+        }
+      });
+    }
+    if ($('#saveCloudSyncKeyBtn')) {
+      $('#saveCloudSyncKeyBtn').addEventListener('click', () => {
+        if (!window.AuraSync || typeof window.AuraSync.setCloudSyncKey !== 'function') return;
+        const raw = ($('#cloudSyncKeyInput') && $('#cloudSyncKeyInput').value.trim()) || '';
+        const res = window.AuraSync.setCloudSyncKey(raw);
+        if (!res.ok) return showToast(`⚠️ ${res.error}`);
+        renderSyncModal();
+        showToast('🔑✨ تم حفظ معرّف المزامنة السحابي الخاص بنجاح — يمكنكِ الضغط على «مزامنة الكل الآن» ☁️');
+      });
+    }
+
+    // Optional 4-Digit Privacy PIN Lock Controls (Hashed with SHA-256)
     if ($('#savePrivacyPinBtn')) {
-      $('#savePrivacyPinBtn').addEventListener('click', () => {
+      $('#savePrivacyPinBtn').addEventListener('click', async () => {
         const raw = ($('#privacyPinInput') && $('#privacyPinInput').value.trim()) || '';
         if (!/^\d{4}$/.test(raw)) {
           return showToast('🔒 يرجى إدخال 4 أرقام صحيحة لرمز الخصوصية (مثلاً: 1234)');
         }
-        App.state.privacyPin = raw;
+        App.state.privacyPin = App.hashPrivacyPin ? await App.hashPrivacyPin(raw) : raw;
         try {
           sessionStorage.setItem('auraflow_pin_unlocked_v1', '1');
         } catch {}
         saveState();
         renderSyncModal();
-        showToast('🔒✨ تم تفعيل وحفظ رمز الخصوصية (4 أرقام) بنجاح!');
+        showToast('🔒✨ تم تفعيل وحفظ رمز الخصوصية بصيغة مشفّرة بنجاح!');
       });
     }
     if ($('#disablePrivacyPinBtn')) {
@@ -24200,6 +28383,7 @@ window.AuraApp = (() => {
           name,
           category: ($('#shopRenewCatSelect') && $('#shopRenewCatSelect').value) || 'مكياج وتجميل',
           date: ($('#shopRenewDateInput') && $('#shopRenewDateInput').value) || '',
+          urticariaSafety: ($('#shopRenewUrticariaSelect') && $('#shopRenewUrticariaSelect').value) || 'safe',
           note: ($('#shopRenewNoteInput') && $('#shopRenewNoteInput').value.trim()) || '',
           purchased: false
         });
@@ -24310,6 +28494,7 @@ window.AuraApp = (() => {
         const planId = ($('#skinProdPlanSelect') && $('#skinProdPlanSelect').value) || (sp.plans[0] && sp.plans[0].id) || 'plan-spots';
         const ingredient = ($('#skinProdIngredientSelect') && $('#skinProdIngredientSelect').value) || 'gentle';
         const timing = ($('#skinProdTimingSelect') && $('#skinProdTimingSelect').value) || 'evening';
+        const urticariaSafety = ($('#skinProdUrticariaSelect') && $('#skinProdUrticariaSelect').value) || 'safe';
 
         sp.products.unshift({
           id: 'sp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
@@ -24318,6 +28503,7 @@ window.AuraApp = (() => {
           planId,
           ingredient,
           timing,
+          urticariaSafety,
           appliedDates: []
         });
         if ($('#skinProdNameInput')) $('#skinProdNameInput').value = '';
@@ -24363,11 +28549,170 @@ window.AuraApp = (() => {
           return;
         }
 
+        const cycleUrticariaBtn = e.target.closest('[data-skin-cycle-urticaria]');
+        if (cycleUrticariaBtn) {
+          const prod = sp.products.find((p) => p.id === cycleUrticariaBtn.dataset.skinCycleUrticaria);
+          if (prod) {
+            const cur = getUrticariaSafetyKey(prod.urticariaSafety, detectSkincareIngredient(prod));
+            prod.urticariaSafety = URTICARIA_SAFETY_META[cur].next;
+            saveState();
+            renderSkincareProtocol();
+            showToast(`🛡️ تم تحديث أمان الأرتيكاريا إلى: ${URTICARIA_SAFETY_META[prod.urticariaSafety].label}`);
+          }
+          return;
+        }
+
         const delBtn = e.target.closest('[data-skin-del]');
         if (delBtn) {
           sp.products = sp.products.filter((p) => p.id !== delBtn.dataset.skinDel);
           saveState();
           renderSkincareProtocol();
+        }
+      });
+    }
+
+    // ---- 19-Goal Skincare Product Selection Guide ----
+    if ($('#skincareGoalCatBar')) {
+      $('#skincareGoalCatBar').addEventListener('click', (e) => {
+        const catBtn = e.target.closest('[data-goal-cat]');
+        if (!catBtn) return;
+        selectedGoalCat = catBtn.dataset.goalCat || 'all';
+        $$('#skincareGoalCatBar [data-goal-cat]').forEach((b) => b.classList.toggle('active-state', b === catBtn));
+        renderSkincareGoalGuide();
+      });
+    }
+
+    if ($('#skincareGoalButtons')) {
+      $('#skincareGoalButtons').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-goal-select]');
+        if (!btn) return;
+        selectedGoalId = btn.dataset.goalSelect;
+        renderSkincareGoalGuide();
+      });
+    }
+
+    if ($('#skincareGoalDetailPanel')) {
+      $('#skincareGoalDetailPanel').addEventListener('click', (e) => {
+        const grocBtn = e.target.closest('[data-goal-grocery]');
+        if (!grocBtn) return;
+        const goal = SKINCARE_GOAL_GUIDE.find((g) => g.id === grocBtn.dataset.goalGrocery);
+        if (goal && addToGroceries) {
+          addToGroceries(`${goal.groceryItem} (${goal.title})`, 'mine');
+          burstSparkles(e.clientX, e.clientY);
+        }
+      });
+    }
+
+    // ---- Urticaria Triggers Guard List ----
+    const addUrticariaTrigger = () => {
+      const inp = $('#newUrticariaTriggerInput');
+      const val = inp ? inp.value.trim() : '';
+      if (!val) return showToast('🛡️ اكتبي اسم المكوّن المهيّج للأرتيكاريا أولاً');
+      const sp = ensureSkincareProtocol();
+      if (sp.urticariaTriggers.some((x) => x.toLowerCase() === val.toLowerCase())) {
+        return showToast('هذا المهيّج موجود بالفعل في القائمة 🛡️');
+      }
+      sp.urticariaTriggers.push(val);
+      if (inp) inp.value = '';
+      saveState();
+      renderUrticariaTriggers();
+      showToast(`🛡️ تمت إضافة "${val}" إلى قائمة المهيّجات`);
+    };
+
+    if ($('#addUrticariaTriggerBtn')) {
+      $('#addUrticariaTriggerBtn').addEventListener('click', addUrticariaTrigger);
+    }
+    if ($('#newUrticariaTriggerInput')) {
+      $('#newUrticariaTriggerInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addUrticariaTrigger();
+        }
+      });
+    }
+    if ($('#urticariaTriggersList')) {
+      $('#urticariaTriggersList').addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-del-trigger]');
+        if (!delBtn) return;
+        const idx = Number(delBtn.dataset.delTrigger);
+        const sp = ensureSkincareProtocol();
+        if (!Number.isNaN(idx) && idx >= 0 && idx < sp.urticariaTriggers.length) {
+          sp.urticariaTriggers.splice(idx, 1);
+          saveState();
+          renderUrticariaTriggers();
+        }
+      });
+    }
+
+    // ---- DIY Beauty Lab Events ----
+    if ($('#diyBeautyFilterBar')) {
+      $('#diyBeautyFilterBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-diy-filter]');
+        if (!btn) return;
+        selectedDiyFilter = btn.dataset.diyFilter || 'all';
+        $$('#diyBeautyFilterBar [data-diy-filter]').forEach((b) => b.classList.toggle('active-state', b === btn));
+        renderDiyBeautyLab();
+      });
+    }
+
+    if ($('#addDiyRecipeBtn')) {
+      $('#addDiyRecipeBtn').addEventListener('click', (e) => {
+        const name = ($('#diyRecipeNameInput') && $('#diyRecipeNameInput').value.trim()) || '';
+        if (!name) return showToast('🧪 اكتبي اسم الوصفة الطبيعية أولاً');
+        const category = ($('#diyRecipeCategorySelect') && $('#diyRecipeCategorySelect').value) || 'زيت جسم';
+        const videoUrl = ($('#diyRecipeVideoInput') && $('#diyRecipeVideoInput').value.trim()) || '';
+        const rawIngredients = ($('#diyRecipeIngredientsInput') && $('#diyRecipeIngredientsInput').value.trim()) || '';
+        const steps = ($('#diyRecipeStepsInput') && $('#diyRecipeStepsInput').value.trim()) || '';
+
+        const ingredients = rawIngredients
+          .split(/[\n،,]+/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+
+        const list = ensureDiyBeautyLab();
+        list.unshift({
+          id: 'diy-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          name,
+          category,
+          videoUrl,
+          ingredients,
+          steps,
+          urticariaNote: 'استبدلي العطور الصناعية بزيوت حاملة نقية كالجوجوبا واللوز الحلو واختبري الخلطة على جزء صغير من الجلد أولاً.'
+        });
+
+        if ($('#diyRecipeNameInput')) $('#diyRecipeNameInput').value = '';
+        if ($('#diyRecipeVideoInput')) $('#diyRecipeVideoInput').value = '';
+        if ($('#diyRecipeIngredientsInput')) $('#diyRecipeIngredientsInput').value = '';
+        if ($('#diyRecipeStepsInput')) $('#diyRecipeStepsInput').value = '';
+
+        saveState();
+        renderDiyBeautyLab();
+        burstSparkles(e.clientX, e.clientY);
+        showToast(`🧪 تم حفظ وصفة "${name}" في مختبر العناية الطبيعية!`);
+      });
+    }
+
+    if ($('#diyBeautyLabGrid')) {
+      $('#diyBeautyLabGrid').addEventListener('click', (e) => {
+        const list = ensureDiyBeautyLab();
+        const grocBtn = e.target.closest('[data-diy-grocery]');
+        if (grocBtn) {
+          const rec = list.find((r) => r.id === grocBtn.dataset.diyGrocery);
+          if (rec && addToGroceries) {
+            const ings = Array.isArray(rec.ingredients) && rec.ingredients.length ? rec.ingredients : [rec.name];
+            ings.forEach((ing) => addToGroceries(`${ing} (خلطة: ${rec.name})`, 'mine'));
+            burstSparkles(e.clientX, e.clientY);
+            showToast(`🛒 تمت إضافة ${ings.length} مكوّن من خلطة "${rec.name}" إلى قائمة المقاضي!`);
+          }
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-diy-del]');
+        if (delBtn) {
+          App.state.health.diyBeautyLab = list.filter((r) => r.id !== delBtn.dataset.diyDel);
+          saveState();
+          renderDiyBeautyLab();
+          showToast('🗑️ تم حذف الوصفة من المختبر');
         }
       });
     }
@@ -24417,8 +28762,69 @@ window.AuraApp = (() => {
 
     // Delegated Clicks for Health, Fitness, Wardrobe & Vault
     document.addEventListener('click', (e) => {
-      const t = e.target.closest('[data-toggle-bag], [data-del-bag], [data-del-outfit], [data-toggle-shoprenew], [data-del-shoprenew], [data-toggle-audit], [data-del-audit], [data-mood-day], [data-toggle-supp], [data-supp-grocery], [data-del-supp], [data-renew-item], [data-toggle-workout], [data-start-workout-timer], [data-view-inbody], [data-edit-inbody], [data-del-inbody], [data-toggle-prep], [data-del-appt], [data-export-ics], [data-move-insp], [data-grocery-insp], [data-del-insp], [data-toggle-spot-verdict], [data-del-spot]');
+      const t = e.target.closest('[data-toggle-bag], [data-del-bag], [data-del-outfit], [data-toggle-shoprenew], [data-del-shoprenew], [data-shoprenew-cycle-urticaria], [data-toggle-audit], [data-del-audit], [data-mood-day], [data-toggle-supp], [data-supp-grocery], [data-del-supp], [data-renew-item], [data-toggle-workout], [data-edit-workout], [data-del-workout], [data-start-workout-timer], [data-view-inbody], [data-edit-inbody], [data-del-inbody], [data-toggle-prep], [data-edit-appt], [data-del-appt], [data-export-ics], [data-move-insp], [data-grocery-insp], [data-del-insp], [data-toggle-spot-verdict], [data-del-spot]');
       if (!t) return;
+
+      if (t.dataset.editWorkout) {
+        const w = (App.state.fitness.workouts || []).find((x) => String(x.id) === t.dataset.editWorkout);
+        if (w) {
+          const updated = prompt('تعديل اسم التمرين:', w.name || '');
+          if (updated === null || !updated.trim()) return;
+          w.name = updated.trim();
+          saveState();
+          renderFitness();
+          showToast('✏️ تم تعديل التمرين بنجاح ✨');
+        }
+        return;
+      }
+      if (t.dataset.delWorkout) {
+        const list = App.state.fitness.workouts || [];
+        const removed = list.find((x) => String(x.id) === t.dataset.delWorkout);
+        if (!removed) return;
+        const idx = list.indexOf(removed);
+        App.state.fitness.workouts = list.filter((x) => String(x.id) !== t.dataset.delWorkout);
+        saveState();
+        renderFitness();
+        showToast(`🗑️ تم حذف التمرين "${removed.name}"`, {
+          onUndo: () => {
+            App.state.fitness.workouts.splice(idx, 0, removed);
+            saveState();
+            renderFitness();
+            showToast('↩️ تمت استعادة التمرين ✨');
+          }
+        });
+        return;
+      }
+      if (t.dataset.editAppt) {
+        const a = (App.state.fitness.appointments || []).find((x) => String(x.id) === t.dataset.editAppt);
+        if (a) {
+          const newTitle = prompt('تعديل عنوان الموعد:', a.title || '');
+          if (newTitle === null || !newTitle.trim()) return;
+          const newDate = prompt('تعديل تاريخ الموعد (YYYY-MM-DD):', a.date || todayISO());
+          const newPrepStr = prompt(
+            'تعديل تجهيزات الموعد (افصليها بفاصلة):',
+            Array.isArray(a.prep) ? a.prep.join('، ') : ''
+          );
+          a.title = newTitle.trim();
+          if (newDate !== null && /^\d{4}-\d{2}-\d{2}$/.test(newDate.trim())) {
+            a.date = newDate.trim();
+          }
+          if (newPrepStr !== null) {
+            const parts = newPrepStr
+              .split(/[،,]+/)
+              .map((s) => s.trim())
+              .filter(Boolean);
+            const oldDoneMap = new Map();
+            (a.prep || []).forEach((p, idx) => oldDoneMap.set(p, Boolean(a.prepDone && a.prepDone[idx])));
+            a.prep = parts;
+            a.prepDone = parts.map((p) => Boolean(oldDoneMap.get(p)));
+          }
+          saveState();
+          renderAll();
+          showToast(`✏️ تم تعديل موعد "${a.title}" بنجاح ✨`);
+        }
+        return;
+      }
 
       if (t.dataset.moodDay) {
         editingMoodDay = t.dataset.moodDay;
@@ -24665,7 +29071,18 @@ window.AuraApp = (() => {
           saveState();
           if (App.renderOverview) App.renderOverview();
           renderWardrobe();
+          if (App.renderShopping) App.renderShopping();
           showToast(item.purchased ? `✅ تم شراء / تجديد "${item.name}" بنجاح!` : `↺ أُعيد "${item.name}" إلى قائمة الانتظار`);
+        }
+      } else if (t.dataset.shoprenewCycleUrticaria) {
+        const list = (App.state.wardrobe && App.state.wardrobe.shoppingRenewals) || [];
+        const item = list.find((x) => String(x.id) === t.dataset.shoprenewCycleUrticaria);
+        if (item) {
+          const cur = getUrticariaSafetyKey(item.urticariaSafety, 'gentle');
+          item.urticariaSafety = URTICARIA_SAFETY_META[cur].next;
+          saveState();
+          renderWardrobe();
+          showToast(`🛡️ تم تحديث أمان الأرتيكاريا لـ "${item.name}": ${URTICARIA_SAFETY_META[item.urticariaSafety].label}`);
         }
       } else if (t.dataset.delShoprenew) {
         if (App.state.wardrobe && Array.isArray(App.state.wardrobe.shoppingRenewals)) {
@@ -25109,7 +29526,7 @@ window.AuraApp = (() => {
 
 - **المسار:** `spiritual-data.js`
 - **الوصف:** بيانات التقويم الهجري الثلاثي، الأدعية والزيارات والأذكار، المناسبات الدينية، وضوابط الفقه الجعفري في الطعام
-- **عدد الأسطر:** 876 سطر | **الحجم:** 82.43 KB
+- **عدد الأسطر:** 958 سطر | **الحجم:** 90.07 KB
 
 ```javascript
 /* ==========================================================================
@@ -25974,15 +30391,98 @@ window.AuraSpiritual = (() => {
     return { isHaram: false, reason: '' };
   };
 
+  const QURAN_SHORT_SURAHS = [
+    {
+      id: 'ayat-kursi',
+      title: 'آية الكرسي (البقرة: 255)',
+      virtue: 'سيدة آيات القرآن الكريم — يُستحب قراءتها في التعقيبات وعند النوم وعند الخروج من المنزل للحفظ والبركة.',
+      recommendedCount: 1,
+      text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nاللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ.'
+    },
+    {
+      id: 'surah-qadr',
+      title: 'سورة القدر',
+      virtue: 'يُستحب قراءتها في تعقيبات الصلوات وفي الوضوء وعند النوم وللرزق والبركة (يُستحب تكرارها 3 أو 10 مرات).',
+      recommendedCount: 3,
+      text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nإِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ ﴿١﴾ وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ ﴿٢﴾ لَيْلَةُ الْقَدْرِ خَيْرٌ مِنْ أَلْفِ شَهْرٍ ﴿٣﴾ تَنَزَّلُ الْمَلَائِكَةُ وَالرُّوحُ فِيهَا بِإِذْنِ رَبِّهِمْ مِنْ كُلِّ أَمْرٍ ﴿٤﴾ سَلَامٌ هِيَ حَتَّىٰ مَطْلَعِ الْفَجْرِ ﴿٥﴾'
+    },
+    {
+      id: 'surah-ikhlas',
+      title: 'سورة الإخلاص',
+      virtue: 'تعدل ثلث القرآن الكريم — يُستحب قراءتها 3 مرات في التعقيبات والصباح والمساء وعند النوم.',
+      recommendedCount: 3,
+      text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ ﴿٤﴾'
+    },
+    {
+      id: 'surah-kawthar',
+      title: 'سورة الكوثر',
+      virtue: 'أقصر سور القرآن الكريم وترمز للخير الكثير والبركة المتصلة — مستحبة في الصلوات اليومية.',
+      recommendedCount: 3,
+      text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nإِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ﴿١﴾ فَصَلِّ لِرَبِّكَ وَانْحَرْ ﴿٢﴾ إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ ﴿٣﴾'
+    },
+    {
+      id: 'surah-falaq',
+      title: 'سورة الفلق (المعوذة الأولى)',
+      virtue: 'للحفظ والتحصين من كل شر وحسد وسوء — يُستحب قراءتها 3 مرات صباحاً ومساءً وعند النوم.',
+      recommendedCount: 3,
+      text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴿١﴾ مِنْ شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ﴿٤﴾ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾'
+    },
+    {
+      id: 'surah-nas',
+      title: 'سورة الناس (المعوذة الثانية)',
+      virtue: 'للحفظ والطمأنينة ودفع الوسوسة — يُستحب قراءتها 3 مرات مع سورة الفلق والإخلاص.',
+      recommendedCount: 3,
+      text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴿١﴾ مَلِكِ النَّاسِ ﴿٢﴾ إِلَٰهِ النَّاسِ ﴿٣﴾ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ﴿٤﴾ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ﴿٥﴾ مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾'
+    }
+  ];
+
+  const JAFARI_FIQH_GUIDE = [
+    {
+      id: 'fiqh-fasting',
+      icon: '🌙',
+      title: 'أحكام الصيام المختصرة',
+      points: [
+        'النية: تكفي النية القلبية لصيام شهر رمضان أو القضاء أو الصيام المستحب قبل الفجر، ويمتد وقت نية الصيام المستحب حتى قبل الغروب ما لم يأتِ بمفطر.',
+        'وقت الإمساك والإفطار: يبدأ الصيام من طلوع الفجر الصادق وينتهي عند زوال الحمرة المشرقية (المغرب الشرعي).',
+        'المفطرات الأساسية: الأكل والشرب عمداً، تعمّد البقاء على الجنابة أو الحيض بعد النقاء حتى الفجر، ورمس تمام الرأس في الماء على الأحوط.',
+        'قضاء الصيام: لا يصح الصيام المستحب لمن عليه قضاء واجب من شهر رمضان، وتُستحب المبادرة بقضاء الفائت خلال السنة.'
+      ]
+    },
+    {
+      id: 'fiqh-prayer',
+      icon: '🕌',
+      title: 'أحكام الصلاة والتعقيبات',
+      points: [
+        'أوقات الفرائض: يجوز الجمع بين الظهر والعصر في وقت واحد، والمغرب والعشاء في وقت واحد، مع استحباب التفريق لمن تيسر له.',
+        'الوضوء والستر: يشترط طهارة البدن واللباس والمكان، وإزالة الحاجب عن أعضاء الوضوء (كطلاء الأظافر غير المنفذ للماء).',
+        'التعقيبات المستحبة: تسبيح السيدة الزهراء (ع) (34 الله أكبر، 33 الحمد لله، 33 سبحان الله) من أعظم التعقيبات بعد كل فريضة.',
+        'الشكوك: لا يُعتنى بالشك بعد تجاوز المحل أو بعد الفراغ من الصلاة، ولا شك لكثير الشك.'
+      ]
+    },
+    {
+      id: 'fiqh-food',
+      icon: '🍽️',
+      title: 'أحكام المأكل والمشرب',
+      points: [
+        'المأكولات البحرية: يحل من الأسماك ما كان له فلس (قشر) بالأصل، ويحل الروبيان (الجمبري)، ويحرم ما ليس له فلس كالحبار والأخطبوط والمحار والسلطعون والكركند.',
+        'اللحوم والذبائح: يشترط التذكية الشرعية، ويحرم لحم الأرنب والخنزير، كما تحرم بعض أجزاء الذبيحة كالطحال والكلى والمثانة والدم.',
+        'المضافات والجيلاتين: يُشترط أن يكون الجيلاتين نباتياً (مثل أجار أجار) أو من حيوان مذكى شرعياً، وتُتجنب خلاصة الفانيليا الكحولية.'
+      ]
+    }
+  ];
+
   return {
     ARABIC_WEEKDAYS,
     HIJRI_MONTHS,
+    WEEKLY_CONTENT,
     getGregorianDateInfo,
     getUmmAlQuraDateInfo,
     getJafariDateInfo,
     getDailyBundle,
     getLunarAlertsForDate,
     EXTRA_TEXTS,
+    QURAN_SHORT_SURAHS,
+    JAFARI_FIQH_GUIDE,
     JAFARI_FIQH_GEMINI_RULE,
     isFiqhHaramFood
   };
@@ -25993,7 +30493,7 @@ window.AuraSpiritual = (() => {
 
 - **المسار:** `sync.js`
 - **الوصف:** طبقة التخزين المحلي والمزامنة السحابية والترحيل الآمن للإعدادات وتصدير/استيراد JSON
-- **عدد الأسطر:** 1021 سطر | **الحجم:** 43.81 KB
+- **عدد الأسطر:** 1148 سطر | **الحجم:** 50.12 KB
 
 ```javascript
 /* ==========================================================================
@@ -26008,12 +30508,46 @@ window.AuraSync = (() => {
   const STORAGE_KEY = 'auraflow_state_v2';
   const META_KEY = 'auraflow_sync_meta_v2';
   const CLOUD_CFG_KEY = 'auraflow_cloud_config_v1';
+  const CLOUD_SYNC_KEY_STORAGE = 'auraflow_cloud_sync_key_v1';
   const SCHEMA_VERSION = 7;
   const DEFAULT_SUPABASE_URL = 'https://znpkpounwlsitjhrwfgm.supabase.co';
   const DEFAULT_SUPABASE_KEY = 'sb_publishable_vmJdcvWGrl8hGdD-tkdRQA_vZHqIYCN';
   const SUPABASE_BACKUP_TABLE = 'auraflow_backup';
-  const SUPABASE_BACKUP_ROW_ID = 'main';
   const CLOUD_DEBOUNCE_MS = 3000;
+
+  const generatePrivateSyncKey = () => {
+    try {
+      if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+        const bytes = new Uint8Array(9);
+        window.crypto.getRandomValues(bytes);
+        return 'af-key-' + Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+      }
+    } catch {}
+    return 'af-key-' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+  };
+
+  const getCloudSyncKey = () => {
+    try {
+      const saved = (localStorage.getItem(CLOUD_SYNC_KEY_STORAGE) || '').trim();
+      if (saved && saved.length >= 6) return saved;
+      const generated = generatePrivateSyncKey();
+      localStorage.setItem(CLOUD_SYNC_KEY_STORAGE, generated);
+      return generated;
+    } catch {
+      return 'af-key-local';
+    }
+  };
+
+  const setCloudSyncKey = (rawKey) => {
+    const clean = String(rawKey || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+    if (!clean || clean.length < 6) return { ok: false, error: 'يجب أن يكون معرّف المزامنة 6 أحرف/أرقام على الأقل' };
+    try {
+      localStorage.setItem(CLOUD_SYNC_KEY_STORAGE, clean);
+      return { ok: true, key: clean };
+    } catch {
+      return { ok: false, error: 'تعذّر حفظ معرّف المزامنة محلياً' };
+    }
+  };
 
   let supabaseDebounceTimer = null;
   let pendingCloudState = null;
@@ -26134,6 +30668,12 @@ window.AuraSync = (() => {
     if (merged.kitchen && !Array.isArray(merged.kitchen.waterPresets)) {
       merged.kitchen.waterPresets = base.kitchen.waterPresets;
     }
+    if (merged.kitchen && merged.kitchen.mealStyleMode !== 'healthy' && merged.kitchen.mealStyleMode !== 'flexible') {
+      merged.kitchen.mealStyleMode = 'healthy';
+    }
+    if (!Array.isArray(merged.shoppingWishlist)) {
+      merged.shoppingWishlist = [];
+    }
 
     // Ensure Reverse Tamara array stays intact
     if (merged.finance && !Array.isArray(merged.finance.reverseTamara)) {
@@ -26226,6 +30766,29 @@ window.AuraSync = (() => {
     // Ensure Coffee & Tea and Home Nature arrays stay intact
     if (base.coffeeTea && !Array.isArray(merged.coffeeTea.recipes)) {
       merged.coffeeTea.recipes = base.coffeeTea.recipes;
+    }
+
+    // Ensure Interactive 3 Recipe Books (kitchen.recipeBooks) stay intact across backups & cloud sync
+    if (base.kitchen && base.kitchen.recipeBooks) {
+      const parsedBooks = (parsed.kitchen && parsed.kitchen.recipeBooks) || {};
+      merged.kitchen.recipeBooks = {
+        migrated: Boolean(parsedBooks.migrated),
+        meals: Array.isArray(parsedBooks.meals) ? parsedBooks.meals : [],
+        desserts: Array.isArray(parsedBooks.desserts) ? parsedBooks.desserts : [],
+        drinks: Array.isArray(parsedBooks.drinks) ? parsedBooks.drinks : []
+      };
+    }
+
+    // Ensure Herbal Pharmacy (health.herbalPharmacy) stays intact across backups & cloud sync
+    if (base.health && Array.isArray(base.health.herbalPharmacy)) {
+      const parsedHerbs = parsed.health && parsed.health.herbalPharmacy;
+      merged.health.herbalPharmacy =
+        Array.isArray(parsedHerbs) && parsedHerbs.length
+          ? parsedHerbs
+          : base.health.herbalPharmacy.map((h) => ({
+              ...h,
+              conditions: Array.isArray(h.conditions) ? h.conditions.slice() : []
+            }));
     }
     if (base.homeNature) {
       if (!Array.isArray(merged.homeNature.plants)) merged.homeNature.plants = base.homeNature.plants;
@@ -26401,6 +30964,63 @@ window.AuraSync = (() => {
             merged.health.skincareProtocol.products.push({ ...bp, appliedDates: [] });
           }
         });
+      }
+      if (!Array.isArray(merged.health.skincareProtocol.urticariaTriggers)) {
+        merged.health.skincareProtocol.urticariaTriggers = [
+          'العطور القوية (Fragrance/Parfum)',
+          'الكحول المجفف',
+          'المقشرات القاسية'
+        ];
+      }
+    }
+
+    // Ensure DIY Beauty Lab (`health.diyBeautyLab`) stays intact across backups & cloud sync
+    if (merged.health) {
+      const parsedDiy = parsed.health && parsed.health.diyBeautyLab;
+      if (Array.isArray(parsedDiy)) {
+        merged.health.diyBeautyLab = parsedDiy
+          .filter((r) => r && typeof r === 'object' && r.name)
+          .map((r, idx) => ({
+            id: r.id || `diy-${idx + 1}`,
+            name: String(r.name || '').trim(),
+            category: String(r.category || 'زيت جسم'),
+            videoUrl: typeof r.videoUrl === 'string' ? r.videoUrl : '',
+            ingredients: Array.isArray(r.ingredients) ? r.ingredients.map((i) => String(i || '').trim()).filter(Boolean) : [],
+            steps: typeof r.steps === 'string' ? r.steps : '',
+            urticariaNote: typeof r.urticariaNote === 'string' ? r.urticariaNote : ''
+          }));
+      } else {
+        merged.health.diyBeautyLab = [
+          {
+            id: 'diy-winter-body-oil',
+            name: 'زيت الجسم الشتوي للترطيب العميق والحريري (آمن للأرتيكاريا)',
+            category: 'زيت جسم',
+            videoUrl: '',
+            ingredients: [
+              'زيت اللوز الحلو النقي (نصف كوب)',
+              'زيت الجوجوبا الطبيعي (ربع كوب)',
+              'فيتامين E - توكوفيرول (كبسولتان)',
+              'زبدة شيا خام غير معطرة (ملعقة اختيارية)'
+            ],
+            steps:
+              'اخلطي زيت اللوز الحلو مع زيت الجوجوبا ومحتوى كبسولتي فيتامين E في عبوة زجاجية داكنة محكمة الإغلاق. يُطبّق مباشرة على بشرة رطبة بعد الاستحمام الدافئ لحبس الترطيب ومنح الجسم نعومة حريرية بدون أي عطور مهيّجة.',
+            urticariaNote: 'خالٍ تماماً من العطور الصناعية والزيوت العطرية المركّزة — اختبري نقطة صغيرة على الساعد قبل الاستخدام الكامل.'
+          },
+          {
+            id: 'diy-nails-jojoba-oil',
+            name: 'زيت تقوية الأظافر واليدين بالجوجوبا وفيتامين E',
+            category: 'عناية أظافر',
+            videoUrl: '',
+            ingredients: [
+              'زيت الجوجوبا النقي (ملعقتان كبيرتان)',
+              'زيت اللوز الحلو النقي (ملعقة صغيرة)',
+              'زيت فيتامين E (كبسولتان)'
+            ],
+            steps:
+              'امزجي زيت الجوجوبا مع زيت اللوز الحلو وزيت فيتامين E في عبوة بفرشاة أو قطّارة نظيفة. دلّكي قطرة واحدة حول كل ظفر والجلد المحيط به واليدين يومياً قبل النوم لتقوية الأظافر ومنع الجفاف والتكسر.',
+            urticariaNote: 'زيوت حاملة نقية ولطيفة جداً على البشرة الحساسة وخالية من العطور.'
+          }
+        ];
       }
     }
 
@@ -26730,8 +31350,14 @@ window.AuraSync = (() => {
       merged.collapsedCards = { ...(base.collapsedCards || {}) };
     }
 
-    // Ensure Optional 4-Digit Privacy PIN (`privacyPin`) stays intact
-    if (typeof merged.privacyPin !== 'string' || (merged.privacyPin !== '' && !/^\d{4}$/.test(merged.privacyPin))) {
+    // Ensure Optional 4-Digit Privacy PIN (`privacyPin`) stays intact (supports hashed & legacy 4-digit)
+    const pinStr = typeof merged.privacyPin === 'string' ? merged.privacyPin : '';
+    const isValidPin =
+      pinStr === '' ||
+      /^\d{4}$/.test(pinStr) ||
+      /^sha256:[a-f0-9]{64}$/i.test(pinStr) ||
+      /^h1:[a-z0-9]+$/i.test(pinStr);
+    if (!isValidPin) {
       merged.privacyPin = '';
     }
 
@@ -26799,7 +31425,7 @@ window.AuraSync = (() => {
           Prefer: 'resolution=merge-duplicates,return=minimal'
         },
         body: JSON.stringify({
-          id: SUPABASE_BACKUP_ROW_ID,
+          id: getCloudSyncKey(),
           state_json: payload,
           updated_at: nowIso,
           device_id: deviceId
@@ -26844,7 +31470,7 @@ window.AuraSync = (() => {
     const ep = getSupabaseBackupEndpoint(localState);
     if (!ep) return { ok: false, direction: 'none', error: 'Supabase غير مُعدّ' };
     try {
-      const url = `${ep.endpoint}?id=eq.${encodeURIComponent(SUPABASE_BACKUP_ROW_ID)}&select=id,state_json,updated_at,device_id&limit=1`;
+      const url = `${ep.endpoint}?id=eq.${encodeURIComponent(getCloudSyncKey())}&select=id,state_json,updated_at,device_id&limit=1`;
       const res = await fetch(url, {
         method: 'GET',
         cache: 'no-store',
@@ -27008,6 +31634,8 @@ window.AuraSync = (() => {
     importBackupJSON,
     getCloudConfig,
     saveCloudConfig,
+    getCloudSyncKey,
+    setCloudSyncKey,
     registerCloudAdapter,
     pushToSupabaseBackup,
     pullFromSupabaseBackup,
@@ -27021,11 +31649,11 @@ window.AuraSync = (() => {
 ## 10. sw.js
 
 - **المسار:** `sw.js`
-- **الوصف:** ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v45)
-- **عدد الأسطر:** 58 سطر | **الحجم:** 1.46 KB
+- **الوصف:** ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v47)
+- **عدد الأسطر:** 58 سطر | **الحجم:** 1.48 KB
 
 ```javascript
-const CACHE_NAME = 'auraflow-cache-v45';
+const CACHE_NAME = 'auraflow-cache-v47';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -27039,7 +31667,8 @@ const STATIC_ASSETS = [
   './js/health-lifestyle.js',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './icon-light.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -27088,7 +31717,7 @@ self.addEventListener('fetch', (event) => {
 
 - **المسار:** `manifest.json`
 - **الوصف:** إعدادات تطبيق الويب التقدمي (PWA Manifest) والأيقونات
-- **عدد الأسطر:** 27 سطر | **الحجم:** 0.76 KB
+- **عدد الأسطر:** 26 سطر | **الحجم:** 0.76 KB
 
 ```json
 {

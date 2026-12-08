@@ -94,7 +94,7 @@
           <img src="./icon-light.png" alt="AuraFlow" class="brand-icon" />
           <div>
             <h1 class="brand-title">AuraFlow</h1>
-            <p class="brand-subtitle" id="todayGreeting">مساحتك اللطيفة للتوازن والإنجاز بهدوء ✨</p>
+            <p class="brand-subtitle" id="todayGreeting">مساحتكِ اللطيفة للتوازن والإنجاز بهدوء ✨</p>
           </div>
         </div>
 
@@ -265,34 +265,62 @@
 
     <!-- ==================== TAB 0: BENTO OVERVIEW ==================== -->
     <section class="section-view active" id="tab-overview">
-      <!-- Top Smart Bar: Next Step Now (⚡ الخطوة القادمة الآن) + Iron/Coffee 2h Conflict Alert -->
-      <article class="next-step-now-bar glass-card featured mb-12" id="nextStepNowBar" aria-live="polite">
-        <div class="next-step-top-row">
-          <div class="next-step-now-main">
-            <span class="next-step-badge">⚡ الخطوة القادمة الآن</span>
-            <div class="next-step-text-wrap">
-              <strong id="nextStepNowTitle">جاري تحديد خطوتكِ القادمة...</strong>
-              <div class="next-step-meta" id="nextStepNowMeta"></div>
+      <!-- 1. Top Command Strip: Next Step Now (Right) + Next Prayer Countdown (Left) -->
+      <div class="overview-top-command-strip mb-12">
+        <article class="next-step-now-bar glass-card featured" id="nextStepNowBar" aria-live="polite">
+          <div class="next-step-top-row">
+            <div class="next-step-now-main">
+              <span class="next-step-badge">⚡ الخطوة القادمة الآن</span>
+              <div class="next-step-text-wrap">
+                <strong id="nextStepNowTitle">جاري تحديد خطوتكِ القادمة...</strong>
+                <div class="next-step-meta" id="nextStepNowMeta"></div>
+              </div>
+            </div>
+            <div class="next-step-actions">
+              <button type="button" class="btn btn-sm btn-mint" id="nextStepDoneBtn">✓ إنجاز الآن</button>
+              <button type="button" class="btn btn-sm btn-sky" id="nextStepTimerBtn" title="تشغيل مؤقت تركيز 5 دقائق لهذه الخطوة">⏱️ 5 د</button>
+              <button type="button" class="btn btn-sm" data-goto="planner" title="الانتقال إلى روتيني اليومي">الروتين ←</button>
             </div>
           </div>
-          <div class="next-step-actions">
-            <button type="button" class="btn btn-sm btn-mint" id="nextStepDoneBtn">✓ إنجاز الآن</button>
-            <button type="button" class="btn btn-sm btn-sky" id="nextStepTimerBtn" title="تشغيل مؤقت تركيز 5 دقائق لهذه الخطوة">⏱️ 5 د</button>
-            <button type="button" class="btn btn-sm" data-goto="planner" title="الانتقال إلى روتيني اليومي">📋 الروتين</button>
+          <div class="iron-coffee-alert-strip hidden" id="ironCoffeeAlertStrip" role="status" aria-live="polite">
+            <div class="iron-coffee-alert-main">
+              <span class="iron-alert-icon" id="ironCoffeeAlertIcon">🩸⏳</span>
+              <div class="iron-coffee-alert-text">
+                <strong id="ironCoffeeAlertTitle">تنبيه تعارض الحديد والقهوة</strong>
+                <span id="ironCoffeeAlertSub">يُؤجّل شرب قهوة مايكرو والألبان حتى انتهاء الساعتين لضمان امتصاص الحديد</span>
+              </div>
+            </div>
+            <div class="iron-coffee-alert-right">
+              <span class="iron-countdown-pill" id="ironCoffeeCountdown">02:00:00</span>
+              <button type="button" class="btn btn-sm" id="clearIronTimerBtn" title="إلغاء عداد الحديد">✕</button>
+            </div>
           </div>
+        </article>
+
+        <!-- Smart Compact Spiritual Strip (Next Prayer Countdown) -->
+        <article class="glass-card featured overview-spiritual-strip" id="nextPrayerStrip" data-overview-widget="spiritualStrip">
+          <div class="next-prayer-strip-inner">
+            <div class="next-prayer-info">
+              <span class="badge badge-mint" style="font-size:0.72rem;">🕌 الصلاة القادمة</span>
+              <strong id="overviewNextPrayerText">🕌 جاري حساب الصلاة القادمة...</strong>
+            </div>
+            <button type="button" class="btn btn-sm btn-mint" data-goto="planner">مخططي وروحي ←</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- 2. Quick Actions Strip (1-Second Actions) -->
+      <article class="glass-card quick-action-bar mb-12" id="quickActionsStrip" data-overview-widget="quickAction">
+        <div class="quick-action-title">
+          <span>⚡</span>
+          <strong>إجراءات سريعة في ثانية</strong>
         </div>
-        <div class="iron-coffee-alert-strip hidden" id="ironCoffeeAlertStrip" role="status" aria-live="polite">
-          <div class="iron-coffee-alert-main">
-            <span class="iron-alert-icon" id="ironCoffeeAlertIcon">🩸⏳</span>
-            <div class="iron-coffee-alert-text">
-              <strong id="ironCoffeeAlertTitle">تنبيه تعارض الحديد والقهوة</strong>
-              <span id="ironCoffeeAlertSub">يُؤجّل شرب قهوة مايكرو والألبان حتى انتهاء الساعتين لضمان امتصاص الحديد</span>
-            </div>
-          </div>
-          <div class="iron-coffee-alert-right">
-            <span class="iron-countdown-pill" id="ironCoffeeCountdown">02:00:00</span>
-            <button type="button" class="btn btn-sm" id="clearIronTimerBtn" title="إلغاء عداد الحديد">✕</button>
-          </div>
+        <div class="quick-action-btns">
+          <button type="button" class="btn btn-sm btn-sky" id="qaAddWaterBtn">+ 250 مل ماء 💧</button>
+          <button type="button" class="btn btn-sm btn-mint" id="qaSyncHealthBtn">🔄 مزامنة صحتي</button>
+          <button type="button" class="btn btn-sm btn-gold" id="qaQuickIdeaBtn">💡 فكرة سريعة</button>
+          <button type="button" class="btn btn-sm btn-plum" id="qaRandomStepBtn">🎲 خطوة 10 دقائق</button>
+          <button type="button" class="btn btn-sm btn-peach" id="qaMonthlyReportBtn">📊 التقرير الشهري</button>
         </div>
       </article>
 
@@ -319,8 +347,8 @@
         </div>
       </div>
 
-      <div class="bento-grid" id="overviewActiveGrid">
-
+      <div class="bento-grid overview-bento-grid" id="overviewActiveGrid">
+        <!-- Row 1: 3 Equal-Height Columns (Goals + Water + Kitten) -->
         <!-- Weekly Progress & Weekend Reward Card -->
         <article class="glass-card featured span-4" id="overviewGoalsCard" data-dynamic-card="goals" data-overview-widget="goals">
           <div class="card-head">
@@ -329,7 +357,7 @@
                 <svg width="38" height="38"><use href="#svg-panda"></use></svg>
               </div>
               <div>
-                <h2 class="card-title">تقدّم الأسبوع ومكافأة الويكند</h2>
+                <h2 class="card-title">🎯 تقدّم الأسبوع ومكافأة الويكند</h2>
                 <p class="card-sub">الوصول إلى 70% يفتح قسيمة المكافأة 🎁</p>
               </div>
             </div>
@@ -401,7 +429,7 @@
                 <svg width="38" height="38"><use href="#svg-kitten"></use></svg>
               </div>
               <div>
-                <h2 class="card-title" id="overviewCatCardTitle">بانتظار استلام قطتي 🐱</h2>
+                <h2 class="card-title" id="overviewCatCardTitle">🐱 بانتظار استلام قطتي</h2>
                 <p class="card-sub" id="overviewCatCardSub">وضع التجهيز والاستعداد</p>
               </div>
             </div>
@@ -414,38 +442,14 @@
           </div>
           <div id="overviewCatSummary" class="check-list"></div>
         </article>
-        <!-- Smart Compact Spiritual Strip (Next Prayer) -->
-        <article class="glass-card span-12 overview-spiritual-strip" id="overviewSpiritualStrip" data-overview-widget="spiritualStrip">
-          <div class="flex-between" style="flex-wrap:wrap; gap:10px;">
-            <div class="flex-gap" style="flex-wrap:wrap;">
-              <strong id="overviewNextPrayerText">🕌 جاري حساب الصلاة القادمة...</strong>
-            </div>
-            <button type="button" class="btn btn-sm btn-mint" data-goto="planner">🕌 مخططي وروحي ←</button>
-          </div>
-        </article>
 
-        <!-- Quick Action Bar (1-Second Actions) -->
-        <article class="glass-card span-12 quick-action-bar" id="quickActionBar" data-overview-widget="quickAction">
-          <div class="quick-action-title">
-            <span>⚡</span>
-            <strong>إجراءات سريعة في ثانية</strong>
-          </div>
-          <div class="quick-action-btns">
-            <button type="button" class="btn btn-sm btn-sky" id="qaAddWaterBtn">+ 250 مل ماء 💧</button>
-            <button type="button" class="btn btn-sm btn-mint" id="qaSyncHealthBtn">🔄 مزامنة صحتي</button>
-            <button type="button" class="btn btn-sm btn-gold" id="qaQuickIdeaBtn">💡 فكرة سريعة</button>
-            <button type="button" class="btn btn-sm btn-plum" id="qaRandomStepBtn">🎲 خطوة 10 دقائق</button>
-            <button type="button" class="btn btn-sm btn-peach" id="qaMonthlyReportBtn">📊 التقرير الشهري</button>
-          </div>
-        </article>
-
-        <!-- Automatic Health Summary Card (iPhone & Supabase) -->
-        <article class="glass-card featured span-12 overview-health-card" id="overviewHealthSummaryCard" data-overview-widget="healthSummary">
+        <!-- Row 2: Automatic Health Summary (8 cols) + Smart Daily Summary (4 cols) -->
+        <article class="glass-card featured span-8 overview-health-card" id="overviewHealthSummaryCard" data-overview-widget="healthSummary">
           <div class="card-head">
             <div class="card-title-wrap">
-              <div class="health-sync-emblem">⌚</div>
+              <div class="health-sync-emblem">🩺</div>
               <div>
-                <h2 class="card-title">ملخص صحتي التلقائي (من الآيفون و Supabase)</h2>
+                <h2 class="card-title">🩺 ملخص صحتي التلقائي (من الآيفون و Supabase)</h2>
                 <p class="card-sub">تحديث تلقائي للخطوات وساعات النوم في مكان واحد</p>
               </div>
             </div>
@@ -491,22 +495,24 @@
           </div>
         </article>
 
-        <!-- Smart Evening Summary Card (Auto-shown after 6:00 PM) -->
-        <article class="glass-card featured span-12 evening-summary-card hidden" id="eveningSummaryCard">
+        <!-- Smart Daily Summary Card (4 cols beside Health Summary) -->
+        <article class="glass-card featured span-4 evening-summary-card" id="eveningSummaryCard">
           <div class="card-head">
             <div class="card-title-wrap">
-              <div class="evening-emblem">🌆</div>
+              <div class="evening-emblem">✨</div>
               <div>
-                <h2 class="card-title">خلاصة اليوم الذكية ✨</h2>
-                <p class="card-sub">حصيلة يومكِ الهادئة — احفظيها في خزنة الامتنان بضغطة واحدة</p>
+                <h2 class="card-title">✨ خلاصة اليوم الذكية</h2>
+                <p class="card-sub">حصيلة يومكِ الهادئة بضغطة واحدة</p>
               </div>
             </div>
-            <button type="button" class="btn btn-sm btn-gold" id="saveEveningSummaryBtn">✨ حفظ في خزنة الامتنان</button>
           </div>
           <div class="evening-stats-row" id="eveningSummaryStats"></div>
+          <div class="mt-12">
+            <button type="button" class="btn btn-sm btn-gold" style="width:100%;" id="saveEveningSummaryBtn">✨ حفظ في خزنة الامتنان</button>
+          </div>
         </article>
 
-        <!-- Dual Wallet Quick Snapshot -->
+        <!-- Row 3: 3 Equal Columns (Finance + Cards & Gratitude + Upcoming & Academy) -->
         <article class="glass-card span-4 focus-secondary" data-overview-widget="finance">
           <div class="card-head">
             <div>
@@ -535,11 +541,10 @@
           </div>
         </article>
 
-        <!-- Date Night & Me-Time + Win Jar Snapshot -->
         <article class="glass-card span-4 focus-secondary" data-overview-widget="cards">
           <div class="card-head">
             <div>
-              <h2 class="card-title">🃏 بطاقة اليوم وخزنة الامتنان</h2>
+              <h2 class="card-title">💌 بطاقة اليوم وخزنة الامتنان</h2>
               <p class="card-sub">رفع المعنويات والترفيه اللطيف</p>
             </div>
           </div>
@@ -553,11 +558,10 @@
           </div>
         </article>
 
-        <!-- Upcoming Appointments & STEP Snapshot -->
         <article class="glass-card span-4" data-overview-widget="upcoming">
           <div class="card-head">
             <div>
-              <h2 class="card-title">📅 المواعيد القادمة وSTEP</h2>
+              <h2 class="card-title">🗓️ المواعيد القادمة وأكاديميتي</h2>
               <p class="card-sub">عدّ تنازلي واضح</p>
             </div>
             <button type="button" class="btn btn-sm" data-goto="health">الكل ←</button>
@@ -565,24 +569,8 @@
           <div id="overviewUpcomingList" class="check-list"></div>
         </article>
 
-        <!-- 9. SMART GOOGLE AI MODE INTEGRATION BAR -->
-        <article class="glass-card featured span-12 ai-bar focus-secondary" data-overview-widget="aiBar">
-          <div class="card-title-wrap">
-            <span style="font-size:1.55rem;">✨🤖</span>
-            <div>
-              <h2 class="card-title">الربط الذكي مع Google AI Mode</h2>
-              <p class="card-sub">ينسخ بياناتك الحالية تلقائياً ويفتح Google AI Mode بضغطة واحدة</p>
-            </div>
-          </div>
-          <div class="flex-gap">
-            <button type="button" class="btn btn-peach" id="aiSuggestDishesBtn">🍽️ اقتراح أطباق عالمية بالصور من جدولي</button>
-            <button type="button" class="btn btn-mint" id="aiMergeGroceriesBtn">🛒 دمج قائمة مشترياتي ومشتريات زوجي</button>
-            <button type="button" class="btn btn-gold" id="aiWeeklyReportBtn">📊 نسخ تقرير الأسبوع الشامل لتحليله</button>
-          </div>
-        </article>
-
-        <!-- Recent Quick Ideas Preview -->
-        <article class="glass-card span-7 focus-secondary" data-overview-widget="ideas">
+        <!-- Row 4: 2 Equal Columns (Quick Ideas + Wardrobe & Makeup) -->
+        <article class="glass-card span-6 focus-secondary" data-overview-widget="ideas">
           <div class="card-head">
             <div>
               <h2 class="card-title">💡 أفكاري السريعة المحفوظة</h2>
@@ -593,8 +581,7 @@
           <div id="ideasListPreview" class="flex-gap"></div>
         </article>
 
-        <!-- Wardrobe & Makeup Shopping/Renewal Quick Snapshot -->
-        <article class="glass-card span-5 focus-secondary" data-overview-widget="wardrobe">
+        <article class="glass-card span-6 focus-secondary" data-overview-widget="wardrobe">
           <div class="card-head">
             <div>
               <h2 class="card-title">🛍️💄 مواعيد الملابس والمكياج</h2>
@@ -608,6 +595,22 @@
           <div class="flex-between">
             <button type="button" class="btn btn-sm btn-gold" data-goto="vault">+ إضافة موعد شراء / تجديد</button>
             <span class="badge badge-plum" id="overviewWardrobeSummary">0 موعد شراء • 0 للجرد</span>
+          </div>
+        </article>
+
+        <!-- Row 5: Full-Width Bottom Bar (Google AI Mode Hub) -->
+        <article class="glass-card featured span-12 ai-bar focus-secondary" data-overview-widget="aiBar">
+          <div class="card-title-wrap">
+            <span style="font-size:1.55rem;">🤖✨</span>
+            <div>
+              <h2 class="card-title">🤖✨ الربط الذكي مع Google AI Mode</h2>
+              <p class="card-sub">ينسخ بياناتك الحالية تلقائياً ويفتح Google AI Mode بضغطة واحدة</p>
+            </div>
+          </div>
+          <div class="flex-gap">
+            <button type="button" class="btn btn-peach" id="aiSuggestDishesBtn">🍽️ اقتراح أطباق عالمية بالصور من جدولي</button>
+            <button type="button" class="btn btn-mint" id="aiMergeGroceriesBtn">🛒 دمج قائمة مشترياتي ومشتريات زوجي</button>
+            <button type="button" class="btn btn-gold" id="aiWeeklyReportBtn">📊 نسخ تقرير الأسبوع الشامل لتحليله</button>
           </div>
         </article>
       </div>
@@ -3810,30 +3813,91 @@
             <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
               <div>
                 <strong>📱 رفيق الصيدلية (INCI Beauty)</strong>
-                <div class="text-muted" style="font-size:0.78rem;">افحصي مكونات أي منتج وانسخي مهيّجات الأرتيكاريا أو اجلبي المنتجات الواردة تلقائياً</div>
+                <div class="text-muted" style="font-size:0.78rem;">افحصي مكونات أي منتج وانسخي مهيّجات الأرتيكاريا والإكزيما أو اجلبي المنتجات الواردة تلقائياً</div>
               </div>
               <div class="flex-gap" style="flex-wrap:wrap;">
                 <a href="https://incibeauty.com" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-gold" data-inci-open-btn>📷 فتح تطبيق INCI Beauty</a>
-                <button type="button" class="btn btn-sm btn-peach" data-inci-copy-triggers>📋 نسخ مهيّجات الأرتيكاريا للمطابقة</button>
+                <button type="button" class="btn btn-sm btn-peach" data-inci-copy-triggers>📋 نسخ مهيّجات الأرتيكاريا والإكزيما</button>
                 <button type="button" class="btn btn-sm btn-sky" data-inci-fetch-btn>🔄 جلب منتجات INCI الواردة</button>
               </div>
             </div>
           </div>
 
-          <!-- Urticaria Triggers / Irritants Guard List -->
-          <div class="glass-card-inner mb-12 urticaria-triggers-box" id="urticariaTriggersBox">
+          <!-- Instant INCI Beauty Inbox Review Box (Auto-shown when pending items arrive) -->
+          <div class="glass-card-inner mb-12 inci-inbox-review-box hidden" id="inciInboxReviewBox" aria-live="polite">
+            <div class="flex-between mb-10" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong>📥 صندوق مراجعة منتجات INCI الواردة</strong>
+                <div class="text-muted" style="font-size:0.78rem;">تم تحديد الهدف العلاجي تلقائياً — اختاري الحالة ومستوى الأمان بضغطة واحدة ✨</div>
+              </div>
+              <span class="badge badge-gold" id="inciInboxCountBadge">0 بانتظار القرار</span>
+            </div>
+            <div class="inci-inbox-list" id="inciInboxReviewList"></div>
+          </div>
+
+          <!-- Separated Triggers Guard Lists: Urticaria vs Eczema -->
+          <div class="skin-triggers-grid mb-12">
+            <!-- Urticaria Triggers -->
+            <div class="glass-card-inner urticaria-triggers-box" id="urticariaTriggersBox">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+                <div>
+                  <strong>🚨 مهيّجات الأرتيكاريا</strong>
+                  <div class="text-muted" style="font-size:0.78rem;">مكونات تسبب تهيّج الأرتيكاريا لديكِ — قابلة للإضافة والحذف</div>
+                </div>
+                <span class="badge badge-peach" id="urticariaTriggersCountBadge">3 مهيّجات</span>
+              </div>
+              <div class="flex-gap mb-8" id="urticariaTriggersList"></div>
+              <div class="form-row">
+                <input type="text" id="newUrticariaTriggerInput" placeholder="أضيفي مهيّج أرتيكاريا (مثلاً: الزيوت العطرية، البارابين)..." />
+                <button type="button" class="btn btn-sm btn-peach" style="flex:0 0 auto;" id="addUrticariaTriggerBtn">+ إضافة 🚨</button>
+              </div>
+            </div>
+
+            <!-- Eczema Triggers -->
+            <div class="glass-card-inner eczema-triggers-box" id="eczemaTriggersBox">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+                <div>
+                  <strong>🩹 مهيّجات الإكزيما</strong>
+                  <div class="text-muted" style="font-size:0.78rem;">مكونات تضعف حاجز البشرة وتهيّج الإكزيما — قابلة للإضافة والحذف</div>
+                </div>
+                <span class="badge badge-gold" id="eczemaTriggersCountBadge">5 مهيّجات</span>
+              </div>
+              <div class="flex-gap mb-8" id="eczemaTriggersList"></div>
+              <div class="form-row">
+                <input type="text" id="newEczemaTriggerInput" placeholder="أضيفي مهيّج إكزيما (مثلاً: الصابون القلوي، السلفات، الأحماض)..." />
+                <button type="button" class="btn btn-sm btn-gold" style="flex:0 0 auto;" id="addEczemaTriggerBtn">+ إضافة 🩹</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Avoided Products Reference (Unsuitable for Both Urticaria & Eczema) -->
+          <div class="glass-card-inner mb-12 avoided-products-box" id="avoidedProductsBox">
             <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
               <div>
-                <strong>🛡️ قائمة المهيّجات للأرتيكاريا (يُفضّل تجنبها)</strong>
-                <div class="text-muted" style="font-size:0.8rem;">مرجع سريع عند قراءة مكونات منتجات العناية والمكياج — قابلة للإضافة والحذف</div>
+                <strong>🚫 منتجات مرفوضة (غير مناسبة للاثنين)</strong>
+                <div class="text-muted" style="font-size:0.78rem;">مرجع سريع في الصيدلية — تُحفظ هنا تلقائياً عند اختيار «🔴 غير مناسب للاثنين» في INCI Beauty</div>
               </div>
-              <span class="badge badge-peach" id="urticariaTriggersCountBadge">3 مهيّجات</span>
+              <span class="badge badge-rose" id="avoidedProductsCountBadge">0 منتج مرفوض</span>
             </div>
-            <div class="flex-gap mb-8" id="urticariaTriggersList"></div>
+            <div class="avoided-products-list mb-10" id="avoidedProductsList"></div>
             <div class="form-row">
-              <input type="text" id="newUrticariaTriggerInput" placeholder="أضيفي مكوناً مهيّجاً للأرتيكاريا (مثلاً: الزيوت العطرية، اللانولين، البارابين)..." />
-              <button type="button" class="btn btn-sm btn-peach" style="flex:0 0 auto;" id="addUrticariaTriggerBtn">+ إضافة مهيّج 🛡️</button>
+              <input type="text" id="newAvoidedProdNameInput" placeholder="اسم منتج مرفوض (لا يناسب الأرتيكاريا ولا الإكزيما)..." />
+              <input type="text" id="newAvoidedProdReasonInput" placeholder="السبب (اختياري: عطور، كحول، سلفات...)" />
+              <button type="button" class="btn btn-sm" style="flex:0 0 auto;" id="addAvoidedProdBtn">+ حفظ كمرفوض 🚫</button>
             </div>
+          </div>
+
+          <!-- Smart Pharmacy & DIY Ingredient Checker (Urticaria vs Eczema) -->
+          <div class="glass-card-inner mb-12 skin-ingredient-checker-box" id="skinIngredientCheckerBox">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong>🔍 فاحص مكونات الصيدلية والخلطات (أرتيكاريا vs إكزيما)</strong>
+                <div class="text-muted" style="font-size:0.78rem;">الصقي مكونات أي منتج أو خلطة لمعرفة هل يهيّج الأرتيكاريا أم الإكزيما أم كليهما فوراً</div>
+              </div>
+              <button type="button" class="btn btn-sm btn-sky" id="runSkinIngredientCheckBtn">🔍 فحص المكونات</button>
+            </div>
+            <textarea id="skinIngredientCheckInput" rows="2" placeholder="الصقي هنا قائمة المكونات (مثلاً: Aqua, Parfum, Alcohol Denat, SLS, Glycolic Acid...) أو اسم منتج للتحقق..."></textarea>
+            <div class="mt-8" id="skinIngredientCheckResult"></div>
           </div>
 
           <!-- Care Plans Tabs + Add Custom Plan -->
@@ -3854,7 +3918,23 @@
           <div class="glass-card-inner mb-12">
             <div class="mb-8"><strong>🧴 إضافة منتج علاجي أو جمالي للبروتوكول</strong></div>
             <div class="form-row mb-8">
-              <input type="text" id="skinProdNameInput" placeholder="اسم المنتج (مثلاً: سيروم فيتامين C، كريم ريتينول، زيت بيو أويل)..." />
+              <input type="text" id="skinProdNameInput" placeholder="اسم المنتج (مثلاً: سيروم فيتامين C، كريم سيراميد، واقي شمس)..." />
+              <select id="skinProdStatusSelect" style="flex:0.75 1 155px;" title="حالة امتلاك المنتج">
+                <option value="owned">✅ متوفر عندي</option>
+                <option value="wishlist">🛍️ أخطط للشراء</option>
+                <option value="recommended">💡 يُنصح به لـ...</option>
+              </select>
+              <select id="skinProdTreatmentSelect" style="flex:0.95 1 190px;" title="الهدف العلاجي (تلقائي أو يدوي)">
+                <option value="auto">🧠 تحديد الهدف العلاجي تلقائياً</option>
+                <option value="eczema_barrier">🩹 تهدئة الإكزيما وترميم الحاجز</option>
+                <option value="urticaria_soothe">🌿 تهدئة الأرتيكاريا والبشرة الحساسة</option>
+                <option value="brightening">✨ تفتيح وتوحيد اللون وعلاج الآثار</option>
+                <option value="hydration_spf">💧 ترطيب وحماية يومية</option>
+                <option value="hair_nails">💇‍♀️ عناية الشعر والأظافر</option>
+                <option value="general">🧴 عناية عامة</option>
+              </select>
+            </div>
+            <div class="form-row mb-8">
               <select id="skinProdTypeSelect" style="flex:0.55 1 120px;">
                 <option value="سيروم 💧">سيروم 💧</option>
                 <option value="كريم 🧴">كريم 🧴</option>
@@ -3863,6 +3943,7 @@
                 <option value="مرطب / لوشن 🫧">مرطب / لوشن 🫧</option>
               </select>
               <select id="skinProdPlanSelect" style="flex:0.9 1 170px;"></select>
+              <input type="text" id="skinProdRecForInput" placeholder="لمن / لأي حالة يُنصح به؟ (اختياري)" style="flex:1 1 180px;" />
             </div>
             <div class="form-row">
               <select id="skinProdIngredientSelect" style="flex:1 1 180px;" title="المكون الفعّال للفحص الذكي ضد التعارضات">
@@ -3882,14 +3963,18 @@
                 <option value="thrice_weekly">📅 3 مرات أسبوعياً (مسائي)</option>
                 <option value="weekly">📅 مرة أسبوعياً</option>
               </select>
-              <select id="skinProdUrticariaSelect" style="flex:0.85 1 165px;" title="مستوى أمان المنتج للأرتيكاريا">
-                <option value="safe">🟢 آمن للأرتيكاريا</option>
-                <option value="caution">🟡 يُستخدم بحذر</option>
-                <option value="irritant">🔴 مهيّج / يُتجنب</option>
+              <select id="skinProdUrticariaSelect" style="flex:0.95 1 190px;" title="مستوى أمان المنتج للأرتيكاريا والإكزيما">
+                <option value="safe_both">🟢 آمن للأرتيكاريا والإكزيما</option>
+                <option value="safe_urticaria">🟡 آمن للأرتيكاريا فقط</option>
+                <option value="safe_eczema">🟠 آمن للإكزيما فقط</option>
+                <option value="avoid">🔴 غير مناسب للاثنين (تجنّب)</option>
               </select>
               <button type="button" class="btn btn-mint" style="flex:0 0 auto;" id="addSkinProdBtn">+ إضافة للبروتوكول ✨</button>
             </div>
           </div>
+
+          <!-- Skincare Ownership Status Quick Filter -->
+          <div class="skincare-status-filter-bar mb-12" id="skincareStatusFilterBar" role="group" aria-label="تصفية منتجات العناية حسب حالة الامتلاك"></div>
 
           <!-- Therapeutic Products List -->
           <div id="skincareProductsList" class="bento-grid skincare-products-grid"></div>

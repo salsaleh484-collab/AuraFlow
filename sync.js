@@ -720,6 +720,45 @@ window.AuraSync = (() => {
           'المقشرات القاسية'
         ];
       }
+      if (!Array.isArray(merged.health.skincareProtocol.eczemaTriggers)) {
+        merged.health.skincareProtocol.eczemaTriggers = [
+          'العطور الصناعية',
+          'الصابون القلوي / السلفات (SLS)',
+          'الكحول المجفف',
+          'الجفاف الشديد',
+          'الأحماض القوية'
+        ];
+      }
+      if (!Array.isArray(merged.health.skincareProtocol.avoidedProducts)) {
+        merged.health.skincareProtocol.avoidedProducts = [];
+      } else {
+        merged.health.skincareProtocol.avoidedProducts = merged.health.skincareProtocol.avoidedProducts
+          .filter((ap) => ap && typeof ap === 'object' && String(ap.name || '').trim())
+          .map((ap, idx) => ({
+            id: ap.id ? String(ap.id) : `avoid-${idx + 1}`,
+            name: String(ap.name || '').trim(),
+            reason: typeof ap.reason === 'string' ? ap.reason : '',
+            source: typeof ap.source === 'string' ? ap.source : 'manual',
+            date: typeof ap.date === 'string' ? ap.date : ''
+          }));
+      }
+      if (!['all', 'owned', 'wishlist', 'recommended'].includes(merged.health.skincareProtocol.activeStatusFilter)) {
+        merged.health.skincareProtocol.activeStatusFilter = 'all';
+      }
+      if (!Array.isArray(merged.health.skincareProtocol.inciInboxPending)) {
+        merged.health.skincareProtocol.inciInboxPending = [];
+      }
+      // Ensure every product has valid v59 status & optional fields without losing existing items
+      merged.health.skincareProtocol.products = (merged.health.skincareProtocol.products || []).map((p) => {
+        if (!p || typeof p !== 'object') return p;
+        return {
+          ...p,
+          status: ['owned', 'wishlist', 'recommended'].includes(p.status) ? p.status : 'owned',
+          recommendedFor: typeof p.recommendedFor === 'string' ? p.recommendedFor : '',
+          treatmentCategory: typeof p.treatmentCategory === 'string' ? p.treatmentCategory : '',
+          url: typeof p.url === 'string' ? p.url : ''
+        };
+      });
     }
 
     // Ensure DIY Beauty Lab (`health.diyBeautyLab`) stays intact across backups & cloud sync

@@ -137,22 +137,18 @@
       $('#overviewHealthSleepVal').textContent = `${sleepVal} ساعة`;
     }
 
-    // Smart Evening Summary Card (auto-visible after 6:00 PM)
+    // Smart Daily Summary Card (always visible alongside Health Summary in Row 2)
     const eveningCard = $('#eveningSummaryCard');
     const eveningStats = $('#eveningSummaryStats');
     if (eveningCard && eveningStats) {
-      const hour = new Date().getHours();
-      const showEvening = hour >= 18;
-      eveningCard.classList.toggle('hidden', !showEvening);
-      if (showEvening) {
-        const tasbihToday = (App.state.spiritual && App.state.spiritual.tasbihCount) || 0;
-        eveningStats.innerHTML = `
-          <span class="badge badge-sky">👟 الخطوات: ${stepsVal.toLocaleString('ar-SA')}</span>
-          <span class="badge badge-mint">💧 الماء: ${wMl >= 1000 ? (wMl / 1000).toFixed(2) + ' لتر' : wMl + ' مل'}</span>
-          <span class="badge badge-gold">🎯 الأهداف: ${doneCount} / ${visibleGoals.length}</span>
-          <span class="badge badge-plum">📿 التسبيحات: ${tasbihToday}</span>
-        `;
-      }
+      eveningCard.classList.remove('hidden');
+      const tasbihToday = (App.state.spiritual && App.state.spiritual.tasbihCount) || 0;
+      eveningStats.innerHTML = `
+        <span class="badge badge-sky">👟 الخطوات: ${stepsVal.toLocaleString('ar-SA')}</span>
+        <span class="badge badge-mint">💧 الماء: ${wMl >= 1000 ? (wMl / 1000).toFixed(2) + ' لتر' : wMl + ' مل'}</span>
+        <span class="badge badge-gold">🎯 الأهداف: ${doneCount} / ${visibleGoals.length}</span>
+        <span class="badge badge-plum">📿 التسبيحات: ${tasbihToday}</span>
+      `;
     }
 
     // Dynamic Overview: move completed daily cards to bottom "منجزات اليوم" section

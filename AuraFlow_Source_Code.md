@@ -1,26 +1,26 @@
 # الكود المصدري الكامل لمشروع AuraFlow
 
-يحتوي هذا الملف المرجعي الموحّد على **الكود المصدري الكامل والمحدّث** لجميع ملفات مشروع **AuraFlow** بصيغته الحية الحالية (الإصدار **v57** / `SCHEMA_VERSION = 15`) بعد جميع الترقيات والتعديلات (بما في ذلك ترقية v57: إضافة نظام **«🍼🤍 صندوق البيبي وتجهيزات المولود (Baby Found Box)»** المخفي افتراضياً (`display: none`) والمُفعّل تلقائياً فور التبديل إلى وضع الحمل `pregnant` في بطاقة الدورة والحمل مع زر اختياري هادئ «🍼 فتح صندوق التهيئة المسبق (اختياري)» عبر `forceShowBox`، وتصميم أركانه الثلاثة في `#babyFoundBoxCard` مع دعم الطيّ الذكي `COLLAPSIBLE_CARD_IDS`: قائمة الصندوق والتجهيزات بالتصفية حسب المرحلة والنقل الفوري لقائمة المقاضي الذكية، الأسماء المقترحة وكبسولة الخواطر والدعوات بالتاريخ، وحصالة صندوق البيبي المربوطة حياً وبشكل مشروط داخل مجموعة المخصصات الدورية في `#householdBudgetCard` بتبويب «💰 ماليتي»، وترقية المزامنة في `sync.js` إلى `SCHEMA_VERSION = 15`، وتحديث الكاش إلى `auraflow-cache-v57`) دون أي اختصار أو حذف.
+يحتوي هذا الملف المرجعي الموحّد على **الكود المصدري الكامل والمحدّث** لجميع ملفات مشروع **AuraFlow** بصيغته الحية الحالية (الإصدار **v59** / `SCHEMA_VERSION = 15`) بعد جميع الترقيات والتعديلات (بما في ذلك ترقية v59: استبدال إرسال منتجات العناية إلى المقاضي بتصنيف حالات امتلاك المنتج (`owned`: متوفر عندي، `wishlist`: أخطط للشراء، `recommended`: يُنصح به لـ...) مع فلتر سريع بينها، وإنشاء دالة التصنيف العلاجي التلقائي `detectProductTreatmentCategory(productText)` بـ 6 فئات علاجية مع إمكانية التعديل اليدوي بضغطة زر، ودعم الاستقبال الفوري من اختصار **INCI Beauty** (`destination: "inbox"`، `safety: "auto"`) عبر صندوق المراجعة السريع `#inciInboxReviewBox` بأزرار قرار تجمع الحالة والأمان بضغطة واحدة، بالإضافة إلى جميع ترقيات v58 وv57 السابقة، وتحديث الكاش إلى `auraflow-cache-v59`) دون أي اختصار أو حذف.
 
 - **عدد ملفات الكود المضمّنة:** 11 ملفاً
-- **إجمالي عدد الأسطر:** 41782 سطر
-- **الحجم الإجمالي للأكواد:** 1843.0 كيلوبايت (حوالي 1843 كيلوبايت)
+- **إجمالي عدد الأسطر:** 42790 سطر
+- **الحجم الإجمالي للأكواد:** 1889.1 كيلوبايت (حوالي 1889 كيلوبايت)
 - **ملاحظة:** الملفات الرسومية الثنائية (`icon-192.png`، `icon-512.png`، `icon-light.png`) وملف إعدادات Git (`.gitattributes`) غير مضمّنة كنص برمجي.
 
 ## فهرس المحتويات
 
 | # | اسم الملف ومساره | الوصف | عدد الأسطر | الحجم |
 |---:|---|---|---:|---:|
-| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق (ترقية v57: إضافة مبدّل وضع الدورة/التخطيط/الحمل #cycleModeSwitcher وزر «🍼 فتح صندوق التهيئة المسبق (اختياري)» في بطاقة الدورة والحمل، وإضافة بطاقة «🍼🤍 صندوق البيبي وتجهيزات المولود (Baby Found Box)» #babyFoundBoxCard المخفية افتراضياً والمفعّلة تلقائياً في وضع الحمل بـ 3 أركان: قائمة الصندوق والتجهيزات، الأسماء المقترحة وكبسولة الذكريات، وحصالة صندوق البيبي، مع الحفاظ الكامل على ترقيات v56 السابقة) | 5358 | 336.66 KB |
-| 2 | [`styles.css`](#2-stylescss) | تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات v57: مبدّل وضع الدورة والحمل .cycle-mode-switcher، بطاقة صندوق البيبي الدافئة .baby-found-box-card وأركانها الثلاثة وبطاقة حصالة البيبي داخل الميزانية .hb-baby-fund-card بتصميم متجاوب بالكامل | 9009 | 198.46 KB |
-| 3 | [`js/core.js`](#3-jscorejs) | النواة الأساسية للتطبيق، الحالة الافتراضية v57 (إضافة health.cycleMode وhealth.babyFoundBox بما فيها forceShowBox، savingsGoal، savedAmount، suggestedNames، keepsakeNotes، وقائمة items الافتراضية الـ 5، مع إضافة babyFoundBoxCard إلى COLLAPSIBLE_CARD_IDS وشريط ملخص الطيّ الذكي) | 4160 | 187.59 KB |
-| 4 | [`js/planner-spiritual.js`](#4-jsplanner-spiritualjs) | المخطط اليومي والأسبوعي، نظام أكاديميتي ومسارات التطوير (المسارات الأربعة، مختبر تفعيل اللغات، محاور ومهام متجر أوراد البنفسج الخمسة، وخطة الدورات والشهادات والدورات الحرة)، مواقيت صلاة الأحساء، والتقويم الهجري الجعفري (-1 يوم) | 4259 | 193.19 KB |
-| 5 | [`js/home-finance.js`](#5-jshome-financejs) | إدارة البيت، العناية بالقطة والطبيعة، المحفظة المزدوجة، بطاقة ميزانية البيت ودخل زوجي (ترقية v57: ربط بطاقة «🍼 حصالة صندوق البيبي» المشروطة بوضع الحمل أو التهيئة المسبقة داخل مجموعة المخصصات الدورية مع مزامنة فورية للرصيد والهدف بين تبويبي ماليتي وصحتي)، وتقرير التقدم الشهري | 3417 | 156.54 KB |
-| 6 | [`js/kitchen-coffee.js`](#6-jskitchen-coffeejs) | المطبخ، جداول الوجبات، منظّم خطة الأخصائي والتجهيز المسبق، مكتبتي التفاعلية، السعرات، الساوردو، وتوحيد أزرار الطيّ في #pickyEaterCard و[data-calories-card] و#foodWisdomCard كأيقونات صغيرة (▾/▴) في الزاوية اليسرى العلوية | 7366 | 343.58 KB |
-| 7 | [`js/health-lifestyle.js`](#7-jshealth-lifestylejs) | الصحة والمكملات، ترقية v57: مبدّل وضع الدورة/التخطيط/الحمل وزر التهيئة المسبقة الاختياري، ونظام بطاقة «🍼🤍 صندوق البيبي وتجهيزات المولود (Baby Found Box)» الكامل (مؤشر الجاهزية، تصفية المراحل، النقل الفوري لقائمة المقاضي الذكية، الأسماء المقترحة وكبسولة الذكريات بالتاريخ، وحصالة البيبي المتزامنة مع ماليتي)، سجل InBody، قائمة العناية الدورية، ومختبر العناية الطبيعية | 5519 | 260.42 KB |
+| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق (ترقية v59: إضافة صندوق مراجعة منتجات INCI الواردة #inciInboxReviewBox، فلتر حالات امتلاك منتجات العناية #skincareStatusFilterBar (متوفر عندي / أخطط للشراء / يُنصح به لـ...)، وخيارات الهدف العلاجي التلقائي/اليدوي، مع جميع ترقيات v58 وv57 السابقة) | 5443 | 343.13 KB |
+| 2 | [`styles.css`](#2-stylescss) | تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات v59: صندوق مراجعة INCI الواردة .inci-inbox-review-box وفلتر حالات الامتلاك .skincare-status-filter-bar وبطاقة التوصية .skin-rec-for-note، بالإضافة إلى تنسيقات v58 وv57 | 9224 | 203.38 KB |
+| 3 | [`js/core.js`](#3-jscorejs) | النواة الأساسية للتطبيق، الحالة الافتراضية v59 (إضافة skincareProtocol.activeStatusFilter وinciInboxPending بجانب urticariaTriggers وeczemaTriggers وavoidedProducts وحالة صندوق البيبي babyFoundBox) | 4170 | 187.96 KB |
+| 4 | [`js/planner-spiritual.js`](#4-jsplanner-spiritualjs) | المخطط اليومي والأسبوعي، نظام أكاديميتي ومسارات التطوير، ربط شريط التواريخ الموحد والمؤشر الفلكي #moonScorpioBadge و#eveningSummaryCard الحي، مواقيت صلاة الأحساء، والتقويم الهجري الجعفري (-1 يوم) | 4255 | 193.08 KB |
+| 5 | [`js/home-finance.js`](#5-jshome-financejs) | إدارة البيت، العناية بالقطة والطبيعة، المحفظة المزدوجة، بطاقة ميزانية البيت ودخل زوجي (مع الربط المشروط لحصالة صندوق البيبي داخل المخصصات الدورية)، وتقرير التقدم الشهري | 3417 | 156.54 KB |
+| 6 | [`js/kitchen-coffee.js`](#6-jskitchen-coffeejs) | المطبخ، جداول الوجبات، منظّم خطة الأخصائي والتجهيز المسبق، مكتبتي التفاعلية، فاحص المكونات الذكي المزدوج ضد مهيّجات الأرتيكاريا والإكزيما كلٌ على حدة، وعرض شارات الأمان في قائمة المقاضي | 7400 | 345.65 KB |
+| 7 | [`js/health-lifestyle.js`](#7-jshealth-lifestylejs) | الصحة والمكملات، ترقية v59: تصنيف حالات امتلاك منتجات العناية (owned / wishlist / recommended مع خانة لمن يُنصح به) وفلتر سريع بينها، دالة detectProductTreatmentCategory للتصنيف العلاجي التلقائي بـ 6 فئات مع التعديل اليدوي، وصندوق مراجعة INCI Beauty الفوري (destination: inbox / safety: auto) بأزرار قرار سريعة بضغطة واحدة، بالإضافة إلى فصل مهيّجات الأرتيكاريا والإكزيما وصندوق البيبي | 6148 | 290.78 KB |
 | 8 | [`spiritual-data.js`](#8-spiritual-datajs) | بيانات التقويم الهجري الثلاثي، الأدعية والزيارات والأذكار، السور القصيرة، الدليل الفقهي الجعفري المختصر، والمناسبات الدينية | 959 | 90.07 KB |
-| 9 | [`sync.js`](#9-syncjs) | طبقة التخزين المحلي (SCHEMA_VERSION = 15)، حفظ ومزامنة وترحيل health.cycleMode وhealth.babyFoundBox بشكل آمن دون حذف أي بيانات سابقة، بالإضافة إلى جميع ترقيات state.study وhouseholdBudget، اللقطات التلقائية، وتصدير/استيراد JSON | 1649 | 74.28 KB |
-| 10 | [`sw.js`](#10-swjs) | ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v57) | 59 | 1.48 KB |
+| 9 | [`sync.js`](#9-syncjs) | طبقة التخزين المحلي (SCHEMA_VERSION = 15)، حفظ ومزامنة وترحيل حقول v59 في skincareProtocol (status، recommendedFor، treatmentCategory، url، activeStatusFilter، inciInboxPending) وurticariaTriggers/eczemaTriggers/avoidedProducts وhealth.babyFoundBox بأمان دون حذف أي بيانات سابقة | 1688 | 76.31 KB |
+| 10 | [`sw.js`](#10-swjs) | ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v59) | 59 | 1.48 KB |
 | 11 | [`manifest.json`](#11-manifestjson) | إعدادات تطبيق الويب التقدمي (PWA Manifest) والأيقونات | 27 | 0.76 KB |
 
 ---
@@ -28,8 +28,8 @@
 ## 1. index.html
 
 - **المسار:** `index.html`
-- **الوصف:** الهيكل الرئيسي وواجهات التطبيق (ترقية v57: إضافة مبدّل وضع الدورة/التخطيط/الحمل #cycleModeSwitcher وزر «🍼 فتح صندوق التهيئة المسبق (اختياري)» في بطاقة الدورة والحمل، وإضافة بطاقة «🍼🤍 صندوق البيبي وتجهيزات المولود (Baby Found Box)» #babyFoundBoxCard المخفية افتراضياً والمفعّلة تلقائياً في وضع الحمل بـ 3 أركان: قائمة الصندوق والتجهيزات، الأسماء المقترحة وكبسولة الذكريات، وحصالة صندوق البيبي، مع الحفاظ الكامل على ترقيات v56 السابقة)
-- **عدد الأسطر:** 5358 سطر | **الحجم:** 336.66 KB
+- **الوصف:** الهيكل الرئيسي وواجهات التطبيق (ترقية v59: إضافة صندوق مراجعة منتجات INCI الواردة #inciInboxReviewBox، فلتر حالات امتلاك منتجات العناية #skincareStatusFilterBar (متوفر عندي / أخطط للشراء / يُنصح به لـ...)، وخيارات الهدف العلاجي التلقائي/اليدوي، مع جميع ترقيات v58 وv57 السابقة)
+- **عدد الأسطر:** 5443 سطر | **الحجم:** 343.13 KB
 
 ```html
 <!DOCTYPE html>
@@ -128,7 +128,7 @@
           <img src="./icon-light.png" alt="AuraFlow" class="brand-icon" />
           <div>
             <h1 class="brand-title">AuraFlow</h1>
-            <p class="brand-subtitle" id="todayGreeting">مساحتك اللطيفة للتوازن والإنجاز بهدوء ✨</p>
+            <p class="brand-subtitle" id="todayGreeting">مساحتكِ اللطيفة للتوازن والإنجاز بهدوء ✨</p>
           </div>
         </div>
 
@@ -299,34 +299,62 @@
 
     <!-- ==================== TAB 0: BENTO OVERVIEW ==================== -->
     <section class="section-view active" id="tab-overview">
-      <!-- Top Smart Bar: Next Step Now (⚡ الخطوة القادمة الآن) + Iron/Coffee 2h Conflict Alert -->
-      <article class="next-step-now-bar glass-card featured mb-12" id="nextStepNowBar" aria-live="polite">
-        <div class="next-step-top-row">
-          <div class="next-step-now-main">
-            <span class="next-step-badge">⚡ الخطوة القادمة الآن</span>
-            <div class="next-step-text-wrap">
-              <strong id="nextStepNowTitle">جاري تحديد خطوتكِ القادمة...</strong>
-              <div class="next-step-meta" id="nextStepNowMeta"></div>
+      <!-- 1. Top Command Strip: Next Step Now (Right) + Next Prayer Countdown (Left) -->
+      <div class="overview-top-command-strip mb-12">
+        <article class="next-step-now-bar glass-card featured" id="nextStepNowBar" aria-live="polite">
+          <div class="next-step-top-row">
+            <div class="next-step-now-main">
+              <span class="next-step-badge">⚡ الخطوة القادمة الآن</span>
+              <div class="next-step-text-wrap">
+                <strong id="nextStepNowTitle">جاري تحديد خطوتكِ القادمة...</strong>
+                <div class="next-step-meta" id="nextStepNowMeta"></div>
+              </div>
+            </div>
+            <div class="next-step-actions">
+              <button type="button" class="btn btn-sm btn-mint" id="nextStepDoneBtn">✓ إنجاز الآن</button>
+              <button type="button" class="btn btn-sm btn-sky" id="nextStepTimerBtn" title="تشغيل مؤقت تركيز 5 دقائق لهذه الخطوة">⏱️ 5 د</button>
+              <button type="button" class="btn btn-sm" data-goto="planner" title="الانتقال إلى روتيني اليومي">الروتين ←</button>
             </div>
           </div>
-          <div class="next-step-actions">
-            <button type="button" class="btn btn-sm btn-mint" id="nextStepDoneBtn">✓ إنجاز الآن</button>
-            <button type="button" class="btn btn-sm btn-sky" id="nextStepTimerBtn" title="تشغيل مؤقت تركيز 5 دقائق لهذه الخطوة">⏱️ 5 د</button>
-            <button type="button" class="btn btn-sm" data-goto="planner" title="الانتقال إلى روتيني اليومي">📋 الروتين</button>
+          <div class="iron-coffee-alert-strip hidden" id="ironCoffeeAlertStrip" role="status" aria-live="polite">
+            <div class="iron-coffee-alert-main">
+              <span class="iron-alert-icon" id="ironCoffeeAlertIcon">🩸⏳</span>
+              <div class="iron-coffee-alert-text">
+                <strong id="ironCoffeeAlertTitle">تنبيه تعارض الحديد والقهوة</strong>
+                <span id="ironCoffeeAlertSub">يُؤجّل شرب قهوة مايكرو والألبان حتى انتهاء الساعتين لضمان امتصاص الحديد</span>
+              </div>
+            </div>
+            <div class="iron-coffee-alert-right">
+              <span class="iron-countdown-pill" id="ironCoffeeCountdown">02:00:00</span>
+              <button type="button" class="btn btn-sm" id="clearIronTimerBtn" title="إلغاء عداد الحديد">✕</button>
+            </div>
           </div>
+        </article>
+
+        <!-- Smart Compact Spiritual Strip (Next Prayer Countdown) -->
+        <article class="glass-card featured overview-spiritual-strip" id="nextPrayerStrip" data-overview-widget="spiritualStrip">
+          <div class="next-prayer-strip-inner">
+            <div class="next-prayer-info">
+              <span class="badge badge-mint" style="font-size:0.72rem;">🕌 الصلاة القادمة</span>
+              <strong id="overviewNextPrayerText">🕌 جاري حساب الصلاة القادمة...</strong>
+            </div>
+            <button type="button" class="btn btn-sm btn-mint" data-goto="planner">مخططي وروحي ←</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- 2. Quick Actions Strip (1-Second Actions) -->
+      <article class="glass-card quick-action-bar mb-12" id="quickActionsStrip" data-overview-widget="quickAction">
+        <div class="quick-action-title">
+          <span>⚡</span>
+          <strong>إجراءات سريعة في ثانية</strong>
         </div>
-        <div class="iron-coffee-alert-strip hidden" id="ironCoffeeAlertStrip" role="status" aria-live="polite">
-          <div class="iron-coffee-alert-main">
-            <span class="iron-alert-icon" id="ironCoffeeAlertIcon">🩸⏳</span>
-            <div class="iron-coffee-alert-text">
-              <strong id="ironCoffeeAlertTitle">تنبيه تعارض الحديد والقهوة</strong>
-              <span id="ironCoffeeAlertSub">يُؤجّل شرب قهوة مايكرو والألبان حتى انتهاء الساعتين لضمان امتصاص الحديد</span>
-            </div>
-          </div>
-          <div class="iron-coffee-alert-right">
-            <span class="iron-countdown-pill" id="ironCoffeeCountdown">02:00:00</span>
-            <button type="button" class="btn btn-sm" id="clearIronTimerBtn" title="إلغاء عداد الحديد">✕</button>
-          </div>
+        <div class="quick-action-btns">
+          <button type="button" class="btn btn-sm btn-sky" id="qaAddWaterBtn">+ 250 مل ماء 💧</button>
+          <button type="button" class="btn btn-sm btn-mint" id="qaSyncHealthBtn">🔄 مزامنة صحتي</button>
+          <button type="button" class="btn btn-sm btn-gold" id="qaQuickIdeaBtn">💡 فكرة سريعة</button>
+          <button type="button" class="btn btn-sm btn-plum" id="qaRandomStepBtn">🎲 خطوة 10 دقائق</button>
+          <button type="button" class="btn btn-sm btn-peach" id="qaMonthlyReportBtn">📊 التقرير الشهري</button>
         </div>
       </article>
 
@@ -353,8 +381,8 @@
         </div>
       </div>
 
-      <div class="bento-grid" id="overviewActiveGrid">
-
+      <div class="bento-grid overview-bento-grid" id="overviewActiveGrid">
+        <!-- Row 1: 3 Equal-Height Columns (Goals + Water + Kitten) -->
         <!-- Weekly Progress & Weekend Reward Card -->
         <article class="glass-card featured span-4" id="overviewGoalsCard" data-dynamic-card="goals" data-overview-widget="goals">
           <div class="card-head">
@@ -363,7 +391,7 @@
                 <svg width="38" height="38"><use href="#svg-panda"></use></svg>
               </div>
               <div>
-                <h2 class="card-title">تقدّم الأسبوع ومكافأة الويكند</h2>
+                <h2 class="card-title">🎯 تقدّم الأسبوع ومكافأة الويكند</h2>
                 <p class="card-sub">الوصول إلى 70% يفتح قسيمة المكافأة 🎁</p>
               </div>
             </div>
@@ -435,7 +463,7 @@
                 <svg width="38" height="38"><use href="#svg-kitten"></use></svg>
               </div>
               <div>
-                <h2 class="card-title" id="overviewCatCardTitle">بانتظار استلام قطتي 🐱</h2>
+                <h2 class="card-title" id="overviewCatCardTitle">🐱 بانتظار استلام قطتي</h2>
                 <p class="card-sub" id="overviewCatCardSub">وضع التجهيز والاستعداد</p>
               </div>
             </div>
@@ -448,38 +476,14 @@
           </div>
           <div id="overviewCatSummary" class="check-list"></div>
         </article>
-        <!-- Smart Compact Spiritual Strip (Next Prayer) -->
-        <article class="glass-card span-12 overview-spiritual-strip" id="overviewSpiritualStrip" data-overview-widget="spiritualStrip">
-          <div class="flex-between" style="flex-wrap:wrap; gap:10px;">
-            <div class="flex-gap" style="flex-wrap:wrap;">
-              <strong id="overviewNextPrayerText">🕌 جاري حساب الصلاة القادمة...</strong>
-            </div>
-            <button type="button" class="btn btn-sm btn-mint" data-goto="planner">🕌 مخططي وروحي ←</button>
-          </div>
-        </article>
 
-        <!-- Quick Action Bar (1-Second Actions) -->
-        <article class="glass-card span-12 quick-action-bar" id="quickActionBar" data-overview-widget="quickAction">
-          <div class="quick-action-title">
-            <span>⚡</span>
-            <strong>إجراءات سريعة في ثانية</strong>
-          </div>
-          <div class="quick-action-btns">
-            <button type="button" class="btn btn-sm btn-sky" id="qaAddWaterBtn">+ 250 مل ماء 💧</button>
-            <button type="button" class="btn btn-sm btn-mint" id="qaSyncHealthBtn">🔄 مزامنة صحتي</button>
-            <button type="button" class="btn btn-sm btn-gold" id="qaQuickIdeaBtn">💡 فكرة سريعة</button>
-            <button type="button" class="btn btn-sm btn-plum" id="qaRandomStepBtn">🎲 خطوة 10 دقائق</button>
-            <button type="button" class="btn btn-sm btn-peach" id="qaMonthlyReportBtn">📊 التقرير الشهري</button>
-          </div>
-        </article>
-
-        <!-- Automatic Health Summary Card (iPhone & Supabase) -->
-        <article class="glass-card featured span-12 overview-health-card" id="overviewHealthSummaryCard" data-overview-widget="healthSummary">
+        <!-- Row 2: Automatic Health Summary (8 cols) + Smart Daily Summary (4 cols) -->
+        <article class="glass-card featured span-8 overview-health-card" id="overviewHealthSummaryCard" data-overview-widget="healthSummary">
           <div class="card-head">
             <div class="card-title-wrap">
-              <div class="health-sync-emblem">⌚</div>
+              <div class="health-sync-emblem">🩺</div>
               <div>
-                <h2 class="card-title">ملخص صحتي التلقائي (من الآيفون و Supabase)</h2>
+                <h2 class="card-title">🩺 ملخص صحتي التلقائي (من الآيفون و Supabase)</h2>
                 <p class="card-sub">تحديث تلقائي للخطوات وساعات النوم في مكان واحد</p>
               </div>
             </div>
@@ -525,22 +529,24 @@
           </div>
         </article>
 
-        <!-- Smart Evening Summary Card (Auto-shown after 6:00 PM) -->
-        <article class="glass-card featured span-12 evening-summary-card hidden" id="eveningSummaryCard">
+        <!-- Smart Daily Summary Card (4 cols beside Health Summary) -->
+        <article class="glass-card featured span-4 evening-summary-card" id="eveningSummaryCard">
           <div class="card-head">
             <div class="card-title-wrap">
-              <div class="evening-emblem">🌆</div>
+              <div class="evening-emblem">✨</div>
               <div>
-                <h2 class="card-title">خلاصة اليوم الذكية ✨</h2>
-                <p class="card-sub">حصيلة يومكِ الهادئة — احفظيها في خزنة الامتنان بضغطة واحدة</p>
+                <h2 class="card-title">✨ خلاصة اليوم الذكية</h2>
+                <p class="card-sub">حصيلة يومكِ الهادئة بضغطة واحدة</p>
               </div>
             </div>
-            <button type="button" class="btn btn-sm btn-gold" id="saveEveningSummaryBtn">✨ حفظ في خزنة الامتنان</button>
           </div>
           <div class="evening-stats-row" id="eveningSummaryStats"></div>
+          <div class="mt-12">
+            <button type="button" class="btn btn-sm btn-gold" style="width:100%;" id="saveEveningSummaryBtn">✨ حفظ في خزنة الامتنان</button>
+          </div>
         </article>
 
-        <!-- Dual Wallet Quick Snapshot -->
+        <!-- Row 3: 3 Equal Columns (Finance + Cards & Gratitude + Upcoming & Academy) -->
         <article class="glass-card span-4 focus-secondary" data-overview-widget="finance">
           <div class="card-head">
             <div>
@@ -569,11 +575,10 @@
           </div>
         </article>
 
-        <!-- Date Night & Me-Time + Win Jar Snapshot -->
         <article class="glass-card span-4 focus-secondary" data-overview-widget="cards">
           <div class="card-head">
             <div>
-              <h2 class="card-title">🃏 بطاقة اليوم وخزنة الامتنان</h2>
+              <h2 class="card-title">💌 بطاقة اليوم وخزنة الامتنان</h2>
               <p class="card-sub">رفع المعنويات والترفيه اللطيف</p>
             </div>
           </div>
@@ -587,11 +592,10 @@
           </div>
         </article>
 
-        <!-- Upcoming Appointments & STEP Snapshot -->
         <article class="glass-card span-4" data-overview-widget="upcoming">
           <div class="card-head">
             <div>
-              <h2 class="card-title">📅 المواعيد القادمة وSTEP</h2>
+              <h2 class="card-title">🗓️ المواعيد القادمة وأكاديميتي</h2>
               <p class="card-sub">عدّ تنازلي واضح</p>
             </div>
             <button type="button" class="btn btn-sm" data-goto="health">الكل ←</button>
@@ -599,24 +603,8 @@
           <div id="overviewUpcomingList" class="check-list"></div>
         </article>
 
-        <!-- 9. SMART GOOGLE AI MODE INTEGRATION BAR -->
-        <article class="glass-card featured span-12 ai-bar focus-secondary" data-overview-widget="aiBar">
-          <div class="card-title-wrap">
-            <span style="font-size:1.55rem;">✨🤖</span>
-            <div>
-              <h2 class="card-title">الربط الذكي مع Google AI Mode</h2>
-              <p class="card-sub">ينسخ بياناتك الحالية تلقائياً ويفتح Google AI Mode بضغطة واحدة</p>
-            </div>
-          </div>
-          <div class="flex-gap">
-            <button type="button" class="btn btn-peach" id="aiSuggestDishesBtn">🍽️ اقتراح أطباق عالمية بالصور من جدولي</button>
-            <button type="button" class="btn btn-mint" id="aiMergeGroceriesBtn">🛒 دمج قائمة مشترياتي ومشتريات زوجي</button>
-            <button type="button" class="btn btn-gold" id="aiWeeklyReportBtn">📊 نسخ تقرير الأسبوع الشامل لتحليله</button>
-          </div>
-        </article>
-
-        <!-- Recent Quick Ideas Preview -->
-        <article class="glass-card span-7 focus-secondary" data-overview-widget="ideas">
+        <!-- Row 4: 2 Equal Columns (Quick Ideas + Wardrobe & Makeup) -->
+        <article class="glass-card span-6 focus-secondary" data-overview-widget="ideas">
           <div class="card-head">
             <div>
               <h2 class="card-title">💡 أفكاري السريعة المحفوظة</h2>
@@ -627,8 +615,7 @@
           <div id="ideasListPreview" class="flex-gap"></div>
         </article>
 
-        <!-- Wardrobe & Makeup Shopping/Renewal Quick Snapshot -->
-        <article class="glass-card span-5 focus-secondary" data-overview-widget="wardrobe">
+        <article class="glass-card span-6 focus-secondary" data-overview-widget="wardrobe">
           <div class="card-head">
             <div>
               <h2 class="card-title">🛍️💄 مواعيد الملابس والمكياج</h2>
@@ -642,6 +629,22 @@
           <div class="flex-between">
             <button type="button" class="btn btn-sm btn-gold" data-goto="vault">+ إضافة موعد شراء / تجديد</button>
             <span class="badge badge-plum" id="overviewWardrobeSummary">0 موعد شراء • 0 للجرد</span>
+          </div>
+        </article>
+
+        <!-- Row 5: Full-Width Bottom Bar (Google AI Mode Hub) -->
+        <article class="glass-card featured span-12 ai-bar focus-secondary" data-overview-widget="aiBar">
+          <div class="card-title-wrap">
+            <span style="font-size:1.55rem;">🤖✨</span>
+            <div>
+              <h2 class="card-title">🤖✨ الربط الذكي مع Google AI Mode</h2>
+              <p class="card-sub">ينسخ بياناتك الحالية تلقائياً ويفتح Google AI Mode بضغطة واحدة</p>
+            </div>
+          </div>
+          <div class="flex-gap">
+            <button type="button" class="btn btn-peach" id="aiSuggestDishesBtn">🍽️ اقتراح أطباق عالمية بالصور من جدولي</button>
+            <button type="button" class="btn btn-mint" id="aiMergeGroceriesBtn">🛒 دمج قائمة مشترياتي ومشتريات زوجي</button>
+            <button type="button" class="btn btn-gold" id="aiWeeklyReportBtn">📊 نسخ تقرير الأسبوع الشامل لتحليله</button>
           </div>
         </article>
       </div>
@@ -3844,30 +3847,91 @@
             <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
               <div>
                 <strong>📱 رفيق الصيدلية (INCI Beauty)</strong>
-                <div class="text-muted" style="font-size:0.78rem;">افحصي مكونات أي منتج وانسخي مهيّجات الأرتيكاريا أو اجلبي المنتجات الواردة تلقائياً</div>
+                <div class="text-muted" style="font-size:0.78rem;">افحصي مكونات أي منتج وانسخي مهيّجات الأرتيكاريا والإكزيما أو اجلبي المنتجات الواردة تلقائياً</div>
               </div>
               <div class="flex-gap" style="flex-wrap:wrap;">
                 <a href="https://incibeauty.com" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-gold" data-inci-open-btn>📷 فتح تطبيق INCI Beauty</a>
-                <button type="button" class="btn btn-sm btn-peach" data-inci-copy-triggers>📋 نسخ مهيّجات الأرتيكاريا للمطابقة</button>
+                <button type="button" class="btn btn-sm btn-peach" data-inci-copy-triggers>📋 نسخ مهيّجات الأرتيكاريا والإكزيما</button>
                 <button type="button" class="btn btn-sm btn-sky" data-inci-fetch-btn>🔄 جلب منتجات INCI الواردة</button>
               </div>
             </div>
           </div>
 
-          <!-- Urticaria Triggers / Irritants Guard List -->
-          <div class="glass-card-inner mb-12 urticaria-triggers-box" id="urticariaTriggersBox">
+          <!-- Instant INCI Beauty Inbox Review Box (Auto-shown when pending items arrive) -->
+          <div class="glass-card-inner mb-12 inci-inbox-review-box hidden" id="inciInboxReviewBox" aria-live="polite">
+            <div class="flex-between mb-10" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong>📥 صندوق مراجعة منتجات INCI الواردة</strong>
+                <div class="text-muted" style="font-size:0.78rem;">تم تحديد الهدف العلاجي تلقائياً — اختاري الحالة ومستوى الأمان بضغطة واحدة ✨</div>
+              </div>
+              <span class="badge badge-gold" id="inciInboxCountBadge">0 بانتظار القرار</span>
+            </div>
+            <div class="inci-inbox-list" id="inciInboxReviewList"></div>
+          </div>
+
+          <!-- Separated Triggers Guard Lists: Urticaria vs Eczema -->
+          <div class="skin-triggers-grid mb-12">
+            <!-- Urticaria Triggers -->
+            <div class="glass-card-inner urticaria-triggers-box" id="urticariaTriggersBox">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+                <div>
+                  <strong>🚨 مهيّجات الأرتيكاريا</strong>
+                  <div class="text-muted" style="font-size:0.78rem;">مكونات تسبب تهيّج الأرتيكاريا لديكِ — قابلة للإضافة والحذف</div>
+                </div>
+                <span class="badge badge-peach" id="urticariaTriggersCountBadge">3 مهيّجات</span>
+              </div>
+              <div class="flex-gap mb-8" id="urticariaTriggersList"></div>
+              <div class="form-row">
+                <input type="text" id="newUrticariaTriggerInput" placeholder="أضيفي مهيّج أرتيكاريا (مثلاً: الزيوت العطرية، البارابين)..." />
+                <button type="button" class="btn btn-sm btn-peach" style="flex:0 0 auto;" id="addUrticariaTriggerBtn">+ إضافة 🚨</button>
+              </div>
+            </div>
+
+            <!-- Eczema Triggers -->
+            <div class="glass-card-inner eczema-triggers-box" id="eczemaTriggersBox">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+                <div>
+                  <strong>🩹 مهيّجات الإكزيما</strong>
+                  <div class="text-muted" style="font-size:0.78rem;">مكونات تضعف حاجز البشرة وتهيّج الإكزيما — قابلة للإضافة والحذف</div>
+                </div>
+                <span class="badge badge-gold" id="eczemaTriggersCountBadge">5 مهيّجات</span>
+              </div>
+              <div class="flex-gap mb-8" id="eczemaTriggersList"></div>
+              <div class="form-row">
+                <input type="text" id="newEczemaTriggerInput" placeholder="أضيفي مهيّج إكزيما (مثلاً: الصابون القلوي، السلفات، الأحماض)..." />
+                <button type="button" class="btn btn-sm btn-gold" style="flex:0 0 auto;" id="addEczemaTriggerBtn">+ إضافة 🩹</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Avoided Products Reference (Unsuitable for Both Urticaria & Eczema) -->
+          <div class="glass-card-inner mb-12 avoided-products-box" id="avoidedProductsBox">
             <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
               <div>
-                <strong>🛡️ قائمة المهيّجات للأرتيكاريا (يُفضّل تجنبها)</strong>
-                <div class="text-muted" style="font-size:0.8rem;">مرجع سريع عند قراءة مكونات منتجات العناية والمكياج — قابلة للإضافة والحذف</div>
+                <strong>🚫 منتجات مرفوضة (غير مناسبة للاثنين)</strong>
+                <div class="text-muted" style="font-size:0.78rem;">مرجع سريع في الصيدلية — تُحفظ هنا تلقائياً عند اختيار «🔴 غير مناسب للاثنين» في INCI Beauty</div>
               </div>
-              <span class="badge badge-peach" id="urticariaTriggersCountBadge">3 مهيّجات</span>
+              <span class="badge badge-rose" id="avoidedProductsCountBadge">0 منتج مرفوض</span>
             </div>
-            <div class="flex-gap mb-8" id="urticariaTriggersList"></div>
+            <div class="avoided-products-list mb-10" id="avoidedProductsList"></div>
             <div class="form-row">
-              <input type="text" id="newUrticariaTriggerInput" placeholder="أضيفي مكوناً مهيّجاً للأرتيكاريا (مثلاً: الزيوت العطرية، اللانولين، البارابين)..." />
-              <button type="button" class="btn btn-sm btn-peach" style="flex:0 0 auto;" id="addUrticariaTriggerBtn">+ إضافة مهيّج 🛡️</button>
+              <input type="text" id="newAvoidedProdNameInput" placeholder="اسم منتج مرفوض (لا يناسب الأرتيكاريا ولا الإكزيما)..." />
+              <input type="text" id="newAvoidedProdReasonInput" placeholder="السبب (اختياري: عطور، كحول، سلفات...)" />
+              <button type="button" class="btn btn-sm" style="flex:0 0 auto;" id="addAvoidedProdBtn">+ حفظ كمرفوض 🚫</button>
             </div>
+          </div>
+
+          <!-- Smart Pharmacy & DIY Ingredient Checker (Urticaria vs Eczema) -->
+          <div class="glass-card-inner mb-12 skin-ingredient-checker-box" id="skinIngredientCheckerBox">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong>🔍 فاحص مكونات الصيدلية والخلطات (أرتيكاريا vs إكزيما)</strong>
+                <div class="text-muted" style="font-size:0.78rem;">الصقي مكونات أي منتج أو خلطة لمعرفة هل يهيّج الأرتيكاريا أم الإكزيما أم كليهما فوراً</div>
+              </div>
+              <button type="button" class="btn btn-sm btn-sky" id="runSkinIngredientCheckBtn">🔍 فحص المكونات</button>
+            </div>
+            <textarea id="skinIngredientCheckInput" rows="2" placeholder="الصقي هنا قائمة المكونات (مثلاً: Aqua, Parfum, Alcohol Denat, SLS, Glycolic Acid...) أو اسم منتج للتحقق..."></textarea>
+            <div class="mt-8" id="skinIngredientCheckResult"></div>
           </div>
 
           <!-- Care Plans Tabs + Add Custom Plan -->
@@ -3888,7 +3952,23 @@
           <div class="glass-card-inner mb-12">
             <div class="mb-8"><strong>🧴 إضافة منتج علاجي أو جمالي للبروتوكول</strong></div>
             <div class="form-row mb-8">
-              <input type="text" id="skinProdNameInput" placeholder="اسم المنتج (مثلاً: سيروم فيتامين C، كريم ريتينول، زيت بيو أويل)..." />
+              <input type="text" id="skinProdNameInput" placeholder="اسم المنتج (مثلاً: سيروم فيتامين C، كريم سيراميد، واقي شمس)..." />
+              <select id="skinProdStatusSelect" style="flex:0.75 1 155px;" title="حالة امتلاك المنتج">
+                <option value="owned">✅ متوفر عندي</option>
+                <option value="wishlist">🛍️ أخطط للشراء</option>
+                <option value="recommended">💡 يُنصح به لـ...</option>
+              </select>
+              <select id="skinProdTreatmentSelect" style="flex:0.95 1 190px;" title="الهدف العلاجي (تلقائي أو يدوي)">
+                <option value="auto">🧠 تحديد الهدف العلاجي تلقائياً</option>
+                <option value="eczema_barrier">🩹 تهدئة الإكزيما وترميم الحاجز</option>
+                <option value="urticaria_soothe">🌿 تهدئة الأرتيكاريا والبشرة الحساسة</option>
+                <option value="brightening">✨ تفتيح وتوحيد اللون وعلاج الآثار</option>
+                <option value="hydration_spf">💧 ترطيب وحماية يومية</option>
+                <option value="hair_nails">💇‍♀️ عناية الشعر والأظافر</option>
+                <option value="general">🧴 عناية عامة</option>
+              </select>
+            </div>
+            <div class="form-row mb-8">
               <select id="skinProdTypeSelect" style="flex:0.55 1 120px;">
                 <option value="سيروم 💧">سيروم 💧</option>
                 <option value="كريم 🧴">كريم 🧴</option>
@@ -3897,6 +3977,7 @@
                 <option value="مرطب / لوشن 🫧">مرطب / لوشن 🫧</option>
               </select>
               <select id="skinProdPlanSelect" style="flex:0.9 1 170px;"></select>
+              <input type="text" id="skinProdRecForInput" placeholder="لمن / لأي حالة يُنصح به؟ (اختياري)" style="flex:1 1 180px;" />
             </div>
             <div class="form-row">
               <select id="skinProdIngredientSelect" style="flex:1 1 180px;" title="المكون الفعّال للفحص الذكي ضد التعارضات">
@@ -3916,14 +3997,18 @@
                 <option value="thrice_weekly">📅 3 مرات أسبوعياً (مسائي)</option>
                 <option value="weekly">📅 مرة أسبوعياً</option>
               </select>
-              <select id="skinProdUrticariaSelect" style="flex:0.85 1 165px;" title="مستوى أمان المنتج للأرتيكاريا">
-                <option value="safe">🟢 آمن للأرتيكاريا</option>
-                <option value="caution">🟡 يُستخدم بحذر</option>
-                <option value="irritant">🔴 مهيّج / يُتجنب</option>
+              <select id="skinProdUrticariaSelect" style="flex:0.95 1 190px;" title="مستوى أمان المنتج للأرتيكاريا والإكزيما">
+                <option value="safe_both">🟢 آمن للأرتيكاريا والإكزيما</option>
+                <option value="safe_urticaria">🟡 آمن للأرتيكاريا فقط</option>
+                <option value="safe_eczema">🟠 آمن للإكزيما فقط</option>
+                <option value="avoid">🔴 غير مناسب للاثنين (تجنّب)</option>
               </select>
               <button type="button" class="btn btn-mint" style="flex:0 0 auto;" id="addSkinProdBtn">+ إضافة للبروتوكول ✨</button>
             </div>
           </div>
+
+          <!-- Skincare Ownership Status Quick Filter -->
+          <div class="skincare-status-filter-bar mb-12" id="skincareStatusFilterBar" role="group" aria-label="تصفية منتجات العناية حسب حالة الامتلاك"></div>
 
           <!-- Therapeutic Products List -->
           <div id="skincareProductsList" class="bento-grid skincare-products-grid"></div>
@@ -5397,8 +5482,8 @@
 ## 2. styles.css
 
 - **المسار:** `styles.css`
-- **الوصف:** تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات v57: مبدّل وضع الدورة والحمل .cycle-mode-switcher، بطاقة صندوق البيبي الدافئة .baby-found-box-card وأركانها الثلاثة وبطاقة حصالة البيبي داخل الميزانية .hb-baby-fund-card بتصميم متجاوب بالكامل
-- **عدد الأسطر:** 9009 سطر | **الحجم:** 198.46 KB
+- **الوصف:** تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات v59: صندوق مراجعة INCI الواردة .inci-inbox-review-box وفلتر حالات الامتلاك .skincare-status-filter-bar وبطاقة التوصية .skin-rec-for-note، بالإضافة إلى تنسيقات v58 وv57
+- **عدد الأسطر:** 9224 سطر | **الحجم:** 203.38 KB
 
 ```css
 /* ==========================================================================
@@ -7217,6 +7302,8 @@ body.focus-mode .triple-date-strip,
 body.focus-mode .header-occasion-card,
 body.focus-mode #overviewCompletedSection,
 body.focus-mode #overviewHealthSummaryCard,
+body.focus-mode #nextPrayerStrip,
+body.focus-mode #quickActionsStrip,
 body.focus-mode #overviewSpiritualStrip,
 body.focus-mode #quickActionBar,
 body.focus-mode #eveningSummaryCard,
@@ -14410,6 +14497,219 @@ body.focus-mode .unified-date-bar {
   }
 }
 
+/* ==========================================================================
+   Overview Top Command Strip & Balanced Bento Grid Alignment
+   ========================================================================== */
+.overview-top-command-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.overview-top-command-strip > .glass-card {
+  margin-bottom: 0 !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.next-prayer-strip-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.next-prayer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.overview-bento-grid {
+  align-items: stretch;
+}
+
+.overview-bento-grid > .glass-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.overview-bento-grid > .glass-card > .mt-12:last-child,
+.overview-bento-grid > .glass-card > .flex-between:last-child {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+@media (max-width: 960px) {
+  .overview-top-command-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   v58: Separated Urticaria vs Eczema Triggers, Avoided List & 4-State Badges
+   ========================================================================== */
+.skin-triggers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.eczema-triggers-box {
+  border-color: rgba(212, 165, 116, 0.45);
+}
+
+.eczema-trigger-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(240, 178, 92, 0.16);
+  border: 1px solid rgba(224, 152, 68, 0.42);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.avoided-products-box {
+  border-color: rgba(224, 118, 128, 0.45);
+  background: linear-gradient(135deg, rgba(255, 240, 242, 0.58), rgba(255, 246, 244, 0.48));
+}
+
+[data-theme="dark-pastel"] .avoided-products-box {
+  background: linear-gradient(135deg, rgba(64, 34, 42, 0.58), rgba(50, 32, 42, 0.52));
+  border-color: rgba(235, 130, 140, 0.32);
+}
+
+.avoided-products-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.avoided-prod-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: 12px;
+  border: 1px solid rgba(224, 118, 128, 0.35);
+  background: rgba(255, 255, 255, 0.55);
+  flex-wrap: wrap;
+}
+
+[data-theme="dark-pastel"] .avoided-prod-row {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.badge-eczema-only {
+  background: rgba(242, 156, 78, 0.22);
+  border: 1px solid rgba(230, 134, 46, 0.5);
+  color: var(--text-primary);
+}
+
+.skin-check-result-card {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.skin-check-result-card.is-safe {
+  background: rgba(132, 206, 174, 0.16);
+  border-color: rgba(96, 178, 142, 0.45);
+}
+
+.skin-check-result-card.is-warn {
+  background: rgba(236, 142, 148, 0.16);
+  border-color: rgba(220, 112, 122, 0.45);
+}
+
+@media (max-width: 820px) {
+  .skin-triggers-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   v59: Skincare Ownership Status, Treatment Auto-Category & INCI Inbox Review
+   ========================================================================== */
+.inci-inbox-review-box {
+  border-color: rgba(212, 175, 55, 0.55);
+  background: linear-gradient(135deg, rgba(255, 250, 238, 0.72), rgba(244, 249, 255, 0.62));
+}
+
+[data-theme="dark-pastel"] .inci-inbox-review-box {
+  background: linear-gradient(135deg, rgba(54, 48, 38, 0.68), rgba(38, 46, 58, 0.65));
+  border-color: rgba(212, 175, 55, 0.38);
+}
+
+.inci-inbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.inci-inbox-item {
+  padding: 11px 13px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.58);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+[data-theme="dark-pastel"] .inci-inbox-item {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.inci-decision-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.skincare-status-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.skin-status-pill-btn,
+.skin-treatment-pill-btn {
+  cursor: pointer;
+  border: 1px solid var(--glass-border);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.skin-status-pill-btn:hover,
+.skin-treatment-pill-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--gold);
+}
+
+.skin-rec-for-note {
+  margin-top: 6px;
+  padding: 5px 9px;
+  border-radius: 10px;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px dashed rgba(212, 175, 55, 0.45);
+  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
 ```
 
 ---
@@ -14417,8 +14717,8 @@ body.focus-mode .unified-date-bar {
 ## 3. js/core.js
 
 - **المسار:** `js/core.js`
-- **الوصف:** النواة الأساسية للتطبيق، الحالة الافتراضية v57 (إضافة health.cycleMode وhealth.babyFoundBox بما فيها forceShowBox، savingsGoal، savedAmount، suggestedNames، keepsakeNotes، وقائمة items الافتراضية الـ 5، مع إضافة babyFoundBoxCard إلى COLLAPSIBLE_CARD_IDS وشريط ملخص الطيّ الذكي)
-- **عدد الأسطر:** 4160 سطر | **الحجم:** 187.59 KB
+- **الوصف:** النواة الأساسية للتطبيق، الحالة الافتراضية v59 (إضافة skincareProtocol.activeStatusFilter وinciInboxPending بجانب urticariaTriggers وeczemaTriggers وavoidedProducts وحالة صندوق البيبي babyFoundBox)
+- **عدد الأسطر:** 4170 سطر | **الحجم:** 187.96 KB
 
 ```javascript
 /* ==========================================================================
@@ -15159,6 +15459,21 @@ window.AuraApp = (() => {
       ],
       skincareProtocol: {
         activePlanFilter: 'all',
+        activeStatusFilter: 'all',
+        inciInboxPending: [],
+        urticariaTriggers: [
+          'العطور القوية (Fragrance/Parfum)',
+          'الكحول المجفف',
+          'المقشرات القاسية'
+        ],
+        eczemaTriggers: [
+          'العطور الصناعية',
+          'الصابون القلوي / السلفات (SLS)',
+          'الكحول المجفف',
+          'الجفاف الشديد',
+          'الأحماض القوية'
+        ],
+        avoidedProducts: [],
         plans: [
           { id: 'plan-spots', title: 'تفتيح البقع الداكنة والتصبغات ✨', goal: 'توحيد لون البشرة وتخفيف التصبغات تدريجياً' },
           { id: 'plan-stretch', title: 'علاج علامات التمدد وترطيب الجسم العميق 🧴', goal: 'تعزيز مرونة الجلد وترطيبه بعمق يومياً' },
@@ -18481,14 +18796,9 @@ window.AuraApp = (() => {
       console.warn('Auto daily reset error:', err);
     }
 
-    // Greeting Date
-    try {
-      const dateFmt = new Intl.DateTimeFormat('ar-SA', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
-      if ($('#todayGreeting')) {
-        $('#todayGreeting').textContent = `${dateFmt} — مساحتك اللطيفة للتوازن والإنجاز بهدوء ✨`;
-      }
-    } catch (err) {
-      console.warn('Greeting date error:', err);
+    // Clean Welcome Subtitle (Gregorian date is shown exclusively in the unified date strip)
+    if ($('#todayGreeting')) {
+      $('#todayGreeting').textContent = 'مساحتكِ اللطيفة للتوازن والإنجاز بهدوء ✨';
     }
 
     try {
@@ -18588,8 +18898,8 @@ window.AuraApp = (() => {
 ## 4. js/planner-spiritual.js
 
 - **المسار:** `js/planner-spiritual.js`
-- **الوصف:** المخطط اليومي والأسبوعي، نظام أكاديميتي ومسارات التطوير (المسارات الأربعة، مختبر تفعيل اللغات، محاور ومهام متجر أوراد البنفسج الخمسة، وخطة الدورات والشهادات والدورات الحرة)، مواقيت صلاة الأحساء، والتقويم الهجري الجعفري (-1 يوم)
-- **عدد الأسطر:** 4259 سطر | **الحجم:** 193.19 KB
+- **الوصف:** المخطط اليومي والأسبوعي، نظام أكاديميتي ومسارات التطوير، ربط شريط التواريخ الموحد والمؤشر الفلكي #moonScorpioBadge و#eveningSummaryCard الحي، مواقيت صلاة الأحساء، والتقويم الهجري الجعفري (-1 يوم)
+- **عدد الأسطر:** 4255 سطر | **الحجم:** 193.08 KB
 
 ```javascript
 /* ==========================================================================
@@ -18731,22 +19041,18 @@ window.AuraApp = (() => {
       $('#overviewHealthSleepVal').textContent = `${sleepVal} ساعة`;
     }
 
-    // Smart Evening Summary Card (auto-visible after 6:00 PM)
+    // Smart Daily Summary Card (always visible alongside Health Summary in Row 2)
     const eveningCard = $('#eveningSummaryCard');
     const eveningStats = $('#eveningSummaryStats');
     if (eveningCard && eveningStats) {
-      const hour = new Date().getHours();
-      const showEvening = hour >= 18;
-      eveningCard.classList.toggle('hidden', !showEvening);
-      if (showEvening) {
-        const tasbihToday = (App.state.spiritual && App.state.spiritual.tasbihCount) || 0;
-        eveningStats.innerHTML = `
-          <span class="badge badge-sky">👟 الخطوات: ${stepsVal.toLocaleString('ar-SA')}</span>
-          <span class="badge badge-mint">💧 الماء: ${wMl >= 1000 ? (wMl / 1000).toFixed(2) + ' لتر' : wMl + ' مل'}</span>
-          <span class="badge badge-gold">🎯 الأهداف: ${doneCount} / ${visibleGoals.length}</span>
-          <span class="badge badge-plum">📿 التسبيحات: ${tasbihToday}</span>
-        `;
-      }
+      eveningCard.classList.remove('hidden');
+      const tasbihToday = (App.state.spiritual && App.state.spiritual.tasbihCount) || 0;
+      eveningStats.innerHTML = `
+        <span class="badge badge-sky">👟 الخطوات: ${stepsVal.toLocaleString('ar-SA')}</span>
+        <span class="badge badge-mint">💧 الماء: ${wMl >= 1000 ? (wMl / 1000).toFixed(2) + ' لتر' : wMl + ' مل'}</span>
+        <span class="badge badge-gold">🎯 الأهداف: ${doneCount} / ${visibleGoals.length}</span>
+        <span class="badge badge-plum">📿 التسبيحات: ${tasbihToday}</span>
+      `;
     }
 
     // Dynamic Overview: move completed daily cards to bottom "منجزات اليوم" section
@@ -22858,7 +23164,7 @@ window.AuraApp = (() => {
 ## 5. js/home-finance.js
 
 - **المسار:** `js/home-finance.js`
-- **الوصف:** إدارة البيت، العناية بالقطة والطبيعة، المحفظة المزدوجة، بطاقة ميزانية البيت ودخل زوجي (ترقية v57: ربط بطاقة «🍼 حصالة صندوق البيبي» المشروطة بوضع الحمل أو التهيئة المسبقة داخل مجموعة المخصصات الدورية مع مزامنة فورية للرصيد والهدف بين تبويبي ماليتي وصحتي)، وتقرير التقدم الشهري
+- **الوصف:** إدارة البيت، العناية بالقطة والطبيعة، المحفظة المزدوجة، بطاقة ميزانية البيت ودخل زوجي (مع الربط المشروط لحصالة صندوق البيبي داخل المخصصات الدورية)، وتقرير التقدم الشهري
 - **عدد الأسطر:** 3417 سطر | **الحجم:** 156.54 KB
 
 ```javascript
@@ -26286,8 +26592,8 @@ window.AuraApp = (() => {
 ## 6. js/kitchen-coffee.js
 
 - **المسار:** `js/kitchen-coffee.js`
-- **الوصف:** المطبخ، جداول الوجبات، منظّم خطة الأخصائي والتجهيز المسبق، مكتبتي التفاعلية، السعرات، الساوردو، وتوحيد أزرار الطيّ في #pickyEaterCard و[data-calories-card] و#foodWisdomCard كأيقونات صغيرة (▾/▴) في الزاوية اليسرى العلوية
-- **عدد الأسطر:** 7366 سطر | **الحجم:** 343.58 KB
+- **الوصف:** المطبخ، جداول الوجبات، منظّم خطة الأخصائي والتجهيز المسبق، مكتبتي التفاعلية، فاحص المكونات الذكي المزدوج ضد مهيّجات الأرتيكاريا والإكزيما كلٌ على حدة، وعرض شارات الأمان في قائمة المقاضي
+- **عدد الأسطر:** 7400 سطر | **الحجم:** 345.65 KB
 
 ```javascript
 /* ==========================================================================
@@ -30572,7 +30878,7 @@ window.AuraApp = (() => {
       issues.push({ ingredient, reason, suggestion });
     };
 
-    const spTriggers =
+    const spUrtTriggers =
       (App.state.health &&
         App.state.health.skincareProtocol &&
         Array.isArray(App.state.health.skincareProtocol.urticariaTriggers) &&
@@ -30580,44 +30886,71 @@ window.AuraApp = (() => {
         ? App.state.health.skincareProtocol.urticariaTriggers
         : ['العطور القوية (Fragrance/Parfum)', 'الكحول المجفف', 'المقشرات القاسية'];
 
-    // 1. Check user's urticaria triggers across all books (especially diyCare)
-    spTriggers.forEach((trig) => {
-      const trigStr = String(trig || '').trim();
-      if (!trigStr) return;
-      const trigLower = trigStr.toLowerCase();
-      // Extract clean core tokens (ignore short connectors and parentheses)
-      const tokens = trigLower
-        .replace(/[()\/،,]/g, ' ')
-        .split(/\s+/)
-        .map((t) => t.replace(/^ال/, '').trim())
-        .filter((t) => t.length >= 3 && !['القوية', 'المجفف', 'القاسية', 'قوية', 'مجفف', 'قاسية'].includes(t));
+    const spEczTriggers =
+      (App.state.health &&
+        App.state.health.skincareProtocol &&
+        Array.isArray(App.state.health.skincareProtocol.eczemaTriggers) &&
+        App.state.health.skincareProtocol.eczemaTriggers.length)
+        ? App.state.health.skincareProtocol.eczemaTriggers
+        : ['العطور الصناعية', 'الصابون القلوي / السلفات (SLS)', 'الكحول المجفف', 'الجفاف الشديد', 'الأحماض القوية'];
 
-      lines.forEach((line) => {
-        const lineLower = line.toLowerCase();
-        const isNegated =
-          lineLower.includes('غير معطر') ||
-          lineLower.includes('بدون عطر') ||
-          lineLower.includes('خالٍ من العطور') ||
-          lineLower.includes('خالي من العطور') ||
-          lineLower.includes('خالية من العطور') ||
-          lineLower.includes('بدون كحول') ||
-          lineLower.includes('خالٍ من الكحول') ||
-          lineLower.includes('خالي من الكحول') ||
-          lineLower.includes('fragrance-free') ||
-          lineLower.includes('alcohol-free');
-        if (isNegated) return;
+    const isLineNegated = (lineLower) =>
+      lineLower.includes('غير معطر') ||
+      lineLower.includes('بدون عطر') ||
+      lineLower.includes('خالٍ من العطور') ||
+      lineLower.includes('خالي من العطور') ||
+      lineLower.includes('خالية من العطور') ||
+      lineLower.includes('بدون كحول') ||
+      lineLower.includes('خالٍ من الكحول') ||
+      lineLower.includes('خالي من الكحول') ||
+      lineLower.includes('fragrance-free') ||
+      lineLower.includes('alcohol-free') ||
+      lineLower.includes('sulfate-free');
 
-        const matched =
-          lineLower.includes(trigLower) ||
-          tokens.some((tok) => lineLower.includes(tok));
-        if (matched) {
-          addIssue(
-            trigStr,
-            'مسجّل ضمن مهيّجات الأرتيكاريا لديكِ',
-            bookKey === 'diyCare' ? 'زيت الجوجوبا أو زيت اللوز الحلو أو ماء الورد النقي' : 'استبدليه بمكون لطيف وآمن لبشرتكِ وجسمكِ'
-          );
-        }
+    const matchTriggersOnLines = (triggers) => {
+      const hits = new Set();
+      triggers.forEach((trig) => {
+        const trigStr = String(trig || '').trim();
+        if (!trigStr) return;
+        const trigLower = trigStr.toLowerCase();
+        const tokens = trigLower
+          .replace(/[()\/،,]/g, ' ')
+          .split(/\s+/)
+          .map((t) => t.replace(/^ال/, '').trim())
+          .filter((t) => t.length >= 3 && !['القوية', 'المجفف', 'القاسية', 'قوية', 'مجفف', 'قاسية', 'الصناعية', 'الشديد', 'القلوي'].includes(t));
+
+        lines.forEach((line) => {
+          const lineLower = line.toLowerCase();
+          if (isLineNegated(lineLower)) return;
+          if (lineLower.includes(trigLower) || tokens.some((tok) => lineLower.includes(tok))) {
+            hits.add(trigStr);
+          }
+        });
       });
+      return Array.from(hits);
+    };
+
+    // 1. Check user's Urticaria & Eczema triggers separately and detect overlap
+    const urtMatches = matchTriggersOnLines(spUrtTriggers);
+    const eczMatches = matchTriggersOnLines(spEczTriggers);
+    const eczLowerSet = new Set(eczMatches.map((x) => x.toLowerCase()));
+    const urtLowerSet = new Set(urtMatches.map((x) => x.toLowerCase()));
+
+    urtMatches.forEach((trigStr) => {
+      const alsoEcz = eczLowerSet.has(trigStr.toLowerCase());
+      addIssue(
+        trigStr,
+        alsoEcz ? '🚨🩹 يهيّج الأرتيكاريا والإكزيما معاً' : '🚨 يهيّج الأرتيكاريا لديكِ',
+        bookKey === 'diyCare' ? 'زيت الجوجوبا أو زيت اللوز الحلو أو ماء الورد النقي' : 'استبدليه بمكون لطيف وآمن لبشرتكِ وجسمكِ'
+      );
+    });
+    eczMatches.forEach((trigStr) => {
+      if (urtLowerSet.has(trigStr.toLowerCase())) return;
+      addIssue(
+        trigStr,
+        '🩹 يهيّج الإكزيما ويضعف حاجز البشرة',
+        bookKey === 'diyCare' ? 'سيراميد، بانثينول، زبدة شيا خام غير معطرة، أو جلسرين نقي' : 'استبدليه بمكون مرطّب ولطيف خالٍ من العطور والسلفات'
+      );
     });
 
     // 2. Check common DIY care & perfume irritants
@@ -31529,15 +31862,22 @@ window.AuraApp = (() => {
             const catKey = inferGroceryCategory(g);
             const catLabel = SHOP_CAT_MAP[catKey] || '🥗 مقاضي المطبخ';
             const ownerLabel = g.owner === 'husband' ? '👨 زوجي' : '👩 لي';
+            const safetyMap = {
+              safe_both: { label: '🟢 آمن للأرتيكاريا والإكزيما', cls: 'badge-mint' },
+              safe_urticaria: { label: '🟡 آمن للأرتيكاريا فقط', cls: 'badge-gold' },
+              safe_eczema: { label: '🟠 آمن للإكزيما فقط', cls: 'badge-peach' }
+            };
+            const safetyInfo = g.safety && safetyMap[g.safety] ? safetyMap[g.safety] : null;
             return `
           <div class="check-item shop-check-item ${g.done ? 'checked' : ''}">
             <div class="check-left" data-shop-toggle="${g.id}">
               <span class="custom-check">${g.done ? '✓' : ''}</span>
               <div>
                 <div class="check-text">${escapeHtml(g.text)}</div>
-                <div class="flex-gap mt-4">
+                <div class="flex-gap mt-4" style="flex-wrap:wrap;">
                   <span class="badge badge-sky" style="font-size:0.72rem;">${catLabel}</span>
                   <span class="badge ${g.owner === 'husband' ? 'badge-gold' : 'badge-plum'}" style="font-size:0.72rem;">${ownerLabel}</span>
+                  ${safetyInfo ? `<span class="badge ${safetyInfo.cls}" style="font-size:0.72rem;">${safetyInfo.label}</span>` : ''}
                 </div>
               </div>
             </div>
@@ -33663,8 +34003,8 @@ window.AuraApp = (() => {
 ## 7. js/health-lifestyle.js
 
 - **المسار:** `js/health-lifestyle.js`
-- **الوصف:** الصحة والمكملات، ترقية v57: مبدّل وضع الدورة/التخطيط/الحمل وزر التهيئة المسبقة الاختياري، ونظام بطاقة «🍼🤍 صندوق البيبي وتجهيزات المولود (Baby Found Box)» الكامل (مؤشر الجاهزية، تصفية المراحل، النقل الفوري لقائمة المقاضي الذكية، الأسماء المقترحة وكبسولة الذكريات بالتاريخ، وحصالة البيبي المتزامنة مع ماليتي)، سجل InBody، قائمة العناية الدورية، ومختبر العناية الطبيعية
-- **عدد الأسطر:** 5519 سطر | **الحجم:** 260.42 KB
+- **الوصف:** الصحة والمكملات، ترقية v59: تصنيف حالات امتلاك منتجات العناية (owned / wishlist / recommended مع خانة لمن يُنصح به) وفلتر سريع بينها، دالة detectProductTreatmentCategory للتصنيف العلاجي التلقائي بـ 6 فئات مع التعديل اليدوي، وصندوق مراجعة INCI Beauty الفوري (destination: inbox / safety: auto) بأزرار قرار سريعة بضغطة واحدة، بالإضافة إلى فصل مهيّجات الأرتيكاريا والإكزيما وصندوق البيبي
+- **عدد الأسطر:** 6148 سطر | **الحجم:** 290.78 KB
 
 ```javascript
 /* ==========================================================================
@@ -34393,17 +34733,28 @@ window.AuraApp = (() => {
   };
 
   const URTICARIA_SAFETY_META = {
-    safe: { label: '🟢 آمن للأرتيكاريا', badgeClass: 'badge-urticaria-safe', next: 'caution' },
-    caution: { label: '🟡 يُستخدم بحذر', badgeClass: 'badge-urticaria-caution', next: 'irritant' },
-    irritant: { label: '🔴 مهيّج / يُتجنب', badgeClass: 'badge-urticaria-irritant', next: 'safe' }
+    safe_both: { label: '🟢 آمن للأرتيكاريا والإكزيما', badgeClass: 'badge-urticaria-safe', next: 'safe_urticaria' },
+    safe_urticaria: { label: '🟡 آمن للأرتيكاريا فقط', badgeClass: 'badge-urticaria-caution', next: 'safe_eczema' },
+    safe_eczema: { label: '🟠 آمن للإكزيما فقط', badgeClass: 'badge-eczema-only', next: 'avoid' },
+    avoid: { label: '🔴 غير مناسب للاثنين (تجنّب)', badgeClass: 'badge-urticaria-irritant', next: 'safe_both' }
+  };
+
+  const normalizeSkinSafetyKey = (val) => {
+    const k = String(val || '').trim().toLowerCase();
+    if (k === 'safe_both' || k === 'safe') return 'safe_both';
+    if (k === 'safe_urticaria' || k === 'caution') return 'safe_urticaria';
+    if (k === 'safe_eczema') return 'safe_eczema';
+    if (k === 'avoid' || k === 'irritant') return 'avoid';
+    return '';
   };
 
   const getUrticariaSafetyKey = (val, fallbackIng) => {
-    if (val && URTICARIA_SAFETY_META[val]) return val;
+    const norm = normalizeSkinSafetyKey(val);
+    if (norm && URTICARIA_SAFETY_META[norm]) return norm;
     if (fallbackIng === 'acids' || fallbackIng === 'retinol' || fallbackIng === 'exfoliant' || fallbackIng === 'benzoyl') {
-      return 'caution';
+      return 'safe_urticaria';
     }
-    return 'safe';
+    return 'safe_both';
   };
 
   const DEFAULT_URTICARIA_TRIGGERS = [
@@ -34411,6 +34762,66 @@ window.AuraApp = (() => {
     'الكحول المجفف',
     'المقشرات القاسية'
   ];
+
+  const DEFAULT_ECZEMA_TRIGGERS = [
+    'العطور الصناعية',
+    'الصابون القلوي / السلفات (SLS)',
+    'الكحول المجفف',
+    'الجفاف الشديد',
+    'الأحماض القوية'
+  ];
+
+  // v59: Skincare Ownership Status (`owned` | `wishlist` | `recommended`)
+  const SKINCARE_STATUS_META = {
+    owned: { label: '✅ متوفر عندي', badgeClass: 'badge-mint', next: 'wishlist' },
+    wishlist: { label: '🛍️ أخطط للشراء', badgeClass: 'badge-sky', next: 'recommended' },
+    recommended: { label: '💡 يُنصح به لـ...', badgeClass: 'badge-gold', next: 'owned' }
+  };
+
+  const normalizeProductStatus = (val) => {
+    const s = String(val || '').trim().toLowerCase();
+    if (s === 'wishlist' || s === 'recommended' || s === 'owned') return s;
+    return 'owned';
+  };
+
+  // v59: Smart Auto-Detector for Product Treatment Category
+  const TREATMENT_CATEGORY_META = {
+    eczema_barrier: { label: '🩹 تهدئة الإكزيما وترميم الحاجز', badgeClass: 'badge-peach', next: 'urticaria_soothe' },
+    urticaria_soothe: { label: '🌿 تهدئة الأرتيكاريا والبشرة الحساسة', badgeClass: 'badge-mint', next: 'brightening' },
+    brightening: { label: '✨ تفتيح وتوحيد اللون وعلاج الآثار', badgeClass: 'badge-gold', next: 'hydration_spf' },
+    hydration_spf: { label: '💧 ترطيب وحماية يومية', badgeClass: 'badge-sky', next: 'hair_nails' },
+    hair_nails: { label: '💇‍♀️ عناية الشعر والأظافر', badgeClass: 'badge-plum', next: 'general' },
+    general: { label: '🧴 عناية عامة', badgeClass: 'badge-sky', next: 'eczema_barrier' }
+  };
+
+  const detectProductTreatmentCategory = (productText) => {
+    const t = String(productText || '').toLowerCase();
+    if (!t.trim()) return 'general';
+    if (/(ceramide|panthenol|cica|oat|shea|eczema|balm|repair|مرمم|إكزيما|اكزيما|سيراميد)/i.test(t)) {
+      return 'eczema_barrier';
+    }
+    if (/(soothing|calming|sensitive|fragrance-free|urticaria|حساسية|تهدئة|أرتيكاريا|ارتيكاريا)/i.test(t)) {
+      return 'urticaria_soothe';
+    }
+    if (/(vitamin\s*c|niacinamide|arbutin|azelaic|brightening|pigment|تفتيح|تصبغات|آثار|اثار)/i.test(t)) {
+      return 'brightening';
+    }
+    if (/(hyaluronic|glycerin|sunscreen|spf|hydrating|ترطيب|واقي\s*شمس)/i.test(t)) {
+      return 'hydration_spf';
+    }
+    if (/(shampoo|hair|scalp|nail|keratin|شعر|فروة|أظافر|اظافر)/i.test(t)) {
+      return 'hair_nails';
+    }
+    return 'general';
+  };
+  App.detectProductTreatmentCategory = detectProductTreatmentCategory;
+
+  const getProductTreatmentKey = (p) => {
+    if (p && p.treatmentCategory && TREATMENT_CATEGORY_META[p.treatmentCategory]) {
+      return p.treatmentCategory;
+    }
+    return detectProductTreatmentCategory(`${(p && p.name) || ''} ${(p && p.ingredients) || ''}`);
+  };
 
   const SKINCARE_GOAL_GUIDE = [
     // الوجه والعيون والشفاه (1–6)
@@ -34659,6 +35070,18 @@ window.AuraApp = (() => {
     if (!Array.isArray(sp.urticariaTriggers)) {
       sp.urticariaTriggers = DEFAULT_URTICARIA_TRIGGERS.slice();
     }
+    if (!Array.isArray(sp.eczemaTriggers)) {
+      sp.eczemaTriggers = DEFAULT_ECZEMA_TRIGGERS.slice();
+    }
+    if (!Array.isArray(sp.avoidedProducts)) {
+      sp.avoidedProducts = [];
+    }
+    if (!['all', 'owned', 'wishlist', 'recommended'].includes(sp.activeStatusFilter)) {
+      sp.activeStatusFilter = 'all';
+    }
+    if (!Array.isArray(sp.inciInboxPending)) {
+      sp.inciInboxPending = [];
+    }
     return sp;
   };
 
@@ -34720,28 +35143,128 @@ window.AuraApp = (() => {
 
   const renderUrticariaTriggers = () => {
     const sp = ensureSkincareProtocol();
+
+    // 1. Urticaria Triggers
     const listEl = $('#urticariaTriggersList');
-    if (!listEl) return;
-
-    if ($('#urticariaTriggersCountBadge')) {
-      $('#urticariaTriggersCountBadge').textContent = `${sp.urticariaTriggers.length} مهيّج`;
+    if (listEl) {
+      if ($('#urticariaTriggersCountBadge')) {
+        $('#urticariaTriggersCountBadge').textContent = `${sp.urticariaTriggers.length} مهيّج`;
+      }
+      if (!sp.urticariaTriggers.length) {
+        listEl.innerHTML = '<span class="text-muted" style="font-size:0.8rem;">لا توجد مهيّجات أرتيكاريا مسجلة حالياً 🚨</span>';
+      } else {
+        listEl.innerHTML = sp.urticariaTriggers
+          .map(
+            (tr, idx) => `
+          <span class="urticaria-trigger-chip">
+            <span>🚨 ${escapeHtml(tr)}</span>
+            <button type="button" class="btn-mini-del" data-del-trigger="${idx}" title="حذف المهيّج">✕</button>
+          </span>`
+          )
+          .join('');
+      }
     }
 
-    if (!sp.urticariaTriggers.length) {
-      listEl.innerHTML = '<span class="text-muted" style="font-size:0.82rem;">لا توجد مكونات مهيّجة مسجلة حالياً — أضيفي أي مكوّن يسبب لكِ تحسساً لتتذكريه دائماً 🛡️</span>';
-      return;
+    // 2. Eczema Triggers
+    const eczemaEl = $('#eczemaTriggersList');
+    if (eczemaEl) {
+      if ($('#eczemaTriggersCountBadge')) {
+        $('#eczemaTriggersCountBadge').textContent = `${sp.eczemaTriggers.length} مهيّج`;
+      }
+      if (!sp.eczemaTriggers.length) {
+        eczemaEl.innerHTML = '<span class="text-muted" style="font-size:0.8rem;">لا توجد مهيّجات إكزيما مسجلة حالياً 🩹</span>';
+      } else {
+        eczemaEl.innerHTML = sp.eczemaTriggers
+          .map(
+            (tr, idx) => `
+          <span class="eczema-trigger-chip">
+            <span>🩹 ${escapeHtml(tr)}</span>
+            <button type="button" class="btn-mini-del" data-del-eczema-trigger="${idx}" title="حذف المهيّج">✕</button>
+          </span>`
+          )
+          .join('');
+      }
     }
 
-    listEl.innerHTML = sp.urticariaTriggers
-      .map(
-        (tr, idx) => `
-      <span class="urticaria-trigger-chip">
-        <span>🔴 ${escapeHtml(tr)}</span>
-        <button type="button" class="btn-mini-del" data-del-trigger="${idx}" title="حذف المهيّج">✕</button>
-      </span>`
-      )
-      .join('');
+    // 3. Avoided Products (Unsuitable for Both)
+    const avoidedEl = $('#avoidedProductsList');
+    if (avoidedEl) {
+      const avoided = sp.avoidedProducts || [];
+      if ($('#avoidedProductsCountBadge')) {
+        $('#avoidedProductsCountBadge').textContent = `${avoided.length} منتج مرفوض`;
+      }
+      if (!avoided.length) {
+        avoidedEl.innerHTML =
+          '<span class="text-muted" style="font-size:0.8rem;">لا توجد منتجات مرفوضة حالياً — أي منتج بحالة «🔴 غير مناسب للاثنين» يُحفظ هنا تلقائياً 🚫</span>';
+      } else {
+        avoidedEl.innerHTML = avoided
+          .map(
+            (ap) => `
+          <div class="avoided-prod-row">
+            <div>
+              <strong>🚫 ${escapeHtml(ap.name)}</strong>
+              <div class="text-muted" style="font-size:0.75rem;">
+                ${ap.reason ? escapeHtml(ap.reason) : 'غير مناسب للأرتيكاريا ولا الإكزيما'}
+                ${ap.source === 'inci_beauty' ? ' • 📱 INCI Beauty' : ''}
+                ${ap.date ? ` • ${escapeHtml(ap.date)}` : ''}
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm" data-del-avoided-prod="${escapeHtml(String(ap.id))}" title="إزالة من قائمة المرفوضات">✕</button>
+          </div>`
+          )
+          .join('');
+      }
+    }
   };
+
+  // Smart Pharmacy & DIY Ingredient Checker against BOTH Urticaria & Eczema Triggers
+  const checkSkinIngredientsDual = (rawText) => {
+    const sp = ensureSkincareProtocol();
+    const text = String(rawText || '').trim();
+    const lower = text.toLowerCase();
+    const isNegated = (str) =>
+      str.includes('غير معطر') ||
+      str.includes('بدون عطر') ||
+      str.includes('خالٍ من العطور') ||
+      str.includes('خالي من العطور') ||
+      str.includes('بدون كحول') ||
+      str.includes('fragrance-free') ||
+      str.includes('alcohol-free') ||
+      str.includes('sulfate-free');
+
+    const extractTokens = (trig) =>
+      String(trig || '')
+        .toLowerCase()
+        .replace(/[()\/،,]/g, ' ')
+        .split(/\s+/)
+        .map((t) => t.replace(/^ال/, '').trim())
+        .filter((t) => t.length >= 3 && !['القوية', 'المجفف', 'القاسية', 'قوية', 'مجفف', 'قاسية', 'الصناعية', 'الشديد', 'القلوي'].includes(t));
+
+    const matchList = (triggers) => {
+      const matched = [];
+      if (!text || isNegated(lower)) return matched;
+      (triggers || []).forEach((trig) => {
+        const tStr = String(trig || '').trim();
+        if (!tStr) return;
+        const tLow = tStr.toLowerCase();
+        const toks = extractTokens(tStr);
+        if (lower.includes(tLow) || toks.some((tok) => lower.includes(tok))) {
+          matched.push(tStr);
+        }
+      });
+      return matched;
+    };
+
+    const urtHits = matchList(sp.urticariaTriggers);
+    const eczHits = matchList(sp.eczemaTriggers);
+    const avoidedHit = (sp.avoidedProducts || []).find((ap) => {
+      const n = String(ap && ap.name || '').trim().toLowerCase();
+      return n && n.length >= 3 && (lower.includes(n) || n.includes(lower));
+    });
+
+    return { urtHits, eczHits, avoidedHit };
+  };
+  App.checkSkinIngredientsDual = checkSkinIngredientsDual;
 
   const getDiyCategoryIcon = (cat) => {
     if (cat === 'زيت جسم') return '🧴';
@@ -34930,6 +35453,55 @@ window.AuraApp = (() => {
     return { warnings, conflictIds };
   };
 
+  const renderInciInboxReview = () => {
+    const sp = ensureSkincareProtocol();
+    const box = $('#inciInboxReviewBox');
+    const listEl = $('#inciInboxReviewList');
+    if (!box || !listEl) return;
+
+    const pending = sp.inciInboxPending || [];
+    if (!pending.length) {
+      box.classList.add('hidden');
+      listEl.innerHTML = '';
+      return;
+    }
+
+    box.classList.remove('hidden');
+    if ($('#inciInboxCountBadge')) {
+      $('#inciInboxCountBadge').textContent = `${pending.length} بانتظار القرار`;
+    }
+
+    listEl.innerHTML = pending
+      .map((item) => {
+        const treatKey = getProductTreatmentKey(item);
+        const treatMeta = TREATMENT_CATEGORY_META[treatKey] || TREATMENT_CATEGORY_META.general;
+        const safeUrl = sanitizeExternalUrl(item.url);
+        return `
+      <div class="inci-inbox-item" data-inci-item-id="${escapeHtml(String(item.id))}">
+        <div class="flex-between" style="gap:8px; flex-wrap:wrap;">
+          <div>
+            <strong>📱 ${escapeHtml(item.name)}</strong>
+            ${safeUrl ? ` <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="padding:2px 8px; font-size:0.72rem;">🔗 رابط INCI</a>` : ''}
+            <div class="flex-gap mt-4" style="flex-wrap:wrap;">
+              <button type="button" class="badge ${treatMeta.badgeClass} skin-treatment-pill-btn" data-inci-cycle-treat="${escapeHtml(String(item.id))}" title="اضغطي لتعديل الهدف العلاجي">🧠 ${treatMeta.label}</button>
+              ${item.date ? `<span class="text-muted" style="font-size:0.74rem;">📅 ${escapeHtml(item.date)}</span>` : ''}
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm" data-inci-dismiss="${escapeHtml(String(item.id))}" title="تجاهل وحذف من الصندوق">✕</button>
+        </div>
+        <div class="inci-decision-btns">
+          <button type="button" class="btn btn-sm btn-mint" data-inci-decide="${escapeHtml(String(item.id))}|owned|safe_both">✅ متوفر عندي (آمن للاثنين)</button>
+          <button type="button" class="btn btn-sm btn-sky" data-inci-decide="${escapeHtml(String(item.id))}|wishlist|safe_both">🛍️ أخطط للشراء (آمن للاثنين)</button>
+          <button type="button" class="btn btn-sm btn-gold" data-inci-decide="${escapeHtml(String(item.id))}|recommended|safe_both">💡 يُنصح به لـ...</button>
+          <button type="button" class="btn btn-sm" data-inci-decide="${escapeHtml(String(item.id))}|wishlist|safe_urticaria">🟡 آمن للأرتيكاريا فقط</button>
+          <button type="button" class="btn btn-sm btn-peach" data-inci-decide="${escapeHtml(String(item.id))}|wishlist|safe_eczema">🟠 آمن للإكزيما فقط</button>
+          <button type="button" class="btn btn-sm" style="border-color:rgba(224,118,128,0.6);" data-inci-decide="${escapeHtml(String(item.id))}|avoid|avoid">🔴 غير مناسب للاثنين (المرفوضات)</button>
+        </div>
+      </div>`;
+      })
+      .join('');
+  };
+
   const renderSkincareProtocol = () => {
     const sp = ensureSkincareProtocol();
     const weekDates = getCurrentWeekDates();
@@ -34938,6 +35510,7 @@ window.AuraApp = (() => {
 
     renderSkincareGoalGuide();
     renderUrticariaTriggers();
+    renderInciInboxReview();
 
     // Populate plan select dropdown
     const planSelect = $('#skinProdPlanSelect');
@@ -34967,10 +35540,11 @@ window.AuraApp = (() => {
           .join('');
     }
 
-    // Weekly adherence calculation across all products
+    // Weekly adherence calculation across OWNED routine products only
     let totalDoneWeek = 0;
     let totalTargetWeek = 0;
     sp.products.forEach((p) => {
+      if (normalizeProductStatus(p.status) !== 'owned') return;
       const meta = SKINCARE_TIMING_META[p.timing] || SKINCARE_TIMING_META.evening;
       const dates = Array.isArray(p.appliedDates) ? p.appliedDates : [];
       const doneThisWeek = dates.filter((d) => weekSet.has(d)).length;
@@ -34985,8 +35559,24 @@ window.AuraApp = (() => {
     }
     if ($('#skincareWeeklyBar')) $('#skincareWeeklyBar').style.width = `${weekPct}%`;
 
-    // Smart Conflict Analysis
-    const { warnings, conflictIds } = analyzeSkincareConflicts(sp.products);
+    // Render Ownership Status Quick Filter Bar
+    const statusBar = $('#skincareStatusFilterBar');
+    if (statusBar) {
+      const cntOwned = sp.products.filter((p) => normalizeProductStatus(p.status) === 'owned').length;
+      const cntWish = sp.products.filter((p) => normalizeProductStatus(p.status) === 'wishlist').length;
+      const cntRec = sp.products.filter((p) => normalizeProductStatus(p.status) === 'recommended').length;
+      statusBar.innerHTML = `
+        <button type="button" class="btn btn-sm ${sp.activeStatusFilter === 'all' ? 'active-state' : ''}" data-skin-status-filter="all">✨ الكل (${sp.products.length})</button>
+        <button type="button" class="btn btn-sm ${sp.activeStatusFilter === 'owned' ? 'active-state' : ''}" data-skin-status-filter="owned">✅ متوفر عندي (${cntOwned})</button>
+        <button type="button" class="btn btn-sm ${sp.activeStatusFilter === 'wishlist' ? 'active-state' : ''}" data-skin-status-filter="wishlist">🛍️ أخطط للشراء (${cntWish})</button>
+        <button type="button" class="btn btn-sm ${sp.activeStatusFilter === 'recommended' ? 'active-state' : ''}" data-skin-status-filter="recommended">💡 يُنصح به لـ... (${cntRec})</button>
+      `;
+    }
+
+    // Smart Conflict Analysis (owned products)
+    const { warnings, conflictIds } = analyzeSkincareConflicts(
+      sp.products.filter((p) => normalizeProductStatus(p.status) === 'owned')
+    );
     const banner = $('#skincareConflictBanner');
     if (banner) {
       if (warnings.length) {
@@ -35006,14 +35596,18 @@ window.AuraApp = (() => {
       }
     }
 
-    // Render products grid
+    // Render products grid (filtered by Plan + Ownership Status)
     const listEl = $('#skincareProductsList');
     if (!listEl) return;
 
-    const filtered = sp.products.filter((p) => sp.activePlanFilter === 'all' || p.planId === sp.activePlanFilter);
+    const filtered = sp.products.filter((p) => {
+      const planOk = sp.activePlanFilter === 'all' || p.planId === sp.activePlanFilter;
+      const stOk = sp.activeStatusFilter === 'all' || normalizeProductStatus(p.status) === sp.activeStatusFilter;
+      return planOk && stOk;
+    });
     if (!filtered.length) {
       listEl.innerHTML =
-        '<div class="span-12"><p class="text-muted">لا توجد منتجات علاجية مسجّلة في هذه الخطة بعد — أضيفي كريماتكِ أو سيروماتكِ أو مقشراتكِ لمتابعة الالتزام الأسبوعي وفحص التعارضات تلقائياً ✨🧴</p></div>';
+        '<div class="span-12"><p class="text-muted">لا توجد منتجات في هذا التصنيف حالياً — أضيفي منتجاً جديداً أو بدّلي الفلتر أعلاه ✨🧴</p></div>';
       return;
     }
 
@@ -35029,24 +35623,15 @@ window.AuraApp = (() => {
         const hasConflict = conflictIds.has(p.id);
         const uKey = getUrticariaSafetyKey(p.urticariaSafety, ingKey);
         const uMeta = URTICARIA_SAFETY_META[uKey];
+        const statusKey = normalizeProductStatus(p.status);
+        const statusMeta = SKINCARE_STATUS_META[statusKey] || SKINCARE_STATUS_META.owned;
+        const treatKey = getProductTreatmentKey(p);
+        const treatMeta = TREATMENT_CATEGORY_META[treatKey] || TREATMENT_CATEGORY_META.general;
+        const safeUrl = sanitizeExternalUrl(p.url);
 
-        return `
-      <div class="skincare-prod-card span-6 ${appliedToday ? 'applied-today' : ''} ${hasConflict ? 'has-conflict' : ''}">
-        <div class="flex-between" style="align-items:flex-start; gap:8px;">
-          <div>
-            <strong>${escapeHtml(p.name)}</strong>
-            <div class="flex-gap mt-4">
-              <span class="badge badge-sky">${escapeHtml(p.type || 'سيروم 💧')}</span>
-              <span class="badge badge-gold">${meta.label}</span>
-              <span class="badge badge-plum">${ingLabel}</span>
-              <button type="button" class="badge ${uMeta.badgeClass} urticaria-badge-btn" data-skin-cycle-urticaria="${p.id}" title="اضغطي لتغيير مستوى أمان الأرتيكاريا">${uMeta.label}</button>
-              ${hasConflict ? '<span class="badge badge-peach">⚠️ راجعي التنبيه</span>' : ''}
-            </div>
-            ${plan ? `<div class="text-muted mt-4" style="font-size:0.8rem;">🎯 ${escapeHtml(plan.title)}</div>` : ''}
-          </div>
-          <button type="button" class="btn btn-sm" data-skin-del="${p.id}" title="حذف المنتج">✕</button>
-        </div>
-
+        const routineBlock =
+          statusKey === 'owned'
+            ? `
         <div class="skincare-week-strip mt-8">
           <div class="flex-between mb-4" style="font-size:0.8rem;">
             <span class="text-muted">الالتزام الأسبوعي:</span>
@@ -35061,13 +35646,48 @@ window.AuraApp = (() => {
               .join('')}
           </div>
         </div>
-
         <div class="flex-between mt-8" style="gap:6px;">
           <button type="button" class="btn btn-sm ${appliedToday ? 'btn-mint' : 'btn-primary'}" style="flex:1;" data-skin-apply="${p.id}">
             ${appliedToday ? '✓ تم التطبيق اليوم ✨' : 'تم التطبيق ✨'}
           </button>
-          <button type="button" class="btn btn-sm btn-gold" data-skin-grocery="${p.id}" title="إضافة لقائمة المقاضي">🛒 أضف للمقاضي</button>
+          <button type="button" class="btn btn-sm btn-sky" data-skin-set-status="${p.id}|wishlist" title="نقل إلى قائمة أخطط للشراء">🛍️ أخطط للشراء</button>
+        </div>`
+            : statusKey === 'wishlist'
+            ? `
+        <div class="flex-between mt-10" style="gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-mint" style="flex:1;" data-skin-set-status="${p.id}|owned">✅ تم الشراء (إضافة لمتوفر عندي)</button>
+          <button type="button" class="btn btn-sm btn-gold" data-skin-set-status="${p.id}|recommended">💡 يُنصح به لـ...</button>
+        </div>`
+            : `
+        <div class="skin-rec-for-note">
+          <span>💡 <strong>يُنصح به لـ:</strong> ${escapeHtml(p.recommendedFor || 'اضغطي ✏️ لتحديد الحالة أو الشخص')}</span>
+          <button type="button" class="btn btn-sm" style="padding:2px 7px;" data-skin-edit-rec="${p.id}" title="تعديل لمن يُنصح به">✏️</button>
         </div>
+        <div class="flex-between mt-8" style="gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-sky" style="flex:1;" data-skin-set-status="${p.id}|wishlist">🛍️ نقل إلى أخطط للشراء</button>
+          <button type="button" class="btn btn-sm btn-mint" data-skin-set-status="${p.id}|owned">✅ متوفر عندي</button>
+        </div>`;
+
+        return `
+      <div class="skincare-prod-card span-6 ${statusKey === 'owned' && appliedToday ? 'applied-today' : ''} ${hasConflict ? 'has-conflict' : ''}">
+        <div class="flex-between" style="align-items:flex-start; gap:8px;">
+          <div>
+            <strong>${escapeHtml(p.name)}</strong>
+            ${safeUrl ? ` <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="text-muted" style="font-size:0.75rem;">🔗 رابط</a>` : ''}
+            <div class="flex-gap mt-4" style="flex-wrap:wrap;">
+              <button type="button" class="badge ${statusMeta.badgeClass} skin-status-pill-btn" data-skin-cycle-status="${p.id}" title="اضغطي لتبديل حالة الامتلاك">${statusMeta.label}</button>
+              <button type="button" class="badge ${treatMeta.badgeClass} skin-treatment-pill-btn" data-skin-cycle-treat="${p.id}" title="اضغطي لتغيير الهدف العلاجي">${treatMeta.label}</button>
+              <span class="badge badge-sky">${escapeHtml(p.type || 'سيروم 💧')}</span>
+              <span class="badge badge-gold">${meta.label}</span>
+              <span class="badge badge-plum">${ingLabel}</span>
+              <button type="button" class="badge ${uMeta.badgeClass} urticaria-badge-btn" data-skin-cycle-urticaria="${p.id}" title="اضغطي لتغيير مستوى الأمان">${uMeta.label}</button>
+              ${hasConflict ? '<span class="badge badge-peach">⚠️ راجعي التنبيه</span>' : ''}
+            </div>
+            ${plan ? `<div class="text-muted mt-4" style="font-size:0.78rem;">🎯 ${escapeHtml(plan.title)}</div>` : ''}
+          </div>
+          <button type="button" class="btn btn-sm" data-skin-del="${p.id}" title="حذف المنتج">✕</button>
+        </div>
+        ${routineBlock}
       </div>`;
       })
       .join('');
@@ -36395,11 +37015,16 @@ window.AuraApp = (() => {
   // INCI Beauty Two-Way Sync (Copy Urticaria Triggers + Supabase `inci_inbox`)
   // =========================================================================
   const copyUrticariaTriggersToClipboard = async () => {
-    const sp = (App.state.health && App.state.health.skincareProtocol) || {};
-    const triggers = Array.isArray(sp.urticariaTriggers) && sp.urticariaTriggers.length
+    const sp = ensureSkincareProtocol();
+    const urtTriggers = Array.isArray(sp.urticariaTriggers) && sp.urticariaTriggers.length
       ? sp.urticariaTriggers
-      : ['العطور القوية (Fragrance)', 'الكحول المجفف (Alcohol Denat)', 'السلفات القاسية (SLS)'];
-    const text = `🛡️ مهيّجات الأرتيكاريا المطلوب تجنبها:\n- ${triggers.join('\n- ')}`;
+      : DEFAULT_URTICARIA_TRIGGERS;
+    const eczTriggers = Array.isArray(sp.eczemaTriggers) && sp.eczemaTriggers.length
+      ? sp.eczemaTriggers
+      : DEFAULT_ECZEMA_TRIGGERS;
+    const text =
+      `🚨 مهيّجات الأرتيكاريا:\n- ${urtTriggers.join('\n- ')}\n\n` +
+      `🩹 مهيّجات الإكزيما:\n- ${eczTriggers.join('\n- ')}`;
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(text);
@@ -36411,7 +37036,7 @@ window.AuraApp = (() => {
         document.execCommand('copy');
         ta.remove();
       }
-      showToast(`📋 تم نسخ ${triggers.length} مهيّجات أرتيكاريا للحافظة — الصقيها للمطابقة في INCI Beauty ✨`);
+      showToast(`📋 تم نسخ مهيّجات الأرتيكاريا (${urtTriggers.length}) والإكزيما (${eczTriggers.length}) للحافظة ✨`);
     } catch {
       showToast('⚠️ تعذّر النسخ التلقائي للحافظة.');
     }
@@ -36451,42 +37076,78 @@ window.AuraApp = (() => {
 
       if (!App.state.kitchen) App.state.kitchen = {};
       if (!Array.isArray(App.state.kitchen.groceries)) App.state.kitchen.groceries = [];
-      if (!App.state.health) App.state.health = {};
-      if (!App.state.health.skincareProtocol) App.state.health.skincareProtocol = { activePlanFilter: 'all', plans: [], products: [], urticariaTriggers: [] };
-      if (!Array.isArray(App.state.health.skincareProtocol.products)) App.state.health.skincareProtocol.products = [];
+      const sp = ensureSkincareProtocol();
 
       let importedCount = 0;
       for (const row of rows) {
         if (!row) continue;
         const productName = String(row.product_name || row.name || row.title || 'منتج من INCI Beauty').trim();
-        const dest = String(row.destination || 'skincare').trim().toLowerCase();
-        const safetyVal = String(row.safety || '').trim().toLowerCase() === 'caution' ? 'caution' : 'safe';
+        const productUrl = String(row.product_url || row.url || row.link || '').trim();
+        const rawIngredients = String(row.ingredients || row.notes || '').trim();
+        const dest = String(row.destination || 'inbox').trim().toLowerCase();
+        const rawSafety = String(row.safety || 'auto').trim().toLowerCase();
+        const detectedTreat = detectProductTreatmentCategory(`${productName} ${rawIngredients}`);
 
-        if (dest === 'grocery') {
-          App.state.kitchen.groceries.unshift({
-            id: `inci-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-            text: productName,
-            owner: 'mine',
-            category: 'pharmacy',
-            done: false,
-            source: 'inci_beauty'
-          });
+        if (dest === 'inbox' || rawSafety === 'auto' || !rawSafety) {
+          const alreadyPending = sp.inciInboxPending.some(
+            (x) => String(x && x.name || '').trim().toLowerCase() === productName.toLowerCase()
+          );
+          if (!alreadyPending) {
+            sp.inciInboxPending.unshift({
+              id: `inbox-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+              name: productName,
+              url: productUrl,
+              ingredients: rawIngredients,
+              treatmentCategory: detectedTreat,
+              date: todayISO()
+            });
+          }
+          showToast(`📥 وصل "${productName}" لصندوق مراجعة INCI Beauty ✨`);
         } else {
-          const defaultPlanId =
-            (App.state.health.skincareProtocol.plans && App.state.health.skincareProtocol.plans[0] && App.state.health.skincareProtocol.plans[0].id) ||
-            'plan-facehands';
-          App.state.health.skincareProtocol.products.unshift({
-            id: `inci-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-            name: productName,
-            type: String(row.type || 'عناية INCI 🧴'),
-            planId: String(row.plan_id || defaultPlanId),
-            ingredient: String(row.ingredient || 'gentle'),
-            timing: String(row.timing || 'evening'),
-            urticariaSafety: safetyVal,
-            safety: safetyVal,
-            source: 'inci_beauty',
-            appliedDates: []
-          });
+          const safetyVal = normalizeSkinSafetyKey(rawSafety) || 'safe_both';
+          const safetyMeta = URTICARIA_SAFETY_META[safetyVal] || URTICARIA_SAFETY_META.safe_both;
+
+          if (safetyVal === 'avoid') {
+            const exists = sp.avoidedProducts.some(
+              (ap) => String(ap && ap.name || '').trim().toLowerCase() === productName.toLowerCase()
+            );
+            if (!exists) {
+              sp.avoidedProducts.unshift({
+                id: `avoid-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                name: productName,
+                reason: String(row.reason || rawIngredients || 'غير مناسب للأرتيكاريا ولا الإكزيما (INCI Beauty)'),
+                source: 'inci_beauty',
+                date: todayISO()
+              });
+            }
+            showToast(`🚫 تم حفظ ${productName} في قائمة المنتجات المرفوضة (لا يناسب الأرتيكاريا ولا الإكزيما)`);
+          } else {
+            const statusVal =
+              dest === 'grocery' || dest === 'wishlist'
+                ? 'wishlist'
+                : dest === 'recommended'
+                ? 'recommended'
+                : 'owned';
+            const defaultPlanId =
+              (sp.plans && sp.plans[0] && sp.plans[0].id) || 'plan-facehands';
+            sp.products.unshift({
+              id: `inci-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+              name: productName,
+              type: String(row.type || 'عناية INCI 🧴'),
+              planId: String(row.plan_id || defaultPlanId),
+              ingredient: String(row.ingredient || 'gentle'),
+              timing: String(row.timing || 'evening'),
+              status: statusVal,
+              recommendedFor: String(row.recommended_for || ''),
+              treatmentCategory: detectedTreat,
+              url: productUrl,
+              urticariaSafety: safetyVal,
+              safety: safetyVal,
+              source: 'inci_beauty',
+              appliedDates: []
+            });
+            showToast(`✨ تم استلام ${productName} (${SKINCARE_STATUS_META[statusVal].label}) — ${safetyMeta.label}`);
+          }
         }
 
         if (row.id !== undefined && row.id !== null) {
@@ -36506,12 +37167,12 @@ window.AuraApp = (() => {
         }
 
         importedCount += 1;
-        showToast(`✨ تم استلام ${productName} من INCI Beauty بنجاح!`);
       }
 
       if (importedCount > 0) {
         saveState();
         renderSkincareProtocol();
+        if (App.renderShopping) App.renderShopping();
         if (App.renderShoppingHub) App.renderShoppingHub();
         if (App.renderKitchen) App.renderKitchen();
       }
@@ -37650,7 +38311,27 @@ window.AuraApp = (() => {
         const planId = ($('#skinProdPlanSelect') && $('#skinProdPlanSelect').value) || (sp.plans[0] && sp.plans[0].id) || 'plan-spots';
         const ingredient = ($('#skinProdIngredientSelect') && $('#skinProdIngredientSelect').value) || 'gentle';
         const timing = ($('#skinProdTimingSelect') && $('#skinProdTimingSelect').value) || 'evening';
-        const urticariaSafety = ($('#skinProdUrticariaSelect') && $('#skinProdUrticariaSelect').value) || 'safe';
+        const urticariaSafety = ($('#skinProdUrticariaSelect') && $('#skinProdUrticariaSelect').value) || 'safe_both';
+        const status = normalizeProductStatus($('#skinProdStatusSelect') && $('#skinProdStatusSelect').value);
+        const recommendedFor = ($('#skinProdRecForInput') && $('#skinProdRecForInput').value.trim()) || '';
+        const rawTreat = ($('#skinProdTreatmentSelect') && $('#skinProdTreatmentSelect').value) || 'auto';
+        const treatmentCategory = rawTreat === 'auto' ? detectProductTreatmentCategory(name) : rawTreat;
+
+        if (urticariaSafety === 'avoid') {
+          sp.avoidedProducts.unshift({
+            id: `avoid-${Date.now()}`,
+            name,
+            reason: recommendedFor || 'غير مناسب للأرتيكاريا ولا الإكزيما',
+            source: 'manual',
+            date: todayISO()
+          });
+          if ($('#skinProdNameInput')) $('#skinProdNameInput').value = '';
+          if ($('#skinProdRecForInput')) $('#skinProdRecForInput').value = '';
+          saveState();
+          renderSkincareProtocol();
+          showToast(`🚫 تم حفظ "${name}" في قائمة المنتجات المرفوضة (لا يناسب الأرتيكاريا ولا الإكزيما)`);
+          return;
+        }
 
         sp.products.unshift({
           id: 'sp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
@@ -37659,14 +38340,113 @@ window.AuraApp = (() => {
           planId,
           ingredient,
           timing,
+          status,
+          recommendedFor,
+          treatmentCategory,
           urticariaSafety,
           appliedDates: []
         });
         if ($('#skinProdNameInput')) $('#skinProdNameInput').value = '';
+        if ($('#skinProdRecForInput')) $('#skinProdRecForInput').value = '';
         saveState();
         renderSkincareProtocol();
         burstSparkles(e.clientX, e.clientY);
-        showToast(`✨ تمت إضافة "${name}" إلى بروتوكول العناية!`);
+        showToast(`✨ تمت إضافة "${name}" (${SKINCARE_STATUS_META[status].label}) — ${TREATMENT_CATEGORY_META[treatmentCategory].label}`);
+      });
+    }
+
+    // v59: Ownership Status Quick Filter Bar
+    if ($('#skincareStatusFilterBar')) {
+      $('#skincareStatusFilterBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-skin-status-filter]');
+        if (!btn) return;
+        const sp = ensureSkincareProtocol();
+        sp.activeStatusFilter = btn.dataset.skinStatusFilter || 'all';
+        saveState();
+        renderSkincareProtocol();
+      });
+    }
+
+    // v59: Instant INCI Inbox Review Box Decisions
+    if ($('#inciInboxReviewList')) {
+      $('#inciInboxReviewList').addEventListener('click', (e) => {
+        const sp = ensureSkincareProtocol();
+
+        const treatBtn = e.target.closest('[data-inci-cycle-treat]');
+        if (treatBtn) {
+          const item = sp.inciInboxPending.find((x) => String(x.id) === String(treatBtn.dataset.inciCycleTreat));
+          if (item) {
+            const cur = getProductTreatmentKey(item);
+            item.treatmentCategory = TREATMENT_CATEGORY_META[cur].next;
+            saveState();
+            renderInciInboxReview();
+          }
+          return;
+        }
+
+        const dismissBtn = e.target.closest('[data-inci-dismiss]');
+        if (dismissBtn) {
+          sp.inciInboxPending = sp.inciInboxPending.filter((x) => String(x.id) !== String(dismissBtn.dataset.inciDismiss));
+          saveState();
+          renderInciInboxReview();
+          return;
+        }
+
+        const decideBtn = e.target.closest('[data-inci-decide]');
+        if (decideBtn) {
+          const [itemId, nextStatus, nextSafety] = String(decideBtn.dataset.inciDecide || '').split('|');
+          const idx = sp.inciInboxPending.findIndex((x) => String(x.id) === String(itemId));
+          if (idx < 0) return;
+          const item = sp.inciInboxPending[idx];
+          const treatKey = getProductTreatmentKey(item);
+
+          if (nextStatus === 'avoid' || nextSafety === 'avoid') {
+            sp.avoidedProducts.unshift({
+              id: `avoid-${Date.now()}`,
+              name: item.name,
+              reason: item.ingredients || 'غير مناسب للأرتيكاريا ولا الإكزيما (INCI Beauty)',
+              source: 'inci_beauty',
+              date: todayISO()
+            });
+            sp.inciInboxPending.splice(idx, 1);
+            saveState();
+            renderSkincareProtocol();
+            showToast(`🚫 تم حفظ ${item.name} في قائمة المنتجات المرفوضة (لا يناسب الأرتيكاريا ولا الإكزيما)`);
+            return;
+          }
+
+          let recFor = '';
+          if (nextStatus === 'recommended') {
+            const entered = window.prompt(`لمن أو لأي حالة يُنصح بـ "${item.name}"؟`, TREATMENT_CATEGORY_META[treatKey].label);
+            if (entered === null) return;
+            recFor = entered.trim();
+          }
+
+          const defaultPlanId = (sp.plans && sp.plans[0] && sp.plans[0].id) || 'plan-facehands';
+          sp.products.unshift({
+            id: `inci-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+            name: item.name,
+            type: 'عناية INCI 🧴',
+            planId: defaultPlanId,
+            ingredient: 'gentle',
+            timing: 'evening',
+            status: normalizeProductStatus(nextStatus),
+            recommendedFor: recFor,
+            treatmentCategory: treatKey,
+            url: item.url || '',
+            urticariaSafety: nextSafety || 'safe_both',
+            safety: nextSafety || 'safe_both',
+            source: 'inci_beauty',
+            appliedDates: []
+          });
+          sp.inciInboxPending.splice(idx, 1);
+          saveState();
+          renderSkincareProtocol();
+          burstSparkles(e.clientX, e.clientY);
+          const sMeta = SKINCARE_STATUS_META[normalizeProductStatus(nextStatus)];
+          const uMeta = URTICARIA_SAFETY_META[nextSafety || 'safe_both'];
+          showToast(`✨ تم تصنيف "${item.name}": ${sMeta.label} • ${uMeta.label}`);
+        }
       });
     }
 
@@ -37701,6 +38481,64 @@ window.AuraApp = (() => {
           const prod = sp.products.find((p) => p.id === skinGrocBtn.dataset.skinGrocery);
           if (prod && addToGroceries) {
             addToGroceries(`${prod.name} (عناية بالبشرة)`, 'mine');
+          }
+          return;
+        }
+
+        const setStatusBtn = e.target.closest('[data-skin-set-status]');
+        if (setStatusBtn) {
+          const [pid, nextSt] = String(setStatusBtn.dataset.skinSetStatus || '').split('|');
+          const prod = sp.products.find((p) => p.id === pid);
+          if (prod) {
+            if (nextSt === 'recommended' && !prod.recommendedFor) {
+              const entered = window.prompt(`لمن أو لأي حالة يُنصح بـ "${prod.name}"؟`, '');
+              if (entered !== null) prod.recommendedFor = entered.trim();
+            }
+            prod.status = normalizeProductStatus(nextSt);
+            saveState();
+            renderSkincareProtocol();
+            burstSparkles(e.clientX, e.clientY);
+            showToast(`🏷️ تم نقل "${prod.name}" إلى: ${SKINCARE_STATUS_META[prod.status].label}`);
+          }
+          return;
+        }
+
+        const cycleStatusBtn = e.target.closest('[data-skin-cycle-status]');
+        if (cycleStatusBtn) {
+          const prod = sp.products.find((p) => p.id === cycleStatusBtn.dataset.skinCycleStatus);
+          if (prod) {
+            const cur = normalizeProductStatus(prod.status);
+            prod.status = SKINCARE_STATUS_META[cur].next;
+            saveState();
+            renderSkincareProtocol();
+            showToast(`🏷️ تم تحديث الحالة إلى: ${SKINCARE_STATUS_META[prod.status].label}`);
+          }
+          return;
+        }
+
+        const cycleTreatBtn = e.target.closest('[data-skin-cycle-treat]');
+        if (cycleTreatBtn) {
+          const prod = sp.products.find((p) => p.id === cycleTreatBtn.dataset.skinCycleTreat);
+          if (prod) {
+            const cur = getProductTreatmentKey(prod);
+            prod.treatmentCategory = TREATMENT_CATEGORY_META[cur].next;
+            saveState();
+            renderSkincareProtocol();
+            showToast(`🧠 تم تحديث الهدف العلاجي إلى: ${TREATMENT_CATEGORY_META[prod.treatmentCategory].label}`);
+          }
+          return;
+        }
+
+        const editRecBtn = e.target.closest('[data-skin-edit-rec]');
+        if (editRecBtn) {
+          const prod = sp.products.find((p) => p.id === editRecBtn.dataset.skinEditRec);
+          if (prod) {
+            const entered = window.prompt(`لمن أو لأي حالة يُنصح بـ "${prod.name}"؟`, prod.recommendedFor || '');
+            if (entered !== null) {
+              prod.recommendedFor = entered.trim();
+              saveState();
+              renderSkincareProtocol();
+            }
           }
           return;
         }
@@ -37798,6 +38636,137 @@ window.AuraApp = (() => {
           renderUrticariaTriggers();
         }
       });
+    }
+
+    // ---- Eczema Triggers Guard List ----
+    const addEczemaTrigger = () => {
+      const inp = $('#newEczemaTriggerInput');
+      const val = inp ? inp.value.trim() : '';
+      if (!val) return showToast('🩹 اكتبي اسم المكوّن المهيّج للإكزيما أولاً');
+      const sp = ensureSkincareProtocol();
+      if (sp.eczemaTriggers.some((x) => x.toLowerCase() === val.toLowerCase())) {
+        return showToast('هذا المهيّج موجود بالفعل في قائمة الإكزيما 🩹');
+      }
+      sp.eczemaTriggers.push(val);
+      if (inp) inp.value = '';
+      saveState();
+      renderUrticariaTriggers();
+      showToast(`🩹 تمت إضافة "${val}" إلى قائمة مهيّجات الإكزيما`);
+    };
+
+    if ($('#addEczemaTriggerBtn')) {
+      $('#addEczemaTriggerBtn').addEventListener('click', addEczemaTrigger);
+    }
+    if ($('#newEczemaTriggerInput')) {
+      $('#newEczemaTriggerInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addEczemaTrigger();
+        }
+      });
+    }
+    if ($('#eczemaTriggersList')) {
+      $('#eczemaTriggersList').addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-del-eczema-trigger]');
+        if (!delBtn) return;
+        const idx = Number(delBtn.dataset.delEczemaTrigger);
+        const sp = ensureSkincareProtocol();
+        if (!Number.isNaN(idx) && idx >= 0 && idx < sp.eczemaTriggers.length) {
+          sp.eczemaTriggers.splice(idx, 1);
+          saveState();
+          renderUrticariaTriggers();
+        }
+      });
+    }
+
+    // ---- Avoided Products Reference List (Unsuitable for Both) ----
+    const addAvoidedProduct = () => {
+      const nameInp = $('#newAvoidedProdNameInput');
+      const reasonInp = $('#newAvoidedProdReasonInput');
+      const name = nameInp ? nameInp.value.trim() : '';
+      if (!name) return showToast('🚫 اكتبي اسم المنتج المرفوض أولاً');
+      const reason = reasonInp ? reasonInp.value.trim() : '';
+      const sp = ensureSkincareProtocol();
+      if (sp.avoidedProducts.some((x) => String(x && x.name || '').trim().toLowerCase() === name.toLowerCase())) {
+        return showToast('هذا المنتج محفوظ مسبقاً في قائمة المنتجات المرفوضة 🚫');
+      }
+      sp.avoidedProducts.unshift({
+        id: `avoid-${Date.now()}`,
+        name,
+        reason: reason || 'غير مناسب للأرتيكاريا ولا الإكزيما',
+        source: 'manual',
+        date: todayISO()
+      });
+      if (nameInp) nameInp.value = '';
+      if (reasonInp) reasonInp.value = '';
+      saveState();
+      renderUrticariaTriggers();
+      showToast(`🚫 تم حفظ "${name}" في قائمة المنتجات المرفوضة (لا يناسب الأرتيكاريا ولا الإكزيما)`);
+    };
+
+    if ($('#addAvoidedProdBtn')) {
+      $('#addAvoidedProdBtn').addEventListener('click', addAvoidedProduct);
+    }
+    if ($('#avoidedProductsList')) {
+      $('#avoidedProductsList').addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-del-avoided-prod]');
+        if (!delBtn) return;
+        const sp = ensureSkincareProtocol();
+        const idx = sp.avoidedProducts.findIndex((ap) => String(ap.id) === String(delBtn.dataset.delAvoidedProd));
+        if (idx >= 0) {
+          const [removed] = sp.avoidedProducts.splice(idx, 1);
+          saveState();
+          renderUrticariaTriggers();
+          showToast(`🗑️ تم حذف "${removed.name}" من المرفوضات`, {
+            onUndo: () => {
+              sp.avoidedProducts.splice(idx, 0, removed);
+              saveState();
+              renderUrticariaTriggers();
+            }
+          });
+        }
+      });
+    }
+
+    // ---- Smart Pharmacy & DIY Ingredient Checker (Urticaria vs Eczema) ----
+    const runSkinIngredientCheck = () => {
+      const inp = $('#skinIngredientCheckInput');
+      const out = $('#skinIngredientCheckResult');
+      if (!inp || !out) return;
+      const text = inp.value.trim();
+      if (!text) {
+        out.innerHTML = '';
+        return showToast('🔍 الصقي مكونات المنتج أو اسمه للفحص أولاً');
+      }
+      const { urtHits, eczHits, avoidedHit } = checkSkinIngredientsDual(text);
+      const bothSet = new Set(urtHits.filter((x) => eczHits.some((y) => y.toLowerCase() === x.toLowerCase())));
+      const onlyUrt = urtHits.filter((x) => !bothSet.has(x));
+      const onlyEcz = eczHits.filter((x) => !Array.from(bothSet).some((b) => b.toLowerCase() === x.toLowerCase()));
+
+      if (!avoidedHit && !urtHits.length && !eczHits.length) {
+        out.innerHTML =
+          '<div class="skin-check-result-card is-safe"><strong>🟢 النتيجة: آمن للأرتيكاريا والإكزيما</strong><br>لم يتم رصد أي مهيّج مسجّل للأرتيكاريا أو الإكزيما في النص المدخل ✨</div>';
+        return;
+      }
+
+      const lines = [];
+      if (avoidedHit) {
+        lines.push(`<div><strong>🚫 تحذير من المرجع:</strong> هذا المنتج مسجّل مسبقاً في قائمة المنتجات المرفوضة (${escapeHtml(avoidedHit.name)})!</div>`);
+      }
+      if (bothSet.size) {
+        lines.push(`<div><strong>🚨🩹 يهيّج الأرتيكاريا والإكزيما معاً:</strong> ${Array.from(bothSet).map(escapeHtml).join('، ')}</div>`);
+      }
+      if (onlyUrt.length) {
+        lines.push(`<div><strong>🚨 يهيّج الأرتيكاريا:</strong> ${onlyUrt.map(escapeHtml).join('، ')}</div>`);
+      }
+      if (onlyEcz.length) {
+        lines.push(`<div><strong>🩹 يهيّج الإكزيما:</strong> ${onlyEcz.map(escapeHtml).join('، ')}</div>`);
+      }
+      out.innerHTML = `<div class="skin-check-result-card is-warn">${lines.join('')}</div>`;
+    };
+
+    if ($('#runSkinIngredientCheckBtn')) {
+      $('#runSkinIngredientCheckBtn').addEventListener('click', runSkinIngredientCheck);
     }
 
     // ---- DIY Beauty Lab Events ----
@@ -40163,8 +41132,8 @@ window.AuraSpiritual = (() => {
 ## 9. sync.js
 
 - **المسار:** `sync.js`
-- **الوصف:** طبقة التخزين المحلي (SCHEMA_VERSION = 15)، حفظ ومزامنة وترحيل health.cycleMode وhealth.babyFoundBox بشكل آمن دون حذف أي بيانات سابقة، بالإضافة إلى جميع ترقيات state.study وhouseholdBudget، اللقطات التلقائية، وتصدير/استيراد JSON
-- **عدد الأسطر:** 1649 سطر | **الحجم:** 74.28 KB
+- **الوصف:** طبقة التخزين المحلي (SCHEMA_VERSION = 15)، حفظ ومزامنة وترحيل حقول v59 في skincareProtocol (status، recommendedFor، treatmentCategory، url، activeStatusFilter، inciInboxPending) وurticariaTriggers/eczemaTriggers/avoidedProducts وhealth.babyFoundBox بأمان دون حذف أي بيانات سابقة
+- **عدد الأسطر:** 1688 سطر | **الحجم:** 76.31 KB
 
 ```javascript
 /* ==========================================================================
@@ -40889,6 +41858,45 @@ window.AuraSync = (() => {
           'المقشرات القاسية'
         ];
       }
+      if (!Array.isArray(merged.health.skincareProtocol.eczemaTriggers)) {
+        merged.health.skincareProtocol.eczemaTriggers = [
+          'العطور الصناعية',
+          'الصابون القلوي / السلفات (SLS)',
+          'الكحول المجفف',
+          'الجفاف الشديد',
+          'الأحماض القوية'
+        ];
+      }
+      if (!Array.isArray(merged.health.skincareProtocol.avoidedProducts)) {
+        merged.health.skincareProtocol.avoidedProducts = [];
+      } else {
+        merged.health.skincareProtocol.avoidedProducts = merged.health.skincareProtocol.avoidedProducts
+          .filter((ap) => ap && typeof ap === 'object' && String(ap.name || '').trim())
+          .map((ap, idx) => ({
+            id: ap.id ? String(ap.id) : `avoid-${idx + 1}`,
+            name: String(ap.name || '').trim(),
+            reason: typeof ap.reason === 'string' ? ap.reason : '',
+            source: typeof ap.source === 'string' ? ap.source : 'manual',
+            date: typeof ap.date === 'string' ? ap.date : ''
+          }));
+      }
+      if (!['all', 'owned', 'wishlist', 'recommended'].includes(merged.health.skincareProtocol.activeStatusFilter)) {
+        merged.health.skincareProtocol.activeStatusFilter = 'all';
+      }
+      if (!Array.isArray(merged.health.skincareProtocol.inciInboxPending)) {
+        merged.health.skincareProtocol.inciInboxPending = [];
+      }
+      // Ensure every product has valid v59 status & optional fields without losing existing items
+      merged.health.skincareProtocol.products = (merged.health.skincareProtocol.products || []).map((p) => {
+        if (!p || typeof p !== 'object') return p;
+        return {
+          ...p,
+          status: ['owned', 'wishlist', 'recommended'].includes(p.status) ? p.status : 'owned',
+          recommendedFor: typeof p.recommendedFor === 'string' ? p.recommendedFor : '',
+          treatmentCategory: typeof p.treatmentCategory === 'string' ? p.treatmentCategory : '',
+          url: typeof p.url === 'string' ? p.url : ''
+        };
+      });
     }
 
     // Ensure DIY Beauty Lab (`health.diyBeautyLab`) stays intact across backups & cloud sync
@@ -41823,11 +42831,11 @@ window.AuraSync = (() => {
 ## 10. sw.js
 
 - **المسار:** `sw.js`
-- **الوصف:** ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v57)
+- **الوصف:** ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v59)
 - **عدد الأسطر:** 59 سطر | **الحجم:** 1.48 KB
 
 ```javascript
-const CACHE_NAME = 'auraflow-cache-v57';
+const CACHE_NAME = 'auraflow-cache-v59';
 const STATIC_ASSETS = [
   './',
   './index.html',

@@ -4280,7 +4280,7 @@
       issues.push({ ingredient, reason, suggestion });
     };
 
-    const spTriggers =
+    const spUrtTriggers =
       (App.state.health &&
         App.state.health.skincareProtocol &&
         Array.isArray(App.state.health.skincareProtocol.urticariaTriggers) &&
@@ -4288,44 +4288,71 @@
         ? App.state.health.skincareProtocol.urticariaTriggers
         : ['العطور القوية (Fragrance/Parfum)', 'الكحول المجفف', 'المقشرات القاسية'];
 
-    // 1. Check user's urticaria triggers across all books (especially diyCare)
-    spTriggers.forEach((trig) => {
-      const trigStr = String(trig || '').trim();
-      if (!trigStr) return;
-      const trigLower = trigStr.toLowerCase();
-      // Extract clean core tokens (ignore short connectors and parentheses)
-      const tokens = trigLower
-        .replace(/[()\/،,]/g, ' ')
-        .split(/\s+/)
-        .map((t) => t.replace(/^ال/, '').trim())
-        .filter((t) => t.length >= 3 && !['القوية', 'المجفف', 'القاسية', 'قوية', 'مجفف', 'قاسية'].includes(t));
+    const spEczTriggers =
+      (App.state.health &&
+        App.state.health.skincareProtocol &&
+        Array.isArray(App.state.health.skincareProtocol.eczemaTriggers) &&
+        App.state.health.skincareProtocol.eczemaTriggers.length)
+        ? App.state.health.skincareProtocol.eczemaTriggers
+        : ['العطور الصناعية', 'الصابون القلوي / السلفات (SLS)', 'الكحول المجفف', 'الجفاف الشديد', 'الأحماض القوية'];
 
-      lines.forEach((line) => {
-        const lineLower = line.toLowerCase();
-        const isNegated =
-          lineLower.includes('غير معطر') ||
-          lineLower.includes('بدون عطر') ||
-          lineLower.includes('خالٍ من العطور') ||
-          lineLower.includes('خالي من العطور') ||
-          lineLower.includes('خالية من العطور') ||
-          lineLower.includes('بدون كحول') ||
-          lineLower.includes('خالٍ من الكحول') ||
-          lineLower.includes('خالي من الكحول') ||
-          lineLower.includes('fragrance-free') ||
-          lineLower.includes('alcohol-free');
-        if (isNegated) return;
+    const isLineNegated = (lineLower) =>
+      lineLower.includes('غير معطر') ||
+      lineLower.includes('بدون عطر') ||
+      lineLower.includes('خالٍ من العطور') ||
+      lineLower.includes('خالي من العطور') ||
+      lineLower.includes('خالية من العطور') ||
+      lineLower.includes('بدون كحول') ||
+      lineLower.includes('خالٍ من الكحول') ||
+      lineLower.includes('خالي من الكحول') ||
+      lineLower.includes('fragrance-free') ||
+      lineLower.includes('alcohol-free') ||
+      lineLower.includes('sulfate-free');
 
-        const matched =
-          lineLower.includes(trigLower) ||
-          tokens.some((tok) => lineLower.includes(tok));
-        if (matched) {
-          addIssue(
-            trigStr,
-            'مسجّل ضمن مهيّجات الأرتيكاريا لديكِ',
-            bookKey === 'diyCare' ? 'زيت الجوجوبا أو زيت اللوز الحلو أو ماء الورد النقي' : 'استبدليه بمكون لطيف وآمن لبشرتكِ وجسمكِ'
-          );
-        }
+    const matchTriggersOnLines = (triggers) => {
+      const hits = new Set();
+      triggers.forEach((trig) => {
+        const trigStr = String(trig || '').trim();
+        if (!trigStr) return;
+        const trigLower = trigStr.toLowerCase();
+        const tokens = trigLower
+          .replace(/[()\/،,]/g, ' ')
+          .split(/\s+/)
+          .map((t) => t.replace(/^ال/, '').trim())
+          .filter((t) => t.length >= 3 && !['القوية', 'المجفف', 'القاسية', 'قوية', 'مجفف', 'قاسية', 'الصناعية', 'الشديد', 'القلوي'].includes(t));
+
+        lines.forEach((line) => {
+          const lineLower = line.toLowerCase();
+          if (isLineNegated(lineLower)) return;
+          if (lineLower.includes(trigLower) || tokens.some((tok) => lineLower.includes(tok))) {
+            hits.add(trigStr);
+          }
+        });
       });
+      return Array.from(hits);
+    };
+
+    // 1. Check user's Urticaria & Eczema triggers separately and detect overlap
+    const urtMatches = matchTriggersOnLines(spUrtTriggers);
+    const eczMatches = matchTriggersOnLines(spEczTriggers);
+    const eczLowerSet = new Set(eczMatches.map((x) => x.toLowerCase()));
+    const urtLowerSet = new Set(urtMatches.map((x) => x.toLowerCase()));
+
+    urtMatches.forEach((trigStr) => {
+      const alsoEcz = eczLowerSet.has(trigStr.toLowerCase());
+      addIssue(
+        trigStr,
+        alsoEcz ? '🚨🩹 يهيّج الأرتيكاريا والإكزيما معاً' : '🚨 يهيّج الأرتيكاريا لديكِ',
+        bookKey === 'diyCare' ? 'زيت الجوجوبا أو زيت اللوز الحلو أو ماء الورد النقي' : 'استبدليه بمكون لطيف وآمن لبشرتكِ وجسمكِ'
+      );
+    });
+    eczMatches.forEach((trigStr) => {
+      if (urtLowerSet.has(trigStr.toLowerCase())) return;
+      addIssue(
+        trigStr,
+        '🩹 يهيّج الإكزيما ويضعف حاجز البشرة',
+        bookKey === 'diyCare' ? 'سيراميد، بانثينول، زبدة شيا خام غير معطرة، أو جلسرين نقي' : 'استبدليه بمكون مرطّب ولطيف خالٍ من العطور والسلفات'
+      );
     });
 
     // 2. Check common DIY care & perfume irritants
@@ -5237,15 +5264,22 @@
             const catKey = inferGroceryCategory(g);
             const catLabel = SHOP_CAT_MAP[catKey] || '🥗 مقاضي المطبخ';
             const ownerLabel = g.owner === 'husband' ? '👨 زوجي' : '👩 لي';
+            const safetyMap = {
+              safe_both: { label: '🟢 آمن للأرتيكاريا والإكزيما', cls: 'badge-mint' },
+              safe_urticaria: { label: '🟡 آمن للأرتيكاريا فقط', cls: 'badge-gold' },
+              safe_eczema: { label: '🟠 آمن للإكزيما فقط', cls: 'badge-peach' }
+            };
+            const safetyInfo = g.safety && safetyMap[g.safety] ? safetyMap[g.safety] : null;
             return `
           <div class="check-item shop-check-item ${g.done ? 'checked' : ''}">
             <div class="check-left" data-shop-toggle="${g.id}">
               <span class="custom-check">${g.done ? '✓' : ''}</span>
               <div>
                 <div class="check-text">${escapeHtml(g.text)}</div>
-                <div class="flex-gap mt-4">
+                <div class="flex-gap mt-4" style="flex-wrap:wrap;">
                   <span class="badge badge-sky" style="font-size:0.72rem;">${catLabel}</span>
                   <span class="badge ${g.owner === 'husband' ? 'badge-gold' : 'badge-plum'}" style="font-size:0.72rem;">${ownerLabel}</span>
+                  ${safetyInfo ? `<span class="badge ${safetyInfo.cls}" style="font-size:0.72rem;">${safetyInfo.label}</span>` : ''}
                 </div>
               </div>
             </div>

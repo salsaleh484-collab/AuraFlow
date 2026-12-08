@@ -724,17 +724,28 @@
   };
 
   const URTICARIA_SAFETY_META = {
-    safe: { label: '🟢 آمن للأرتيكاريا', badgeClass: 'badge-urticaria-safe', next: 'caution' },
-    caution: { label: '🟡 يُستخدم بحذر', badgeClass: 'badge-urticaria-caution', next: 'irritant' },
-    irritant: { label: '🔴 مهيّج / يُتجنب', badgeClass: 'badge-urticaria-irritant', next: 'safe' }
+    safe_both: { label: '🟢 آمن للأرتيكاريا والإكزيما', badgeClass: 'badge-urticaria-safe', next: 'safe_urticaria' },
+    safe_urticaria: { label: '🟡 آمن للأرتيكاريا فقط', badgeClass: 'badge-urticaria-caution', next: 'safe_eczema' },
+    safe_eczema: { label: '🟠 آمن للإكزيما فقط', badgeClass: 'badge-eczema-only', next: 'avoid' },
+    avoid: { label: '🔴 غير مناسب للاثنين (تجنّب)', badgeClass: 'badge-urticaria-irritant', next: 'safe_both' }
+  };
+
+  const normalizeSkinSafetyKey = (val) => {
+    const k = String(val || '').trim().toLowerCase();
+    if (k === 'safe_both' || k === 'safe') return 'safe_both';
+    if (k === 'safe_urticaria' || k === 'caution') return 'safe_urticaria';
+    if (k === 'safe_eczema') return 'safe_eczema';
+    if (k === 'avoid' || k === 'irritant') return 'avoid';
+    return '';
   };
 
   const getUrticariaSafetyKey = (val, fallbackIng) => {
-    if (val && URTICARIA_SAFETY_META[val]) return val;
+    const norm = normalizeSkinSafetyKey(val);
+    if (norm && URTICARIA_SAFETY_META[norm]) return norm;
     if (fallbackIng === 'acids' || fallbackIng === 'retinol' || fallbackIng === 'exfoliant' || fallbackIng === 'benzoyl') {
-      return 'caution';
+      return 'safe_urticaria';
     }
-    return 'safe';
+    return 'safe_both';
   };
 
   const DEFAULT_URTICARIA_TRIGGERS = [
@@ -742,6 +753,66 @@
     'الكحول المجفف',
     'المقشرات القاسية'
   ];
+
+  const DEFAULT_ECZEMA_TRIGGERS = [
+    'العطور الصناعية',
+    'الصابون القلوي / السلفات (SLS)',
+    'الكحول المجفف',
+    'الجفاف الشديد',
+    'الأحماض القوية'
+  ];
+
+  // v59: Skincare Ownership Status (`owned` | `wishlist` | `recommended`)
+  const SKINCARE_STATUS_META = {
+    owned: { label: '✅ متوفر عندي', badgeClass: 'badge-mint', next: 'wishlist' },
+    wishlist: { label: '🛍️ أخطط للشراء', badgeClass: 'badge-sky', next: 'recommended' },
+    recommended: { label: '💡 يُنصح به لـ...', badgeClass: 'badge-gold', next: 'owned' }
+  };
+
+  const normalizeProductStatus = (val) => {
+    const s = String(val || '').trim().toLowerCase();
+    if (s === 'wishlist' || s === 'recommended' || s === 'owned') return s;
+    return 'owned';
+  };
+
+  // v59: Smart Auto-Detector for Product Treatment Category
+  const TREATMENT_CATEGORY_META = {
+    eczema_barrier: { label: '🩹 تهدئة الإكزيما وترميم الحاجز', badgeClass: 'badge-peach', next: 'urticaria_soothe' },
+    urticaria_soothe: { label: '🌿 تهدئة الأرتيكاريا والبشرة الحساسة', badgeClass: 'badge-mint', next: 'brightening' },
+    brightening: { label: '✨ تفتيح وتوحيد اللون وعلاج الآثار', badgeClass: 'badge-gold', next: 'hydration_spf' },
+    hydration_spf: { label: '💧 ترطيب وحماية يومية', badgeClass: 'badge-sky', next: 'hair_nails' },
+    hair_nails: { label: '💇‍♀️ عناية الشعر والأظافر', badgeClass: 'badge-plum', next: 'general' },
+    general: { label: '🧴 عناية عامة', badgeClass: 'badge-sky', next: 'eczema_barrier' }
+  };
+
+  const detectProductTreatmentCategory = (productText) => {
+    const t = String(productText || '').toLowerCase();
+    if (!t.trim()) return 'general';
+    if (/(ceramide|panthenol|cica|oat|shea|eczema|balm|repair|مرمم|إكزيما|اكزيما|سيراميد)/i.test(t)) {
+      return 'eczema_barrier';
+    }
+    if (/(soothing|calming|sensitive|fragrance-free|urticaria|حساسية|تهدئة|أرتيكاريا|ارتيكاريا)/i.test(t)) {
+      return 'urticaria_soothe';
+    }
+    if (/(vitamin\s*c|niacinamide|arbutin|azelaic|brightening|pigment|تفتيح|تصبغات|آثار|اثار)/i.test(t)) {
+      return 'brightening';
+    }
+    if (/(hyaluronic|glycerin|sunscreen|spf|hydrating|ترطيب|واقي\s*شمس)/i.test(t)) {
+      return 'hydration_spf';
+    }
+    if (/(shampoo|hair|scalp|nail|keratin|شعر|فروة|أظافر|اظافر)/i.test(t)) {
+      return 'hair_nails';
+    }
+    return 'general';
+  };
+  App.detectProductTreatmentCategory = detectProductTreatmentCategory;
+
+  const getProductTreatmentKey = (p) => {
+    if (p && p.treatmentCategory && TREATMENT_CATEGORY_META[p.treatmentCategory]) {
+      return p.treatmentCategory;
+    }
+    return detectProductTreatmentCategory(`${(p && p.name) || ''} ${(p && p.ingredients) || ''}`);
+  };
 
   const SKINCARE_GOAL_GUIDE = [
     // الوجه والعيون والشفاه (1–6)
@@ -990,6 +1061,18 @@
     if (!Array.isArray(sp.urticariaTriggers)) {
       sp.urticariaTriggers = DEFAULT_URTICARIA_TRIGGERS.slice();
     }
+    if (!Array.isArray(sp.eczemaTriggers)) {
+      sp.eczemaTriggers = DEFAULT_ECZEMA_TRIGGERS.slice();
+    }
+    if (!Array.isArray(sp.avoidedProducts)) {
+      sp.avoidedProducts = [];
+    }
+    if (!['all', 'owned', 'wishlist', 'recommended'].includes(sp.activeStatusFilter)) {
+      sp.activeStatusFilter = 'all';
+    }
+    if (!Array.isArray(sp.inciInboxPending)) {
+      sp.inciInboxPending = [];
+    }
     return sp;
   };
 
@@ -1051,28 +1134,128 @@
 
   const renderUrticariaTriggers = () => {
     const sp = ensureSkincareProtocol();
+
+    // 1. Urticaria Triggers
     const listEl = $('#urticariaTriggersList');
-    if (!listEl) return;
-
-    if ($('#urticariaTriggersCountBadge')) {
-      $('#urticariaTriggersCountBadge').textContent = `${sp.urticariaTriggers.length} مهيّج`;
+    if (listEl) {
+      if ($('#urticariaTriggersCountBadge')) {
+        $('#urticariaTriggersCountBadge').textContent = `${sp.urticariaTriggers.length} مهيّج`;
+      }
+      if (!sp.urticariaTriggers.length) {
+        listEl.innerHTML = '<span class="text-muted" style="font-size:0.8rem;">لا توجد مهيّجات أرتيكاريا مسجلة حالياً 🚨</span>';
+      } else {
+        listEl.innerHTML = sp.urticariaTriggers
+          .map(
+            (tr, idx) => `
+          <span class="urticaria-trigger-chip">
+            <span>🚨 ${escapeHtml(tr)}</span>
+            <button type="button" class="btn-mini-del" data-del-trigger="${idx}" title="حذف المهيّج">✕</button>
+          </span>`
+          )
+          .join('');
+      }
     }
 
-    if (!sp.urticariaTriggers.length) {
-      listEl.innerHTML = '<span class="text-muted" style="font-size:0.82rem;">لا توجد مكونات مهيّجة مسجلة حالياً — أضيفي أي مكوّن يسبب لكِ تحسساً لتتذكريه دائماً 🛡️</span>';
-      return;
+    // 2. Eczema Triggers
+    const eczemaEl = $('#eczemaTriggersList');
+    if (eczemaEl) {
+      if ($('#eczemaTriggersCountBadge')) {
+        $('#eczemaTriggersCountBadge').textContent = `${sp.eczemaTriggers.length} مهيّج`;
+      }
+      if (!sp.eczemaTriggers.length) {
+        eczemaEl.innerHTML = '<span class="text-muted" style="font-size:0.8rem;">لا توجد مهيّجات إكزيما مسجلة حالياً 🩹</span>';
+      } else {
+        eczemaEl.innerHTML = sp.eczemaTriggers
+          .map(
+            (tr, idx) => `
+          <span class="eczema-trigger-chip">
+            <span>🩹 ${escapeHtml(tr)}</span>
+            <button type="button" class="btn-mini-del" data-del-eczema-trigger="${idx}" title="حذف المهيّج">✕</button>
+          </span>`
+          )
+          .join('');
+      }
     }
 
-    listEl.innerHTML = sp.urticariaTriggers
-      .map(
-        (tr, idx) => `
-      <span class="urticaria-trigger-chip">
-        <span>🔴 ${escapeHtml(tr)}</span>
-        <button type="button" class="btn-mini-del" data-del-trigger="${idx}" title="حذف المهيّج">✕</button>
-      </span>`
-      )
-      .join('');
+    // 3. Avoided Products (Unsuitable for Both)
+    const avoidedEl = $('#avoidedProductsList');
+    if (avoidedEl) {
+      const avoided = sp.avoidedProducts || [];
+      if ($('#avoidedProductsCountBadge')) {
+        $('#avoidedProductsCountBadge').textContent = `${avoided.length} منتج مرفوض`;
+      }
+      if (!avoided.length) {
+        avoidedEl.innerHTML =
+          '<span class="text-muted" style="font-size:0.8rem;">لا توجد منتجات مرفوضة حالياً — أي منتج بحالة «🔴 غير مناسب للاثنين» يُحفظ هنا تلقائياً 🚫</span>';
+      } else {
+        avoidedEl.innerHTML = avoided
+          .map(
+            (ap) => `
+          <div class="avoided-prod-row">
+            <div>
+              <strong>🚫 ${escapeHtml(ap.name)}</strong>
+              <div class="text-muted" style="font-size:0.75rem;">
+                ${ap.reason ? escapeHtml(ap.reason) : 'غير مناسب للأرتيكاريا ولا الإكزيما'}
+                ${ap.source === 'inci_beauty' ? ' • 📱 INCI Beauty' : ''}
+                ${ap.date ? ` • ${escapeHtml(ap.date)}` : ''}
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm" data-del-avoided-prod="${escapeHtml(String(ap.id))}" title="إزالة من قائمة المرفوضات">✕</button>
+          </div>`
+          )
+          .join('');
+      }
+    }
   };
+
+  // Smart Pharmacy & DIY Ingredient Checker against BOTH Urticaria & Eczema Triggers
+  const checkSkinIngredientsDual = (rawText) => {
+    const sp = ensureSkincareProtocol();
+    const text = String(rawText || '').trim();
+    const lower = text.toLowerCase();
+    const isNegated = (str) =>
+      str.includes('غير معطر') ||
+      str.includes('بدون عطر') ||
+      str.includes('خالٍ من العطور') ||
+      str.includes('خالي من العطور') ||
+      str.includes('بدون كحول') ||
+      str.includes('fragrance-free') ||
+      str.includes('alcohol-free') ||
+      str.includes('sulfate-free');
+
+    const extractTokens = (trig) =>
+      String(trig || '')
+        .toLowerCase()
+        .replace(/[()\/،,]/g, ' ')
+        .split(/\s+/)
+        .map((t) => t.replace(/^ال/, '').trim())
+        .filter((t) => t.length >= 3 && !['القوية', 'المجفف', 'القاسية', 'قوية', 'مجفف', 'قاسية', 'الصناعية', 'الشديد', 'القلوي'].includes(t));
+
+    const matchList = (triggers) => {
+      const matched = [];
+      if (!text || isNegated(lower)) return matched;
+      (triggers || []).forEach((trig) => {
+        const tStr = String(trig || '').trim();
+        if (!tStr) return;
+        const tLow = tStr.toLowerCase();
+        const toks = extractTokens(tStr);
+        if (lower.includes(tLow) || toks.some((tok) => lower.includes(tok))) {
+          matched.push(tStr);
+        }
+      });
+      return matched;
+    };
+
+    const urtHits = matchList(sp.urticariaTriggers);
+    const eczHits = matchList(sp.eczemaTriggers);
+    const avoidedHit = (sp.avoidedProducts || []).find((ap) => {
+      const n = String(ap && ap.name || '').trim().toLowerCase();
+      return n && n.length >= 3 && (lower.includes(n) || n.includes(lower));
+    });
+
+    return { urtHits, eczHits, avoidedHit };
+  };
+  App.checkSkinIngredientsDual = checkSkinIngredientsDual;
 
   const getDiyCategoryIcon = (cat) => {
     if (cat === 'زيت جسم') return '🧴';
@@ -1261,6 +1444,55 @@
     return { warnings, conflictIds };
   };
 
+  const renderInciInboxReview = () => {
+    const sp = ensureSkincareProtocol();
+    const box = $('#inciInboxReviewBox');
+    const listEl = $('#inciInboxReviewList');
+    if (!box || !listEl) return;
+
+    const pending = sp.inciInboxPending || [];
+    if (!pending.length) {
+      box.classList.add('hidden');
+      listEl.innerHTML = '';
+      return;
+    }
+
+    box.classList.remove('hidden');
+    if ($('#inciInboxCountBadge')) {
+      $('#inciInboxCountBadge').textContent = `${pending.length} بانتظار القرار`;
+    }
+
+    listEl.innerHTML = pending
+      .map((item) => {
+        const treatKey = getProductTreatmentKey(item);
+        const treatMeta = TREATMENT_CATEGORY_META[treatKey] || TREATMENT_CATEGORY_META.general;
+        const safeUrl = sanitizeExternalUrl(item.url);
+        return `
+      <div class="inci-inbox-item" data-inci-item-id="${escapeHtml(String(item.id))}">
+        <div class="flex-between" style="gap:8px; flex-wrap:wrap;">
+          <div>
+            <strong>📱 ${escapeHtml(item.name)}</strong>
+            ${safeUrl ? ` <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="padding:2px 8px; font-size:0.72rem;">🔗 رابط INCI</a>` : ''}
+            <div class="flex-gap mt-4" style="flex-wrap:wrap;">
+              <button type="button" class="badge ${treatMeta.badgeClass} skin-treatment-pill-btn" data-inci-cycle-treat="${escapeHtml(String(item.id))}" title="اضغطي لتعديل الهدف العلاجي">🧠 ${treatMeta.label}</button>
+              ${item.date ? `<span class="text-muted" style="font-size:0.74rem;">📅 ${escapeHtml(item.date)}</span>` : ''}
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm" data-inci-dismiss="${escapeHtml(String(item.id))}" title="تجاهل وحذف من الصندوق">✕</button>
+        </div>
+        <div class="inci-decision-btns">
+          <button type="button" class="btn btn-sm btn-mint" data-inci-decide="${escapeHtml(String(item.id))}|owned|safe_both">✅ متوفر عندي (آمن للاثنين)</button>
+          <button type="button" class="btn btn-sm btn-sky" data-inci-decide="${escapeHtml(String(item.id))}|wishlist|safe_both">🛍️ أخطط للشراء (آمن للاثنين)</button>
+          <button type="button" class="btn btn-sm btn-gold" data-inci-decide="${escapeHtml(String(item.id))}|recommended|safe_both">💡 يُنصح به لـ...</button>
+          <button type="button" class="btn btn-sm" data-inci-decide="${escapeHtml(String(item.id))}|wishlist|safe_urticaria">🟡 آمن للأرتيكاريا فقط</button>
+          <button type="button" class="btn btn-sm btn-peach" data-inci-decide="${escapeHtml(String(item.id))}|wishlist|safe_eczema">🟠 آمن للإكزيما فقط</button>
+          <button type="button" class="btn btn-sm" style="border-color:rgba(224,118,128,0.6);" data-inci-decide="${escapeHtml(String(item.id))}|avoid|avoid">🔴 غير مناسب للاثنين (المرفوضات)</button>
+        </div>
+      </div>`;
+      })
+      .join('');
+  };
+
   const renderSkincareProtocol = () => {
     const sp = ensureSkincareProtocol();
     const weekDates = getCurrentWeekDates();
@@ -1269,6 +1501,7 @@
 
     renderSkincareGoalGuide();
     renderUrticariaTriggers();
+    renderInciInboxReview();
 
     // Populate plan select dropdown
     const planSelect = $('#skinProdPlanSelect');
@@ -1298,10 +1531,11 @@
           .join('');
     }
 
-    // Weekly adherence calculation across all products
+    // Weekly adherence calculation across OWNED routine products only
     let totalDoneWeek = 0;
     let totalTargetWeek = 0;
     sp.products.forEach((p) => {
+      if (normalizeProductStatus(p.status) !== 'owned') return;
       const meta = SKINCARE_TIMING_META[p.timing] || SKINCARE_TIMING_META.evening;
       const dates = Array.isArray(p.appliedDates) ? p.appliedDates : [];
       const doneThisWeek = dates.filter((d) => weekSet.has(d)).length;
@@ -1316,8 +1550,24 @@
     }
     if ($('#skincareWeeklyBar')) $('#skincareWeeklyBar').style.width = `${weekPct}%`;
 
-    // Smart Conflict Analysis
-    const { warnings, conflictIds } = analyzeSkincareConflicts(sp.products);
+    // Render Ownership Status Quick Filter Bar
+    const statusBar = $('#skincareStatusFilterBar');
+    if (statusBar) {
+      const cntOwned = sp.products.filter((p) => normalizeProductStatus(p.status) === 'owned').length;
+      const cntWish = sp.products.filter((p) => normalizeProductStatus(p.status) === 'wishlist').length;
+      const cntRec = sp.products.filter((p) => normalizeProductStatus(p.status) === 'recommended').length;
+      statusBar.innerHTML = `
+        <button type="button" class="btn btn-sm ${sp.activeStatusFilter === 'all' ? 'active-state' : ''}" data-skin-status-filter="all">✨ الكل (${sp.products.length})</button>
+        <button type="button" class="btn btn-sm ${sp.activeStatusFilter === 'owned' ? 'active-state' : ''}" data-skin-status-filter="owned">✅ متوفر عندي (${cntOwned})</button>
+        <button type="button" class="btn btn-sm ${sp.activeStatusFilter === 'wishlist' ? 'active-state' : ''}" data-skin-status-filter="wishlist">🛍️ أخطط للشراء (${cntWish})</button>
+        <button type="button" class="btn btn-sm ${sp.activeStatusFilter === 'recommended' ? 'active-state' : ''}" data-skin-status-filter="recommended">💡 يُنصح به لـ... (${cntRec})</button>
+      `;
+    }
+
+    // Smart Conflict Analysis (owned products)
+    const { warnings, conflictIds } = analyzeSkincareConflicts(
+      sp.products.filter((p) => normalizeProductStatus(p.status) === 'owned')
+    );
     const banner = $('#skincareConflictBanner');
     if (banner) {
       if (warnings.length) {
@@ -1337,14 +1587,18 @@
       }
     }
 
-    // Render products grid
+    // Render products grid (filtered by Plan + Ownership Status)
     const listEl = $('#skincareProductsList');
     if (!listEl) return;
 
-    const filtered = sp.products.filter((p) => sp.activePlanFilter === 'all' || p.planId === sp.activePlanFilter);
+    const filtered = sp.products.filter((p) => {
+      const planOk = sp.activePlanFilter === 'all' || p.planId === sp.activePlanFilter;
+      const stOk = sp.activeStatusFilter === 'all' || normalizeProductStatus(p.status) === sp.activeStatusFilter;
+      return planOk && stOk;
+    });
     if (!filtered.length) {
       listEl.innerHTML =
-        '<div class="span-12"><p class="text-muted">لا توجد منتجات علاجية مسجّلة في هذه الخطة بعد — أضيفي كريماتكِ أو سيروماتكِ أو مقشراتكِ لمتابعة الالتزام الأسبوعي وفحص التعارضات تلقائياً ✨🧴</p></div>';
+        '<div class="span-12"><p class="text-muted">لا توجد منتجات في هذا التصنيف حالياً — أضيفي منتجاً جديداً أو بدّلي الفلتر أعلاه ✨🧴</p></div>';
       return;
     }
 
@@ -1360,24 +1614,15 @@
         const hasConflict = conflictIds.has(p.id);
         const uKey = getUrticariaSafetyKey(p.urticariaSafety, ingKey);
         const uMeta = URTICARIA_SAFETY_META[uKey];
+        const statusKey = normalizeProductStatus(p.status);
+        const statusMeta = SKINCARE_STATUS_META[statusKey] || SKINCARE_STATUS_META.owned;
+        const treatKey = getProductTreatmentKey(p);
+        const treatMeta = TREATMENT_CATEGORY_META[treatKey] || TREATMENT_CATEGORY_META.general;
+        const safeUrl = sanitizeExternalUrl(p.url);
 
-        return `
-      <div class="skincare-prod-card span-6 ${appliedToday ? 'applied-today' : ''} ${hasConflict ? 'has-conflict' : ''}">
-        <div class="flex-between" style="align-items:flex-start; gap:8px;">
-          <div>
-            <strong>${escapeHtml(p.name)}</strong>
-            <div class="flex-gap mt-4">
-              <span class="badge badge-sky">${escapeHtml(p.type || 'سيروم 💧')}</span>
-              <span class="badge badge-gold">${meta.label}</span>
-              <span class="badge badge-plum">${ingLabel}</span>
-              <button type="button" class="badge ${uMeta.badgeClass} urticaria-badge-btn" data-skin-cycle-urticaria="${p.id}" title="اضغطي لتغيير مستوى أمان الأرتيكاريا">${uMeta.label}</button>
-              ${hasConflict ? '<span class="badge badge-peach">⚠️ راجعي التنبيه</span>' : ''}
-            </div>
-            ${plan ? `<div class="text-muted mt-4" style="font-size:0.8rem;">🎯 ${escapeHtml(plan.title)}</div>` : ''}
-          </div>
-          <button type="button" class="btn btn-sm" data-skin-del="${p.id}" title="حذف المنتج">✕</button>
-        </div>
-
+        const routineBlock =
+          statusKey === 'owned'
+            ? `
         <div class="skincare-week-strip mt-8">
           <div class="flex-between mb-4" style="font-size:0.8rem;">
             <span class="text-muted">الالتزام الأسبوعي:</span>
@@ -1392,13 +1637,48 @@
               .join('')}
           </div>
         </div>
-
         <div class="flex-between mt-8" style="gap:6px;">
           <button type="button" class="btn btn-sm ${appliedToday ? 'btn-mint' : 'btn-primary'}" style="flex:1;" data-skin-apply="${p.id}">
             ${appliedToday ? '✓ تم التطبيق اليوم ✨' : 'تم التطبيق ✨'}
           </button>
-          <button type="button" class="btn btn-sm btn-gold" data-skin-grocery="${p.id}" title="إضافة لقائمة المقاضي">🛒 أضف للمقاضي</button>
+          <button type="button" class="btn btn-sm btn-sky" data-skin-set-status="${p.id}|wishlist" title="نقل إلى قائمة أخطط للشراء">🛍️ أخطط للشراء</button>
+        </div>`
+            : statusKey === 'wishlist'
+            ? `
+        <div class="flex-between mt-10" style="gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-mint" style="flex:1;" data-skin-set-status="${p.id}|owned">✅ تم الشراء (إضافة لمتوفر عندي)</button>
+          <button type="button" class="btn btn-sm btn-gold" data-skin-set-status="${p.id}|recommended">💡 يُنصح به لـ...</button>
+        </div>`
+            : `
+        <div class="skin-rec-for-note">
+          <span>💡 <strong>يُنصح به لـ:</strong> ${escapeHtml(p.recommendedFor || 'اضغطي ✏️ لتحديد الحالة أو الشخص')}</span>
+          <button type="button" class="btn btn-sm" style="padding:2px 7px;" data-skin-edit-rec="${p.id}" title="تعديل لمن يُنصح به">✏️</button>
         </div>
+        <div class="flex-between mt-8" style="gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-sky" style="flex:1;" data-skin-set-status="${p.id}|wishlist">🛍️ نقل إلى أخطط للشراء</button>
+          <button type="button" class="btn btn-sm btn-mint" data-skin-set-status="${p.id}|owned">✅ متوفر عندي</button>
+        </div>`;
+
+        return `
+      <div class="skincare-prod-card span-6 ${statusKey === 'owned' && appliedToday ? 'applied-today' : ''} ${hasConflict ? 'has-conflict' : ''}">
+        <div class="flex-between" style="align-items:flex-start; gap:8px;">
+          <div>
+            <strong>${escapeHtml(p.name)}</strong>
+            ${safeUrl ? ` <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="text-muted" style="font-size:0.75rem;">🔗 رابط</a>` : ''}
+            <div class="flex-gap mt-4" style="flex-wrap:wrap;">
+              <button type="button" class="badge ${statusMeta.badgeClass} skin-status-pill-btn" data-skin-cycle-status="${p.id}" title="اضغطي لتبديل حالة الامتلاك">${statusMeta.label}</button>
+              <button type="button" class="badge ${treatMeta.badgeClass} skin-treatment-pill-btn" data-skin-cycle-treat="${p.id}" title="اضغطي لتغيير الهدف العلاجي">${treatMeta.label}</button>
+              <span class="badge badge-sky">${escapeHtml(p.type || 'سيروم 💧')}</span>
+              <span class="badge badge-gold">${meta.label}</span>
+              <span class="badge badge-plum">${ingLabel}</span>
+              <button type="button" class="badge ${uMeta.badgeClass} urticaria-badge-btn" data-skin-cycle-urticaria="${p.id}" title="اضغطي لتغيير مستوى الأمان">${uMeta.label}</button>
+              ${hasConflict ? '<span class="badge badge-peach">⚠️ راجعي التنبيه</span>' : ''}
+            </div>
+            ${plan ? `<div class="text-muted mt-4" style="font-size:0.78rem;">🎯 ${escapeHtml(plan.title)}</div>` : ''}
+          </div>
+          <button type="button" class="btn btn-sm" data-skin-del="${p.id}" title="حذف المنتج">✕</button>
+        </div>
+        ${routineBlock}
       </div>`;
       })
       .join('');
@@ -2726,11 +3006,16 @@
   // INCI Beauty Two-Way Sync (Copy Urticaria Triggers + Supabase `inci_inbox`)
   // =========================================================================
   const copyUrticariaTriggersToClipboard = async () => {
-    const sp = (App.state.health && App.state.health.skincareProtocol) || {};
-    const triggers = Array.isArray(sp.urticariaTriggers) && sp.urticariaTriggers.length
+    const sp = ensureSkincareProtocol();
+    const urtTriggers = Array.isArray(sp.urticariaTriggers) && sp.urticariaTriggers.length
       ? sp.urticariaTriggers
-      : ['العطور القوية (Fragrance)', 'الكحول المجفف (Alcohol Denat)', 'السلفات القاسية (SLS)'];
-    const text = `🛡️ مهيّجات الأرتيكاريا المطلوب تجنبها:\n- ${triggers.join('\n- ')}`;
+      : DEFAULT_URTICARIA_TRIGGERS;
+    const eczTriggers = Array.isArray(sp.eczemaTriggers) && sp.eczemaTriggers.length
+      ? sp.eczemaTriggers
+      : DEFAULT_ECZEMA_TRIGGERS;
+    const text =
+      `🚨 مهيّجات الأرتيكاريا:\n- ${urtTriggers.join('\n- ')}\n\n` +
+      `🩹 مهيّجات الإكزيما:\n- ${eczTriggers.join('\n- ')}`;
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(text);
@@ -2742,7 +3027,7 @@
         document.execCommand('copy');
         ta.remove();
       }
-      showToast(`📋 تم نسخ ${triggers.length} مهيّجات أرتيكاريا للحافظة — الصقيها للمطابقة في INCI Beauty ✨`);
+      showToast(`📋 تم نسخ مهيّجات الأرتيكاريا (${urtTriggers.length}) والإكزيما (${eczTriggers.length}) للحافظة ✨`);
     } catch {
       showToast('⚠️ تعذّر النسخ التلقائي للحافظة.');
     }
@@ -2782,42 +3067,78 @@
 
       if (!App.state.kitchen) App.state.kitchen = {};
       if (!Array.isArray(App.state.kitchen.groceries)) App.state.kitchen.groceries = [];
-      if (!App.state.health) App.state.health = {};
-      if (!App.state.health.skincareProtocol) App.state.health.skincareProtocol = { activePlanFilter: 'all', plans: [], products: [], urticariaTriggers: [] };
-      if (!Array.isArray(App.state.health.skincareProtocol.products)) App.state.health.skincareProtocol.products = [];
+      const sp = ensureSkincareProtocol();
 
       let importedCount = 0;
       for (const row of rows) {
         if (!row) continue;
         const productName = String(row.product_name || row.name || row.title || 'منتج من INCI Beauty').trim();
-        const dest = String(row.destination || 'skincare').trim().toLowerCase();
-        const safetyVal = String(row.safety || '').trim().toLowerCase() === 'caution' ? 'caution' : 'safe';
+        const productUrl = String(row.product_url || row.url || row.link || '').trim();
+        const rawIngredients = String(row.ingredients || row.notes || '').trim();
+        const dest = String(row.destination || 'inbox').trim().toLowerCase();
+        const rawSafety = String(row.safety || 'auto').trim().toLowerCase();
+        const detectedTreat = detectProductTreatmentCategory(`${productName} ${rawIngredients}`);
 
-        if (dest === 'grocery') {
-          App.state.kitchen.groceries.unshift({
-            id: `inci-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-            text: productName,
-            owner: 'mine',
-            category: 'pharmacy',
-            done: false,
-            source: 'inci_beauty'
-          });
+        if (dest === 'inbox' || rawSafety === 'auto' || !rawSafety) {
+          const alreadyPending = sp.inciInboxPending.some(
+            (x) => String(x && x.name || '').trim().toLowerCase() === productName.toLowerCase()
+          );
+          if (!alreadyPending) {
+            sp.inciInboxPending.unshift({
+              id: `inbox-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+              name: productName,
+              url: productUrl,
+              ingredients: rawIngredients,
+              treatmentCategory: detectedTreat,
+              date: todayISO()
+            });
+          }
+          showToast(`📥 وصل "${productName}" لصندوق مراجعة INCI Beauty ✨`);
         } else {
-          const defaultPlanId =
-            (App.state.health.skincareProtocol.plans && App.state.health.skincareProtocol.plans[0] && App.state.health.skincareProtocol.plans[0].id) ||
-            'plan-facehands';
-          App.state.health.skincareProtocol.products.unshift({
-            id: `inci-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-            name: productName,
-            type: String(row.type || 'عناية INCI 🧴'),
-            planId: String(row.plan_id || defaultPlanId),
-            ingredient: String(row.ingredient || 'gentle'),
-            timing: String(row.timing || 'evening'),
-            urticariaSafety: safetyVal,
-            safety: safetyVal,
-            source: 'inci_beauty',
-            appliedDates: []
-          });
+          const safetyVal = normalizeSkinSafetyKey(rawSafety) || 'safe_both';
+          const safetyMeta = URTICARIA_SAFETY_META[safetyVal] || URTICARIA_SAFETY_META.safe_both;
+
+          if (safetyVal === 'avoid') {
+            const exists = sp.avoidedProducts.some(
+              (ap) => String(ap && ap.name || '').trim().toLowerCase() === productName.toLowerCase()
+            );
+            if (!exists) {
+              sp.avoidedProducts.unshift({
+                id: `avoid-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                name: productName,
+                reason: String(row.reason || rawIngredients || 'غير مناسب للأرتيكاريا ولا الإكزيما (INCI Beauty)'),
+                source: 'inci_beauty',
+                date: todayISO()
+              });
+            }
+            showToast(`🚫 تم حفظ ${productName} في قائمة المنتجات المرفوضة (لا يناسب الأرتيكاريا ولا الإكزيما)`);
+          } else {
+            const statusVal =
+              dest === 'grocery' || dest === 'wishlist'
+                ? 'wishlist'
+                : dest === 'recommended'
+                ? 'recommended'
+                : 'owned';
+            const defaultPlanId =
+              (sp.plans && sp.plans[0] && sp.plans[0].id) || 'plan-facehands';
+            sp.products.unshift({
+              id: `inci-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+              name: productName,
+              type: String(row.type || 'عناية INCI 🧴'),
+              planId: String(row.plan_id || defaultPlanId),
+              ingredient: String(row.ingredient || 'gentle'),
+              timing: String(row.timing || 'evening'),
+              status: statusVal,
+              recommendedFor: String(row.recommended_for || ''),
+              treatmentCategory: detectedTreat,
+              url: productUrl,
+              urticariaSafety: safetyVal,
+              safety: safetyVal,
+              source: 'inci_beauty',
+              appliedDates: []
+            });
+            showToast(`✨ تم استلام ${productName} (${SKINCARE_STATUS_META[statusVal].label}) — ${safetyMeta.label}`);
+          }
         }
 
         if (row.id !== undefined && row.id !== null) {
@@ -2837,12 +3158,12 @@
         }
 
         importedCount += 1;
-        showToast(`✨ تم استلام ${productName} من INCI Beauty بنجاح!`);
       }
 
       if (importedCount > 0) {
         saveState();
         renderSkincareProtocol();
+        if (App.renderShopping) App.renderShopping();
         if (App.renderShoppingHub) App.renderShoppingHub();
         if (App.renderKitchen) App.renderKitchen();
       }
@@ -3981,7 +4302,27 @@
         const planId = ($('#skinProdPlanSelect') && $('#skinProdPlanSelect').value) || (sp.plans[0] && sp.plans[0].id) || 'plan-spots';
         const ingredient = ($('#skinProdIngredientSelect') && $('#skinProdIngredientSelect').value) || 'gentle';
         const timing = ($('#skinProdTimingSelect') && $('#skinProdTimingSelect').value) || 'evening';
-        const urticariaSafety = ($('#skinProdUrticariaSelect') && $('#skinProdUrticariaSelect').value) || 'safe';
+        const urticariaSafety = ($('#skinProdUrticariaSelect') && $('#skinProdUrticariaSelect').value) || 'safe_both';
+        const status = normalizeProductStatus($('#skinProdStatusSelect') && $('#skinProdStatusSelect').value);
+        const recommendedFor = ($('#skinProdRecForInput') && $('#skinProdRecForInput').value.trim()) || '';
+        const rawTreat = ($('#skinProdTreatmentSelect') && $('#skinProdTreatmentSelect').value) || 'auto';
+        const treatmentCategory = rawTreat === 'auto' ? detectProductTreatmentCategory(name) : rawTreat;
+
+        if (urticariaSafety === 'avoid') {
+          sp.avoidedProducts.unshift({
+            id: `avoid-${Date.now()}`,
+            name,
+            reason: recommendedFor || 'غير مناسب للأرتيكاريا ولا الإكزيما',
+            source: 'manual',
+            date: todayISO()
+          });
+          if ($('#skinProdNameInput')) $('#skinProdNameInput').value = '';
+          if ($('#skinProdRecForInput')) $('#skinProdRecForInput').value = '';
+          saveState();
+          renderSkincareProtocol();
+          showToast(`🚫 تم حفظ "${name}" في قائمة المنتجات المرفوضة (لا يناسب الأرتيكاريا ولا الإكزيما)`);
+          return;
+        }
 
         sp.products.unshift({
           id: 'sp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
@@ -3990,14 +4331,113 @@
           planId,
           ingredient,
           timing,
+          status,
+          recommendedFor,
+          treatmentCategory,
           urticariaSafety,
           appliedDates: []
         });
         if ($('#skinProdNameInput')) $('#skinProdNameInput').value = '';
+        if ($('#skinProdRecForInput')) $('#skinProdRecForInput').value = '';
         saveState();
         renderSkincareProtocol();
         burstSparkles(e.clientX, e.clientY);
-        showToast(`✨ تمت إضافة "${name}" إلى بروتوكول العناية!`);
+        showToast(`✨ تمت إضافة "${name}" (${SKINCARE_STATUS_META[status].label}) — ${TREATMENT_CATEGORY_META[treatmentCategory].label}`);
+      });
+    }
+
+    // v59: Ownership Status Quick Filter Bar
+    if ($('#skincareStatusFilterBar')) {
+      $('#skincareStatusFilterBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-skin-status-filter]');
+        if (!btn) return;
+        const sp = ensureSkincareProtocol();
+        sp.activeStatusFilter = btn.dataset.skinStatusFilter || 'all';
+        saveState();
+        renderSkincareProtocol();
+      });
+    }
+
+    // v59: Instant INCI Inbox Review Box Decisions
+    if ($('#inciInboxReviewList')) {
+      $('#inciInboxReviewList').addEventListener('click', (e) => {
+        const sp = ensureSkincareProtocol();
+
+        const treatBtn = e.target.closest('[data-inci-cycle-treat]');
+        if (treatBtn) {
+          const item = sp.inciInboxPending.find((x) => String(x.id) === String(treatBtn.dataset.inciCycleTreat));
+          if (item) {
+            const cur = getProductTreatmentKey(item);
+            item.treatmentCategory = TREATMENT_CATEGORY_META[cur].next;
+            saveState();
+            renderInciInboxReview();
+          }
+          return;
+        }
+
+        const dismissBtn = e.target.closest('[data-inci-dismiss]');
+        if (dismissBtn) {
+          sp.inciInboxPending = sp.inciInboxPending.filter((x) => String(x.id) !== String(dismissBtn.dataset.inciDismiss));
+          saveState();
+          renderInciInboxReview();
+          return;
+        }
+
+        const decideBtn = e.target.closest('[data-inci-decide]');
+        if (decideBtn) {
+          const [itemId, nextStatus, nextSafety] = String(decideBtn.dataset.inciDecide || '').split('|');
+          const idx = sp.inciInboxPending.findIndex((x) => String(x.id) === String(itemId));
+          if (idx < 0) return;
+          const item = sp.inciInboxPending[idx];
+          const treatKey = getProductTreatmentKey(item);
+
+          if (nextStatus === 'avoid' || nextSafety === 'avoid') {
+            sp.avoidedProducts.unshift({
+              id: `avoid-${Date.now()}`,
+              name: item.name,
+              reason: item.ingredients || 'غير مناسب للأرتيكاريا ولا الإكزيما (INCI Beauty)',
+              source: 'inci_beauty',
+              date: todayISO()
+            });
+            sp.inciInboxPending.splice(idx, 1);
+            saveState();
+            renderSkincareProtocol();
+            showToast(`🚫 تم حفظ ${item.name} في قائمة المنتجات المرفوضة (لا يناسب الأرتيكاريا ولا الإكزيما)`);
+            return;
+          }
+
+          let recFor = '';
+          if (nextStatus === 'recommended') {
+            const entered = window.prompt(`لمن أو لأي حالة يُنصح بـ "${item.name}"؟`, TREATMENT_CATEGORY_META[treatKey].label);
+            if (entered === null) return;
+            recFor = entered.trim();
+          }
+
+          const defaultPlanId = (sp.plans && sp.plans[0] && sp.plans[0].id) || 'plan-facehands';
+          sp.products.unshift({
+            id: `inci-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+            name: item.name,
+            type: 'عناية INCI 🧴',
+            planId: defaultPlanId,
+            ingredient: 'gentle',
+            timing: 'evening',
+            status: normalizeProductStatus(nextStatus),
+            recommendedFor: recFor,
+            treatmentCategory: treatKey,
+            url: item.url || '',
+            urticariaSafety: nextSafety || 'safe_both',
+            safety: nextSafety || 'safe_both',
+            source: 'inci_beauty',
+            appliedDates: []
+          });
+          sp.inciInboxPending.splice(idx, 1);
+          saveState();
+          renderSkincareProtocol();
+          burstSparkles(e.clientX, e.clientY);
+          const sMeta = SKINCARE_STATUS_META[normalizeProductStatus(nextStatus)];
+          const uMeta = URTICARIA_SAFETY_META[nextSafety || 'safe_both'];
+          showToast(`✨ تم تصنيف "${item.name}": ${sMeta.label} • ${uMeta.label}`);
+        }
       });
     }
 
@@ -4032,6 +4472,64 @@
           const prod = sp.products.find((p) => p.id === skinGrocBtn.dataset.skinGrocery);
           if (prod && addToGroceries) {
             addToGroceries(`${prod.name} (عناية بالبشرة)`, 'mine');
+          }
+          return;
+        }
+
+        const setStatusBtn = e.target.closest('[data-skin-set-status]');
+        if (setStatusBtn) {
+          const [pid, nextSt] = String(setStatusBtn.dataset.skinSetStatus || '').split('|');
+          const prod = sp.products.find((p) => p.id === pid);
+          if (prod) {
+            if (nextSt === 'recommended' && !prod.recommendedFor) {
+              const entered = window.prompt(`لمن أو لأي حالة يُنصح بـ "${prod.name}"؟`, '');
+              if (entered !== null) prod.recommendedFor = entered.trim();
+            }
+            prod.status = normalizeProductStatus(nextSt);
+            saveState();
+            renderSkincareProtocol();
+            burstSparkles(e.clientX, e.clientY);
+            showToast(`🏷️ تم نقل "${prod.name}" إلى: ${SKINCARE_STATUS_META[prod.status].label}`);
+          }
+          return;
+        }
+
+        const cycleStatusBtn = e.target.closest('[data-skin-cycle-status]');
+        if (cycleStatusBtn) {
+          const prod = sp.products.find((p) => p.id === cycleStatusBtn.dataset.skinCycleStatus);
+          if (prod) {
+            const cur = normalizeProductStatus(prod.status);
+            prod.status = SKINCARE_STATUS_META[cur].next;
+            saveState();
+            renderSkincareProtocol();
+            showToast(`🏷️ تم تحديث الحالة إلى: ${SKINCARE_STATUS_META[prod.status].label}`);
+          }
+          return;
+        }
+
+        const cycleTreatBtn = e.target.closest('[data-skin-cycle-treat]');
+        if (cycleTreatBtn) {
+          const prod = sp.products.find((p) => p.id === cycleTreatBtn.dataset.skinCycleTreat);
+          if (prod) {
+            const cur = getProductTreatmentKey(prod);
+            prod.treatmentCategory = TREATMENT_CATEGORY_META[cur].next;
+            saveState();
+            renderSkincareProtocol();
+            showToast(`🧠 تم تحديث الهدف العلاجي إلى: ${TREATMENT_CATEGORY_META[prod.treatmentCategory].label}`);
+          }
+          return;
+        }
+
+        const editRecBtn = e.target.closest('[data-skin-edit-rec]');
+        if (editRecBtn) {
+          const prod = sp.products.find((p) => p.id === editRecBtn.dataset.skinEditRec);
+          if (prod) {
+            const entered = window.prompt(`لمن أو لأي حالة يُنصح بـ "${prod.name}"؟`, prod.recommendedFor || '');
+            if (entered !== null) {
+              prod.recommendedFor = entered.trim();
+              saveState();
+              renderSkincareProtocol();
+            }
           }
           return;
         }
@@ -4129,6 +4627,137 @@
           renderUrticariaTriggers();
         }
       });
+    }
+
+    // ---- Eczema Triggers Guard List ----
+    const addEczemaTrigger = () => {
+      const inp = $('#newEczemaTriggerInput');
+      const val = inp ? inp.value.trim() : '';
+      if (!val) return showToast('🩹 اكتبي اسم المكوّن المهيّج للإكزيما أولاً');
+      const sp = ensureSkincareProtocol();
+      if (sp.eczemaTriggers.some((x) => x.toLowerCase() === val.toLowerCase())) {
+        return showToast('هذا المهيّج موجود بالفعل في قائمة الإكزيما 🩹');
+      }
+      sp.eczemaTriggers.push(val);
+      if (inp) inp.value = '';
+      saveState();
+      renderUrticariaTriggers();
+      showToast(`🩹 تمت إضافة "${val}" إلى قائمة مهيّجات الإكزيما`);
+    };
+
+    if ($('#addEczemaTriggerBtn')) {
+      $('#addEczemaTriggerBtn').addEventListener('click', addEczemaTrigger);
+    }
+    if ($('#newEczemaTriggerInput')) {
+      $('#newEczemaTriggerInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addEczemaTrigger();
+        }
+      });
+    }
+    if ($('#eczemaTriggersList')) {
+      $('#eczemaTriggersList').addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-del-eczema-trigger]');
+        if (!delBtn) return;
+        const idx = Number(delBtn.dataset.delEczemaTrigger);
+        const sp = ensureSkincareProtocol();
+        if (!Number.isNaN(idx) && idx >= 0 && idx < sp.eczemaTriggers.length) {
+          sp.eczemaTriggers.splice(idx, 1);
+          saveState();
+          renderUrticariaTriggers();
+        }
+      });
+    }
+
+    // ---- Avoided Products Reference List (Unsuitable for Both) ----
+    const addAvoidedProduct = () => {
+      const nameInp = $('#newAvoidedProdNameInput');
+      const reasonInp = $('#newAvoidedProdReasonInput');
+      const name = nameInp ? nameInp.value.trim() : '';
+      if (!name) return showToast('🚫 اكتبي اسم المنتج المرفوض أولاً');
+      const reason = reasonInp ? reasonInp.value.trim() : '';
+      const sp = ensureSkincareProtocol();
+      if (sp.avoidedProducts.some((x) => String(x && x.name || '').trim().toLowerCase() === name.toLowerCase())) {
+        return showToast('هذا المنتج محفوظ مسبقاً في قائمة المنتجات المرفوضة 🚫');
+      }
+      sp.avoidedProducts.unshift({
+        id: `avoid-${Date.now()}`,
+        name,
+        reason: reason || 'غير مناسب للأرتيكاريا ولا الإكزيما',
+        source: 'manual',
+        date: todayISO()
+      });
+      if (nameInp) nameInp.value = '';
+      if (reasonInp) reasonInp.value = '';
+      saveState();
+      renderUrticariaTriggers();
+      showToast(`🚫 تم حفظ "${name}" في قائمة المنتجات المرفوضة (لا يناسب الأرتيكاريا ولا الإكزيما)`);
+    };
+
+    if ($('#addAvoidedProdBtn')) {
+      $('#addAvoidedProdBtn').addEventListener('click', addAvoidedProduct);
+    }
+    if ($('#avoidedProductsList')) {
+      $('#avoidedProductsList').addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-del-avoided-prod]');
+        if (!delBtn) return;
+        const sp = ensureSkincareProtocol();
+        const idx = sp.avoidedProducts.findIndex((ap) => String(ap.id) === String(delBtn.dataset.delAvoidedProd));
+        if (idx >= 0) {
+          const [removed] = sp.avoidedProducts.splice(idx, 1);
+          saveState();
+          renderUrticariaTriggers();
+          showToast(`🗑️ تم حذف "${removed.name}" من المرفوضات`, {
+            onUndo: () => {
+              sp.avoidedProducts.splice(idx, 0, removed);
+              saveState();
+              renderUrticariaTriggers();
+            }
+          });
+        }
+      });
+    }
+
+    // ---- Smart Pharmacy & DIY Ingredient Checker (Urticaria vs Eczema) ----
+    const runSkinIngredientCheck = () => {
+      const inp = $('#skinIngredientCheckInput');
+      const out = $('#skinIngredientCheckResult');
+      if (!inp || !out) return;
+      const text = inp.value.trim();
+      if (!text) {
+        out.innerHTML = '';
+        return showToast('🔍 الصقي مكونات المنتج أو اسمه للفحص أولاً');
+      }
+      const { urtHits, eczHits, avoidedHit } = checkSkinIngredientsDual(text);
+      const bothSet = new Set(urtHits.filter((x) => eczHits.some((y) => y.toLowerCase() === x.toLowerCase())));
+      const onlyUrt = urtHits.filter((x) => !bothSet.has(x));
+      const onlyEcz = eczHits.filter((x) => !Array.from(bothSet).some((b) => b.toLowerCase() === x.toLowerCase()));
+
+      if (!avoidedHit && !urtHits.length && !eczHits.length) {
+        out.innerHTML =
+          '<div class="skin-check-result-card is-safe"><strong>🟢 النتيجة: آمن للأرتيكاريا والإكزيما</strong><br>لم يتم رصد أي مهيّج مسجّل للأرتيكاريا أو الإكزيما في النص المدخل ✨</div>';
+        return;
+      }
+
+      const lines = [];
+      if (avoidedHit) {
+        lines.push(`<div><strong>🚫 تحذير من المرجع:</strong> هذا المنتج مسجّل مسبقاً في قائمة المنتجات المرفوضة (${escapeHtml(avoidedHit.name)})!</div>`);
+      }
+      if (bothSet.size) {
+        lines.push(`<div><strong>🚨🩹 يهيّج الأرتيكاريا والإكزيما معاً:</strong> ${Array.from(bothSet).map(escapeHtml).join('، ')}</div>`);
+      }
+      if (onlyUrt.length) {
+        lines.push(`<div><strong>🚨 يهيّج الأرتيكاريا:</strong> ${onlyUrt.map(escapeHtml).join('، ')}</div>`);
+      }
+      if (onlyEcz.length) {
+        lines.push(`<div><strong>🩹 يهيّج الإكزيما:</strong> ${onlyEcz.map(escapeHtml).join('، ')}</div>`);
+      }
+      out.innerHTML = `<div class="skin-check-result-card is-warn">${lines.join('')}</div>`;
+    };
+
+    if ($('#runSkinIngredientCheckBtn')) {
+      $('#runSkinIngredientCheckBtn').addEventListener('click', runSkinIngredientCheck);
     }
 
     // ---- DIY Beauty Lab Events ----

@@ -736,6 +736,21 @@ window.AuraApp = (() => {
       ],
       skincareProtocol: {
         activePlanFilter: 'all',
+        activeStatusFilter: 'all',
+        inciInboxPending: [],
+        urticariaTriggers: [
+          'العطور القوية (Fragrance/Parfum)',
+          'الكحول المجفف',
+          'المقشرات القاسية'
+        ],
+        eczemaTriggers: [
+          'العطور الصناعية',
+          'الصابون القلوي / السلفات (SLS)',
+          'الكحول المجفف',
+          'الجفاف الشديد',
+          'الأحماض القوية'
+        ],
+        avoidedProducts: [],
         plans: [
           { id: 'plan-spots', title: 'تفتيح البقع الداكنة والتصبغات ✨', goal: 'توحيد لون البشرة وتخفيف التصبغات تدريجياً' },
           { id: 'plan-stretch', title: 'علاج علامات التمدد وترطيب الجسم العميق 🧴', goal: 'تعزيز مرونة الجلد وترطيبه بعمق يومياً' },
@@ -4058,14 +4073,9 @@ window.AuraApp = (() => {
       console.warn('Auto daily reset error:', err);
     }
 
-    // Greeting Date
-    try {
-      const dateFmt = new Intl.DateTimeFormat('ar-SA', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
-      if ($('#todayGreeting')) {
-        $('#todayGreeting').textContent = `${dateFmt} — مساحتك اللطيفة للتوازن والإنجاز بهدوء ✨`;
-      }
-    } catch (err) {
-      console.warn('Greeting date error:', err);
+    // Clean Welcome Subtitle (Gregorian date is shown exclusively in the unified date strip)
+    if ($('#todayGreeting')) {
+      $('#todayGreeting').textContent = 'مساحتكِ اللطيفة للتوازن والإنجاز بهدوء ✨';
     }
 
     try {

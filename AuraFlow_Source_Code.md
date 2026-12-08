@@ -1,26 +1,26 @@
 # الكود المصدري الكامل لمشروع AuraFlow
 
-يحتوي هذا الملف المرجعي الموحّد على **الكود المصدري الكامل والمحدّث** لجميع ملفات مشروع **AuraFlow** بصيغته الحية الحالية (الإصدار **v56** / `SCHEMA_VERSION = 14`) بعد جميع الترقيات والتعديلات (بما في ذلك ترقية v56 الشاملة لتبويب **«🎓 أكاديميتي ومسارات التطوير»**: تنظيم المسارات الأربعة المتكاملة `state.study.tracks` مع مبدّل المسارات `#studyTracksFilter` وزر تعيين **«⭐ مسار التركيز لهذا الأسبوع»**، إضافة **«🗣️ مختبر تفعيل اللغات (Active Practice)»** للإنجليزية/STEP والتركية واللغات المستقبلية مع مقياس المهارات الأربع ومدرب Google AI Mode، ترقية بطاقة **«🛍️🕯️ متجر أوراد البنفسج — متجر أمي (AWRAD VIOLET)»** بمحاوره التشغيلية الخمسة ودمج المهام السبع الجاهزة بوقت محدد دون حذف أي سجل قديم، إنشاء بطاقة **«📚 خطة الدورات والشهادات والدورات الحرة»** `#coursesPlanCard` بكبسولات الاقتراح السريعة واستراتيجيات الدراسة الخمس وعدّاد أسبوع التجربة المجانية 7 أيام وشريط التقدم `+10%`/`-10%` وزر المؤقت العائم 20 دقيقة، مع الحفاظ التام على إخفاء التبويب في وضع تواجد زوجي `husband-mode`، وتحديث الكاش إلى `auraflow-cache-v56`) دون أي اختصار أو حذف.
+يحتوي هذا الملف المرجعي الموحّد على **الكود المصدري الكامل والمحدّث** لجميع ملفات مشروع **AuraFlow** بصيغته الحية الحالية (الإصدار **v57** / `SCHEMA_VERSION = 15`) بعد جميع الترقيات والتعديلات (بما في ذلك ترقية v57: إضافة نظام **«🍼🤍 صندوق البيبي وتجهيزات المولود (Baby Found Box)»** المخفي افتراضياً (`display: none`) والمُفعّل تلقائياً فور التبديل إلى وضع الحمل `pregnant` في بطاقة الدورة والحمل مع زر اختياري هادئ «🍼 فتح صندوق التهيئة المسبق (اختياري)» عبر `forceShowBox`، وتصميم أركانه الثلاثة في `#babyFoundBoxCard` مع دعم الطيّ الذكي `COLLAPSIBLE_CARD_IDS`: قائمة الصندوق والتجهيزات بالتصفية حسب المرحلة والنقل الفوري لقائمة المقاضي الذكية، الأسماء المقترحة وكبسولة الخواطر والدعوات بالتاريخ، وحصالة صندوق البيبي المربوطة حياً وبشكل مشروط داخل مجموعة المخصصات الدورية في `#householdBudgetCard` بتبويب «💰 ماليتي»، وترقية المزامنة في `sync.js` إلى `SCHEMA_VERSION = 15`، وتحديث الكاش إلى `auraflow-cache-v57`) دون أي اختصار أو حذف.
 
 - **عدد ملفات الكود المضمّنة:** 11 ملفاً
-- **إجمالي عدد الأسطر:** 40436 سطر
-- **الحجم الإجمالي للأكواد:** 1787.6 كيلوبايت (حوالي 1788 كيلوبايت)
+- **إجمالي عدد الأسطر:** 41549 سطر
+- **الحجم الإجمالي للأكواد:** 1836.8 كيلوبايت (حوالي 1837 كيلوبايت)
 - **ملاحظة:** الملفات الرسومية الثنائية (`icon-192.png`، `icon-512.png`، `icon-light.png`) وملف إعدادات Git (`.gitattributes`) غير مضمّنة كنص برمجي.
 
 ## فهرس المحتويات
 
 | # | اسم الملف ومساره | الوصف | عدد الأسطر | الحجم |
 |---:|---|---|---:|---:|
-| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق (ترقية v56: ترقية تبويب «🎓 أكاديميتي ومسارات التطوير» مع مبدّل المسارات الأربعة #studyTracksFilter وزر مسار التركيز الأسبوعي، بطاقة «📚 خطة الدورات والشهادات والدورات الحرة» #coursesPlanCard مع كبسولات الاقتراح السريعة وعدّاد أسبوع التجربة المجانية 7 أيام، بطاقة «🗣️ مختبر تفعيل اللغات» #activeLangLabCard مع مدرب Google AI Mode وإضافة لغات مستقبلية، وتطوير بطاقة «🛍️🕯️ متجر أوراد البنفسج — متجر أمي (AWRAD VIOLET)» بالمحاور الخمسة التشغيلية، مع الحفاظ التام على إخفاء التبويب في وضع تواجد زوجي husband-mode) | 5218 | 326.95 KB |
-| 2 | [`styles.css`](#2-stylescss) | تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات v56: مبدّل المسارات الأربعة .study-tracks-hub، بطاقات خطة الدورات وشريط التقدم وتنبيه التجربة المجانية 7 أيام، مختبر تفعيل اللغات ومقاييس المهارات الأربع، ومحاور متجر أوراد البنفسج الخمسة .mom-axes-grid بتصميم متجاوب بالكامل | 8549 | 189.35 KB |
-| 3 | [`js/core.js`](#3-jscorejs) | النواة الأساسية للتطبيق، الحالة الافتراضية v56 (إضافة defaultState().study بما فيها tracks وactiveTrack وweeklyFocusTrack وlanguageSkills وmomStoreTasks الجاهزة لمتجر أوراد البنفسج وcoursesList مع الحفاظ الكامل على جميع البيانات والسجلات القديمة) | 4111 | 184.44 KB |
-| 4 | [`js/planner-spiritual.js`](#4-jsplanner-spiritualjs) | المخطط اليومي والأسبوعي، نظام أكاديميتي ومسارات التطوير v56 (التبديل بين المسارات الأربعة وتعيين مسار التركيز الأسبوعي، مختبر تفعيل اللغات مع تعديل المهارات الأربع ومدرب Google AI Mode، إدارة محاور ومهام متجر أوراد البنفسج الخمسة، وإدارة خطة الدورات والشهادات والدورات الحرة مع شريط التقدم +10%/-10% وعدّاد 7 أيام والمؤقت العائم 20 دقيقة)، مواقيت صلاة الأحساء، والتقويم الهجري الجعفري (-1 يوم) | 4221 | 190.83 KB |
-| 5 | [`js/home-finance.js`](#5-jshome-financejs) | إدارة البيت، العناية بالقطة والطبيعة، المحفظة المزدوجة، بطاقة ميزانية البيت ودخل زوجي (فصل الراتب الأساسي عن الإضافات الجانبية للتوصيل وسجلها، العرض الهادئ عند الراتب 0، المجموعات القابلة للطيّ، ربط طلبية القطة والعناية الدورية، زر تحويل مصروفي الشخصي، الأظرف المرنة، والتصفير الشهري الذكي)، وتقرير التقدم الشهري | 3307 | 150.53 KB |
+| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق (ترقية v57: إضافة مبدّل وضع الدورة/التخطيط/الحمل #cycleModeSwitcher وزر «🍼 فتح صندوق التهيئة المسبق (اختياري)» في بطاقة الدورة والحمل، وإضافة بطاقة «🍼🤍 صندوق البيبي وتجهيزات المولود (Baby Found Box)» #babyFoundBoxCard المخفية افتراضياً والمفعّلة تلقائياً في وضع الحمل بـ 3 أركان: قائمة الصندوق والتجهيزات، الأسماء المقترحة وكبسولة الذكريات، وحصالة صندوق البيبي، مع الحفاظ الكامل على ترقيات v56 السابقة) | 5383 | 337.75 KB |
+| 2 | [`styles.css`](#2-stylescss) | تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات v57: مبدّل وضع الدورة والحمل .cycle-mode-switcher، بطاقة صندوق البيبي الدافئة .baby-found-box-card وأركانها الثلاثة وبطاقة حصالة البيبي داخل الميزانية .hb-baby-fund-card بتصميم متجاوب بالكامل | 8803 | 194.24 KB |
+| 3 | [`js/core.js`](#3-jscorejs) | النواة الأساسية للتطبيق، الحالة الافتراضية v57 (إضافة health.cycleMode وhealth.babyFoundBox بما فيها forceShowBox، savingsGoal، savedAmount، suggestedNames، keepsakeNotes، وقائمة items الافتراضية الـ 5، مع إضافة babyFoundBoxCard إلى COLLAPSIBLE_CARD_IDS وشريط ملخص الطيّ الذكي) | 4146 | 186.91 KB |
+| 4 | [`js/planner-spiritual.js`](#4-jsplanner-spiritualjs) | المخطط اليومي والأسبوعي، نظام أكاديميتي ومسارات التطوير (المسارات الأربعة، مختبر تفعيل اللغات، محاور ومهام متجر أوراد البنفسج الخمسة، وخطة الدورات والشهادات والدورات الحرة)، مواقيت صلاة الأحساء، والتقويم الهجري الجعفري (-1 يوم) | 4221 | 190.83 KB |
+| 5 | [`js/home-finance.js`](#5-jshome-financejs) | إدارة البيت، العناية بالقطة والطبيعة، المحفظة المزدوجة، بطاقة ميزانية البيت ودخل زوجي (ترقية v57: ربط بطاقة «🍼 حصالة صندوق البيبي» المشروطة بوضع الحمل أو التهيئة المسبقة داخل مجموعة المخصصات الدورية مع مزامنة فورية للرصيد والهدف بين تبويبي ماليتي وصحتي)، وتقرير التقدم الشهري | 3417 | 156.54 KB |
 | 6 | [`js/kitchen-coffee.js`](#6-jskitchen-coffeejs) | المطبخ، جداول الوجبات، منظّم خطة الأخصائي والتجهيز المسبق، مكتبتي التفاعلية، السعرات، الساوردو، وتوحيد أزرار الطيّ في #pickyEaterCard و[data-calories-card] و#foodWisdomCard كأيقونات صغيرة (▾/▴) في الزاوية اليسرى العلوية | 7366 | 343.58 KB |
-| 7 | [`js/health-lifestyle.js`](#7-jshealth-lifestylejs) | الصحة والمكملات، سجل InBody وأرشيف خططي الغذائية وقياسات InBody الموحد وتصدير HTML، قائمة العناية الدورية المربوطة حياً ببطاقة ميزانية البيت، مختبر العناية الطبيعية، اللياقة، والمزامنة | 5022 | 238.03 KB |
+| 7 | [`js/health-lifestyle.js`](#7-jshealth-lifestylejs) | الصحة والمكملات، ترقية v57: مبدّل وضع الدورة/التخطيط/الحمل وزر التهيئة المسبقة الاختياري، ونظام بطاقة «🍼🤍 صندوق البيبي وتجهيزات المولود (Baby Found Box)» الكامل (مؤشر الجاهزية، تصفية المراحل، النقل الفوري لقائمة المقاضي الذكية، الأسماء المقترحة وكبسولة الذكريات بالتاريخ، وحصالة البيبي المتزامنة مع ماليتي)، سجل InBody، قائمة العناية الدورية، ومختبر العناية الطبيعية | 5519 | 260.42 KB |
 | 8 | [`spiritual-data.js`](#8-spiritual-datajs) | بيانات التقويم الهجري الثلاثي، الأدعية والزيارات والأذكار، السور القصيرة، الدليل الفقهي الجعفري المختصر، والمناسبات الدينية | 959 | 90.07 KB |
-| 9 | [`sync.js`](#9-syncjs) | طبقة التخزين المحلي (SCHEMA_VERSION = 14)، حفظ ومزامنة وترحيل state.study (tracks، activeTrack، weeklyFocusTrack، languageSkills، coursesList، والدمج الآمن لمهام متجر أوراد البنفسج momStoreTasks دون حذف أي مهام سابقة)، اللقطات التلقائية، وتصدير/استيراد JSON | 1597 | 71.56 KB |
-| 10 | [`sw.js`](#10-swjs) | ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v56) | 59 | 1.48 KB |
+| 9 | [`sync.js`](#9-syncjs) | طبقة التخزين المحلي (SCHEMA_VERSION = 15)، حفظ ومزامنة وترحيل health.cycleMode وhealth.babyFoundBox بشكل آمن دون حذف أي بيانات سابقة، بالإضافة إلى جميع ترقيات state.study وhouseholdBudget، اللقطات التلقائية، وتصدير/استيراد JSON | 1649 | 74.28 KB |
+| 10 | [`sw.js`](#10-swjs) | ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v57) | 59 | 1.48 KB |
 | 11 | [`manifest.json`](#11-manifestjson) | إعدادات تطبيق الويب التقدمي (PWA Manifest) والأيقونات | 27 | 0.76 KB |
 
 ---
@@ -28,8 +28,8 @@
 ## 1. index.html
 
 - **المسار:** `index.html`
-- **الوصف:** الهيكل الرئيسي وواجهات التطبيق (ترقية v56: ترقية تبويب «🎓 أكاديميتي ومسارات التطوير» مع مبدّل المسارات الأربعة #studyTracksFilter وزر مسار التركيز الأسبوعي، بطاقة «📚 خطة الدورات والشهادات والدورات الحرة» #coursesPlanCard مع كبسولات الاقتراح السريعة وعدّاد أسبوع التجربة المجانية 7 أيام، بطاقة «🗣️ مختبر تفعيل اللغات» #activeLangLabCard مع مدرب Google AI Mode وإضافة لغات مستقبلية، وتطوير بطاقة «🛍️🕯️ متجر أوراد البنفسج — متجر أمي (AWRAD VIOLET)» بالمحاور الخمسة التشغيلية، مع الحفاظ التام على إخفاء التبويب في وضع تواجد زوجي husband-mode)
-- **عدد الأسطر:** 5218 سطر | **الحجم:** 326.95 KB
+- **الوصف:** الهيكل الرئيسي وواجهات التطبيق (ترقية v57: إضافة مبدّل وضع الدورة/التخطيط/الحمل #cycleModeSwitcher وزر «🍼 فتح صندوق التهيئة المسبق (اختياري)» في بطاقة الدورة والحمل، وإضافة بطاقة «🍼🤍 صندوق البيبي وتجهيزات المولود (Baby Found Box)» #babyFoundBoxCard المخفية افتراضياً والمفعّلة تلقائياً في وضع الحمل بـ 3 أركان: قائمة الصندوق والتجهيزات، الأسماء المقترحة وكبسولة الذكريات، وحصالة صندوق البيبي، مع الحفاظ الكامل على ترقيات v56 السابقة)
+- **عدد الأسطر:** 5383 سطر | **الحجم:** 337.75 KB
 
 ```html
 <!DOCTYPE html>
@@ -3578,11 +3578,16 @@
         </article>
 
         <!-- Cycle, Ovulation & Mood Calendar -->
-        <article class="glass-card featured span-12">
+        <article class="glass-card featured span-12" id="cyclePregnancyCard">
           <div class="card-head">
             <div>
-              <h2 class="card-title">🌸 متتبع الدورة والخصوبة والمزاج</h2>
-              <p class="card-sub">تحديد أيام الدورة والتبويض (للتخطيط للحمل) وأنماط المزاج</p>
+              <h2 class="card-title">🌸 الدورة والحمل والخصوبة والمزاج</h2>
+              <p class="card-sub">تحديد أيام الدورة والتبويض، التخطيط للحمل، أو تفعيل وضع الحمل الهادئ</p>
+            </div>
+            <div class="cycle-mode-switcher" id="cycleModeSwitcher" role="group" aria-label="وضع الدورة والحمل">
+              <button type="button" class="btn btn-sm active-state" data-cycle-mode="cycle">🌸 الدورة</button>
+              <button type="button" class="btn btn-sm" data-cycle-mode="planning">✨ التخطيط</button>
+              <button type="button" class="btn btn-sm" data-cycle-mode="pregnant">🤰 وضع الحمل</button>
             </div>
           </div>
 
@@ -3612,6 +3617,166 @@
             <span class="legend-chip"><span class="legend-dot" style="background:var(--accent-rose)"></span>أيام الدورة</span>
             <span class="legend-chip"><span class="legend-dot" style="background:var(--accent-mint)"></span>نافذة الخصوبة</span>
             <span class="legend-chip"><span class="legend-dot" style="background:var(--gold)"></span>يوم التبويض</span>
+          </div>
+
+          <div class="cycle-babybox-footer mt-12" id="babyBoxPreOpenRow">
+            <button type="button" class="btn btn-sm baby-box-preopen-btn" id="toggleBabyBoxPreOpenBtn">🍼 فتح صندوق التهيئة المسبق (اختياري)</button>
+          </div>
+        </article>
+
+        <!-- Baby Found Box & Newborn Prep (Hidden by default; auto-shown in Pregnant Mode or optional pre-open) -->
+        <article class="glass-card featured span-12 baby-found-box-card" id="babyFoundBoxCard" style="display:none;">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🍼🤍 صندوق البيبي وتجهيزات المولود (Baby Found Box)</h2>
+              <p class="card-sub">مساحة دافئة وهادئة لقائمة الصندوق، الأسماء والذكريات، وحصالة البيبي بإذن الله ✨</p>
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <span class="badge badge-peach" id="babyBoxReadinessBadge">0 / 5 قطع جاهزة</span>
+              <span class="badge badge-mint" id="babyBoxModePill">🤰 وضع الحمل</span>
+            </div>
+          </div>
+
+          <!-- Readiness Progress Bar -->
+          <div class="glass-card-inner mb-12 baby-box-progress-wrap">
+            <div class="flex-between mb-6" style="gap:8px; flex-wrap:wrap;">
+              <strong>🧺 مؤشر جاهزية صندوق البيبي</strong>
+              <span class="text-gold" id="babyBoxProgressText">0% — 0 من 5 قطع في الصندوق</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="babyBoxProgressBar" style="width:0%"></div>
+            </div>
+          </div>
+
+          <!-- 3 Internal Subtabs -->
+          <div class="baby-box-subtabs mb-12" id="babyBoxSubtabs" role="tablist">
+            <button type="button" class="btn btn-sm active-state" data-baby-tab="items" role="tab">🧺 قائمة الصندوق والتجهيزات</button>
+            <button type="button" class="btn btn-sm" data-baby-tab="memories" role="tab">💌 الأسماء وكبسولة الذكريات</button>
+            <button type="button" class="btn btn-sm" data-baby-tab="savings" role="tab">💰 حصالة صندوق البيبي</button>
+          </div>
+
+          <!-- Subtab 1: Baby Box Checklist & Prep Items -->
+          <div class="baby-box-panel" id="babyBoxPanel-items">
+            <div class="flex-between mb-10" style="flex-wrap:wrap; gap:8px;">
+              <div class="flex-gap" style="flex-wrap:wrap;" id="babyBoxStageFilter">
+                <button type="button" class="btn btn-sm active-state" data-baby-stage="all">الكل</button>
+                <button type="button" class="btn btn-sm" data-baby-stage="neutral_box">🧸 الصندوق المحايد</button>
+                <button type="button" class="btn btn-sm" data-baby-stage="baby_essentials">🍼 أساسيات المولود</button>
+                <button type="button" class="btn btn-sm" data-baby-stage="hospital_bag">🏥 شنطة المستشفى والاستقبال</button>
+              </div>
+              <span class="badge badge-gold" id="babyBoxCostBadge">التكلفة التقديرية: 0 ر.س</span>
+            </div>
+
+            <div class="glass-card-inner mb-12 baby-box-add-form">
+              <div class="form-row mb-8">
+                <input type="text" id="babyItemTitleInput" placeholder="أضيفي غرضاً جديداً لصندوق البيبي..." />
+                <select id="babyItemStageSelect" style="max-width:230px;">
+                  <option value="neutral_box">🧸 الصندوق المحايد</option>
+                  <option value="baby_essentials">🍼 أساسيات المولود</option>
+                  <option value="hospital_bag">🏥 شنطة المستشفى والاستقبال</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <input type="number" id="babyItemCostInput" min="0" step="10" placeholder="التكلفة التقديرية (ر.س - اختياري)" style="max-width:210px;" />
+                <input type="text" id="babyItemNoteInput" placeholder="ملاحظة (مثلاً: قطن 100%، خالٍ من العطور، مقاس حديثي الولادة...)" />
+                <button type="button" class="btn btn-primary btn-sm" style="flex:0 0 auto;" id="addBabyItemBtn">+ إضافة للصندوق</button>
+              </div>
+            </div>
+
+            <div class="baby-box-items-list" id="babyBoxItemsList"></div>
+          </div>
+
+          <!-- Subtab 2: Suggested Names & Keepsake Capsule -->
+          <div class="baby-box-panel hidden" id="babyBoxPanel-memories">
+            <div class="baby-names-grid mb-12">
+              <div class="glass-card-inner">
+                <div class="flex-between mb-8">
+                  <strong>👦 أسماء الأولاد المقترحة</strong>
+                  <span class="badge badge-sky" id="babyBoysCountBadge">0</span>
+                </div>
+                <div class="form-row mb-10">
+                  <input type="text" id="babyBoyNameInput" placeholder="اكتبي اسماً جميلاً لولد..." />
+                  <button type="button" class="btn btn-sm btn-primary" style="flex:0 0 auto;" id="addBabyBoyNameBtn">+ إضافة</button>
+                </div>
+                <div class="baby-names-chips" id="babyBoyNamesList"></div>
+              </div>
+
+              <div class="glass-card-inner">
+                <div class="flex-between mb-8">
+                  <strong>👧 أسماء البنات المقترحة</strong>
+                  <span class="badge badge-rose" id="babyGirlsCountBadge">0</span>
+                </div>
+                <div class="form-row mb-10">
+                  <input type="text" id="babyGirlNameInput" placeholder="اكتبي اسماً جميلاً لبنت..." />
+                  <button type="button" class="btn btn-sm btn-primary" style="flex:0 0 auto;" id="addBabyGirlNameBtn">+ إضافة</button>
+                </div>
+                <div class="baby-names-chips" id="babyGirlNamesList"></div>
+              </div>
+            </div>
+
+            <div class="glass-card-inner mb-12">
+              <div class="flex-between mb-8">
+                <strong>💭 ملاحظات مشتركة حول الأسماء</strong>
+                <button type="button" class="btn btn-sm btn-gold" id="saveBabyNamesNotesBtn">💾 حفظ الملاحظة</button>
+              </div>
+              <textarea id="babyNamesNotesInput" rows="2" placeholder="معاني الأسماء المفضلة أو الأسماء التي اتفقتِ عليها مع زوجكِ..."></textarea>
+            </div>
+
+            <div class="glass-card-inner">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+                <strong>💌 كبسولة الخواطر والدعوات والذكريات للطفل القادم</strong>
+                <span class="badge badge-plum" id="babyKeepsakeCountBadge">0 خاطرة</span>
+              </div>
+              <textarea id="babyKeepsakeInput" rows="3" placeholder="اكتبي دعوة، رسالة، أو ذكرى جميلة لتقرئيها لاحقاً بإذن الله... 🤍"></textarea>
+              <div class="flex-between mt-8" style="flex-wrap:wrap; gap:8px;">
+                <span class="text-muted" style="font-size:0.78rem;">تُحفظ تلقائياً بتاريخ اليوم داخل بياناتكِ الخاصة 🔒</span>
+                <button type="button" class="btn btn-sm btn-primary" id="addBabyKeepsakeBtn">💌 حفظ في الكبسولة</button>
+              </div>
+              <div class="baby-keepsake-list mt-12" id="babyKeepsakeList"></div>
+            </div>
+          </div>
+
+          <!-- Subtab 3: Baby Sinking Fund -->
+          <div class="baby-box-panel hidden" id="babyBoxPanel-savings">
+            <div class="glass-card-inner baby-savings-box">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+                <div>
+                  <strong>💰 حصالة صندوق البيبي (Baby Sinking Fund)</strong>
+                  <div class="text-muted" style="font-size:0.8rem;">ادخار هادئ وتدريجي لتجهيزات المولود — متزامن فوراً مع تبويب «💰 ماليتي»</div>
+                </div>
+                <span class="badge badge-gold" id="babySavingsPctBadge">0%</span>
+              </div>
+
+              <div class="baby-savings-numbers mb-10">
+                <div>
+                  <span class="text-muted" style="font-size:0.78rem;">المبلغ المجمّع حالياً</span>
+                  <div class="baby-savings-big" id="babySavingsSavedVal">0 ر.س</div>
+                </div>
+                <div>
+                  <span class="text-muted" style="font-size:0.78rem;">الهدف المالي</span>
+                  <div class="baby-savings-goal-inline">
+                    <input type="number" id="babySavingsGoalInput" min="0" step="100" value="3000" aria-label="هدف صندوق البيبي المالي" />
+                    <span class="text-muted">ر.س</span>
+                    <button type="button" class="btn btn-sm btn-gold" id="saveBabySavingsGoalBtn">حفظ الهدف</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="progress-track mb-12">
+                <div class="progress-fill" id="babySavingsProgressBar" style="width:0%"></div>
+              </div>
+
+              <div class="flex-gap mb-10" style="flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-mint" data-baby-add-save="100">+100 ر.س</button>
+                <button type="button" class="btn btn-sm btn-mint" data-baby-add-save="250">+250 ر.س</button>
+                <div class="baby-custom-save-row">
+                  <input type="number" id="babyCustomSaveInput" min="1" step="10" placeholder="مبلغ مخصص (ر.س)" />
+                  <button type="button" class="btn btn-sm btn-primary" id="addBabyCustomSaveBtn">+ إيداع</button>
+                </div>
+              </div>
+
+              <div class="text-muted" style="font-size:0.78rem;" id="babySavingsRemainingText">المتبقي للهدف: 3,000 ر.س ✨</div>
+            </div>
           </div>
         </article>
 
@@ -5249,6 +5414,7 @@
   <script src="./js/health-lifestyle.js"></script>
 </body>
 </html>
+
 ```
 
 ---
@@ -5256,8 +5422,8 @@
 ## 2. styles.css
 
 - **المسار:** `styles.css`
-- **الوصف:** تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات v56: مبدّل المسارات الأربعة .study-tracks-hub، بطاقات خطة الدورات وشريط التقدم وتنبيه التجربة المجانية 7 أيام، مختبر تفعيل اللغات ومقاييس المهارات الأربع، ومحاور متجر أوراد البنفسج الخمسة .mom-axes-grid بتصميم متجاوب بالكامل
-- **عدد الأسطر:** 8549 سطر | **الحجم:** 189.35 KB
+- **الوصف:** تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات v57: مبدّل وضع الدورة والحمل .cycle-mode-switcher، بطاقة صندوق البيبي الدافئة .baby-found-box-card وأركانها الثلاثة وبطاقة حصالة البيبي داخل الميزانية .hb-baby-fund-card بتصميم متجاوب بالكامل
+- **عدد الأسطر:** 8803 سطر | **الحجم:** 194.24 KB
 
 ```css
 /* ==========================================================================
@@ -13808,6 +13974,261 @@ body.family-visit-mode .family-visit-hide {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   v57: Cycle Mode Switcher & Baby Found Box (صندوق البيبي وتجهيزات المولود)
+   ========================================================================== */
+.cycle-mode-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cycle-babybox-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 10px;
+  border-top: 1px dashed var(--glass-border);
+}
+
+.baby-box-preopen-btn {
+  font-size: 0.78rem;
+  opacity: 0.85;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.baby-box-preopen-btn:hover {
+  opacity: 1;
+}
+
+.baby-found-box-card {
+  border-color: rgba(235, 190, 175, 0.45);
+  background: linear-gradient(145deg, rgba(255, 249, 244, 0.72), rgba(253, 243, 238, 0.62));
+}
+
+[data-theme="dark-pastel"] .baby-found-box-card {
+  background: linear-gradient(145deg, rgba(46, 39, 54, 0.78), rgba(54, 42, 52, 0.72));
+  border-color: rgba(235, 190, 175, 0.25);
+}
+
+.baby-box-subtabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.baby-box-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.baby-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.52);
+  transition: all 0.18s ease;
+  flex-wrap: wrap;
+}
+
+[data-theme="dark-pastel"] .baby-item-row {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.baby-item-row.is-purchased {
+  opacity: 0.78;
+  background: rgba(168, 224, 196, 0.16);
+  border-color: rgba(130, 198, 165, 0.4);
+}
+
+.baby-item-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.baby-item-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 1.5px solid var(--gold);
+  background: transparent;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-size: 0.8rem;
+  transition: all 0.16s ease;
+}
+
+.baby-item-row.is-purchased .baby-item-check {
+  background: var(--accent-mint);
+  border-color: var(--accent-mint);
+  color: #1f3b2e;
+}
+
+.baby-item-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.baby-item-row.is-purchased .baby-item-title {
+  text-decoration: line-through;
+  opacity: 0.8;
+}
+
+.baby-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+  font-size: 0.76rem;
+}
+
+.baby-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.baby-names-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.baby-names-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-height: 28px;
+}
+
+.baby-name-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.58);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+[data-theme="dark-pastel"] .baby-name-chip {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.baby-name-chip button {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0 2px;
+  font-size: 0.78rem;
+  line-height: 1;
+}
+
+.baby-name-chip button:hover {
+  color: var(--accent-rose);
+}
+
+.baby-keepsake-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.baby-keepsake-card {
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.48);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+[data-theme="dark-pastel"] .baby-keepsake-card {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.baby-keepsake-text {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.baby-savings-numbers {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.baby-savings-big {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1.2;
+}
+
+.baby-savings-goal-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.baby-savings-goal-inline input {
+  width: 110px;
+}
+
+.baby-custom-save-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 200px;
+  max-width: 280px;
+}
+
+/* Baby Sinking Fund inside Household Budget (Finance Tab) */
+.hb-baby-fund-card {
+  border-color: rgba(235, 190, 175, 0.55);
+  background: linear-gradient(135deg, rgba(255, 246, 240, 0.72), rgba(252, 236, 232, 0.58));
+}
+
+[data-theme="dark-pastel"] .hb-baby-fund-card {
+  background: linear-gradient(135deg, rgba(58, 44, 52, 0.65), rgba(48, 39, 54, 0.65));
+  border-color: rgba(235, 190, 175, 0.28);
+}
+
+@media (max-width: 780px) {
+  .baby-names-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 ```
 
 ---
@@ -13815,8 +14236,8 @@ body.family-visit-mode .family-visit-hide {
 ## 3. js/core.js
 
 - **المسار:** `js/core.js`
-- **الوصف:** النواة الأساسية للتطبيق، الحالة الافتراضية v56 (إضافة defaultState().study بما فيها tracks وactiveTrack وweeklyFocusTrack وlanguageSkills وmomStoreTasks الجاهزة لمتجر أوراد البنفسج وcoursesList مع الحفاظ الكامل على جميع البيانات والسجلات القديمة)
-- **عدد الأسطر:** 4111 سطر | **الحجم:** 184.44 KB
+- **الوصف:** النواة الأساسية للتطبيق، الحالة الافتراضية v57 (إضافة health.cycleMode وhealth.babyFoundBox بما فيها forceShowBox، savingsGoal، savedAmount، suggestedNames، keepsakeNotes، وقائمة items الافتراضية الـ 5، مع إضافة babyFoundBoxCard إلى COLLAPSIBLE_CARD_IDS وشريط ملخص الطيّ الذكي)
+- **عدد الأسطر:** 4146 سطر | **الحجم:** 186.91 KB
 
 ```javascript
 /* ==========================================================================
@@ -14385,9 +14806,28 @@ window.AuraApp = (() => {
 
     // Feminine Health, Supplements, Specialist Stock, Therapeutic Skincare & Renewals
     health: {
+      cycleMode: 'cycle', // 'cycle' | 'planning' | 'pregnant'
       lastPeriodDate: '',
       cycleLength: 28,
       moodsByDay: {},
+      babyFoundBox: {
+        forceShowBox: false, // مخفي افتراضياً حتى تفعيل وضع الحمل (pregnant)
+        savingsGoal: 3000, // هدف صندوق البيبي المالي (ر.س)
+        savedAmount: 0, // المبلغ المجمّع حالياً
+        suggestedNames: {
+          boys: [],
+          girls: [],
+          notes: ''
+        },
+        keepsakeNotes: [], // كبسولة الخواطر والدعوات والذكريات للطفل القادم
+        items: [
+          { id: 'bf-1', title: 'طقم ملابس قطني ناعم بألوان محايدة (أوف وايت / بيج)', stage: 'neutral_box', purchased: false, cost: 0, note: 'قطن 100% خالٍ من المهيجات' },
+          { id: 'bf-2', title: 'بطانية كروشيه أو قطن خفيف للصندوق', stage: 'neutral_box', purchased: false, cost: 0, note: '' },
+          { id: 'bf-3', title: 'مستلزمات عناية للطفل خالية من العطور والبارابين', stage: 'baby_essentials', purchased: false, cost: 0, note: 'متوافقة مع حساسية البشرة' },
+          { id: 'bf-4', title: 'تجهيز شنطة المستشفى للأم والمولود', stage: 'hospital_bag', purchased: false, cost: 0, note: '' },
+          { id: 'bf-5', title: 'تصميم توزيعات استقبال المولود من أوراد البنفسج 🕯️', stage: 'hospital_bag', purchased: false, cost: 0, note: '' }
+        ]
+      },
       supplements: [
         {
           id: 'supp-folic-acid',
@@ -16095,6 +16535,7 @@ window.AuraApp = (() => {
     'kitchenSpecialistStockCard',
     'prepStorageGuideCard',
     'pregnancyPrepCard',
+    'babyFoundBoxCard',
     'husbandCornerCard',
     'goBagCard',
     'householdBudgetCard'
@@ -16358,6 +16799,21 @@ window.AuraApp = (() => {
         <div class="fold-summary-main">
           <span class="badge badge-mint">${done} / ${list.length} خطوات</span>
           <span class="fold-summary-text">🤰 خطة الاستعداد للحمل وحمض الفوليك وأشعة الصبغة</span>
+        </div>`;
+    }
+
+    if (cardId === 'babyFoundBoxCard') {
+      const box = (App.state.health && App.state.health.babyFoundBox) || defaultState().health.babyFoundBox;
+      const items = Array.isArray(box.items) ? box.items : [];
+      const packed = items.filter((it) => it && it.purchased).length;
+      const pct = items.length ? Math.round((packed / items.length) * 100) : 0;
+      const saved = Math.max(0, Number(box.savedAmount) || 0);
+      const goal = Math.max(0, Number(box.savingsGoal) || 3000);
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-peach">🍼 الجاهزية: ${pct}% (${packed}/${items.length})</span>
+          <span class="badge badge-gold">💰 الحصالة: ${saved.toLocaleString('ar-SA')} / ${goal.toLocaleString('ar-SA')} ر.س</span>
+          <span class="fold-summary-text">صندوق البيبي وتجهيزات المولود (Baby Found Box)</span>
         </div>`;
     }
 
@@ -17929,6 +18385,7 @@ window.AuraApp = (() => {
 
   return App;
 })();
+
 ```
 
 ---
@@ -17936,7 +18393,7 @@ window.AuraApp = (() => {
 ## 4. js/planner-spiritual.js
 
 - **المسار:** `js/planner-spiritual.js`
-- **الوصف:** المخطط اليومي والأسبوعي، نظام أكاديميتي ومسارات التطوير v56 (التبديل بين المسارات الأربعة وتعيين مسار التركيز الأسبوعي، مختبر تفعيل اللغات مع تعديل المهارات الأربع ومدرب Google AI Mode، إدارة محاور ومهام متجر أوراد البنفسج الخمسة، وإدارة خطة الدورات والشهادات والدورات الحرة مع شريط التقدم +10%/-10% وعدّاد 7 أيام والمؤقت العائم 20 دقيقة)، مواقيت صلاة الأحساء، والتقويم الهجري الجعفري (-1 يوم)
+- **الوصف:** المخطط اليومي والأسبوعي، نظام أكاديميتي ومسارات التطوير (المسارات الأربعة، مختبر تفعيل اللغات، محاور ومهام متجر أوراد البنفسج الخمسة، وخطة الدورات والشهادات والدورات الحرة)، مواقيت صلاة الأحساء، والتقويم الهجري الجعفري (-1 يوم)
 - **عدد الأسطر:** 4221 سطر | **الحجم:** 190.83 KB
 
 ```javascript
@@ -22168,8 +22625,8 @@ window.AuraApp = (() => {
 ## 5. js/home-finance.js
 
 - **المسار:** `js/home-finance.js`
-- **الوصف:** إدارة البيت، العناية بالقطة والطبيعة، المحفظة المزدوجة، بطاقة ميزانية البيت ودخل زوجي (فصل الراتب الأساسي عن الإضافات الجانبية للتوصيل وسجلها، العرض الهادئ عند الراتب 0، المجموعات القابلة للطيّ، ربط طلبية القطة والعناية الدورية، زر تحويل مصروفي الشخصي، الأظرف المرنة، والتصفير الشهري الذكي)، وتقرير التقدم الشهري
-- **عدد الأسطر:** 3307 سطر | **الحجم:** 150.53 KB
+- **الوصف:** إدارة البيت، العناية بالقطة والطبيعة، المحفظة المزدوجة، بطاقة ميزانية البيت ودخل زوجي (ترقية v57: ربط بطاقة «🍼 حصالة صندوق البيبي» المشروطة بوضع الحمل أو التهيئة المسبقة داخل مجموعة المخصصات الدورية مع مزامنة فورية للرصيد والهدف بين تبويبي ماليتي وصحتي)، وتقرير التقدم الشهري
+- **عدد الأسطر:** 3417 سطر | **الحجم:** 156.54 KB
 
 ```javascript
 /* ==========================================================================
@@ -23561,9 +24018,47 @@ window.AuraApp = (() => {
         })
         .join('');
 
-      // Group 3: Periodic Allocations (Cat 4-month order + custom sinking funds + Periodic Care live link)
+      // Group 3: Periodic Allocations (Cat 4-month order + custom sinking funds + Periodic Care live link + conditional Baby Found Box fund)
       const funds = hb.sinkingFunds || [];
       const periodicOpen = hbOpenGroups.has('hb-group-periodic');
+      const healthRef = App.state.health || {};
+      const babyBoxRef = healthRef.babyFoundBox || null;
+      const showBabyFund = Boolean(healthRef.cycleMode === 'pregnant' || (babyBoxRef && babyBoxRef.forceShowBox));
+      const babyFundHtml = showBabyFund && babyBoxRef
+        ? (() => {
+            const bSaved = Math.max(0, Number(babyBoxRef.savedAmount) || 0);
+            const bGoal = Math.max(0, Number(babyBoxRef.savingsGoal) || 3000);
+            const bPct = bGoal > 0 ? Math.min(100, Math.round((bSaved / bGoal) * 100)) : (bSaved > 0 ? 100 : 0);
+            const bReady = bGoal > 0 && bSaved >= bGoal;
+            return `
+          <div class="hb-sf-card hb-baby-fund-card mb-10 ${bReady ? 'is-ready' : ''}">
+            <div class="flex-between" style="gap:8px; flex-wrap:wrap;">
+              <strong>🍼 حصالة صندوق البيبي (مربوطة تلقائياً من تبويب صحتي)</strong>
+              <span class="badge ${bReady ? 'badge-mint' : 'badge-peach'}">${bReady ? '🎉 اكتمل الهدف!' : `${bPct}% من الهدف`}</span>
+            </div>
+            <div class="hb-sf-controls">
+              <label class="hb-sf-field">
+                <span class="text-muted">الهدف المالي:</span>
+                <input type="number" min="0" step="100" value="${bGoal}" data-hb-baby-goal />
+                <span class="text-muted">ر.س</span>
+              </label>
+            </div>
+            <div>
+              <div class="flex-between mb-6" style="font-size:0.8rem;">
+                <span class="text-muted">المجمّع حالياً: <strong class="text-gold">${bSaved.toLocaleString('ar-SA')}</strong> / ${bGoal.toLocaleString('ar-SA')} ر.س</span>
+                <strong>${bPct}%</strong>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${bPct}%"></div></div>
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-mint" data-hb-baby-save="100">+100 ر.س</button>
+              <button type="button" class="btn btn-sm btn-mint" data-hb-baby-save="250">+250 ر.س</button>
+              <input type="number" min="1" step="10" placeholder="مبلغ مخصص" class="hb-mini-num" data-hb-baby-custom-input />
+              <button type="button" class="btn btn-sm btn-primary" data-hb-baby-custom-add>+ تجنيب للبيبي</button>
+            </div>
+          </div>`;
+          })()
+        : '';
       const sinkingHtml = funds.length
         ? funds
             .map((sf) => {
@@ -23619,7 +24114,7 @@ window.AuraApp = (() => {
             </div>
             <div class="hb-group-summary-meta">
               <span class="badge badge-plum">${Math.round(m.periodicTotal).toLocaleString('ar-SA')} ر.س / شهر</span>
-              <span class="badge badge-peach">القطة + العناية الدورية</span>
+              <span class="badge badge-peach">${showBabyFund ? 'القطة + العناية + 🍼 البيبي' : 'القطة + العناية الدورية'}</span>
             </div>
           </summary>
           <div class="hb-group-body">
@@ -23632,6 +24127,8 @@ window.AuraApp = (() => {
               </div>
               <span class="badge badge-peach">${Math.round(m.periodicCare.total).toLocaleString('ar-SA')} ر.س / شهر</span>
             </div>
+
+            ${babyFundHtml}
 
             <div class="hb-sinking-list mb-10">${sinkingHtml}</div>
 
@@ -24124,6 +24621,64 @@ window.AuraApp = (() => {
         return;
       }
 
+      // v57: Baby Found Box Sinking Fund live sync inside Periodic Allocations
+      const babyQuickSave = e.target.closest('[data-hb-baby-save]');
+      if (babyQuickSave) {
+        if (!App.state.health) App.state.health = defaultState().health;
+        if (!App.state.health.babyFoundBox) App.state.health.babyFoundBox = defaultState().health.babyFoundBox;
+        const box = App.state.health.babyFoundBox;
+        const addAmt = Math.max(0, Number(babyQuickSave.dataset.hbBabySave) || 0);
+        if (addAmt > 0) {
+          const prevSaved = Math.max(0, Number(box.savedAmount) || 0);
+          box.savedAmount = prevSaved + addAmt;
+          hbOpenGroups.add('hb-group-periodic');
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderBabyFoundBox) App.renderBabyFoundBox();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(`🍼💰 تم تجنيب +${addAmt.toLocaleString('ar-SA')} ر.س لحصالة صندوق البيبي ✨`, {
+            onUndo: () => {
+              box.savedAmount = prevSaved;
+              saveState();
+              renderHouseholdBudget();
+              if (App.renderBabyFoundBox) App.renderBabyFoundBox();
+              if (App.renderCollapsedCards) App.renderCollapsedCards();
+            }
+          });
+        }
+        return;
+      }
+
+      const babyCustomAdd = e.target.closest('[data-hb-baby-custom-add]');
+      if (babyCustomAdd) {
+        if (!App.state.health) App.state.health = defaultState().health;
+        if (!App.state.health.babyFoundBox) App.state.health.babyFoundBox = defaultState().health.babyFoundBox;
+        const box = App.state.health.babyFoundBox;
+        const card = babyCustomAdd.closest('.hb-baby-fund-card');
+        const inputEl = card && card.querySelector('[data-hb-baby-custom-input]');
+        const addAmt = Math.max(0, Number(inputEl && inputEl.value) || 0);
+        if (addAmt <= 0) return showToast('أدخلي مبلغاً صحيحاً للتجنيب 🍼💰');
+        const prevSaved = Math.max(0, Number(box.savedAmount) || 0);
+        box.savedAmount = prevSaved + addAmt;
+        hbOpenGroups.add('hb-group-periodic');
+        burstSparkles(e.clientX, e.clientY);
+        saveState();
+        renderHouseholdBudget();
+        if (App.renderBabyFoundBox) App.renderBabyFoundBox();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast(`🍼💰 تم تجنيب +${addAmt.toLocaleString('ar-SA')} ر.س لحصالة صندوق البيبي ✨`, {
+          onUndo: () => {
+            box.savedAmount = prevSaved;
+            saveState();
+            renderHouseholdBudget();
+            if (App.renderBabyFoundBox) App.renderBabyFoundBox();
+            if (App.renderCollapsedCards) App.renderCollapsedCards();
+          }
+        });
+        return;
+      }
+
       // Add Sinking Fund inside Periodic Group
       const addSfBtn = e.target.closest('[data-hb-add-sf]');
       if (addSfBtn) {
@@ -24346,6 +24901,18 @@ window.AuraApp = (() => {
           saveState();
           if (App.renderCollapsedCards) App.renderCollapsedCards();
         }
+        return;
+      }
+
+      if (e.target.dataset && e.target.dataset.hbBabyGoal !== undefined) {
+        if (!App.state.health) App.state.health = defaultState().health;
+        if (!App.state.health.babyFoundBox) App.state.health.babyFoundBox = defaultState().health.babyFoundBox;
+        App.state.health.babyFoundBox.savingsGoal = Math.max(0, Number(e.target.value) || 0);
+        hbOpenGroups.add('hb-group-periodic');
+        saveState();
+        renderHouseholdBudget();
+        if (App.renderBabyFoundBox) App.renderBabyFoundBox();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
         return;
       }
 
@@ -32863,8 +33430,8 @@ window.AuraApp = (() => {
 ## 7. js/health-lifestyle.js
 
 - **المسار:** `js/health-lifestyle.js`
-- **الوصف:** الصحة والمكملات، سجل InBody وأرشيف خططي الغذائية وقياسات InBody الموحد وتصدير HTML، قائمة العناية الدورية المربوطة حياً ببطاقة ميزانية البيت، مختبر العناية الطبيعية، اللياقة، والمزامنة
-- **عدد الأسطر:** 5022 سطر | **الحجم:** 238.03 KB
+- **الوصف:** الصحة والمكملات، ترقية v57: مبدّل وضع الدورة/التخطيط/الحمل وزر التهيئة المسبقة الاختياري، ونظام بطاقة «🍼🤍 صندوق البيبي وتجهيزات المولود (Baby Found Box)» الكامل (مؤشر الجاهزية، تصفية المراحل، النقل الفوري لقائمة المقاضي الذكية، الأسماء المقترحة وكبسولة الذكريات بالتاريخ، وحصالة البيبي المتزامنة مع ماليتي)، سجل InBody، قائمة العناية الدورية، ومختبر العناية الطبيعية
+- **عدد الأسطر:** 5519 سطر | **الحجم:** 260.42 KB
 
 ```javascript
 /* ==========================================================================
@@ -33172,16 +33739,43 @@ window.AuraApp = (() => {
 
   const renderHealth = () => {
     const h = App.state.health;
+    const box = ensureBabyFoundBoxState();
+    const cycleMode = h.cycleMode || 'cycle';
     renderSpecialistStock();
     $('#lastPeriodDate').value = h.lastPeriodDate || '';
     $('#cycleLengthInput').value = h.cycleLength || 28;
+
+    // Sync Cycle / Planning / Pregnant Mode Switcher
+    if ($('#cycleModeSwitcher')) {
+      $$('#cycleModeSwitcher [data-cycle-mode]').forEach((btn) => {
+        btn.classList.toggle('active-state', btn.dataset.cycleMode === cycleMode);
+      });
+    }
+
+    // Optional Pre-Open Baby Box Footer Row (hidden/calm note when pregnant)
+    const preOpenRow = $('#babyBoxPreOpenRow');
+    if (preOpenRow) {
+      if (cycleMode === 'pregnant') {
+        preOpenRow.innerHTML =
+          '<span class="text-muted" style="font-size:0.78rem;">🤰 وضع الحمل مفعّل — بطاقة صندوق البيبي وحصالته ظاهرين تلقائياً 🤍</span>';
+      } else {
+        preOpenRow.innerHTML = `<button type="button" class="btn btn-sm baby-box-preopen-btn" id="toggleBabyBoxPreOpenBtn">${
+          box.forceShowBox ? '🔒 إخفاء صندوق التهيئة المسبق' : '🍼 فتح صندوق التهيئة المسبق (اختياري)'
+        }</button>`;
+      }
+    }
 
     const hasPeriod = Boolean(h.lastPeriodDate);
     const start = hasPeriod ? new Date(h.lastPeriodDate + 'T00:00:00') : null;
     const ovulDayOffset = Math.max(10, (h.cycleLength || 28) - 14);
     const fmtDate = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
 
-    if (hasPeriod && start && !isNaN(start.getTime())) {
+    if (cycleMode === 'pregnant') {
+      $('#fertilitySummaryBox').innerHTML = `
+        <span>🤰 وضع الحمل مفعّل — حفظكِ الله وأتمّ عليكِ بالخير والعافية 🤍</span>
+        ${hasPeriod ? `<span class="text-muted">آخر دورة مسجّلة: <strong>${escapeHtml(h.lastPeriodDate)}</strong></span>` : ''}
+      `;
+    } else if (hasPeriod && start && !isNaN(start.getTime())) {
       const ovulDate = new Date(start);
       ovulDate.setDate(start.getDate() + ovulDayOffset);
       const nextPeriod = new Date(start);
@@ -33277,7 +33871,218 @@ window.AuraApp = (() => {
     renderSkincareProtocol();
     renderDiyBeautyLab();
     renderPregnancyPrep();
+    renderBabyFoundBox();
     if (App.renderShopping) App.renderShopping();
+  };
+
+  // =========================================================================
+  // v57: Baby Found Box & Newborn Prep (`state.health.babyFoundBox`)
+  // =========================================================================
+  const BABY_STAGE_META = {
+    neutral_box: { label: '🧸 الصندوق المحايد', badgeClass: 'badge-peach' },
+    baby_essentials: { label: '🍼 أساسيات المولود', badgeClass: 'badge-sky' },
+    hospital_bag: { label: '🏥 شنطة المستشفى والاستقبال', badgeClass: 'badge-plum' }
+  };
+
+  let babyBoxActiveTab = 'items';
+  let babyBoxStageFilter = 'all';
+
+  const ensureBabyFoundBoxState = () => {
+    if (!App.state.health || typeof App.state.health !== 'object') {
+      App.state.health = defaultState().health;
+    }
+    const h = App.state.health;
+    if (!['cycle', 'planning', 'pregnant'].includes(h.cycleMode)) {
+      h.cycleMode = 'cycle';
+    }
+    const defBox = defaultState().health.babyFoundBox;
+    if (!h.babyFoundBox || typeof h.babyFoundBox !== 'object') {
+      h.babyFoundBox = JSON.parse(JSON.stringify(defBox));
+    }
+    const box = h.babyFoundBox;
+    if (typeof box.forceShowBox !== 'boolean') box.forceShowBox = false;
+    if (typeof box.savingsGoal !== 'number' || Number.isNaN(box.savingsGoal) || box.savingsGoal < 0) {
+      box.savingsGoal = defBox.savingsGoal;
+    }
+    if (typeof box.savedAmount !== 'number' || Number.isNaN(box.savedAmount) || box.savedAmount < 0) {
+      box.savedAmount = 0;
+    }
+    if (!box.suggestedNames || typeof box.suggestedNames !== 'object') {
+      box.suggestedNames = { boys: [], girls: [], notes: '' };
+    }
+    if (!Array.isArray(box.suggestedNames.boys)) box.suggestedNames.boys = [];
+    if (!Array.isArray(box.suggestedNames.girls)) box.suggestedNames.girls = [];
+    if (typeof box.suggestedNames.notes !== 'string') box.suggestedNames.notes = '';
+    if (!Array.isArray(box.keepsakeNotes)) box.keepsakeNotes = [];
+    if (!Array.isArray(box.items)) box.items = defBox.items.map((it) => ({ ...it }));
+    return box;
+  };
+
+  const isBabyFoundBoxVisible = () => {
+    const box = ensureBabyFoundBoxState();
+    return App.state.health.cycleMode === 'pregnant' || Boolean(box.forceShowBox);
+  };
+
+  const renderBabyFoundBox = () => {
+    const card = $('#babyFoundBoxCard');
+    if (!card) return;
+    const box = ensureBabyFoundBoxState();
+    const visible = isBabyFoundBoxVisible();
+    card.style.display = visible ? '' : 'none';
+    if (!visible) return;
+
+    const items = box.items || [];
+    const packedCount = items.filter((it) => it && it.purchased).length;
+    const totalCount = items.length;
+    const readyPct = totalCount ? Math.round((packedCount / totalCount) * 100) : 0;
+
+    if ($('#babyBoxReadinessBadge')) {
+      $('#babyBoxReadinessBadge').textContent = `${packedCount} / ${totalCount} قطع جاهزة`;
+    }
+    if ($('#babyBoxModePill')) {
+      const isPreg = App.state.health.cycleMode === 'pregnant';
+      $('#babyBoxModePill').textContent = isPreg ? '🤰 وضع الحمل' : '🍼 تهيئة مسبقة';
+      $('#babyBoxModePill').className = `badge ${isPreg ? 'badge-mint' : 'badge-sky'}`;
+    }
+    if ($('#babyBoxProgressText')) {
+      $('#babyBoxProgressText').textContent = `${readyPct}% — ${packedCount} من ${totalCount} قطع في الصندوق`;
+    }
+    if ($('#babyBoxProgressBar')) {
+      $('#babyBoxProgressBar').style.width = `${readyPct}%`;
+    }
+
+    // Active subtab buttons & panels
+    $$('#babyBoxSubtabs [data-baby-tab]').forEach((btn) => {
+      btn.classList.toggle('active-state', btn.dataset.babyTab === babyBoxActiveTab);
+    });
+    ['items', 'memories', 'savings'].forEach((tabKey) => {
+      const panel = $(`#babyBoxPanel-${tabKey}`);
+      if (panel) panel.classList.toggle('hidden', tabKey !== babyBoxActiveTab);
+    });
+
+    // Subtab 1: Items & Stage Filter
+    $$('#babyBoxStageFilter [data-baby-stage]').forEach((btn) => {
+      btn.classList.toggle('active-state', btn.dataset.babyStage === babyBoxStageFilter);
+    });
+    const totalEstCost = items.reduce((s, it) => s + Math.max(0, Number(it && it.cost) || 0), 0);
+    if ($('#babyBoxCostBadge')) {
+      $('#babyBoxCostBadge').textContent = `التكلفة التقديرية: ${totalEstCost.toLocaleString('ar-SA')} ر.س`;
+    }
+
+    const filteredItems = babyBoxStageFilter === 'all'
+      ? items
+      : items.filter((it) => it && it.stage === babyBoxStageFilter);
+
+    const listEl = $('#babyBoxItemsList');
+    if (listEl) {
+      if (!filteredItems.length) {
+        listEl.innerHTML = '<div class="glass-card-inner text-muted" style="text-align:center;">لا توجد أغراض في هذه المرحلة بعد — أضيفي أول قطعة لصندوق البيبي 🍼🤍</div>';
+      } else {
+        listEl.innerHTML = filteredItems
+          .map((it) => {
+            const meta = BABY_STAGE_META[it.stage] || BABY_STAGE_META.neutral_box;
+            const costNum = Math.max(0, Number(it.cost) || 0);
+            return `
+          <div class="baby-item-row ${it.purchased ? 'is-purchased' : ''}">
+            <div class="baby-item-main">
+              <button type="button" class="baby-item-check" data-baby-item-toggle="${escapeHtml(String(it.id))}" aria-label="تبديل حالة الشراء">
+                ${it.purchased ? '✓' : ''}
+              </button>
+              <div style="min-width:0; flex:1;">
+                <div class="baby-item-title">${escapeHtml(it.title)}</div>
+                <div class="baby-item-meta">
+                  <span class="badge ${meta.badgeClass}">${meta.label}</span>
+                  ${costNum > 0 ? `<span class="badge badge-gold">${costNum.toLocaleString('ar-SA')} ر.س</span>` : ''}
+                  ${it.note ? `<span class="text-muted">📝 ${escapeHtml(it.note)}</span>` : ''}
+                </div>
+              </div>
+            </div>
+            <div class="baby-item-actions">
+              <button type="button" class="btn btn-sm btn-gold" data-baby-item-grocery="${escapeHtml(String(it.id))}" title="نقل لقائمة المقاضي الذكية">🛒 أضف لقائمة المشتريات</button>
+              <button type="button" class="btn btn-sm" data-baby-item-del="${escapeHtml(String(it.id))}" title="حذف الغرض">✕</button>
+            </div>
+          </div>`;
+          })
+          .join('');
+      }
+    }
+
+    // Subtab 2: Suggested Names & Keepsake Capsule
+    const boys = box.suggestedNames.boys || [];
+    const girls = box.suggestedNames.girls || [];
+    if ($('#babyBoysCountBadge')) $('#babyBoysCountBadge').textContent = String(boys.length);
+    if ($('#babyGirlsCountBadge')) $('#babyGirlsCountBadge').textContent = String(girls.length);
+
+    if ($('#babyBoyNamesList')) {
+      $('#babyBoyNamesList').innerHTML = boys.length
+        ? boys
+            .map(
+              (name, idx) =>
+                `<span class="baby-name-chip">👦 ${escapeHtml(name)}<button type="button" data-baby-del-name="boys:${idx}" title="حذف">✕</button></span>`
+            )
+            .join('')
+        : '<span class="text-muted" style="font-size:0.78rem;">لا توجد أسماء مقترحة بعد</span>';
+    }
+    if ($('#babyGirlNamesList')) {
+      $('#babyGirlNamesList').innerHTML = girls.length
+        ? girls
+            .map(
+              (name, idx) =>
+                `<span class="baby-name-chip">👧 ${escapeHtml(name)}<button type="button" data-baby-del-name="girls:${idx}" title="حذف">✕</button></span>`
+            )
+            .join('')
+        : '<span class="text-muted" style="font-size:0.78rem;">لا توجد أسماء مقترحة بعد</span>';
+    }
+    const notesEl = $('#babyNamesNotesInput');
+    if (notesEl && document.activeElement !== notesEl) {
+      notesEl.value = box.suggestedNames.notes || '';
+    }
+
+    const keepsakes = box.keepsakeNotes || [];
+    if ($('#babyKeepsakeCountBadge')) $('#babyKeepsakeCountBadge').textContent = `${keepsakes.length} خاطرة`;
+    if ($('#babyKeepsakeList')) {
+      $('#babyKeepsakeList').innerHTML = keepsakes.length
+        ? keepsakes
+            .map(
+              (k) => `
+          <div class="baby-keepsake-card">
+            <div class="flex-between" style="gap:8px;">
+              <span class="badge badge-peach">📅 ${escapeHtml(k.date || todayISO())}</span>
+              <button type="button" class="btn btn-sm" data-baby-del-keepsake="${escapeHtml(String(k.id))}" title="حذف">✕</button>
+            </div>
+            <div class="baby-keepsake-text">${escapeHtml(k.text)}</div>
+          </div>`
+            )
+            .join('')
+        : '<p class="text-muted" style="font-size:0.8rem;">اكتبي أول دعوة أو خاطرة دافئة لطفلكِ القادم بإذن الله 💌</p>';
+    }
+
+    // Subtab 3: Baby Sinking Fund
+    const saved = Math.max(0, Number(box.savedAmount) || 0);
+    const goal = Math.max(0, Number(box.savingsGoal) || 0);
+    const savePct = goal > 0 ? Math.min(100, Math.round((saved / goal) * 100)) : (saved > 0 ? 100 : 0);
+    const rem = Math.max(0, goal - saved);
+
+    if ($('#babySavingsSavedVal')) {
+      $('#babySavingsSavedVal').textContent = `${saved.toLocaleString('ar-SA')} ر.س`;
+    }
+    const goalInput = $('#babySavingsGoalInput');
+    if (goalInput && document.activeElement !== goalInput) {
+      goalInput.value = goal;
+    }
+    if ($('#babySavingsPctBadge')) {
+      $('#babySavingsPctBadge').textContent = saved >= goal && goal > 0 ? '🎉 100% اكتمل الهدف!' : `${savePct}%`;
+      $('#babySavingsPctBadge').className = `badge ${saved >= goal && goal > 0 ? 'badge-mint' : 'badge-gold'}`;
+    }
+    if ($('#babySavingsProgressBar')) {
+      $('#babySavingsProgressBar').style.width = `${savePct}%`;
+    }
+    if ($('#babySavingsRemainingText')) {
+      $('#babySavingsRemainingText').textContent =
+        rem === 0 && goal > 0
+          ? '🎉 ما شاء الله! اكتمل هدف حصالة صندوق البيبي بالكامل 🤍'
+          : `المتبقي للهدف: ${rem.toLocaleString('ar-SA')} ر.س — مرتبطة ومُزامنة تلقائياً مع تبويب «💰 ماليتي» ✨`;
+    }
   };
 
   // =========================================================================
@@ -35547,6 +36352,263 @@ window.AuraApp = (() => {
           cycleViewYear += 1;
         }
         renderHealth();
+      });
+    }
+
+    // v57: Cycle / Planning / Pregnant Mode Switcher + Optional Pre-Open Baby Box
+    if ($('#cycleModeSwitcher')) {
+      $('#cycleModeSwitcher').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cycle-mode]');
+        if (!btn) return;
+        const mode = btn.dataset.cycleMode;
+        if (!['cycle', 'planning', 'pregnant'].includes(mode)) return;
+        ensureBabyFoundBoxState();
+        App.state.health.cycleMode = mode;
+        saveState();
+        renderHealth();
+        if (App.renderHouseholdBudget) App.renderHouseholdBudget();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        if (mode === 'pregnant') {
+          burstSparkles(e.clientX, e.clientY);
+          showToast('🤰🤍 ألف مبروك بإذن الله! تم تفعيل وضع الحمل وإظهار صندوق البيبي وحصالته تلقائياً ✨');
+        } else if (mode === 'planning') {
+          showToast('✨ تم التحويل إلى وضع التخطيط للحمل');
+        } else {
+          showToast('🌸 تم التحويل إلى وضع متابعة الدورة');
+        }
+      });
+    }
+
+    if ($('#babyBoxPreOpenRow')) {
+      $('#babyBoxPreOpenRow').addEventListener('click', (e) => {
+        const btn = e.target.closest('#toggleBabyBoxPreOpenBtn');
+        if (!btn) return;
+        const box = ensureBabyFoundBoxState();
+        box.forceShowBox = !box.forceShowBox;
+        saveState();
+        renderHealth();
+        if (App.renderHouseholdBudget) App.renderHouseholdBudget();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        if (box.forceShowBox) {
+          burstSparkles(e.clientX, e.clientY);
+          showToast('🍼🤍 تم فتح صندوق التهيئة المسبق (Baby Found Box) وربط حصالته في ماليتي');
+        } else {
+          showToast('🔒 تم إخفاء صندوق التهيئة المسبق — سيبقى محفوظاً ويظهر تلقائياً عند تفعيل وضع الحمل 🤍');
+        }
+      });
+    }
+
+    // v57: Baby Found Box Events
+    const syncBabyBoxViews = () => {
+      renderBabyFoundBox();
+      if (App.renderHouseholdBudget) App.renderHouseholdBudget();
+      if (App.renderCollapsedCards) App.renderCollapsedCards();
+    };
+
+    const babyCard = $('#babyFoundBoxCard');
+    if (babyCard) {
+      babyCard.addEventListener('click', (e) => {
+        const box = ensureBabyFoundBoxState();
+
+        const tabBtn = e.target.closest('[data-baby-tab]');
+        if (tabBtn) {
+          babyBoxActiveTab = tabBtn.dataset.babyTab || 'items';
+          renderBabyFoundBox();
+          return;
+        }
+
+        const stageBtn = e.target.closest('[data-baby-stage]');
+        if (stageBtn) {
+          babyBoxStageFilter = stageBtn.dataset.babyStage || 'all';
+          renderBabyFoundBox();
+          return;
+        }
+
+        if (e.target.closest('#addBabyItemBtn')) {
+          const title = ($('#babyItemTitleInput') && $('#babyItemTitleInput').value.trim()) || '';
+          if (!title) return showToast('اكتبي اسم الغرض أولاً 🍼');
+          const stage = ($('#babyItemStageSelect') && $('#babyItemStageSelect').value) || 'neutral_box';
+          const cost = Math.max(0, Number($('#babyItemCostInput') && $('#babyItemCostInput').value) || 0);
+          const note = ($('#babyItemNoteInput') && $('#babyItemNoteInput').value.trim()) || '';
+          box.items.unshift({
+            id: 'bf-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+            title,
+            stage,
+            purchased: false,
+            cost,
+            note
+          });
+          if ($('#babyItemTitleInput')) $('#babyItemTitleInput').value = '';
+          if ($('#babyItemCostInput')) $('#babyItemCostInput').value = '';
+          if ($('#babyItemNoteInput')) $('#babyItemNoteInput').value = '';
+          saveState();
+          syncBabyBoxViews();
+          burstSparkles(e.clientX, e.clientY);
+          showToast('🍼 تمت إضافة الغرض إلى صندوق البيبي ✨');
+          return;
+        }
+
+        const toggleBtn = e.target.closest('[data-baby-item-toggle]');
+        if (toggleBtn) {
+          const item = box.items.find((it) => String(it.id) === String(toggleBtn.dataset.babyItemToggle));
+          if (item) {
+            item.purchased = !item.purchased;
+            if (item.purchased) burstSparkles(e.clientX, e.clientY);
+            saveState();
+            syncBabyBoxViews();
+          }
+          return;
+        }
+
+        const groceryBtn = e.target.closest('[data-baby-item-grocery]');
+        if (groceryBtn) {
+          const item = box.items.find((it) => String(it.id) === String(groceryBtn.dataset.babyItemGrocery));
+          if (item && addToGroceries) {
+            addToGroceries(`${item.title} (صندوق البيبي 🍼)`, 'mine');
+          }
+          return;
+        }
+
+        const delItemBtn = e.target.closest('[data-baby-item-del]');
+        if (delItemBtn) {
+          const idx = box.items.findIndex((it) => String(it.id) === String(delItemBtn.dataset.babyItemDel));
+          if (idx >= 0) {
+            const [removed] = box.items.splice(idx, 1);
+            saveState();
+            syncBabyBoxViews();
+            showToast(`🗑️ تم حذف "${removed.title}" من صندوق البيبي`, {
+              onUndo: () => {
+                box.items.splice(idx, 0, removed);
+                saveState();
+                syncBabyBoxViews();
+              }
+            });
+          }
+          return;
+        }
+
+        if (e.target.closest('#addBabyBoyNameBtn')) {
+          const val = ($('#babyBoyNameInput') && $('#babyBoyNameInput').value.trim()) || '';
+          if (!val) return showToast('اكتبي اسماً مقترحاً أولاً 👦');
+          if (!box.suggestedNames.boys.includes(val)) box.suggestedNames.boys.push(val);
+          if ($('#babyBoyNameInput')) $('#babyBoyNameInput').value = '';
+          saveState();
+          renderBabyFoundBox();
+          burstSparkles(e.clientX, e.clientY);
+          showToast(`👦 تمت إضافة اسم "${val}" لقائمة أسماء الأولاد`);
+          return;
+        }
+
+        if (e.target.closest('#addBabyGirlNameBtn')) {
+          const val = ($('#babyGirlNameInput') && $('#babyGirlNameInput').value.trim()) || '';
+          if (!val) return showToast('اكتبي اسماً مقترحاً أولاً 👧');
+          if (!box.suggestedNames.girls.includes(val)) box.suggestedNames.girls.push(val);
+          if ($('#babyGirlNameInput')) $('#babyGirlNameInput').value = '';
+          saveState();
+          renderBabyFoundBox();
+          burstSparkles(e.clientX, e.clientY);
+          showToast(`👧 تمت إضافة اسم "${val}" لقائمة أسماء البنات`);
+          return;
+        }
+
+        const delNameBtn = e.target.closest('[data-baby-del-name]');
+        if (delNameBtn) {
+          const [groupKey, idxStr] = String(delNameBtn.dataset.babyDelName || '').split(':');
+          const idx = Number(idxStr);
+          if ((groupKey === 'boys' || groupKey === 'girls') && idx >= 0 && idx < box.suggestedNames[groupKey].length) {
+            box.suggestedNames[groupKey].splice(idx, 1);
+            saveState();
+            renderBabyFoundBox();
+          }
+          return;
+        }
+
+        if (e.target.closest('#saveBabyNamesNotesBtn')) {
+          box.suggestedNames.notes = ($('#babyNamesNotesInput') && $('#babyNamesNotesInput').value) || '';
+          saveState();
+          showToast('💾 تم حفظ ملاحظات الأسماء المقترحة 🤍');
+          return;
+        }
+
+        if (e.target.closest('#addBabyKeepsakeBtn')) {
+          const text = ($('#babyKeepsakeInput') && $('#babyKeepsakeInput').value.trim()) || '';
+          if (!text) return showToast('اكتبي خاطرة أو دعوة أولاً 💌');
+          box.keepsakeNotes.unshift({
+            id: 'ks-' + Date.now(),
+            text,
+            date: todayISO()
+          });
+          if ($('#babyKeepsakeInput')) $('#babyKeepsakeInput').value = '';
+          saveState();
+          renderBabyFoundBox();
+          burstSparkles(e.clientX, e.clientY);
+          showToast('💌 تم حفظ الخاطرة في كبسولة الذكريات 🤍');
+          return;
+        }
+
+        const delKeepsakeBtn = e.target.closest('[data-baby-del-keepsake]');
+        if (delKeepsakeBtn) {
+          const idx = box.keepsakeNotes.findIndex((k) => String(k.id) === String(delKeepsakeBtn.dataset.babyDelKeepsake));
+          if (idx >= 0) {
+            const [removed] = box.keepsakeNotes.splice(idx, 1);
+            saveState();
+            renderBabyFoundBox();
+            showToast('🗑️ تم حذف الخاطرة', {
+              onUndo: () => {
+                box.keepsakeNotes.splice(idx, 0, removed);
+                saveState();
+                renderBabyFoundBox();
+              }
+            });
+          }
+          return;
+        }
+
+        if (e.target.closest('#saveBabySavingsGoalBtn')) {
+          const nextGoal = Math.max(0, Number($('#babySavingsGoalInput') && $('#babySavingsGoalInput').value) || 0);
+          box.savingsGoal = nextGoal;
+          saveState();
+          syncBabyBoxViews();
+          showToast(`🎯 تم تحديث هدف حصالة صندوق البيبي إلى ${nextGoal.toLocaleString('ar-SA')} ر.س`);
+          return;
+        }
+
+        const quickSaveBtn = e.target.closest('[data-baby-add-save]');
+        if (quickSaveBtn) {
+          const addAmt = Math.max(0, Number(quickSaveBtn.dataset.babyAddSave) || 0);
+          if (addAmt <= 0) return;
+          const prevSaved = Math.max(0, Number(box.savedAmount) || 0);
+          box.savedAmount = prevSaved + addAmt;
+          saveState();
+          syncBabyBoxViews();
+          burstSparkles(e.clientX, e.clientY);
+          showToast(`🍼💰 تم إيداع +${addAmt.toLocaleString('ar-SA')} ر.س في حصالة صندوق البيبي ✨`, {
+            onUndo: () => {
+              box.savedAmount = prevSaved;
+              saveState();
+              syncBabyBoxViews();
+            }
+          });
+          return;
+        }
+
+        if (e.target.closest('#addBabyCustomSaveBtn')) {
+          const addAmt = Math.max(0, Number($('#babyCustomSaveInput') && $('#babyCustomSaveInput').value) || 0);
+          if (addAmt <= 0) return showToast('أدخلي مبلغاً صحيحاً للإيداع 💰');
+          const prevSaved = Math.max(0, Number(box.savedAmount) || 0);
+          box.savedAmount = prevSaved + addAmt;
+          if ($('#babyCustomSaveInput')) $('#babyCustomSaveInput').value = '';
+          saveState();
+          syncBabyBoxViews();
+          burstSparkles(e.clientX, e.clientY);
+          showToast(`🍼💰 تم إيداع +${addAmt.toLocaleString('ar-SA')} ر.س في حصالة صندوق البيبي ✨`, {
+            onUndo: () => {
+              box.savedAmount = prevSaved;
+              saveState();
+              syncBabyBoxViews();
+            }
+          });
+        }
       });
     }
 
@@ -37872,6 +38934,8 @@ window.AuraApp = (() => {
   App.exportUnifiedHealthFile = exportUnifiedHealthFile;
 
   App.renderHealth = renderHealth;
+  App.renderBabyFoundBox = renderBabyFoundBox;
+  App.isBabyFoundBoxVisible = isBabyFoundBoxVisible;
   App.renderSkincareProtocol = renderSkincareProtocol;
   App.renderInbodyChart = renderInbodyChart;
   App.renderWeeklyHealthChart = renderWeeklyHealthChart;
@@ -38858,6 +39922,7 @@ window.AuraSpiritual = (() => {
     isFiqhHaramFood
   };
 })();
+
 ```
 
 ---
@@ -38865,8 +39930,8 @@ window.AuraSpiritual = (() => {
 ## 9. sync.js
 
 - **المسار:** `sync.js`
-- **الوصف:** طبقة التخزين المحلي (SCHEMA_VERSION = 14)، حفظ ومزامنة وترحيل state.study (tracks، activeTrack، weeklyFocusTrack، languageSkills، coursesList، والدمج الآمن لمهام متجر أوراد البنفسج momStoreTasks دون حذف أي مهام سابقة)، اللقطات التلقائية، وتصدير/استيراد JSON
-- **عدد الأسطر:** 1597 سطر | **الحجم:** 71.56 KB
+- **الوصف:** طبقة التخزين المحلي (SCHEMA_VERSION = 15)، حفظ ومزامنة وترحيل health.cycleMode وhealth.babyFoundBox بشكل آمن دون حذف أي بيانات سابقة، بالإضافة إلى جميع ترقيات state.study وhouseholdBudget، اللقطات التلقائية، وتصدير/استيراد JSON
+- **عدد الأسطر:** 1649 سطر | **الحجم:** 74.28 KB
 
 ```javascript
 /* ==========================================================================
@@ -38885,7 +39950,7 @@ window.AuraSync = (() => {
   const SNAPSHOTS_KEY = 'auraflow_auto_snapshots_v1';
   const MAX_SNAPSHOTS = 5;
   const SNAPSHOT_INTERVAL_MS = 6 * 60 * 60 * 1000; // 6 hours
-  const SCHEMA_VERSION = 14;
+  const SCHEMA_VERSION = 15;
   const DEFAULT_SUPABASE_URL = '';
   const DEFAULT_SUPABASE_KEY = '';
   const SUPABASE_BACKUP_TABLE = 'auraflow_backup';
@@ -39437,13 +40502,65 @@ window.AuraSync = (() => {
       merged.spiritual.prayersDoneByDay = {};
     }
 
-    // Ensure Health Periodic Labs & Periodic Care List stay intact
+    // Ensure Health Periodic Labs, Periodic Care List, Cycle Mode & Baby Found Box (`health.babyFoundBox`) stay intact (v57 / SCHEMA v15)
     if (merged.health && base.health) {
       if (!Array.isArray(merged.health.periodicLabs) || !merged.health.periodicLabs.length) {
         merged.health.periodicLabs = (base.health.periodicLabs || []).map((x) => ({ ...x }));
       }
       if (!Array.isArray(merged.health.periodicCareList) || !merged.health.periodicCareList.length) {
         merged.health.periodicCareList = (base.health.periodicCareList || []).map((x) => ({ ...x }));
+      }
+      if (!['cycle', 'planning', 'pregnant'].includes(merged.health.cycleMode)) {
+        merged.health.cycleMode = base.health.cycleMode || 'cycle';
+      }
+      if (base.health.babyFoundBox) {
+        const baseBox = base.health.babyFoundBox;
+        const parsedBox = (parsed.health && parsed.health.babyFoundBox && typeof parsed.health.babyFoundBox === 'object')
+          ? parsed.health.babyFoundBox
+          : null;
+        const parsedNames = (parsedBox && parsedBox.suggestedNames && typeof parsedBox.suggestedNames === 'object')
+          ? parsedBox.suggestedNames
+          : {};
+        const validStages = ['neutral_box', 'baby_essentials', 'hospital_bag'];
+        merged.health.babyFoundBox = {
+          forceShowBox: Boolean(parsedBox && parsedBox.forceShowBox),
+          savingsGoal: parsedBox && parsedBox.savingsGoal !== undefined
+            ? Math.max(0, Number(parsedBox.savingsGoal) || 0)
+            : (Number(baseBox.savingsGoal) || 3000),
+          savedAmount: parsedBox && parsedBox.savedAmount !== undefined
+            ? Math.max(0, Number(parsedBox.savedAmount) || 0)
+            : 0,
+          suggestedNames: {
+            boys: Array.isArray(parsedNames.boys)
+              ? parsedNames.boys.map((n) => String(n || '').trim()).filter(Boolean)
+              : [],
+            girls: Array.isArray(parsedNames.girls)
+              ? parsedNames.girls.map((n) => String(n || '').trim()).filter(Boolean)
+              : [],
+            notes: typeof parsedNames.notes === 'string' ? parsedNames.notes : ''
+          },
+          keepsakeNotes: parsedBox && Array.isArray(parsedBox.keepsakeNotes)
+            ? parsedBox.keepsakeNotes
+                .filter((k) => k && typeof k === 'object' && String(k.text || '').trim())
+                .map((k, idx) => ({
+                  id: k.id ? String(k.id) : `ks-${idx + 1}`,
+                  text: String(k.text || '').trim(),
+                  date: typeof k.date === 'string' ? k.date : ''
+                }))
+            : [],
+          items: parsedBox && Array.isArray(parsedBox.items)
+            ? parsedBox.items
+                .filter((it) => it && typeof it === 'object' && String(it.title || '').trim())
+                .map((it, idx) => ({
+                  id: it.id ? String(it.id) : `bf-${idx + 1}`,
+                  title: String(it.title || '').trim(),
+                  stage: validStages.includes(it.stage) ? it.stage : 'neutral_box',
+                  purchased: Boolean(it.purchased),
+                  cost: Math.max(0, Number(it.cost) || 0),
+                  note: typeof it.note === 'string' ? it.note : ''
+                }))
+            : (baseBox.items || []).map((it) => ({ ...it }))
+        };
       }
     }
 
@@ -40465,6 +41582,7 @@ window.AuraSync = (() => {
     onStatusChange
   };
 })();
+
 ```
 
 ---
@@ -40472,11 +41590,11 @@ window.AuraSync = (() => {
 ## 10. sw.js
 
 - **المسار:** `sw.js`
-- **الوصف:** ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v56)
+- **الوصف:** ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v57)
 - **عدد الأسطر:** 59 سطر | **الحجم:** 1.48 KB
 
 ```javascript
-const CACHE_NAME = 'auraflow-cache-v56';
+const CACHE_NAME = 'auraflow-cache-v57';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -40534,6 +41652,7 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
 ```
 
 ---
@@ -40571,6 +41690,7 @@ self.addEventListener('fetch', (event) => {
     }
   ]
 }
+
 ```
 
 ---

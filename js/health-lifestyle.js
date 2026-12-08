@@ -303,16 +303,43 @@
 
   const renderHealth = () => {
     const h = App.state.health;
+    const box = ensureBabyFoundBoxState();
+    const cycleMode = h.cycleMode || 'cycle';
     renderSpecialistStock();
     $('#lastPeriodDate').value = h.lastPeriodDate || '';
     $('#cycleLengthInput').value = h.cycleLength || 28;
+
+    // Sync Cycle / Planning / Pregnant Mode Switcher
+    if ($('#cycleModeSwitcher')) {
+      $$('#cycleModeSwitcher [data-cycle-mode]').forEach((btn) => {
+        btn.classList.toggle('active-state', btn.dataset.cycleMode === cycleMode);
+      });
+    }
+
+    // Optional Pre-Open Baby Box Footer Row (hidden/calm note when pregnant)
+    const preOpenRow = $('#babyBoxPreOpenRow');
+    if (preOpenRow) {
+      if (cycleMode === 'pregnant') {
+        preOpenRow.innerHTML =
+          '<span class="text-muted" style="font-size:0.78rem;">🤰 وضع الحمل مفعّل — بطاقة صندوق البيبي وحصالته ظاهرين تلقائياً 🤍</span>';
+      } else {
+        preOpenRow.innerHTML = `<button type="button" class="btn btn-sm baby-box-preopen-btn" id="toggleBabyBoxPreOpenBtn">${
+          box.forceShowBox ? '🔒 إخفاء صندوق التهيئة المسبق' : '🍼 فتح صندوق التهيئة المسبق (اختياري)'
+        }</button>`;
+      }
+    }
 
     const hasPeriod = Boolean(h.lastPeriodDate);
     const start = hasPeriod ? new Date(h.lastPeriodDate + 'T00:00:00') : null;
     const ovulDayOffset = Math.max(10, (h.cycleLength || 28) - 14);
     const fmtDate = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
 
-    if (hasPeriod && start && !isNaN(start.getTime())) {
+    if (cycleMode === 'pregnant') {
+      $('#fertilitySummaryBox').innerHTML = `
+        <span>🤰 وضع الحمل مفعّل — حفظكِ الله وأتمّ عليكِ بالخير والعافية 🤍</span>
+        ${hasPeriod ? `<span class="text-muted">آخر دورة مسجّلة: <strong>${escapeHtml(h.lastPeriodDate)}</strong></span>` : ''}
+      `;
+    } else if (hasPeriod && start && !isNaN(start.getTime())) {
       const ovulDate = new Date(start);
       ovulDate.setDate(start.getDate() + ovulDayOffset);
       const nextPeriod = new Date(start);
@@ -408,7 +435,218 @@
     renderSkincareProtocol();
     renderDiyBeautyLab();
     renderPregnancyPrep();
+    renderBabyFoundBox();
     if (App.renderShopping) App.renderShopping();
+  };
+
+  // =========================================================================
+  // v57: Baby Found Box & Newborn Prep (`state.health.babyFoundBox`)
+  // =========================================================================
+  const BABY_STAGE_META = {
+    neutral_box: { label: '🧸 الصندوق المحايد', badgeClass: 'badge-peach' },
+    baby_essentials: { label: '🍼 أساسيات المولود', badgeClass: 'badge-sky' },
+    hospital_bag: { label: '🏥 شنطة المستشفى والاستقبال', badgeClass: 'badge-plum' }
+  };
+
+  let babyBoxActiveTab = 'items';
+  let babyBoxStageFilter = 'all';
+
+  const ensureBabyFoundBoxState = () => {
+    if (!App.state.health || typeof App.state.health !== 'object') {
+      App.state.health = defaultState().health;
+    }
+    const h = App.state.health;
+    if (!['cycle', 'planning', 'pregnant'].includes(h.cycleMode)) {
+      h.cycleMode = 'cycle';
+    }
+    const defBox = defaultState().health.babyFoundBox;
+    if (!h.babyFoundBox || typeof h.babyFoundBox !== 'object') {
+      h.babyFoundBox = JSON.parse(JSON.stringify(defBox));
+    }
+    const box = h.babyFoundBox;
+    if (typeof box.forceShowBox !== 'boolean') box.forceShowBox = false;
+    if (typeof box.savingsGoal !== 'number' || Number.isNaN(box.savingsGoal) || box.savingsGoal < 0) {
+      box.savingsGoal = defBox.savingsGoal;
+    }
+    if (typeof box.savedAmount !== 'number' || Number.isNaN(box.savedAmount) || box.savedAmount < 0) {
+      box.savedAmount = 0;
+    }
+    if (!box.suggestedNames || typeof box.suggestedNames !== 'object') {
+      box.suggestedNames = { boys: [], girls: [], notes: '' };
+    }
+    if (!Array.isArray(box.suggestedNames.boys)) box.suggestedNames.boys = [];
+    if (!Array.isArray(box.suggestedNames.girls)) box.suggestedNames.girls = [];
+    if (typeof box.suggestedNames.notes !== 'string') box.suggestedNames.notes = '';
+    if (!Array.isArray(box.keepsakeNotes)) box.keepsakeNotes = [];
+    if (!Array.isArray(box.items)) box.items = defBox.items.map((it) => ({ ...it }));
+    return box;
+  };
+
+  const isBabyFoundBoxVisible = () => {
+    const box = ensureBabyFoundBoxState();
+    return App.state.health.cycleMode === 'pregnant' || Boolean(box.forceShowBox);
+  };
+
+  const renderBabyFoundBox = () => {
+    const card = $('#babyFoundBoxCard');
+    if (!card) return;
+    const box = ensureBabyFoundBoxState();
+    const visible = isBabyFoundBoxVisible();
+    card.style.display = visible ? '' : 'none';
+    if (!visible) return;
+
+    const items = box.items || [];
+    const packedCount = items.filter((it) => it && it.purchased).length;
+    const totalCount = items.length;
+    const readyPct = totalCount ? Math.round((packedCount / totalCount) * 100) : 0;
+
+    if ($('#babyBoxReadinessBadge')) {
+      $('#babyBoxReadinessBadge').textContent = `${packedCount} / ${totalCount} قطع جاهزة`;
+    }
+    if ($('#babyBoxModePill')) {
+      const isPreg = App.state.health.cycleMode === 'pregnant';
+      $('#babyBoxModePill').textContent = isPreg ? '🤰 وضع الحمل' : '🍼 تهيئة مسبقة';
+      $('#babyBoxModePill').className = `badge ${isPreg ? 'badge-mint' : 'badge-sky'}`;
+    }
+    if ($('#babyBoxProgressText')) {
+      $('#babyBoxProgressText').textContent = `${readyPct}% — ${packedCount} من ${totalCount} قطع في الصندوق`;
+    }
+    if ($('#babyBoxProgressBar')) {
+      $('#babyBoxProgressBar').style.width = `${readyPct}%`;
+    }
+
+    // Active subtab buttons & panels
+    $$('#babyBoxSubtabs [data-baby-tab]').forEach((btn) => {
+      btn.classList.toggle('active-state', btn.dataset.babyTab === babyBoxActiveTab);
+    });
+    ['items', 'memories', 'savings'].forEach((tabKey) => {
+      const panel = $(`#babyBoxPanel-${tabKey}`);
+      if (panel) panel.classList.toggle('hidden', tabKey !== babyBoxActiveTab);
+    });
+
+    // Subtab 1: Items & Stage Filter
+    $$('#babyBoxStageFilter [data-baby-stage]').forEach((btn) => {
+      btn.classList.toggle('active-state', btn.dataset.babyStage === babyBoxStageFilter);
+    });
+    const totalEstCost = items.reduce((s, it) => s + Math.max(0, Number(it && it.cost) || 0), 0);
+    if ($('#babyBoxCostBadge')) {
+      $('#babyBoxCostBadge').textContent = `التكلفة التقديرية: ${totalEstCost.toLocaleString('ar-SA')} ر.س`;
+    }
+
+    const filteredItems = babyBoxStageFilter === 'all'
+      ? items
+      : items.filter((it) => it && it.stage === babyBoxStageFilter);
+
+    const listEl = $('#babyBoxItemsList');
+    if (listEl) {
+      if (!filteredItems.length) {
+        listEl.innerHTML = '<div class="glass-card-inner text-muted" style="text-align:center;">لا توجد أغراض في هذه المرحلة بعد — أضيفي أول قطعة لصندوق البيبي 🍼🤍</div>';
+      } else {
+        listEl.innerHTML = filteredItems
+          .map((it) => {
+            const meta = BABY_STAGE_META[it.stage] || BABY_STAGE_META.neutral_box;
+            const costNum = Math.max(0, Number(it.cost) || 0);
+            return `
+          <div class="baby-item-row ${it.purchased ? 'is-purchased' : ''}">
+            <div class="baby-item-main">
+              <button type="button" class="baby-item-check" data-baby-item-toggle="${escapeHtml(String(it.id))}" aria-label="تبديل حالة الشراء">
+                ${it.purchased ? '✓' : ''}
+              </button>
+              <div style="min-width:0; flex:1;">
+                <div class="baby-item-title">${escapeHtml(it.title)}</div>
+                <div class="baby-item-meta">
+                  <span class="badge ${meta.badgeClass}">${meta.label}</span>
+                  ${costNum > 0 ? `<span class="badge badge-gold">${costNum.toLocaleString('ar-SA')} ر.س</span>` : ''}
+                  ${it.note ? `<span class="text-muted">📝 ${escapeHtml(it.note)}</span>` : ''}
+                </div>
+              </div>
+            </div>
+            <div class="baby-item-actions">
+              <button type="button" class="btn btn-sm btn-gold" data-baby-item-grocery="${escapeHtml(String(it.id))}" title="نقل لقائمة المقاضي الذكية">🛒 أضف لقائمة المشتريات</button>
+              <button type="button" class="btn btn-sm" data-baby-item-del="${escapeHtml(String(it.id))}" title="حذف الغرض">✕</button>
+            </div>
+          </div>`;
+          })
+          .join('');
+      }
+    }
+
+    // Subtab 2: Suggested Names & Keepsake Capsule
+    const boys = box.suggestedNames.boys || [];
+    const girls = box.suggestedNames.girls || [];
+    if ($('#babyBoysCountBadge')) $('#babyBoysCountBadge').textContent = String(boys.length);
+    if ($('#babyGirlsCountBadge')) $('#babyGirlsCountBadge').textContent = String(girls.length);
+
+    if ($('#babyBoyNamesList')) {
+      $('#babyBoyNamesList').innerHTML = boys.length
+        ? boys
+            .map(
+              (name, idx) =>
+                `<span class="baby-name-chip">👦 ${escapeHtml(name)}<button type="button" data-baby-del-name="boys:${idx}" title="حذف">✕</button></span>`
+            )
+            .join('')
+        : '<span class="text-muted" style="font-size:0.78rem;">لا توجد أسماء مقترحة بعد</span>';
+    }
+    if ($('#babyGirlNamesList')) {
+      $('#babyGirlNamesList').innerHTML = girls.length
+        ? girls
+            .map(
+              (name, idx) =>
+                `<span class="baby-name-chip">👧 ${escapeHtml(name)}<button type="button" data-baby-del-name="girls:${idx}" title="حذف">✕</button></span>`
+            )
+            .join('')
+        : '<span class="text-muted" style="font-size:0.78rem;">لا توجد أسماء مقترحة بعد</span>';
+    }
+    const notesEl = $('#babyNamesNotesInput');
+    if (notesEl && document.activeElement !== notesEl) {
+      notesEl.value = box.suggestedNames.notes || '';
+    }
+
+    const keepsakes = box.keepsakeNotes || [];
+    if ($('#babyKeepsakeCountBadge')) $('#babyKeepsakeCountBadge').textContent = `${keepsakes.length} خاطرة`;
+    if ($('#babyKeepsakeList')) {
+      $('#babyKeepsakeList').innerHTML = keepsakes.length
+        ? keepsakes
+            .map(
+              (k) => `
+          <div class="baby-keepsake-card">
+            <div class="flex-between" style="gap:8px;">
+              <span class="badge badge-peach">📅 ${escapeHtml(k.date || todayISO())}</span>
+              <button type="button" class="btn btn-sm" data-baby-del-keepsake="${escapeHtml(String(k.id))}" title="حذف">✕</button>
+            </div>
+            <div class="baby-keepsake-text">${escapeHtml(k.text)}</div>
+          </div>`
+            )
+            .join('')
+        : '<p class="text-muted" style="font-size:0.8rem;">اكتبي أول دعوة أو خاطرة دافئة لطفلكِ القادم بإذن الله 💌</p>';
+    }
+
+    // Subtab 3: Baby Sinking Fund
+    const saved = Math.max(0, Number(box.savedAmount) || 0);
+    const goal = Math.max(0, Number(box.savingsGoal) || 0);
+    const savePct = goal > 0 ? Math.min(100, Math.round((saved / goal) * 100)) : (saved > 0 ? 100 : 0);
+    const rem = Math.max(0, goal - saved);
+
+    if ($('#babySavingsSavedVal')) {
+      $('#babySavingsSavedVal').textContent = `${saved.toLocaleString('ar-SA')} ر.س`;
+    }
+    const goalInput = $('#babySavingsGoalInput');
+    if (goalInput && document.activeElement !== goalInput) {
+      goalInput.value = goal;
+    }
+    if ($('#babySavingsPctBadge')) {
+      $('#babySavingsPctBadge').textContent = saved >= goal && goal > 0 ? '🎉 100% اكتمل الهدف!' : `${savePct}%`;
+      $('#babySavingsPctBadge').className = `badge ${saved >= goal && goal > 0 ? 'badge-mint' : 'badge-gold'}`;
+    }
+    if ($('#babySavingsProgressBar')) {
+      $('#babySavingsProgressBar').style.width = `${savePct}%`;
+    }
+    if ($('#babySavingsRemainingText')) {
+      $('#babySavingsRemainingText').textContent =
+        rem === 0 && goal > 0
+          ? '🎉 ما شاء الله! اكتمل هدف حصالة صندوق البيبي بالكامل 🤍'
+          : `المتبقي للهدف: ${rem.toLocaleString('ar-SA')} ر.س — مرتبطة ومُزامنة تلقائياً مع تبويب «💰 ماليتي» ✨`;
+    }
   };
 
   // =========================================================================
@@ -2678,6 +2916,263 @@
           cycleViewYear += 1;
         }
         renderHealth();
+      });
+    }
+
+    // v57: Cycle / Planning / Pregnant Mode Switcher + Optional Pre-Open Baby Box
+    if ($('#cycleModeSwitcher')) {
+      $('#cycleModeSwitcher').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cycle-mode]');
+        if (!btn) return;
+        const mode = btn.dataset.cycleMode;
+        if (!['cycle', 'planning', 'pregnant'].includes(mode)) return;
+        ensureBabyFoundBoxState();
+        App.state.health.cycleMode = mode;
+        saveState();
+        renderHealth();
+        if (App.renderHouseholdBudget) App.renderHouseholdBudget();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        if (mode === 'pregnant') {
+          burstSparkles(e.clientX, e.clientY);
+          showToast('🤰🤍 ألف مبروك بإذن الله! تم تفعيل وضع الحمل وإظهار صندوق البيبي وحصالته تلقائياً ✨');
+        } else if (mode === 'planning') {
+          showToast('✨ تم التحويل إلى وضع التخطيط للحمل');
+        } else {
+          showToast('🌸 تم التحويل إلى وضع متابعة الدورة');
+        }
+      });
+    }
+
+    if ($('#babyBoxPreOpenRow')) {
+      $('#babyBoxPreOpenRow').addEventListener('click', (e) => {
+        const btn = e.target.closest('#toggleBabyBoxPreOpenBtn');
+        if (!btn) return;
+        const box = ensureBabyFoundBoxState();
+        box.forceShowBox = !box.forceShowBox;
+        saveState();
+        renderHealth();
+        if (App.renderHouseholdBudget) App.renderHouseholdBudget();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        if (box.forceShowBox) {
+          burstSparkles(e.clientX, e.clientY);
+          showToast('🍼🤍 تم فتح صندوق التهيئة المسبق (Baby Found Box) وربط حصالته في ماليتي');
+        } else {
+          showToast('🔒 تم إخفاء صندوق التهيئة المسبق — سيبقى محفوظاً ويظهر تلقائياً عند تفعيل وضع الحمل 🤍');
+        }
+      });
+    }
+
+    // v57: Baby Found Box Events
+    const syncBabyBoxViews = () => {
+      renderBabyFoundBox();
+      if (App.renderHouseholdBudget) App.renderHouseholdBudget();
+      if (App.renderCollapsedCards) App.renderCollapsedCards();
+    };
+
+    const babyCard = $('#babyFoundBoxCard');
+    if (babyCard) {
+      babyCard.addEventListener('click', (e) => {
+        const box = ensureBabyFoundBoxState();
+
+        const tabBtn = e.target.closest('[data-baby-tab]');
+        if (tabBtn) {
+          babyBoxActiveTab = tabBtn.dataset.babyTab || 'items';
+          renderBabyFoundBox();
+          return;
+        }
+
+        const stageBtn = e.target.closest('[data-baby-stage]');
+        if (stageBtn) {
+          babyBoxStageFilter = stageBtn.dataset.babyStage || 'all';
+          renderBabyFoundBox();
+          return;
+        }
+
+        if (e.target.closest('#addBabyItemBtn')) {
+          const title = ($('#babyItemTitleInput') && $('#babyItemTitleInput').value.trim()) || '';
+          if (!title) return showToast('اكتبي اسم الغرض أولاً 🍼');
+          const stage = ($('#babyItemStageSelect') && $('#babyItemStageSelect').value) || 'neutral_box';
+          const cost = Math.max(0, Number($('#babyItemCostInput') && $('#babyItemCostInput').value) || 0);
+          const note = ($('#babyItemNoteInput') && $('#babyItemNoteInput').value.trim()) || '';
+          box.items.unshift({
+            id: 'bf-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+            title,
+            stage,
+            purchased: false,
+            cost,
+            note
+          });
+          if ($('#babyItemTitleInput')) $('#babyItemTitleInput').value = '';
+          if ($('#babyItemCostInput')) $('#babyItemCostInput').value = '';
+          if ($('#babyItemNoteInput')) $('#babyItemNoteInput').value = '';
+          saveState();
+          syncBabyBoxViews();
+          burstSparkles(e.clientX, e.clientY);
+          showToast('🍼 تمت إضافة الغرض إلى صندوق البيبي ✨');
+          return;
+        }
+
+        const toggleBtn = e.target.closest('[data-baby-item-toggle]');
+        if (toggleBtn) {
+          const item = box.items.find((it) => String(it.id) === String(toggleBtn.dataset.babyItemToggle));
+          if (item) {
+            item.purchased = !item.purchased;
+            if (item.purchased) burstSparkles(e.clientX, e.clientY);
+            saveState();
+            syncBabyBoxViews();
+          }
+          return;
+        }
+
+        const groceryBtn = e.target.closest('[data-baby-item-grocery]');
+        if (groceryBtn) {
+          const item = box.items.find((it) => String(it.id) === String(groceryBtn.dataset.babyItemGrocery));
+          if (item && addToGroceries) {
+            addToGroceries(`${item.title} (صندوق البيبي 🍼)`, 'mine');
+          }
+          return;
+        }
+
+        const delItemBtn = e.target.closest('[data-baby-item-del]');
+        if (delItemBtn) {
+          const idx = box.items.findIndex((it) => String(it.id) === String(delItemBtn.dataset.babyItemDel));
+          if (idx >= 0) {
+            const [removed] = box.items.splice(idx, 1);
+            saveState();
+            syncBabyBoxViews();
+            showToast(`🗑️ تم حذف "${removed.title}" من صندوق البيبي`, {
+              onUndo: () => {
+                box.items.splice(idx, 0, removed);
+                saveState();
+                syncBabyBoxViews();
+              }
+            });
+          }
+          return;
+        }
+
+        if (e.target.closest('#addBabyBoyNameBtn')) {
+          const val = ($('#babyBoyNameInput') && $('#babyBoyNameInput').value.trim()) || '';
+          if (!val) return showToast('اكتبي اسماً مقترحاً أولاً 👦');
+          if (!box.suggestedNames.boys.includes(val)) box.suggestedNames.boys.push(val);
+          if ($('#babyBoyNameInput')) $('#babyBoyNameInput').value = '';
+          saveState();
+          renderBabyFoundBox();
+          burstSparkles(e.clientX, e.clientY);
+          showToast(`👦 تمت إضافة اسم "${val}" لقائمة أسماء الأولاد`);
+          return;
+        }
+
+        if (e.target.closest('#addBabyGirlNameBtn')) {
+          const val = ($('#babyGirlNameInput') && $('#babyGirlNameInput').value.trim()) || '';
+          if (!val) return showToast('اكتبي اسماً مقترحاً أولاً 👧');
+          if (!box.suggestedNames.girls.includes(val)) box.suggestedNames.girls.push(val);
+          if ($('#babyGirlNameInput')) $('#babyGirlNameInput').value = '';
+          saveState();
+          renderBabyFoundBox();
+          burstSparkles(e.clientX, e.clientY);
+          showToast(`👧 تمت إضافة اسم "${val}" لقائمة أسماء البنات`);
+          return;
+        }
+
+        const delNameBtn = e.target.closest('[data-baby-del-name]');
+        if (delNameBtn) {
+          const [groupKey, idxStr] = String(delNameBtn.dataset.babyDelName || '').split(':');
+          const idx = Number(idxStr);
+          if ((groupKey === 'boys' || groupKey === 'girls') && idx >= 0 && idx < box.suggestedNames[groupKey].length) {
+            box.suggestedNames[groupKey].splice(idx, 1);
+            saveState();
+            renderBabyFoundBox();
+          }
+          return;
+        }
+
+        if (e.target.closest('#saveBabyNamesNotesBtn')) {
+          box.suggestedNames.notes = ($('#babyNamesNotesInput') && $('#babyNamesNotesInput').value) || '';
+          saveState();
+          showToast('💾 تم حفظ ملاحظات الأسماء المقترحة 🤍');
+          return;
+        }
+
+        if (e.target.closest('#addBabyKeepsakeBtn')) {
+          const text = ($('#babyKeepsakeInput') && $('#babyKeepsakeInput').value.trim()) || '';
+          if (!text) return showToast('اكتبي خاطرة أو دعوة أولاً 💌');
+          box.keepsakeNotes.unshift({
+            id: 'ks-' + Date.now(),
+            text,
+            date: todayISO()
+          });
+          if ($('#babyKeepsakeInput')) $('#babyKeepsakeInput').value = '';
+          saveState();
+          renderBabyFoundBox();
+          burstSparkles(e.clientX, e.clientY);
+          showToast('💌 تم حفظ الخاطرة في كبسولة الذكريات 🤍');
+          return;
+        }
+
+        const delKeepsakeBtn = e.target.closest('[data-baby-del-keepsake]');
+        if (delKeepsakeBtn) {
+          const idx = box.keepsakeNotes.findIndex((k) => String(k.id) === String(delKeepsakeBtn.dataset.babyDelKeepsake));
+          if (idx >= 0) {
+            const [removed] = box.keepsakeNotes.splice(idx, 1);
+            saveState();
+            renderBabyFoundBox();
+            showToast('🗑️ تم حذف الخاطرة', {
+              onUndo: () => {
+                box.keepsakeNotes.splice(idx, 0, removed);
+                saveState();
+                renderBabyFoundBox();
+              }
+            });
+          }
+          return;
+        }
+
+        if (e.target.closest('#saveBabySavingsGoalBtn')) {
+          const nextGoal = Math.max(0, Number($('#babySavingsGoalInput') && $('#babySavingsGoalInput').value) || 0);
+          box.savingsGoal = nextGoal;
+          saveState();
+          syncBabyBoxViews();
+          showToast(`🎯 تم تحديث هدف حصالة صندوق البيبي إلى ${nextGoal.toLocaleString('ar-SA')} ر.س`);
+          return;
+        }
+
+        const quickSaveBtn = e.target.closest('[data-baby-add-save]');
+        if (quickSaveBtn) {
+          const addAmt = Math.max(0, Number(quickSaveBtn.dataset.babyAddSave) || 0);
+          if (addAmt <= 0) return;
+          const prevSaved = Math.max(0, Number(box.savedAmount) || 0);
+          box.savedAmount = prevSaved + addAmt;
+          saveState();
+          syncBabyBoxViews();
+          burstSparkles(e.clientX, e.clientY);
+          showToast(`🍼💰 تم إيداع +${addAmt.toLocaleString('ar-SA')} ر.س في حصالة صندوق البيبي ✨`, {
+            onUndo: () => {
+              box.savedAmount = prevSaved;
+              saveState();
+              syncBabyBoxViews();
+            }
+          });
+          return;
+        }
+
+        if (e.target.closest('#addBabyCustomSaveBtn')) {
+          const addAmt = Math.max(0, Number($('#babyCustomSaveInput') && $('#babyCustomSaveInput').value) || 0);
+          if (addAmt <= 0) return showToast('أدخلي مبلغاً صحيحاً للإيداع 💰');
+          const prevSaved = Math.max(0, Number(box.savedAmount) || 0);
+          box.savedAmount = prevSaved + addAmt;
+          if ($('#babyCustomSaveInput')) $('#babyCustomSaveInput').value = '';
+          saveState();
+          syncBabyBoxViews();
+          burstSparkles(e.clientX, e.clientY);
+          showToast(`🍼💰 تم إيداع +${addAmt.toLocaleString('ar-SA')} ر.س في حصالة صندوق البيبي ✨`, {
+            onUndo: () => {
+              box.savedAmount = prevSaved;
+              saveState();
+              syncBabyBoxViews();
+            }
+          });
+        }
       });
     }
 
@@ -5003,6 +5498,8 @@
   App.exportUnifiedHealthFile = exportUnifiedHealthFile;
 
   App.renderHealth = renderHealth;
+  App.renderBabyFoundBox = renderBabyFoundBox;
+  App.isBabyFoundBoxVisible = isBabyFoundBoxVisible;
   App.renderSkincareProtocol = renderSkincareProtocol;
   App.renderInbodyChart = renderInbodyChart;
   App.renderWeeklyHealthChart = renderWeeklyHealthChart;

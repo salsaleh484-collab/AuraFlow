@@ -3544,11 +3544,16 @@
         </article>
 
         <!-- Cycle, Ovulation & Mood Calendar -->
-        <article class="glass-card featured span-12">
+        <article class="glass-card featured span-12" id="cyclePregnancyCard">
           <div class="card-head">
             <div>
-              <h2 class="card-title">🌸 متتبع الدورة والخصوبة والمزاج</h2>
-              <p class="card-sub">تحديد أيام الدورة والتبويض (للتخطيط للحمل) وأنماط المزاج</p>
+              <h2 class="card-title">🌸 الدورة والحمل والخصوبة والمزاج</h2>
+              <p class="card-sub">تحديد أيام الدورة والتبويض، التخطيط للحمل، أو تفعيل وضع الحمل الهادئ</p>
+            </div>
+            <div class="cycle-mode-switcher" id="cycleModeSwitcher" role="group" aria-label="وضع الدورة والحمل">
+              <button type="button" class="btn btn-sm active-state" data-cycle-mode="cycle">🌸 الدورة</button>
+              <button type="button" class="btn btn-sm" data-cycle-mode="planning">✨ التخطيط</button>
+              <button type="button" class="btn btn-sm" data-cycle-mode="pregnant">🤰 وضع الحمل</button>
             </div>
           </div>
 
@@ -3578,6 +3583,166 @@
             <span class="legend-chip"><span class="legend-dot" style="background:var(--accent-rose)"></span>أيام الدورة</span>
             <span class="legend-chip"><span class="legend-dot" style="background:var(--accent-mint)"></span>نافذة الخصوبة</span>
             <span class="legend-chip"><span class="legend-dot" style="background:var(--gold)"></span>يوم التبويض</span>
+          </div>
+
+          <div class="cycle-babybox-footer mt-12" id="babyBoxPreOpenRow">
+            <button type="button" class="btn btn-sm baby-box-preopen-btn" id="toggleBabyBoxPreOpenBtn">🍼 فتح صندوق التهيئة المسبق (اختياري)</button>
+          </div>
+        </article>
+
+        <!-- Baby Found Box & Newborn Prep (Hidden by default; auto-shown in Pregnant Mode or optional pre-open) -->
+        <article class="glass-card featured span-12 baby-found-box-card" id="babyFoundBoxCard" style="display:none;">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🍼🤍 صندوق البيبي وتجهيزات المولود (Baby Found Box)</h2>
+              <p class="card-sub">مساحة دافئة وهادئة لقائمة الصندوق، الأسماء والذكريات، وحصالة البيبي بإذن الله ✨</p>
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <span class="badge badge-peach" id="babyBoxReadinessBadge">0 / 5 قطع جاهزة</span>
+              <span class="badge badge-mint" id="babyBoxModePill">🤰 وضع الحمل</span>
+            </div>
+          </div>
+
+          <!-- Readiness Progress Bar -->
+          <div class="glass-card-inner mb-12 baby-box-progress-wrap">
+            <div class="flex-between mb-6" style="gap:8px; flex-wrap:wrap;">
+              <strong>🧺 مؤشر جاهزية صندوق البيبي</strong>
+              <span class="text-gold" id="babyBoxProgressText">0% — 0 من 5 قطع في الصندوق</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="babyBoxProgressBar" style="width:0%"></div>
+            </div>
+          </div>
+
+          <!-- 3 Internal Subtabs -->
+          <div class="baby-box-subtabs mb-12" id="babyBoxSubtabs" role="tablist">
+            <button type="button" class="btn btn-sm active-state" data-baby-tab="items" role="tab">🧺 قائمة الصندوق والتجهيزات</button>
+            <button type="button" class="btn btn-sm" data-baby-tab="memories" role="tab">💌 الأسماء وكبسولة الذكريات</button>
+            <button type="button" class="btn btn-sm" data-baby-tab="savings" role="tab">💰 حصالة صندوق البيبي</button>
+          </div>
+
+          <!-- Subtab 1: Baby Box Checklist & Prep Items -->
+          <div class="baby-box-panel" id="babyBoxPanel-items">
+            <div class="flex-between mb-10" style="flex-wrap:wrap; gap:8px;">
+              <div class="flex-gap" style="flex-wrap:wrap;" id="babyBoxStageFilter">
+                <button type="button" class="btn btn-sm active-state" data-baby-stage="all">الكل</button>
+                <button type="button" class="btn btn-sm" data-baby-stage="neutral_box">🧸 الصندوق المحايد</button>
+                <button type="button" class="btn btn-sm" data-baby-stage="baby_essentials">🍼 أساسيات المولود</button>
+                <button type="button" class="btn btn-sm" data-baby-stage="hospital_bag">🏥 شنطة المستشفى والاستقبال</button>
+              </div>
+              <span class="badge badge-gold" id="babyBoxCostBadge">التكلفة التقديرية: 0 ر.س</span>
+            </div>
+
+            <div class="glass-card-inner mb-12 baby-box-add-form">
+              <div class="form-row mb-8">
+                <input type="text" id="babyItemTitleInput" placeholder="أضيفي غرضاً جديداً لصندوق البيبي..." />
+                <select id="babyItemStageSelect" style="max-width:230px;">
+                  <option value="neutral_box">🧸 الصندوق المحايد</option>
+                  <option value="baby_essentials">🍼 أساسيات المولود</option>
+                  <option value="hospital_bag">🏥 شنطة المستشفى والاستقبال</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <input type="number" id="babyItemCostInput" min="0" step="10" placeholder="التكلفة التقديرية (ر.س - اختياري)" style="max-width:210px;" />
+                <input type="text" id="babyItemNoteInput" placeholder="ملاحظة (مثلاً: قطن 100%، خالٍ من العطور، مقاس حديثي الولادة...)" />
+                <button type="button" class="btn btn-primary btn-sm" style="flex:0 0 auto;" id="addBabyItemBtn">+ إضافة للصندوق</button>
+              </div>
+            </div>
+
+            <div class="baby-box-items-list" id="babyBoxItemsList"></div>
+          </div>
+
+          <!-- Subtab 2: Suggested Names & Keepsake Capsule -->
+          <div class="baby-box-panel hidden" id="babyBoxPanel-memories">
+            <div class="baby-names-grid mb-12">
+              <div class="glass-card-inner">
+                <div class="flex-between mb-8">
+                  <strong>👦 أسماء الأولاد المقترحة</strong>
+                  <span class="badge badge-sky" id="babyBoysCountBadge">0</span>
+                </div>
+                <div class="form-row mb-10">
+                  <input type="text" id="babyBoyNameInput" placeholder="اكتبي اسماً جميلاً لولد..." />
+                  <button type="button" class="btn btn-sm btn-primary" style="flex:0 0 auto;" id="addBabyBoyNameBtn">+ إضافة</button>
+                </div>
+                <div class="baby-names-chips" id="babyBoyNamesList"></div>
+              </div>
+
+              <div class="glass-card-inner">
+                <div class="flex-between mb-8">
+                  <strong>👧 أسماء البنات المقترحة</strong>
+                  <span class="badge badge-rose" id="babyGirlsCountBadge">0</span>
+                </div>
+                <div class="form-row mb-10">
+                  <input type="text" id="babyGirlNameInput" placeholder="اكتبي اسماً جميلاً لبنت..." />
+                  <button type="button" class="btn btn-sm btn-primary" style="flex:0 0 auto;" id="addBabyGirlNameBtn">+ إضافة</button>
+                </div>
+                <div class="baby-names-chips" id="babyGirlNamesList"></div>
+              </div>
+            </div>
+
+            <div class="glass-card-inner mb-12">
+              <div class="flex-between mb-8">
+                <strong>💭 ملاحظات مشتركة حول الأسماء</strong>
+                <button type="button" class="btn btn-sm btn-gold" id="saveBabyNamesNotesBtn">💾 حفظ الملاحظة</button>
+              </div>
+              <textarea id="babyNamesNotesInput" rows="2" placeholder="معاني الأسماء المفضلة أو الأسماء التي اتفقتِ عليها مع زوجكِ..."></textarea>
+            </div>
+
+            <div class="glass-card-inner">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+                <strong>💌 كبسولة الخواطر والدعوات والذكريات للطفل القادم</strong>
+                <span class="badge badge-plum" id="babyKeepsakeCountBadge">0 خاطرة</span>
+              </div>
+              <textarea id="babyKeepsakeInput" rows="3" placeholder="اكتبي دعوة، رسالة، أو ذكرى جميلة لتقرئيها لاحقاً بإذن الله... 🤍"></textarea>
+              <div class="flex-between mt-8" style="flex-wrap:wrap; gap:8px;">
+                <span class="text-muted" style="font-size:0.78rem;">تُحفظ تلقائياً بتاريخ اليوم داخل بياناتكِ الخاصة 🔒</span>
+                <button type="button" class="btn btn-sm btn-primary" id="addBabyKeepsakeBtn">💌 حفظ في الكبسولة</button>
+              </div>
+              <div class="baby-keepsake-list mt-12" id="babyKeepsakeList"></div>
+            </div>
+          </div>
+
+          <!-- Subtab 3: Baby Sinking Fund -->
+          <div class="baby-box-panel hidden" id="babyBoxPanel-savings">
+            <div class="glass-card-inner baby-savings-box">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+                <div>
+                  <strong>💰 حصالة صندوق البيبي (Baby Sinking Fund)</strong>
+                  <div class="text-muted" style="font-size:0.8rem;">ادخار هادئ وتدريجي لتجهيزات المولود — متزامن فوراً مع تبويب «💰 ماليتي»</div>
+                </div>
+                <span class="badge badge-gold" id="babySavingsPctBadge">0%</span>
+              </div>
+
+              <div class="baby-savings-numbers mb-10">
+                <div>
+                  <span class="text-muted" style="font-size:0.78rem;">المبلغ المجمّع حالياً</span>
+                  <div class="baby-savings-big" id="babySavingsSavedVal">0 ر.س</div>
+                </div>
+                <div>
+                  <span class="text-muted" style="font-size:0.78rem;">الهدف المالي</span>
+                  <div class="baby-savings-goal-inline">
+                    <input type="number" id="babySavingsGoalInput" min="0" step="100" value="3000" aria-label="هدف صندوق البيبي المالي" />
+                    <span class="text-muted">ر.س</span>
+                    <button type="button" class="btn btn-sm btn-gold" id="saveBabySavingsGoalBtn">حفظ الهدف</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="progress-track mb-12">
+                <div class="progress-fill" id="babySavingsProgressBar" style="width:0%"></div>
+              </div>
+
+              <div class="flex-gap mb-10" style="flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-mint" data-baby-add-save="100">+100 ر.س</button>
+                <button type="button" class="btn btn-sm btn-mint" data-baby-add-save="250">+250 ر.س</button>
+                <div class="baby-custom-save-row">
+                  <input type="number" id="babyCustomSaveInput" min="1" step="10" placeholder="مبلغ مخصص (ر.س)" />
+                  <button type="button" class="btn btn-sm btn-primary" id="addBabyCustomSaveBtn">+ إيداع</button>
+                </div>
+              </div>
+
+              <div class="text-muted" style="font-size:0.78rem;" id="babySavingsRemainingText">المتبقي للهدف: 3,000 ر.س ✨</div>
+            </div>
           </div>
         </article>
 

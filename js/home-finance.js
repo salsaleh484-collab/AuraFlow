@@ -1387,9 +1387,47 @@
         })
         .join('');
 
-      // Group 3: Periodic Allocations (Cat 4-month order + custom sinking funds + Periodic Care live link)
+      // Group 3: Periodic Allocations (Cat 4-month order + custom sinking funds + Periodic Care live link + conditional Baby Found Box fund)
       const funds = hb.sinkingFunds || [];
       const periodicOpen = hbOpenGroups.has('hb-group-periodic');
+      const healthRef = App.state.health || {};
+      const babyBoxRef = healthRef.babyFoundBox || null;
+      const showBabyFund = Boolean(healthRef.cycleMode === 'pregnant' || (babyBoxRef && babyBoxRef.forceShowBox));
+      const babyFundHtml = showBabyFund && babyBoxRef
+        ? (() => {
+            const bSaved = Math.max(0, Number(babyBoxRef.savedAmount) || 0);
+            const bGoal = Math.max(0, Number(babyBoxRef.savingsGoal) || 3000);
+            const bPct = bGoal > 0 ? Math.min(100, Math.round((bSaved / bGoal) * 100)) : (bSaved > 0 ? 100 : 0);
+            const bReady = bGoal > 0 && bSaved >= bGoal;
+            return `
+          <div class="hb-sf-card hb-baby-fund-card mb-10 ${bReady ? 'is-ready' : ''}">
+            <div class="flex-between" style="gap:8px; flex-wrap:wrap;">
+              <strong>🍼 حصالة صندوق البيبي (مربوطة تلقائياً من تبويب صحتي)</strong>
+              <span class="badge ${bReady ? 'badge-mint' : 'badge-peach'}">${bReady ? '🎉 اكتمل الهدف!' : `${bPct}% من الهدف`}</span>
+            </div>
+            <div class="hb-sf-controls">
+              <label class="hb-sf-field">
+                <span class="text-muted">الهدف المالي:</span>
+                <input type="number" min="0" step="100" value="${bGoal}" data-hb-baby-goal />
+                <span class="text-muted">ر.س</span>
+              </label>
+            </div>
+            <div>
+              <div class="flex-between mb-6" style="font-size:0.8rem;">
+                <span class="text-muted">المجمّع حالياً: <strong class="text-gold">${bSaved.toLocaleString('ar-SA')}</strong> / ${bGoal.toLocaleString('ar-SA')} ر.س</span>
+                <strong>${bPct}%</strong>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${bPct}%"></div></div>
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-mint" data-hb-baby-save="100">+100 ر.س</button>
+              <button type="button" class="btn btn-sm btn-mint" data-hb-baby-save="250">+250 ر.س</button>
+              <input type="number" min="1" step="10" placeholder="مبلغ مخصص" class="hb-mini-num" data-hb-baby-custom-input />
+              <button type="button" class="btn btn-sm btn-primary" data-hb-baby-custom-add>+ تجنيب للبيبي</button>
+            </div>
+          </div>`;
+          })()
+        : '';
       const sinkingHtml = funds.length
         ? funds
             .map((sf) => {
@@ -1445,7 +1483,7 @@
             </div>
             <div class="hb-group-summary-meta">
               <span class="badge badge-plum">${Math.round(m.periodicTotal).toLocaleString('ar-SA')} ر.س / شهر</span>
-              <span class="badge badge-peach">القطة + العناية الدورية</span>
+              <span class="badge badge-peach">${showBabyFund ? 'القطة + العناية + 🍼 البيبي' : 'القطة + العناية الدورية'}</span>
             </div>
           </summary>
           <div class="hb-group-body">
@@ -1458,6 +1496,8 @@
               </div>
               <span class="badge badge-peach">${Math.round(m.periodicCare.total).toLocaleString('ar-SA')} ر.س / شهر</span>
             </div>
+
+            ${babyFundHtml}
 
             <div class="hb-sinking-list mb-10">${sinkingHtml}</div>
 
@@ -1950,6 +1990,64 @@
         return;
       }
 
+      // v57: Baby Found Box Sinking Fund live sync inside Periodic Allocations
+      const babyQuickSave = e.target.closest('[data-hb-baby-save]');
+      if (babyQuickSave) {
+        if (!App.state.health) App.state.health = defaultState().health;
+        if (!App.state.health.babyFoundBox) App.state.health.babyFoundBox = defaultState().health.babyFoundBox;
+        const box = App.state.health.babyFoundBox;
+        const addAmt = Math.max(0, Number(babyQuickSave.dataset.hbBabySave) || 0);
+        if (addAmt > 0) {
+          const prevSaved = Math.max(0, Number(box.savedAmount) || 0);
+          box.savedAmount = prevSaved + addAmt;
+          hbOpenGroups.add('hb-group-periodic');
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderBabyFoundBox) App.renderBabyFoundBox();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(`🍼💰 تم تجنيب +${addAmt.toLocaleString('ar-SA')} ر.س لحصالة صندوق البيبي ✨`, {
+            onUndo: () => {
+              box.savedAmount = prevSaved;
+              saveState();
+              renderHouseholdBudget();
+              if (App.renderBabyFoundBox) App.renderBabyFoundBox();
+              if (App.renderCollapsedCards) App.renderCollapsedCards();
+            }
+          });
+        }
+        return;
+      }
+
+      const babyCustomAdd = e.target.closest('[data-hb-baby-custom-add]');
+      if (babyCustomAdd) {
+        if (!App.state.health) App.state.health = defaultState().health;
+        if (!App.state.health.babyFoundBox) App.state.health.babyFoundBox = defaultState().health.babyFoundBox;
+        const box = App.state.health.babyFoundBox;
+        const card = babyCustomAdd.closest('.hb-baby-fund-card');
+        const inputEl = card && card.querySelector('[data-hb-baby-custom-input]');
+        const addAmt = Math.max(0, Number(inputEl && inputEl.value) || 0);
+        if (addAmt <= 0) return showToast('أدخلي مبلغاً صحيحاً للتجنيب 🍼💰');
+        const prevSaved = Math.max(0, Number(box.savedAmount) || 0);
+        box.savedAmount = prevSaved + addAmt;
+        hbOpenGroups.add('hb-group-periodic');
+        burstSparkles(e.clientX, e.clientY);
+        saveState();
+        renderHouseholdBudget();
+        if (App.renderBabyFoundBox) App.renderBabyFoundBox();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast(`🍼💰 تم تجنيب +${addAmt.toLocaleString('ar-SA')} ر.س لحصالة صندوق البيبي ✨`, {
+          onUndo: () => {
+            box.savedAmount = prevSaved;
+            saveState();
+            renderHouseholdBudget();
+            if (App.renderBabyFoundBox) App.renderBabyFoundBox();
+            if (App.renderCollapsedCards) App.renderCollapsedCards();
+          }
+        });
+        return;
+      }
+
       // Add Sinking Fund inside Periodic Group
       const addSfBtn = e.target.closest('[data-hb-add-sf]');
       if (addSfBtn) {
@@ -2172,6 +2270,18 @@
           saveState();
           if (App.renderCollapsedCards) App.renderCollapsedCards();
         }
+        return;
+      }
+
+      if (e.target.dataset && e.target.dataset.hbBabyGoal !== undefined) {
+        if (!App.state.health) App.state.health = defaultState().health;
+        if (!App.state.health.babyFoundBox) App.state.health.babyFoundBox = defaultState().health.babyFoundBox;
+        App.state.health.babyFoundBox.savingsGoal = Math.max(0, Number(e.target.value) || 0);
+        hbOpenGroups.add('hb-group-periodic');
+        saveState();
+        renderHouseholdBudget();
+        if (App.renderBabyFoundBox) App.renderBabyFoundBox();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
         return;
       }
 

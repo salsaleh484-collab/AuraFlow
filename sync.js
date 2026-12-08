@@ -14,7 +14,7 @@ window.AuraSync = (() => {
   const SNAPSHOTS_KEY = 'auraflow_auto_snapshots_v1';
   const MAX_SNAPSHOTS = 5;
   const SNAPSHOT_INTERVAL_MS = 6 * 60 * 60 * 1000; // 6 hours
-  const SCHEMA_VERSION = 14;
+  const SCHEMA_VERSION = 15;
   const DEFAULT_SUPABASE_URL = '';
   const DEFAULT_SUPABASE_KEY = '';
   const SUPABASE_BACKUP_TABLE = 'auraflow_backup';
@@ -566,13 +566,65 @@ window.AuraSync = (() => {
       merged.spiritual.prayersDoneByDay = {};
     }
 
-    // Ensure Health Periodic Labs & Periodic Care List stay intact
+    // Ensure Health Periodic Labs, Periodic Care List, Cycle Mode & Baby Found Box (`health.babyFoundBox`) stay intact (v57 / SCHEMA v15)
     if (merged.health && base.health) {
       if (!Array.isArray(merged.health.periodicLabs) || !merged.health.periodicLabs.length) {
         merged.health.periodicLabs = (base.health.periodicLabs || []).map((x) => ({ ...x }));
       }
       if (!Array.isArray(merged.health.periodicCareList) || !merged.health.periodicCareList.length) {
         merged.health.periodicCareList = (base.health.periodicCareList || []).map((x) => ({ ...x }));
+      }
+      if (!['cycle', 'planning', 'pregnant'].includes(merged.health.cycleMode)) {
+        merged.health.cycleMode = base.health.cycleMode || 'cycle';
+      }
+      if (base.health.babyFoundBox) {
+        const baseBox = base.health.babyFoundBox;
+        const parsedBox = (parsed.health && parsed.health.babyFoundBox && typeof parsed.health.babyFoundBox === 'object')
+          ? parsed.health.babyFoundBox
+          : null;
+        const parsedNames = (parsedBox && parsedBox.suggestedNames && typeof parsedBox.suggestedNames === 'object')
+          ? parsedBox.suggestedNames
+          : {};
+        const validStages = ['neutral_box', 'baby_essentials', 'hospital_bag'];
+        merged.health.babyFoundBox = {
+          forceShowBox: Boolean(parsedBox && parsedBox.forceShowBox),
+          savingsGoal: parsedBox && parsedBox.savingsGoal !== undefined
+            ? Math.max(0, Number(parsedBox.savingsGoal) || 0)
+            : (Number(baseBox.savingsGoal) || 3000),
+          savedAmount: parsedBox && parsedBox.savedAmount !== undefined
+            ? Math.max(0, Number(parsedBox.savedAmount) || 0)
+            : 0,
+          suggestedNames: {
+            boys: Array.isArray(parsedNames.boys)
+              ? parsedNames.boys.map((n) => String(n || '').trim()).filter(Boolean)
+              : [],
+            girls: Array.isArray(parsedNames.girls)
+              ? parsedNames.girls.map((n) => String(n || '').trim()).filter(Boolean)
+              : [],
+            notes: typeof parsedNames.notes === 'string' ? parsedNames.notes : ''
+          },
+          keepsakeNotes: parsedBox && Array.isArray(parsedBox.keepsakeNotes)
+            ? parsedBox.keepsakeNotes
+                .filter((k) => k && typeof k === 'object' && String(k.text || '').trim())
+                .map((k, idx) => ({
+                  id: k.id ? String(k.id) : `ks-${idx + 1}`,
+                  text: String(k.text || '').trim(),
+                  date: typeof k.date === 'string' ? k.date : ''
+                }))
+            : [],
+          items: parsedBox && Array.isArray(parsedBox.items)
+            ? parsedBox.items
+                .filter((it) => it && typeof it === 'object' && String(it.title || '').trim())
+                .map((it, idx) => ({
+                  id: it.id ? String(it.id) : `bf-${idx + 1}`,
+                  title: String(it.title || '').trim(),
+                  stage: validStages.includes(it.stage) ? it.stage : 'neutral_box',
+                  purchased: Boolean(it.purchased),
+                  cost: Math.max(0, Number(it.cost) || 0),
+                  note: typeof it.note === 'string' ? it.note : ''
+                }))
+            : (baseBox.items || []).map((it) => ({ ...it }))
+        };
       }
     }
 

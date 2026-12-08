@@ -564,9 +564,28 @@ window.AuraApp = (() => {
 
     // Feminine Health, Supplements, Specialist Stock, Therapeutic Skincare & Renewals
     health: {
+      cycleMode: 'cycle', // 'cycle' | 'planning' | 'pregnant'
       lastPeriodDate: '',
       cycleLength: 28,
       moodsByDay: {},
+      babyFoundBox: {
+        forceShowBox: false, // مخفي افتراضياً حتى تفعيل وضع الحمل (pregnant)
+        savingsGoal: 3000, // هدف صندوق البيبي المالي (ر.س)
+        savedAmount: 0, // المبلغ المجمّع حالياً
+        suggestedNames: {
+          boys: [],
+          girls: [],
+          notes: ''
+        },
+        keepsakeNotes: [], // كبسولة الخواطر والدعوات والذكريات للطفل القادم
+        items: [
+          { id: 'bf-1', title: 'طقم ملابس قطني ناعم بألوان محايدة (أوف وايت / بيج)', stage: 'neutral_box', purchased: false, cost: 0, note: 'قطن 100% خالٍ من المهيجات' },
+          { id: 'bf-2', title: 'بطانية كروشيه أو قطن خفيف للصندوق', stage: 'neutral_box', purchased: false, cost: 0, note: '' },
+          { id: 'bf-3', title: 'مستلزمات عناية للطفل خالية من العطور والبارابين', stage: 'baby_essentials', purchased: false, cost: 0, note: 'متوافقة مع حساسية البشرة' },
+          { id: 'bf-4', title: 'تجهيز شنطة المستشفى للأم والمولود', stage: 'hospital_bag', purchased: false, cost: 0, note: '' },
+          { id: 'bf-5', title: 'تصميم توزيعات استقبال المولود من أوراد البنفسج 🕯️', stage: 'hospital_bag', purchased: false, cost: 0, note: '' }
+        ]
+      },
       supplements: [
         {
           id: 'supp-folic-acid',
@@ -2274,6 +2293,7 @@ window.AuraApp = (() => {
     'kitchenSpecialistStockCard',
     'prepStorageGuideCard',
     'pregnancyPrepCard',
+    'babyFoundBoxCard',
     'husbandCornerCard',
     'goBagCard',
     'householdBudgetCard'
@@ -2537,6 +2557,21 @@ window.AuraApp = (() => {
         <div class="fold-summary-main">
           <span class="badge badge-mint">${done} / ${list.length} خطوات</span>
           <span class="fold-summary-text">🤰 خطة الاستعداد للحمل وحمض الفوليك وأشعة الصبغة</span>
+        </div>`;
+    }
+
+    if (cardId === 'babyFoundBoxCard') {
+      const box = (App.state.health && App.state.health.babyFoundBox) || defaultState().health.babyFoundBox;
+      const items = Array.isArray(box.items) ? box.items : [];
+      const packed = items.filter((it) => it && it.purchased).length;
+      const pct = items.length ? Math.round((packed / items.length) * 100) : 0;
+      const saved = Math.max(0, Number(box.savedAmount) || 0);
+      const goal = Math.max(0, Number(box.savingsGoal) || 3000);
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-peach">🍼 الجاهزية: ${pct}% (${packed}/${items.length})</span>
+          <span class="badge badge-gold">💰 الحصالة: ${saved.toLocaleString('ar-SA')} / ${goal.toLocaleString('ar-SA')} ر.س</span>
+          <span class="fold-summary-text">صندوق البيبي وتجهيزات المولود (Baby Found Box)</span>
         </div>`;
     }
 

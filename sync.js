@@ -161,6 +161,30 @@ window.AuraSync = (() => {
       if (!merged.spiritual.prayersDoneByDay || typeof merged.spiritual.prayersDoneByDay !== 'object') {
         merged.spiritual.prayersDoneByDay = {};
       }
+      if (typeof merged.spiritual.religiousFontPct !== 'number' || Number.isNaN(merged.spiritual.religiousFontPct)) {
+        merged.spiritual.religiousFontPct = 100;
+      } else {
+        merged.spiritual.religiousFontPct = Math.max(80, Math.min(160, Math.round(merged.spiritual.religiousFontPct)));
+      }
+      if (merged.spiritual.readingBookmark !== null && typeof merged.spiritual.readingBookmark !== 'object') {
+        merged.spiritual.readingBookmark = null;
+      }
+      if (!Array.isArray(merged.spiritual.customBooks)) {
+        merged.spiritual.customBooks = [];
+      } else {
+        merged.spiritual.customBooks = merged.spiritual.customBooks
+          .filter((b) => b && typeof b === 'object' && String(b.title || '').trim())
+          .map((b, idx) => ({
+            id: b.id || `cbook-${idx + 1}`,
+            title: String(b.title || '').trim(),
+            category: String(b.category || 'عام'),
+            cloudUrl: typeof b.cloudUrl === 'string' ? b.cloudUrl.trim() : '',
+            localFileName: typeof b.localFileName === 'string' ? b.localFileName.trim() : '',
+            lastPage: Math.max(1, parseInt(b.lastPage, 10) || 1),
+            notes: typeof b.notes === 'string' ? b.notes : '',
+            addedAt: typeof b.addedAt === 'string' ? b.addedAt : ''
+          }));
+      }
     }
     if (typeof merged.lastBackupDate !== 'string') {
       merged.lastBackupDate = '';

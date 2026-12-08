@@ -836,7 +836,7 @@ window.AuraApp = (() => {
     // My Spots & Reviews
     spots: [],
 
-    // Triple Calendar (Ja'fari offset defaults to -1 day from Umm al-Qura), Daily Spiritual Tasbih, 5 Daily Prayers & Fiqh
+    // Triple Calendar (Ja'fari offset defaults to -1 day from Umm al-Qura), Daily Spiritual Tasbih, 5 Daily Prayers, Fiqh & Religious Library
     spiritual: {
       jafariOffset: -1,
       jafariDefaultMigrated: true,
@@ -845,7 +845,10 @@ window.AuraApp = (() => {
       readerFontRem: 1.18,
       prayersDoneByDay: {},
       fiqhFilterEnabled: true,
-      fiqhGeminiRuleEnabled: true
+      fiqhGeminiRuleEnabled: true,
+      religiousFontPct: 100,
+      readingBookmark: null,
+      customBooks: []
     },
 
     // Smart Task Recurrence & Husband Presence Days (0=Sun..6=Sat; Fri & Sat default)

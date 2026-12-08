@@ -5017,20 +5017,933 @@
     }
   };
 
+  // =========================================================================
+  // 3. Religious Library & Custom Books (المكتبة الدينية + رفع وإضافة كتبي الخاصة)
+  // =========================================================================
+  let activeRelShelf = 'mafatih'; // 'mafatih' | 'quran' | 'fiqh' | 'mybooks'
+  let activeMafatihFilter = 'all'; // 'all' | 'extra' | 'daily-dua' | 'daily-ziyarah'
+  let activeMafatihItemId = null;
+  let activeCustomBookCat = 'all';
+  let activePdfViewerBookId = null;
+  const quranRepCounts = {}; // in-memory session repetition counters by surah id
+  const sessionPdfUrls = {}; // { [bookId]: { url, fileName } } — kept in RAM only, never saved to localStorage
+
+  const CUSTOM_BOOK_CATEGORIES = [
+    { key: 'ديني', label: '🕌 ديني', badge: 'badge-mint' },
+    { key: 'طبخ', label: '🍽️ طبخ', badge: 'badge-gold' },
+    { key: 'عناية وصحة', label: '🌸 عناية وصحة', badge: 'badge-rose' },
+    { key: 'عام', label: '📖 عام', badge: 'badge-sky' }
+  ];
+
+  const getCustomBookCatMeta = (catKey) =>
+    CUSTOM_BOOK_CATEGORIES.find((c) => c.key === catKey) || CUSTOM_BOOK_CATEGORIES[3];
+
+  const ensureReligiousLibraryState = () => {
+    if (!App.state.spiritual || typeof App.state.spiritual !== 'object') {
+      App.state.spiritual = defaultState().spiritual;
+    }
+    const sp = App.state.spiritual;
+    if (typeof sp.religiousFontPct !== 'number' || Number.isNaN(sp.religiousFontPct)) {
+      sp.religiousFontPct = 100;
+    }
+    sp.religiousFontPct = Math.max(80, Math.min(160, Math.round(sp.religiousFontPct)));
+    if (sp.readingBookmark !== null && typeof sp.readingBookmark !== 'object') {
+      sp.readingBookmark = null;
+    }
+    if (!Array.isArray(sp.customBooks)) {
+      sp.customBooks = [];
+    }
+    return sp;
+  };
+
+  const buildMafatihCatalog = () => {
+    const api = window.AuraSpiritual;
+    if (!api) return [];
+    const todayDow = new Date().getDay();
+    const items = [];
+
+    // 1. Featured Extra Texts (Kumayl, Nudba, Ashura, Faraj, Ahd)
+    const extraOrder = [
+      { key: 'ashura', icon: '🕌', tag: 'زيارة مأثورة' },
+      { key: 'kumayl', icon: '🌙', tag: 'ليلة الجمعة' },
+      { key: 'nudba', icon: '☀️', tag: 'صباح الجمعة' },
+      { key: 'faraj', icon: '🤲', tag: 'دعاء الفرج' },
+      { key: 'ahd', icon: '🌅', tag: 'دعاء الصباح' }
+    ];
+    extraOrder.forEach(({ key, icon, tag }) => {
+      const entry = api.EXTRA_TEXTS && api.EXTRA_TEXTS[key];
+      if (!entry) return;
+      items.push({
+        id: `extra-${key}`,
+        group: 'extra',
+        icon,
+        tag,
+        isToday: (key === 'kumayl' && todayDow === 4) || (key === 'nudba' && todayDow === 5),
+        title: entry.title,
+        source: entry.source || 'مفاتيح الجنان',
+        excerpt: String(entry.fullText || '').split('\n').filter(Boolean).slice(0, 2).join(' — ').slice(0, 115) + '...',
+        fullText: entry.fullText || ''
+      });
+    });
+
+    // 2. Daily Duas (Sun..Sat)
+    for (let dow = 0; dow <= 6; dow++) {
+      const w = api.WEEKLY_CONTENT && api.WEEKLY_CONTENT[dow];
+      if (!w || !w.dua) continue;
+      items.push({
+        id: `dua-day-${dow}`,
+        group: 'daily-dua',
+        icon: '🤲',
+        tag: `يوم ${w.dayName}`,
+        isToday: dow === todayDow,
+        title: w.dua.title,
+        source: `${w.dua.source || 'مفاتيح الجنان'} — يوم ${w.dayName}`,
+        excerpt: w.dua.excerpt || '',
+        fullText: w.dua.fullText || ''
+      });
+    }
+
+    // 3. Daily Ziyarat (Sun..Sat)
+    for (let dow = 0; dow <= 6; dow++) {
+      const w = api.WEEKLY_CONTENT && api.WEEKLY_CONTENT[dow];
+      if (!w || !w.ziyarah) continue;
+      items.push({
+        id: `ziyarah-day-${dow}`,
+        group: 'daily-ziyarah',
+        icon: '🕌',
+        tag: `يوم ${w.dayName}`,
+        isToday: dow === todayDow,
+        title: w.ziyarah.title,
+        source: `${w.ziyarah.imam || 'مفاتيح الجنان'} — يوم ${w.dayName}`,
+        excerpt: w.ziyarah.excerpt || '',
+        fullText: w.ziyarah.fullText || ''
+      });
+    }
+
+    return items;
+  };
+
+  const normalizeExternalUrl = (raw) => {
+    const clean = String(raw || '').trim();
+    if (!clean) return '';
+    if (/^https?:\/\//i.test(clean)) return clean;
+    if (/^(www\.|drive\.google\.com|docs\.google\.com|icloud\.com|dropbox\.com)/i.test(clean)) {
+      return 'https://' + clean;
+    }
+    return clean;
+  };
+
+  const saveReadingBookmark = (shelf, itemId, title, subtitle = '') => {
+    const sp = ensureReligiousLibraryState();
+    sp.readingBookmark = {
+      shelf,
+      itemId,
+      title,
+      subtitle,
+      savedAt: todayISO()
+    };
+    saveState();
+    renderReligiousLibrary();
+    showToast(`🔖 تم حفظ "${title}" كإشارة مرجعية!`);
+  };
+
+  const renderRelBookmarkBanner = (sp) => {
+    const banner = $('#relBookmarkBanner');
+    if (!banner) return;
+    const bm = sp.readingBookmark;
+    const customCount = (sp.customBooks || []).length;
+
+    if (bm && bm.title) {
+      banner.innerHTML = `
+        <div class="flex-between" style="flex-wrap:wrap; gap:10px; align-items:center;">
+          <div class="flex-gap" style="flex-wrap:wrap; gap:8px; align-items:center;">
+            <span class="badge badge-gold">🔖 إشارتي المرجعية</span>
+            <strong>${escapeHtml(bm.title)}</strong>
+            ${bm.subtitle ? `<span class="text-muted" style="font-size:0.8rem;">• ${escapeHtml(bm.subtitle)}</span>` : ''}
+            ${bm.savedAt ? `<span class="text-muted" style="font-size:0.75rem;">(${escapeHtml(bm.savedAt)})</span>` : ''}
+          </div>
+          <div class="flex-gap" style="flex-wrap:wrap; gap:6px;">
+            <button type="button" class="btn btn-sm btn-gold" data-rel-goto-bookmark="1">📖 متابعة القراءة</button>
+            <button type="button" class="btn btn-sm btn-mint" data-rel-jump-mybooks="1">📚 رفع / إضافة كتاب (${customCount})</button>
+            <button type="button" class="btn btn-icon btn-sm" data-rel-clear-bookmark="1" title="مسح الإشارة المرجعية">✕</button>
+          </div>
+        </div>`;
+    } else {
+      banner.innerHTML = `
+        <div class="flex-between" style="flex-wrap:wrap; gap:10px; align-items:center;">
+          <span class="text-muted" style="font-size:0.84rem;">
+            🔖 لم تحفظي إشارة مرجعية بعد — اضغطي <strong>«حفظ كإشارة مرجعية»</strong> داخل أي دعاء أو سورة للعودة إليها بضغطة واحدة ✨
+          </span>
+          <button type="button" class="btn btn-sm btn-mint" data-rel-jump-mybooks="1">📚 رفع / إضافة كتاب PDF (${customCount})</button>
+        </div>`;
+    }
+  };
+
+  const renderMafatihShelf = (sp, fontScale) => {
+    const catalog = buildMafatihCatalog();
+    if (!catalog.length) {
+      return '<div class="glass-card-inner text-muted" style="text-align:center; padding:18px;">تعذّر تحميل بيانات مفاتيح الجنان حالياً.</div>';
+    }
+
+    const filtered =
+      activeMafatihFilter === 'all'
+        ? catalog
+        : catalog.filter((it) => it.group === activeMafatihFilter);
+
+    // If an item is currently open in the Open-Book Reader
+    if (activeMafatihItemId) {
+      const idx = catalog.findIndex((it) => it.id === activeMafatihItemId);
+      const item = idx >= 0 ? catalog[idx] : null;
+      if (item) {
+        const isBookmarked = sp.readingBookmark && sp.readingBookmark.itemId === item.id;
+        const prevItem = idx > 0 ? catalog[idx - 1] : null;
+        const nextItem = idx < catalog.length - 1 ? catalog[idx + 1] : null;
+        return `
+          <div class="rel-open-book glass-card-inner">
+            <div class="rel-open-book-head">
+              <div>
+                <div class="flex-gap mb-4" style="flex-wrap:wrap;">
+                  <span class="badge badge-mint">${item.icon} ${escapeHtml(item.tag)}</span>
+                  ${item.isToday ? '<span class="badge badge-gold">✨ ورد اليوم</span>' : ''}
+                  <span class="text-muted" style="font-size:0.78rem;">${escapeHtml(item.source)}</span>
+                </div>
+                <h3 class="rel-open-book-title">${escapeHtml(item.title)}</h3>
+              </div>
+              <div class="flex-gap" style="flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm ${isBookmarked ? 'btn-mint' : 'btn-gold'}" data-rel-bookmark-mafatih="${escapeHtml(item.id)}">
+                  ${isBookmarked ? '✓ محفوظ كإشارة مرجعية' : '🔖 حفظ كإشارة مرجعية'}
+                </button>
+                <button type="button" class="btn btn-sm" data-rel-copy-mafatih="${escapeHtml(item.id)}">📋 نسخ</button>
+                <button type="button" class="btn btn-sm" data-rel-close-reader="1">↩️ كل الأدعية والزيارات</button>
+              </div>
+            </div>
+
+            <div class="rel-reading-surface" style="font-size:${(1.22 * fontScale).toFixed(2)}rem;">
+              ${escapeHtml(item.fullText).replace(/\n/g, '<br/>')}
+            </div>
+
+            <div class="open-book-pager mt-12">
+              <button type="button" class="btn btn-sm" ${prevItem ? `data-rel-open-mafatih="${escapeHtml(prevItem.id)}"` : 'disabled'}>
+                ◀ السابق${prevItem ? `: ${escapeHtml(prevItem.title.slice(0, 24))}` : ''}
+              </button>
+              <span class="badge badge-gold">${idx + 1} من ${catalog.length}</span>
+              <button type="button" class="btn btn-sm" ${nextItem ? `data-rel-open-mafatih="${escapeHtml(nextItem.id)}"` : 'disabled'}>
+                التالي${nextItem ? `: ${escapeHtml(nextItem.title.slice(0, 24))}` : ''} ▶
+              </button>
+            </div>
+          </div>`;
+      }
+      activeMafatihItemId = null;
+    }
+
+    return `
+      <div class="flex-gap mb-12" style="flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm ${activeMafatihFilter === 'all' ? 'active-state' : ''}" data-rel-mafatih-filter="all">الكل (${catalog.length})</button>
+        <button type="button" class="btn btn-sm ${activeMafatihFilter === 'extra' ? 'active-state' : ''}" data-rel-mafatih-filter="extra">🌟 أدعية وزيارات مأثورة</button>
+        <button type="button" class="btn btn-sm ${activeMafatihFilter === 'daily-dua' ? 'active-state' : ''}" data-rel-mafatih-filter="daily-dua">🤲 أدعية الأيام السبعة</button>
+        <button type="button" class="btn btn-sm ${activeMafatihFilter === 'daily-ziyarah' ? 'active-state' : ''}" data-rel-mafatih-filter="daily-ziyarah">🕌 زيارات الأيام السبعة</button>
+      </div>
+
+      <div class="rel-cards-grid">
+        ${filtered
+          .map((it) => {
+            const isBookmarked = sp.readingBookmark && sp.readingBookmark.itemId === it.id;
+            return `
+              <div class="glass-card-inner rel-item-card ${it.isToday ? 'rel-card-today' : ''}">
+                <div class="flex-between mb-6" style="gap:6px; align-items:flex-start;">
+                  <div class="flex-gap" style="flex-wrap:wrap; gap:5px;">
+                    <span class="badge ${it.group === 'daily-ziyarah' ? 'badge-plum' : it.group === 'extra' ? 'badge-gold' : 'badge-mint'}">${it.icon} ${escapeHtml(it.tag)}</span>
+                    ${it.isToday ? '<span class="badge badge-gold">✨ ورد اليوم</span>' : ''}
+                  </div>
+                  <button type="button" class="btn btn-icon btn-sm ${isBookmarked ? 'btn-gold' : ''}" data-rel-bookmark-mafatih="${escapeHtml(it.id)}" title="حفظ كإشارة مرجعية">🔖</button>
+                </div>
+                <strong class="rel-item-title">${escapeHtml(it.title)}</strong>
+                <p class="rel-item-excerpt">${escapeHtml(it.excerpt)}</p>
+                <div class="flex-between mt-8" style="gap:6px;">
+                  <span class="text-muted" style="font-size:0.75rem;">${escapeHtml(it.source)}</span>
+                  <button type="button" class="btn btn-sm btn-primary" data-rel-open-mafatih="${escapeHtml(it.id)}">📖 قراءة كاملة</button>
+                </div>
+              </div>`;
+          })
+          .join('')}
+      </div>`;
+  };
+
+  const renderQuranShelf = (sp, fontScale) => {
+    const surahs = (window.AuraSpiritual && window.AuraSpiritual.QURAN_SHORT_SURAHS) || [];
+    if (!surahs.length) {
+      return '<div class="glass-card-inner text-muted" style="text-align:center; padding:18px;">لا توجد سور مضافة حالياً.</div>';
+    }
+
+    return `
+      <div class="rel-quran-grid">
+        ${surahs
+          .map((s) => {
+            const count = Number(quranRepCounts[s.id]) || 0;
+            const target = Math.max(1, Number(s.recommendedCount) || 1);
+            const reached = count >= target;
+            const isBookmarked = sp.readingBookmark && sp.readingBookmark.itemId === s.id;
+            return `
+              <div class="glass-card-inner rel-quran-card ${reached ? 'rel-quran-done' : ''}" id="rel-quran-${escapeHtml(s.id)}">
+                <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+                  <div>
+                    <div class="flex-gap mb-4" style="flex-wrap:wrap;">
+                      <span class="badge badge-mint">🕋 القرآن الكريم</span>
+                      <span class="badge ${reached ? 'badge-mint' : 'badge-gold'}">التكرار المستحب: ${target} ${target === 1 ? 'مرة' : 'مرات'}</span>
+                    </div>
+                    <h3 class="rel-open-book-title">${escapeHtml(s.title)}</h3>
+                  </div>
+                  <div class="flex-gap" style="flex-wrap:wrap; gap:6px;">
+                    <button type="button" class="btn btn-sm ${reached ? 'btn-mint' : 'btn-gold'}" data-quran-inc="${escapeHtml(s.id)}" data-quran-target="${target}">
+                      ${reached ? `✅ تم (${count}/${target})` : `📿 ${count} / ${target} (+1)`}
+                    </button>
+                    ${count > 0 ? `<button type="button" class="btn btn-icon btn-sm" data-quran-reset="${escapeHtml(s.id)}" title="تصفير العداد">↺</button>` : ''}
+                    <button type="button" class="btn btn-icon btn-sm ${isBookmarked ? 'btn-gold' : ''}" data-rel-bookmark-quran="${escapeHtml(s.id)}" title="حفظ كإشارة مرجعية">🔖</button>
+                  </div>
+                </div>
+
+                <div class="rel-quran-text" style="font-size:${(1.32 * fontScale).toFixed(2)}rem;">
+                  ${escapeHtml(s.text).replace(/\n/g, '<br/>')}
+                </div>
+
+                <div class="rel-quran-virtue mt-10">
+                  <strong>✨ فضل القراءة:</strong> ${escapeHtml(s.virtue)}
+                </div>
+              </div>`;
+          })
+          .join('')}
+      </div>`;
+  };
+
+  const renderFiqhShelf = (sp, fontScale) => {
+    const guides = (window.AuraSpiritual && window.AuraSpiritual.JAFARI_FIQH_GUIDE) || [];
+    if (!guides.length) {
+      return '<div class="glass-card-inner text-muted" style="text-align:center; padding:18px;">لا توجد بطاقات فقهية متوفرة حالياً.</div>';
+    }
+
+    return `
+      <div class="rel-fiqh-grid">
+        ${guides
+          .map((g) => {
+            const isBookmarked = sp.readingBookmark && sp.readingBookmark.itemId === g.id;
+            return `
+              <div class="glass-card-inner rel-fiqh-card" id="rel-fiqh-${escapeHtml(g.id)}">
+                <div class="flex-between mb-10" style="gap:8px;">
+                  <div class="flex-gap" style="align-items:center;">
+                    <span class="rel-fiqh-icon">${g.icon || '⚖️'}</span>
+                    <h3 class="rel-open-book-title">${escapeHtml(g.title)}</h3>
+                  </div>
+                  <button type="button" class="btn btn-icon btn-sm ${isBookmarked ? 'btn-gold' : ''}" data-rel-bookmark-fiqh="${escapeHtml(g.id)}" title="حفظ كإشارة مرجعية">🔖</button>
+                </div>
+                <ul class="rel-fiqh-points" style="font-size:${(0.95 * fontScale).toFixed(2)}rem;">
+                  ${(g.points || []).map((pt) => `<li>${escapeHtml(pt)}</li>`).join('')}
+                </ul>
+              </div>`;
+          })
+          .join('')}
+      </div>`;
+  };
+
+  const renderMyBooksShelf = (sp) => {
+    const bm = sp.readingBookmark;
+    const books = Array.isArray(sp.customBooks) ? sp.customBooks : [];
+    const filteredBooks =
+      activeCustomBookCat === 'all'
+        ? books
+        : books.filter((b) => b.category === activeCustomBookCat);
+
+    // Embedded PDF Viewer if active
+    let pdfViewerHtml = '';
+    if (activePdfViewerBookId) {
+      const activeBook = books.find((b) => String(b.id) === String(activePdfViewerBookId));
+      const sessionPdf = activeBook ? sessionPdfUrls[activeBook.id] : null;
+      if (activeBook && sessionPdf && sessionPdf.url) {
+        pdfViewerHtml = `
+          <div class="glass-card-inner rel-pdf-viewer-wrap mb-14" id="relPdfViewerContainer">
+            <div class="flex-between mb-10" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <span class="badge badge-mint">📄 عارض PDF مدمج</span>
+                <strong style="margin-inline-start:6px;">${escapeHtml(activeBook.title)}</strong>
+                <span class="text-muted" style="font-size:0.78rem; margin-inline-start:6px;">(${escapeHtml(sessionPdf.fileName)})</span>
+              </div>
+              <div class="flex-gap" style="flex-wrap:wrap; gap:6px;">
+                <span class="badge badge-gold">صفحة ${activeBook.lastPage || 1}</span>
+                <button type="button" class="btn btn-sm" data-cbook-page-delta="-1" data-cbook-id="${escapeHtml(activeBook.id)}">-1</button>
+                <button type="button" class="btn btn-sm btn-gold" data-cbook-page-delta="1" data-cbook-id="${escapeHtml(activeBook.id)}">+1</button>
+                <a href="${escapeHtml(sessionPdf.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-sky">↗️ فتح بملء الشاشة</a>
+                <button type="button" class="btn btn-sm" data-rel-close-pdf="1">✕ إغلاق العارض</button>
+              </div>
+            </div>
+            <iframe class="rel-pdf-iframe" src="${escapeHtml(sessionPdf.url)}" title="${escapeHtml(activeBook.title)}"></iframe>
+          </div>`;
+      } else {
+        activePdfViewerBookId = null;
+      }
+    }
+
+    const bookmarkCardHtml = `
+      <div class="glass-card-inner rel-mybookmark-card mb-14">
+        <div class="flex-between" style="flex-wrap:wrap; gap:10px;">
+          <div>
+            <span class="badge badge-gold mb-4">🔖 الإشارة المرجعية المحفوظة</span>
+            ${
+              bm && bm.title
+                ? `<div style="font-weight:700; font-size:0.98rem;">${escapeHtml(bm.title)}</div>
+                   <div class="text-muted" style="font-size:0.8rem;">${escapeHtml(bm.subtitle || '')}${bm.savedAt ? ` • حُفظت بتاريخ ${escapeHtml(bm.savedAt)}` : ''}</div>`
+                : `<div class="text-muted" style="font-size:0.85rem;">لا توجد إشارة مرجعية محفوظة حالياً — احفظي موضعكِ في أي دعاء أو سورة أو حكم فقهي للعودة إليه فوراً ✨</div>`
+            }
+          </div>
+          ${
+            bm && bm.title
+              ? `<div class="flex-gap">
+                  <button type="button" class="btn btn-sm btn-gold" data-rel-goto-bookmark="1">📖 انتقال للموضع</button>
+                  <button type="button" class="btn btn-sm" data-rel-clear-bookmark="1">مسح</button>
+                </div>`
+              : ''
+          }
+        </div>
+      </div>`;
+
+    const managerFormHtml = `
+      <div class="glass-card-inner mb-14" id="customBooksManager">
+        <div class="flex-between mb-10" style="flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="font-size:1rem;">📚 رفع وإضافة كتاب جديد إلى مكتبتي الخاصة</strong>
+            <div class="text-muted" style="font-size:0.8rem;">ارفعي ملف PDF محلياً للقراءة الفورية أو احفظي رابطاً سحابياً دائماً (Google Drive / iCloud)</div>
+          </div>
+          <span class="badge badge-plum">${books.length} كتاب محفوظ</span>
+        </div>
+
+        <div class="form-row mb-8">
+          <input type="text" id="customBookTitleInput" placeholder="عنوان الكتاب (مثلاً: مفاتيح الجنان، كتاب طبخ صحي، تطوير ذات...)" />
+          <select id="customBookCatSelect" style="flex:0 0 175px;">
+            ${CUSTOM_BOOK_CATEGORIES.map((c) => `<option value="${escapeHtml(c.key)}">${c.label}</option>`).join('')}
+          </select>
+          <input type="number" id="customBookPageInput" min="1" value="1" placeholder="الصفحة الحالية" style="flex:0 0 120px;" title="آخر صفحة وصلتُ إليها" />
+        </div>
+
+        <div class="form-row mb-8">
+          <div style="flex:1 1 250px;">
+            <label class="text-muted" style="font-size:0.78rem; display:block; margin-bottom:4px;">📄 الطريقة 1: رفع ملف PDF من الجهاز (قراءة فورية مدمجة)</label>
+            <input type="file" id="customBookPdfInput" accept=".pdf,application/pdf" />
+          </div>
+          <div style="flex:1 1 250px;">
+            <label class="text-muted" style="font-size:0.78rem; display:block; margin-bottom:4px;">☁️ الطريقة 2: رابط سحابي دائم (Google Drive / iCloud / رابط مباشر)</label>
+            <input type="url" id="customBookUrlInput" placeholder="https://drive.google.com/..." />
+          </div>
+        </div>
+
+        <div class="mb-8">
+          <textarea id="customBookNotesInput" rows="2" placeholder="ملاحظاتي وفوائد مختارة من الكتاب (اختياري)..."></textarea>
+        </div>
+
+        <div class="rel-pdf-notice mb-10">
+          💡 <strong>تنبيه لطيف:</strong> ملفات الـ PDF المرفوعة من الجهاز تُقرأ فوراً داخل الصفحة في <strong>الجلسة الحالية</strong> عبر المتصفح دون إثقال <code>localStorage</code> أو السحابة، بينما <strong>الرابط السحابي</strong> يُحفظ ويُزامن تلقائياً بين الآيفون والآيباد ✨
+        </div>
+
+        <div class="flex-between">
+          <span class="text-muted" style="font-size:0.78rem;">يمكنكِ استخدام الطريقتين معاً أو إحداهما فقط</span>
+          <button type="button" class="btn btn-primary btn-sm" id="addCustomBookBtn">➕ إضافة الكتاب إلى مكتبتي</button>
+        </div>
+      </div>`;
+
+    const catFilterHtml = `
+      <div class="flex-gap mb-12" style="flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm ${activeCustomBookCat === 'all' ? 'active-state' : ''}" data-cbook-cat-filter="all">الكل (${books.length})</button>
+        ${CUSTOM_BOOK_CATEGORIES.map((c) => {
+          const cnt = books.filter((b) => b.category === c.key).length;
+          return `<button type="button" class="btn btn-sm ${activeCustomBookCat === c.key ? 'active-state' : ''}" data-cbook-cat-filter="${escapeHtml(c.key)}">${c.label} (${cnt})</button>`;
+        }).join('')}
+      </div>`;
+
+    const booksGridHtml = filteredBooks.length
+      ? `<div class="rel-custom-books-grid" id="customBooksList">
+          ${filteredBooks
+            .map((b) => {
+              const catMeta = getCustomBookCatMeta(b.category);
+              const hasSessionPdf = Boolean(sessionPdfUrls[b.id] && sessionPdfUrls[b.id].url);
+              const hasCloudUrl = Boolean(b.cloudUrl);
+              const safeCloudUrl = hasCloudUrl ? normalizeExternalUrl(b.cloudUrl) : '';
+              return `
+                <div class="glass-card-inner custom-book-card">
+                  <div class="flex-between mb-8" style="align-items:flex-start; gap:8px;">
+                    <div>
+                      <div class="flex-gap mb-4" style="flex-wrap:wrap; gap:5px;">
+                        <span class="badge ${catMeta.badge}">${catMeta.label}</span>
+                        ${hasSessionPdf ? '<span class="badge badge-mint">📄 PDF جاهز للقراءة</span>' : ''}
+                        ${hasCloudUrl ? '<span class="badge badge-sky">☁️ رابط سحابي</span>' : ''}
+                        ${!hasSessionPdf && b.localFileName ? `<span class="badge badge-gold" title="أعيدي اختيار الملف من جهازكِ لفتحه في هذه الجلسة">📄 ${escapeHtml(b.localFileName)}</span>` : ''}
+                      </div>
+                      <strong class="rel-item-title">${escapeHtml(b.title)}</strong>
+                    </div>
+                    <button type="button" class="btn btn-icon btn-sm" data-cbook-del="${escapeHtml(b.id)}" title="حذف الكتاب">✕</button>
+                  </div>
+
+                  <!-- Page Tracker -->
+                  <div class="cbook-page-bar mb-8">
+                    <span class="text-muted" style="font-size:0.8rem;">📑 آخر صفحة وصلتُ إليها:</span>
+                    <div class="flex-gap" style="gap:5px; align-items:center;">
+                      <button type="button" class="btn btn-sm" data-cbook-page-delta="-1" data-cbook-id="${escapeHtml(b.id)}" title="إنقاص صفحة">-1</button>
+                      <input type="number" class="cbook-page-input" min="1" value="${b.lastPage || 1}" data-cbook-page-input="${escapeHtml(b.id)}" aria-label="رقم الصفحة" />
+                      <button type="button" class="btn btn-sm btn-gold" data-cbook-page-delta="1" data-cbook-id="${escapeHtml(b.id)}" title="تقدم صفحة">+1</button>
+                    </div>
+                  </div>
+
+                  <!-- Personal Notes & Takeaways -->
+                  <div class="mb-8">
+                    <div class="flex-between mb-4">
+                      <label class="text-muted" style="font-size:0.78rem;">📝 ملاحظاتي وفوائد مختارة من الكتاب</label>
+                      <button type="button" class="btn btn-sm btn-gold" data-cbook-save-notes="${escapeHtml(b.id)}">💾 حفظ</button>
+                    </div>
+                    <textarea rows="3" class="cbook-notes-textarea" data-cbook-notes-input="${escapeHtml(b.id)}" placeholder="دوّني اقتباساً ملهماً أو فائدة من هذا الكتاب...">${escapeHtml(b.notes || '')}</textarea>
+                  </div>
+
+                  <!-- Reading & File Actions -->
+                  <div class="flex-gap" style="flex-wrap:wrap; gap:6px; padding-top:8px; border-top:1px solid var(--glass-border);">
+                    <button type="button" class="btn btn-sm btn-primary" data-cbook-open="${escapeHtml(b.id)}">📖 فتح الكتاب للقراءة</button>
+                    ${
+                      hasSessionPdf && hasCloudUrl
+                        ? `<a href="${escapeHtml(safeCloudUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-sky">☁️ فتح الرابط السحابي ↗</a>`
+                        : ''
+                    }
+                    <label class="btn btn-sm" style="cursor:pointer; margin:0;" title="اختاري ملف PDF من جهازكِ لقراءته فوراً في الجلسة">
+                      📎 ${hasSessionPdf ? 'تبديل PDF' : 'رفع PDF للقراءة'}
+                      <input type="file" accept=".pdf,application/pdf" data-cbook-attach-pdf="${escapeHtml(b.id)}" style="display:none;" />
+                    </label>
+                  </div>
+                </div>`;
+            })
+            .join('')}
+        </div>`
+      : '<div class="glass-card-inner text-muted" style="text-align:center; padding:20px;">📚 لا توجد كتب في هذا التصنيف بعد — أضيفي أول كتاب من النموذج أعلاه (PDF محلي أو رابط سحابي) ✨</div>';
+
+    return `${bookmarkCardHtml}${pdfViewerHtml}${managerFormHtml}${catFilterHtml}${booksGridHtml}`;
+  };
+
+  const renderReligiousLibrary = () => {
+    const body = $('#religiousLibraryBody');
+    if (!body) return;
+
+    const sp = ensureReligiousLibraryState();
+    const fontScale = sp.religiousFontPct / 100;
+
+    if ($('#relFontSizeLabel')) {
+      $('#relFontSizeLabel').textContent = `${sp.religiousFontPct}%`;
+    }
+    $$('#religiousShelfTabs [data-rel-shelf]').forEach((btn) => {
+      btn.classList.toggle('active-state', btn.dataset.relShelf === activeRelShelf);
+    });
+
+    renderRelBookmarkBanner(sp);
+
+    if (activeRelShelf === 'mafatih') {
+      body.innerHTML = renderMafatihShelf(sp, fontScale);
+    } else if (activeRelShelf === 'quran') {
+      body.innerHTML = renderQuranShelf(sp, fontScale);
+    } else if (activeRelShelf === 'fiqh') {
+      body.innerHTML = renderFiqhShelf(sp, fontScale);
+    } else {
+      body.innerHTML = renderMyBooksShelf(sp);
+    }
+  };
+
+  const jumpToSavedBookmark = () => {
+    const sp = ensureReligiousLibraryState();
+    const bm = sp.readingBookmark;
+    if (!bm || !bm.shelf) return showToast('لا توجد إشارة مرجعية محفوظة حالياً 🔖');
+    activeRelShelf = bm.shelf;
+    if (bm.shelf === 'mafatih') {
+      activeMafatihItemId = bm.itemId || null;
+    }
+    renderReligiousLibrary();
+    setTimeout(() => {
+      if (bm.shelf === 'quran' && bm.itemId) {
+        const el = document.getElementById(`rel-quran-${bm.itemId}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (bm.shelf === 'fiqh' && bm.itemId) {
+        const el = document.getElementById(`rel-fiqh-${bm.itemId}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 60);
+  };
+
+  const bindReligiousLibraryEvents = () => {
+    // Shelf switcher tabs
+    if ($('#religiousShelfTabs')) {
+      $('#religiousShelfTabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-rel-shelf]');
+        if (!btn) return;
+        activeRelShelf = btn.dataset.relShelf || 'mafatih';
+        renderReligiousLibrary();
+      });
+    }
+
+    // Font size A+ / A-
+    if ($('#relFontPlusBtn')) {
+      $('#relFontPlusBtn').addEventListener('click', () => {
+        const sp = ensureReligiousLibraryState();
+        sp.religiousFontPct = Math.min(160, sp.religiousFontPct + 10);
+        saveState();
+        renderReligiousLibrary();
+      });
+    }
+    if ($('#relFontMinusBtn')) {
+      $('#relFontMinusBtn').addEventListener('click', () => {
+        const sp = ensureReligiousLibraryState();
+        sp.religiousFontPct = Math.max(80, sp.religiousFontPct - 10);
+        saveState();
+        renderReligiousLibrary();
+      });
+    }
+
+    // Bookmark Banner actions
+    if ($('#relBookmarkBanner')) {
+      $('#relBookmarkBanner').addEventListener('click', (e) => {
+        if (e.target.closest('[data-rel-goto-bookmark]')) {
+          jumpToSavedBookmark();
+          return;
+        }
+        if (e.target.closest('[data-rel-clear-bookmark]')) {
+          const sp = ensureReligiousLibraryState();
+          sp.readingBookmark = null;
+          saveState();
+          renderReligiousLibrary();
+          showToast('تم مسح الإشارة المرجعية');
+          return;
+        }
+        if (e.target.closest('[data-rel-jump-mybooks]')) {
+          activeRelShelf = 'mybooks';
+          renderReligiousLibrary();
+          setTimeout(() => {
+            const mgr = $('#customBooksManager');
+            if (mgr) mgr.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            const titleInp = $('#customBookTitleInput');
+            if (titleInp) titleInp.focus();
+          }, 60);
+        }
+      });
+    }
+
+    // Delegated clicks & inputs inside #religiousLibraryBody
+    if ($('#religiousLibraryBody')) {
+      $('#religiousLibraryBody').addEventListener('click', async (e) => {
+        const sp = ensureReligiousLibraryState();
+
+        // Mafatih filter pills
+        const mfFilter = e.target.closest('[data-rel-mafatih-filter]');
+        if (mfFilter) {
+          activeMafatihFilter = mfFilter.dataset.relMafatihFilter || 'all';
+          renderReligiousLibrary();
+          return;
+        }
+
+        // Open Mafatih item in open-book reader
+        const openMf = e.target.closest('[data-rel-open-mafatih]');
+        if (openMf) {
+          activeMafatihItemId = openMf.dataset.relOpenMafatih;
+          renderReligiousLibrary();
+          const ws = $('#religiousLibraryWorkspace');
+          if (ws) ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+
+        // Close Mafatih reader back to cards
+        if (e.target.closest('[data-rel-close-reader]')) {
+          activeMafatihItemId = null;
+          renderReligiousLibrary();
+          return;
+        }
+
+        // Copy Mafatih full text
+        const copyMf = e.target.closest('[data-rel-copy-mafatih]');
+        if (copyMf) {
+          const item = buildMafatihCatalog().find((x) => x.id === copyMf.dataset.relCopyMafatih);
+          if (item) {
+            const text = `${item.title}\n\n${item.fullText}`;
+            try {
+              await navigator.clipboard.writeText(text);
+              showToast(`📋 تم نسخ "${item.title}" بنجاح!`);
+            } catch {
+              window.prompt('انسخي النص:', text);
+            }
+          }
+          return;
+        }
+
+        // Bookmark Mafatih item
+        const bmMf = e.target.closest('[data-rel-bookmark-mafatih]');
+        if (bmMf) {
+          const item = buildMafatihCatalog().find((x) => x.id === bmMf.dataset.relBookmarkMafatih);
+          if (item) {
+            saveReadingBookmark('mafatih', item.id, item.title, item.source);
+            burstSparkles(e.clientX, e.clientY);
+          }
+          return;
+        }
+
+        // Quran repetition +1
+        const qInc = e.target.closest('[data-quran-inc]');
+        if (qInc) {
+          const sid = qInc.dataset.quranInc;
+          const target = Math.max(1, parseInt(qInc.dataset.quranTarget, 10) || 1);
+          quranRepCounts[sid] = (Number(quranRepCounts[sid]) || 0) + 1;
+          if (quranRepCounts[sid] === target) {
+            burstSparkles(e.clientX, e.clientY);
+            showToast('🕋✨ تقبّل الله تلاوتكِ — أتممتِ التكرار المستحب!');
+          }
+          renderReligiousLibrary();
+          return;
+        }
+
+        // Quran repetition reset
+        const qReset = e.target.closest('[data-quran-reset]');
+        if (qReset) {
+          quranRepCounts[qReset.dataset.quranReset] = 0;
+          renderReligiousLibrary();
+          return;
+        }
+
+        // Bookmark Quran Surah
+        const bmQuran = e.target.closest('[data-rel-bookmark-quran]');
+        if (bmQuran) {
+          const surah = ((window.AuraSpiritual && window.AuraSpiritual.QURAN_SHORT_SURAHS) || []).find(
+            (s) => s.id === bmQuran.dataset.relBookmarkQuran
+          );
+          if (surah) {
+            saveReadingBookmark('quran', surah.id, surah.title, 'القرآن الكريم — السور القصيرة');
+            burstSparkles(e.clientX, e.clientY);
+          }
+          return;
+        }
+
+        // Bookmark Fiqh card
+        const bmFiqh = e.target.closest('[data-rel-bookmark-fiqh]');
+        if (bmFiqh) {
+          const guide = ((window.AuraSpiritual && window.AuraSpiritual.JAFARI_FIQH_GUIDE) || []).find(
+            (g) => g.id === bmFiqh.dataset.relBookmarkFiqh
+          );
+          if (guide) {
+            saveReadingBookmark('fiqh', guide.id, guide.title, 'رسالتي الفقهية المختصرة');
+            burstSparkles(e.clientX, e.clientY);
+          }
+          return;
+        }
+
+        // Bookmark actions inside My Books shelf
+        if (e.target.closest('[data-rel-goto-bookmark]')) {
+          jumpToSavedBookmark();
+          return;
+        }
+        if (e.target.closest('[data-rel-clear-bookmark]')) {
+          sp.readingBookmark = null;
+          saveState();
+          renderReligiousLibrary();
+          showToast('تم مسح الإشارة المرجعية');
+          return;
+        }
+
+        // Close embedded PDF viewer
+        if (e.target.closest('[data-rel-close-pdf]')) {
+          activePdfViewerBookId = null;
+          renderReligiousLibrary();
+          return;
+        }
+
+        // Custom Books category filter
+        const cbFilter = e.target.closest('[data-cbook-cat-filter]');
+        if (cbFilter) {
+          activeCustomBookCat = cbFilter.dataset.cbookCatFilter || 'all';
+          renderReligiousLibrary();
+          return;
+        }
+
+        // Add Custom Book button
+        if (e.target.closest('#addCustomBookBtn')) {
+          const titleInp = $('#customBookTitleInput');
+          const title = titleInp ? titleInp.value.trim() : '';
+          if (!title) return showToast('📚 اكتبي عنوان الكتاب أولاً');
+
+          const category = ($('#customBookCatSelect') && $('#customBookCatSelect').value) || 'عام';
+          const cloudUrl = normalizeExternalUrl($('#customBookUrlInput') ? $('#customBookUrlInput').value : '');
+          const lastPage = Math.max(1, parseInt($('#customBookPageInput') && $('#customBookPageInput').value, 10) || 1);
+          const notes = ($('#customBookNotesInput') && $('#customBookNotesInput').value.trim()) || '';
+          const fileInp = $('#customBookPdfInput');
+          const file = fileInp && fileInp.files && fileInp.files[0] ? fileInp.files[0] : null;
+
+          const newId = 'cbook-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5);
+          if (file) {
+            const blobUrl = URL.createObjectURL(file);
+            sessionPdfUrls[newId] = { url: blobUrl, fileName: file.name };
+          }
+
+          sp.customBooks.unshift({
+            id: newId,
+            title,
+            category,
+            cloudUrl,
+            localFileName: file ? file.name : '',
+            lastPage,
+            notes,
+            addedAt: todayISO()
+          });
+          if (file) {
+            activePdfViewerBookId = newId;
+          }
+          saveState();
+          renderReligiousLibrary();
+          burstSparkles(e.clientX, e.clientY);
+          showToast(
+            file
+              ? `📄 تمت إضافة "${title}" وفتح ملف PDF محلياً للقراءة الفورية!`
+              : `📚 تمت إضافة "${title}" إلى مكتبتكِ الخاصة!`
+          );
+          return;
+        }
+
+        // Page +1 / -1 buttons
+        const pageDeltaBtn = e.target.closest('[data-cbook-page-delta]');
+        if (pageDeltaBtn) {
+          const bid = pageDeltaBtn.dataset.cbookId;
+          const delta = parseInt(pageDeltaBtn.dataset.cbookPageDelta, 10) || 0;
+          const book = sp.customBooks.find((b) => String(b.id) === String(bid));
+          if (book) {
+            book.lastPage = Math.max(1, (parseInt(book.lastPage, 10) || 1) + delta);
+            saveState();
+            renderReligiousLibrary();
+          }
+          return;
+        }
+
+        // Save notes button
+        const saveNotesBtn = e.target.closest('[data-cbook-save-notes]');
+        if (saveNotesBtn) {
+          const bid = saveNotesBtn.dataset.cbookSaveNotes;
+          const book = sp.customBooks.find((b) => String(b.id) === String(bid));
+          const ta = document.querySelector(`[data-cbook-notes-input="${CSS.escape(bid)}"]`);
+          if (book && ta) {
+            book.notes = ta.value;
+            saveState();
+            showToast(`💾 تم حفظ ملاحظات "${book.title}" ✨`);
+          }
+          return;
+        }
+
+        // Open book for reading (local PDF iframe OR cloud link)
+        const openBookBtn = e.target.closest('[data-cbook-open]');
+        if (openBookBtn) {
+          const bid = openBookBtn.dataset.cbookOpen;
+          const book = sp.customBooks.find((b) => String(b.id) === String(bid));
+          if (!book) return;
+          const sessionPdf = sessionPdfUrls[book.id];
+          if (sessionPdf && sessionPdf.url) {
+            activePdfViewerBookId = book.id;
+            renderReligiousLibrary();
+            setTimeout(() => {
+              const viewer = $('#relPdfViewerContainer');
+              if (viewer) viewer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 60);
+            return;
+          }
+          if (book.cloudUrl) {
+            window.open(normalizeExternalUrl(book.cloudUrl), '_blank', 'noopener,noreferrer');
+            return;
+          }
+          showToast('📎 اختاري ملف PDF من جهازكِ عبر زر «رفع PDF للقراءة» أو أضيفي رابطاً سحابياً لهذا الكتاب.');
+          return;
+        }
+
+        // Delete custom book (with undo)
+        const delBookBtn = e.target.closest('[data-cbook-del]');
+        if (delBookBtn) {
+          const bid = delBookBtn.dataset.cbookDel;
+          const idx = sp.customBooks.findIndex((b) => String(b.id) === String(bid));
+          if (idx >= 0) {
+            const [removed] = sp.customBooks.splice(idx, 1);
+            if (activePdfViewerBookId === bid) activePdfViewerBookId = null;
+            saveState();
+            renderReligiousLibrary();
+            showToast(`🗑️ تم حذف "${removed.title}"`, {
+              onUndo: () => {
+                sp.customBooks.splice(idx, 0, removed);
+                saveState();
+                renderReligiousLibrary();
+              }
+            });
+          }
+        }
+      });
+
+      // Handle direct page number edits, notes blur auto-save, and per-book local PDF attachment
+      $('#religiousLibraryBody').addEventListener('change', (e) => {
+        const sp = ensureReligiousLibraryState();
+
+        // Direct page number change
+        const pageInp = e.target.closest('[data-cbook-page-input]');
+        if (pageInp) {
+          const bid = pageInp.dataset.cbookPageInput;
+          const book = sp.customBooks.find((b) => String(b.id) === String(bid));
+          if (book) {
+            book.lastPage = Math.max(1, parseInt(pageInp.value, 10) || 1);
+            pageInp.value = book.lastPage;
+            saveState();
+          }
+          return;
+        }
+
+        // Per-book local PDF attach / re-attach
+        const pdfInp = e.target.closest('[data-cbook-attach-pdf]');
+        if (pdfInp && pdfInp.files && pdfInp.files[0]) {
+          const bid = pdfInp.dataset.cbookAttachPdf;
+          const book = sp.customBooks.find((b) => String(b.id) === String(bid));
+          if (!book) return;
+          const file = pdfInp.files[0];
+          if (sessionPdfUrls[book.id] && sessionPdfUrls[book.id].url) {
+            try { URL.revokeObjectURL(sessionPdfUrls[book.id].url); } catch {}
+          }
+          sessionPdfUrls[book.id] = { url: URL.createObjectURL(file), fileName: file.name };
+          book.localFileName = file.name;
+          activePdfViewerBookId = book.id;
+          saveState();
+          renderReligiousLibrary();
+          showToast(`📄 تم فتح "${file.name}" للقراءة المدمجة في الجلسة الحالية!`);
+          setTimeout(() => {
+            const viewer = $('#relPdfViewerContainer');
+            if (viewer) viewer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 60);
+        }
+      });
+
+      $('#religiousLibraryBody').addEventListener('focusout', (e) => {
+        const ta = e.target.closest('[data-cbook-notes-input]');
+        if (!ta) return;
+        const sp = ensureReligiousLibraryState();
+        const bid = ta.dataset.cbookNotesInput;
+        const book = sp.customBooks.find((b) => String(b.id) === String(bid));
+        if (book && book.notes !== ta.value) {
+          book.notes = ta.value;
+          saveState();
+        }
+      });
+    }
+  };
+
   App.renderKitchen = renderKitchen;
   App.renderShopping = renderShopping;
   App.renderSourdoughPantry = renderSourdoughPantry;
   App.renderDailyCalories = renderDailyCalories;
   App.renderFoodWisdom = renderFoodWisdom;
   App.renderRecipeBooks = renderRecipeBooks;
+  App.renderReligiousLibrary = renderReligiousLibrary;
   App.renderHerbalPharmacy = renderHerbalPharmacy;
   App.renderCoffee = renderCoffee;
 
   App.registerRenderer(renderKitchen);
   App.registerRenderer(renderShopping);
   App.registerRenderer(renderRecipeBooks);
+  App.registerRenderer(renderReligiousLibrary);
   App.registerRenderer(renderHerbalPharmacy);
   App.registerRenderer(renderCoffee);
   App.registerBinder(bindKitchenCoffeeEvents);
   App.registerBinder(bindShoppingEvents);
+  App.registerBinder(bindReligiousLibraryEvents);
 })();

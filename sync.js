@@ -11,9 +11,9 @@ window.AuraSync = (() => {
   const META_KEY = 'auraflow_sync_meta_v2';
   const CLOUD_CFG_KEY = 'auraflow_cloud_config_v1';
   const CLOUD_SYNC_KEY_STORAGE = 'auraflow_cloud_sync_key_v1';
-  const SCHEMA_VERSION = 7;
-  const DEFAULT_SUPABASE_URL = 'https://znpkpounwlsitjhrwfgm.supabase.co';
-  const DEFAULT_SUPABASE_KEY = 'sb_publishable_vmJdcvWGrl8hGdD-tkdRQA_vZHqIYCN';
+  const SCHEMA_VERSION = 8;
+  const DEFAULT_SUPABASE_URL = '';
+  const DEFAULT_SUPABASE_KEY = '';
   const SUPABASE_BACKUP_TABLE = 'auraflow_backup';
   const CLOUD_DEBOUNCE_MS = 3000;
 
@@ -349,11 +349,12 @@ window.AuraSync = (() => {
     }
 
     if (!merged.supabaseConfig || typeof merged.supabaseConfig !== 'object') {
-      merged.supabaseConfig = base.supabaseConfig || { url: '', anonKey: '' };
+      merged.supabaseConfig = base.supabaseConfig || { url: '', anonKey: '', secret: '' };
     } else {
       merged.supabaseConfig = {
         url: typeof merged.supabaseConfig.url === 'string' ? merged.supabaseConfig.url : '',
-        anonKey: typeof merged.supabaseConfig.anonKey === 'string' ? merged.supabaseConfig.anonKey : ''
+        anonKey: typeof merged.supabaseConfig.anonKey === 'string' ? merged.supabaseConfig.anonKey : '',
+        secret: typeof merged.supabaseConfig.secret === 'string' ? merged.supabaseConfig.secret : ''
       };
     }
 
@@ -852,7 +853,7 @@ window.AuraSync = (() => {
       merged.collapsedCards = { ...(base.collapsedCards || {}) };
     }
 
-    // Ensure Optional 4-Digit Privacy PIN (`privacyPin`) stays intact (supports hashed & legacy 4-digit)
+    // Ensure Optional 4-Digit Privacy PIN (`privacyPin`) & Master Password Hash (`masterPasswordHash`) stay intact
     const pinStr = typeof merged.privacyPin === 'string' ? merged.privacyPin : '';
     const isValidPin =
       pinStr === '' ||
@@ -861,6 +862,15 @@ window.AuraSync = (() => {
       /^h1:[a-z0-9]+$/i.test(pinStr);
     if (!isValidPin) {
       merged.privacyPin = '';
+    }
+
+    const masterStr = typeof merged.masterPasswordHash === 'string' ? merged.masterPasswordHash : '';
+    const isValidMaster =
+      masterStr === '' ||
+      /^sha256:[a-f0-9]{64}$/i.test(masterStr) ||
+      /^h1:[a-z0-9]+$/i.test(masterStr);
+    if (!isValidMaster) {
+      merged.masterPasswordHash = '';
     }
 
     // Ensure Auto Daily Reset fields (`lastActiveDate` & `dailyArchive`) stay intact
@@ -895,13 +905,15 @@ window.AuraSync = (() => {
 
   const getSupabaseBackupEndpoint = (state) => {
     const cfg = (state && state.supabaseConfig) || {};
-    const rawUrl = String(cfg.url || DEFAULT_SUPABASE_URL).trim().replace(/\/+$/, '');
+    const rawUrl = String(cfg.url || '').trim().replace(/\/+$/, '');
     const baseOrigin = rawUrl.includes('/rest/v1/') ? rawUrl.split('/rest/v1/')[0] : rawUrl;
-    const key = String(cfg.anonKey || DEFAULT_SUPABASE_KEY).trim();
+    const key = String(cfg.anonKey || '').trim();
+    const secret = String(cfg.secret || '').trim();
     if (!baseOrigin || !key) return null;
     return {
       endpoint: `${baseOrigin}/rest/v1/${SUPABASE_BACKUP_TABLE}`,
-      key
+      key,
+      secret
     };
   };
 
@@ -923,6 +935,7 @@ window.AuraSync = (() => {
         headers: {
           apikey: ep.key,
           Authorization: `Bearer ${ep.key}`,
+          'x-auraflow-secret': ep.secret || '',
           'Content-Type': 'application/json',
           Prefer: 'resolution=merge-duplicates,return=minimal'
         },
@@ -979,6 +992,7 @@ window.AuraSync = (() => {
         headers: {
           apikey: ep.key,
           Authorization: `Bearer ${ep.key}`,
+          'x-auraflow-secret': ep.secret || '',
           Accept: 'application/json'
         }
       });

@@ -891,7 +891,8 @@
       $('#incomeAmountInput').value = '';
       saveState();
       burstSparkles(e.clientX, e.clientY);
-      renderAll();
+      renderFinance();
+      if (App.renderOverview) App.renderOverview();
       showToast(`💰 تم تقسيم ${amount} ر.س على صناديقك الثلاثة!`);
     });
 
@@ -917,7 +918,8 @@
       $('#homeWalletInput').value = '';
       $('#homeWalletNote').value = '';
       saveState();
-      renderAll();
+      renderFinance();
+      if (App.renderOverview) App.renderOverview();
       showToast(type === 'gift' ? `🎁 تم تحويل ${amount} ر.س مباشرة لصندوق الدلع!` : '✅ تم تحديث محفظة مصروف البيت');
     };
     $('#addHomeFundBtn').addEventListener('click', () => handleHomeWallet('add'));
@@ -937,7 +939,8 @@
       if ($('#wallet1DeductInput')) $('#wallet1DeductInput').value = '';
       if ($('#wallet1DeductNoteInput')) $('#wallet1DeductNoteInput').value = '';
       saveState();
-      renderAll();
+      renderFinance();
+      if (App.renderOverview) App.renderOverview();
       showToast(
         bucket === 'treat'
           ? `🎀 تم خصم ${amount} ر.س (${note}) من صندوق الدلع`

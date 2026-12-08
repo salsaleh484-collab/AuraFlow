@@ -1,26 +1,26 @@
 # الكود المصدري الكامل لمشروع AuraFlow
 
-يحتوي هذا الملف المرجعي الموحّد على **الكود المصدري الكامل والمحدّث** لجميع ملفات مشروع **AuraFlow** بصيغته الحية الحالية بعد جميع التعديلات والتقسيمات (بما في ذلك مجلد `js/` وتحديثات مظهر Dark Pastel وتنظيف واجهة لوحتي، والتقويم الجعفري وضوابط الفقه الجعفري، والتصنيف التلقائي لمخزون المطبخ، ومتتبع السعرات والماكروز، والربط الديناميكي مع Google AI Mode، والتحليل الدوري الصحي وجدول العناية بالأسعار، والاقتراح الذكي للمناسبات، وحكمة الغذاء، و`auraflow-cache-v47`) دون أي اختصار أو حذف.
+يحتوي هذا الملف المرجعي الموحّد على **الكود المصدري الكامل والمحدّث** لجميع ملفات مشروع **AuraFlow** بصيغته الحية الحالية (الإصدار **v48** / `SCHEMA_VERSION = 8`) بعد جميع التعديلات والتقسيمات (بما في ذلك إصلاح المواعيد في لوحتي، الحماية المزدوجة بـ PIN + Master Password وترويسة `x-auraflow-secret` دون مفاتيح مكشوفة، الربط ثنائي الاتجاه مع INCI Beauty، نظام تعدد أذواق الوصفات في مكتبتي، مظهر Dark Pastel، تحسين الأداء بالرسم الجزئي وطبقات `z-index`، و`auraflow-cache-v48`) دون أي اختصار أو حذف.
 
 - **عدد ملفات الكود المضمّنة:** 11 ملفاً
-- **إجمالي عدد الأسطر:** 31624 سطر
-- **الحجم الإجمالي للأكواد:** 1390.32 كيلوبايت (حوالي 1390 كيلوبايت)
+- **إجمالي عدد الأسطر:** 32181 سطر
+- **الحجم الإجمالي للأكواد:** 1416.24 كيلوبايت (حوالي 1416 كيلوبايت)
 - **ملاحظة:** الملفات الرسومية الثنائية (`icon-192.png`، `icon-512.png`، `icon-light.png`) وملف إعدادات Git (`.gitattributes`) غير مضمّنة كنص برمجي.
 
 ## فهرس المحتويات
 
 | # | اسم الملف ومساره | الوصف | عدد الأسطر | الحجم |
 |---:|---|---|---:|---:|
-| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق (لوحتي المنقّحة، الروحانيات، المخطط، البيت، المالية، المطبخ، الصحة، اللياقة، الخزنة) | 4485 | 270.00 KB |
+| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق (لوحتي المنقّحة، الروحانيات، المخطط، البيت، المالية، المطبخ، الصحة، اللياقة، الخزنة) | 4540 | 274.60 KB |
 | 2 | [`styles.css`](#2-stylescss) | تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، بطاقات المناسبات والفقه، والتجاوب مع الجوال | 6763 | 155.10 KB |
-| 3 | [`js/core.js`](#3-jscorejs) | النواة الأساسية للتطبيق، الحالة الافتراضية، التنقل، الطقس، الأجواء، نقطة تنبيه النسخ الاحتياطي، وربط Gemini الديناميكي | 3622 | 160.07 KB |
-| 4 | [`js/planner-spiritual.js`](#4-jsplanner-spiritualjs) | المخطط اليومي والأسبوعي، المسار وSTEP، مواقيت صلاة الأحساء، التقويم الهجري الجعفري (-1 يوم)، وبطاقة المناسبات | 3459 | 151.35 KB |
-| 5 | [`js/home-finance.js`](#5-jshome-financejs) | إدارة البيت، العناية بالقطة والطبيعة، والمستشار المالي والمحفظة المزدوجة | 1898 | 84.30 KB |
-| 6 | [`js/kitchen-coffee.js`](#6-jskitchen-coffeejs) | المطبخ، جداول الوجبات، بصمتي في الأكل بفلترة الفقه الجعفري، التصنيف التلقائي والتعبئة السريعة، السعرات والماكروز، الساوردو، والشاي والقهوة | 4941 | 226.54 KB |
-| 7 | [`js/health-lifestyle.js`](#7-jshealth-lifestylejs) | الصحة والمكملات، اللياقة والمواعيد، الملابس والمكياج، الإلهام والأماكن، والمزامنة الصحية | 4266 | 200.53 KB |
+| 3 | [`js/core.js`](#3-jscorejs) | النواة الأساسية للتطبيق، الحالة الافتراضية، الحماية المزدوجة (PIN + Master Password)، التنقل، الطقس، الأجواء، وربط Gemini الديناميكي | 3824 | 167.89 KB |
+| 4 | [`js/planner-spiritual.js`](#4-jsplanner-spiritualjs) | المخطط اليومي والأسبوعي، المسار وSTEP، مواقيت صلاة الأحساء، التقويم الهجري الجعفري (-1 يوم)، وبطاقة المناسبات | 3466 | 151.61 KB |
+| 5 | [`js/home-finance.js`](#5-jshome-financejs) | إدارة البيت، العناية بالقطة والطبيعة، والمستشار المالي والمحفظة المزدوجة | 1901 | 84.47 KB |
+| 6 | [`js/kitchen-coffee.js`](#6-jskitchen-coffeejs) | المطبخ، جداول الوجبات، مكتبتي بنظام تعدد أذواق الوصفات، بصمتي بفلترة الفقه الجعفري، السعرات والماكروز، الساوردو، والمشتريات | 5036 | 231.36 KB |
+| 7 | [`js/health-lifestyle.js`](#7-jshealth-lifestylejs) | الصحة والمكملات، الربط ثنائي الاتجاه مع INCI Beauty، اللياقة والمواعيد، الملابس والمكياج، الإلهام، والمزامنة الصحية الآمنة | 4447 | 208.33 KB |
 | 8 | [`spiritual-data.js`](#8-spiritual-datajs) | بيانات التقويم الهجري الثلاثي، الأدعية والزيارات والأذكار، المناسبات الدينية، وضوابط الفقه الجعفري في الطعام | 958 | 90.07 KB |
-| 9 | [`sync.js`](#9-syncjs) | طبقة التخزين المحلي والمزامنة السحابية والترحيل الآمن للإعدادات وتصدير/استيراد JSON | 1148 | 50.12 KB |
-| 10 | [`sw.js`](#10-swjs) | ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v47) | 58 | 1.48 KB |
+| 9 | [`sync.js`](#9-syncjs) | طبقة التخزين المحلي (SCHEMA_VERSION v8) والمزامنة السحابية المحمية بـ x-auraflow-secret وتصدير/استيراد JSON | 1162 | 50.59 KB |
+| 10 | [`sw.js`](#10-swjs) | ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v48) | 58 | 1.48 KB |
 | 11 | [`manifest.json`](#11-manifestjson) | إعدادات تطبيق الويب التقدمي (PWA Manifest) والأيقونات | 26 | 0.76 KB |
 
 ---
@@ -29,7 +29,7 @@
 
 - **المسار:** `index.html`
 - **الوصف:** الهيكل الرئيسي وواجهات التطبيق (لوحتي المنقّحة، الروحانيات، المخطط، البيت، المالية، المطبخ، الصحة، اللياقة، الخزنة)
-- **عدد الأسطر:** 4485 سطر | **الحجم:** 270.00 KB
+- **عدد الأسطر:** 4540 سطر | **الحجم:** 274.60 KB
 
 ```html
 <!DOCTYPE html>
@@ -2739,6 +2739,21 @@
             </div>
           </div>
 
+          <!-- INCI Beauty Pharmacy Companion Bar (Two-Way Sync) -->
+          <div class="glass-card-inner mb-12 inci-companion-bar" id="shoppingInciCompanionBar">
+            <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong>📱 رفيق الصيدلية (INCI Beauty)</strong>
+                <div class="text-muted" style="font-size:0.78rem;">فحص مكونات منتجات الصيدلية والعناية واستقبالها تلقائياً في مقاضيكِ</div>
+              </div>
+              <div class="flex-gap" style="flex-wrap:wrap;">
+                <a href="https://incibeauty.com" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-gold" data-inci-open-btn>📷 فتح تطبيق INCI Beauty</a>
+                <button type="button" class="btn btn-sm btn-peach" data-inci-copy-triggers>📋 نسخ مهيّجات الأرتيكاريا للمطابقة</button>
+                <button type="button" class="btn btn-sm btn-sky" data-inci-fetch-btn>🔄 جلب منتجات INCI الواردة</button>
+              </div>
+            </div>
+          </div>
+
           <!-- Category Filter Bar with Live Counts -->
           <div class="flex-gap mb-12" id="shopCategoryFilterBar">
             <button type="button" class="btn btn-sm active-state" data-shop-cat="all">الكل <span class="shop-cat-cnt" data-cat-cnt="all">0</span></button>
@@ -3098,6 +3113,21 @@
             </div>
             <div class="skincare-goal-buttons" id="skincareGoalButtons"></div>
             <div class="skincare-goal-detail hidden mt-12" id="skincareGoalDetailPanel" aria-live="polite"></div>
+          </div>
+
+          <!-- INCI Beauty Pharmacy Companion Bar (Two-Way Sync) -->
+          <div class="glass-card-inner mb-12 inci-companion-bar" id="healthInciCompanionBar">
+            <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong>📱 رفيق الصيدلية (INCI Beauty)</strong>
+                <div class="text-muted" style="font-size:0.78rem;">افحصي مكونات أي منتج وانسخي مهيّجات الأرتيكاريا أو اجلبي المنتجات الواردة تلقائياً</div>
+              </div>
+              <div class="flex-gap" style="flex-wrap:wrap;">
+                <a href="https://incibeauty.com" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-gold" data-inci-open-btn>📷 فتح تطبيق INCI Beauty</a>
+                <button type="button" class="btn btn-sm btn-peach" data-inci-copy-triggers>📋 نسخ مهيّجات الأرتيكاريا للمطابقة</button>
+                <button type="button" class="btn btn-sm btn-sky" data-inci-fetch-btn>🔄 جلب منتجات INCI الواردة</button>
+              </div>
+            </div>
           </div>
 
           <!-- Urticaria Triggers / Irritants Guard List -->
@@ -4041,9 +4071,10 @@
           </div>
         </div>
 
-        <strong style="font-size:0.9rem;">⌚ ربط صحة الآيفون السحابي (Supabase `daily_health`)</strong>
+        <strong style="font-size:0.9rem;">⌚ ربط صحة الآيفون السحابي (Supabase `daily_health` و`inci_inbox`)</strong>
         <input type="text" id="supabaseUrlInput" placeholder="Supabase Project URL (مثلاً: https://xxxx.supabase.co)" dir="ltr" />
         <input type="text" id="supabaseAnonKeyInput" placeholder="Supabase Anon / Publishable Key" dir="ltr" />
+        <input type="password" id="supabaseSecretInput" placeholder="رمز الحماية السحابي (x-auraflow-secret)" dir="ltr" autocomplete="off" />
 
         <strong style="font-size:0.9rem; margin-top:6px;">🧬 بياناتي الحيوية والشخصية</strong>
         <div class="form-row">
@@ -4077,9 +4108,22 @@
           <input type="password" id="privacyPinInput" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="أدخلي 4 أرقام (مثلاً: 1234)" autocomplete="off" dir="ltr" />
           <button type="button" class="btn btn-sm btn-mint" id="savePrivacyPinBtn" style="flex:0 0 auto;">🔒 حفظ / تفعيل</button>
         </div>
-        <div class="flex-gap">
+        <div class="flex-gap mb-12">
           <button type="button" class="btn btn-sm btn-sky hidden" id="lockAppNowBtn">🛡️ قفل الشاشة الآن</button>
           <button type="button" class="btn btn-sm btn-danger-soft hidden" id="disablePrivacyPinBtn">🔓 إلغاء القفل</button>
+        </div>
+
+        <div class="divider"></div>
+        <div class="flex-between mb-8">
+          <strong style="font-size:0.88rem;">🗝️ كلمة المرور الرئيسية (Master Password)</strong>
+          <span class="badge badge-sky" id="masterPasswordStatusBadge">غير معيّنة</span>
+        </div>
+        <p class="text-muted mb-8" style="font-size:0.78rem;">
+          تُشفّر محلياً بـ SHA-256 وتُستخدم لفتح التطبيق وتصفير المحاولات تلقائياً عند إدخال PIN خاطئ 3 مرات متتالية أو عند نسيانه.
+        </p>
+        <div class="form-row">
+          <input type="password" id="masterPasswordInput" placeholder="أدخلي كلمة مرور رئيسية (6 أحرف على الأقل)" autocomplete="new-password" dir="ltr" />
+          <button type="button" class="btn btn-sm btn-gold" id="saveMasterPasswordBtn" style="flex:0 0 auto;">🔑 حفظ كلمة المرور</button>
         </div>
       </div>
 
@@ -4483,27 +4527,38 @@
     <div class="glass-card featured privacy-lock-card">
       <div class="privacy-lock-emblem">🔒</div>
       <h2 class="brand-title" style="font-size:1.5rem; margin-bottom:4px;">AuraFlow</h2>
-      <p class="text-muted mb-12">أدخلي رمز الخصوصية المكوّن من 4 أرقام لفتح لوحتكِ ✨</p>
-      <div class="pin-dots-row" id="pinDotsRow" aria-hidden="true">
-        <span class="pin-dot"></span>
-        <span class="pin-dot"></span>
-        <span class="pin-dot"></span>
-        <span class="pin-dot"></span>
+      <div id="pinLockSection">
+        <p class="text-muted mb-12" id="pinLockSubtitle">أدخلي رمز الخصوصية المكوّن من 4 أرقام لفتح لوحتكِ ✨</p>
+        <div class="pin-dots-row" id="pinDotsRow" aria-hidden="true">
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+        </div>
+        <div class="pin-error-msg" id="pinErrorMsg" aria-live="polite"></div>
+        <div class="pin-keypad" id="pinKeypad" dir="ltr">
+          <button type="button" class="pin-key" data-pin-digit="1">1</button>
+          <button type="button" class="pin-key" data-pin-digit="2">2</button>
+          <button type="button" class="pin-key" data-pin-digit="3">3</button>
+          <button type="button" class="pin-key" data-pin-digit="4">4</button>
+          <button type="button" class="pin-key" data-pin-digit="5">5</button>
+          <button type="button" class="pin-key" data-pin-digit="6">6</button>
+          <button type="button" class="pin-key" data-pin-digit="7">7</button>
+          <button type="button" class="pin-key" data-pin-digit="8">8</button>
+          <button type="button" class="pin-key" data-pin-digit="9">9</button>
+          <button type="button" class="pin-key pin-key-util" data-pin-action="clear">مسح</button>
+          <button type="button" class="pin-key" data-pin-digit="0">0</button>
+          <button type="button" class="pin-key pin-key-util" data-pin-action="back">⌫</button>
+        </div>
+        <button type="button" class="btn btn-sm mt-12" id="forgotPinShowMasterBtn" style="width:100%;">🔑 نسيت الـ PIN؟ الفتح بكلمة المرور الرئيسية</button>
       </div>
-      <div class="pin-error-msg" id="pinErrorMsg" aria-live="polite"></div>
-      <div class="pin-keypad" id="pinKeypad" dir="ltr">
-        <button type="button" class="pin-key" data-pin-digit="1">1</button>
-        <button type="button" class="pin-key" data-pin-digit="2">2</button>
-        <button type="button" class="pin-key" data-pin-digit="3">3</button>
-        <button type="button" class="pin-key" data-pin-digit="4">4</button>
-        <button type="button" class="pin-key" data-pin-digit="5">5</button>
-        <button type="button" class="pin-key" data-pin-digit="6">6</button>
-        <button type="button" class="pin-key" data-pin-digit="7">7</button>
-        <button type="button" class="pin-key" data-pin-digit="8">8</button>
-        <button type="button" class="pin-key" data-pin-digit="9">9</button>
-        <button type="button" class="pin-key pin-key-util" data-pin-action="clear">مسح</button>
-        <button type="button" class="pin-key" data-pin-digit="0">0</button>
-        <button type="button" class="pin-key pin-key-util" data-pin-action="back">⌫</button>
+
+      <div id="masterPasswordLockSection" class="hidden">
+        <p class="text-muted mb-8" id="masterLockReasonMsg" style="font-size:0.85rem;">أدخلي كلمة المرور الرئيسية لفتح التطبيق وتصفير محاولات الـ PIN 🔑</p>
+        <div class="pin-error-msg mb-8" id="masterLockErrorMsg" aria-live="polite"></div>
+        <input type="password" id="masterPasswordUnlockInput" placeholder="كلمة المرور الرئيسية (Master Password)" autocomplete="off" dir="ltr" class="mb-8" style="width:100%;" />
+        <button type="button" class="btn btn-primary" id="unlockWithMasterPasswordBtn" style="width:100%;">🔓 فتح التطبيق وتصفير المحاولات</button>
+        <button type="button" class="btn btn-sm mt-8 hidden" id="backToPinKeypadBtn" style="width:100%;">🔢 العودة للوحة الـ PIN</button>
       </div>
     </div>
   </div>
@@ -9593,7 +9648,7 @@ html[data-occasion-mood="joy"] .glass-card.featured::before {
 .fullscreen-timer-overlay {
   position: fixed;
   inset: 0;
-  z-index: 1200;
+  z-index: 1500;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -11294,8 +11349,8 @@ body.family-visit-mode .family-visit-hide {
 ## 3. js/core.js
 
 - **المسار:** `js/core.js`
-- **الوصف:** النواة الأساسية للتطبيق، الحالة الافتراضية، التنقل، الطقس، الأجواء، نقطة تنبيه النسخ الاحتياطي، وربط Gemini الديناميكي
-- **عدد الأسطر:** 3622 سطر | **الحجم:** 160.07 KB
+- **الوصف:** النواة الأساسية للتطبيق، الحالة الافتراضية، الحماية المزدوجة (PIN + Master Password)، التنقل، الطقس، الأجواء، وربط Gemini الديناميكي
+- **عدد الأسطر:** 3824 سطر | **الحجم:** 167.89 KB
 
 ```javascript
 /* ==========================================================================
@@ -11330,6 +11385,7 @@ window.AuraApp = (() => {
     lateWakeupDate: '', // todayISO() when active for today
     focusMode: false,
     privacyPin: '', // Optional 4-digit PIN for shared iPad privacy
+    masterPasswordHash: '', // SHA-256 hash of Master Password for dual lock recovery
     lastActiveDate: todayISO(),
     dailyArchive: [],
     streak: 0,
@@ -11344,10 +11400,11 @@ window.AuraApp = (() => {
       targetWeight: 55.4
     },
 
-    // Configurable Supabase Health Sync
+    // Configurable Supabase Health & INCI Sync
     supabaseConfig: {
       url: '',
-      anonKey: ''
+      anonKey: '',
+      secret: ''
     },
 
     // Dynamic Overview Widget Visibility
@@ -13816,7 +13873,9 @@ window.AuraApp = (() => {
           task.done = true;
           burstSparkles(e.clientX, e.clientY);
           saveState();
-          renderAll();
+          if (App.renderDailyRoutine) App.renderDailyRoutine();
+          if (App.renderOverview) App.renderOverview();
+          if (App.renderNextStepBar) App.renderNextStepBar();
           showToast(`✓ تم إتمام "${task.text}" سريعاً ✨`);
         }
       } else if (action === 'cleaning-done') {
@@ -13836,7 +13895,8 @@ window.AuraApp = (() => {
           task.done = true;
           burstSparkles(e.clientX, e.clientY);
           saveState();
-          renderAll();
+          if (App.renderHome) App.renderHome();
+          if (App.renderOverview) App.renderOverview();
           showToast(`✨ تم إتمام مهمة التنظيف "${task.text}"!`);
         }
       } else if (action === 'art-warmup') {
@@ -13845,14 +13905,15 @@ window.AuraApp = (() => {
         App.state.weeklyPoints = Math.min(100, (Number(App.state.weeklyPoints) || 0) + 5);
         burstSparkles(e.clientX, e.clientY);
         saveState();
-        renderAll();
+        if (App.renderArtStudio) App.renderArtStudio();
+        if (App.renderOverview) App.renderOverview();
         showToast('🎨 رائع! تم تسجيل إحماء إبداعي جديد (+5%) ✨');
       } else if (action === 'sourdough-feed') {
         if (App.state.kitchen && App.state.kitchen.sourdough) {
           App.state.kitchen.sourdough.lastFedAt = new Date().toISOString();
           burstSparkles(e.clientX, e.clientY);
           saveState();
-          renderAll();
+          if (App.renderKitchen) App.renderKitchen();
           showToast('🌾 تم تسجيل تغذية خميرة الساوردو الآن!');
         }
       } else if (action === 'smarttask-done') {
@@ -13863,7 +13924,8 @@ window.AuraApp = (() => {
           task.lastDone = todayISO();
           burstSparkles(e.clientX, e.clientY);
           saveState();
-          renderAll();
+          if (App.renderPlanner) App.renderPlanner();
+          if (App.renderOverview) App.renderOverview();
           showToast(`✓ تم إتمام "${task.title}" سريعاً ✨`);
         }
       }
@@ -13887,7 +13949,9 @@ window.AuraApp = (() => {
           }
           burstSparkles(e.clientX, e.clientY);
           saveState();
-          renderAll();
+          if (App.renderDailyRoutine) App.renderDailyRoutine();
+          if (App.renderOverview) App.renderOverview();
+          if (App.renderNextStepBar) App.renderNextStepBar();
           showToast(`⚡✓ أحسنتِ! تم إنجاز "${task.text}" الآن!`);
         }
       });
@@ -14729,6 +14793,115 @@ window.AuraApp = (() => {
   };
   App.verifyPrivacyPin = verifyPrivacyPin;
 
+  const PIN_FAIL_COUNT_KEY = 'auraflow_pin_fail_count_v1';
+  const MAX_PIN_ATTEMPTS = 3;
+
+  const getPinFailCount = () => {
+    try {
+      const n = parseInt(localStorage.getItem(PIN_FAIL_COUNT_KEY) || '0', 10);
+      return Number.isFinite(n) && n > 0 ? n : 0;
+    } catch {
+      return 0;
+    }
+  };
+
+  const setPinFailCount = (count) => {
+    try {
+      const safe = Math.max(0, Number(count) || 0);
+      if (safe === 0) localStorage.removeItem(PIN_FAIL_COUNT_KEY);
+      else localStorage.setItem(PIN_FAIL_COUNT_KEY, String(safe));
+    } catch {}
+  };
+  App.resetPinFailCount = () => setPinFailCount(0);
+
+  const isMasterPasswordConfigured = (storedHash = App.state.masterPasswordHash) => {
+    const h = String(storedHash || '');
+    return /^sha256:[a-f0-9]{64}$/i.test(h) || /^h1:[a-z0-9]+$/i.test(h);
+  };
+  App.isMasterPasswordConfigured = isMasterPasswordConfigured;
+
+  const fallbackHashMaster = (rawPassword) => {
+    const salted = `AuraFlow::MASTER::${rawPassword}::v48`;
+    let h1 = 0x811c9dc5;
+    let h2 = 0x9e3779b9;
+    for (let i = 0; i < salted.length; i++) {
+      const ch = salted.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 0x01000193);
+      h2 = Math.imul(h2 ^ (ch + i), 0x85ebca6b);
+    }
+    return 'h1:' + (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
+  };
+
+  const hashMasterPassword = async (rawPassword) => {
+    const clean = String(rawPassword || '').trim();
+    if (clean.length < 6) return '';
+    try {
+      if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
+        const data = new TextEncoder().encode(`AuraFlow::MASTER::${clean}::v48`);
+        const digest = await window.crypto.subtle.digest('SHA-256', data);
+        const hex = Array.from(new Uint8Array(digest))
+          .map((b) => b.toString(16).padStart(2, '0'))
+          .join('');
+        return `sha256:${hex}`;
+      }
+    } catch {}
+    return fallbackHashMaster(clean);
+  };
+  App.hashMasterPassword = hashMasterPassword;
+
+  const verifyMasterPassword = async (enteredPassword, storedHash = App.state.masterPasswordHash) => {
+    const target = String(storedHash || '');
+    const clean = String(enteredPassword || '').trim();
+    if (!target || !clean) return false;
+    if (/^sha256:/i.test(target)) {
+      const hashed = await hashMasterPassword(clean);
+      return hashed.toLowerCase() === target.toLowerCase();
+    }
+    if (/^h1:/i.test(target)) {
+      return fallbackHashMaster(clean) === target;
+    }
+    return false;
+  };
+  App.verifyMasterPassword = verifyMasterPassword;
+
+  const switchLockView = (mode, reasonText = '') => {
+    const pinSec = $('#pinLockSection');
+    const masterSec = $('#masterPasswordLockSection');
+    const backBtn = $('#backToPinKeypadBtn');
+    const forgotBtn = $('#forgotPinShowMasterBtn');
+    const reasonEl = $('#masterLockReasonMsg');
+    const errEl = $('#masterLockErrorMsg');
+    const masterInput = $('#masterPasswordUnlockInput');
+    const lockedOut = getPinFailCount() >= MAX_PIN_ATTEMPTS;
+
+    if (mode === 'master') {
+      if (pinSec) pinSec.classList.add('hidden');
+      if (masterSec) masterSec.classList.remove('hidden');
+      if (backBtn) backBtn.classList.toggle('hidden', lockedOut);
+      if (reasonEl) {
+        reasonEl.textContent =
+          reasonText ||
+          (lockedOut
+            ? '🔒 تم قفل لوحة الأرقام بعد 3 محاولات خاطئة — أدخلي كلمة المرور الرئيسية لفتح التطبيق وتصفير المحاولات'
+            : '🔑 أدخلي كلمة المرور الرئيسية لفتح التطبيق وتصفير محاولات الـ PIN');
+      }
+      if (errEl) {
+        errEl.textContent = isMasterPasswordConfigured()
+          ? ''
+          : '⚠️ لم يتم تعيين كلمة مرور رئيسية في الإعدادات بعد.';
+      }
+      if (masterInput) {
+        masterInput.value = '';
+        setTimeout(() => masterInput.focus(), 80);
+      }
+    } else {
+      if (pinSec) pinSec.classList.remove('hidden');
+      if (masterSec) masterSec.classList.add('hidden');
+      if (forgotBtn) forgotBtn.classList.toggle('hidden', !isMasterPasswordConfigured());
+      if (errEl) errEl.textContent = '';
+    }
+  };
+
   const showPrivacyLock = (forceLock = false) => {
     const overlay = $('#privacyLockOverlay');
     if (!overlay || !isPrivacyPinConfigured(App.state.privacyPin)) return;
@@ -14744,6 +14917,11 @@ window.AuraApp = (() => {
     enteredPinBuffer = '';
     updatePinDotsUI();
     if ($('#pinErrorMsg')) $('#pinErrorMsg').textContent = '';
+    if (getPinFailCount() >= MAX_PIN_ATTEMPTS) {
+      switchLockView('master');
+    } else {
+      switchLockView('pin');
+    }
     overlay.classList.remove('hidden');
   };
   App.showPrivacyLock = showPrivacyLock;
@@ -14751,6 +14929,10 @@ window.AuraApp = (() => {
   const handlePinDigitInput = async (digit) => {
     const overlay = $('#privacyLockOverlay');
     if (!overlay || overlay.classList.contains('hidden')) return;
+    if (getPinFailCount() >= MAX_PIN_ATTEMPTS) {
+      switchLockView('master');
+      return;
+    }
     if (!/^\d$/.test(digit) || enteredPinBuffer.length >= 4) return;
     enteredPinBuffer += digit;
     updatePinDotsUI();
@@ -14760,6 +14942,7 @@ window.AuraApp = (() => {
       const attempt = enteredPinBuffer;
       const ok = await verifyPrivacyPin(attempt, App.state.privacyPin);
       if (ok) {
+        setPinFailCount(0);
         try {
           sessionStorage.setItem(PIN_SESSION_KEY, '1');
         } catch {}
@@ -14768,18 +14951,62 @@ window.AuraApp = (() => {
         updatePinDotsUI();
         showToast('🔓 أهلاً بكِ في AuraFlow ✨');
       } else {
+        const nextFails = getPinFailCount() + 1;
+        setPinFailCount(nextFails);
         const dotsRow = $('#pinDotsRow');
         if (dotsRow) {
           dotsRow.classList.remove('shake');
           void dotsRow.offsetWidth;
           dotsRow.classList.add('shake');
         }
-        if ($('#pinErrorMsg')) $('#pinErrorMsg').textContent = 'الرمز غير صحيح — حاولي مجدداً';
-        setTimeout(() => {
+        if (nextFails >= MAX_PIN_ATTEMPTS) {
           enteredPinBuffer = '';
           updatePinDotsUI();
-        }, 320);
+          switchLockView('master');
+        } else {
+          const remaining = MAX_PIN_ATTEMPTS - nextFails;
+          if ($('#pinErrorMsg')) {
+            $('#pinErrorMsg').textContent = `الرمز غير صحيح — متبقي ${remaining} ${remaining === 1 ? 'محاولة' : 'محاولات'}`;
+          }
+          setTimeout(() => {
+            enteredPinBuffer = '';
+            updatePinDotsUI();
+          }, 320);
+        }
       }
+    }
+  };
+
+  const handleMasterPasswordUnlock = async () => {
+    const overlay = $('#privacyLockOverlay');
+    const input = $('#masterPasswordUnlockInput');
+    const errEl = $('#masterLockErrorMsg');
+    if (!overlay || !input) return;
+    if (!isMasterPasswordConfigured()) {
+      if (errEl) errEl.textContent = '⚠️ لم يتم تعيين كلمة مرور رئيسية بعد.';
+      return;
+    }
+    const raw = input.value.trim();
+    if (!raw) {
+      if (errEl) errEl.textContent = 'يرجى إدخال كلمة المرور الرئيسية.';
+      return;
+    }
+    const ok = await verifyMasterPassword(raw, App.state.masterPasswordHash);
+    if (ok) {
+      setPinFailCount(0);
+      try {
+        sessionStorage.setItem(PIN_SESSION_KEY, '1');
+      } catch {}
+      input.value = '';
+      if (errEl) errEl.textContent = '';
+      enteredPinBuffer = '';
+      updatePinDotsUI();
+      switchLockView('pin');
+      overlay.classList.add('hidden');
+      showToast('🔓✨ تم فتح التطبيق بكلمة المرور الرئيسية وتصفير المحاولات');
+    } else {
+      if (errEl) errEl.textContent = '❌ كلمة المرور الرئيسية غير صحيحة — حاولي مجدداً';
+      input.select();
     }
   };
 
@@ -14801,9 +15028,36 @@ window.AuraApp = (() => {
         }
       });
     }
+    if ($('#forgotPinShowMasterBtn')) {
+      $('#forgotPinShowMasterBtn').addEventListener('click', () => {
+        switchLockView('master');
+      });
+    }
+    if ($('#backToPinKeypadBtn')) {
+      $('#backToPinKeypadBtn').addEventListener('click', () => {
+        if (getPinFailCount() < MAX_PIN_ATTEMPTS) {
+          switchLockView('pin');
+        }
+      });
+    }
+    if ($('#unlockWithMasterPasswordBtn')) {
+      $('#unlockWithMasterPasswordBtn').addEventListener('click', () => {
+        handleMasterPasswordUnlock();
+      });
+    }
+    if ($('#masterPasswordUnlockInput')) {
+      $('#masterPasswordUnlockInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleMasterPasswordUnlock();
+        }
+      });
+    }
     document.addEventListener('keydown', (e) => {
       const overlay = $('#privacyLockOverlay');
       if (!overlay || overlay.classList.contains('hidden')) return;
+      const masterSec = $('#masterPasswordLockSection');
+      if (masterSec && !masterSec.classList.contains('hidden')) return;
       if (/^\d$/.test(e.key)) {
         e.preventDefault();
         handlePinDigitInput(e.key);
@@ -14893,6 +15147,9 @@ window.AuraApp = (() => {
       if (App.fetchHealthFromSupabase) {
         Promise.resolve(App.fetchHealthFromSupabase(false)).catch((err) => console.warn('Supabase sync failed:', err));
       }
+      if (App.fetchInciInboxFromSupabase) {
+        Promise.resolve(App.fetchInciInboxFromSupabase(false)).catch((err) => console.warn('INCI inbox sync failed:', err));
+      }
     } catch (err) {
       console.warn('Supabase init error:', err);
     }
@@ -14926,7 +15183,7 @@ window.AuraApp = (() => {
 
 - **المسار:** `js/planner-spiritual.js`
 - **الوصف:** المخطط اليومي والأسبوعي، المسار وSTEP، مواقيت صلاة الأحساء، التقويم الهجري الجعفري (-1 يوم)، وبطاقة المناسبات
-- **عدد الأسطر:** 3459 سطر | **الحجم:** 151.35 KB
+- **عدد الأسطر:** 3466 سطر | **الحجم:** 151.61 KB
 
 ```javascript
 /* ==========================================================================
@@ -15155,7 +15412,7 @@ window.AuraApp = (() => {
     $('#overviewNoSpendVal').textContent = `${noSpendDays} يوم`;
 
     // Upcoming appointments
-    const sortedAppts = [...state.fitness.appointments].sort((a, b) => a.date.localeCompare(b.date)).slice(0, 3);
+    const sortedAppts = [...(App.state.fitness?.appointments || [])].sort((a, b) => a.date.localeCompare(b.date)).slice(0, 3);
     $('#overviewUpcomingList').innerHTML = sortedAppts.length
       ? sortedAppts
           .map((a) => {
@@ -15553,7 +15810,9 @@ window.AuraApp = (() => {
             saveState();
           }
           showToast('🐼✨ رائع! أنهيتِ نسخة الدقيقتين وتم احتساب المهمة!');
-          renderAll();
+          renderDailyRoutine();
+          renderOverview();
+          renderPlanner();
         }
       );
     }
@@ -15578,7 +15837,9 @@ window.AuraApp = (() => {
         }
         burstSparkles();
         showToast('🐼✨ رائع! أنهيتِ نسخة الدقيقتين وتم احتساب المهمة!');
-        renderAll();
+        renderDailyRoutine();
+        renderOverview();
+        renderPlanner();
       }
     }, 1000);
 
@@ -17574,7 +17835,8 @@ window.AuraApp = (() => {
       $('#qaAddWaterBtn').addEventListener('click', (e) => {
         App.state.kitchen.waterMl = (Number(App.state.kitchen.waterMl) || 0) + 250;
         saveState();
-        renderAll();
+        renderOverview();
+        if (App.renderKitchen) App.renderKitchen();
         burstSparkles(e.clientX, e.clientY);
         showToast(`💧 +250 مل ماء! مجموعكِ اليوم: ${App.state.kitchen.waterMl} مل`);
       });
@@ -18202,7 +18464,8 @@ window.AuraApp = (() => {
           const parsedMins = Number(newMinsStr);
           if (Number.isFinite(parsedMins) && parsedMins > 0) g.normalMin = Math.round(parsedMins);
           saveState();
-          renderAll();
+          renderOverview();
+          renderPlanner();
           showToast(`✏️ تم تحديث الهدف "${g.title}" بنجاح ✨`);
         }
         return;
@@ -18215,7 +18478,8 @@ window.AuraApp = (() => {
           App.state.weeklyPoints = Math.min(100, Math.max(0, App.state.weeklyPoints + (g.done ? 8 : -8)));
           if (g.done) burstSparkles(e.clientX, e.clientY);
           saveState();
-          renderAll();
+          renderOverview();
+          renderPlanner();
         }
       } else if (t.dataset.startTimer) {
         App.startGoalTimer(t.dataset.startTimer, Number(t.dataset.mins));
@@ -18394,7 +18658,7 @@ window.AuraApp = (() => {
 
 - **المسار:** `js/home-finance.js`
 - **الوصف:** إدارة البيت، العناية بالقطة والطبيعة، والمستشار المالي والمحفظة المزدوجة
-- **عدد الأسطر:** 1898 سطر | **الحجم:** 84.30 KB
+- **عدد الأسطر:** 1901 سطر | **الحجم:** 84.47 KB
 
 ```javascript
 /* ==========================================================================
@@ -19290,7 +19554,8 @@ window.AuraApp = (() => {
       $('#incomeAmountInput').value = '';
       saveState();
       burstSparkles(e.clientX, e.clientY);
-      renderAll();
+      renderFinance();
+      if (App.renderOverview) App.renderOverview();
       showToast(`💰 تم تقسيم ${amount} ر.س على صناديقك الثلاثة!`);
     });
 
@@ -19316,7 +19581,8 @@ window.AuraApp = (() => {
       $('#homeWalletInput').value = '';
       $('#homeWalletNote').value = '';
       saveState();
-      renderAll();
+      renderFinance();
+      if (App.renderOverview) App.renderOverview();
       showToast(type === 'gift' ? `🎁 تم تحويل ${amount} ر.س مباشرة لصندوق الدلع!` : '✅ تم تحديث محفظة مصروف البيت');
     };
     $('#addHomeFundBtn').addEventListener('click', () => handleHomeWallet('add'));
@@ -19336,7 +19602,8 @@ window.AuraApp = (() => {
       if ($('#wallet1DeductInput')) $('#wallet1DeductInput').value = '';
       if ($('#wallet1DeductNoteInput')) $('#wallet1DeductNoteInput').value = '';
       saveState();
-      renderAll();
+      renderFinance();
+      if (App.renderOverview) App.renderOverview();
       showToast(
         bucket === 'treat'
           ? `🎀 تم خصم ${amount} ر.س (${note}) من صندوق الدلع`
@@ -20300,8 +20567,8 @@ window.AuraApp = (() => {
 ## 6. js/kitchen-coffee.js
 
 - **المسار:** `js/kitchen-coffee.js`
-- **الوصف:** المطبخ، جداول الوجبات، بصمتي في الأكل بفلترة الفقه الجعفري، التصنيف التلقائي والتعبئة السريعة، السعرات والماكروز، الساوردو، والشاي والقهوة
-- **عدد الأسطر:** 4941 سطر | **الحجم:** 226.54 KB
+- **الوصف:** المطبخ، جداول الوجبات، مكتبتي بنظام تعدد أذواق الوصفات، بصمتي بفلترة الفقه الجعفري، السعرات والماكروز، الساوردو، والمشتريات
+- **عدد الأسطر:** 5036 سطر | **الحجم:** 231.36 KB
 
 ```javascript
 /* ==========================================================================
@@ -22080,7 +22347,9 @@ window.AuraApp = (() => {
     if (App.startFloatingTimer) {
       App.startFloatingTimer(`☕🍫 استراحة دافئة: ${drink}`, 15 * 60, null, { category: 'cooking' });
     }
-    renderAll();
+    renderKitchen();
+    if (App.renderOverview) App.renderOverview();
+    if (App.renderPlanner) App.renderPlanner();
     showToast('☕🍫🐼 بدأت استراحتكِ الدافئة (15 دقيقة) +8 نقاط عناية بالذات!');
 
     cozyBreakInterval = setInterval(() => {
@@ -23506,7 +23775,9 @@ window.AuraApp = (() => {
         awardPickyBonus(pe, `إنجاز غذائي رائع ❤️: أعجبتني "${item.name}" وانتقلت لأكلات أدمن عليها (+10 نقاط مكافأة)!`);
         saveState();
         burstSparkles(e.clientX, e.clientY);
-        renderAll();
+        renderKitchen();
+        if (App.renderOverview) App.renderOverview();
+        if (App.renderPlanner) App.renderPlanner();
         showToast(`❤️🎉 مبروك! تم نقل "${item.name}" لأدمن عليها وحصلتِ على +10 نقاط مكافأة!`);
       } else if (t.dataset.moveChallengeDisliked) {
         const pe = ensurePickyState();
@@ -23526,7 +23797,9 @@ window.AuraApp = (() => {
         awardPickyBonus(pe, `تحدي الخضار والفواكه 🥦❤️: أعجبني "${item.name}" وانتقل لأدمن عليها (+10 نقاط مكافأة)!`);
         saveState();
         burstSparkles(e.clientX, e.clientY);
-        renderAll();
+        renderKitchen();
+        if (App.renderOverview) App.renderOverview();
+        if (App.renderPlanner) App.renderPlanner();
         showToast(`❤️🎉 رائع! تم نقل "${item.name}" لأدمن عليها وحصلتِ على +10 نقاط مكافأة!`);
       } else if (t.dataset.moveProduceDisliked) {
         const pe = ensurePickyState();
@@ -23570,7 +23843,9 @@ window.AuraApp = (() => {
           App.state.weeklyPoints = Math.min(100, (App.state.weeklyPoints || 0) + 10);
           saveState();
           burstSparkles(e.clientX, e.clientY);
-          renderAll();
+          renderKitchen();
+          if (App.renderOverview) App.renderOverview();
+          if (App.renderPlanner) App.renderPlanner();
           showToast(`🥦🎉 رائع! جربتِ "${item.name}" بنجاح (+10 نقاط مكافأة)!`);
         }
       } else if (t.dataset.delProduce) {
@@ -23943,6 +24218,17 @@ window.AuraApp = (() => {
 
     if ($('#openBookSpreadContainer')) {
       $('#openBookSpreadContainer').addEventListener('click', (e) => {
+        const variantBtn = e.target.closest('[data-book-variant]');
+        if (variantBtn) {
+          const recId = variantBtn.dataset.bookVariantRec;
+          const vKey = variantBtn.dataset.bookVariant || 'original';
+          if (recId) {
+            activeRecipeVariantMap[recId] = vKey;
+            renderRecipeBooks();
+          }
+          return;
+        }
+
         const editBtn = e.target.closest('[data-book-edit]');
         if (editBtn) {
           const books = ensureRecipeBooksState();
@@ -23955,11 +24241,16 @@ window.AuraApp = (() => {
         if (grocBtn) {
           const books = ensureRecipeBooksState();
           const rec = (books[activeRecipeBookKey] || []).find((r) => String(r.id) === grocBtn.dataset.bookGroceries);
-          if (!rec || !rec.ingredients) {
+          const vKey = rec ? (activeRecipeVariantMap[rec.id] || 'original') : 'original';
+          const activeIng =
+            rec && vKey !== 'original' && rec.variants && rec.variants[vKey] && rec.variants[vKey].ingredients
+              ? rec.variants[vKey].ingredients
+              : rec && rec.ingredients;
+          if (!rec || !activeIng) {
             showToast('أضيفي مكونات لهذه الوصفة أولاً لإرسالها للمقاضي 🛒');
             return;
           }
-          const parts = rec.ingredients
+          const parts = activeIng
             .split(/[،,\n]+/)
             .map((s) => s.trim())
             .filter(Boolean);
@@ -24007,24 +24298,45 @@ window.AuraApp = (() => {
           const books = ensureRecipeBooksState();
           const rec = (books[activeRecipeBookKey] || []).find((r) => String(r.id) === saveMarginBtn.dataset.bookSaveNotes);
           const ta = $('#openBookMarginNotesInput');
-          if (rec && ta) {
-            rec.notes = ta.value.trim();
+          const ingTa = $('#openBookVariantIngredientsInput');
+          if (rec) {
+            const vKey = activeRecipeVariantMap[rec.id] || 'original';
+            if (vKey === 'original') {
+              if (ta) rec.notes = ta.value.trim();
+            } else {
+              if (!rec.variants || typeof rec.variants !== 'object') rec.variants = {};
+              if (!rec.variants[vKey]) rec.variants[vKey] = { ingredients: '', notes: '' };
+              if (ta) rec.variants[vKey].notes = ta.value.trim();
+              if (ingTa) rec.variants[vKey].ingredients = ingTa.value.trim();
+            }
             saveState();
-            showToast('📝 تم حفظ ملاحظاتكِ الشخصية في هامش الصفحة ✨');
+            renderRecipeBooks();
+            showToast('📝 تم حفظ تعديلات هذه النسخة بنجاح ✨');
           }
         }
       });
       let marginAutoSaveTimer = null;
       $('#openBookSpreadContainer').addEventListener('input', (e) => {
-        if (!e.target || e.target.id !== 'openBookMarginNotesInput') return;
-        const recId = e.target.dataset.bookNotesRecId;
+        if (!e.target) return;
+        const isNotes = e.target.id === 'openBookMarginNotesInput';
+        const isVarIng = e.target.id === 'openBookVariantIngredientsInput';
+        if (!isNotes && !isVarIng) return;
+        const recId = e.target.dataset.bookNotesRecId || e.target.dataset.bookVariantRecId;
         if (!recId) return;
         clearTimeout(marginAutoSaveTimer);
         marginAutoSaveTimer = setTimeout(() => {
           const books = ensureRecipeBooksState();
           const rec = (books[activeRecipeBookKey] || []).find((r) => String(r.id) === recId);
           if (rec) {
-            rec.notes = e.target.value;
+            const vKey = activeRecipeVariantMap[rec.id] || 'original';
+            if (vKey === 'original' && isNotes) {
+              rec.notes = e.target.value;
+            } else if (vKey !== 'original') {
+              if (!rec.variants || typeof rec.variants !== 'object') rec.variants = {};
+              if (!rec.variants[vKey]) rec.variants[vKey] = { ingredients: '', notes: '' };
+              if (isNotes) rec.variants[vKey].notes = e.target.value;
+              if (isVarIng) rec.variants[vKey].ingredients = e.target.value;
+            }
             saveState();
           }
         }, 350);
@@ -24380,6 +24692,14 @@ window.AuraApp = (() => {
     if ($('#bookRecipeEditId')) $('#bookRecipeEditId').value = '';
   };
 
+  const RECIPE_VARIANT_TABS = [
+    { key: 'original', label: 'الأصلية' },
+    { key: 'mine', label: 'نسختي (حسب بصمتي)' },
+    { key: 'husband', label: 'نسخة زوجي' },
+    { key: 'healthy', label: 'نسخة صحية' }
+  ];
+  const activeRecipeVariantMap = {};
+
   const renderRecipeBooks = () => {
     const spreadBox = $('#openBookSpreadContainer');
     if (!spreadBox) return;
@@ -24445,10 +24765,37 @@ window.AuraApp = (() => {
     }
 
     const rec = filtered[activeRecipeBookPage];
-    const ingList = String(rec.ingredients || '')
+    const activeVariant = activeRecipeVariantMap[rec.id] || 'original';
+    const variantData = activeVariant !== 'original' && rec.variants && rec.variants[activeVariant]
+      ? rec.variants[activeVariant]
+      : { ingredients: '', notes: '' };
+    const effectiveIngredients =
+      activeVariant === 'original'
+        ? String(rec.ingredients || '')
+        : String(variantData.ingredients || rec.ingredients || '');
+    const effectiveNotes =
+      activeVariant === 'original'
+        ? String(rec.notes || '')
+        : String(variantData.notes || '');
+    const activeVariantMeta = RECIPE_VARIANT_TABS.find((v) => v.key === activeVariant) || RECIPE_VARIANT_TABS[0];
+
+    const ingList = effectiveIngredients
       .split(/[،,\n]+/)
       .map((s) => s.trim())
       .filter(Boolean);
+
+    const variantSwitcherHtml = `
+      <div class="flex-gap mb-12 recipe-variant-switcher" role="tablist" aria-label="تعدد أذواق الوصفة" style="flex-wrap:wrap;">
+        ${RECIPE_VARIANT_TABS.map((v) => {
+          const isActive = v.key === activeVariant;
+          const hasCustom =
+            v.key !== 'original' &&
+            rec.variants &&
+            rec.variants[v.key] &&
+            (String(rec.variants[v.key].ingredients || '').trim() || String(rec.variants[v.key].notes || '').trim());
+          return `<button type="button" class="btn btn-sm ${isActive ? 'active-state btn-gold' : ''}" data-book-variant="${v.key}" data-book-variant-rec="${escapeHtml(rec.id)}">${escapeHtml(v.label)}${hasCustom ? ' •' : ''}</button>`;
+        }).join('')}
+      </div>`;
 
     spreadBox.innerHTML = `
       <div class="open-book-spread">
@@ -24470,12 +24817,27 @@ window.AuraApp = (() => {
             </div>
           </div>
 
+          ${variantSwitcherHtml}
+
           <div class="open-book-section">
-            <strong class="open-book-sec-label">🧺 المكونات</strong>
+            <strong class="open-book-sec-label">🧺 المكونات (${escapeHtml(activeVariantMeta.label)})</strong>
             ${
               ingList.length
                 ? `<ul class="open-book-ing-list">${ingList.map((i) => `<li>${escapeHtml(i)}</li>`).join('')}</ul>`
                 : '<p class="text-muted">لم تُسجّل مكونات بعد — اضغطي ✏️ لإضافتها.</p>'
+            }
+            ${
+              activeVariant !== 'original'
+                ? `<div class="mt-8">
+                    <textarea
+                      id="openBookVariantIngredientsInput"
+                      data-book-variant-rec-id="${escapeHtml(rec.id)}"
+                      class="open-book-margin-textarea"
+                      rows="3"
+                      placeholder="عدّلي مقادير (${escapeHtml(activeVariantMeta.label)}) هنا دون تكرار الوصفة (اتركيه فارغاً لاستخدام الأصلية)..."
+                    >${escapeHtml(variantData.ingredients || '')}</textarea>
+                  </div>`
+                : ''
             }
           </div>
 
@@ -24495,7 +24857,7 @@ window.AuraApp = (() => {
         <!-- Left Margin Page: Personal Notes & Tweaks -->
         <div class="open-book-page open-book-page-left">
           <div class="flex-between mb-8">
-            <strong class="open-book-sec-label">📝 هامش الملاحظات والتعديلات الشخصية</strong>
+            <strong class="open-book-sec-label">📝 هامش الملاحظات (${escapeHtml(activeVariantMeta.label)})</strong>
             <button type="button" class="btn btn-sm btn-gold" data-book-save-notes="${escapeHtml(rec.id)}">💾 حفظ الهامش</button>
           </div>
           <textarea
@@ -24503,10 +24865,10 @@ window.AuraApp = (() => {
             data-book-notes-rec-id="${escapeHtml(rec.id)}"
             class="open-book-margin-textarea"
             rows="7"
-            placeholder="دوّني تعديلاتكِ الخاصة هنا (تُحفظ تلقائياً ✨)..."
-          >${escapeHtml(rec.notes || '')}</textarea>
+            placeholder="دوّني ملاحظات وتعديلات (${escapeHtml(activeVariantMeta.label)}) هنا (تُحفظ تلقائياً ✨)..."
+          >${escapeHtml(effectiveNotes)}</textarea>
           <div class="text-muted mt-8" style="font-size:0.76rem;">
-            ✨ يُحفظ هامش الصفحة تلقائياً ضمن نسختكِ الاحتياطية والمزامنة السحابية.
+            ✨ يُحفظ هامش الصفحة وتعديلات كل ذوق تلقائياً ضمن نسختكِ الاحتياطية والمزامنة السحابية.
           </div>
         </div>
       </div>
@@ -25250,8 +25612,8 @@ window.AuraApp = (() => {
 ## 7. js/health-lifestyle.js
 
 - **المسار:** `js/health-lifestyle.js`
-- **الوصف:** الصحة والمكملات، اللياقة والمواعيد، الملابس والمكياج، الإلهام والأماكن، والمزامنة الصحية
-- **عدد الأسطر:** 4266 سطر | **الحجم:** 200.53 KB
+- **الوصف:** الصحة والمكملات، الربط ثنائي الاتجاه مع INCI Beauty، اللياقة والمواعيد، الملابس والمكياج، الإلهام، والمزامنة الصحية الآمنة
+- **عدد الأسطر:** 4447 سطر | **الحجم:** 208.33 KB
 
 ```javascript
 /* ==========================================================================
@@ -27568,11 +27930,12 @@ window.AuraApp = (() => {
     if ($('#firebaseApiKeyInput')) $('#firebaseApiKeyInput').value = cfg.apiKey || '';
     if ($('#supabaseUrlInput')) $('#supabaseUrlInput').value = sb.url || '';
     if ($('#supabaseAnonKeyInput')) $('#supabaseAnonKeyInput').value = sb.anonKey || '';
+    if ($('#supabaseSecretInput')) $('#supabaseSecretInput').value = sb.secret || '';
     if ($('#syncProfileBirthDateInput')) $('#syncProfileBirthDateInput').value = prof.birthDate || '';
     if ($('#syncProfileHeightInput')) $('#syncProfileHeightInput').value = prof.heightCm || '';
     if ($('#syncProfileTargetWeightInput')) $('#syncProfileTargetWeightInput').value = prof.targetWeight || '';
 
-    // Privacy PIN UI state
+    // Privacy PIN & Master Password UI state
     if ($('#privacyPinStatusBadge')) {
       $('#privacyPinStatusBadge').textContent = hasPin ? '🔒 مفعّل (4 أرقام)' : '🔓 غير مفعّل';
       $('#privacyPinStatusBadge').className = `badge ${hasPin ? 'badge-mint' : 'badge-sky'}`;
@@ -27580,32 +27943,47 @@ window.AuraApp = (() => {
     if ($('#privacyPinInput')) $('#privacyPinInput').value = '';
     if ($('#disablePrivacyPinBtn')) $('#disablePrivacyPinBtn').classList.toggle('hidden', !hasPin);
     if ($('#lockAppNowBtn')) $('#lockAppNowBtn').classList.toggle('hidden', !hasPin);
+
+    const hasMaster = App.isMasterPasswordConfigured ? App.isMasterPasswordConfigured(App.state.masterPasswordHash) : Boolean(App.state.masterPasswordHash);
+    if ($('#masterPasswordStatusBadge')) {
+      $('#masterPasswordStatusBadge').textContent = hasMaster ? '🔑 معيّنة (SHA-256)' : 'غير معيّنة';
+      $('#masterPasswordStatusBadge').className = `badge ${hasMaster ? 'badge-mint' : 'badge-sky'}`;
+    }
+    if ($('#masterPasswordInput')) $('#masterPasswordInput').value = '';
   };
 
 
   // =========================================================================
-  // Supabase Daily Health Sync (7-Day History + Today's Steps, Sleep & Water)
+  // Supabase Daily Health Sync & INCI Beauty Inbox Sync (No Hardcoded Keys)
   // =========================================================================
-  const DEFAULT_SUPABASE_URL = 'https://znpkpounwlsitjhrwfgm.supabase.co';
-  const DEFAULT_SUPABASE_KEY = 'sb_publishable_vmJdcvWGrl8hGdD-tkdRQA_vZHqIYCN';
+  const DEFAULT_SUPABASE_URL = '';
+  const DEFAULT_SUPABASE_KEY = '';
 
-  const getSupabaseEndpoint = () => {
+  const getSupabaseEndpoint = (tableName = 'daily_health') => {
     const cfg = App.state.supabaseConfig || {};
-    const rawUrl = (cfg.url || DEFAULT_SUPABASE_URL).trim().replace(/\/+$/, '');
-    const endpoint = rawUrl.includes('/rest/v1/') ? rawUrl : `${rawUrl}/rest/v1/daily_health`;
-    const key = (cfg.anonKey || DEFAULT_SUPABASE_KEY).trim();
-    return { endpoint, key };
+    const rawUrl = String(cfg.url || DEFAULT_SUPABASE_URL).trim().replace(/\/+$/, '');
+    const baseOrigin = rawUrl.includes('/rest/v1/') ? rawUrl.split('/rest/v1/')[0] : rawUrl;
+    const key = String(cfg.anonKey || DEFAULT_SUPABASE_KEY).trim();
+    const secret = String(cfg.secret || '').trim();
+    if (!baseOrigin || !key) return null;
+    const endpoint = `${baseOrigin}/rest/v1/${tableName}`;
+    return { endpoint, baseOrigin, key, secret };
   };
 
   const fetchHealthFromSupabase = async (manual = false) => {
     const syncBtns = [$('#syncHealthSupabaseBtn'), $('#qaSyncHealthBtn'), $('#overviewSyncHealthBtn'), $('#refreshWeeklyChartBtn')].filter(Boolean);
+    const ep = getSupabaseEndpoint('daily_health');
+    if (!ep) {
+      if (manual) showToast('⚙️ يرجى إدخال رابط ومفتاح Supabase في الإعدادات أولاً.');
+      return;
+    }
     if (manual) {
       syncBtns.forEach((b) => {
         b.disabled = true;
       });
     }
     try {
-      const { endpoint, key } = getSupabaseEndpoint();
+      const { endpoint, key, secret } = ep;
       const url = `${endpoint}?select=date,steps,sleep_hours,water_ml&order=date.desc&limit=7`;
       const res = await fetch(url, {
         method: 'GET',
@@ -27613,6 +27991,7 @@ window.AuraApp = (() => {
         headers: {
           apikey: key,
           Authorization: `Bearer ${key}`,
+          'x-auraflow-secret': secret || '',
           Accept: 'application/json'
         }
       });
@@ -27679,6 +28058,144 @@ window.AuraApp = (() => {
     } finally {
       if (manual) {
         syncBtns.forEach((b) => {
+          b.disabled = false;
+        });
+      }
+    }
+  };
+
+  // =========================================================================
+  // INCI Beauty Two-Way Sync (Copy Urticaria Triggers + Supabase `inci_inbox`)
+  // =========================================================================
+  const copyUrticariaTriggersToClipboard = async () => {
+    const sp = (App.state.health && App.state.health.skincareProtocol) || {};
+    const triggers = Array.isArray(sp.urticariaTriggers) && sp.urticariaTriggers.length
+      ? sp.urticariaTriggers
+      : ['العطور القوية (Fragrance)', 'الكحول المجفف (Alcohol Denat)', 'السلفات القاسية (SLS)'];
+    const text = `🛡️ مهيّجات الأرتيكاريا المطلوب تجنبها:\n- ${triggers.join('\n- ')}`;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      showToast(`📋 تم نسخ ${triggers.length} مهيّجات أرتيكاريا للحافظة — الصقيها للمطابقة في INCI Beauty ✨`);
+    } catch {
+      showToast('⚠️ تعذّر النسخ التلقائي للحافظة.');
+    }
+  };
+
+  const fetchInciInboxFromSupabase = async (manual = false) => {
+    const fetchBtns = $$('[data-inci-fetch-btn]');
+    const ep = getSupabaseEndpoint('inci_inbox');
+    if (!ep) {
+      if (manual) showToast('⚙️ يرجى إعداد رابط ومفتاح Supabase من الإعدادات أولاً.');
+      return { ok: false, count: 0 };
+    }
+    if (manual) {
+      fetchBtns.forEach((b) => {
+        b.disabled = true;
+      });
+    }
+    try {
+      const { endpoint, key, secret } = ep;
+      const headers = {
+        apikey: key,
+        Authorization: `Bearer ${key}`,
+        'x-auraflow-secret': secret || '',
+        Accept: 'application/json'
+      };
+      const res = await fetch(`${endpoint}?processed=eq.false&select=*`, {
+        method: 'GET',
+        cache: 'no-store',
+        headers
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const rows = await res.json();
+      if (!Array.isArray(rows) || rows.length === 0) {
+        if (manual) showToast('ℹ️ لا توجد منتجات جديدة واردة من INCI Beauty حالياً.');
+        return { ok: true, count: 0 };
+      }
+
+      if (!App.state.kitchen) App.state.kitchen = {};
+      if (!Array.isArray(App.state.kitchen.groceries)) App.state.kitchen.groceries = [];
+      if (!App.state.health) App.state.health = {};
+      if (!App.state.health.skincareProtocol) App.state.health.skincareProtocol = { activePlanFilter: 'all', plans: [], products: [], urticariaTriggers: [] };
+      if (!Array.isArray(App.state.health.skincareProtocol.products)) App.state.health.skincareProtocol.products = [];
+
+      let importedCount = 0;
+      for (const row of rows) {
+        if (!row) continue;
+        const productName = String(row.product_name || row.name || row.title || 'منتج من INCI Beauty').trim();
+        const dest = String(row.destination || 'skincare').trim().toLowerCase();
+        const safetyVal = String(row.safety || '').trim().toLowerCase() === 'caution' ? 'caution' : 'safe';
+
+        if (dest === 'grocery') {
+          App.state.kitchen.groceries.unshift({
+            id: `inci-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            text: productName,
+            owner: 'mine',
+            category: 'pharmacy',
+            done: false,
+            source: 'inci_beauty'
+          });
+        } else {
+          const defaultPlanId =
+            (App.state.health.skincareProtocol.plans && App.state.health.skincareProtocol.plans[0] && App.state.health.skincareProtocol.plans[0].id) ||
+            'plan-facehands';
+          App.state.health.skincareProtocol.products.unshift({
+            id: `inci-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            name: productName,
+            type: String(row.type || 'عناية INCI 🧴'),
+            planId: String(row.plan_id || defaultPlanId),
+            ingredient: String(row.ingredient || 'gentle'),
+            timing: String(row.timing || 'evening'),
+            urticariaSafety: safetyVal,
+            safety: safetyVal,
+            source: 'inci_beauty',
+            appliedDates: []
+          });
+        }
+
+        if (row.id !== undefined && row.id !== null) {
+          try {
+            await fetch(`${endpoint}?id=eq.${encodeURIComponent(row.id)}`, {
+              method: 'PATCH',
+              headers: {
+                ...headers,
+                'Content-Type': 'application/json',
+                Prefer: 'return=minimal'
+              },
+              body: JSON.stringify({ processed: true })
+            });
+          } catch (patchErr) {
+            console.warn('INCI inbox PATCH error:', patchErr);
+          }
+        }
+
+        importedCount += 1;
+        showToast(`✨ تم استلام ${productName} من INCI Beauty بنجاح!`);
+      }
+
+      if (importedCount > 0) {
+        saveState();
+        renderSkincareProtocol();
+        if (App.renderShoppingHub) App.renderShoppingHub();
+        if (App.renderKitchen) App.renderKitchen();
+      }
+      return { ok: true, count: importedCount };
+    } catch (err) {
+      console.warn('INCI inbox sync error:', err);
+      if (manual) showToast('⚠️ تعذّر جلب منتجات INCI Beauty من Supabase — تحققي من الاتصال ورمز الحماية.');
+      return { ok: false, count: 0 };
+    } finally {
+      if (manual) {
+        fetchBtns.forEach((b) => {
           b.disabled = false;
         });
       }
@@ -28123,7 +28640,8 @@ window.AuraApp = (() => {
 
       App.state.supabaseConfig = {
         url: ($('#supabaseUrlInput') && $('#supabaseUrlInput').value.trim()) || '',
-        anonKey: ($('#supabaseAnonKeyInput') && $('#supabaseAnonKeyInput').value.trim()) || ''
+        anonKey: ($('#supabaseAnonKeyInput') && $('#supabaseAnonKeyInput').value.trim()) || '',
+        secret: ($('#supabaseSecretInput') && $('#supabaseSecretInput').value.trim()) || ''
       };
 
       if ($('#syncProfileBirthDateInput') || $('#syncProfileHeightInput') || $('#syncProfileTargetWeightInput')) {
@@ -28144,10 +28662,10 @@ window.AuraApp = (() => {
     });
     $('#clearCloudCfgBtn').addEventListener('click', () => {
       if (window.AuraSync) window.AuraSync.saveCloudConfig(null);
-      App.state.supabaseConfig = { url: '', anonKey: '' };
+      App.state.supabaseConfig = { url: '', anonKey: '', secret: '' };
       saveState();
       renderSyncModal();
-      showToast('تم مسح إعدادات السحابة والعودة للإعدادات الافتراضية.');
+      showToast('تم مسح إعدادات السحابة بنجاح.');
     });
 
     // Full Cloud Sync Now Button (`auraflow_backup` + `daily_health`)
@@ -28249,6 +28767,30 @@ window.AuraApp = (() => {
         if (App.showPrivacyLock) App.showPrivacyLock(true);
       });
     }
+    if ($('#saveMasterPasswordBtn')) {
+      $('#saveMasterPasswordBtn').addEventListener('click', async () => {
+        const raw = ($('#masterPasswordInput') && $('#masterPasswordInput').value.trim()) || '';
+        if (raw.length < 6) {
+          return showToast('🗝️ يرجى إدخال كلمة مرور رئيسية من 6 أحرف على الأقل.');
+        }
+        App.state.masterPasswordHash = App.hashMasterPassword ? await App.hashMasterPassword(raw) : '';
+        if (App.resetPinFailCount) App.resetPinFailCount();
+        saveState();
+        renderSyncModal();
+        showToast('🗝️✨ تم حفظ كلمة المرور الرئيسية بصيغة مشفّرة (SHA-256) بنجاح!');
+      });
+    }
+
+    // INCI Beauty Pharmacy Companion Bars (Health & Shopping)
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-inci-copy-triggers]')) {
+        copyUrticariaTriggersToClipboard();
+        return;
+      }
+      if (e.target.closest('[data-inci-fetch-btn]')) {
+        fetchInciInboxFromSupabase(true);
+      }
+    });
 
     if (window.AuraSync && typeof window.AuraSync.onStatusChange === 'function') {
       window.AuraSync.onStatusChange((st) => {
@@ -29513,6 +30055,7 @@ window.AuraApp = (() => {
   App.renderVault = renderVault;
   App.renderSyncModal = renderSyncModal;
   App.fetchHealthFromSupabase = fetchHealthFromSupabase;
+  App.fetchInciInboxFromSupabase = fetchInciInboxFromSupabase;
 
   App.registerRenderer(renderHealth);
   App.registerRenderer(renderFitness);
@@ -30492,8 +31035,8 @@ window.AuraSpiritual = (() => {
 ## 9. sync.js
 
 - **المسار:** `sync.js`
-- **الوصف:** طبقة التخزين المحلي والمزامنة السحابية والترحيل الآمن للإعدادات وتصدير/استيراد JSON
-- **عدد الأسطر:** 1148 سطر | **الحجم:** 50.12 KB
+- **الوصف:** طبقة التخزين المحلي (SCHEMA_VERSION v8) والمزامنة السحابية المحمية بـ x-auraflow-secret وتصدير/استيراد JSON
+- **عدد الأسطر:** 1162 سطر | **الحجم:** 50.59 KB
 
 ```javascript
 /* ==========================================================================
@@ -30509,9 +31052,9 @@ window.AuraSync = (() => {
   const META_KEY = 'auraflow_sync_meta_v2';
   const CLOUD_CFG_KEY = 'auraflow_cloud_config_v1';
   const CLOUD_SYNC_KEY_STORAGE = 'auraflow_cloud_sync_key_v1';
-  const SCHEMA_VERSION = 7;
-  const DEFAULT_SUPABASE_URL = 'https://znpkpounwlsitjhrwfgm.supabase.co';
-  const DEFAULT_SUPABASE_KEY = 'sb_publishable_vmJdcvWGrl8hGdD-tkdRQA_vZHqIYCN';
+  const SCHEMA_VERSION = 8;
+  const DEFAULT_SUPABASE_URL = '';
+  const DEFAULT_SUPABASE_KEY = '';
   const SUPABASE_BACKUP_TABLE = 'auraflow_backup';
   const CLOUD_DEBOUNCE_MS = 3000;
 
@@ -30847,11 +31390,12 @@ window.AuraSync = (() => {
     }
 
     if (!merged.supabaseConfig || typeof merged.supabaseConfig !== 'object') {
-      merged.supabaseConfig = base.supabaseConfig || { url: '', anonKey: '' };
+      merged.supabaseConfig = base.supabaseConfig || { url: '', anonKey: '', secret: '' };
     } else {
       merged.supabaseConfig = {
         url: typeof merged.supabaseConfig.url === 'string' ? merged.supabaseConfig.url : '',
-        anonKey: typeof merged.supabaseConfig.anonKey === 'string' ? merged.supabaseConfig.anonKey : ''
+        anonKey: typeof merged.supabaseConfig.anonKey === 'string' ? merged.supabaseConfig.anonKey : '',
+        secret: typeof merged.supabaseConfig.secret === 'string' ? merged.supabaseConfig.secret : ''
       };
     }
 
@@ -31350,7 +31894,7 @@ window.AuraSync = (() => {
       merged.collapsedCards = { ...(base.collapsedCards || {}) };
     }
 
-    // Ensure Optional 4-Digit Privacy PIN (`privacyPin`) stays intact (supports hashed & legacy 4-digit)
+    // Ensure Optional 4-Digit Privacy PIN (`privacyPin`) & Master Password Hash (`masterPasswordHash`) stay intact
     const pinStr = typeof merged.privacyPin === 'string' ? merged.privacyPin : '';
     const isValidPin =
       pinStr === '' ||
@@ -31359,6 +31903,15 @@ window.AuraSync = (() => {
       /^h1:[a-z0-9]+$/i.test(pinStr);
     if (!isValidPin) {
       merged.privacyPin = '';
+    }
+
+    const masterStr = typeof merged.masterPasswordHash === 'string' ? merged.masterPasswordHash : '';
+    const isValidMaster =
+      masterStr === '' ||
+      /^sha256:[a-f0-9]{64}$/i.test(masterStr) ||
+      /^h1:[a-z0-9]+$/i.test(masterStr);
+    if (!isValidMaster) {
+      merged.masterPasswordHash = '';
     }
 
     // Ensure Auto Daily Reset fields (`lastActiveDate` & `dailyArchive`) stay intact
@@ -31393,13 +31946,15 @@ window.AuraSync = (() => {
 
   const getSupabaseBackupEndpoint = (state) => {
     const cfg = (state && state.supabaseConfig) || {};
-    const rawUrl = String(cfg.url || DEFAULT_SUPABASE_URL).trim().replace(/\/+$/, '');
+    const rawUrl = String(cfg.url || '').trim().replace(/\/+$/, '');
     const baseOrigin = rawUrl.includes('/rest/v1/') ? rawUrl.split('/rest/v1/')[0] : rawUrl;
-    const key = String(cfg.anonKey || DEFAULT_SUPABASE_KEY).trim();
+    const key = String(cfg.anonKey || '').trim();
+    const secret = String(cfg.secret || '').trim();
     if (!baseOrigin || !key) return null;
     return {
       endpoint: `${baseOrigin}/rest/v1/${SUPABASE_BACKUP_TABLE}`,
-      key
+      key,
+      secret
     };
   };
 
@@ -31421,6 +31976,7 @@ window.AuraSync = (() => {
         headers: {
           apikey: ep.key,
           Authorization: `Bearer ${ep.key}`,
+          'x-auraflow-secret': ep.secret || '',
           'Content-Type': 'application/json',
           Prefer: 'resolution=merge-duplicates,return=minimal'
         },
@@ -31477,6 +32033,7 @@ window.AuraSync = (() => {
         headers: {
           apikey: ep.key,
           Authorization: `Bearer ${ep.key}`,
+          'x-auraflow-secret': ep.secret || '',
           Accept: 'application/json'
         }
       });
@@ -31649,11 +32206,11 @@ window.AuraSync = (() => {
 ## 10. sw.js
 
 - **المسار:** `sw.js`
-- **الوصف:** ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v47)
+- **الوصف:** ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v48)
 - **عدد الأسطر:** 58 سطر | **الحجم:** 1.48 KB
 
 ```javascript
-const CACHE_NAME = 'auraflow-cache-v47';
+const CACHE_NAME = 'auraflow-cache-v48';
 const STATIC_ASSETS = [
   './',
   './index.html',

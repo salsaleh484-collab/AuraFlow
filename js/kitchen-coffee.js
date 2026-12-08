@@ -1774,7 +1774,9 @@
     if (App.startFloatingTimer) {
       App.startFloatingTimer(`☕🍫 استراحة دافئة: ${drink}`, 15 * 60, null, { category: 'cooking' });
     }
-    renderAll();
+    renderKitchen();
+    if (App.renderOverview) App.renderOverview();
+    if (App.renderPlanner) App.renderPlanner();
     showToast('☕🍫🐼 بدأت استراحتكِ الدافئة (15 دقيقة) +8 نقاط عناية بالذات!');
 
     cozyBreakInterval = setInterval(() => {
@@ -3200,7 +3202,9 @@
         awardPickyBonus(pe, `إنجاز غذائي رائع ❤️: أعجبتني "${item.name}" وانتقلت لأكلات أدمن عليها (+10 نقاط مكافأة)!`);
         saveState();
         burstSparkles(e.clientX, e.clientY);
-        renderAll();
+        renderKitchen();
+        if (App.renderOverview) App.renderOverview();
+        if (App.renderPlanner) App.renderPlanner();
         showToast(`❤️🎉 مبروك! تم نقل "${item.name}" لأدمن عليها وحصلتِ على +10 نقاط مكافأة!`);
       } else if (t.dataset.moveChallengeDisliked) {
         const pe = ensurePickyState();
@@ -3220,7 +3224,9 @@
         awardPickyBonus(pe, `تحدي الخضار والفواكه 🥦❤️: أعجبني "${item.name}" وانتقل لأدمن عليها (+10 نقاط مكافأة)!`);
         saveState();
         burstSparkles(e.clientX, e.clientY);
-        renderAll();
+        renderKitchen();
+        if (App.renderOverview) App.renderOverview();
+        if (App.renderPlanner) App.renderPlanner();
         showToast(`❤️🎉 رائع! تم نقل "${item.name}" لأدمن عليها وحصلتِ على +10 نقاط مكافأة!`);
       } else if (t.dataset.moveProduceDisliked) {
         const pe = ensurePickyState();
@@ -3264,7 +3270,9 @@
           App.state.weeklyPoints = Math.min(100, (App.state.weeklyPoints || 0) + 10);
           saveState();
           burstSparkles(e.clientX, e.clientY);
-          renderAll();
+          renderKitchen();
+          if (App.renderOverview) App.renderOverview();
+          if (App.renderPlanner) App.renderPlanner();
           showToast(`🥦🎉 رائع! جربتِ "${item.name}" بنجاح (+10 نقاط مكافأة)!`);
         }
       } else if (t.dataset.delProduce) {
@@ -3637,6 +3645,17 @@
 
     if ($('#openBookSpreadContainer')) {
       $('#openBookSpreadContainer').addEventListener('click', (e) => {
+        const variantBtn = e.target.closest('[data-book-variant]');
+        if (variantBtn) {
+          const recId = variantBtn.dataset.bookVariantRec;
+          const vKey = variantBtn.dataset.bookVariant || 'original';
+          if (recId) {
+            activeRecipeVariantMap[recId] = vKey;
+            renderRecipeBooks();
+          }
+          return;
+        }
+
         const editBtn = e.target.closest('[data-book-edit]');
         if (editBtn) {
           const books = ensureRecipeBooksState();
@@ -3649,11 +3668,16 @@
         if (grocBtn) {
           const books = ensureRecipeBooksState();
           const rec = (books[activeRecipeBookKey] || []).find((r) => String(r.id) === grocBtn.dataset.bookGroceries);
-          if (!rec || !rec.ingredients) {
+          const vKey = rec ? (activeRecipeVariantMap[rec.id] || 'original') : 'original';
+          const activeIng =
+            rec && vKey !== 'original' && rec.variants && rec.variants[vKey] && rec.variants[vKey].ingredients
+              ? rec.variants[vKey].ingredients
+              : rec && rec.ingredients;
+          if (!rec || !activeIng) {
             showToast('أضيفي مكونات لهذه الوصفة أولاً لإرسالها للمقاضي 🛒');
             return;
           }
-          const parts = rec.ingredients
+          const parts = activeIng
             .split(/[،,\n]+/)
             .map((s) => s.trim())
             .filter(Boolean);
@@ -3701,24 +3725,45 @@
           const books = ensureRecipeBooksState();
           const rec = (books[activeRecipeBookKey] || []).find((r) => String(r.id) === saveMarginBtn.dataset.bookSaveNotes);
           const ta = $('#openBookMarginNotesInput');
-          if (rec && ta) {
-            rec.notes = ta.value.trim();
+          const ingTa = $('#openBookVariantIngredientsInput');
+          if (rec) {
+            const vKey = activeRecipeVariantMap[rec.id] || 'original';
+            if (vKey === 'original') {
+              if (ta) rec.notes = ta.value.trim();
+            } else {
+              if (!rec.variants || typeof rec.variants !== 'object') rec.variants = {};
+              if (!rec.variants[vKey]) rec.variants[vKey] = { ingredients: '', notes: '' };
+              if (ta) rec.variants[vKey].notes = ta.value.trim();
+              if (ingTa) rec.variants[vKey].ingredients = ingTa.value.trim();
+            }
             saveState();
-            showToast('📝 تم حفظ ملاحظاتكِ الشخصية في هامش الصفحة ✨');
+            renderRecipeBooks();
+            showToast('📝 تم حفظ تعديلات هذه النسخة بنجاح ✨');
           }
         }
       });
       let marginAutoSaveTimer = null;
       $('#openBookSpreadContainer').addEventListener('input', (e) => {
-        if (!e.target || e.target.id !== 'openBookMarginNotesInput') return;
-        const recId = e.target.dataset.bookNotesRecId;
+        if (!e.target) return;
+        const isNotes = e.target.id === 'openBookMarginNotesInput';
+        const isVarIng = e.target.id === 'openBookVariantIngredientsInput';
+        if (!isNotes && !isVarIng) return;
+        const recId = e.target.dataset.bookNotesRecId || e.target.dataset.bookVariantRecId;
         if (!recId) return;
         clearTimeout(marginAutoSaveTimer);
         marginAutoSaveTimer = setTimeout(() => {
           const books = ensureRecipeBooksState();
           const rec = (books[activeRecipeBookKey] || []).find((r) => String(r.id) === recId);
           if (rec) {
-            rec.notes = e.target.value;
+            const vKey = activeRecipeVariantMap[rec.id] || 'original';
+            if (vKey === 'original' && isNotes) {
+              rec.notes = e.target.value;
+            } else if (vKey !== 'original') {
+              if (!rec.variants || typeof rec.variants !== 'object') rec.variants = {};
+              if (!rec.variants[vKey]) rec.variants[vKey] = { ingredients: '', notes: '' };
+              if (isNotes) rec.variants[vKey].notes = e.target.value;
+              if (isVarIng) rec.variants[vKey].ingredients = e.target.value;
+            }
             saveState();
           }
         }, 350);
@@ -4074,6 +4119,14 @@
     if ($('#bookRecipeEditId')) $('#bookRecipeEditId').value = '';
   };
 
+  const RECIPE_VARIANT_TABS = [
+    { key: 'original', label: 'الأصلية' },
+    { key: 'mine', label: 'نسختي (حسب بصمتي)' },
+    { key: 'husband', label: 'نسخة زوجي' },
+    { key: 'healthy', label: 'نسخة صحية' }
+  ];
+  const activeRecipeVariantMap = {};
+
   const renderRecipeBooks = () => {
     const spreadBox = $('#openBookSpreadContainer');
     if (!spreadBox) return;
@@ -4139,10 +4192,37 @@
     }
 
     const rec = filtered[activeRecipeBookPage];
-    const ingList = String(rec.ingredients || '')
+    const activeVariant = activeRecipeVariantMap[rec.id] || 'original';
+    const variantData = activeVariant !== 'original' && rec.variants && rec.variants[activeVariant]
+      ? rec.variants[activeVariant]
+      : { ingredients: '', notes: '' };
+    const effectiveIngredients =
+      activeVariant === 'original'
+        ? String(rec.ingredients || '')
+        : String(variantData.ingredients || rec.ingredients || '');
+    const effectiveNotes =
+      activeVariant === 'original'
+        ? String(rec.notes || '')
+        : String(variantData.notes || '');
+    const activeVariantMeta = RECIPE_VARIANT_TABS.find((v) => v.key === activeVariant) || RECIPE_VARIANT_TABS[0];
+
+    const ingList = effectiveIngredients
       .split(/[،,\n]+/)
       .map((s) => s.trim())
       .filter(Boolean);
+
+    const variantSwitcherHtml = `
+      <div class="flex-gap mb-12 recipe-variant-switcher" role="tablist" aria-label="تعدد أذواق الوصفة" style="flex-wrap:wrap;">
+        ${RECIPE_VARIANT_TABS.map((v) => {
+          const isActive = v.key === activeVariant;
+          const hasCustom =
+            v.key !== 'original' &&
+            rec.variants &&
+            rec.variants[v.key] &&
+            (String(rec.variants[v.key].ingredients || '').trim() || String(rec.variants[v.key].notes || '').trim());
+          return `<button type="button" class="btn btn-sm ${isActive ? 'active-state btn-gold' : ''}" data-book-variant="${v.key}" data-book-variant-rec="${escapeHtml(rec.id)}">${escapeHtml(v.label)}${hasCustom ? ' •' : ''}</button>`;
+        }).join('')}
+      </div>`;
 
     spreadBox.innerHTML = `
       <div class="open-book-spread">
@@ -4164,12 +4244,27 @@
             </div>
           </div>
 
+          ${variantSwitcherHtml}
+
           <div class="open-book-section">
-            <strong class="open-book-sec-label">🧺 المكونات</strong>
+            <strong class="open-book-sec-label">🧺 المكونات (${escapeHtml(activeVariantMeta.label)})</strong>
             ${
               ingList.length
                 ? `<ul class="open-book-ing-list">${ingList.map((i) => `<li>${escapeHtml(i)}</li>`).join('')}</ul>`
                 : '<p class="text-muted">لم تُسجّل مكونات بعد — اضغطي ✏️ لإضافتها.</p>'
+            }
+            ${
+              activeVariant !== 'original'
+                ? `<div class="mt-8">
+                    <textarea
+                      id="openBookVariantIngredientsInput"
+                      data-book-variant-rec-id="${escapeHtml(rec.id)}"
+                      class="open-book-margin-textarea"
+                      rows="3"
+                      placeholder="عدّلي مقادير (${escapeHtml(activeVariantMeta.label)}) هنا دون تكرار الوصفة (اتركيه فارغاً لاستخدام الأصلية)..."
+                    >${escapeHtml(variantData.ingredients || '')}</textarea>
+                  </div>`
+                : ''
             }
           </div>
 
@@ -4189,7 +4284,7 @@
         <!-- Left Margin Page: Personal Notes & Tweaks -->
         <div class="open-book-page open-book-page-left">
           <div class="flex-between mb-8">
-            <strong class="open-book-sec-label">📝 هامش الملاحظات والتعديلات الشخصية</strong>
+            <strong class="open-book-sec-label">📝 هامش الملاحظات (${escapeHtml(activeVariantMeta.label)})</strong>
             <button type="button" class="btn btn-sm btn-gold" data-book-save-notes="${escapeHtml(rec.id)}">💾 حفظ الهامش</button>
           </div>
           <textarea
@@ -4197,10 +4292,10 @@
             data-book-notes-rec-id="${escapeHtml(rec.id)}"
             class="open-book-margin-textarea"
             rows="7"
-            placeholder="دوّني تعديلاتكِ الخاصة هنا (تُحفظ تلقائياً ✨)..."
-          >${escapeHtml(rec.notes || '')}</textarea>
+            placeholder="دوّني ملاحظات وتعديلات (${escapeHtml(activeVariantMeta.label)}) هنا (تُحفظ تلقائياً ✨)..."
+          >${escapeHtml(effectiveNotes)}</textarea>
           <div class="text-muted mt-8" style="font-size:0.76rem;">
-            ✨ يُحفظ هامش الصفحة تلقائياً ضمن نسختكِ الاحتياطية والمزامنة السحابية.
+            ✨ يُحفظ هامش الصفحة وتعديلات كل ذوق تلقائياً ضمن نسختكِ الاحتياطية والمزامنة السحابية.
           </div>
         </div>
       </div>

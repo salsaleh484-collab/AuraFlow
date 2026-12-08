@@ -2705,6 +2705,21 @@
             </div>
           </div>
 
+          <!-- INCI Beauty Pharmacy Companion Bar (Two-Way Sync) -->
+          <div class="glass-card-inner mb-12 inci-companion-bar" id="shoppingInciCompanionBar">
+            <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong>📱 رفيق الصيدلية (INCI Beauty)</strong>
+                <div class="text-muted" style="font-size:0.78rem;">فحص مكونات منتجات الصيدلية والعناية واستقبالها تلقائياً في مقاضيكِ</div>
+              </div>
+              <div class="flex-gap" style="flex-wrap:wrap;">
+                <a href="https://incibeauty.com" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-gold" data-inci-open-btn>📷 فتح تطبيق INCI Beauty</a>
+                <button type="button" class="btn btn-sm btn-peach" data-inci-copy-triggers>📋 نسخ مهيّجات الأرتيكاريا للمطابقة</button>
+                <button type="button" class="btn btn-sm btn-sky" data-inci-fetch-btn>🔄 جلب منتجات INCI الواردة</button>
+              </div>
+            </div>
+          </div>
+
           <!-- Category Filter Bar with Live Counts -->
           <div class="flex-gap mb-12" id="shopCategoryFilterBar">
             <button type="button" class="btn btn-sm active-state" data-shop-cat="all">الكل <span class="shop-cat-cnt" data-cat-cnt="all">0</span></button>
@@ -3064,6 +3079,21 @@
             </div>
             <div class="skincare-goal-buttons" id="skincareGoalButtons"></div>
             <div class="skincare-goal-detail hidden mt-12" id="skincareGoalDetailPanel" aria-live="polite"></div>
+          </div>
+
+          <!-- INCI Beauty Pharmacy Companion Bar (Two-Way Sync) -->
+          <div class="glass-card-inner mb-12 inci-companion-bar" id="healthInciCompanionBar">
+            <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong>📱 رفيق الصيدلية (INCI Beauty)</strong>
+                <div class="text-muted" style="font-size:0.78rem;">افحصي مكونات أي منتج وانسخي مهيّجات الأرتيكاريا أو اجلبي المنتجات الواردة تلقائياً</div>
+              </div>
+              <div class="flex-gap" style="flex-wrap:wrap;">
+                <a href="https://incibeauty.com" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-gold" data-inci-open-btn>📷 فتح تطبيق INCI Beauty</a>
+                <button type="button" class="btn btn-sm btn-peach" data-inci-copy-triggers>📋 نسخ مهيّجات الأرتيكاريا للمطابقة</button>
+                <button type="button" class="btn btn-sm btn-sky" data-inci-fetch-btn>🔄 جلب منتجات INCI الواردة</button>
+              </div>
+            </div>
           </div>
 
           <!-- Urticaria Triggers / Irritants Guard List -->
@@ -4007,9 +4037,10 @@
           </div>
         </div>
 
-        <strong style="font-size:0.9rem;">⌚ ربط صحة الآيفون السحابي (Supabase `daily_health`)</strong>
+        <strong style="font-size:0.9rem;">⌚ ربط صحة الآيفون السحابي (Supabase `daily_health` و`inci_inbox`)</strong>
         <input type="text" id="supabaseUrlInput" placeholder="Supabase Project URL (مثلاً: https://xxxx.supabase.co)" dir="ltr" />
         <input type="text" id="supabaseAnonKeyInput" placeholder="Supabase Anon / Publishable Key" dir="ltr" />
+        <input type="password" id="supabaseSecretInput" placeholder="رمز الحماية السحابي (x-auraflow-secret)" dir="ltr" autocomplete="off" />
 
         <strong style="font-size:0.9rem; margin-top:6px;">🧬 بياناتي الحيوية والشخصية</strong>
         <div class="form-row">
@@ -4043,9 +4074,22 @@
           <input type="password" id="privacyPinInput" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="أدخلي 4 أرقام (مثلاً: 1234)" autocomplete="off" dir="ltr" />
           <button type="button" class="btn btn-sm btn-mint" id="savePrivacyPinBtn" style="flex:0 0 auto;">🔒 حفظ / تفعيل</button>
         </div>
-        <div class="flex-gap">
+        <div class="flex-gap mb-12">
           <button type="button" class="btn btn-sm btn-sky hidden" id="lockAppNowBtn">🛡️ قفل الشاشة الآن</button>
           <button type="button" class="btn btn-sm btn-danger-soft hidden" id="disablePrivacyPinBtn">🔓 إلغاء القفل</button>
+        </div>
+
+        <div class="divider"></div>
+        <div class="flex-between mb-8">
+          <strong style="font-size:0.88rem;">🗝️ كلمة المرور الرئيسية (Master Password)</strong>
+          <span class="badge badge-sky" id="masterPasswordStatusBadge">غير معيّنة</span>
+        </div>
+        <p class="text-muted mb-8" style="font-size:0.78rem;">
+          تُشفّر محلياً بـ SHA-256 وتُستخدم لفتح التطبيق وتصفير المحاولات تلقائياً عند إدخال PIN خاطئ 3 مرات متتالية أو عند نسيانه.
+        </p>
+        <div class="form-row">
+          <input type="password" id="masterPasswordInput" placeholder="أدخلي كلمة مرور رئيسية (6 أحرف على الأقل)" autocomplete="new-password" dir="ltr" />
+          <button type="button" class="btn btn-sm btn-gold" id="saveMasterPasswordBtn" style="flex:0 0 auto;">🔑 حفظ كلمة المرور</button>
         </div>
       </div>
 
@@ -4449,27 +4493,38 @@
     <div class="glass-card featured privacy-lock-card">
       <div class="privacy-lock-emblem">🔒</div>
       <h2 class="brand-title" style="font-size:1.5rem; margin-bottom:4px;">AuraFlow</h2>
-      <p class="text-muted mb-12">أدخلي رمز الخصوصية المكوّن من 4 أرقام لفتح لوحتكِ ✨</p>
-      <div class="pin-dots-row" id="pinDotsRow" aria-hidden="true">
-        <span class="pin-dot"></span>
-        <span class="pin-dot"></span>
-        <span class="pin-dot"></span>
-        <span class="pin-dot"></span>
+      <div id="pinLockSection">
+        <p class="text-muted mb-12" id="pinLockSubtitle">أدخلي رمز الخصوصية المكوّن من 4 أرقام لفتح لوحتكِ ✨</p>
+        <div class="pin-dots-row" id="pinDotsRow" aria-hidden="true">
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+        </div>
+        <div class="pin-error-msg" id="pinErrorMsg" aria-live="polite"></div>
+        <div class="pin-keypad" id="pinKeypad" dir="ltr">
+          <button type="button" class="pin-key" data-pin-digit="1">1</button>
+          <button type="button" class="pin-key" data-pin-digit="2">2</button>
+          <button type="button" class="pin-key" data-pin-digit="3">3</button>
+          <button type="button" class="pin-key" data-pin-digit="4">4</button>
+          <button type="button" class="pin-key" data-pin-digit="5">5</button>
+          <button type="button" class="pin-key" data-pin-digit="6">6</button>
+          <button type="button" class="pin-key" data-pin-digit="7">7</button>
+          <button type="button" class="pin-key" data-pin-digit="8">8</button>
+          <button type="button" class="pin-key" data-pin-digit="9">9</button>
+          <button type="button" class="pin-key pin-key-util" data-pin-action="clear">مسح</button>
+          <button type="button" class="pin-key" data-pin-digit="0">0</button>
+          <button type="button" class="pin-key pin-key-util" data-pin-action="back">⌫</button>
+        </div>
+        <button type="button" class="btn btn-sm mt-12" id="forgotPinShowMasterBtn" style="width:100%;">🔑 نسيت الـ PIN؟ الفتح بكلمة المرور الرئيسية</button>
       </div>
-      <div class="pin-error-msg" id="pinErrorMsg" aria-live="polite"></div>
-      <div class="pin-keypad" id="pinKeypad" dir="ltr">
-        <button type="button" class="pin-key" data-pin-digit="1">1</button>
-        <button type="button" class="pin-key" data-pin-digit="2">2</button>
-        <button type="button" class="pin-key" data-pin-digit="3">3</button>
-        <button type="button" class="pin-key" data-pin-digit="4">4</button>
-        <button type="button" class="pin-key" data-pin-digit="5">5</button>
-        <button type="button" class="pin-key" data-pin-digit="6">6</button>
-        <button type="button" class="pin-key" data-pin-digit="7">7</button>
-        <button type="button" class="pin-key" data-pin-digit="8">8</button>
-        <button type="button" class="pin-key" data-pin-digit="9">9</button>
-        <button type="button" class="pin-key pin-key-util" data-pin-action="clear">مسح</button>
-        <button type="button" class="pin-key" data-pin-digit="0">0</button>
-        <button type="button" class="pin-key pin-key-util" data-pin-action="back">⌫</button>
+
+      <div id="masterPasswordLockSection" class="hidden">
+        <p class="text-muted mb-8" id="masterLockReasonMsg" style="font-size:0.85rem;">أدخلي كلمة المرور الرئيسية لفتح التطبيق وتصفير محاولات الـ PIN 🔑</p>
+        <div class="pin-error-msg mb-8" id="masterLockErrorMsg" aria-live="polite"></div>
+        <input type="password" id="masterPasswordUnlockInput" placeholder="كلمة المرور الرئيسية (Master Password)" autocomplete="off" dir="ltr" class="mb-8" style="width:100%;" />
+        <button type="button" class="btn btn-primary" id="unlockWithMasterPasswordBtn" style="width:100%;">🔓 فتح التطبيق وتصفير المحاولات</button>
+        <button type="button" class="btn btn-sm mt-8 hidden" id="backToPinKeypadBtn" style="width:100%;">🔢 العودة للوحة الـ PIN</button>
       </div>
     </div>
   </div>

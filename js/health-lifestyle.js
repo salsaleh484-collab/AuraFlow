@@ -2312,11 +2312,12 @@
     if ($('#firebaseApiKeyInput')) $('#firebaseApiKeyInput').value = cfg.apiKey || '';
     if ($('#supabaseUrlInput')) $('#supabaseUrlInput').value = sb.url || '';
     if ($('#supabaseAnonKeyInput')) $('#supabaseAnonKeyInput').value = sb.anonKey || '';
+    if ($('#supabaseSecretInput')) $('#supabaseSecretInput').value = sb.secret || '';
     if ($('#syncProfileBirthDateInput')) $('#syncProfileBirthDateInput').value = prof.birthDate || '';
     if ($('#syncProfileHeightInput')) $('#syncProfileHeightInput').value = prof.heightCm || '';
     if ($('#syncProfileTargetWeightInput')) $('#syncProfileTargetWeightInput').value = prof.targetWeight || '';
 
-    // Privacy PIN UI state
+    // Privacy PIN & Master Password UI state
     if ($('#privacyPinStatusBadge')) {
       $('#privacyPinStatusBadge').textContent = hasPin ? '🔒 مفعّل (4 أرقام)' : '🔓 غير مفعّل';
       $('#privacyPinStatusBadge').className = `badge ${hasPin ? 'badge-mint' : 'badge-sky'}`;
@@ -2324,32 +2325,47 @@
     if ($('#privacyPinInput')) $('#privacyPinInput').value = '';
     if ($('#disablePrivacyPinBtn')) $('#disablePrivacyPinBtn').classList.toggle('hidden', !hasPin);
     if ($('#lockAppNowBtn')) $('#lockAppNowBtn').classList.toggle('hidden', !hasPin);
+
+    const hasMaster = App.isMasterPasswordConfigured ? App.isMasterPasswordConfigured(App.state.masterPasswordHash) : Boolean(App.state.masterPasswordHash);
+    if ($('#masterPasswordStatusBadge')) {
+      $('#masterPasswordStatusBadge').textContent = hasMaster ? '🔑 معيّنة (SHA-256)' : 'غير معيّنة';
+      $('#masterPasswordStatusBadge').className = `badge ${hasMaster ? 'badge-mint' : 'badge-sky'}`;
+    }
+    if ($('#masterPasswordInput')) $('#masterPasswordInput').value = '';
   };
 
 
   // =========================================================================
-  // Supabase Daily Health Sync (7-Day History + Today's Steps, Sleep & Water)
+  // Supabase Daily Health Sync & INCI Beauty Inbox Sync (No Hardcoded Keys)
   // =========================================================================
-  const DEFAULT_SUPABASE_URL = 'https://znpkpounwlsitjhrwfgm.supabase.co';
-  const DEFAULT_SUPABASE_KEY = 'sb_publishable_vmJdcvWGrl8hGdD-tkdRQA_vZHqIYCN';
+  const DEFAULT_SUPABASE_URL = '';
+  const DEFAULT_SUPABASE_KEY = '';
 
-  const getSupabaseEndpoint = () => {
+  const getSupabaseEndpoint = (tableName = 'daily_health') => {
     const cfg = App.state.supabaseConfig || {};
-    const rawUrl = (cfg.url || DEFAULT_SUPABASE_URL).trim().replace(/\/+$/, '');
-    const endpoint = rawUrl.includes('/rest/v1/') ? rawUrl : `${rawUrl}/rest/v1/daily_health`;
-    const key = (cfg.anonKey || DEFAULT_SUPABASE_KEY).trim();
-    return { endpoint, key };
+    const rawUrl = String(cfg.url || DEFAULT_SUPABASE_URL).trim().replace(/\/+$/, '');
+    const baseOrigin = rawUrl.includes('/rest/v1/') ? rawUrl.split('/rest/v1/')[0] : rawUrl;
+    const key = String(cfg.anonKey || DEFAULT_SUPABASE_KEY).trim();
+    const secret = String(cfg.secret || '').trim();
+    if (!baseOrigin || !key) return null;
+    const endpoint = `${baseOrigin}/rest/v1/${tableName}`;
+    return { endpoint, baseOrigin, key, secret };
   };
 
   const fetchHealthFromSupabase = async (manual = false) => {
     const syncBtns = [$('#syncHealthSupabaseBtn'), $('#qaSyncHealthBtn'), $('#overviewSyncHealthBtn'), $('#refreshWeeklyChartBtn')].filter(Boolean);
+    const ep = getSupabaseEndpoint('daily_health');
+    if (!ep) {
+      if (manual) showToast('⚙️ يرجى إدخال رابط ومفتاح Supabase في الإعدادات أولاً.');
+      return;
+    }
     if (manual) {
       syncBtns.forEach((b) => {
         b.disabled = true;
       });
     }
     try {
-      const { endpoint, key } = getSupabaseEndpoint();
+      const { endpoint, key, secret } = ep;
       const url = `${endpoint}?select=date,steps,sleep_hours,water_ml&order=date.desc&limit=7`;
       const res = await fetch(url, {
         method: 'GET',
@@ -2357,6 +2373,7 @@
         headers: {
           apikey: key,
           Authorization: `Bearer ${key}`,
+          'x-auraflow-secret': secret || '',
           Accept: 'application/json'
         }
       });
@@ -2423,6 +2440,144 @@
     } finally {
       if (manual) {
         syncBtns.forEach((b) => {
+          b.disabled = false;
+        });
+      }
+    }
+  };
+
+  // =========================================================================
+  // INCI Beauty Two-Way Sync (Copy Urticaria Triggers + Supabase `inci_inbox`)
+  // =========================================================================
+  const copyUrticariaTriggersToClipboard = async () => {
+    const sp = (App.state.health && App.state.health.skincareProtocol) || {};
+    const triggers = Array.isArray(sp.urticariaTriggers) && sp.urticariaTriggers.length
+      ? sp.urticariaTriggers
+      : ['العطور القوية (Fragrance)', 'الكحول المجفف (Alcohol Denat)', 'السلفات القاسية (SLS)'];
+    const text = `🛡️ مهيّجات الأرتيكاريا المطلوب تجنبها:\n- ${triggers.join('\n- ')}`;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      showToast(`📋 تم نسخ ${triggers.length} مهيّجات أرتيكاريا للحافظة — الصقيها للمطابقة في INCI Beauty ✨`);
+    } catch {
+      showToast('⚠️ تعذّر النسخ التلقائي للحافظة.');
+    }
+  };
+
+  const fetchInciInboxFromSupabase = async (manual = false) => {
+    const fetchBtns = $$('[data-inci-fetch-btn]');
+    const ep = getSupabaseEndpoint('inci_inbox');
+    if (!ep) {
+      if (manual) showToast('⚙️ يرجى إعداد رابط ومفتاح Supabase من الإعدادات أولاً.');
+      return { ok: false, count: 0 };
+    }
+    if (manual) {
+      fetchBtns.forEach((b) => {
+        b.disabled = true;
+      });
+    }
+    try {
+      const { endpoint, key, secret } = ep;
+      const headers = {
+        apikey: key,
+        Authorization: `Bearer ${key}`,
+        'x-auraflow-secret': secret || '',
+        Accept: 'application/json'
+      };
+      const res = await fetch(`${endpoint}?processed=eq.false&select=*`, {
+        method: 'GET',
+        cache: 'no-store',
+        headers
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const rows = await res.json();
+      if (!Array.isArray(rows) || rows.length === 0) {
+        if (manual) showToast('ℹ️ لا توجد منتجات جديدة واردة من INCI Beauty حالياً.');
+        return { ok: true, count: 0 };
+      }
+
+      if (!App.state.kitchen) App.state.kitchen = {};
+      if (!Array.isArray(App.state.kitchen.groceries)) App.state.kitchen.groceries = [];
+      if (!App.state.health) App.state.health = {};
+      if (!App.state.health.skincareProtocol) App.state.health.skincareProtocol = { activePlanFilter: 'all', plans: [], products: [], urticariaTriggers: [] };
+      if (!Array.isArray(App.state.health.skincareProtocol.products)) App.state.health.skincareProtocol.products = [];
+
+      let importedCount = 0;
+      for (const row of rows) {
+        if (!row) continue;
+        const productName = String(row.product_name || row.name || row.title || 'منتج من INCI Beauty').trim();
+        const dest = String(row.destination || 'skincare').trim().toLowerCase();
+        const safetyVal = String(row.safety || '').trim().toLowerCase() === 'caution' ? 'caution' : 'safe';
+
+        if (dest === 'grocery') {
+          App.state.kitchen.groceries.unshift({
+            id: `inci-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            text: productName,
+            owner: 'mine',
+            category: 'pharmacy',
+            done: false,
+            source: 'inci_beauty'
+          });
+        } else {
+          const defaultPlanId =
+            (App.state.health.skincareProtocol.plans && App.state.health.skincareProtocol.plans[0] && App.state.health.skincareProtocol.plans[0].id) ||
+            'plan-facehands';
+          App.state.health.skincareProtocol.products.unshift({
+            id: `inci-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            name: productName,
+            type: String(row.type || 'عناية INCI 🧴'),
+            planId: String(row.plan_id || defaultPlanId),
+            ingredient: String(row.ingredient || 'gentle'),
+            timing: String(row.timing || 'evening'),
+            urticariaSafety: safetyVal,
+            safety: safetyVal,
+            source: 'inci_beauty',
+            appliedDates: []
+          });
+        }
+
+        if (row.id !== undefined && row.id !== null) {
+          try {
+            await fetch(`${endpoint}?id=eq.${encodeURIComponent(row.id)}`, {
+              method: 'PATCH',
+              headers: {
+                ...headers,
+                'Content-Type': 'application/json',
+                Prefer: 'return=minimal'
+              },
+              body: JSON.stringify({ processed: true })
+            });
+          } catch (patchErr) {
+            console.warn('INCI inbox PATCH error:', patchErr);
+          }
+        }
+
+        importedCount += 1;
+        showToast(`✨ تم استلام ${productName} من INCI Beauty بنجاح!`);
+      }
+
+      if (importedCount > 0) {
+        saveState();
+        renderSkincareProtocol();
+        if (App.renderShoppingHub) App.renderShoppingHub();
+        if (App.renderKitchen) App.renderKitchen();
+      }
+      return { ok: true, count: importedCount };
+    } catch (err) {
+      console.warn('INCI inbox sync error:', err);
+      if (manual) showToast('⚠️ تعذّر جلب منتجات INCI Beauty من Supabase — تحققي من الاتصال ورمز الحماية.');
+      return { ok: false, count: 0 };
+    } finally {
+      if (manual) {
+        fetchBtns.forEach((b) => {
           b.disabled = false;
         });
       }
@@ -2867,7 +3022,8 @@
 
       App.state.supabaseConfig = {
         url: ($('#supabaseUrlInput') && $('#supabaseUrlInput').value.trim()) || '',
-        anonKey: ($('#supabaseAnonKeyInput') && $('#supabaseAnonKeyInput').value.trim()) || ''
+        anonKey: ($('#supabaseAnonKeyInput') && $('#supabaseAnonKeyInput').value.trim()) || '',
+        secret: ($('#supabaseSecretInput') && $('#supabaseSecretInput').value.trim()) || ''
       };
 
       if ($('#syncProfileBirthDateInput') || $('#syncProfileHeightInput') || $('#syncProfileTargetWeightInput')) {
@@ -2888,10 +3044,10 @@
     });
     $('#clearCloudCfgBtn').addEventListener('click', () => {
       if (window.AuraSync) window.AuraSync.saveCloudConfig(null);
-      App.state.supabaseConfig = { url: '', anonKey: '' };
+      App.state.supabaseConfig = { url: '', anonKey: '', secret: '' };
       saveState();
       renderSyncModal();
-      showToast('تم مسح إعدادات السحابة والعودة للإعدادات الافتراضية.');
+      showToast('تم مسح إعدادات السحابة بنجاح.');
     });
 
     // Full Cloud Sync Now Button (`auraflow_backup` + `daily_health`)
@@ -2993,6 +3149,30 @@
         if (App.showPrivacyLock) App.showPrivacyLock(true);
       });
     }
+    if ($('#saveMasterPasswordBtn')) {
+      $('#saveMasterPasswordBtn').addEventListener('click', async () => {
+        const raw = ($('#masterPasswordInput') && $('#masterPasswordInput').value.trim()) || '';
+        if (raw.length < 6) {
+          return showToast('🗝️ يرجى إدخال كلمة مرور رئيسية من 6 أحرف على الأقل.');
+        }
+        App.state.masterPasswordHash = App.hashMasterPassword ? await App.hashMasterPassword(raw) : '';
+        if (App.resetPinFailCount) App.resetPinFailCount();
+        saveState();
+        renderSyncModal();
+        showToast('🗝️✨ تم حفظ كلمة المرور الرئيسية بصيغة مشفّرة (SHA-256) بنجاح!');
+      });
+    }
+
+    // INCI Beauty Pharmacy Companion Bars (Health & Shopping)
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-inci-copy-triggers]')) {
+        copyUrticariaTriggersToClipboard();
+        return;
+      }
+      if (e.target.closest('[data-inci-fetch-btn]')) {
+        fetchInciInboxFromSupabase(true);
+      }
+    });
 
     if (window.AuraSync && typeof window.AuraSync.onStatusChange === 'function') {
       window.AuraSync.onStatusChange((st) => {
@@ -4257,6 +4437,7 @@
   App.renderVault = renderVault;
   App.renderSyncModal = renderSyncModal;
   App.fetchHealthFromSupabase = fetchHealthFromSupabase;
+  App.fetchInciInboxFromSupabase = fetchInciInboxFromSupabase;
 
   App.registerRenderer(renderHealth);
   App.registerRenderer(renderFitness);

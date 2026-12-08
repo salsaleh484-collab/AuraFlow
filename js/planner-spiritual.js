@@ -224,7 +224,7 @@
     $('#overviewNoSpendVal').textContent = `${noSpendDays} يوم`;
 
     // Upcoming appointments
-    const sortedAppts = [...state.fitness.appointments].sort((a, b) => a.date.localeCompare(b.date)).slice(0, 3);
+    const sortedAppts = [...(App.state.fitness?.appointments || [])].sort((a, b) => a.date.localeCompare(b.date)).slice(0, 3);
     $('#overviewUpcomingList').innerHTML = sortedAppts.length
       ? sortedAppts
           .map((a) => {
@@ -622,7 +622,9 @@
             saveState();
           }
           showToast('🐼✨ رائع! أنهيتِ نسخة الدقيقتين وتم احتساب المهمة!');
-          renderAll();
+          renderDailyRoutine();
+          renderOverview();
+          renderPlanner();
         }
       );
     }
@@ -647,7 +649,9 @@
         }
         burstSparkles();
         showToast('🐼✨ رائع! أنهيتِ نسخة الدقيقتين وتم احتساب المهمة!');
-        renderAll();
+        renderDailyRoutine();
+        renderOverview();
+        renderPlanner();
       }
     }, 1000);
 
@@ -2643,7 +2647,8 @@
       $('#qaAddWaterBtn').addEventListener('click', (e) => {
         App.state.kitchen.waterMl = (Number(App.state.kitchen.waterMl) || 0) + 250;
         saveState();
-        renderAll();
+        renderOverview();
+        if (App.renderKitchen) App.renderKitchen();
         burstSparkles(e.clientX, e.clientY);
         showToast(`💧 +250 مل ماء! مجموعكِ اليوم: ${App.state.kitchen.waterMl} مل`);
       });
@@ -3271,7 +3276,8 @@
           const parsedMins = Number(newMinsStr);
           if (Number.isFinite(parsedMins) && parsedMins > 0) g.normalMin = Math.round(parsedMins);
           saveState();
-          renderAll();
+          renderOverview();
+          renderPlanner();
           showToast(`✏️ تم تحديث الهدف "${g.title}" بنجاح ✨`);
         }
         return;
@@ -3284,7 +3290,8 @@
           App.state.weeklyPoints = Math.min(100, Math.max(0, App.state.weeklyPoints + (g.done ? 8 : -8)));
           if (g.done) burstSparkles(e.clientX, e.clientY);
           saveState();
-          renderAll();
+          renderOverview();
+          renderPlanner();
         }
       } else if (t.dataset.startTimer) {
         App.startGoalTimer(t.dataset.startTimer, Number(t.dataset.mins));

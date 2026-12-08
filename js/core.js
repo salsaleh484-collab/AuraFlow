@@ -30,6 +30,7 @@ window.AuraApp = (() => {
     lateWakeupDate: '', // todayISO() when active for today
     focusMode: false,
     privacyPin: '', // Optional 4-digit PIN for shared iPad privacy
+    masterPasswordHash: '', // SHA-256 hash of Master Password for dual lock recovery
     lastActiveDate: todayISO(),
     dailyArchive: [],
     streak: 0,
@@ -44,10 +45,11 @@ window.AuraApp = (() => {
       targetWeight: 55.4
     },
 
-    // Configurable Supabase Health Sync
+    // Configurable Supabase Health & INCI Sync
     supabaseConfig: {
       url: '',
-      anonKey: ''
+      anonKey: '',
+      secret: ''
     },
 
     // Dynamic Overview Widget Visibility
@@ -2516,7 +2518,9 @@ window.AuraApp = (() => {
           task.done = true;
           burstSparkles(e.clientX, e.clientY);
           saveState();
-          renderAll();
+          if (App.renderDailyRoutine) App.renderDailyRoutine();
+          if (App.renderOverview) App.renderOverview();
+          if (App.renderNextStepBar) App.renderNextStepBar();
           showToast(`✓ تم إتمام "${task.text}" سريعاً ✨`);
         }
       } else if (action === 'cleaning-done') {
@@ -2536,7 +2540,8 @@ window.AuraApp = (() => {
           task.done = true;
           burstSparkles(e.clientX, e.clientY);
           saveState();
-          renderAll();
+          if (App.renderHome) App.renderHome();
+          if (App.renderOverview) App.renderOverview();
           showToast(`✨ تم إتمام مهمة التنظيف "${task.text}"!`);
         }
       } else if (action === 'art-warmup') {
@@ -2545,14 +2550,15 @@ window.AuraApp = (() => {
         App.state.weeklyPoints = Math.min(100, (Number(App.state.weeklyPoints) || 0) + 5);
         burstSparkles(e.clientX, e.clientY);
         saveState();
-        renderAll();
+        if (App.renderArtStudio) App.renderArtStudio();
+        if (App.renderOverview) App.renderOverview();
         showToast('🎨 رائع! تم تسجيل إحماء إبداعي جديد (+5%) ✨');
       } else if (action === 'sourdough-feed') {
         if (App.state.kitchen && App.state.kitchen.sourdough) {
           App.state.kitchen.sourdough.lastFedAt = new Date().toISOString();
           burstSparkles(e.clientX, e.clientY);
           saveState();
-          renderAll();
+          if (App.renderKitchen) App.renderKitchen();
           showToast('🌾 تم تسجيل تغذية خميرة الساوردو الآن!');
         }
       } else if (action === 'smarttask-done') {
@@ -2563,7 +2569,8 @@ window.AuraApp = (() => {
           task.lastDone = todayISO();
           burstSparkles(e.clientX, e.clientY);
           saveState();
-          renderAll();
+          if (App.renderPlanner) App.renderPlanner();
+          if (App.renderOverview) App.renderOverview();
           showToast(`✓ تم إتمام "${task.title}" سريعاً ✨`);
         }
       }
@@ -2587,7 +2594,9 @@ window.AuraApp = (() => {
           }
           burstSparkles(e.clientX, e.clientY);
           saveState();
-          renderAll();
+          if (App.renderDailyRoutine) App.renderDailyRoutine();
+          if (App.renderOverview) App.renderOverview();
+          if (App.renderNextStepBar) App.renderNextStepBar();
           showToast(`⚡✓ أحسنتِ! تم إنجاز "${task.text}" الآن!`);
         }
       });
@@ -3429,6 +3438,115 @@ window.AuraApp = (() => {
   };
   App.verifyPrivacyPin = verifyPrivacyPin;
 
+  const PIN_FAIL_COUNT_KEY = 'auraflow_pin_fail_count_v1';
+  const MAX_PIN_ATTEMPTS = 3;
+
+  const getPinFailCount = () => {
+    try {
+      const n = parseInt(localStorage.getItem(PIN_FAIL_COUNT_KEY) || '0', 10);
+      return Number.isFinite(n) && n > 0 ? n : 0;
+    } catch {
+      return 0;
+    }
+  };
+
+  const setPinFailCount = (count) => {
+    try {
+      const safe = Math.max(0, Number(count) || 0);
+      if (safe === 0) localStorage.removeItem(PIN_FAIL_COUNT_KEY);
+      else localStorage.setItem(PIN_FAIL_COUNT_KEY, String(safe));
+    } catch {}
+  };
+  App.resetPinFailCount = () => setPinFailCount(0);
+
+  const isMasterPasswordConfigured = (storedHash = App.state.masterPasswordHash) => {
+    const h = String(storedHash || '');
+    return /^sha256:[a-f0-9]{64}$/i.test(h) || /^h1:[a-z0-9]+$/i.test(h);
+  };
+  App.isMasterPasswordConfigured = isMasterPasswordConfigured;
+
+  const fallbackHashMaster = (rawPassword) => {
+    const salted = `AuraFlow::MASTER::${rawPassword}::v48`;
+    let h1 = 0x811c9dc5;
+    let h2 = 0x9e3779b9;
+    for (let i = 0; i < salted.length; i++) {
+      const ch = salted.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 0x01000193);
+      h2 = Math.imul(h2 ^ (ch + i), 0x85ebca6b);
+    }
+    return 'h1:' + (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
+  };
+
+  const hashMasterPassword = async (rawPassword) => {
+    const clean = String(rawPassword || '').trim();
+    if (clean.length < 6) return '';
+    try {
+      if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
+        const data = new TextEncoder().encode(`AuraFlow::MASTER::${clean}::v48`);
+        const digest = await window.crypto.subtle.digest('SHA-256', data);
+        const hex = Array.from(new Uint8Array(digest))
+          .map((b) => b.toString(16).padStart(2, '0'))
+          .join('');
+        return `sha256:${hex}`;
+      }
+    } catch {}
+    return fallbackHashMaster(clean);
+  };
+  App.hashMasterPassword = hashMasterPassword;
+
+  const verifyMasterPassword = async (enteredPassword, storedHash = App.state.masterPasswordHash) => {
+    const target = String(storedHash || '');
+    const clean = String(enteredPassword || '').trim();
+    if (!target || !clean) return false;
+    if (/^sha256:/i.test(target)) {
+      const hashed = await hashMasterPassword(clean);
+      return hashed.toLowerCase() === target.toLowerCase();
+    }
+    if (/^h1:/i.test(target)) {
+      return fallbackHashMaster(clean) === target;
+    }
+    return false;
+  };
+  App.verifyMasterPassword = verifyMasterPassword;
+
+  const switchLockView = (mode, reasonText = '') => {
+    const pinSec = $('#pinLockSection');
+    const masterSec = $('#masterPasswordLockSection');
+    const backBtn = $('#backToPinKeypadBtn');
+    const forgotBtn = $('#forgotPinShowMasterBtn');
+    const reasonEl = $('#masterLockReasonMsg');
+    const errEl = $('#masterLockErrorMsg');
+    const masterInput = $('#masterPasswordUnlockInput');
+    const lockedOut = getPinFailCount() >= MAX_PIN_ATTEMPTS;
+
+    if (mode === 'master') {
+      if (pinSec) pinSec.classList.add('hidden');
+      if (masterSec) masterSec.classList.remove('hidden');
+      if (backBtn) backBtn.classList.toggle('hidden', lockedOut);
+      if (reasonEl) {
+        reasonEl.textContent =
+          reasonText ||
+          (lockedOut
+            ? '🔒 تم قفل لوحة الأرقام بعد 3 محاولات خاطئة — أدخلي كلمة المرور الرئيسية لفتح التطبيق وتصفير المحاولات'
+            : '🔑 أدخلي كلمة المرور الرئيسية لفتح التطبيق وتصفير محاولات الـ PIN');
+      }
+      if (errEl) {
+        errEl.textContent = isMasterPasswordConfigured()
+          ? ''
+          : '⚠️ لم يتم تعيين كلمة مرور رئيسية في الإعدادات بعد.';
+      }
+      if (masterInput) {
+        masterInput.value = '';
+        setTimeout(() => masterInput.focus(), 80);
+      }
+    } else {
+      if (pinSec) pinSec.classList.remove('hidden');
+      if (masterSec) masterSec.classList.add('hidden');
+      if (forgotBtn) forgotBtn.classList.toggle('hidden', !isMasterPasswordConfigured());
+      if (errEl) errEl.textContent = '';
+    }
+  };
+
   const showPrivacyLock = (forceLock = false) => {
     const overlay = $('#privacyLockOverlay');
     if (!overlay || !isPrivacyPinConfigured(App.state.privacyPin)) return;
@@ -3444,6 +3562,11 @@ window.AuraApp = (() => {
     enteredPinBuffer = '';
     updatePinDotsUI();
     if ($('#pinErrorMsg')) $('#pinErrorMsg').textContent = '';
+    if (getPinFailCount() >= MAX_PIN_ATTEMPTS) {
+      switchLockView('master');
+    } else {
+      switchLockView('pin');
+    }
     overlay.classList.remove('hidden');
   };
   App.showPrivacyLock = showPrivacyLock;
@@ -3451,6 +3574,10 @@ window.AuraApp = (() => {
   const handlePinDigitInput = async (digit) => {
     const overlay = $('#privacyLockOverlay');
     if (!overlay || overlay.classList.contains('hidden')) return;
+    if (getPinFailCount() >= MAX_PIN_ATTEMPTS) {
+      switchLockView('master');
+      return;
+    }
     if (!/^\d$/.test(digit) || enteredPinBuffer.length >= 4) return;
     enteredPinBuffer += digit;
     updatePinDotsUI();
@@ -3460,6 +3587,7 @@ window.AuraApp = (() => {
       const attempt = enteredPinBuffer;
       const ok = await verifyPrivacyPin(attempt, App.state.privacyPin);
       if (ok) {
+        setPinFailCount(0);
         try {
           sessionStorage.setItem(PIN_SESSION_KEY, '1');
         } catch {}
@@ -3468,18 +3596,62 @@ window.AuraApp = (() => {
         updatePinDotsUI();
         showToast('🔓 أهلاً بكِ في AuraFlow ✨');
       } else {
+        const nextFails = getPinFailCount() + 1;
+        setPinFailCount(nextFails);
         const dotsRow = $('#pinDotsRow');
         if (dotsRow) {
           dotsRow.classList.remove('shake');
           void dotsRow.offsetWidth;
           dotsRow.classList.add('shake');
         }
-        if ($('#pinErrorMsg')) $('#pinErrorMsg').textContent = 'الرمز غير صحيح — حاولي مجدداً';
-        setTimeout(() => {
+        if (nextFails >= MAX_PIN_ATTEMPTS) {
           enteredPinBuffer = '';
           updatePinDotsUI();
-        }, 320);
+          switchLockView('master');
+        } else {
+          const remaining = MAX_PIN_ATTEMPTS - nextFails;
+          if ($('#pinErrorMsg')) {
+            $('#pinErrorMsg').textContent = `الرمز غير صحيح — متبقي ${remaining} ${remaining === 1 ? 'محاولة' : 'محاولات'}`;
+          }
+          setTimeout(() => {
+            enteredPinBuffer = '';
+            updatePinDotsUI();
+          }, 320);
+        }
       }
+    }
+  };
+
+  const handleMasterPasswordUnlock = async () => {
+    const overlay = $('#privacyLockOverlay');
+    const input = $('#masterPasswordUnlockInput');
+    const errEl = $('#masterLockErrorMsg');
+    if (!overlay || !input) return;
+    if (!isMasterPasswordConfigured()) {
+      if (errEl) errEl.textContent = '⚠️ لم يتم تعيين كلمة مرور رئيسية بعد.';
+      return;
+    }
+    const raw = input.value.trim();
+    if (!raw) {
+      if (errEl) errEl.textContent = 'يرجى إدخال كلمة المرور الرئيسية.';
+      return;
+    }
+    const ok = await verifyMasterPassword(raw, App.state.masterPasswordHash);
+    if (ok) {
+      setPinFailCount(0);
+      try {
+        sessionStorage.setItem(PIN_SESSION_KEY, '1');
+      } catch {}
+      input.value = '';
+      if (errEl) errEl.textContent = '';
+      enteredPinBuffer = '';
+      updatePinDotsUI();
+      switchLockView('pin');
+      overlay.classList.add('hidden');
+      showToast('🔓✨ تم فتح التطبيق بكلمة المرور الرئيسية وتصفير المحاولات');
+    } else {
+      if (errEl) errEl.textContent = '❌ كلمة المرور الرئيسية غير صحيحة — حاولي مجدداً';
+      input.select();
     }
   };
 
@@ -3501,9 +3673,36 @@ window.AuraApp = (() => {
         }
       });
     }
+    if ($('#forgotPinShowMasterBtn')) {
+      $('#forgotPinShowMasterBtn').addEventListener('click', () => {
+        switchLockView('master');
+      });
+    }
+    if ($('#backToPinKeypadBtn')) {
+      $('#backToPinKeypadBtn').addEventListener('click', () => {
+        if (getPinFailCount() < MAX_PIN_ATTEMPTS) {
+          switchLockView('pin');
+        }
+      });
+    }
+    if ($('#unlockWithMasterPasswordBtn')) {
+      $('#unlockWithMasterPasswordBtn').addEventListener('click', () => {
+        handleMasterPasswordUnlock();
+      });
+    }
+    if ($('#masterPasswordUnlockInput')) {
+      $('#masterPasswordUnlockInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleMasterPasswordUnlock();
+        }
+      });
+    }
     document.addEventListener('keydown', (e) => {
       const overlay = $('#privacyLockOverlay');
       if (!overlay || overlay.classList.contains('hidden')) return;
+      const masterSec = $('#masterPasswordLockSection');
+      if (masterSec && !masterSec.classList.contains('hidden')) return;
       if (/^\d$/.test(e.key)) {
         e.preventDefault();
         handlePinDigitInput(e.key);
@@ -3592,6 +3791,9 @@ window.AuraApp = (() => {
     try {
       if (App.fetchHealthFromSupabase) {
         Promise.resolve(App.fetchHealthFromSupabase(false)).catch((err) => console.warn('Supabase sync failed:', err));
+      }
+      if (App.fetchInciInboxFromSupabase) {
+        Promise.resolve(App.fetchInciInboxFromSupabase(false)).catch((err) => console.warn('INCI inbox sync failed:', err));
       }
     } catch (err) {
       console.warn('Supabase init error:', err);

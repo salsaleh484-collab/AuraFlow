@@ -4510,6 +4510,44 @@
         </div>
       `;
     }).join('');
+
+    renderDailyDevicesDue();
+  };
+
+  // v65: Sync due device cleaning/maintenance tasks into Daily -> Routine (#dailyDevicesDueCard)
+  const renderDailyDevicesDue = () => {
+    const dueListEl = $('#dailyDevicesDueList');
+    if (!dueListEl) return;
+    const list = ensureDevicesState();
+    const dueItems = list
+      .map((dev) => ({ dev, maint: getDeviceMaintStatus(dev) }))
+      .filter(({ maint }) => maint.state === 'overdue' || maint.state === 'soon' || maint.state === 'pending');
+
+    if ($('#dailyDevicesDueBadge')) {
+      $('#dailyDevicesDueBadge').textContent = dueItems.length > 0 ? `${dueItems.length} مستحقة` : 'الكل نظيف ومنتظم ✨';
+      $('#dailyDevicesDueBadge').className = `badge ${dueItems.length > 0 ? 'badge-peach' : 'badge-mint'}`;
+    }
+
+    if (!dueItems.length) {
+      dueListEl.innerHTML = '<div class="glass-card-inner text-muted" style="text-align:center; padding:12px;">✨ جميع أجهزتكِ المنزلية والشخصية منتظمة ولا توجد صيانة مستحقة اليوم!</div>';
+      return;
+    }
+
+    dueListEl.innerHTML = dueItems.map(({ dev, maint }) => {
+      const badgeCls = maint.state === 'overdue' ? 'badge-rose' : maint.state === 'soon' ? 'badge-peach' : 'badge-sky';
+      return `
+        <div class="check-item" style="justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div style="flex:1 1 200px;">
+            <strong>🔌 ${escapeHtml(dev.name)}</strong>
+            <div class="text-muted" style="font-size:0.8rem;">${escapeHtml(dev.maintenanceTask || 'تنظيف وصيانة دورية')}</div>
+          </div>
+          <div class="flex-gap" style="flex-wrap:wrap;">
+            <span class="badge ${badgeCls}" style="font-size:0.72rem;">🫧 ${escapeHtml(maint.label)}</span>
+            <button type="button" class="btn btn-sm btn-mint" data-daily-device-done="${escapeHtml(dev.id)}">✓ تم اليوم</button>
+          </div>
+        </div>
+      `;
+    }).join('');
   };
 
   const bindDevicesEvents = () => {
@@ -4590,6 +4628,22 @@
         activeDeviceFilter = btn.dataset.deviceFilter || 'all';
         $$('#devicesFilterBar [data-device-filter]').forEach((b) => b.classList.toggle('active-state', b === btn));
         renderDevices();
+      });
+    }
+
+    if ($('#dailyDevicesDueList')) {
+      $('#dailyDevicesDueList').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-daily-device-done]');
+        if (!btn) return;
+        const list = ensureDevicesState();
+        const dev = list.find((d) => String(d.id) === String(btn.dataset.dailyDeviceDone));
+        if (dev) {
+          dev.lastMaintDate = todayISO();
+          const nextDate = addDaysISO(dev.lastMaintDate, Math.max(1, Number(dev.maintenanceIntervalDays) || 30));
+          saveState();
+          renderDevices();
+          showToast(`✨ تم تسجيل صيانة "${dev.name}" اليوم — الموعد القادم: ${nextDate}`);
+        }
       });
     }
 

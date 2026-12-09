@@ -7011,130 +7011,472 @@
   // Fun Cardio + Timer, Fat-Burn Habits, Smartwatch Activity Logger)
   // =========================================================================
   const WORKOUT_DAY_META = {
-    sun: { label: 'الأحد', jsDay: 0, title: '🍑 نحت الورك والأفخاذ وتقوية قاع الحوض', sub: 'تركيز لطيف على شد الورك والفخذ الداخلي وتثبيت الحوض بأدواتكِ' },
-    mon: { label: 'الإثنين', jsDay: 1, title: '✨ رفع الصدر وفتح وتعديل الأكتاف', sub: 'تقوية عضلات الصدر والظهر العلوي وفتح الأكتاف المنحنية' },
-    tue: { label: 'الثلاثاء', jsDay: 2, title: '🌬️ شد البطن العميق ونحت الخصر (بيلاتس)', sub: 'تفعيل العضلة العميقة للبطن (الفاكيوم) وتحديد الخصر بلطف' },
-    wed: { label: 'الأربعاء', jsDay: 3, title: '🌸 نحت شامل + شد الوجه والرقبة + الوصول للظهر', sub: 'تناسق القوام والوجه واليدين ومرونة الكتفين' },
-    thu: { label: 'الخميس', jsDay: 4, title: '🦋 الجزء السفلي وتوازن الحوض', sub: 'نحت الأرداف وتوازن عضلات الحوض وتخفيف الشد الأمامي' },
-    fri: { label: 'الجمعة', jsDay: 5, title: '🟣 بيلاتس استشفاء وإطالة القوام', sub: 'تمدد عميق للعمود الفقري والأكتاف بطوبة اليوجا والعصا' },
-    sat: { label: 'السبت', jsDay: 6, title: '🌿 راحة نشطة ومشي خفيف', sub: 'استشفاء لطيف لتجديد الطاقة بدون أي إجهاد' }
+    sun: { label: 'الأحد', jsDay: 0, title: '🍑 نحت الورك والأفخاذ وتوازن الحوض', sub: 'باند قماشي + أداة الفخذين والحوض — يوم الوزن الصباحي ثم انطلاقة قوية' },
+    mon: { label: 'الإثنين', jsDay: 1, title: '🦋 رفع الصدر وفتح وتعديل الأكتاف', sub: 'أثقال 1.5 كجم + طوبة اليوجا + العصا — شد الجزء العلوي وتعديل القوام' },
+    tue: { label: 'الثلاثاء', jsDay: 2, title: '⏳ شد البطن العميق ونحت الخصر بيلاتس', sub: 'الفاكيوم + العصا + تدرّج البلانك — تفعيل العضلة العميقة وتحديد الخصر' },
+    wed: { label: 'الأربعاء', jsDay: 3, title: '🌸 شد الوجه والرقبة + مرونة الظهر والذراعين', sub: 'تحدي الوصول للظهر + الباند المطاطي ومقابض اليد — تناسق علوي ووجه مشدود' },
+    thu: { label: 'الخميس', jsDay: 4, title: '🦵 الجزء السفلي كامل (الأفخاذ والمؤخرة والحوض)', sub: 'نحت شامل للجزء السفلي وتوازن عضلات الحوض وتخفيف الشد الأمامي' },
+    fri: { label: 'الجمعة', jsDay: 5, title: '🧘‍♀️ استشفاء وإطالة القوام الكامل', sub: 'طوبة اليوجا والعصا — تمدد عميق للعمود الفقري والأكتاف وتجديد المرونة' },
+    sat: { label: 'السبت', jsDay: 6, title: '🌿 تهدئة وتصريف السوائل (قبل وزن الأحد بيوم)', sub: 'إطالات لطيفة على الفرشة والطوبة + مشي خفيف 10–15 د + شد الوجه والرقبة (بدون مقاومة ثقيلة لمنع احتباس الماء قبل الميزان)' }
   };
+
+  // v65: Warm-up & Cool-down Guided Sequences + Family Visit Light Routine
+  const WARMUP_EXERCISES = [
+    {
+      id: 'wu-breath-shoulders', phase: 'warmup', name: 'تدوير الأكتاف وتنفس الإحماء العميق',
+      tools: [], defaultSec: 45, reps: '10 دوائر للخلف + 5 أنفاس عميقة', easyReps: '6 دوائر بطيئة + 4 أنفاس',
+      targetMuscle: 'مفاصل الأكتاف والرقبة والقفص الصدري',
+      cue: 'حرّكي الكتفين بدوائر واسعة وبطيئة للخلف مع شهيق من الأنف وزفير طويل لتهيئة المفاصل.',
+      steps: [
+        'قفي أو اجلسي بظهر مستقيم وذراعين مسترخيتين على الجانبين.',
+        'ارفعي الكتفين نحو الأذنين مع الشهيق ثم أرجعيهما للخلف والأسفل مع الزفير.',
+        'أميلي الرأس بلطف يميناً ثم يساراً لمدة 5 ثوانٍ لكل جهة لفك شد الرقبة.'
+      ],
+      warnings: [
+        'تجنّبي شدّ الرقبة أو رفع الذقن بقوة للأعلى.',
+        'لا تستعجلي الحركة — الهدف تليين المفصل وتدفق الدم.'
+      ],
+      breath: 'شهيق هادئ 3 ثوانٍ من الأنف، ثم زفير طويل ومريح 4–5 ثوانٍ من الفم.',
+      anim: 'stickrot'
+    },
+    {
+      id: 'wu-hip-mobility', phase: 'warmup', name: 'تليين الحوض والمشي الخفيف في المكان',
+      tools: ['mat'], defaultSec: 45, reps: '45 ثانية حركة لطيفة', easyReps: '30 ثانية حركة لطيفة',
+      targetMuscle: 'مفصل الحوض وأسفل الظهر والدورة الدموية',
+      cue: 'اركضي بخفة أو امشي في المكان مع تدوير الحوض بلطف لرفع حرارة الجسم تدريجياً.',
+      steps: [
+        'ابدئي بالمشي في المكان مع رفع الركبتين بارتفاع مريح وتحريك الذراعين.',
+        'قفي بثبات وضعي يديكِ على الخصر وحرّكي الحوض بدوائر ناعمة يميناً ويساراً.',
+        'خذي نفساً عميقاً لتشعري بدفء لطيف قبل الدخول في التمارين الأساسية.'
+      ],
+      warnings: [
+        'لا تقفزي بقوة في الإحماء — حافظي على هبوط ناعم لحماية الركبتين.',
+        'توقفي عن الدوران الواسع إذا شعرتِ بشد في أسفل الظهر.'
+      ],
+      breath: 'حافظي على تنفس منتظم وغير متقطع طوال فترة الإحماء.',
+      anim: 'walk'
+    }
+  ];
+
+  const COOLDOWN_EXERCISES = [
+    {
+      id: 'cd-child-pose', phase: 'cooldown', name: 'وضعية الطفل وتمدد أسفل الظهر (Child Pose)',
+      tools: ['mat'], defaultSec: 60, reps: 'ثبات هادئ 60 ثانية', easyReps: 'ثبات هادئ 40 ثانية',
+      targetMuscle: 'أسفل الظهر والوركين والكتفين',
+      cue: 'اجلسي على الكعبين ومدّي ذراعيكِ للأمام على الفرشة لإرخاء العمود الفقري وتهدئة النبض.',
+      steps: [
+        'اركعي على الفرشة وباعدي بين الركبتين قليلاً مع تقريب أصابع القدمين.',
+        'انحني بجذعكِ للأمام ومدّي يديكِ على الفرشة مع إرخاء الجبهة للأسفل.',
+        'اتركي كتفيكِ وظهركِ يذوبان في الفرشة مع كل زفير طويل.'
+      ],
+      warnings: [
+        'لا تضغطي بقوة على الركبتين — يمكنكِ وضع وسادة أو طوبة تحت الحوض.',
+        'تجنّبي حبس النفس؛ الإطالة تعمل مع الزفير البطيء.'
+      ],
+      breath: 'زفير طويل جداً (5 ثوانٍ) لإرسال إشارة استرخاء للجهاز العصبي وخفض النبض.',
+      anim: 'bridge'
+    },
+    {
+      id: 'cd-chest-neck', phase: 'cooldown', name: 'تهدئة النبض وفتح الصدر والرقبة',
+      tools: ['mat', 'yoga_block'], defaultSec: 45, reps: '45 ثانية استرخاء عميق', easyReps: '30 ثانية استرخاء',
+      targetMuscle: 'عضلات الصدر والرقبة والأكتاف',
+      cue: 'افتحي صدركِ بلطف مع إرخاء الكتفين والرقبة لإغلاق التمرين بسلام ومرونة.',
+      steps: [
+        'استلقي بظهركِ على الفرشة (أو اجلسي مريحة) وافتحي ذراعيكِ للجانبين.',
+        'أرخي الفك والرقبة تماماً وأغلقي عينيكِ لثوانٍ قليلة.',
+        'خذي 4 أنفاس بطنية عميقة واشكري جسمكِ على مجهود اليوم 🤍.'
+      ],
+      warnings: [
+        'لا تقومي فجأة بعد الاستلقاء؛ استديري على جانبكِ أولاً ثم انهضي بهدوء.'
+      ],
+      breath: 'شهيق عميق يملأ البطن، وزفير بطيء يُخرج كل التوتر.',
+      anim: 'blockopen'
+    }
+  ];
+
+  const FAMILY_VISIT_EXERCISES = [
+    {
+      id: 'ex-fv-walk', day: 'visit', name: 'مشي منزلي خفيف (بدون أدوات)',
+      tools: [], defaultSec: 60, reps: '10–15 دقيقة مشي خفيف', easyReps: '8 دقائق مشي هادئ',
+      targetMuscle: 'القلب والدورة الدموية والساقين',
+      cue: 'مشي لطيف في الغرفة أو الحوش لتنشيط الحرق والمزاج في يوم زيارة أهلكِ بدون أي أدوات.',
+      steps: [
+        'ابدئي بخطوات مريحة مع تحريك الذراعين بتناغم طبيعي.',
+        'حافظي على استقامة الظهر ورفع الصدر قليلاً للأمام.',
+        'يمكنكِ تقسيمها لجولتين × 10 دقائق على مدار اليوم.'
+      ],
+      warnings: ['لا تجهدي نفسكِ بالسرعة؛ الهدف حركة لطيفة ومستمرة.'],
+      breath: 'تنفس منتظم ومريح يسمح لكِ بالحديث بسلاسة أثناء المشي.',
+      anim: 'walk'
+    },
+    {
+      id: 'ex-fv-face', day: 'visit', name: 'شد الوجه والرقبة وإطالة الأكتاف (بدون أدوات)',
+      tools: [], defaultSec: 60, reps: '5 دقائق هادئة', easyReps: '3 دقائق هادئة',
+      targetMuscle: 'عضلات الفك والرقبة والأكتاف العلوية',
+      cue: 'تمارين ناعمة لرفع خط الفك وإرخاء الرقبة وفتح الكتفين في أي مكان وبكل خصوصية.',
+      steps: [
+        'ارفعي الذقن بلطف نحو السقف مع إطباق الشفتين بابتسامة خفيفة لمدة 10 ثوانٍ.',
+        'أميلي الرأس يميناً ثم يساراً مع إنزال الكتف المقابل للأسفل.',
+        'شبّكي أصابعكِ خلف الظهر وافتحي صدركِ لثوانٍ مع زفير مريح.'
+      ],
+      warnings: ['تجنّبي شدّ الفك بقوة أو الضغط على فقرات الرقبة الخلفية.'],
+      breath: 'زفير طويل وناعم عند كل إطالة لتهدئة عضلات الوجه والرقبة.',
+      anim: 'stickrot'
+    }
+  ];
 
   const SVG_EXERCISES_DB = [
     // Sunday: Hips, thighs, pelvic floor
     {
       id: 'ex-bridge', day: 'sun', name: 'جسر الأرداف بالباند القماشي (Glute Bridge)',
-      tools: ['mat', 'fabric_band'], defaultSec: 45, reps: '3 × 15 تكرار',
+      tools: ['mat', 'fabric_band'], defaultSec: 45, reps: '3 × 15 تكرار', easyReps: '2 × 10 تكرار',
+      targetMuscle: 'الأرداف والورك + قاع الحوض',
       cue: 'اسحبي السرة للداخل، ارفعي الحوض ببطء مع فتح الركبتين قليلاً ضد الباند القماشي دون تقويس أسفل الظهر.',
+      steps: [
+        'استلقي على الفرشة وضعي الباند القماشي فوق الركبتين، وثبّتي قدميكِ بعرض الحوض.',
+        'ازفري وارفعي الحوض للأعلى مع دفع الكعبين في الأرض وشد الأرداف في الأعلى لثانية.',
+        'انزلي ببطء وتحكّم فقرة بعد فقرة دون ترك الركبتين تنضمان للداخل.'
+      ],
+      warnings: [
+        'تجنّبي تقويس أسفل الظهر والمبالغة في الرفع — الحركة من الأرداف وليس الظهر.',
+        'لا تتركي الركبتين تنهاران للداخل ضد الباند.'
+      ],
+      breath: 'زفير طويل أثناء رفع الحوض للأعلى، وشهيق هادئ عند النزول.',
       anim: 'bridge'
     },
     {
       id: 'ex-sidelift', day: 'sun', name: 'إبعاد الساق الجانبي بالباند (Side Leg Lift)',
-      tools: ['mat', 'fabric_band'], defaultSec: 45, reps: '3 × 15 لكل جانب',
+      tools: ['mat', 'fabric_band'], defaultSec: 45, reps: '3 × 15 لكل جانب', easyReps: '2 × 10 لكل جانب',
+      targetMuscle: 'عضلة الورك الجانبية والأفخاذ الخارجية',
       cue: 'استلقي على جانبكِ بعمود فقري مستقيم، ارفعي الساق العليا ببطء مع شد الورك الجانبي.',
+      steps: [
+        'استلقي على جانبكِ على خط مستقيم واسندي رأسكِ بيدكِ السفلية.',
+        'ضعي الباند القماشي فوق الركبتين وارفعي الساق العليا ببطء بزاوية 35–45 درجة.',
+        'ثبّتي ثانية في الأعلى ثم انزلي ببطء قبل تبديل الجانب.'
+      ],
+      warnings: [
+        'لا تميلي بالحوض للخلف أثناء الرفع — حافظي على ثبات الورك عمودياً.',
+        'تجنّبي رفع الساق بسرعة وباندفاع.'
+      ],
+      breath: 'ازفري ببطء عند رفع الساق، وتنفسي بشهيق هادئ عند خفضها.',
       anim: 'sidelift'
     },
     {
       id: 'ex-thighmaster', day: 'sun', name: 'ضغط أداة الفخذين وقاع الحوض (Thigh Master)',
-      tools: ['mat', 'thigh_master'], defaultSec: 45, reps: '3 × 20 ضغطة مع ثبات 2 ثانية',
+      tools: ['mat', 'thigh_master'], defaultSec: 45, reps: '3 × 20 ضغطة مع ثبات 2 ثانية', easyReps: '2 × 12 ضغطة لطيفة',
+      targetMuscle: 'الفخذ الداخلي + عضلات قاع الحوض',
       cue: 'ضعي الأداة بين الفخذين واضغطي مع الزفير وتفعيل عضلات قاع الحوض بلطف.',
+      steps: [
+        'استلقي على ظهركِ بثني الركبتين (أو اجلسي باستقامة) وضعي الأداة بين الفخذين.',
+        'اضغطي على الأداة ببطء مع سحب قاع الحوض والبطن السفلي للداخل.',
+        'ثبّتي الضغط لمدة ثانيتين ثم حرّريه ببطء وتحكّم.'
+      ],
+      warnings: [
+        'لا تحبسي نفسكِ أثناء الضغط — الزفير أساسي لحماية قاع الحوض.',
+        'تجنّبي شدّ الكتفين أو الرقبة أثناء التركيز على الفخذين.'
+      ],
+      breath: 'زفير طويل مع كل ضغطة، وشهيق مريح عند إرخاء الأداة.',
       anim: 'thighsqueeze'
     },
     // Monday: Chest lift & shoulder opening
     {
       id: 'ex-chestfly', day: 'mon', name: 'تجميع وفتح الصدر بأثقال 1.5 كجم (Chest Fly)',
-      tools: ['mat', 'dumbbells'], defaultSec: 45, reps: '3 × 15 تكرار',
+      tools: ['mat', 'dumbbells'], defaultSec: 45, reps: '3 × 15 تكرار', easyReps: '2 × 10 تكرار',
+      targetMuscle: 'عضلات الصدر والكتف الأمامي',
       cue: 'استلقي على الفرشة مع ثني خفيف بالمرفقين، افتحي الذراعين واجمعيها فوق الصدر مع الزفير.',
+      steps: [
+        'استلقي على ظهركِ وأمسكي الأثقال (1.5 كجم) فوق الصدر مع ثني لطيف في المرفقين.',
+        'افتحي ذراعيكِ للجانبين ببطء حتى يقترب المرفقان من الفرشة دون لمسها بقوة.',
+        'اجمعي الذراعين للأعلى فوق الصدر بعصر لطيف لعضلة الصدر.'
+      ],
+      warnings: [
+        'لا تفردي المرفقين بشكل مستقيم تماماً لحماية المفصل.',
+        'ثبّتي أسفل الظهر على الفرشة وتجنّبي تقويسه.'
+      ],
+      breath: 'شهيق عند فتح الذراعين، وزفير طويل عند تجميعهما للأعلى.',
       anim: 'chestfly'
     },
     {
       id: 'ex-blockopen', day: 'mon', name: 'إطالة الصدر والأكتاف العميقة على طوبة اليوجا',
-      tools: ['mat', 'yoga_block'], defaultSec: 60, reps: 'ثبات هادئ 60 ثانية × 2',
+      tools: ['mat', 'yoga_block'], defaultSec: 60, reps: 'ثبات هادئ 60 ثانية × 2', easyReps: 'ثبات هادئ 40 ثانية × 2',
+      targetMuscle: 'عضلات الصدر وأعلى الظهر والأكتاف',
       cue: 'ضعي طوبة اليوجا أسفل لوحي الكتف، افتحي ذراعيكِ للجانبين وتنفسي بعمق لفتح الصدر.',
+      steps: [
+        'ضعي طوبة اليوجا عرضياً أسفل لوحي الكتف (وليس أسفل الظهر).',
+        'استلقي ببطء واسندي رأسكِ براحة وافتحي ذراعيكِ على شكل حرف T أو W.',
+        'تنفسي بعمق واتركي الأكتاف ترتخي للأسفل نحو الفرشة.'
+      ],
+      warnings: [
+        'لا تضعي الطوبة تحت الفقرات القطنية (أسفل الظهر).',
+        'إذا شعرتِ بشد قوي بالرقبة، ضعي وسادة صغيرة تحت الرأس.'
+      ],
+      breath: 'شهيق عميق يوسّع القفص الصدري، وزفير بطيء يُرخي الكتفين.',
       anim: 'blockopen'
     },
     {
       id: 'ex-stickrot', day: 'mon', name: 'تدوير وفتح الأكتاف بالعصا (Stick Pass-Through)',
-      tools: ['stick'], defaultSec: 45, reps: '3 × 12 حركة بطيئة',
+      tools: ['stick'], defaultSec: 45, reps: '3 × 12 حركة بطيئة', easyReps: '2 × 8 حركات بطيئة',
+      targetMuscle: 'مفصل الأكتاف والظهر العلوي والقوام',
       cue: 'أمسكي العصا بقبضة واسعة وارفعيها فوق الرأس وخلف الكتفين ببطء لتعديل تحدّب الأكتاف.',
+      steps: [
+        'قفي باستقامة وأمسكي العصا بقبضة واسعة ومريحة أمام الفخذين.',
+        'ارفعي العصا ببطء فوق الرأس مع إبقاء المرفقين مفرودين بلطف.',
+        'مرّريها للخلف بقدر مرونتكِ المريحة ثم عودي للأمام بتحكّم.'
+      ],
+      warnings: [
+        'لا تضغطي بالعصا إذا شعرتِ بألم حاد في الكتف — وسّعي قبضتكِ أكثر.',
+        'حافظي على شدّ البطن حتى لا يتقوّس أسفل الظهر.'
+      ],
+      breath: 'شهيق عند رفع العصا للأعلى، وزفير طويل عند إنزالها.',
       anim: 'stickrot'
     },
-    // Tuesday: Deep core & waist Pilates
+    // Tuesday: Deep core & waist Pilates + Plank progression
     {
       id: 'ex-vacuum', day: 'tue', name: 'التنفس البطني العميق / الفاكيوم (Stomach Vacuum)',
-      tools: ['mat'], defaultSec: 30, reps: '4 جولات × 20–30 ثانية',
+      tools: ['mat'], defaultSec: 30, reps: '4 جولات × 20–30 ثانية', easyReps: '3 جولات × 15 ثانية',
+      targetMuscle: 'العضلة المستعرضة العميقة للبطن والخصر',
       cue: 'أخرجي الهواء تماماً ثم اسحبي البطن للداخل والأعلى مع إبقاء الصدر مرتفعاً والظهر مستقيماً.',
+      steps: [
+        'استلقي بثني الركبتين أو قفي باستقامة وخذي شهيقاً هادئاً.',
+        'أخرجي الهواء بالكامل بزفير طويل ثم اسحبي السرة نحو العمود الفقري بلطف.',
+        'حافظي على الشدّ الخفيف دون توتير الرقبة ثم استرخي وتنفسي طبيعياً.'
+      ],
+      warnings: [
+        'لا تبالغي في حبس النفس لدرجة الدوخة — توقفي فور الحاجة للشهيق.',
+        'يُفضّل أداؤه على معدة خفيفة وليس بعد وجبة دسمة.'
+      ],
+      breath: 'زفير كامل ثم سحب لطيف، يليها تنفس هادئ ومنتظم.',
       anim: 'vacuum'
     },
     {
       id: 'ex-heeltaps', day: 'tue', name: 'لمس الكعبين بيلاتس (Pilates Heel Taps)',
-      tools: ['mat'], defaultSec: 45, reps: '3 × 16 تبادل',
+      tools: ['mat'], defaultSec: 45, reps: '3 × 16 تبادل', easyReps: '2 × 10 تبادل',
+      targetMuscle: 'أسفل البطن والعضلات العميقة للجذع',
       cue: 'ثبّتي أسفل الظهر على الفرشة، انزلي بكعب واحد نحو الأرض ببطء مع شد البطن العميق.',
+      steps: [
+        'استلقي على ظهركِ وارفعي ساقيكِ بزاوية 90 درجة (وضعية الطاولة).',
+        'ألصقي أسفل الظهر بالفرشة، وانزلي بكعب واحد نحو الأرض ببطء دون فرد الركبة.',
+        'أعيدي الساق للأعلى وبدّلي للساق الأخرى بتحكّم تام.'
+      ],
+      warnings: [
+        'إذا ارتفع أسفل ظهركِ عن الفرشة، قلّلي مدى نزول الكعب.',
+        'لا تشدّي الرقبة — الرأس يبقى مسترخياً على الفرشة.'
+      ],
+      breath: 'زفير طويل أثناء إنزال الكعب، وشهيق عند إعادته.',
       anim: 'heeltaps'
     },
     {
       id: 'ex-sticktwist', day: 'tue', name: 'لف الخصر بالعصا (Posture Stick Waist Twist)',
-      tools: ['stick'], defaultSec: 45, reps: '3 × 20 لفة متحكم بها',
+      tools: ['stick'], defaultSec: 45, reps: '3 × 20 لفة متحكم بها', easyReps: '2 × 12 لفة بطيئة',
+      targetMuscle: 'عضلات الخصر الجانبية (Obliques) والظهر',
       cue: 'ضعي العصا على الكتفين خلف الرقبة، ثبّتي الحوض ولفّي الجزء العلوي يميناً ويساراً بسلاسة.',
+      steps: [
+        'قفي بثبات وضعي العصا برفق على الكتفين مع شدّ البطن قليلاً.',
+        'ثبّتي الحوض للأمام ولفّي الصدر والأكتاف يميناً بتحكّم.',
+        'عودي للمنتصف ثم لفّي يساراً بإيقاع هادئ دون اندفاع.'
+      ],
+      warnings: [
+        'لا تلفّي الحوض أو الركبتين مع الجذع — العزل في الخصر فقط.',
+        'تجنّبي اللف السريع المفاجئ لحماية العمود الفقري.'
+      ],
+      breath: 'زفير عند كل التفاف للجانب، وشهيق عند العودة للمنتصف.',
       anim: 'sticktwist'
     },
-    // Wednesday: Full sculpt + Face/Neck + Back Reach + Grippers
     {
-      id: 'ex-bandpull', day: 'wed', name: 'شد الحزام المطاطي للظهر والذراعين (Band Pull-Apart)',
-      tools: ['elastic_band'], defaultSec: 45, reps: '3 × 15 تكرار',
-      cue: 'اسحبي الحزام المطاطي أمام الصدر مع تقريب لوحي الكتف لتقوية الظهر العلوي وشد الذراعين.',
-      anim: 'bandpull'
+      id: 'ex-plank-grad', day: 'tue', name: 'تدرّج البلانك لشد البطن الكامل (Guided Plank)',
+      tools: ['mat'], defaultSec: 30, reps: '3 جولات × 20–30 ثانية', easyReps: '2 جولات × 15 ثانية (على الركبتين)',
+      targetMuscle: 'البطن العميق والأكتاف والظهر الكامل',
+      cue: 'حافظي على خط مستقيم من الرأس حتى الكعبين (أو الركبتين) مع سحب البطن للداخل والزفير المنتظم.',
+      steps: [
+        'ارتكزي على الساعدين والركبتين (أو أطراف الأصابع) على الفرشة.',
+        'ادفعي الأرض بساعديكِ وارفعي البطن بعيداً عن الفرشة دون هبوط الحوض.',
+        'حافظي على نظر متجه للفرشة وتنفس بطيء حتى نهاية المؤقت.'
+      ],
+      warnings: [
+        'تجنّبي هبوط أسفل الظهر أو رفع الحوض عالياً جداً.',
+        'لا تحبسي نفسكِ أثناء البلانك — زفير متواصل كل 3 ثوانٍ.'
+      ],
+      breath: 'شهيق قصير من الأنف وزفير طويل 4 ثوانٍ مع شدّ البطن في كل زفير.',
+      anim: 'vacuum'
     },
+    // Wednesday: Face/Neck + Back Reach + Elastic Band & Grippers
     {
       id: 'ex-faceneck', day: 'wed', name: 'روتين شد الوجه والرقبة + تحدي الوصول للظهر',
-      tools: ['stick'], defaultSec: 60, reps: '5 دقائق هادئة',
+      tools: ['stick'], defaultSec: 60, reps: '5 دقائق هادئة', easyReps: '3 دقائق هادئة',
+      targetMuscle: 'عضلات الفك والرقبة ومرونة الكتفين والظهر',
       cue: 'إطالة جانبي الرقبة ورفع الفك بلطف، ثم إمساك العصا خلف الظهر لتقريب اليدين تدريجياً.',
+      steps: [
+        'ارفعي الذقن بلطف للأعلى وشدّي عضلة الرقبة الأمامية 10 ثوانٍ × 3 مرات.',
+        'أمسكي العصا خلف ظهركِ بيد من الأعلى ويد من الأسفل.',
+        'قرّبي اليدين تدريجياً على العصا بقدر مرونتكِ المريحة ثم بدّلي الجهة.'
+      ],
+      warnings: [
+        'لا تجبري الكتف على التقارب بالقوة — المرونة تزيد أسبوعياً.',
+        'أبقي الفك والأسنان مسترخية أثناء إطالة الرقبة.'
+      ],
+      breath: 'زفير بطيء وعميق عند كل ثبات لإرخاء عضلات الكتفين والرقبة.',
       anim: 'stickrot'
     },
     {
+      id: 'ex-bandpull', day: 'wed', name: 'شد الحزام المطاطي للظهر والذراعين (Band Pull-Apart)',
+      tools: ['elastic_band'], defaultSec: 45, reps: '3 × 15 تكرار', easyReps: '2 × 10 تكرار',
+      targetMuscle: 'أعلى الظهر والذراعين وخلفية الأكتاف',
+      cue: 'اسحبي الحزام المطاطي أمام الصدر مع تقريب لوحي الكتف لتقوية الظهر العلوي وشد الذراعين.',
+      steps: [
+        'أمسكي الحزام المطاطي أمامكِ بارتفاع الصدر وبذراعين ممدودتين.',
+        'اسحبي الحزام للجانبين مع عصر لوحي الكتف معاً للخلف.',
+        'عودي للأمام ببطء دون ترك الحزام يرتدّ فجأة.'
+      ],
+      warnings: [
+        'لا ترفعي كتفيكِ نحو الأذنين أثناء السحب.',
+        'حافظي على ثبات المعصمين على خط مستقيم مع الساعد.'
+      ],
+      breath: 'زفير طويل عند سحب الحزام للخارج، وشهيق عند العودة.',
+      anim: 'bandpull'
+    },
+    {
       id: 'ex-grippers', day: 'wed', name: 'تقوية القبضة والساعدين بمقابض اليد (Hand Grippers)',
-      tools: ['grippers'], defaultSec: 30, reps: '3 × 15 ضغطة لكل يد',
+      tools: ['grippers'], defaultSec: 30, reps: '3 × 15 ضغطة لكل يد', easyReps: '2 × 10 ضغطات لكل يد',
+      targetMuscle: 'عضلات الساعدين واليدين والقبضة',
       cue: 'اضغطي بمقبض اليد ببطء وثبّتي ثانية واحدة لتقوية الساعدين ودعم تمارين الأثقال.',
+      steps: [
+        'أمسكي مقبض اليد براحة اليد مع استقامة المعصم.',
+        'اضغطي ببطء حتى يتقارب المقبضان وثبّتي ثانية واحدة.',
+        'حرّري الضغط تدريجياً وكرّري ثم بدّلي لليد الأخرى.'
+      ],
+      warnings: [
+        'تجنّبي ثني المعصم بقوة أثناء الضغط.',
+        'لا تضغطي بسرعة متتالية دون تحكّم.'
+      ],
+      breath: 'زفير خفيف عند الضغط، وشهيق هادئ عند الفتح.',
       anim: 'grippers'
     },
-    // Thursday: Lower body & pelvic balance
+    // Thursday: Full Lower Body (Thighs, Glutes, Pelvis)
     {
       id: 'ex-squatband', day: 'thu', name: 'سكوات بالباند القماشي (Banded Squat)',
-      tools: ['fabric_band'], defaultSec: 45, reps: '3 × 15 تكرار',
+      tools: ['fabric_band'], defaultSec: 45, reps: '3 × 15 تكرار', easyReps: '2 × 10 تكرار',
+      targetMuscle: 'الأفخاذ الأمامية والأرداف والحوض',
       cue: 'ضعي الباند فوق الركبتين، انزلي بالحوض للخلف مع دفع الركبتين للخارج وصدر مرفوع.',
+      steps: [
+        'قفي بقدمين أوسع قليلاً من الحوض مع وضع الباند فوق الركبتين.',
+        'ارجعي بالحوض للخلف وكأنكِ تجلسين على كرسي مع إبقاء الصدر مرفوعاً.',
+        'ادفعي بالكعبين للوقوف مع شد الأرداف في الأعلى.'
+      ],
+      warnings: [
+        'لا تتركي الركبتين تنضمان للداخل — ادفعيهما للخارج ضد الباند.',
+        'وزّعي الوزن على منتصف القدم والكعبين وليس على أصابع القدم.'
+      ],
+      breath: 'شهيق عند النزول، وزفير قوي وطويل عند الصعود للوقوف.',
       anim: 'squat'
     },
     {
       id: 'ex-clamshell', day: 'thu', name: 'تمرين الصدفة لنحت الورك (Clamshell)',
-      tools: ['mat', 'fabric_band'], defaultSec: 45, reps: '3 × 15 لكل جانب',
+      tools: ['mat', 'fabric_band'], defaultSec: 45, reps: '3 × 15 لكل جانب', easyReps: '2 × 10 لكل جانب',
+      targetMuscle: 'الورك الجانبي والأرداف العلوية',
       cue: 'استلقي على جانبكِ مع ثني الركبتين وافتحي الركبة العليا مثل الصدفة دون ميلان الحوض للخلف.',
+      steps: [
+        'استلقي على جانبكِ مع ثني الركبتين بزاوية 45 درجة وإبقاء القدمين متلاصقتين.',
+        'افتحي الركبة العليا للأعلى ضد الباند مع ثبات القدمين معاً.',
+        'انزلي ببطء وتحكّم ثم بدّلي للجانب الآخر.'
+      ],
+      warnings: [
+        'تجنّبي دحرجة الحوض للخلف لرفع الركبة أكثر.',
+        'ركّزي على الشعور بالشد في جانب الأرداف وليس أسفل الظهر.'
+      ],
+      breath: 'زفير عند فتح الركبة للأعلى، وشهيق عند إغلاقها.',
       anim: 'sidelift'
     },
     {
       id: 'ex-hipstretch', day: 'thu', name: 'إطالة عضلة الحوض الأمامية (Hip Flexor Stretch)',
-      tools: ['mat', 'yoga_block'], defaultSec: 45, reps: '45 ثانية لكل جانب',
+      tools: ['mat', 'yoga_block'], defaultSec: 45, reps: '45 ثانية لكل جانب', easyReps: '30 ثانية لكل جانب',
+      targetMuscle: 'العضلة القابضة للحوض وأمامية الفخذ',
       cue: 'ارتكزي بركبة على الفرشة وسندي يدكِ على طوبة اليوجا، ادفعي الحوض للأمام بلطف لتعديل ميلان الحوض.',
+      steps: [
+        'ارتكزي بركبة خلفية على الفرشة وضعي القدم الأخرى أمامكِ بزاوية قائمة.',
+        'اسندي يدكِ على طوبة اليوجا للتوازن وشدّي الأرداف قليلاً.',
+        'ادفعي الحوض للأمام ببطء حتى تشعري بإطالة لطيفة في مقدمة الفخذ الخلفي.'
+      ],
+      warnings: [
+        'لا تقوّسي أسفل الظهر — اسحبي البطن للداخل بلطف.',
+        'ضعي منشفة مطوية تحت الركبة إذا شعرتِ بضغط.'
+      ],
+      breath: 'زفير طويل وهادئ يسمح لعضلة الحوض بالاسترخاء التدريجي.',
       anim: 'hipstretch'
     },
-    // Friday: Restorative Pilates & Posture
+    // Friday: Full Posture Recovery & Stretch
     {
       id: 'ex-catcow', day: 'fri', name: 'تمدد العمود الفقري بيلاتس (Cat-Cow + Child Pose)',
-      tools: ['mat'], defaultSec: 60, reps: 'حركة بطيئة مع التنفس',
+      tools: ['mat'], defaultSec: 60, reps: 'حركة بطيئة 10 تكرارات + استرخاء', easyReps: '6 تكرارات بطيئة',
+      targetMuscle: 'العمود الفقري وأسفل الظهر والحوض',
       cue: 'قوّسي وافردي العمود الفقري بسلاسة مع الشهيق والزفير لفك شد الظهر والحوض.',
+      steps: [
+        'ارتكزي على اليدين والركبتين على الفرشة بظهر محايد.',
+        'مع الشهيق أرخي البطن قليلاً وافتحي الصدر للأمام (وضعية البقرة).',
+        'مع الزفير قوّسي الظهر للأعلى واسحبي السرة للداخل (وضعية القطة).'
+      ],
+      warnings: ['حرّكي العمود الفقري بسلاسة دون الضغط على الرقبة أو المعصمين.'],
+      breath: 'اربطي كل حركة بنَفَس كامل: شهيق للفتح وزفير للتقويس.',
       anim: 'bridge'
     },
     {
       id: 'ex-blockrest', day: 'fri', name: 'فتح الأكتاف وإطالة القوام بالطوبة والعصا',
-      tools: ['mat', 'yoga_block', 'stick'], defaultSec: 60, reps: 'جولتان مريحتان',
+      tools: ['mat', 'yoga_block', 'stick'], defaultSec: 60, reps: 'جولتان مريحتان', easyReps: 'جولة واحدة مريحة',
+      targetMuscle: 'الصدر والأكتاف واستقامة القوام الكامل',
       cue: 'إطالة هادئة للصدر والأكتاف على الطوبة متبوعة بتدوير خفيف بالعصا.',
+      steps: [
+        'استلقي على طوبة اليوجا أسفل لوحي الكتف لمدة 40 ثانية مع فتح الذراعين.',
+        'انهضي ببطء وأمسكي العصا بقبضة واسعة.',
+        'قومي بـ 6 تدوير خفيف للأكتاف لتثبيت استقامة القوام.'
+      ],
+      warnings: ['لا تستعجلي؛ الجمعة يوم استشفاء عميق ومرونة هادئة.'],
+      breath: 'أنفاس بطيئة وعميقة تفتح القفص الصدري بالكامل.',
       anim: 'blockopen'
     },
-    // Saturday: Active recovery
+    // Saturday: Pre-Sunday Weigh-in Gentle Drainage, Stretching, Light Walk & Face/Neck
     {
-      id: 'ex-walklight', day: 'sat', name: 'مشي منزلي خفيف وتنفس استشفائي',
-      tools: [], defaultSec: 60, reps: '10–15 دقيقة لطيفة',
-      cue: 'مشي هادئ في المكان مع تحريك الذراعين وتنفس عميق لتنشيط الدورة الدموية بدون إجهاد.',
+      id: 'ex-sat-stretch', day: 'sat', name: 'إطالات لطيفة وتصريف السوائل على الفرشة والطوبة',
+      tools: ['mat', 'yoga_block'], defaultSec: 60, reps: '5 دقائق إطالة هادئة', easyReps: '3 دقائق إطالة هادئة',
+      targetMuscle: 'الساقين والظهر وتصريف السوائل قبل ميزان الأحد',
+      cue: 'إطالات ناعمة ورفع الساقين قليلاً للاسترخاء وتقليل احتباس السوائل بدون أي مقاومة ثقيلة.',
+      steps: [
+        'استلقي على الفرشة وضعي طوبة اليوجا تحت الحوض (جسر مدعوم هادئ) لمدة 30 ثانية.',
+        'ارفعي ساقيكِ للأعلى بلطف (أو اسنديهما على الجدار) لتنشيط التصريف اللمفاوي.',
+        'انهي بإطالة خفيفة للصدر والظهر دون أي إجهاد عضلي.'
+      ],
+      warnings: [
+        'تجنّبي تمارين المقاومة الثقيلة اليوم لتفادي احتباس الماء العضلي قبل وزن الأحد!',
+        'اشربي ماءً كافياً بعد الإطالة لتصريف السوائل.'
+      ],
+      breath: 'تنفس بطني هادئ مع زفير طويل لتقليل الكورتيزول واحتباس الماء.',
+      anim: 'blockopen'
+    },
+    {
+      id: 'ex-walklight', day: 'sat', name: 'مشي منزلي خفيف (10–15 دقيقة) قبل يوم الميزان',
+      tools: [], defaultSec: 60, reps: '10–15 دقيقة مشي لطيف', easyReps: '8–10 دقائق مشي لطيف',
+      targetMuscle: 'الدورة الدموية وتصريف السوائل بلطف',
+      cue: 'مشي هادئ في المكان مع تحريك الذراعين وتنفس عميق لتنشيط الدورة الدموية بدون إجهاد عضلي.',
+      steps: [
+        'ابدئي بالمشي المريح في المكان أو الغرفة بوتيرة هادئة ومستمرة.',
+        'حرّكي ذراعيكِ بلطف مع كل خطوة لتنشيط الدورة الدموية.',
+        'اختمي بدقيقة مشي أبطأ وتنفس عميق.'
+      ],
+      warnings: ['لا تحوّلي المشي لقفز أو جري قوي اليوم — الهدوء سرّ نتيجة الأحد الحلوة!'],
+      breath: 'تنفس منتظم وهادئ طوال المشي.',
       anim: 'walk'
+    },
+    {
+      id: 'ex-sat-face', day: 'sat', name: 'شد الوجه والرقبة وتصريف انتفاخ الوجه',
+      tools: [], defaultSec: 45, reps: '4 دقائق ناعمة', easyReps: '2–3 دقائق ناعمة',
+      targetMuscle: 'عضلات الوجه والفك والرقبة',
+      cue: 'إطالات ناعمة للرقبة وخط الفك مع تدليك لطيف لتنشيط النضارة وتقليل الانتفاخ.',
+      steps: [
+        'ارفعي الذقن بلطف للأعلى وشدّي الرقبة الأمامية لـ 10 ثوانٍ × 3.',
+        'حرّكي الفك بلطف يميناً ويساراً لإرخاء عضلات التوتر.',
+        'مرّري أطراف أصابعكِ بلطف من منتصف الوجه للأذنين ثم أسفل الرقبة.'
+      ],
+      warnings: ['كوني لطيفة جداً على بشرة الوجه والرقبة بدون شدّ قاسٍ.'],
+      breath: 'زفير مريح يرافق كل حركة إرخاء.',
+      anim: 'stickrot'
     }
   ];
 
@@ -7330,6 +7672,7 @@
     if (!Array.isArray(f.funCardioVideos)) f.funCardioVideos = def.funCardioVideos.map((x) => ({ ...x }));
     if (!Array.isArray(f.fatBurnHabits) || !f.fatBurnHabits.length) f.fatBurnHabits = def.fatBurnHabits.map((x) => ({ ...x }));
     if (!Array.isArray(f.watchLogs)) f.watchLogs = [];
+    if (!f.exerciseDifficulty || typeof f.exerciseDifficulty !== 'object') f.exerciseDifficulty = {};
     return f;
   };
 
@@ -8119,6 +8462,511 @@
     }
   };
 
+  // =========================================================================
+  // v65: GUIDED OPEN-BOOK WORKOUT PLAYER (Warm-up -> Main -> Cool-down)
+  //      + DAY-MODE WORKOUT & MEAL TIMING SCHEDULER
+  // =========================================================================
+  const MUSCLE_GLOW_COORDS = {
+    bridge: [{ cx: 98, cy: 62, r: 16 }],
+    sidelift: [{ cx: 112, cy: 70, r: 15 }],
+    thighsqueeze: [{ cx: 90, cy: 76, r: 16 }],
+    chestfly: [{ cx: 90, cy: 78, r: 17 }],
+    blockopen: [{ cx: 76, cy: 74, r: 18 }],
+    stickrot: [{ cx: 90, cy: 48, r: 16 }],
+    vacuum: [{ cx: 90, cy: 60, r: 18 }],
+    heeltaps: [{ cx: 84, cy: 82, r: 15 }],
+    sticktwist: [{ cx: 90, cy: 62, r: 16 }],
+    bandpull: [{ cx: 90, cy: 52, r: 17 }],
+    squat: [{ cx: 92, cy: 70, r: 17 }],
+    hipstretch: [{ cx: 94, cy: 68, r: 16 }],
+    grippers: [{ cx: 90, cy: 54, r: 16 }],
+    walk: [{ cx: 90, cy: 76, r: 16 }]
+  };
+
+  const buildGlowingWorkoutSvg = (animType) => {
+    const base = buildExerciseSvg(animType);
+    const pts = MUSCLE_GLOW_COORDS[animType] || [{ cx: 90, cy: 64, r: 16 }];
+    const glowMarkup = pts
+      .map(
+        (p) =>
+          `<circle class="wb-muscle-glow-outer" cx="${p.cx}" cy="${p.cy}" r="${p.r + 7}" fill="rgba(232,126,148,0.22)"/>` +
+          `<circle class="wb-muscle-glow-inner" cx="${p.cx}" cy="${p.cy}" r="${p.r}" fill="rgba(232,126,148,0.42)" stroke="#e86f8c" stroke-width="2"/>`
+      )
+      .join('');
+    return base.replace('<text ', `${glowMarkup}<text `);
+  };
+
+  const getTodayWorkoutDayKey = () => {
+    const dayKeys = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+    return dayKeys[new Date().getDay()] || 'sun';
+  };
+
+  const getActiveWeekModeKey = () => {
+    if (App.state && App.state.familyVisitMode) return 'family_visit';
+    if (App.state && App.state.weekMode === 'husband') return 'husband';
+    return 'achieve';
+  };
+
+  const DAY_MODE_SCHEDULE_CONFIG = {
+    husband: {
+      badge: '🤍 وضع تواجد زوجي',
+      badgeClass: 'badge-peach',
+      workoutTitle: '🌅 تمرين مبكر (صباحاً: 8:30 – 9:30 ص)',
+      workoutDesc: 'نُنجز حصة التمرين صباحاً قبل بدء جدول اليوم المشترك مع زوجكِ لتستمتعي ببقية يومكِ بحرية وهدوء.',
+      mealIntro: 'توقيت الوجبات متكيّف مع التمرين الصباحي المبكر والوجبات المشتركة:',
+      meals: [
+        { icon: '☕', time: '8:00 ص', label: 'قهوة/ماء قبل التمرين المبكر' },
+        { icon: '🍳', time: '9:45 ص', label: 'فطور بروتيني مشترك بعد التمرين' },
+        { icon: '🍽️', time: '2:30 م', label: 'غداء مشترك متوازن' },
+        { icon: '🍰', time: '5:30 م', label: 'سناك أو حلى الويكند بدون تأنيب' },
+        { icon: '🥗', time: '8:30 م', label: 'عشاء مشترك خفيف' }
+      ]
+    },
+    achieve: {
+      badge: '✨ وضع الإنجاز',
+      badgeClass: 'badge-mint',
+      workoutTitle: '☀️/🌇 عصر أو مساء (4:30 – 6:00 م)',
+      workoutDesc: 'توقيت التمرين المرن المعتاد في العصر أو المساء بعد إنهاء مهامكِ الأساسية مع كوب الإلكتروليتات.',
+      mealIntro: 'توقيت وجباتكِ المعتادة وفق خطة الأخصائية وتوقيت التمرين المسائي:',
+      meals: [
+        { icon: '🍳', time: '9:30 ص', label: 'فطور متوازن + مكملات الصباح' },
+        { icon: '🍽️', time: '1:30 م', label: 'غداء الخطة (بروتين + خضار)' },
+        { icon: '⚡', time: '4:00 م', label: 'سناك خفيف/قهوة قبل التمرين بـ 30 د' },
+        { icon: '💧', time: '4:30 – 6:00 م', label: 'حصة التمرين + مشروب الإلكتروليتات' },
+        { icon: '🥗', time: '7:30 م', label: 'عشاء بروتيني خفيف للاستشفاء' }
+      ]
+    },
+    family_visit: {
+      badge: '🏡 وضع زيارة أهلي',
+      badgeClass: 'badge-plum',
+      workoutTitle: '🏡 حصة خفيفة بدون أدوات / شد الوجه والرقبة أو مشي (20 دقيقة)',
+      workoutDesc: 'حركة لطيفة بدون أي أدوات (مشي منزلي 15–20 د أو شد الوجه والرقبة) لتحافظي على نشاطكِ بكل خصوصية وراحة.',
+      mealIntro: 'توقيت وجبات مرن ومتكيّف مع يوم زيارة أهلكِ وتوصيات الأخصائية:',
+      meals: [
+        { icon: '💧', time: 'صباحاً', label: 'ماء + فطور خفيف قبل التجمع' },
+        { icon: '🍽️', time: 'الغداء', label: 'التركيز على البروتين والسلطة أولاً بحصة معتدلة' },
+        { icon: '🚶‍♀️', time: 'بعد العصر', label: 'مشي خفيف 20 دقيقة + شاي أخضر/أعشاب' },
+        { icon: '🥗', time: 'المساء', label: 'عشاء خفيف جداً + ماء كافٍ + التزام المكملات' }
+      ]
+    }
+  };
+
+  const renderDayModeSchedules = () => {
+    const modeKey = getActiveWeekModeKey();
+    const cfg = DAY_MODE_SCHEDULE_CONFIG[modeKey] || DAY_MODE_SCHEDULE_CONFIG.achieve;
+    const todayKey = getTodayWorkoutDayKey();
+    const dayMeta = WORKOUT_DAY_META[todayKey] || WORKOUT_DAY_META.sun;
+    const workoutFocusLabel = modeKey === 'family_visit'
+      ? '🏡 حصة خفيفة بدون أدوات (مشي + شد الوجه والرقبة)'
+      : `${dayMeta.label}: ${dayMeta.title}`;
+
+    // 1. Dashboard Strip (#dashboardDayModeStrip)
+    const dashEl = $('#dashboardDayModeStrip');
+    if (dashEl) {
+      dashEl.innerHTML = `
+        <div class="dms-head">
+          <div class="flex-gap" style="flex-wrap:wrap;">
+            <span class="badge ${cfg.badgeClass}">${cfg.badge}</span>
+            <strong>🗓️ جدولة التمرين والوجبات لليوم</strong>
+          </div>
+          <div class="flex-gap" style="flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-primary" data-launch-workout-book="today">▶️ ابدئي تمرين اليوم</button>
+            <button type="button" class="btn btn-sm btn-mint" data-goto="kitchen" data-goto-subtab="meals">🍽️ جدول الوجبات</button>
+          </div>
+        </div>
+        <div class="dms-grid">
+          <div class="dms-box glass-card-inner">
+            <div class="dms-label">💪 وقت التمرين اليوم</div>
+            <strong class="dms-value">${cfg.workoutTitle}</strong>
+            <div class="text-muted" style="font-size:0.78rem; margin-top:3px;">${escapeHtml(workoutFocusLabel)}</div>
+          </div>
+          <div class="dms-box glass-card-inner">
+            <div class="dms-label">🍽️ إيقاع الوجبات اليوم</div>
+            <div class="dms-meals-mini">
+              ${cfg.meals.slice(0, 4).map((m) => `<span class="dms-meal-chip">${m.icon} <strong>${m.time}</strong>: ${escapeHtml(m.label)}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 2. Kitchen -> Meals Strip (#kitchenDayModeStrip)
+    const kitEl = $('#kitchenDayModeStrip');
+    if (kitEl) {
+      kitEl.innerHTML = `
+        <div class="dms-head">
+          <div class="flex-gap" style="flex-wrap:wrap;">
+            <span class="badge ${cfg.badgeClass}">${cfg.badge}</span>
+            <strong>⏰ التوقيت الذكي للوجبات حسب وضع اليوم</strong>
+          </div>
+          <span class="badge badge-sky">${cfg.workoutTitle}</span>
+        </div>
+        <p class="text-muted mb-8" style="font-size:0.81rem;">${cfg.mealIntro}</p>
+        <div class="dms-meals-timeline">
+          ${cfg.meals.map((m) => `
+            <div class="dms-meal-step glass-card-inner">
+              <span class="dms-meal-icon">${m.icon}</span>
+              <div>
+                <strong>${m.time}</strong>
+                <div class="text-muted" style="font-size:0.78rem;">${escapeHtml(m.label)}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // 3. Fitness Strip (#fitnessDayModeStrip)
+    const fitEl = $('#fitnessDayModeStrip');
+    if (fitEl) {
+      fitEl.innerHTML = `
+        <div class="dms-head">
+          <div class="flex-gap" style="flex-wrap:wrap;">
+            <span class="badge ${cfg.badgeClass}">${cfg.badge}</span>
+            <strong>⏰ توقيت تمرين اليوم الموصى به</strong>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" data-launch-workout-book="today">▶️ ابدئي تمرين اليوم الآن</button>
+        </div>
+        <div class="dms-fit-row glass-card-inner">
+          <div>
+            <strong style="font-size:0.96rem;">${cfg.workoutTitle}</strong>
+            <div class="text-muted" style="font-size:0.81rem; margin-top:3px;">${cfg.workoutDesc}</div>
+          </div>
+          <span class="badge badge-plum">${escapeHtml(workoutFocusLabel)}</span>
+        </div>
+      `;
+    }
+  };
+  App.renderDayModeSchedules = renderDayModeSchedules;
+
+  // ---- Guided Open-Book Workout Player State & Controls ----
+  let wbSession = {
+    dayKey: 'sun',
+    items: [],
+    index: 0,
+    timerSec: 45,
+    timerDefault: 45,
+    timerMode: 'work', // 'work' | 'rest'
+    intervalId: null
+  };
+
+  const stopWbTimer = () => {
+    if (wbSession.intervalId) {
+      clearInterval(wbSession.intervalId);
+      wbSession.intervalId = null;
+    }
+    if ($('#wbTimerToggleBtn')) $('#wbTimerToggleBtn').textContent = '▶ ابدئي';
+  };
+
+  const updateWbTimerUI = () => {
+    if ($('#wbTimerDisplay')) $('#wbTimerDisplay').textContent = formatTimer(wbSession.timerSec);
+    if ($('#wbTimerModeTag')) {
+      $('#wbTimerModeTag').textContent = wbSession.timerMode === 'rest' ? '😮‍💨 راحة بين المجموعات' : '⏱️ تمرين';
+      $('#wbTimerModeTag').classList.toggle('is-rest', wbSession.timerMode === 'rest');
+    }
+  };
+
+  const startWbCountdown = (seconds, mode = 'work') => {
+    stopWbTimer();
+    wbSession.timerMode = mode;
+    wbSession.timerSec = Math.max(1, Number(seconds) || 30);
+    updateWbTimerUI();
+    if ($('#wbTimerToggleBtn')) $('#wbTimerToggleBtn').textContent = '⏸️ إيقاف';
+    wbSession.intervalId = setInterval(() => {
+      wbSession.timerSec -= 1;
+      if (wbSession.timerSec <= 0) {
+        stopWbTimer();
+        wbSession.timerSec = 0;
+        updateWbTimerUI();
+        if (App.playSoftChime) App.playSoftChime();
+        if (wbSession.timerMode === 'work') {
+          showToast('✨ انتهت المجموعة! يبدأ مؤقت الراحة التلقائي (35 ثانية) 💧');
+          startWbCountdown(35, 'rest');
+        } else {
+          showToast('💪 انتهت الراحة — جاهزة للمجموعة أو التمرين التالي!');
+        }
+        return;
+      }
+      updateWbTimerUI();
+    }, 1000);
+  };
+
+  const buildWbSessionItems = (dayKey) => {
+    const f = ensureFitnessHubState();
+    const todayKey = getTodayWorkoutDayKey();
+    const cycleDay = getCycleDayNumber();
+    const isPeriodGentle = cycleDay !== null && cycleDay >= 1 && cycleDay <= 3 && dayKey === todayKey;
+    const isFamilyVisit = getActiveWeekModeKey() === 'family_visit';
+    const enabledTools = new Set(f.homeEquipment.filter((e) => e.enabled).map((e) => e.id));
+
+    let mainRaw = [];
+    if (isFamilyVisit) {
+      mainRaw = FAMILY_VISIT_EXERCISES;
+    } else if (isPeriodGentle) {
+      mainRaw = GENTLE_CYCLE_EXERCISES;
+    } else {
+      const dayAll = SVG_EXERCISES_DB.filter((ex) => ex.day === dayKey);
+      const compat = dayAll.filter((ex) => !ex.tools.length || ex.tools.every((t) => enabledTools.has(t)));
+      mainRaw = compat.length ? compat : dayAll;
+    }
+
+    const warmups = WARMUP_EXERCISES.map((ex) => ({ ...ex, phase: 'warmup' }));
+    const mains = mainRaw.map((ex) => ({ ...ex, phase: 'main' }));
+    const cooldowns = COOLDOWN_EXERCISES.map((ex) => ({ ...ex, phase: 'cooldown' }));
+    return [...warmups, ...mains, ...cooldowns];
+  };
+
+  const renderWorkoutBookPage = () => {
+    const modal = $('#workoutBookModal');
+    if (!modal) return;
+    const spread = $('#wbBookSpread');
+    const completeEl = $('#wbCompleteScreen');
+    const bottomBar = $('#wbBottomBar');
+    const items = wbSession.items;
+
+    if (!items.length) return;
+
+    if (wbSession.index >= items.length) {
+      stopWbTimer();
+      if (spread) spread.classList.add('hidden');
+      if (bottomBar) bottomBar.classList.add('hidden');
+      if (completeEl) completeEl.classList.remove('hidden');
+      $$('#wbPhaseStepper [data-wb-phase]').forEach((p) => {
+        p.classList.remove('active');
+        p.classList.add('done');
+      });
+      if ($('#wbPageCounter')) $('#wbPageCounter').textContent = 'مكتمل 🏆';
+      return;
+    }
+
+    if (spread) spread.classList.remove('hidden');
+    if (bottomBar) bottomBar.classList.remove('hidden');
+    if (completeEl) completeEl.classList.add('hidden');
+
+    const ex = items[wbSession.index];
+    const f = ensureFitnessHubState();
+    const diff = (f.exerciseDifficulty && f.exerciseDifficulty[ex.id]) || '';
+    const isHard = diff === 'hard';
+    const toolNameMap = new Map(f.homeEquipment.map((e) => [e.id, `${e.icon || ''} ${e.name}`]));
+
+    const phaseMeta = {
+      warmup: { label: '🌡️ المرحلة 1: الإحماء', order: 0 },
+      main: { label: '💪 المرحلة 2: التمارين الأساسية', order: 1 },
+      cooldown: { label: '🧘‍♀️ المرحلة 3: الإطالة والتهدئة', order: 2 }
+    };
+    const curPhase = phaseMeta[ex.phase] || phaseMeta.main;
+
+    $$('#wbPhaseStepper [data-wb-phase]').forEach((pill) => {
+      const pOrder = (phaseMeta[pill.dataset.wbPhase] || { order: 1 }).order;
+      pill.classList.toggle('active', pill.dataset.wbPhase === ex.phase);
+      pill.classList.toggle('done', pOrder < curPhase.order);
+    });
+
+    if ($('#wbPageCounter')) $('#wbPageCounter').textContent = `${wbSession.index + 1} / ${items.length}`;
+    if ($('#wbPhaseBadge')) $('#wbPhaseBadge').textContent = curPhase.label;
+    if ($('#wbMuscleBadge')) $('#wbMuscleBadge').textContent = `🎯 ${ex.targetMuscle || 'تناسق القوام والمرونة'}`;
+    if ($('#wbExTitle')) $('#wbExTitle').textContent = ex.name;
+
+    if ($('#wbExTools')) {
+      const tools = Array.isArray(ex.tools) ? ex.tools : [];
+      $('#wbExTools').innerHTML = tools.length
+        ? tools.map((tid) => `<span class="ex-tool-pill">${escapeHtml((toolNameMap.get(tid) || tid).split('(')[0].trim())}</span>`).join('')
+        : '<span class="ex-tool-pill">🌿 بدون أدوات</span>';
+    }
+
+    if ($('#wbSvgStage')) {
+      $('#wbSvgStage').innerHTML = buildGlowingWorkoutSvg(ex.anim || 'walk');
+    }
+    if ($('#wbVisualCaption')) {
+      $('#wbVisualCaption').textContent = ex.cue || '';
+    }
+
+    const steps = Array.isArray(ex.steps) && ex.steps.length
+      ? ex.steps
+      : [
+          ex.cue || 'اضبطي استقامة الظهر وشدّ البطن بلطف قبل البدء.',
+          'أدّي الحركة ببطء وتحكّم كامل دون اندفاع.',
+          'حافظي على الزفير الطويل في لحظة المجهود.'
+        ];
+    if ($('#wbStepsList')) {
+      $('#wbStepsList').innerHTML = steps.map((st) => `<li>${escapeHtml(st)}</li>`).join('');
+    }
+
+    const warnings = Array.isArray(ex.warnings) && ex.warnings.length
+      ? ex.warnings
+      : ['تجنّبي حبس النفس أو تقويس أسفل الظهر أثناء الأداء.', 'توقفي فوراً عند الشعور بأي ألم حاد بالمفصل.'];
+    if ($('#wbWarningsList')) {
+      $('#wbWarningsList').innerHTML = warnings.map((w) => `<li>${escapeHtml(w)}</li>`).join('');
+    }
+
+    if ($('#wbBreathTip')) {
+      $('#wbBreathTip').textContent = ex.breath || 'ازفري ببطء وطول (4 ثوانٍ) أثناء لحظة المجهود لمنع انقطاع النفس.';
+    }
+
+    const shownReps = isHard ? (ex.easyReps || `نسخة مخففة من (${ex.reps})`) : (ex.reps || '3 × 12');
+    if ($('#wbRepsText')) $('#wbRepsText').textContent = shownReps;
+
+    const adaptEl = $('#wbAdaptNote');
+    if (adaptEl) {
+      adaptEl.classList.toggle('hidden', !isHard);
+      if (isHard) {
+        adaptEl.textContent = '🤍 لأنكِ قيّمتِ هذا التمرين سابقاً بـ «صعب علي»، خفّفنا العدّات والمدة تلقائياً لراحتكِ وتدرّجكِ الآمن.';
+      }
+    }
+
+    $$('.wb-diff-btn').forEach((btn) => {
+      btn.classList.toggle('active-state', btn.dataset.wbDiff === diff);
+    });
+
+    if ($('#wbPrevBtn')) $('#wbPrevBtn').disabled = wbSession.index === 0;
+    if ($('#wbNextBtn')) {
+      $('#wbNextBtn').textContent = wbSession.index === items.length - 1
+        ? '🏆 إنهاء تمرين اليوم'
+        : '✓ أتممت التمرين ← التالي';
+    }
+
+    stopWbTimer();
+    const baseSec = Number(ex.defaultSec) || 45;
+    wbSession.timerDefault = isHard ? Math.max(20, Math.round(baseSec * 0.7)) : baseSec;
+    wbSession.timerSec = wbSession.timerDefault;
+    wbSession.timerMode = 'work';
+    updateWbTimerUI();
+  };
+
+  const openWorkoutBookPlayer = (dayKeyArg = null) => {
+    const f = ensureFitnessHubState();
+    const todayKey = getTodayWorkoutDayKey();
+    const resolvedDay = dayKeyArg && dayKeyArg !== 'today' && WORKOUT_DAY_META[dayKeyArg]
+      ? dayKeyArg
+      : (f.selectedWorkoutDay && WORKOUT_DAY_META[f.selectedWorkoutDay] && dayKeyArg !== 'today' ? f.selectedWorkoutDay : todayKey);
+
+    wbSession.dayKey = resolvedDay;
+    wbSession.items = buildWbSessionItems(resolvedDay);
+    wbSession.index = 0;
+
+    const modeKey = getActiveWeekModeKey();
+    const meta = WORKOUT_DAY_META[resolvedDay] || WORKOUT_DAY_META.sun;
+    if ($('#wbSessionTitle')) {
+      $('#wbSessionTitle').textContent = modeKey === 'family_visit'
+        ? '📖 تمرين اليوم (وضع زيارة أهلي — بدون أدوات)'
+        : `📖 تمرين ${meta.label}: ${meta.title}`;
+    }
+    if ($('#wbSessionSub')) {
+      const cfg = DAY_MODE_SCHEDULE_CONFIG[modeKey] || DAY_MODE_SCHEDULE_CONFIG.achieve;
+      $('#wbSessionSub').textContent = `${cfg.workoutTitle} • إحماء ← أساسي ← إطالة`;
+    }
+
+    const modal = $('#workoutBookModal');
+    if (modal) {
+      modal.classList.add('open');
+      renderWorkoutBookPage();
+    }
+  };
+  App.openWorkoutBook = openWorkoutBookPlayer;
+
+  const bindWorkoutBookEvents = () => {
+    const closeModal = () => {
+      stopWbTimer();
+      if ($('#workoutBookModal')) $('#workoutBookModal').classList.remove('open');
+    };
+
+    if ($('#openWorkoutBookBtn')) {
+      $('#openWorkoutBookBtn').addEventListener('click', () => {
+        const f = ensureFitnessHubState();
+        openWorkoutBookPlayer(f.selectedWorkoutDay || getTodayWorkoutDayKey());
+      });
+    }
+
+    // Delegated launch button (from Dashboard & Fitness Day-Mode Strips)
+    document.addEventListener('click', (e) => {
+      const launchBtn = e.target.closest('[data-launch-workout-book]');
+      if (!launchBtn) return;
+      openWorkoutBookPlayer(launchBtn.dataset.launchWorkoutBook || 'today');
+    });
+
+    if ($('#closeWorkoutBookBtn')) $('#closeWorkoutBookBtn').addEventListener('click', closeModal);
+    if ($('#wbFinishCloseBtn')) $('#wbFinishCloseBtn').addEventListener('click', closeModal);
+    if ($('#workoutBookModal')) {
+      $('#workoutBookModal').addEventListener('click', (e) => {
+        if (e.target === $('#workoutBookModal')) closeModal();
+      });
+    }
+
+    if ($('#wbRestartSessionBtn')) {
+      $('#wbRestartSessionBtn').addEventListener('click', () => {
+        wbSession.index = 0;
+        renderWorkoutBookPage();
+      });
+    }
+
+    if ($('#wbTimerToggleBtn')) {
+      $('#wbTimerToggleBtn').addEventListener('click', () => {
+        if (wbSession.intervalId) {
+          stopWbTimer();
+        } else {
+          startWbCountdown(wbSession.timerSec > 0 ? wbSession.timerSec : wbSession.timerDefault, wbSession.timerMode);
+        }
+      });
+    }
+    if ($('#wbTimerResetBtn')) {
+      $('#wbTimerResetBtn').addEventListener('click', () => {
+        stopWbTimer();
+        wbSession.timerMode = 'work';
+        wbSession.timerSec = wbSession.timerDefault;
+        updateWbTimerUI();
+      });
+    }
+    if ($('#wbRest30Btn')) {
+      $('#wbRest30Btn').addEventListener('click', () => startWbCountdown(30, 'rest'));
+    }
+    if ($('#wbRest45Btn')) {
+      $('#wbRest45Btn').addEventListener('click', () => startWbCountdown(45, 'rest'));
+    }
+
+    $$('.wb-diff-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const ex = wbSession.items[wbSession.index];
+        if (!ex) return;
+        const f = ensureFitnessHubState();
+        const level = btn.dataset.wbDiff || 'ok';
+        f.exerciseDifficulty[ex.id] = level;
+        saveState();
+        if (level === 'hard') {
+          showToast('🤍 تم حفظ تقييمكِ — سيُخفف النظام العدّات والمدة تلقائياً في المرات القادمة!');
+        } else if (level === 'easy') {
+          showToast('😊 رائع! لياقتكِ في تصاعد جميل ✨');
+        } else {
+          showToast('💪 ممتاز! شدة مناسبة تماماً لهدفكِ');
+        }
+        renderWorkoutBookPage();
+      });
+    });
+
+    if ($('#wbPrevBtn')) {
+      $('#wbPrevBtn').addEventListener('click', () => {
+        if (wbSession.index > 0) {
+          wbSession.index -= 1;
+          renderWorkoutBookPage();
+        }
+      });
+    }
+
+    if ($('#wbNextBtn')) {
+      $('#wbNextBtn').addEventListener('click', () => {
+        const ex = wbSession.items[wbSession.index];
+        if (ex) {
+          const f = ensureFitnessHubState();
+          const today = todayISO();
+          f.completedExercises[`${today}|${ex.id}`] = true;
+          saveState();
+          renderSvgWorkoutLibrary();
+        }
+        wbSession.index += 1;
+        renderWorkoutBookPage();
+      });
+    }
+  };
+
   App.renderWardrobe = renderWardrobe;
   App.renderOutfitEvents = renderOutfitEvents;
   App.renderEmergencyMedical = renderEmergencyMedical;
@@ -8131,6 +8979,7 @@
   App.registerRenderer(renderHealth);
   App.registerRenderer(renderFitness);
   App.registerRenderer(renderFitnessHubV64B);
+  App.registerRenderer(renderDayModeSchedules);
   App.registerRenderer(renderWardrobe);
   App.registerRenderer(renderOutfitEvents);
   App.registerRenderer(renderEmergencyMedical);
@@ -8140,4 +8989,5 @@
   App.registerBinder(bindOutfitEvents);
   App.registerBinder(bindEmergencyMedicalEvents);
   App.registerBinder(bindFitnessHubV64BEvents);
+  App.registerBinder(bindWorkoutBookEvents);
 })();

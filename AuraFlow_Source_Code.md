@@ -1,35 +1,35 @@
 # الكود المصدري الكامل لمشروع AuraFlow
 
-يحتوي هذا الملف المرجعي الموحّد على **الكود المصدري الكامل والمحدّث** لجميع ملفات مشروع **AuraFlow** بصيغته الحية الحالية (الإصدار **v64-C** / `SCHEMA_VERSION = 18`) بعد إضافة **«🥤 مُحضّر مشروب الإلكتروليتات الذكي»** بحجم قارورة مرن (350 / 500 / 750 / 1000 مل + إدخال حر) وحساب تلقائي للملح الخشن والأعشاب والليمون والعسل والبدائل مع زر النسخ والإضافة لمكتبتي (مشروباتي)، وإضافة **«🪜 سُلّم التدرّج (4 مراحل) للبلانك والبوش أب»** مع قاعدة التنفس لمنع انقطاع النفس، وتقسيم بطاقة **«🔥 عادات تسريع الحرق»** إلى 3 مراحل تفاعلية (**قبل / أثناء / بعد التمرين**)، وتحديث الكاش إلى `auraflow-cache-v64-C`.
+يحتوي هذا الملف المرجعي الموحّد على **الكود المصدري الكامل والمحدّث** لجميع ملفات مشروع **AuraFlow** بصيغته الحية الحالية (الإصدار **v65** / `SCHEMA_VERSION = 18`) بعد **التنظيم الجذري للتبويبات الـ 8** ونقل «🔌 أجهزتي وصيانتها» داخل «🏡 بيتي وقطتي» وفصل كل تبويب فرعي في حاوية `<div class="subtab-view">` مستقلة تماماً، وإضافة **«📖 كتاب التمارين التفاعلي المفتوح»** (إحماء ← أساسي ← إطالة مع توهّج العضلة المستهدفة ومؤقت الراحة وتقييم الصعوبة الذكي وتخفيف العدّات تلقائياً) مع الجدول الأسبوعي المستهدف لكل جزء ومراعاة وزن الأحد، وربط **الوضع الأسبوعي لليوم** (`✨ إنجاز` | `🤍 تواجد زوجي` | `🏡 زيارة أهلي`) بجدولة وقت التمرين والوجبات تلقائياً في «لوحتي» و«وجباتي» و«اللياقة»، وتحديث الكاش إلى `auraflow-cache-v65`.
 
 - **عدد ملفات الكود المضمّنة:** 11 ملفاً
-- **إجمالي عدد الأسطر:** 50017 سطر
-- **الحجم الإجمالي للأكواد:** 2224.8 كيلوبايت
+- **إجمالي عدد الأسطر:** 51562 سطر
+- **الحجم الإجمالي للأكواد:** 2294.2 كيلوبايت
 - **ملاحظة:** الملفات الرسومية الثنائية (`icon-192.png`، `icon-512.png`، `icon-light.png`) وملف إعدادات Git (`.gitattributes`) غير مضمّنة كنص برمجي.
 
 ## فهرس المحتويات
 
 | # | اسم الملف ومساره | الوصف | عدد الأسطر | الحجم |
 |---:|---|---|---:|---:|
-| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق (ترقية v64-C: مُحضّر مشروب الإلكتروليتات الذكي #electrolyteMixerCard بحجم قارورة مرن والبدائل، سُلّم التدرّج 4 مراحل للبلانك والبوش أب #pushupPlankLadderCard مع قاعدة التنفس، وتقسيم عادات تسريع الحرق إلى قبل وأثناء وبعد التمرين) | 6129 | 393.78 KB |
-| 2 | [`styles.css`](#2-stylescss) | تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات v64-C/v64-B/v64-A الكاملة | 10816 | 238.22 KB |
-| 3 | [`js/core.js`](#3-jscorejs) | النواة الأساسية للتطبيق، الحالة الافتراضية v64-C (إعدادات مُحضّر الإلكتروليتات، مستويات سُلّم البوش أب والبلانك، وعادات قبل/أثناء/بعد التمرين) | 4762 | 214.87 KB |
-| 4 | [`js/planner-spiritual.js`](#4-jsplanner-spiritualjs) | المخطط اليومي والأسبوعي والعبادات والفقه الجعفري وأكاديميتي ومسارات التطوير | 4503 | 204.92 KB |
-| 5 | [`js/home-finance.js`](#5-jshome-financejs) | إدارة البيت والقطة والمالية، وتبويب أجهزتي #tab-devices، ولوحة التنظيف الشاملة #cleaningScheduleCard، وتذكير جرد الملابس الذكي | 5095 | 237.63 KB |
+| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق (ترقية v65: 8 تبويبات رئيسية نظيفة، حاويات subtab-view مستقلة بدون تكرار، نقل أجهزتي كتـبويب فرعي داخل بيتي وقطتي، نافذة كتاب التمارين التفاعلي المفتوح #workoutBookModal، وأشرطة التوقيت الذكي حسب وضع اليوم) | 6326 | 403.65 KB |
+| 2 | [`styles.css`](#2-stylescss) | تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات v65 لحاويات .subtab-view وكتاب التمارين التفاعلي المفتوح وتوهّج العضلات المستهدفة وأشرطة التوقيت الذكي | 11239 | 246.2 KB |
+| 3 | [`js/core.js`](#3-jscorejs) | النواة الأساسية للتطبيق، إدارة التبويبات الـ 8 وحاويات subtab-view المستقلة، تحويل مسار devices إلى بيتي وقطتي، وربط applyModes بجدولة التمرين والوجبات حسب وضع اليوم | 4783 | 215.73 KB |
+| 4 | [`js/planner-spiritual.js`](#4-jsplanner-spiritualjs) | المخطط اليومي والأسبوعي والعبادات والفقه الجعفري وأكاديميتي ومسارات التطوير المتوافقة مع حاويات subtab-view | 4503 | 204.92 KB |
+| 5 | [`js/home-finance.js`](#5-jshome-financejs) | إدارة البيت والقطة والمالية، وأجهزتي وصيانتها داخل بيتي وقطتي، وربط مهام صيانة الأجهزة المستحقة اليوم بتبويب يومي وروحي (#dailyDevicesDueCard) | 5149 | 240.27 KB |
 | 6 | [`js/kitchen-coffee.js`](#6-jskitchen-coffeejs) | المطبخ، جداول الوجبات، الساوردو والمخزون، القهوة والأعشاب، ومكتبتي التفاعلية، والإضافة السريعة للمقاضي والمخزون مع التصنيف التلقائي وفلتر الاستبعاد | 7561 | 355.52 KB |
-| 7 | [`js/health-lifestyle.js`](#7-jshealth-lifestylejs) | الصحة والمكملات والعناية واللياقة — ترقية v64-C: مُحضّر مشروب الإلكتروليتات الذكي مع الحساب النسبي والنسخ والإضافة لمكتبتي (مشروباتي)، سُلّم التدرّج (4 مراحل) للبوش أب والبلانك، وعادات قبل/أثناء/بعد التمرين | 8143 | 395.72 KB |
+| 7 | [`js/health-lifestyle.js`](#7-jshealth-lifestylejs) | الصحة والمكملات والعناية واللياقة — ترقية v65: كتاب التمارين التفاعلي المفتوح (إحماء ← أساسي ← إطالة) بتوهّج العضلة المستهدفة ومؤقت الراحة وتقييم الصعوبة الذكي، والجدول الأسبوعي المستهدف لكل جزء، وجدولة التمرين والوجبات حسب وضع اليوم | 8993 | 443.78 KB |
 | 8 | [`spiritual-data.js`](#8-spiritual-datajs) | بيانات التقويم الهجري الثلاثي، الأدعية والزيارات والأذكار، السور القصيرة، الدليل الفقهي الجعفري المختصر، والمناسبات الدينية | 959 | 90.07 KB |
-| 9 | [`sync.js`](#9-syncjs) | طبقة التخزين المحلي والمزامنة مع Supabase (SCHEMA_VERSION = 18 محفوظة بالكامل) مع دمج غير إتلافي لكافة حقول v64-C/v64-B/v64-A | 1962 | 91.8 KB |
-| 10 | [`sw.js`](#10-swjs) | ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v64-C) | 59 | 1.48 KB |
-| 11 | [`manifest.json`](#11-manifestjson) | إعدادات تطبيق الويب التقدمي (PWA Manifest) والأيقونات (الإصدار v64-C) | 28 | 0.8 KB |
+| 9 | [`sync.js`](#9-syncjs) | طبقة التخزين المحلي والمزامنة مع Supabase (SCHEMA_VERSION = 18 محفوظة بالكامل 100%) مع دمج غير إتلافي لكافة الحقول | 1962 | 91.8 KB |
+| 10 | [`sw.js`](#10-swjs) | ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v65) | 59 | 1.48 KB |
+| 11 | [`manifest.json`](#11-manifestjson) | إعدادات تطبيق الويب التقدمي (PWA Manifest) والأيقونات (الإصدار v65) | 28 | 0.8 KB |
 
 ---
 
 ## 1. index.html
 
 - **المسار:** `index.html`
-- **الوصف:** الهيكل الرئيسي وواجهات التطبيق (ترقية v64-C: مُحضّر مشروب الإلكتروليتات الذكي #electrolyteMixerCard بحجم قارورة مرن والبدائل، سُلّم التدرّج 4 مراحل للبلانك والبوش أب #pushupPlankLadderCard مع قاعدة التنفس، وتقسيم عادات تسريع الحرق إلى قبل وأثناء وبعد التمرين)
-- **عدد الأسطر:** 6129 سطر | **الحجم:** 393.78 KB
+- **الوصف:** الهيكل الرئيسي وواجهات التطبيق (ترقية v65: 8 تبويبات رئيسية نظيفة، حاويات subtab-view مستقلة بدون تكرار، نقل أجهزتي كتـبويب فرعي داخل بيتي وقطتي، نافذة كتاب التمارين التفاعلي المفتوح #workoutBookModal، وأشرطة التوقيت الذكي حسب وضع اليوم)
+- **عدد الأسطر:** 6326 سطر | **الحجم:** 403.65 KB
 
 ```html
 <!DOCTYPE html>
@@ -129,7 +129,7 @@
           <div>
             <div class="brand-title-row">
               <h1 class="brand-title">AuraFlow</h1>
-              <span class="app-version-pill" id="appVersionBadge">v64-C</span>
+              <span class="app-version-pill" id="appVersionBadge">v65</span>
             </div>
             <p class="brand-subtitle" id="todayGreeting">مساحتكِ اللطيفة للتوازن والإنجاز بهدوء ✨</p>
           </div>
@@ -305,7 +305,7 @@
       </div>
     </div>
 
-    <!-- ==================== NAVIGATION TABS (9 MAIN TABS — v64-A) ==================== -->
+    <!-- ==================== NAVIGATION TABS (8 MAIN TABS — v65) ==================== -->
     <nav class="nav-tabs" id="mainNav" aria-label="أقسام التطبيق">
       <button type="button" class="nav-tab active" data-tab="dashboard">✨ لوحتي</button>
       <button type="button" class="nav-tab" data-tab="daily">🗓️ يومي وروحي</button>
@@ -313,7 +313,6 @@
       <button type="button" class="nav-tab" data-tab="library">📚 مكتبتي</button>
       <button type="button" class="nav-tab" data-tab="health">🌸 صحتي وجمالي</button>
       <button type="button" class="nav-tab" data-tab="home">🏡 بيتي وقطتي</button>
-      <button type="button" class="nav-tab" data-tab="devices">🔌 أجهزتي</button>
       <button type="button" class="nav-tab" data-tab="finance">💰 ماليتي</button>
       <button type="button" class="nav-tab work-only" data-tab="academy">🎓 أكاديميتي وتطويري</button>
     </nav>
@@ -375,6 +374,8 @@
           <button type="button" class="btn btn-sm btn-peach" id="qaMonthlyReportBtn">📊 التقرير الشهري</button>
         </div>
       </article>
+      <!-- v65: Smart Day-Mode Workout & Meal Timing Strip -->
+      <article class="glass-card featured day-mode-schedule-card mb-12" id="dashboardDayModeStrip" aria-live="polite"></article>
 
       <!-- Golden Birthday Greeting Card (Auto-shown on birthday if not mourning) -->
       <article class="glass-card featured birthday-greeting-card hidden mb-12" id="overviewBirthdayCard">
@@ -672,7 +673,172 @@
         <button type="button" class="sub-tab-btn" data-subtab-target="worship" role="tab" aria-selected="false">🕌 العبادات والأدعية</button>
         <button type="button" class="sub-tab-btn" data-subtab-target="goals" role="tab" aria-selected="false">🎯 أهدافي وإلهامي</button>
       </div>
-      <div class="bento-grid">
+      <div class="subtab-view active" data-subtab-panel="routine">
+        <div class="bento-grid">
+        <!-- Flexible Daily Routine, Supplements & Medical Reminders -->
+        <article class="glass-card featured span-12 daily-routine-card" id="dailyRoutineCard" data-subtab="routine">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🌸 روتيني اليومي المرن والمكملات</h2>
+              <p class="card-sub">روتين متكامل يتكيّف مع أيامكِ العادية وأيام الصيام، مع زر "🐼 نسخة 2 دقيقة" لتفادي التأجيل</p>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-mint" id="routineProgressBadge">0 / 0 منجز</span>
+              <button type="button" class="btn btn-sm" id="routineIronDayToggle" title="تبديل يوم الحديد في الصباح">🩸 يوم حديد: لا</button>
+              <button type="button" class="btn btn-sm btn-peach hidden" id="logIronTakenNowBtn" title="تسجيل أخذ حبة الحديد الآن وتفعيل عداد الساعتين">🩸 أخذت الحديد الآن</button>
+              <button type="button" class="btn btn-sm" id="resetRoutineOrderBtn" title="استعادة الترتيب الافتراضي لمهام الروتين">↺ إعادة الترتيب الافتراضي</button>
+              <button type="button" class="btn btn-sm" id="resetDailyRoutineBtn" title="تصفير مهام اليوم">↺ يوم جديد</button>
+            </div>
+          </div>
+
+          <!-- 1-Tap Habit Pills (الإنجاز السريع للواجبات الفورية) -->
+          <div class="quick-habit-pills-wrap glass-card-inner mb-12" id="quickHabitPillsWrap">
+            <div class="quick-habit-pills-head">
+              <strong>⚡ الإنجاز السريع للواجبات الفورية (بلمسة واحدة)</strong>
+              <span class="badge badge-mint" id="quickHabitPillsCount">0 / 6</span>
+            </div>
+            <div class="quick-habit-pills-row" id="quickHabitPillsBar" role="group" aria-label="كبسولات الإنجاز السريع"></div>
+          </div>
+
+          <!-- v64-B: Smart Today's Specialist Products Strip (Filtered by Day of Week + Auto -1 Decrement) -->
+          <div class="glass-card-inner mb-12 specialist-today-strip hidden" id="dailySpecialistTodayStrip"></div>
+
+          <div class="segmented-control mb-12" style="width:100%;" role="group" aria-label="وضع الروتين اليومي">
+            <button type="button" class="seg-btn active" style="flex:1;justify-content:center;" id="routineModeNormalBtn" data-routine-mode="normal">
+              ☀️ الأيام العادية
+            </button>
+            <button type="button" class="seg-btn" style="flex:1;justify-content:center;" id="routineModeFastingBtn" data-routine-mode="fasting">
+              🌙 أيام الصيام
+            </button>
+          </div>
+
+          <div id="routineFastingBanner" class="glass-card-inner mb-12 routine-fasting-banner hidden">
+            <strong>🌙 وضع أيام الصيام مُفعّل:</strong>
+            <span>تتكيّف أوقات الماء والحديد مع السحور، و«أناناس بيرفكت» قبل وجبة الإفطار بـ 30 دقيقة، وفيتامين د بعد الإفطار، والكولاجين قبل النوم.</span>
+          </div>
+
+          <div class="routine-phases-grid" id="dailyRoutinePhasesGrid"></div>
+
+          <!-- Add New Routine Task with Optional Time & Priority -->
+          <div class="glass-card-inner mt-12">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+              <strong>➕ إضافة مهمة جديدة لروتيني اليومي</strong>
+              <span class="text-muted" style="font-size:0.78rem;">↕️ يمكنكِ سحب أي مهمة لإعادة ترتيبها أو تعديل ساعتها وأولويتها</span>
+            </div>
+            <div class="form-row">
+              <select id="newRoutinePhaseSelect" style="flex:0.6 1 130px;">
+                <option value="morning">🌅 الصباح</option>
+                <option value="noon">☀️ الظهر</option>
+                <option value="evening">🌇 العصر / المساء</option>
+                <option value="bedtime">🌙 قبل النوم</option>
+              </select>
+              <input type="text" id="newRoutineTextInput" placeholder="اسم المهمة (مثلاً: شاي فيدا، إخراج الدجاج...)" style="flex:1.4 1 190px;" />
+              <input type="text" id="newRoutineTimeInput" placeholder="الساعة اختيارياً (مثل 12:30 م)" style="flex:0.65 1 135px;" />
+              <select id="newRoutinePrioritySelect" style="flex:0.75 1 150px;">
+                <option value="essential">⭐ أساسي لا يُؤجّل</option>
+                <option value="flexible">🌿 مرن حسب الطاقة</option>
+              </select>
+              <button type="button" class="btn btn-sm btn-mint" id="addRoutineTaskBtn" style="flex:0 0 auto;">+ إضافة</button>
+            </div>
+          </div>
+
+          <!-- Pinned Medical Reminders -->
+          <div class="glass-card-inner mt-16 medical-reminders-panel" id="medicalRemindersPanel">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong>🩺 تذكيرات طبية ثابتة</strong>
+                <div class="text-muted" style="font-size:0.8rem;">تبقى ظاهرة وثابتة حتى يتم إنجازها — لا تتأثر بتصفير الروتين اليومي</div>
+              </div>
+              <span class="badge badge-peach" id="medicalRemindersCountBadge">3 تذكيرات</span>
+            </div>
+            <div id="medicalRemindersList" class="check-list"></div>
+            <div class="form-row mt-8">
+              <input type="text" id="newMedReminderInput" placeholder="أضيفي تذكيراً طبياً ثابتاً جديداً..." />
+              <input type="text" id="newMedReminderNoteInput" placeholder="ملاحظة (اختياري)" style="flex:0.75 1 130px;" />
+              <button type="button" class="btn btn-sm btn-peach" id="addMedReminderBtn" style="flex:0 0 auto;">+ إضافة تذكير</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- v65: Due Device Maintenance & Cleaning Tasks Today (Synced with Home -> Devices) -->
+        <article class="glass-card featured span-12 daily-devices-due-card" id="dailyDevicesDueCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🔌 مهام تنظيف وصيانة الأجهزة المستحقة اليوم</h2>
+              <p class="card-sub">مرتبطة تلقائياً بقسم «🏡 بيتي وقطتي ← 🔌 أجهزتي وصيانتها» مع التحديث الفوري للموعد القادم</p>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-peach" id="dailyDevicesDueBadge">0 مستحقة</span>
+              <button type="button" class="btn btn-sm btn-sky" data-goto="home" data-goto-subtab="devices">إدارة أجهزتي ←</button>
+            </div>
+          </div>
+          <div id="dailyDevicesDueList" class="check-list"></div>
+        </article>
+
+        <!-- Smart Recurring Tasks Hub (General + All Sections) -->
+        <article class="glass-card featured span-12" id="smartTasksPlannerCard" data-subtab="routine">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🔄 المهام الذكية والتكرار المرن (Smart Task Recurrence)</h2>
+              <p class="card-sub">أضيفي مهام لأي قسم (تنظيف، عناية، دراسة، عامة) مع تكرار مرن أو جدولة تلقائية ذكية بين الأحد والخميس 🤖</p>
+            </div>
+            <button type="button" class="btn btn-primary" data-open-smart-task="general">+ مهمة جديدة بتكرار مرن 🔄</button>
+          </div>
+
+          <!-- Husband Presence Days Selector (used by Smart Auto-Schedule) -->
+          <div class="glass-card-inner mb-12 husband-days-bar">
+            <div class="husband-days-label">
+              <span>🤍 أيام تواجد زوجي (يتجنبها التحديد التلقائي الذكي):</span>
+            </div>
+            <div class="flex-gap" id="husbandDaysPicker"></div>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="flex-gap mb-12" id="smartTasksFilterBar">
+            <button type="button" class="btn btn-sm active-state" data-st-filter="today">📅 مستحقة اليوم</button>
+            <button type="button" class="btn btn-sm" data-st-filter="all">الكل</button>
+            <button type="button" class="btn btn-sm" data-st-filter="cleaning">🏡 تنظيف</button>
+            <button type="button" class="btn btn-sm" data-st-filter="care">🌸 عناية</button>
+            <button type="button" class="btn btn-sm" data-st-filter="study">📘 دراسة</button>
+            <button type="button" class="btn btn-sm" data-st-filter="general">✨ مهام عامة</button>
+          </div>
+
+          <div id="plannerSmartTasksList" class="check-list"></div>
+        </article>
+
+        <!-- Moved Inspiration Tasks for Today -->
+        <article class="glass-card span-12" data-subtab="routine">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">⚡ مهام اليوم المنقولة من خزنة الإلهام</h2>
+              <p class="card-sub">أي روتين أو فيديو تضغطين عليه "نقل إلى مهام اليوم" يظهر هنا فوراً للتطبيق</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-gold" data-goto="vault">فتح خزنة الإلهام ✨ ←</button>
+          </div>
+          <div id="dailyMovedTasksList" class="check-list"></div>
+        </article>
+
+        <!-- Weekly Schedule Preview (Sunday - Saturday) -->
+        <article class="glass-card featured span-12 weekly-preview-card" id="weeklySchedulePreviewCard" data-subtab="routine">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">📅 مستعرض جداول الأسبوع (الأحد – السبت)</h2>
+              <p class="card-sub">استعرضي مهام التنظيف، المهام الذكية، والمواعيد لأي يوم في الأسبوع بلمسة واحدة</p>
+            </div>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-sm btn-mint hidden" id="weeklyPreviewBackTodayBtn">↩️ العودة لليوم</button>
+              <button type="button" class="btn btn-sm btn-gold" id="weeklyPreviewScheduleTaskBtn">+ جدولة مهمة لهذا اليوم</button>
+            </div>
+          </div>
+
+          <div class="week-preview-days-bar" id="weeklyPreviewDaysBar" role="tablist" aria-label="أيام الأسبوع"></div>
+          <div class="week-preview-body" id="weeklyDayPreviewBody" aria-live="polite"></div>
+        </article>
+
+        </div>
+      </div>
+      <div class="subtab-view" data-subtab-panel="worship">
+        <div class="bento-grid">
         <!-- Al-Ahsa Prayer Times (Ja'fari) & 5 Daily Prayers Tracker -->
         <article class="glass-card featured span-12 prayer-times-card" id="prayerTimesCard" data-subtab="worship">
           <div class="card-head">
@@ -852,108 +1018,10 @@
           </div>
         </article>
 
-        <!-- Weekly Schedule Preview (Sunday - Saturday) -->
-        <article class="glass-card featured span-12 weekly-preview-card" id="weeklySchedulePreviewCard" data-subtab="routine">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">📅 مستعرض جداول الأسبوع (الأحد – السبت)</h2>
-              <p class="card-sub">استعرضي مهام التنظيف، المهام الذكية، والمواعيد لأي يوم في الأسبوع بلمسة واحدة</p>
-            </div>
-            <div class="flex-gap">
-              <button type="button" class="btn btn-sm btn-mint hidden" id="weeklyPreviewBackTodayBtn">↩️ العودة لليوم</button>
-              <button type="button" class="btn btn-sm btn-gold" id="weeklyPreviewScheduleTaskBtn">+ جدولة مهمة لهذا اليوم</button>
-            </div>
-          </div>
-
-          <div class="week-preview-days-bar" id="weeklyPreviewDaysBar" role="tablist" aria-label="أيام الأسبوع"></div>
-          <div class="week-preview-body" id="weeklyDayPreviewBody" aria-live="polite"></div>
-        </article>
-
-        <!-- Flexible Daily Routine, Supplements & Medical Reminders -->
-        <article class="glass-card featured span-12 daily-routine-card" id="dailyRoutineCard" data-subtab="routine">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">🌸 روتيني اليومي المرن والمكملات</h2>
-              <p class="card-sub">روتين متكامل يتكيّف مع أيامكِ العادية وأيام الصيام، مع زر "🐼 نسخة 2 دقيقة" لتفادي التأجيل</p>
-            </div>
-            <div class="flex-gap">
-              <span class="badge badge-mint" id="routineProgressBadge">0 / 0 منجز</span>
-              <button type="button" class="btn btn-sm" id="routineIronDayToggle" title="تبديل يوم الحديد في الصباح">🩸 يوم حديد: لا</button>
-              <button type="button" class="btn btn-sm btn-peach hidden" id="logIronTakenNowBtn" title="تسجيل أخذ حبة الحديد الآن وتفعيل عداد الساعتين">🩸 أخذت الحديد الآن</button>
-              <button type="button" class="btn btn-sm" id="resetRoutineOrderBtn" title="استعادة الترتيب الافتراضي لمهام الروتين">↺ إعادة الترتيب الافتراضي</button>
-              <button type="button" class="btn btn-sm" id="resetDailyRoutineBtn" title="تصفير مهام اليوم">↺ يوم جديد</button>
-            </div>
-          </div>
-
-          <!-- 1-Tap Habit Pills (الإنجاز السريع للواجبات الفورية) -->
-          <div class="quick-habit-pills-wrap glass-card-inner mb-12" id="quickHabitPillsWrap">
-            <div class="quick-habit-pills-head">
-              <strong>⚡ الإنجاز السريع للواجبات الفورية (بلمسة واحدة)</strong>
-              <span class="badge badge-mint" id="quickHabitPillsCount">0 / 6</span>
-            </div>
-            <div class="quick-habit-pills-row" id="quickHabitPillsBar" role="group" aria-label="كبسولات الإنجاز السريع"></div>
-          </div>
-
-          <!-- v64-B: Smart Today's Specialist Products Strip (Filtered by Day of Week + Auto -1 Decrement) -->
-          <div class="glass-card-inner mb-12 specialist-today-strip hidden" id="dailySpecialistTodayStrip"></div>
-
-          <div class="segmented-control mb-12" style="width:100%;" role="group" aria-label="وضع الروتين اليومي">
-            <button type="button" class="seg-btn active" style="flex:1;justify-content:center;" id="routineModeNormalBtn" data-routine-mode="normal">
-              ☀️ الأيام العادية
-            </button>
-            <button type="button" class="seg-btn" style="flex:1;justify-content:center;" id="routineModeFastingBtn" data-routine-mode="fasting">
-              🌙 أيام الصيام
-            </button>
-          </div>
-
-          <div id="routineFastingBanner" class="glass-card-inner mb-12 routine-fasting-banner hidden">
-            <strong>🌙 وضع أيام الصيام مُفعّل:</strong>
-            <span>تتكيّف أوقات الماء والحديد مع السحور، و«أناناس بيرفكت» قبل وجبة الإفطار بـ 30 دقيقة، وفيتامين د بعد الإفطار، والكولاجين قبل النوم.</span>
-          </div>
-
-          <div class="routine-phases-grid" id="dailyRoutinePhasesGrid"></div>
-
-          <!-- Add New Routine Task with Optional Time & Priority -->
-          <div class="glass-card-inner mt-12">
-            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
-              <strong>➕ إضافة مهمة جديدة لروتيني اليومي</strong>
-              <span class="text-muted" style="font-size:0.78rem;">↕️ يمكنكِ سحب أي مهمة لإعادة ترتيبها أو تعديل ساعتها وأولويتها</span>
-            </div>
-            <div class="form-row">
-              <select id="newRoutinePhaseSelect" style="flex:0.6 1 130px;">
-                <option value="morning">🌅 الصباح</option>
-                <option value="noon">☀️ الظهر</option>
-                <option value="evening">🌇 العصر / المساء</option>
-                <option value="bedtime">🌙 قبل النوم</option>
-              </select>
-              <input type="text" id="newRoutineTextInput" placeholder="اسم المهمة (مثلاً: شاي فيدا، إخراج الدجاج...)" style="flex:1.4 1 190px;" />
-              <input type="text" id="newRoutineTimeInput" placeholder="الساعة اختيارياً (مثل 12:30 م)" style="flex:0.65 1 135px;" />
-              <select id="newRoutinePrioritySelect" style="flex:0.75 1 150px;">
-                <option value="essential">⭐ أساسي لا يُؤجّل</option>
-                <option value="flexible">🌿 مرن حسب الطاقة</option>
-              </select>
-              <button type="button" class="btn btn-sm btn-mint" id="addRoutineTaskBtn" style="flex:0 0 auto;">+ إضافة</button>
-            </div>
-          </div>
-
-          <!-- Pinned Medical Reminders -->
-          <div class="glass-card-inner mt-16 medical-reminders-panel" id="medicalRemindersPanel">
-            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
-              <div>
-                <strong>🩺 تذكيرات طبية ثابتة</strong>
-                <div class="text-muted" style="font-size:0.8rem;">تبقى ظاهرة وثابتة حتى يتم إنجازها — لا تتأثر بتصفير الروتين اليومي</div>
-              </div>
-              <span class="badge badge-peach" id="medicalRemindersCountBadge">3 تذكيرات</span>
-            </div>
-            <div id="medicalRemindersList" class="check-list"></div>
-            <div class="form-row mt-8">
-              <input type="text" id="newMedReminderInput" placeholder="أضيفي تذكيراً طبياً ثابتاً جديداً..." />
-              <input type="text" id="newMedReminderNoteInput" placeholder="ملاحظة (اختياري)" style="flex:0.75 1 130px;" />
-              <button type="button" class="btn btn-sm btn-peach" id="addMedReminderBtn" style="flex:0 0 auto;">+ إضافة تذكير</button>
-            </div>
-          </div>
-        </article>
-
+        </div>
+      </div>
+      <div class="subtab-view" data-subtab-panel="goals">
+        <div class="bento-grid">
         <!-- 4 Core Goal Cards (2-Tier Anti-Laziness) -->
         <article class="glass-card featured span-8" data-subtab="goals">
           <div class="card-head">
@@ -1087,49 +1155,6 @@
               <div id="artProjectsList" class="art-projects-list"></div>
             </div>
           </div>
-        </article>
-
-        <!-- Smart Recurring Tasks Hub (General + All Sections) -->
-        <article class="glass-card featured span-12" id="smartTasksPlannerCard" data-subtab="routine">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">🔄 المهام الذكية والتكرار المرن (Smart Task Recurrence)</h2>
-              <p class="card-sub">أضيفي مهام لأي قسم (تنظيف، عناية، دراسة، عامة) مع تكرار مرن أو جدولة تلقائية ذكية بين الأحد والخميس 🤖</p>
-            </div>
-            <button type="button" class="btn btn-primary" data-open-smart-task="general">+ مهمة جديدة بتكرار مرن 🔄</button>
-          </div>
-
-          <!-- Husband Presence Days Selector (used by Smart Auto-Schedule) -->
-          <div class="glass-card-inner mb-12 husband-days-bar">
-            <div class="husband-days-label">
-              <span>🤍 أيام تواجد زوجي (يتجنبها التحديد التلقائي الذكي):</span>
-            </div>
-            <div class="flex-gap" id="husbandDaysPicker"></div>
-          </div>
-
-          <!-- Filter Bar -->
-          <div class="flex-gap mb-12" id="smartTasksFilterBar">
-            <button type="button" class="btn btn-sm active-state" data-st-filter="today">📅 مستحقة اليوم</button>
-            <button type="button" class="btn btn-sm" data-st-filter="all">الكل</button>
-            <button type="button" class="btn btn-sm" data-st-filter="cleaning">🏡 تنظيف</button>
-            <button type="button" class="btn btn-sm" data-st-filter="care">🌸 عناية</button>
-            <button type="button" class="btn btn-sm" data-st-filter="study">📘 دراسة</button>
-            <button type="button" class="btn btn-sm" data-st-filter="general">✨ مهام عامة</button>
-          </div>
-
-          <div id="plannerSmartTasksList" class="check-list"></div>
-        </article>
-
-        <!-- Moved Inspiration Tasks for Today -->
-        <article class="glass-card span-12" data-subtab="routine">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">⚡ مهام اليوم المنقولة من خزنة الإلهام</h2>
-              <p class="card-sub">أي روتين أو فيديو تضغطين عليه "نقل إلى مهام اليوم" يظهر هنا فوراً للتطبيق</p>
-            </div>
-            <button type="button" class="btn btn-sm btn-gold" data-goto="vault">فتح خزنة الإلهام ✨ ←</button>
-          </div>
-          <div id="dailyMovedTasksList" class="check-list"></div>
         </article>
 
         <!-- Win Jar (Gratitude & Small Wins) -->
@@ -1266,7 +1291,7 @@
           </div>
         </div>
 
-        
+        </div>
       </div>
     </section>
 
@@ -1277,8 +1302,10 @@
         <button type="button" class="sub-tab-btn" data-subtab-target="languages" role="tab" aria-selected="false">🌍 اللغات وSTEP</button>
         <button type="button" class="sub-tab-btn" data-subtab-target="mom_store" role="tab" aria-selected="false">🕯️ متجر أوراد البنفسج</button>
       </div>
+      <div class="subtab-view active" data-subtab-panel="roadmap">
+        <div class="bento-grid" id="studyBentoGrid">
       <!-- Top 4-Track Switcher & Weekly Focus Selector -->
-      <article class="glass-card featured mb-16 study-tracks-hub" id="studyTracksFilter" data-subtab="roadmap">
+      <article class="glass-card featured span-12 study-tracks-hub" id="studyTracksFilter" data-subtab="roadmap">
         <div class="study-tracks-head">
           <div>
             <h2 class="card-title">🎓 أكاديميتي ومسارات التطوير</h2>
@@ -1318,8 +1345,6 @@
           <span>✨ تعرضين جميع المسارات معاً — اختاري مساراً محدداً للتركيز الهادئ، أو عيّني <strong>⭐ مسار التركيز لهذا الأسبوع</strong>.</span>
         </div>
       </article>
-
-      <div class="bento-grid" id="studyBentoGrid">
 
         <!-- Career & Development Progressive Roadmap Card (🗺️ خارطة مساري المهني والتطويري — v63) -->
         <article class="glass-card featured span-12 career-roadmap-card" id="careerRoadmapCard" data-study-track="all-tracks" data-subtab="roadmap">
@@ -1421,6 +1446,97 @@
           <div id="coursesPlanList" class="study-courses-grid"></div>
         </article>
 
+        <!-- Track 3: Professional Exams & Certifications Path (Cognitive Ability / PMP / Power BI / Python / Hadaf / Coursera) -->
+        <article class="glass-card featured span-6 rest-deferrable" id="careerPathCard" data-study-track="certificates" data-subtab="roadmap">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">📊🏆 الاختبارات المهنية والشهادات والمسار الوظيفي</h2>
+              <p class="card-sub">القدرات المعرفية (لفظي، كمي، استدلالي، مكاني) • PMP • Power BI &amp; Python • شهادات هدف • Coursera 💼</p>
+            </div>
+            <span class="badge badge-gold" id="careerSkillsBadge">0 / 0 مهارة</span>
+          </div>
+
+          <div class="study-cert-pillars mb-12">
+            <span class="cleaning-meta-pill">🧠 القدرات المعرفية (لفظي • كمي • استدلالي • مكاني)</span>
+            <span class="cleaning-meta-pill">📋 إدارة المشاريع (PMP)</span>
+            <span class="cleaning-meta-pill">📊 تحليل البيانات (Power BI &amp; Python)</span>
+            <span class="cleaning-meta-pill">🏛️ شهادات هدف المدعومة</span>
+            <span class="cleaning-meta-pill">🎓 دورات Coursera</span>
+          </div>
+
+          <div class="glass-card-inner mb-12">
+            <label class="text-muted" for="careerTargetRoleInput">🎯 التخصص / المسار الوظيفي المستهدف</label>
+            <div class="form-row mt-8">
+              <input type="text" id="careerTargetRoleInput" placeholder="مثلاً: تحليل بيانات، إدارة مشاريع، قدرات معرفية، موارد بشرية..." />
+              <button type="button" class="btn btn-gold btn-sm" style="flex:0 0 auto;" id="saveCareerTargetRoleBtn">💾 حفظ المسار</button>
+            </div>
+            <div class="flex-between mt-8" style="flex-wrap:wrap; gap:8px;">
+              <span class="text-muted" id="careerSavedRoleHint" style="font-size:0.82rem;">لم يتم تحديد المسار المستهدف بعد</span>
+              <span class="badge badge-mint" id="careerLearningBadge">🐼 خطوات التعلم: 0</span>
+            </div>
+          </div>
+
+          <div class="flex-between mb-12" style="flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn btn-mint btn-sm" id="careerLearnStepBtn">🐼 خطوة تعلم 15 دقيقة اليوم</button>
+            <span class="text-muted" id="careerLearnTodayStatus" style="font-size:0.8rem;">15 دقيقة فقط تصنع فرقاً كبيراً ✨</span>
+          </div>
+
+          <div class="form-row mb-12">
+            <input type="text" id="careerSkillInput" placeholder="أضيفي مهارة أو متطلب اختبار/شهادة (مثلاً: تجميعات الاستدلالي، Power BI DAX...)" />
+            <button type="button" class="btn btn-primary btn-sm" style="flex:0 0 auto;" id="addCareerSkillBtn">+ إضافة مهارة</button>
+          </div>
+
+          <div id="careerSkillsList" class="check-list"></div>
+        </article>
+
+        <!-- Smart Recurring Study Tasks -->
+        <article class="glass-card span-6 rest-deferrable" data-study-track="all-tracks" data-subtab="roadmap">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🔄 مهام الدراسة المتكررة والذكية 📘</h2>
+              <p class="card-sub">جدولي مراجعات اللغات، القدرات، أو الدورات بتكرار مرن أو تحديد تلقائي ذكي 🤖</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" data-open-smart-task="study">+ مهمة دراسة متكررة 🔄</button>
+          </div>
+          <div id="sectionSmartTasks-study" class="check-list"></div>
+        </article>
+
+        <!-- Doroob & Pro Courses Tracker (Legacy Preserved) -->
+        <article class="glass-card span-6 rest-deferrable" data-study-track="certificates" data-subtab="roadmap">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">💻 دورات دروب والمنصات الاحترافية</h2>
+              <p class="card-sub">يدعم نسخة الكسل (+ فيديو واحد) وينقلها للشهادات عند 100%</p>
+            </div>
+            <a href="https://doroob.sa/" target="_blank" rel="noopener" class="btn btn-sm btn-mint">منصة دروب ↗</a>
+          </div>
+
+          <div class="form-row mb-12">
+            <input type="text" id="courseNameInput" placeholder="اسم الدورة..." />
+            <input type="text" id="coursePlatformInput" placeholder="المنصة (دروب، كورسيرا...)" style="flex:0.6 1 110px;" />
+            <input type="number" id="courseTotalInput" min="1" value="10" placeholder="عدد الفيديوهات" style="flex:0.4 1 85px;" />
+            <button type="button" class="btn btn-gold" style="flex:0 0 auto;" id="addCourseBtn">+ إضافة</button>
+          </div>
+
+          <div id="activeCoursesList" class="check-list"></div>
+        </article>
+
+        <!-- Certificates Vault -->
+        <article class="glass-card span-6" data-study-track="certificates" data-subtab="roadmap">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🎓 خزنة الشهادات المهنية المكتملة</h2>
+              <p class="card-sub">كل دورة تصل إلى 100% تنتقل هنا تلقائياً لتفخري بإنجازك!</p>
+            </div>
+            <span class="badge" id="certCountBadge">0 شهادة</span>
+          </div>
+          <div id="certificatesVault" class="flex-gap"></div>
+        </article>
+
+        </div>
+      </div>
+      <div class="subtab-view" data-subtab-panel="languages">
+        <div class="bento-grid">
         <!-- Track 1: Active Language Practice Lab (Speaking & Writing + STEP + Turkish + Custom Languages) -->
         <article class="glass-card featured span-6 rest-deferrable" id="activeLangLabCard" data-study-track="languages" data-subtab="languages">
           <div class="card-head">
@@ -1515,6 +1631,10 @@
           <div id="stepHistoryList" class="check-list"></div>
         </article>
 
+        </div>
+      </div>
+      <div class="subtab-view" data-subtab-panel="mom_store">
+        <div class="bento-grid">
         <!-- Track 2: Awrad Violet — Mom's Store (Data Entry, Photography & Launch) -->
         <article class="glass-card featured span-12 rest-deferrable" id="momStoreCard" data-study-track="momStore" data-subtab="mom_store">
           <div class="card-head">
@@ -1575,92 +1695,7 @@
           <div id="momStoreTasksList" class="check-list"></div>
         </article>
 
-        <!-- Track 3: Professional Exams & Certifications Path (Cognitive Ability / PMP / Power BI / Python / Hadaf / Coursera) -->
-        <article class="glass-card featured span-6 rest-deferrable" id="careerPathCard" data-study-track="certificates" data-subtab="roadmap">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">📊🏆 الاختبارات المهنية والشهادات والمسار الوظيفي</h2>
-              <p class="card-sub">القدرات المعرفية (لفظي، كمي، استدلالي، مكاني) • PMP • Power BI &amp; Python • شهادات هدف • Coursera 💼</p>
-            </div>
-            <span class="badge badge-gold" id="careerSkillsBadge">0 / 0 مهارة</span>
-          </div>
-
-          <div class="study-cert-pillars mb-12">
-            <span class="cleaning-meta-pill">🧠 القدرات المعرفية (لفظي • كمي • استدلالي • مكاني)</span>
-            <span class="cleaning-meta-pill">📋 إدارة المشاريع (PMP)</span>
-            <span class="cleaning-meta-pill">📊 تحليل البيانات (Power BI &amp; Python)</span>
-            <span class="cleaning-meta-pill">🏛️ شهادات هدف المدعومة</span>
-            <span class="cleaning-meta-pill">🎓 دورات Coursera</span>
-          </div>
-
-          <div class="glass-card-inner mb-12">
-            <label class="text-muted" for="careerTargetRoleInput">🎯 التخصص / المسار الوظيفي المستهدف</label>
-            <div class="form-row mt-8">
-              <input type="text" id="careerTargetRoleInput" placeholder="مثلاً: تحليل بيانات، إدارة مشاريع، قدرات معرفية، موارد بشرية..." />
-              <button type="button" class="btn btn-gold btn-sm" style="flex:0 0 auto;" id="saveCareerTargetRoleBtn">💾 حفظ المسار</button>
-            </div>
-            <div class="flex-between mt-8" style="flex-wrap:wrap; gap:8px;">
-              <span class="text-muted" id="careerSavedRoleHint" style="font-size:0.82rem;">لم يتم تحديد المسار المستهدف بعد</span>
-              <span class="badge badge-mint" id="careerLearningBadge">🐼 خطوات التعلم: 0</span>
-            </div>
-          </div>
-
-          <div class="flex-between mb-12" style="flex-wrap:wrap; gap:8px;">
-            <button type="button" class="btn btn-mint btn-sm" id="careerLearnStepBtn">🐼 خطوة تعلم 15 دقيقة اليوم</button>
-            <span class="text-muted" id="careerLearnTodayStatus" style="font-size:0.8rem;">15 دقيقة فقط تصنع فرقاً كبيراً ✨</span>
-          </div>
-
-          <div class="form-row mb-12">
-            <input type="text" id="careerSkillInput" placeholder="أضيفي مهارة أو متطلب اختبار/شهادة (مثلاً: تجميعات الاستدلالي، Power BI DAX...)" />
-            <button type="button" class="btn btn-primary btn-sm" style="flex:0 0 auto;" id="addCareerSkillBtn">+ إضافة مهارة</button>
-          </div>
-
-          <div id="careerSkillsList" class="check-list"></div>
-        </article>
-
-        <!-- Smart Recurring Study Tasks -->
-        <article class="glass-card span-6 rest-deferrable" data-study-track="all-tracks" data-subtab="roadmap">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">🔄 مهام الدراسة المتكررة والذكية 📘</h2>
-              <p class="card-sub">جدولي مراجعات اللغات، القدرات، أو الدورات بتكرار مرن أو تحديد تلقائي ذكي 🤖</p>
-            </div>
-            <button type="button" class="btn btn-sm btn-primary" data-open-smart-task="study">+ مهمة دراسة متكررة 🔄</button>
-          </div>
-          <div id="sectionSmartTasks-study" class="check-list"></div>
-        </article>
-
-        <!-- Doroob & Pro Courses Tracker (Legacy Preserved) -->
-        <article class="glass-card span-6 rest-deferrable" data-study-track="certificates" data-subtab="roadmap">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">💻 دورات دروب والمنصات الاحترافية</h2>
-              <p class="card-sub">يدعم نسخة الكسل (+ فيديو واحد) وينقلها للشهادات عند 100%</p>
-            </div>
-            <a href="https://doroob.sa/" target="_blank" rel="noopener" class="btn btn-sm btn-mint">منصة دروب ↗</a>
-          </div>
-
-          <div class="form-row mb-12">
-            <input type="text" id="courseNameInput" placeholder="اسم الدورة..." />
-            <input type="text" id="coursePlatformInput" placeholder="المنصة (دروب، كورسيرا...)" style="flex:0.6 1 110px;" />
-            <input type="number" id="courseTotalInput" min="1" value="10" placeholder="عدد الفيديوهات" style="flex:0.4 1 85px;" />
-            <button type="button" class="btn btn-gold" style="flex:0 0 auto;" id="addCourseBtn">+ إضافة</button>
-          </div>
-
-          <div id="activeCoursesList" class="check-list"></div>
-        </article>
-
-        <!-- Certificates Vault -->
-        <article class="glass-card span-6" data-study-track="certificates" data-subtab="roadmap">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">🎓 خزنة الشهادات المهنية المكتملة</h2>
-              <p class="card-sub">كل دورة تصل إلى 100% تنتقل هنا تلقائياً لتفخري بإنجازك!</p>
-            </div>
-            <span class="badge" id="certCountBadge">0 شهادة</span>
-          </div>
-          <div id="certificatesVault" class="flex-gap"></div>
-        </article>
+        </div>
       </div>
     </section>
 
@@ -1668,10 +1703,93 @@
     <section class="section-view" id="tab-home">
       <div class="sub-tabs-bar" data-subtabs-for="home" role="tablist" aria-label="أقسام بيتي وقطتي">
         <button type="button" class="sub-tab-btn active" data-subtab-target="kitten" role="tab" aria-selected="true">🐱 قطتي الصغيرة</button>
-        <button type="button" class="sub-tab-btn" data-subtab-target="cleaning" role="tab" aria-selected="false">🫧 التنظيف والمنظفات</button>
+        <button type="button" class="sub-tab-btn" data-subtab-target="cleaning" role="tab" aria-selected="false">🧹 التنظيف والمنظفات</button>
+        <button type="button" class="sub-tab-btn" data-subtab-target="devices" role="tab" aria-selected="false">🔌 أجهزتي وصيانتها</button>
         <button type="button" class="sub-tab-btn" data-subtab-target="home_corner" role="tab" aria-selected="false">🤍 ركن زوجي والبيت</button>
       </div>
-      <div class="bento-grid">
+      <div class="subtab-view active" data-subtab-panel="kitten">
+        <div class="bento-grid">
+        <!-- Daily Fixed Kitten & Home Checklist / Pre-Arrival Prep Mode -->
+        <article class="glass-card featured span-12" id="homeCatCard" data-subtab="kitten">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="companion-avatar lg">
+                <svg width="54" height="54"><use href="#svg-kitten"></use></svg>
+              </div>
+              <div>
+                <h2 class="card-title" id="homeCatCardTitle">بانتظار استلام قطتي 🐱</h2>
+                <p class="card-sub" id="homeCatCardSub">وضع التجهيز والاستعداد قبل وصولها بالسلامة</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Toggle between Pre-Arrival Prep Mode & Daily Care Mode -->
+          <div class="segmented-control mb-12" style="width:100%;" role="group" aria-label="حالة استلام القطة">
+            <button type="button" class="seg-btn active" style="flex:1;justify-content:center;" id="catModeWaitingBtn" data-cat-arrived="false">
+              🛍️ وضع التجهيز قبل الاستلام
+            </button>
+            <button type="button" class="seg-btn" style="flex:1;justify-content:center;" id="catModeArrivedBtn" data-cat-arrived="true">
+              🐱 وضع العناية اليومية
+            </button>
+          </div>
+
+          <!-- Pre-Arrival Prep Panel -->
+          <div id="homeCatPrepPanel">
+            <div class="glass-card-inner mb-12 cat-prep-date-bar">
+              <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+                <div>
+                  <label class="text-muted" for="catExpectedDateInput" style="display:block; margin-bottom:4px;">📅 موعد الاستلام المتوقع:</label>
+                  <input type="date" id="catExpectedDateInput" style="width:auto;" />
+                </div>
+                <span class="badge badge-gold" id="catCountdownBadge">حدّدي موعد الاستلام للعد التنازلي 🐱</span>
+              </div>
+            </div>
+
+            <div class="form-row mb-8">
+              <input type="text" id="newCatPrepInput" placeholder="أضيفي تجهيزاً جديداً للقطة (مثلاً: شجرة خدش، فرشة نوم)..." />
+              <button type="button" class="btn btn-sm btn-peach" style="flex:0 0 auto;" id="addCatPrepBtn">+ إضافة</button>
+            </div>
+
+            <div id="catPrepChecklistEl" class="check-list"></div>
+          </div>
+
+          <!-- Daily Care Panel (shown when catArrived === true) -->
+          <div id="homeCatDailyPanel" class="hidden">
+            <div class="glass-card-inner mb-12 husband-only" style="border-color: var(--accent-peach);">
+              🤍 <strong>تذكير تواجد زوجك:</strong> اليوم دور زوجك في تنظيف الليتر بوكس لحمايتكِ وراحتكِ!
+            </div>
+
+            <div id="dailyCatHomeList" class="check-list"></div>
+            <div class="form-row mt-8">
+              <input type="text" id="newDailyCatTaskInput" placeholder="أضيفي مهمة يومية جديدة للقطة..." />
+              <button type="button" class="btn btn-sm btn-mint" id="addDailyCatTaskBtn" style="flex:0 0 auto;">+ إضافة مهمة</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Kitten 6-Month Inventory & Health Tracker -->
+        <article class="glass-card span-12" data-subtab="kitten">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">📦 متتبع مخزون وصحة قطتي (6 شهور)</h2>
+              <p class="card-sub">تاريخ فتح الرمل والأكل، جرعات الوقاية والتطعيمات</p>
+            </div>
+          </div>
+
+          <div class="form-row mb-12">
+            <input type="text" id="catInvName" placeholder="الصنف (رمل، أكل جاف، تطعيم...)" />
+            <input type="date" id="catInvDate" />
+            <input type="text" id="catInvNote" placeholder="ملاحظة (مثلاً: جرعة الديدان)" />
+            <button type="button" class="btn btn-peach" style="flex:0 0 auto;" id="addCatInvBtn">+ حفظ</button>
+          </div>
+
+          <div id="catInventoryList" class="check-list"></div>
+        </article>
+
+        </div>
+      </div>
+      <div class="subtab-view" data-subtab-panel="cleaning">
+        <div class="bento-grid">
         <!-- Comprehensive Cleaning Schedule Panel (لوحة التنظيف الشاملة — v64-A) -->
         <article class="glass-card featured span-12 cleaning-schedule-card family-visit-hide" id="cleaningScheduleCard" data-subtab="cleaning">
           <div class="card-head">
@@ -1740,7 +1858,6 @@
           </div>
         </article>
 
-
         <!-- Smart Recurring Cleaning Tasks -->
         <article class="glass-card span-12 work-only rest-deferrable family-visit-hide" data-subtab="cleaning">
           <div class="card-head">
@@ -1751,63 +1868,6 @@
             <button type="button" class="btn btn-sm btn-primary" data-open-smart-task="cleaning">+ مهمة تنظيف متكررة 🔄</button>
           </div>
           <div id="sectionSmartTasks-cleaning" class="check-list"></div>
-        </article>
-        <!-- Daily Fixed Kitten & Home Checklist / Pre-Arrival Prep Mode -->
-        <article class="glass-card featured span-12" id="homeCatCard" data-subtab="kitten">
-          <div class="card-head">
-            <div class="card-title-wrap">
-              <div class="companion-avatar lg">
-                <svg width="54" height="54"><use href="#svg-kitten"></use></svg>
-              </div>
-              <div>
-                <h2 class="card-title" id="homeCatCardTitle">بانتظار استلام قطتي 🐱</h2>
-                <p class="card-sub" id="homeCatCardSub">وضع التجهيز والاستعداد قبل وصولها بالسلامة</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Toggle between Pre-Arrival Prep Mode & Daily Care Mode -->
-          <div class="segmented-control mb-12" style="width:100%;" role="group" aria-label="حالة استلام القطة">
-            <button type="button" class="seg-btn active" style="flex:1;justify-content:center;" id="catModeWaitingBtn" data-cat-arrived="false">
-              🛍️ وضع التجهيز قبل الاستلام
-            </button>
-            <button type="button" class="seg-btn" style="flex:1;justify-content:center;" id="catModeArrivedBtn" data-cat-arrived="true">
-              🐱 وضع العناية اليومية
-            </button>
-          </div>
-
-          <!-- Pre-Arrival Prep Panel -->
-          <div id="homeCatPrepPanel">
-            <div class="glass-card-inner mb-12 cat-prep-date-bar">
-              <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
-                <div>
-                  <label class="text-muted" for="catExpectedDateInput" style="display:block; margin-bottom:4px;">📅 موعد الاستلام المتوقع:</label>
-                  <input type="date" id="catExpectedDateInput" style="width:auto;" />
-                </div>
-                <span class="badge badge-gold" id="catCountdownBadge">حدّدي موعد الاستلام للعد التنازلي 🐱</span>
-              </div>
-            </div>
-
-            <div class="form-row mb-8">
-              <input type="text" id="newCatPrepInput" placeholder="أضيفي تجهيزاً جديداً للقطة (مثلاً: شجرة خدش، فرشة نوم)..." />
-              <button type="button" class="btn btn-sm btn-peach" style="flex:0 0 auto;" id="addCatPrepBtn">+ إضافة</button>
-            </div>
-
-            <div id="catPrepChecklistEl" class="check-list"></div>
-          </div>
-
-          <!-- Daily Care Panel (shown when catArrived === true) -->
-          <div id="homeCatDailyPanel" class="hidden">
-            <div class="glass-card-inner mb-12 husband-only" style="border-color: var(--accent-peach);">
-              🤍 <strong>تذكير تواجد زوجك:</strong> اليوم دور زوجك في تنظيف الليتر بوكس لحمايتكِ وراحتكِ!
-            </div>
-
-            <div id="dailyCatHomeList" class="check-list"></div>
-            <div class="form-row mt-8">
-              <input type="text" id="newDailyCatTaskInput" placeholder="أضيفي مهمة يومية جديدة للقطة..." />
-              <button type="button" class="btn btn-sm btn-mint" id="addDailyCatTaskBtn" style="flex:0 0 auto;">+ إضافة مهمة</button>
-            </div>
-          </div>
         </article>
 
         <!-- Dual-Apartment Cleaning & Moving Organization Card -->
@@ -1871,97 +1931,6 @@
           </div>
         </article>
 
-        <!-- Emergency Go-Bag / Outing Bag Card -->
-        <article class="glass-card featured span-12" id="goBagCard" data-subtab="home_corner">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">👜 حقيبة الطوارئ / شنطة الخروج (Go-Bag)</h2>
-              <p class="card-sub">قائمة سريعة قابلة للتصفير قبل كل خروج (مضاد الهيستامين، شاحن الآيباد، مرطب اليدين، مغلفات الرشاقة السعيدة)</p>
-            </div>
-            <div class="flex-gap">
-              <span class="badge badge-gold" id="goBagCountBadge">0 / 4 جاهز</span>
-              <button type="button" class="btn btn-sm" id="resetGoBagBtn" title="تصفير الشنطة للخروج القادم">↺ تصفير الشنطة</button>
-            </div>
-          </div>
-
-          <div class="form-row mb-12">
-            <input type="text" id="newGoBagInput" placeholder="أضيفي غرضاً لشنطة الخروج (مثلاً: عطر صغير، مناديل، شاحن جوال...)" />
-            <button type="button" class="btn btn-sm btn-gold" id="addGoBagBtn" style="flex:0 0 auto;">+ إضافة للشنطة</button>
-          </div>
-
-          <div id="goBagList" class="check-list"></div>
-        </article>
-
-        <!-- Husband Corner & Touches of Care -->
-        <article class="glass-card featured span-12 husband-corner-card" id="husbandCornerCard" data-subtab="home_corner">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">🤍 ركن تفضيلات ولمسات الاهتمام بزوجي</h2>
-              <p class="card-sub">مرجع دائم لتفضيلاته، لمسات اهتمام أسبوعية لطيفة، وتذكيرات مناسباتكم الخاصة ✨</p>
-            </div>
-            <div class="flex-gap">
-              <span class="badge badge-peach" id="husbandTouchesBadge">0 / 0 لمسة</span>
-              <button type="button" class="btn btn-sm" id="resetHusbandTouchesBtn" title="تصفير لمسات الأسبوع">↺ أسبوع جديد</button>
-            </div>
-          </div>
-
-          <div class="husband-corner-grid">
-            <!-- Quick Preferences (Permanent Reference) -->
-            <div class="glass-card-inner">
-              <div class="flex-between mb-8">
-                <strong>☕ تفضيلات سريعة (مرجع دائم)</strong>
-                <button type="button" class="btn btn-sm btn-gold" id="saveHusbandPrefsBtn">💾 حفظ التفضيلات</button>
-              </div>
-              <div class="husband-prefs-grid">
-                <div>
-                  <label class="text-muted" for="husbandPrefDrink">☕ مشروبه المفضل</label>
-                  <input type="text" id="husbandPrefDrink" placeholder="مثلاً: كورتادو، شاي كرك، قهوة سوداء..." />
-                </div>
-                <div>
-                  <label class="text-muted" for="husbandPrefFood">🍽️ أكلته المفضلة</label>
-                  <input type="text" id="husbandPrefFood" placeholder="مثلاً: كبسة، باستا، مشاوي، حلى معين..." />
-                </div>
-                <div>
-                  <label class="text-muted" for="husbandPrefSizes">👔 مقاساته (ملابس / أحذية / عطر)</label>
-                  <input type="text" id="husbandPrefSizes" placeholder="مثلاً: تيشيرت L، حذاء 43، عطره المفضل..." />
-                </div>
-                <div>
-                  <label class="text-muted" for="husbandPrefLoves">🤍 أشياء تسعده</label>
-                  <input type="text" id="husbandPrefLoves" placeholder="مثلاً: سهرة هادئة، رسالة لطيفة، هدايا عملية..." />
-                </div>
-              </div>
-            </div>
-
-            <!-- Weekly Touches of Care -->
-            <div class="glass-card-inner">
-              <div class="flex-between mb-8">
-                <strong>🌷 لمسة اهتمام أسبوعية</strong>
-                <span class="text-muted" style="font-size:0.78rem;">قابلة للإضافة والتعديل والتحديث</span>
-              </div>
-              <div class="form-row mb-12">
-                <input type="text" id="husbandTouchInput" placeholder="أضيفي لمسة لطيفة (مثلاً: تحضير قهوته، عشاء مميز، رسالة تقدير...)" />
-                <button type="button" class="btn btn-primary btn-sm" style="flex:0 0 auto;" id="addHusbandTouchBtn">+ إضافة</button>
-              </div>
-              <div id="husbandTouchesList" class="check-list"></div>
-            </div>
-          </div>
-
-          <!-- Special Occasions Reminders -->
-          <div class="glass-card-inner mt-12">
-            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
-              <strong>🎉 تذكيرات مناسباتنا الخاصة</strong>
-              <span class="badge badge-gold" id="husbandOccasionsCountBadge">0 مناسبة</span>
-            </div>
-            <div class="form-row mb-12">
-              <input type="text" id="husbandOccTitleInput" placeholder="اسم المناسبة (مثلاً: ذكرى زواجنا، يوم ميلاده، مفاجأة...)" />
-              <input type="date" id="husbandOccDateInput" style="flex:0.55 1 140px;" />
-              <input type="text" id="husbandOccNoteInput" placeholder="فكرة هدية أو ملاحظة (اختياري)" />
-              <button type="button" class="btn btn-gold btn-sm" style="flex:0 0 auto;" id="addHusbandOccBtn">+ تذكير</button>
-            </div>
-            <div id="husbandOccasionsList" class="check-list"></div>
-          </div>
-        </article>
-
         <!-- 7 Rooms Distributed Strictly Sun-Wed -->
         <article class="glass-card span-12 work-only rest-deferrable family-visit-hide" data-subtab="cleaning">
           <div class="card-head">
@@ -1974,111 +1943,10 @@
           <div class="room-days-grid" id="roomsScheduleGrid"></div>
         </article>
 
-        <!-- Kitten 6-Month Inventory & Health Tracker -->
-        <article class="glass-card span-12" data-subtab="kitten">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">📦 متتبع مخزون وصحة قطتي (6 شهور)</h2>
-              <p class="card-sub">تاريخ فتح الرمل والأكل، جرعات الوقاية والتطعيمات</p>
-            </div>
-          </div>
-
-          <div class="form-row mb-12">
-            <input type="text" id="catInvName" placeholder="الصنف (رمل، أكل جاف، تطعيم...)" />
-            <input type="date" id="catInvDate" />
-            <input type="text" id="catInvNote" placeholder="ملاحظة (مثلاً: جرعة الديدان)" />
-            <button type="button" class="btn btn-peach" style="flex:0 0 auto;" id="addCatInvBtn">+ حفظ</button>
-          </div>
-
-          <div id="catInventoryList" class="check-list"></div>
-        </article>
-
-        <!-- My Plants Corner (Bamboo Activated by Default) -->
-        <article class="glass-card featured span-6" data-subtab="home_corner">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">🎍 نباتاتي (نبتة البامبو)</h2>
-              <p class="card-sub">تتبع تغيير الماء، السماد، وملاحظات العناية — مع إمكانية إضافة نباتات جديدة</p>
-            </div>
-            <span class="badge badge-mint" id="plantsCountBadge">1 نبتة</span>
-          </div>
-
-          <div class="form-row mb-12">
-            <input type="text" id="newPlantNameInput" placeholder="اسم نبتة جديدة (مثلاً: بوتس، مونستيرا...)" />
-            <input type="text" id="newPlantNoteInput" placeholder="ملاحظة العناية (اختياري)" />
-            <button type="button" class="btn btn-mint" style="flex:0 0 auto;" id="addPlantBtn">+ إضافة نبتة</button>
-          </div>
-
-          <div id="plantsList" class="check-list"></div>
-        </article>
-
-        <!-- My Fish & Aquarium Corner (Activatable / Future-Ready) -->
-        <article class="glass-card span-6" data-subtab="home_corner">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">🐠 أسماكي وأحواضي</h2>
-              <p class="card-sub">تتبع الإطعام، تغيير جزء من ماء الحوض، وتنظيف الفلتر عند اقتنائها</p>
-            </div>
-            <button type="button" class="btn btn-sm btn-sky" id="toggleAddFishFormBtn">+ إضافة سمكة / حوض 🐠</button>
-          </div>
-
-          <div id="addFishFormWrap" class="glass-card-inner mb-12 hidden">
-            <div class="form-row mb-8">
-              <input type="text" id="newFishNameInput" placeholder="اسم السمكة أو الحوض (مثلاً: سمكة فايتر، حوض الصالة...)" />
-              <input type="text" id="newFishNoteInput" placeholder="ملاحظات الإطعام أو الفلتر..." />
-            </div>
-            <button type="button" class="btn btn-primary btn-sm" id="addFishBtn">+ حفظ في ركن الأسماك 🐠</button>
-          </div>
-
-          <div id="fishList" class="check-list"></div>
-        </article>
-
-        <!-- Milestones & Achievements Archive (🏆 أرشيف المحطات والإنجازات الجميلة — v62) -->
-        <article class="glass-card featured span-12 milestones-archive-card" id="milestonesArchiveCard" data-subtab="home_corner">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">🏆 أرشيف المحطات والإنجازات الجميلة</h2>
-              <p class="card-sub">مساحة دافئة لحفظ محطاتكِ الجميلة وإنجازات العام (الشهادات، إطلاق متجر أوراد البنفسج، تطورات الصحة) ✨</p>
-            </div>
-            <span class="badge badge-gold" id="milestonesCountBadge">0 محطة محفوظة</span>
-          </div>
-
-          <div class="glass-card-inner mb-12">
-            <div class="form-row mb-8">
-              <input type="text" id="msTitleInput" placeholder="عنوان المحطة أو الإنجاز (مثلاً: إطلاق متجر أوراد البنفسج 🕯️، اجتياز اختبار STEP...)" />
-              <select id="msCategorySelect" style="flex:0.6 1 160px;">
-                <option value="إنجاز شخصي">✨ إنجاز شخصي</option>
-                <option value="متجر أوراد البنفسج">🕯️ متجر أوراد البنفسج</option>
-                <option value="شهادة">🎓 شهادة وتطوير</option>
-                <option value="صحة وعافية">🌸 صحة وعافية</option>
-              </select>
-              <input type="date" id="msDateInput" style="flex:0.45 1 135px;" />
-            </div>
-            <div class="form-row">
-              <input type="text" id="msNoteInput" placeholder="شعوركِ أو تفاصيل جميلة تودّين تذكّرها حول هذه المحطة (اختياري)..." />
-              <button type="button" class="btn btn-gold" style="flex:0 0 auto;" id="addMilestoneBtn">+ حفظ في الأرشيف 🏆</button>
-            </div>
-          </div>
-
-          <div class="flex-gap mb-10" id="milestonesFilterBar" style="flex-wrap:wrap;">
-            <button type="button" class="btn btn-sm active-state" data-ms-filter="all">الكل</button>
-            <button type="button" class="btn btn-sm" data-ms-filter="متجر أوراد البنفسج">🕯️ أوراد البنفسج</button>
-            <button type="button" class="btn btn-sm" data-ms-filter="شهادة">🎓 شهادات</button>
-            <button type="button" class="btn btn-sm" data-ms-filter="صحة وعافية">🌸 صحة وعافية</button>
-            <button type="button" class="btn btn-sm" data-ms-filter="إنجاز شخصي">✨ شخصي</button>
-          </div>
-
-          <div id="milestonesArchiveList" class="ms-grid"></div>
-        </article>
-
-        
+        </div>
       </div>
-    </section>
-
-    
-    <!-- ==================== TAB 7: MY DEVICES (🔌 أجهزتي — v64-A) ==================== -->
-    <section class="section-view" id="tab-devices">
-      <div class="bento-grid">
+      <div class="subtab-view" data-subtab-panel="devices">
+        <div class="bento-grid">
         <article class="glass-card featured span-12 devices-manager-card" id="devicesManagerCard">
           <div class="card-head">
             <div class="card-title-wrap">
@@ -2215,6 +2083,181 @@
             </div>
           </div>
         </article>
+
+        </div>
+      </div>
+      <div class="subtab-view" data-subtab-panel="home_corner">
+        <div class="bento-grid">
+        <!-- Emergency Go-Bag / Outing Bag Card -->
+        <article class="glass-card featured span-12" id="goBagCard" data-subtab="home_corner">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">👜 حقيبة الطوارئ / شنطة الخروج (Go-Bag)</h2>
+              <p class="card-sub">قائمة سريعة قابلة للتصفير قبل كل خروج (مضاد الهيستامين، شاحن الآيباد، مرطب اليدين، مغلفات الرشاقة السعيدة)</p>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-gold" id="goBagCountBadge">0 / 4 جاهز</span>
+              <button type="button" class="btn btn-sm" id="resetGoBagBtn" title="تصفير الشنطة للخروج القادم">↺ تصفير الشنطة</button>
+            </div>
+          </div>
+
+          <div class="form-row mb-12">
+            <input type="text" id="newGoBagInput" placeholder="أضيفي غرضاً لشنطة الخروج (مثلاً: عطر صغير، مناديل، شاحن جوال...)" />
+            <button type="button" class="btn btn-sm btn-gold" id="addGoBagBtn" style="flex:0 0 auto;">+ إضافة للشنطة</button>
+          </div>
+
+          <div id="goBagList" class="check-list"></div>
+        </article>
+
+        <!-- Husband Corner & Touches of Care -->
+        <article class="glass-card featured span-12 husband-corner-card" id="husbandCornerCard" data-subtab="home_corner">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🤍 ركن تفضيلات ولمسات الاهتمام بزوجي</h2>
+              <p class="card-sub">مرجع دائم لتفضيلاته، لمسات اهتمام أسبوعية لطيفة، وتذكيرات مناسباتكم الخاصة ✨</p>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-peach" id="husbandTouchesBadge">0 / 0 لمسة</span>
+              <button type="button" class="btn btn-sm" id="resetHusbandTouchesBtn" title="تصفير لمسات الأسبوع">↺ أسبوع جديد</button>
+            </div>
+          </div>
+
+          <div class="husband-corner-grid">
+            <!-- Quick Preferences (Permanent Reference) -->
+            <div class="glass-card-inner">
+              <div class="flex-between mb-8">
+                <strong>☕ تفضيلات سريعة (مرجع دائم)</strong>
+                <button type="button" class="btn btn-sm btn-gold" id="saveHusbandPrefsBtn">💾 حفظ التفضيلات</button>
+              </div>
+              <div class="husband-prefs-grid">
+                <div>
+                  <label class="text-muted" for="husbandPrefDrink">☕ مشروبه المفضل</label>
+                  <input type="text" id="husbandPrefDrink" placeholder="مثلاً: كورتادو، شاي كرك، قهوة سوداء..." />
+                </div>
+                <div>
+                  <label class="text-muted" for="husbandPrefFood">🍽️ أكلته المفضلة</label>
+                  <input type="text" id="husbandPrefFood" placeholder="مثلاً: كبسة، باستا، مشاوي، حلى معين..." />
+                </div>
+                <div>
+                  <label class="text-muted" for="husbandPrefSizes">👔 مقاساته (ملابس / أحذية / عطر)</label>
+                  <input type="text" id="husbandPrefSizes" placeholder="مثلاً: تيشيرت L، حذاء 43، عطره المفضل..." />
+                </div>
+                <div>
+                  <label class="text-muted" for="husbandPrefLoves">🤍 أشياء تسعده</label>
+                  <input type="text" id="husbandPrefLoves" placeholder="مثلاً: سهرة هادئة، رسالة لطيفة، هدايا عملية..." />
+                </div>
+              </div>
+            </div>
+
+            <!-- Weekly Touches of Care -->
+            <div class="glass-card-inner">
+              <div class="flex-between mb-8">
+                <strong>🌷 لمسة اهتمام أسبوعية</strong>
+                <span class="text-muted" style="font-size:0.78rem;">قابلة للإضافة والتعديل والتحديث</span>
+              </div>
+              <div class="form-row mb-12">
+                <input type="text" id="husbandTouchInput" placeholder="أضيفي لمسة لطيفة (مثلاً: تحضير قهوته، عشاء مميز، رسالة تقدير...)" />
+                <button type="button" class="btn btn-primary btn-sm" style="flex:0 0 auto;" id="addHusbandTouchBtn">+ إضافة</button>
+              </div>
+              <div id="husbandTouchesList" class="check-list"></div>
+            </div>
+          </div>
+
+          <!-- Special Occasions Reminders -->
+          <div class="glass-card-inner mt-12">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+              <strong>🎉 تذكيرات مناسباتنا الخاصة</strong>
+              <span class="badge badge-gold" id="husbandOccasionsCountBadge">0 مناسبة</span>
+            </div>
+            <div class="form-row mb-12">
+              <input type="text" id="husbandOccTitleInput" placeholder="اسم المناسبة (مثلاً: ذكرى زواجنا، يوم ميلاده، مفاجأة...)" />
+              <input type="date" id="husbandOccDateInput" style="flex:0.55 1 140px;" />
+              <input type="text" id="husbandOccNoteInput" placeholder="فكرة هدية أو ملاحظة (اختياري)" />
+              <button type="button" class="btn btn-gold btn-sm" style="flex:0 0 auto;" id="addHusbandOccBtn">+ تذكير</button>
+            </div>
+            <div id="husbandOccasionsList" class="check-list"></div>
+          </div>
+        </article>
+
+        <!-- My Plants Corner (Bamboo Activated by Default) -->
+        <article class="glass-card featured span-6" data-subtab="home_corner">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🎍 نباتاتي (نبتة البامبو)</h2>
+              <p class="card-sub">تتبع تغيير الماء، السماد، وملاحظات العناية — مع إمكانية إضافة نباتات جديدة</p>
+            </div>
+            <span class="badge badge-mint" id="plantsCountBadge">1 نبتة</span>
+          </div>
+
+          <div class="form-row mb-12">
+            <input type="text" id="newPlantNameInput" placeholder="اسم نبتة جديدة (مثلاً: بوتس، مونستيرا...)" />
+            <input type="text" id="newPlantNoteInput" placeholder="ملاحظة العناية (اختياري)" />
+            <button type="button" class="btn btn-mint" style="flex:0 0 auto;" id="addPlantBtn">+ إضافة نبتة</button>
+          </div>
+
+          <div id="plantsList" class="check-list"></div>
+        </article>
+
+        <!-- My Fish & Aquarium Corner (Activatable / Future-Ready) -->
+        <article class="glass-card span-6" data-subtab="home_corner">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🐠 أسماكي وأحواضي</h2>
+              <p class="card-sub">تتبع الإطعام، تغيير جزء من ماء الحوض، وتنظيف الفلتر عند اقتنائها</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-sky" id="toggleAddFishFormBtn">+ إضافة سمكة / حوض 🐠</button>
+          </div>
+
+          <div id="addFishFormWrap" class="glass-card-inner mb-12 hidden">
+            <div class="form-row mb-8">
+              <input type="text" id="newFishNameInput" placeholder="اسم السمكة أو الحوض (مثلاً: سمكة فايتر، حوض الصالة...)" />
+              <input type="text" id="newFishNoteInput" placeholder="ملاحظات الإطعام أو الفلتر..." />
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="addFishBtn">+ حفظ في ركن الأسماك 🐠</button>
+          </div>
+
+          <div id="fishList" class="check-list"></div>
+        </article>
+
+        <!-- Milestones & Achievements Archive (🏆 أرشيف المحطات والإنجازات الجميلة — v62) -->
+        <article class="glass-card featured span-12 milestones-archive-card" id="milestonesArchiveCard" data-subtab="home_corner">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🏆 أرشيف المحطات والإنجازات الجميلة</h2>
+              <p class="card-sub">مساحة دافئة لحفظ محطاتكِ الجميلة وإنجازات العام (الشهادات، إطلاق متجر أوراد البنفسج، تطورات الصحة) ✨</p>
+            </div>
+            <span class="badge badge-gold" id="milestonesCountBadge">0 محطة محفوظة</span>
+          </div>
+
+          <div class="glass-card-inner mb-12">
+            <div class="form-row mb-8">
+              <input type="text" id="msTitleInput" placeholder="عنوان المحطة أو الإنجاز (مثلاً: إطلاق متجر أوراد البنفسج 🕯️، اجتياز اختبار STEP...)" />
+              <select id="msCategorySelect" style="flex:0.6 1 160px;">
+                <option value="إنجاز شخصي">✨ إنجاز شخصي</option>
+                <option value="متجر أوراد البنفسج">🕯️ متجر أوراد البنفسج</option>
+                <option value="شهادة">🎓 شهادة وتطوير</option>
+                <option value="صحة وعافية">🌸 صحة وعافية</option>
+              </select>
+              <input type="date" id="msDateInput" style="flex:0.45 1 135px;" />
+            </div>
+            <div class="form-row">
+              <input type="text" id="msNoteInput" placeholder="شعوركِ أو تفاصيل جميلة تودّين تذكّرها حول هذه المحطة (اختياري)..." />
+              <button type="button" class="btn btn-gold" style="flex:0 0 auto;" id="addMilestoneBtn">+ حفظ في الأرشيف 🏆</button>
+            </div>
+          </div>
+
+          <div class="flex-gap mb-10" id="milestonesFilterBar" style="flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm active-state" data-ms-filter="all">الكل</button>
+            <button type="button" class="btn btn-sm" data-ms-filter="متجر أوراد البنفسج">🕯️ أوراد البنفسج</button>
+            <button type="button" class="btn btn-sm" data-ms-filter="شهادة">🎓 شهادات</button>
+            <button type="button" class="btn btn-sm" data-ms-filter="صحة وعافية">🌸 صحة وعافية</button>
+            <button type="button" class="btn btn-sm" data-ms-filter="إنجاز شخصي">✨ شخصي</button>
+          </div>
+
+          <div id="milestonesArchiveList" class="ms-grid"></div>
+        </article>
+
+        </div>
       </div>
     </section>
 
@@ -2226,7 +2269,212 @@
         <button type="button" class="sub-tab-btn" data-subtab-target="household" role="tab" aria-selected="false">🏡 ميزانية البيت</button>
         <button type="button" class="sub-tab-btn" data-subtab-target="analytics" role="tab" aria-selected="false">📊 التحليل وتمارا</button>
       </div>
-      <div class="bento-grid">
+      <div class="subtab-view active" data-subtab-panel="personal">
+        <div class="bento-grid">
+        <!-- Section 2 Divider Banner -->
+        <div class="span-12 fin-section-banner fin-section-personal">
+          <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+            <div>
+              <strong>👑👛 القسم الثاني: محفظتي الخاصة المستقلة</strong>
+              <div class="text-muted" style="font-size:0.79rem;">مفصولة 100% عن حسابات البيت — مصروفي الشهري، دخلي الخاص المستقل، خزنة الكاش الورقي، وصناديق احتياجاتي ومناسباتي</div>
+            </div>
+            <span class="badge badge-plum">مستقلة 100% لكِ وحدكِ 👑</span>
+          </div>
+        </div>
+
+        <!-- Personal Independent Wallet Card (👑👛 محفظتي الخاصة المستقلة — v62) -->
+        <article class="glass-card featured span-12 personal-wallet-card" id="personalWalletCard" data-subtab="personal">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">👑👛 محفظتي الخاصة المستقلة وصناديق احتياجاتي</h2>
+              <p class="card-sub">فصل واضح بين مصروفكِ الشهري من البيت، دخلكِ الخاص المستقل، وخزنة الكاش الورقي الصامتة ✨</p>
+            </div>
+            <span class="badge badge-gold" id="pwTotalPersonalBadge">إجمالي رصيدي المستقل: 0 ر.س</span>
+          </div>
+
+          <!-- Top 3 Separated Sources -->
+          <div class="pw-sources-grid mb-12">
+            <!-- Source 1: Monthly Allowance from Household -->
+            <div class="glass-card-inner pw-source-tile pw-source-allowance">
+              <div class="flex-between mb-6">
+                <span class="text-muted" style="font-size:0.8rem; font-weight:700;">🌸 مصروفي الشهري (من البيت)</span>
+                <span class="badge badge-peach" id="pwAllowanceConfiguredBadge">المخصص: 500 ر.س</span>
+              </div>
+              <strong class="pw-source-val" id="pwAllowanceBalanceVal">0 ر.س</strong>
+              <div class="text-muted mb-8" style="font-size:0.75rem;" id="pwAllowanceStatusSub">مخصص شهري منفصل لكِ</div>
+              <div class="flex-gap" style="flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-mint" id="pwReceiveAllowanceBtn">💸 استلام مصروفي الشهري</button>
+                <button type="button" class="btn btn-sm btn-peach" id="pwSpendAllowanceBtn">- صرف</button>
+              </div>
+            </div>
+
+            <!-- Source 2: Independent Personal Income -->
+            <div class="glass-card-inner pw-source-tile pw-source-income">
+              <div class="flex-between mb-6">
+                <span class="text-muted" style="font-size:0.8rem; font-weight:700;">💎 دخلي الخاص المستقل (غير مصروفي)</span>
+                <span class="badge badge-plum">خزنة مستقلة 100%</span>
+              </div>
+              <strong class="pw-source-val text-gold" id="pwPersonalIncomeVal">0 ر.س</strong>
+              <div class="text-muted mb-8" style="font-size:0.75rem;">أرباحكِ ومكافآتكِ ودخلكِ الخاص</div>
+              <div class="hb-add-row">
+                <input type="number" id="pwPersonalAmtInput" min="1" step="10" placeholder="المبلغ" class="hb-mini-num" />
+                <input type="text" id="pwPersonalNoteInput" placeholder="الوصف (متجر، هدية...)" />
+                <button type="button" class="btn btn-sm btn-primary" id="pwAddPersonalIncomeBtn">+ إيداع</button>
+                <button type="button" class="btn btn-sm" id="pwDeductPersonalIncomeBtn">- سحب</button>
+              </div>
+            </div>
+
+            <!-- Source 3: Paper Cash Vault (Silent Savings) -->
+            <div class="glass-card-inner pw-source-tile pw-source-cash">
+              <div class="flex-between mb-6">
+                <span class="text-muted" style="font-size:0.8rem; font-weight:700;">💵 خزنة الكاش الورقي</span>
+                <span class="badge badge-mint">ادخار صامت 🌿</span>
+              </div>
+              <strong class="pw-source-val" id="pwCashVaultVal">0 ر.س</strong>
+              <div class="text-muted mb-8" style="font-size:0.75rem;">الكاش الورقي المحفوظ بعيداً عن الصرف اليومي</div>
+              <div class="hb-add-row">
+                <input type="number" id="pwCashAmtInput" min="1" step="10" placeholder="المبلغ" class="hb-mini-num" />
+                <input type="text" id="pwCashNoteInput" placeholder="ملاحظة (عيدية، فائض...)" />
+                <button type="button" class="btn btn-sm btn-mint" id="pwAddCashVaultBtn">+ حفظ كاش</button>
+                <button type="button" class="btn btn-sm" id="pwDeductCashVaultBtn">- سحب</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Personal Funds Row: Wardrobe/Outfit Fund + Social Events/Gifts Fund -->
+          <div class="hb-two-col">
+            <!-- Wardrobe & Seasons Fund (Linked to Outfit Events) -->
+            <div class="glass-card-inner pw-fund-box">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+                <div>
+                  <strong style="font-size:0.95rem;">👗👠 صندوق الاحتياجات والأوتفيت والمواسم</strong>
+                  <div class="text-muted" style="font-size:0.76rem;">مرتبط مباشرة بمخطط الأوتفيت والمناسبات القادمة ✨</div>
+                </div>
+                <div class="flex-gap">
+                  <span class="badge badge-gold" id="pwWardrobeBalBadge">المتاح: 0 ر.س</span>
+                  <span class="badge badge-plum" id="pwWardrobeResBadge">محجوز: 0 ر.س</span>
+                </div>
+              </div>
+              <div class="hb-add-row mb-8">
+                <input type="number" id="pwWardrobeAmtInput" min="1" step="10" placeholder="المبلغ (ر.س)" class="hb-mini-num" />
+                <input type="text" id="pwWardrobeNoteInput" placeholder="الوصف (جاكيت، شوز، تغذية...)" />
+                <button type="button" class="btn btn-sm btn-mint" id="pwAddWardrobeBtn">+ تغذية</button>
+                <button type="button" class="btn btn-sm btn-peach" id="pwSpendWardrobeBtn">- شراء</button>
+              </div>
+              <div id="pwWardrobeLinkedEvents" class="mb-8"></div>
+              <div id="pwWardrobeLog" class="check-list" style="max-height:130px; overflow-y:auto;"></div>
+            </div>
+
+            <!-- Social Events, Gatherings & Gifts Fund -->
+            <div class="glass-card-inner pw-fund-box">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+                <div>
+                  <strong style="font-size:0.95rem;">🎁☕ صندوق القطّات والجمعات والهدايا</strong>
+                  <div class="text-muted" style="font-size:0.76rem;">مخصص سريع لأي قطّة أو هدية أو جمعة بدون إرباك ميزانيتكِ</div>
+                </div>
+                <div class="flex-gap">
+                  <span class="badge badge-mint" id="pwSocialBalBadge">المتاح: 0 ر.س</span>
+                  <span class="badge badge-peach" id="pwSocialSpentBadge">المصروف: 0 ر.س</span>
+                </div>
+              </div>
+              <div class="hb-add-row mb-8">
+                <input type="number" id="pwSocialAmtInput" min="1" step="10" placeholder="المبلغ (ر.س)" class="hb-mini-num" />
+                <input type="text" id="pwSocialNoteInput" placeholder="الوصف (قطّة طلعة، هدية صديقة...)" />
+                <button type="button" class="btn btn-sm btn-mint" id="pwAddSocialBtn">+ تغذية</button>
+                <button type="button" class="btn btn-sm btn-gold" id="pwSpendSocialBtn">+ تسجيل قطّة / هدية</button>
+              </div>
+              <div id="pwSocialLog" class="check-list" style="max-height:150px; overflow-y:auto;"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Wallet 1: Personal Income & 3-Bucket Splitter + Savings Jar -->
+        <article class="glass-card featured span-7" data-subtab="personal">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">💳 المحفظة الأولى: دخلي الحر ومكافأتي (SAR)</h2>
+              <p class="card-sub">تقسيم فوري لأي مبلغ جديد إلى 3 صناديق قابلة للتعديل</p>
+            </div>
+          </div>
+
+          <div class="form-row mb-8">
+            <input type="number" id="incomeAmountInput" placeholder="أدخلي مبلغ الدخل الجديد (ر.س)" />
+            <button type="button" class="btn btn-primary" style="flex:0 0 auto;" id="splitIncomeBtn">تقسيم وحفظ ✨</button>
+          </div>
+
+          <div class="form-row mb-12">
+            <div>
+              <label class="text-muted">الأساسيات والقطة %</label>
+              <input type="number" id="pctEssentials" value="50" min="0" max="100" />
+            </div>
+            <div>
+              <label class="text-muted">الادخار والاستثمار %</label>
+              <input type="number" id="pctSavings" value="30" min="0" max="100" />
+            </div>
+            <div>
+              <label class="text-muted">مكافأة نفسي %</label>
+              <input type="number" id="pctTreat" value="20" min="0" max="100" />
+            </div>
+          </div>
+
+          <div class="savings-jar-wrap glass-card-inner mb-12">
+            <div class="savings-jar" title="برطمان الادخار البصري">
+              <div class="savings-jar-fill" id="savingsJarFill" style="height:20%"></div>
+            </div>
+            <div style="flex:1;">
+              <div class="flex-between mb-8">
+                <strong>🏺 برطمان الادخار والاستثمار</strong>
+                <strong class="text-gold" id="savingsBalanceText">0 ر.س</strong>
+              </div>
+              <div class="flex-between mb-8">
+                <span class="text-muted">الهدف الادخاري:</span>
+                <div class="flex-gap">
+                  <input type="number" id="savingsGoalInput" style="width:110px; padding:4px 8px;" value="5000" />
+                  <span class="text-muted">ر.س</span>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="badge badge-sky">أساسيات وقطة: <span id="essentialsBalanceText">0</span> ر.س</div>
+                <div class="badge badge-peach">صندوق الدلع: <span id="treatBalanceText">0</span> ر.س</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card-inner">
+            <div class="text-muted mb-8" style="font-size:0.82rem; font-weight:700;">➖ تسجيل مشتريات / خصم سريع من المحفظة الأولى:</div>
+            <div class="form-row mb-8">
+              <input type="number" id="wallet1DeductInput" min="1" placeholder="المبلغ المخصوم (ر.س)" />
+              <input type="text" id="wallet1DeductNoteInput" placeholder="الوصف (مثلاً: قهوة، عناية، مستلزمات القطة...)" />
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-peach" id="deductTreatBtn">- خصم من صندوق الدلع</button>
+              <button type="button" class="btn btn-sm btn-sky" id="deductEssentialsBtn">- خصم من الأساسيات والقطة</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 72-Hour Impulse Box -->
+        <article class="glass-card span-5" data-subtab="personal">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">⏳ صندوق الـ 72 ساعة</h2>
+              <p class="card-sub">عدّ تنازلي 3 أيام لأي رغبة شراء عشوائية</p>
+            </div>
+          </div>
+
+          <div class="form-row mb-12">
+            <input type="text" id="impulseItemInput" placeholder="الشيء الذي أرغب بشرائه..." />
+            <input type="number" id="impulsePriceInput" placeholder="السعر (ر.س)" style="flex:0.5 1 90px;" />
+            <button type="button" class="btn btn-plum" style="flex:0 0 auto;" id="addImpulseBtn">+ إضافة</button>
+          </div>
+
+          <div id="impulseList" class="check-list"></div>
+        </article>
+
+        </div>
+      </div>
+      <div class="subtab-view" data-subtab-panel="household">
+        <div class="bento-grid">
         <!-- Quick Finance View Switcher Bar (Personal Only vs Both Household + Personal) -->
         <div class="span-12 fin-section-banner" id="financeViewToggleBar" data-subtab="household">
           <div class="flex-between" style="flex-wrap:wrap; gap:10px;">
@@ -2392,123 +2640,33 @@
           </div>
         </article>
 
-        <!-- Section 2 Divider Banner -->
-        <div class="span-12 fin-section-banner fin-section-personal">
-          <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
-            <div>
-              <strong>👑👛 القسم الثاني: محفظتي الخاصة المستقلة</strong>
-              <div class="text-muted" style="font-size:0.79rem;">مفصولة 100% عن حسابات البيت — مصروفي الشهري، دخلي الخاص المستقل، خزنة الكاش الورقي، وصناديق احتياجاتي ومناسباتي</div>
-            </div>
-            <span class="badge badge-plum">مستقلة 100% لكِ وحدكِ 👑</span>
-          </div>
-        </div>
-
-        <!-- Personal Independent Wallet Card (👑👛 محفظتي الخاصة المستقلة — v62) -->
-        <article class="glass-card featured span-12 personal-wallet-card" id="personalWalletCard" data-subtab="personal">
+        <!-- Wallet 2: Home & Groceries Allowance from Husband -->
+        <article class="glass-card span-12" data-subtab="household">
           <div class="card-head">
             <div>
-              <h2 class="card-title">👑👛 محفظتي الخاصة المستقلة وصناديق احتياجاتي</h2>
-              <p class="card-sub">فصل واضح بين مصروفكِ الشهري من البيت، دخلكِ الخاص المستقل، وخزنة الكاش الورقي الصامتة ✨</p>
+              <h2 class="card-title">🏠 المحفظة الثانية: مصروف البيت والمقاضي</h2>
+              <p class="card-sub">منفصلة تماماً عن أموالكِ الخاصة مع خيار تحويل الهدية لصندوق الدلع</p>
             </div>
-            <span class="badge badge-gold" id="pwTotalPersonalBadge">إجمالي رصيدي المستقل: 0 ر.س</span>
+            <strong class="text-gold" style="font-size:1.2rem;" id="homeWalletBalance">0 ر.س</strong>
           </div>
 
-          <!-- Top 3 Separated Sources -->
-          <div class="pw-sources-grid mb-12">
-            <!-- Source 1: Monthly Allowance from Household -->
-            <div class="glass-card-inner pw-source-tile pw-source-allowance">
-              <div class="flex-between mb-6">
-                <span class="text-muted" style="font-size:0.8rem; font-weight:700;">🌸 مصروفي الشهري (من البيت)</span>
-                <span class="badge badge-peach" id="pwAllowanceConfiguredBadge">المخصص: 500 ر.س</span>
-              </div>
-              <strong class="pw-source-val" id="pwAllowanceBalanceVal">0 ر.س</strong>
-              <div class="text-muted mb-8" style="font-size:0.75rem;" id="pwAllowanceStatusSub">مخصص شهري منفصل لكِ</div>
-              <div class="flex-gap" style="flex-wrap:wrap;">
-                <button type="button" class="btn btn-sm btn-mint" id="pwReceiveAllowanceBtn">💸 استلام مصروفي الشهري</button>
-                <button type="button" class="btn btn-sm btn-peach" id="pwSpendAllowanceBtn">- صرف</button>
-              </div>
-            </div>
-
-            <!-- Source 2: Independent Personal Income -->
-            <div class="glass-card-inner pw-source-tile pw-source-income">
-              <div class="flex-between mb-6">
-                <span class="text-muted" style="font-size:0.8rem; font-weight:700;">💎 دخلي الخاص المستقل (غير مصروفي)</span>
-                <span class="badge badge-plum">خزنة مستقلة 100%</span>
-              </div>
-              <strong class="pw-source-val text-gold" id="pwPersonalIncomeVal">0 ر.س</strong>
-              <div class="text-muted mb-8" style="font-size:0.75rem;">أرباحكِ ومكافآتكِ ودخلكِ الخاص</div>
-              <div class="hb-add-row">
-                <input type="number" id="pwPersonalAmtInput" min="1" step="10" placeholder="المبلغ" class="hb-mini-num" />
-                <input type="text" id="pwPersonalNoteInput" placeholder="الوصف (متجر، هدية...)" />
-                <button type="button" class="btn btn-sm btn-primary" id="pwAddPersonalIncomeBtn">+ إيداع</button>
-                <button type="button" class="btn btn-sm" id="pwDeductPersonalIncomeBtn">- سحب</button>
-              </div>
-            </div>
-
-            <!-- Source 3: Paper Cash Vault (Silent Savings) -->
-            <div class="glass-card-inner pw-source-tile pw-source-cash">
-              <div class="flex-between mb-6">
-                <span class="text-muted" style="font-size:0.8rem; font-weight:700;">💵 خزنة الكاش الورقي</span>
-                <span class="badge badge-mint">ادخار صامت 🌿</span>
-              </div>
-              <strong class="pw-source-val" id="pwCashVaultVal">0 ر.س</strong>
-              <div class="text-muted mb-8" style="font-size:0.75rem;">الكاش الورقي المحفوظ بعيداً عن الصرف اليومي</div>
-              <div class="hb-add-row">
-                <input type="number" id="pwCashAmtInput" min="1" step="10" placeholder="المبلغ" class="hb-mini-num" />
-                <input type="text" id="pwCashNoteInput" placeholder="ملاحظة (عيدية، فائض...)" />
-                <button type="button" class="btn btn-sm btn-mint" id="pwAddCashVaultBtn">+ حفظ كاش</button>
-                <button type="button" class="btn btn-sm" id="pwDeductCashVaultBtn">- سحب</button>
-              </div>
-            </div>
+          <div class="form-row mb-8">
+            <input type="number" id="homeWalletInput" placeholder="المبلغ (ر.س)" />
+            <input type="text" id="homeWalletNote" placeholder="الوصف (مقاضي، هدية، سوبرماركت...)" />
+          </div>
+          <div class="flex-gap mb-12">
+            <button type="button" class="btn btn-sm btn-mint" id="addHomeFundBtn">+ إضافة لمصروف البيت</button>
+            <button type="button" class="btn btn-sm btn-peach" id="deductHomeFundBtn">- خصم مشتريات بيت</button>
+            <button type="button" class="btn btn-sm btn-gold" id="giftToTreatBtn">🎁 تحويل هدية لصندوق الدلع</button>
           </div>
 
-          <!-- Personal Funds Row: Wardrobe/Outfit Fund + Social Events/Gifts Fund -->
-          <div class="hb-two-col">
-            <!-- Wardrobe & Seasons Fund (Linked to Outfit Events) -->
-            <div class="glass-card-inner pw-fund-box">
-              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
-                <div>
-                  <strong style="font-size:0.95rem;">👗👠 صندوق الاحتياجات والأوتفيت والمواسم</strong>
-                  <div class="text-muted" style="font-size:0.76rem;">مرتبط مباشرة بمخطط الأوتفيت والمناسبات القادمة ✨</div>
-                </div>
-                <div class="flex-gap">
-                  <span class="badge badge-gold" id="pwWardrobeBalBadge">المتاح: 0 ر.س</span>
-                  <span class="badge badge-plum" id="pwWardrobeResBadge">محجوز: 0 ر.س</span>
-                </div>
-              </div>
-              <div class="hb-add-row mb-8">
-                <input type="number" id="pwWardrobeAmtInput" min="1" step="10" placeholder="المبلغ (ر.س)" class="hb-mini-num" />
-                <input type="text" id="pwWardrobeNoteInput" placeholder="الوصف (جاكيت، شوز، تغذية...)" />
-                <button type="button" class="btn btn-sm btn-mint" id="pwAddWardrobeBtn">+ تغذية</button>
-                <button type="button" class="btn btn-sm btn-peach" id="pwSpendWardrobeBtn">- شراء</button>
-              </div>
-              <div id="pwWardrobeLinkedEvents" class="mb-8"></div>
-              <div id="pwWardrobeLog" class="check-list" style="max-height:130px; overflow-y:auto;"></div>
-            </div>
-
-            <!-- Social Events, Gatherings & Gifts Fund -->
-            <div class="glass-card-inner pw-fund-box">
-              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
-                <div>
-                  <strong style="font-size:0.95rem;">🎁☕ صندوق القطّات والجمعات والهدايا</strong>
-                  <div class="text-muted" style="font-size:0.76rem;">مخصص سريع لأي قطّة أو هدية أو جمعة بدون إرباك ميزانيتكِ</div>
-                </div>
-                <div class="flex-gap">
-                  <span class="badge badge-mint" id="pwSocialBalBadge">المتاح: 0 ر.س</span>
-                  <span class="badge badge-peach" id="pwSocialSpentBadge">المصروف: 0 ر.س</span>
-                </div>
-              </div>
-              <div class="hb-add-row mb-8">
-                <input type="number" id="pwSocialAmtInput" min="1" step="10" placeholder="المبلغ (ر.س)" class="hb-mini-num" />
-                <input type="text" id="pwSocialNoteInput" placeholder="الوصف (قطّة طلعة، هدية صديقة...)" />
-                <button type="button" class="btn btn-sm btn-mint" id="pwAddSocialBtn">+ تغذية</button>
-                <button type="button" class="btn btn-sm btn-gold" id="pwSpendSocialBtn">+ تسجيل قطّة / هدية</button>
-              </div>
-              <div id="pwSocialLog" class="check-list" style="max-height:150px; overflow-y:auto;"></div>
-            </div>
-          </div>
+          <div id="homeWalletLog" class="check-list" style="max-height:175px; overflow-y:auto;"></div>
         </article>
 
+        </div>
+      </div>
+      <div class="subtab-view" data-subtab-panel="analytics">
+        <div class="bento-grid">
         <!-- Monthly Progress & Smart Diagnostics Card (📊 تقرير التقدم الشهري والتحليل الذكي) -->
         <article class="glass-card featured span-12 monthly-insights-card" id="monthlyInsightsCard" data-subtab="analytics">
           <div class="card-head monthly-report-head">
@@ -2597,94 +2755,6 @@
           </div>
         </article>
 
-        <!-- Wallet 1: Personal Income & 3-Bucket Splitter + Savings Jar -->
-        <article class="glass-card featured span-7" data-subtab="personal">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">💳 المحفظة الأولى: دخلي الحر ومكافأتي (SAR)</h2>
-              <p class="card-sub">تقسيم فوري لأي مبلغ جديد إلى 3 صناديق قابلة للتعديل</p>
-            </div>
-          </div>
-
-          <div class="form-row mb-8">
-            <input type="number" id="incomeAmountInput" placeholder="أدخلي مبلغ الدخل الجديد (ر.س)" />
-            <button type="button" class="btn btn-primary" style="flex:0 0 auto;" id="splitIncomeBtn">تقسيم وحفظ ✨</button>
-          </div>
-
-          <div class="form-row mb-12">
-            <div>
-              <label class="text-muted">الأساسيات والقطة %</label>
-              <input type="number" id="pctEssentials" value="50" min="0" max="100" />
-            </div>
-            <div>
-              <label class="text-muted">الادخار والاستثمار %</label>
-              <input type="number" id="pctSavings" value="30" min="0" max="100" />
-            </div>
-            <div>
-              <label class="text-muted">مكافأة نفسي %</label>
-              <input type="number" id="pctTreat" value="20" min="0" max="100" />
-            </div>
-          </div>
-
-          <div class="savings-jar-wrap glass-card-inner mb-12">
-            <div class="savings-jar" title="برطمان الادخار البصري">
-              <div class="savings-jar-fill" id="savingsJarFill" style="height:20%"></div>
-            </div>
-            <div style="flex:1;">
-              <div class="flex-between mb-8">
-                <strong>🏺 برطمان الادخار والاستثمار</strong>
-                <strong class="text-gold" id="savingsBalanceText">0 ر.س</strong>
-              </div>
-              <div class="flex-between mb-8">
-                <span class="text-muted">الهدف الادخاري:</span>
-                <div class="flex-gap">
-                  <input type="number" id="savingsGoalInput" style="width:110px; padding:4px 8px;" value="5000" />
-                  <span class="text-muted">ر.س</span>
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="badge badge-sky">أساسيات وقطة: <span id="essentialsBalanceText">0</span> ر.س</div>
-                <div class="badge badge-peach">صندوق الدلع: <span id="treatBalanceText">0</span> ر.س</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="glass-card-inner">
-            <div class="text-muted mb-8" style="font-size:0.82rem; font-weight:700;">➖ تسجيل مشتريات / خصم سريع من المحفظة الأولى:</div>
-            <div class="form-row mb-8">
-              <input type="number" id="wallet1DeductInput" min="1" placeholder="المبلغ المخصوم (ر.س)" />
-              <input type="text" id="wallet1DeductNoteInput" placeholder="الوصف (مثلاً: قهوة، عناية، مستلزمات القطة...)" />
-            </div>
-            <div class="flex-gap" style="flex-wrap:wrap;">
-              <button type="button" class="btn btn-sm btn-peach" id="deductTreatBtn">- خصم من صندوق الدلع</button>
-              <button type="button" class="btn btn-sm btn-sky" id="deductEssentialsBtn">- خصم من الأساسيات والقطة</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- Wallet 2: Home & Groceries Allowance from Husband -->
-        <article class="glass-card span-12" data-subtab="household">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">🏠 المحفظة الثانية: مصروف البيت والمقاضي</h2>
-              <p class="card-sub">منفصلة تماماً عن أموالكِ الخاصة مع خيار تحويل الهدية لصندوق الدلع</p>
-            </div>
-            <strong class="text-gold" style="font-size:1.2rem;" id="homeWalletBalance">0 ر.س</strong>
-          </div>
-
-          <div class="form-row mb-8">
-            <input type="number" id="homeWalletInput" placeholder="المبلغ (ر.س)" />
-            <input type="text" id="homeWalletNote" placeholder="الوصف (مقاضي، هدية، سوبرماركت...)" />
-          </div>
-          <div class="flex-gap mb-12">
-            <button type="button" class="btn btn-sm btn-mint" id="addHomeFundBtn">+ إضافة لمصروف البيت</button>
-            <button type="button" class="btn btn-sm btn-peach" id="deductHomeFundBtn">- خصم مشتريات بيت</button>
-            <button type="button" class="btn btn-sm btn-gold" id="giftToTreatBtn">🎁 تحويل هدية لصندوق الدلع</button>
-          </div>
-
-          <div id="homeWalletLog" class="check-list" style="max-height:175px; overflow-y:auto;"></div>
-        </article>
-
         <!-- Reverse Tamara (4-Month Pre-Saving Calculator & Tracker) -->
         <article class="glass-card featured span-12" data-subtab="analytics">
           <div class="card-head">
@@ -2728,23 +2798,7 @@
           </div>
         </article>
 
-        <!-- 72-Hour Impulse Box -->
-        <article class="glass-card span-5" data-subtab="personal">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">⏳ صندوق الـ 72 ساعة</h2>
-              <p class="card-sub">عدّ تنازلي 3 أيام لأي رغبة شراء عشوائية</p>
-            </div>
-          </div>
-
-          <div class="form-row mb-12">
-            <input type="text" id="impulseItemInput" placeholder="الشيء الذي أرغب بشرائه..." />
-            <input type="number" id="impulsePriceInput" placeholder="السعر (ر.س)" style="flex:0.5 1 90px;" />
-            <button type="button" class="btn btn-plum" style="flex:0 0 auto;" id="addImpulseBtn">+ إضافة</button>
-          </div>
-
-          <div id="impulseList" class="check-list"></div>
-        </article>
+        </div>
       </div>
     </section>
 
@@ -2756,7 +2810,10 @@
         <button type="button" class="sub-tab-btn" data-subtab-target="coffee" role="tab" aria-selected="false">☕ القهوة والأعشاب</button>
         <button type="button" class="sub-tab-btn" data-subtab-target="groceries" role="tab" aria-selected="false">🛒 المقاضي والمشتريات</button>
       </div>
-      <div class="bento-grid">
+      <div class="subtab-view active" data-subtab-panel="meals">
+        <div class="bento-grid">
+        <!-- v65: Smart Meal & Workout Timing Adapted to Today's Weekly Mode -->
+        <article class="glass-card featured span-12 day-mode-schedule-card" id="kitchenDayModeStrip" aria-live="polite"></article>
 
         <!-- Meal Schedules & Husband Meal Prep -->
         <article class="glass-card featured span-12 family-visit-hide" data-subtab="meals">
@@ -2813,28 +2870,6 @@
               <button type="button" class="btn btn-sm btn-gold" id="saveMealsBtn">حفظ الجداول</button>
             </div>
           </div>
-        </article>
-
-        <!-- Smart Checkable Grocery List (Mine & Husband's) -->
-        <article class="glass-card span-12" data-subtab="groceries">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">🛒 قائمة المشتريات الذكية</h2>
-              <p class="card-sub">مشترياتي + مشتريات زوجي</p>
-            </div>
-            <button type="button" class="btn btn-sm btn-mint" id="copyGroceriesWhatsappBtn" title="نسخ نواقص المطبخ ومنظفات الشقة ومستلزمات القطة مرتبة للواتساب">📲 نسخ المقاضي مرتبة للواتساب</button>
-          </div>
-
-          <div class="form-row mb-8">
-            <input type="text" id="groceryItemInput" placeholder="أضيفي غرضاً..." />
-            <select id="groceryOwnerSelect" style="flex:0.55 1 95px;">
-              <option value="mine">مشترياتي</option>
-              <option value="husband">مشتريات زوجي</option>
-            </select>
-            <button type="button" class="btn btn-mint" style="flex:0 0 auto;" id="addGroceryBtn">+</button>
-          </div>
-
-          <div id="groceryList" class="check-list" style="max-height:260px; overflow-y:auto;"></div>
         </article>
 
         <!-- v52: Specialist Meal Prep Planner (Mine & Husband) + Protein/Soup Variety + AI Image Plan Import -->
@@ -3114,8 +3149,6 @@
           </div>
           <div id="favDishesList" class="flex-gap"></div>
         </article>
-        <!-- Daily Calories & Macros Tracker Card (Synced with Fitness Tab) -->
-        <article class="glass-card featured span-12 calories-tracker-card" data-calories-card="kitchen" data-subtab="meals"></article>
 
         <!-- Food Wisdom Card: Ahl al-Bayt (AS) Etiquette + Scientific Benefits (Collapsible) -->
         <article class="glass-card featured span-12 food-wisdom-card" id="foodWisdomCard" data-subtab="meals"></article>
@@ -3170,178 +3203,85 @@
           </div>
         </article>
 
-        <!-- Picky Eater Profile Panel (Collapsible • 4 Editable Lists • Quick Food Sorter) -->
-        <article class="glass-card featured span-12" id="pickyEaterCard" data-subtab="coffee">
-          <div class="card-head picky-card-head">
+        <!-- Quick Shortcuts to My Library + Fast Add Recipe Directly to Library -->
+        <article class="glass-card featured span-12 kitchen-library-bridge" id="kitchenLibraryBridgeCard" data-subtab="meals">
+          <div class="card-head">
             <div>
-              <h2 class="card-title">🍽️ بصمتي في الأكل (Picky Eater)</h2>
-              <p class="card-sub">5 قوائم ذكية قابلة للترقية والنقل ومعالج فرز سريع — تجنّبي الممنوعات، حدّدي شروطكِ والعادي والمفضل، واحصلي على نقاط مكافأة ✨</p>
+              <h2 class="card-title">📚 اختصارات مكتبتي وإضافة وصفة سريعة</h2>
+              <p class="card-sub">افتحي كتب الوصفات في «📚 مكتبتي» بلمسة واحدة أو أضيفي وصفة سريعة لتُحفظ مباشرة في الكتاب المناسب</p>
             </div>
-            <div class="flex-gap picky-head-actions">
-              <span class="badge badge-mint" id="pickyBonusBadge">🌟 تحديات منجزة: 0</span>
-              <button type="button" class="btn btn-sm card-fold-btn picky-collapse-btn" id="togglePickyCollapseBtn" aria-expanded="false" aria-controls="pickyCardBody" title="عرض التفاصيل" aria-label="عرض التفاصيل">▾</button>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-gold" data-open-recipe-book="meals">📖 كتاب الوجبات</button>
+              <button type="button" class="btn btn-sm btn-plum" data-open-recipe-book="desserts">🍰 كتاب الحلى</button>
+              <button type="button" class="btn btn-sm btn-mint" data-open-recipe-book="drinks">☕ كتاب المشروبات</button>
             </div>
           </div>
 
-          <!-- Compact Summary Strip (Shown when collapsed) -->
-          <div class="picky-collapsed-summary" id="pickyCollapsedSummary" aria-live="polite"></div>
-
-          <!-- Collapsible Card Body -->
-          <div class="picky-card-body hidden" id="pickyCardBody">
-            <!-- Quick Food Sorter Bar -->
-            <div class="picky-sorter-bar mb-12">
-              <div class="flex-gap">
-                <button type="button" class="btn btn-sm btn-gold" id="toggleQuickSorterBtn">
-                  📋 فرز سريع من القائمة الجاهزة
-                </button>
-                <span class="badge badge-sky" id="pickySorterRemainingBadge">72 صنف جاهز للفرز</span>
-              </div>
-              <span class="text-muted" style="font-size:0.8rem;">💡 يمكنكِ إضافة عدة أصناف دفعة واحدة بفصلها بفاصلة (، أو ,)</span>
+          <div class="glass-card-inner" id="kitchenQuickRecipeForm">
+            <div class="mb-8"><strong>➕ إضافة وصفة سريعة وحفظها مباشرة في «📚 مكتبتي»</strong></div>
+            <div class="form-row mb-8">
+              <input type="text" id="kqRecipeTitleInput" placeholder="اسم الوصفة (مثلاً: ساندويتش ساوردو باللبنة، بانكيك بروتين، لاتيه مثلج...)" />
+              <select id="kqRecipeBookSelect" style="flex:0.75 1 165px;" title="في أي كتاب تُحفظ؟">
+                <option value="meals">📖 وجباتي</option>
+                <option value="desserts">🍰 حلاي</option>
+                <option value="drinks">☕ مشروباتي</option>
+                <option value="diyCare">🧴 خلطاتي وعطوري</option>
+              </select>
+              <select id="kqRecipeCatSelect" style="flex:0.65 1 145px;" title="التصنيف"></select>
+              <select id="kqRecipeStyleSelect" style="flex:0.55 1 130px;" title="طريقة التحضير">
+                <option value="healthy">🥗 صحية</option>
+                <option value="normal">😋 عادية</option>
+              </select>
             </div>
-
-            <!-- Interactive Quick Food Sorter Panel -->
-            <div class="picky-sorter-panel hidden mb-12" id="pickyQuickSorterPanel">
-              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
-                <div>
-                  <strong>📋 معالج الفرز السريع التفاعلي (Quick Food Sorter)</strong>
-                  <p class="text-muted" style="font-size:0.8rem; margin-top:2px;">صنّفي أشهر الأطعمة بضغطة واحدة — وتختفي الأصناف المصنّفة تلقائياً ✨</p>
-                </div>
-                <button type="button" class="btn btn-sm" id="closeQuickSorterBtn">✕ إغلاق الفرز</button>
-              </div>
-              <div class="picky-sorter-cats mb-12" id="pickySorterCats"></div>
-              <div class="picky-sorter-items" id="pickySorterItems"></div>
+            <div class="form-row mb-8">
+              <textarea id="kqRecipeIngredientsInput" rows="2" placeholder="المكونات (افصلي بينها بفاصلة أو سطر جديد)..."></textarea>
+              <textarea id="kqRecipeStepsInput" rows="2" placeholder="خطوات التحضير المختصرة..."></textarea>
             </div>
-
-            <div class="picky-grid">
-              <!-- List 1: Disliked / Forbidden -->
-              <div class="picky-box picky-disliked">
-                <div class="flex-between mb-8">
-                  <strong>🚫 أكلات ممنوعة / أكرهها</strong>
-                  <span class="text-muted">لتجنبها تماماً</span>
-                </div>
-                <div class="form-row mb-8">
-                  <input type="text" id="pickyDislikedInput" placeholder="مثلاً: كزبرة، باذنجان، بامية..." />
-                  <button type="button" class="btn btn-sm" style="flex:0 0 auto;" data-add-picky="disliked">+ إضافة</button>
-                </div>
-                <div id="pickyDislikedList" class="picky-smart-list"></div>
-              </div>
-
-              <!-- List 2: Sensitive / Digestive Discomfort or Allergy -->
-              <div class="picky-box picky-sensitive">
-                <div class="flex-between mb-8">
-                  <strong>😣 تتعبني / أتحسس منها</strong>
-                  <span class="text-muted">تسبب حساسية أو ثقلاً — تُستبعد صحياً</span>
-                </div>
-                <div class="form-row mb-8">
-                  <input type="text" id="pickySensitiveInput" placeholder="مثلاً: حليب، بصل نيء، بقوليات..." />
-                  <button type="button" class="btn btn-sm btn-peach" style="flex:0 0 auto;" data-add-picky="sensitive">+ إضافة</button>
-                </div>
-                <div id="pickySensitiveList" class="picky-smart-list"></div>
-              </div>
-
-              <!-- List 2: Conditional / Accepted with Conditions -->
-              <div class="picky-box picky-conditional">
-                <div class="flex-between mb-8">
-                  <strong>🟡 مقبولة بشروط / بطريقة معينة</strong>
-                  <span class="text-muted">مثلاً: الكوسا محشي أو مبشورة</span>
-                </div>
-                <div class="form-row mb-8">
-                  <input type="text" id="pickyConditionalInput" placeholder="الصنف (مثلاً: كوسة، جزر...)" />
-                  <input type="text" id="pickyConditionalNoteInput" placeholder="الشرط (مثلاً: مبشور، مطبوخ...)" style="flex:0.85 1 130px;" />
-                  <button type="button" class="btn btn-sm btn-gold" style="flex:0 0 auto;" data-add-picky="conditional">+ إضافة</button>
-                </div>
-                <div id="pickyConditionalList" class="check-list"></div>
-              </div>
-
-              <!-- List 3: Neutral / Normal Acceptable Foods -->
-              <div class="picky-box picky-neutral">
-                <div class="flex-between mb-8">
-                  <strong>🟢 عادي / آكلها</strong>
-                  <span class="text-muted">مقبولة بشكل طبيعي لتنويع الوجبات</span>
-                </div>
-                <div class="form-row mb-8">
-                  <input type="text" id="pickyNeutralInput" placeholder="مثلاً: خيار، أرز، تفاح، صدور دجاج..." />
-                  <button type="button" class="btn btn-sm btn-mint" style="flex:0 0 auto;" data-add-picky="neutral">+ إضافة</button>
-                </div>
-                <div id="pickyNeutralList" class="picky-smart-list"></div>
-              </div>
-
-              <!-- List: Loved / Favorite Everyday Foods -->
-              <div class="picky-box picky-loved">
-                <div class="flex-between mb-8">
-                  <strong>😍 أحبها</strong>
-                  <span class="text-muted">خيارات أساسية مفضلة لجدول وجباتي</span>
-                </div>
-                <div class="form-row mb-8">
-                  <input type="text" id="pickyLovedInput" placeholder="مثلاً: سلمون، أفوكادو، فراولة، دجاج..." />
-                  <button type="button" class="btn btn-sm btn-peach" style="flex:0 0 auto;" data-add-picky="loved">+ إضافة</button>
-                </div>
-                <div id="pickyLovedList" class="picky-smart-list"></div>
-              </div>
-
-              <!-- List 4: Addicted / Cravings -->
-              <div class="picky-box picky-addicted">
-                <div class="flex-between mb-8">
-                  <strong>❤️ أكلات أدمن عليها</strong>
-                  <span class="text-muted">للاختيار السريع أيام الكسل</span>
-                </div>
-                <div class="form-row mb-8">
-                  <input type="text" id="pickyAddictedInput" placeholder="مثلاً: باستا بالجبن، بطاطس..." />
-                  <button type="button" class="btn btn-sm btn-peach" style="flex:0 0 auto;" data-add-picky="addicted">+ إضافة</button>
-                </div>
-                <div id="pickyAddictedList" class="flex-gap"></div>
-              </div>
-
-              <!-- List 5: Gentle Challenge with Grocery + Bonus Points -->
-              <div class="picky-box picky-challenge">
-                <div class="flex-between mb-8">
-                  <strong>✨ قائمة التحدي اللطيف</strong>
-                  <span class="badge badge-mint">+10 نقاط مكافأة 🎁</span>
-                </div>
-                <div class="form-row mb-8">
-                  <input type="text" id="pickyChallengeInput" placeholder="أكلة أود التشجع لتجربتها..." />
-                  <button type="button" class="btn btn-sm btn-gold" style="flex:0 0 auto;" data-add-picky="challenge">+ إضافة</button>
-                </div>
-                <div id="pickyChallengeList" class="check-list"></div>
-              </div>
-
-              <!-- List 6: Unknown / Haven't Tried Yet -->
-              <div class="picky-box picky-unknown">
-                <div class="flex-between mb-8">
-                  <strong>❓ ما أدري / لم أجربها</strong>
-                  <span class="text-muted">للتصنيف لاحقاً بعد تذوقها</span>
-                </div>
-                <div class="form-row mb-8">
-                  <input type="text" id="pickyUnknownInput" placeholder="مثلاً: توفو، بابايا، كينوا، فريك..." />
-                  <button type="button" class="btn btn-sm btn-plum" style="flex:0 0 auto;" data-add-picky="unknown">+ إضافة</button>
-                </div>
-                <div id="pickyUnknownList" class="picky-smart-list"></div>
-              </div>
-            </div>
-
-            <!-- List 5: Veggies, Fruits & Grains Mini Challenge -->
-            <div class="picky-box picky-produce mt-12">
-              <div class="flex-between mb-8">
-                <div>
-                  <strong>🥦🍎🌾 تحدي الخضار، الفواكه، والحبوب</strong>
-                  <span class="text-muted" style="margin-right:8px; font-size:0.8rem;">أضيفي عنصراً جديداً كل فترة واضغطي «جربته بنجاح!» أو انقليه حسب تجربتكِ</span>
-                </div>
-                <span class="badge badge-mint" id="pickyProduceCountBadge">0 مجرّب بنجاح</span>
-              </div>
-              <div class="form-row mb-8">
-                <input type="text" id="pickyProduceInput" placeholder="مثلاً: بروكلي، كيوي، شوفان، كينوا، أفوكادو..." />
-                <select id="pickyProduceKindSelect" style="flex:0.55 1 130px;">
-                  <option value="🥦 خضار">🥦 خضار</option>
-                  <option value="🍎 فواكه">🍎 فواكه</option>
-                  <option value="🌾 حبوب">🌾 حبوب</option>
-                </select>
-                <button type="button" class="btn btn-sm btn-mint" style="flex:0 0 auto;" id="addPickyProduceBtn">+ إضافة للتحدي</button>
-              </div>
-              <div id="pickyProduceList" class="check-list"></div>
+            <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+              <span class="text-muted" style="font-size:0.8rem;">تُحفظ الوصفة فوراً بتصميم الكتاب المفتوح داخل تبويب «📚 مكتبتي» ✨</span>
+              <button type="button" class="btn btn-sm btn-primary" id="kqSaveRecipeBtn">💾 حفظ مباشرة في مكتبتي 📚</button>
             </div>
           </div>
         </article>
 
+        <!-- Mood & Sweet Pairing Card -->
+        <article class="glass-card span-5">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="companion-avatar">
+                <svg width="40" height="40"><use href="#svg-panda"></use></svg>
+              </div>
+              <div>
+                <h2 class="card-title">☕🍫 جلسة المزاج والحلى</h2>
+                <p class="card-sub">Mood & Sweet Pairing • استراحة دافئة 15 دقيقة</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card-inner mb-12">
+            <div class="flex-between mb-8">
+              <span class="text-muted">مشروبي الحالي:</span>
+              <strong id="pairingDrinkLabel">قهوة مقطرة V60 (15g)</strong>
+            </div>
+            <div class="flex-between">
+              <span class="text-muted">حصة الحلى من مخطط الوجبات:</span>
+              <strong class="text-gold" id="pairingDessertLabel">حصة الحلى اليومية 🍫</strong>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary mb-12" style="width:100%;" id="startMoodSweetBtn">
+            ☕🍫 ابدأ جلسة المزاج والحلى (استراحة دافئة 15 دقيقة)
+          </button>
+
+          <p class="text-muted" style="text-align:center;">
+            تُحتسب تلقائياً ضمن نقاط العناية بالذات والمكافأة اليومية (+8 نقاط ✨) مع الباندا المسترخية 🐼
+          </p>
+        </article>
+
+        </div>
+      </div>
+      <div class="subtab-view" data-subtab-panel="sourdough">
+        <div class="bento-grid">
         <!-- Sourdough Bakery, Dough Timer, Protein & Pantry Inventory (2 Sleek Tabs) -->
         <article class="glass-card featured span-12" id="sourdoughPantryCard" data-subtab="sourdough">
           <div class="card-head sp-card-head">
@@ -3604,43 +3544,178 @@
           </div>
         </article>
 
-        <!-- Quick Shortcuts to My Library + Fast Add Recipe Directly to Library -->
-        <article class="glass-card featured span-12 kitchen-library-bridge" id="kitchenLibraryBridgeCard" data-subtab="meals">
-          <div class="card-head">
+        </div>
+      </div>
+      <div class="subtab-view" data-subtab-panel="coffee">
+        <div class="bento-grid">
+        <!-- Picky Eater Profile Panel (Collapsible • 4 Editable Lists • Quick Food Sorter) -->
+        <article class="glass-card featured span-12" id="pickyEaterCard" data-subtab="coffee">
+          <div class="card-head picky-card-head">
             <div>
-              <h2 class="card-title">📚 اختصارات مكتبتي وإضافة وصفة سريعة</h2>
-              <p class="card-sub">افتحي كتب الوصفات في «📚 مكتبتي» بلمسة واحدة أو أضيفي وصفة سريعة لتُحفظ مباشرة في الكتاب المناسب</p>
+              <h2 class="card-title">🍽️ بصمتي في الأكل (Picky Eater)</h2>
+              <p class="card-sub">5 قوائم ذكية قابلة للترقية والنقل ومعالج فرز سريع — تجنّبي الممنوعات، حدّدي شروطكِ والعادي والمفضل، واحصلي على نقاط مكافأة ✨</p>
             </div>
-            <div class="flex-gap" style="flex-wrap:wrap;">
-              <button type="button" class="btn btn-sm btn-gold" data-open-recipe-book="meals">📖 كتاب الوجبات</button>
-              <button type="button" class="btn btn-sm btn-plum" data-open-recipe-book="desserts">🍰 كتاب الحلى</button>
-              <button type="button" class="btn btn-sm btn-mint" data-open-recipe-book="drinks">☕ كتاب المشروبات</button>
+            <div class="flex-gap picky-head-actions">
+              <span class="badge badge-mint" id="pickyBonusBadge">🌟 تحديات منجزة: 0</span>
+              <button type="button" class="btn btn-sm card-fold-btn picky-collapse-btn" id="togglePickyCollapseBtn" aria-expanded="false" aria-controls="pickyCardBody" title="عرض التفاصيل" aria-label="عرض التفاصيل">▾</button>
             </div>
           </div>
 
-          <div class="glass-card-inner" id="kitchenQuickRecipeForm">
-            <div class="mb-8"><strong>➕ إضافة وصفة سريعة وحفظها مباشرة في «📚 مكتبتي»</strong></div>
-            <div class="form-row mb-8">
-              <input type="text" id="kqRecipeTitleInput" placeholder="اسم الوصفة (مثلاً: ساندويتش ساوردو باللبنة، بانكيك بروتين، لاتيه مثلج...)" />
-              <select id="kqRecipeBookSelect" style="flex:0.75 1 165px;" title="في أي كتاب تُحفظ؟">
-                <option value="meals">📖 وجباتي</option>
-                <option value="desserts">🍰 حلاي</option>
-                <option value="drinks">☕ مشروباتي</option>
-                <option value="diyCare">🧴 خلطاتي وعطوري</option>
-              </select>
-              <select id="kqRecipeCatSelect" style="flex:0.65 1 145px;" title="التصنيف"></select>
-              <select id="kqRecipeStyleSelect" style="flex:0.55 1 130px;" title="طريقة التحضير">
-                <option value="healthy">🥗 صحية</option>
-                <option value="normal">😋 عادية</option>
-              </select>
+          <!-- Compact Summary Strip (Shown when collapsed) -->
+          <div class="picky-collapsed-summary" id="pickyCollapsedSummary" aria-live="polite"></div>
+
+          <!-- Collapsible Card Body -->
+          <div class="picky-card-body hidden" id="pickyCardBody">
+            <!-- Quick Food Sorter Bar -->
+            <div class="picky-sorter-bar mb-12">
+              <div class="flex-gap">
+                <button type="button" class="btn btn-sm btn-gold" id="toggleQuickSorterBtn">
+                  📋 فرز سريع من القائمة الجاهزة
+                </button>
+                <span class="badge badge-sky" id="pickySorterRemainingBadge">72 صنف جاهز للفرز</span>
+              </div>
+              <span class="text-muted" style="font-size:0.8rem;">💡 يمكنكِ إضافة عدة أصناف دفعة واحدة بفصلها بفاصلة (، أو ,)</span>
             </div>
-            <div class="form-row mb-8">
-              <textarea id="kqRecipeIngredientsInput" rows="2" placeholder="المكونات (افصلي بينها بفاصلة أو سطر جديد)..."></textarea>
-              <textarea id="kqRecipeStepsInput" rows="2" placeholder="خطوات التحضير المختصرة..."></textarea>
+
+            <!-- Interactive Quick Food Sorter Panel -->
+            <div class="picky-sorter-panel hidden mb-12" id="pickyQuickSorterPanel">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+                <div>
+                  <strong>📋 معالج الفرز السريع التفاعلي (Quick Food Sorter)</strong>
+                  <p class="text-muted" style="font-size:0.8rem; margin-top:2px;">صنّفي أشهر الأطعمة بضغطة واحدة — وتختفي الأصناف المصنّفة تلقائياً ✨</p>
+                </div>
+                <button type="button" class="btn btn-sm" id="closeQuickSorterBtn">✕ إغلاق الفرز</button>
+              </div>
+              <div class="picky-sorter-cats mb-12" id="pickySorterCats"></div>
+              <div class="picky-sorter-items" id="pickySorterItems"></div>
             </div>
-            <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
-              <span class="text-muted" style="font-size:0.8rem;">تُحفظ الوصفة فوراً بتصميم الكتاب المفتوح داخل تبويب «📚 مكتبتي» ✨</span>
-              <button type="button" class="btn btn-sm btn-primary" id="kqSaveRecipeBtn">💾 حفظ مباشرة في مكتبتي 📚</button>
+
+            <div class="picky-grid">
+              <!-- List 1: Disliked / Forbidden -->
+              <div class="picky-box picky-disliked">
+                <div class="flex-between mb-8">
+                  <strong>🚫 أكلات ممنوعة / أكرهها</strong>
+                  <span class="text-muted">لتجنبها تماماً</span>
+                </div>
+                <div class="form-row mb-8">
+                  <input type="text" id="pickyDislikedInput" placeholder="مثلاً: كزبرة، باذنجان، بامية..." />
+                  <button type="button" class="btn btn-sm" style="flex:0 0 auto;" data-add-picky="disliked">+ إضافة</button>
+                </div>
+                <div id="pickyDislikedList" class="picky-smart-list"></div>
+              </div>
+
+              <!-- List 2: Sensitive / Digestive Discomfort or Allergy -->
+              <div class="picky-box picky-sensitive">
+                <div class="flex-between mb-8">
+                  <strong>😣 تتعبني / أتحسس منها</strong>
+                  <span class="text-muted">تسبب حساسية أو ثقلاً — تُستبعد صحياً</span>
+                </div>
+                <div class="form-row mb-8">
+                  <input type="text" id="pickySensitiveInput" placeholder="مثلاً: حليب، بصل نيء، بقوليات..." />
+                  <button type="button" class="btn btn-sm btn-peach" style="flex:0 0 auto;" data-add-picky="sensitive">+ إضافة</button>
+                </div>
+                <div id="pickySensitiveList" class="picky-smart-list"></div>
+              </div>
+
+              <!-- List 2: Conditional / Accepted with Conditions -->
+              <div class="picky-box picky-conditional">
+                <div class="flex-between mb-8">
+                  <strong>🟡 مقبولة بشروط / بطريقة معينة</strong>
+                  <span class="text-muted">مثلاً: الكوسا محشي أو مبشورة</span>
+                </div>
+                <div class="form-row mb-8">
+                  <input type="text" id="pickyConditionalInput" placeholder="الصنف (مثلاً: كوسة، جزر...)" />
+                  <input type="text" id="pickyConditionalNoteInput" placeholder="الشرط (مثلاً: مبشور، مطبوخ...)" style="flex:0.85 1 130px;" />
+                  <button type="button" class="btn btn-sm btn-gold" style="flex:0 0 auto;" data-add-picky="conditional">+ إضافة</button>
+                </div>
+                <div id="pickyConditionalList" class="check-list"></div>
+              </div>
+
+              <!-- List 3: Neutral / Normal Acceptable Foods -->
+              <div class="picky-box picky-neutral">
+                <div class="flex-between mb-8">
+                  <strong>🟢 عادي / آكلها</strong>
+                  <span class="text-muted">مقبولة بشكل طبيعي لتنويع الوجبات</span>
+                </div>
+                <div class="form-row mb-8">
+                  <input type="text" id="pickyNeutralInput" placeholder="مثلاً: خيار، أرز، تفاح، صدور دجاج..." />
+                  <button type="button" class="btn btn-sm btn-mint" style="flex:0 0 auto;" data-add-picky="neutral">+ إضافة</button>
+                </div>
+                <div id="pickyNeutralList" class="picky-smart-list"></div>
+              </div>
+
+              <!-- List: Loved / Favorite Everyday Foods -->
+              <div class="picky-box picky-loved">
+                <div class="flex-between mb-8">
+                  <strong>😍 أحبها</strong>
+                  <span class="text-muted">خيارات أساسية مفضلة لجدول وجباتي</span>
+                </div>
+                <div class="form-row mb-8">
+                  <input type="text" id="pickyLovedInput" placeholder="مثلاً: سلمون، أفوكادو، فراولة، دجاج..." />
+                  <button type="button" class="btn btn-sm btn-peach" style="flex:0 0 auto;" data-add-picky="loved">+ إضافة</button>
+                </div>
+                <div id="pickyLovedList" class="picky-smart-list"></div>
+              </div>
+
+              <!-- List 4: Addicted / Cravings -->
+              <div class="picky-box picky-addicted">
+                <div class="flex-between mb-8">
+                  <strong>❤️ أكلات أدمن عليها</strong>
+                  <span class="text-muted">للاختيار السريع أيام الكسل</span>
+                </div>
+                <div class="form-row mb-8">
+                  <input type="text" id="pickyAddictedInput" placeholder="مثلاً: باستا بالجبن، بطاطس..." />
+                  <button type="button" class="btn btn-sm btn-peach" style="flex:0 0 auto;" data-add-picky="addicted">+ إضافة</button>
+                </div>
+                <div id="pickyAddictedList" class="flex-gap"></div>
+              </div>
+
+              <!-- List 5: Gentle Challenge with Grocery + Bonus Points -->
+              <div class="picky-box picky-challenge">
+                <div class="flex-between mb-8">
+                  <strong>✨ قائمة التحدي اللطيف</strong>
+                  <span class="badge badge-mint">+10 نقاط مكافأة 🎁</span>
+                </div>
+                <div class="form-row mb-8">
+                  <input type="text" id="pickyChallengeInput" placeholder="أكلة أود التشجع لتجربتها..." />
+                  <button type="button" class="btn btn-sm btn-gold" style="flex:0 0 auto;" data-add-picky="challenge">+ إضافة</button>
+                </div>
+                <div id="pickyChallengeList" class="check-list"></div>
+              </div>
+
+              <!-- List 6: Unknown / Haven't Tried Yet -->
+              <div class="picky-box picky-unknown">
+                <div class="flex-between mb-8">
+                  <strong>❓ ما أدري / لم أجربها</strong>
+                  <span class="text-muted">للتصنيف لاحقاً بعد تذوقها</span>
+                </div>
+                <div class="form-row mb-8">
+                  <input type="text" id="pickyUnknownInput" placeholder="مثلاً: توفو، بابايا، كينوا، فريك..." />
+                  <button type="button" class="btn btn-sm btn-plum" style="flex:0 0 auto;" data-add-picky="unknown">+ إضافة</button>
+                </div>
+                <div id="pickyUnknownList" class="picky-smart-list"></div>
+              </div>
+            </div>
+
+            <!-- List 5: Veggies, Fruits & Grains Mini Challenge -->
+            <div class="picky-box picky-produce mt-12">
+              <div class="flex-between mb-8">
+                <div>
+                  <strong>🥦🍎🌾 تحدي الخضار، الفواكه، والحبوب</strong>
+                  <span class="text-muted" style="margin-right:8px; font-size:0.8rem;">أضيفي عنصراً جديداً كل فترة واضغطي «جربته بنجاح!» أو انقليه حسب تجربتكِ</span>
+                </div>
+                <span class="badge badge-mint" id="pickyProduceCountBadge">0 مجرّب بنجاح</span>
+              </div>
+              <div class="form-row mb-8">
+                <input type="text" id="pickyProduceInput" placeholder="مثلاً: بروكلي، كيوي، شوفان، كينوا، أفوكادو..." />
+                <select id="pickyProduceKindSelect" style="flex:0.55 1 130px;">
+                  <option value="🥦 خضار">🥦 خضار</option>
+                  <option value="🍎 فواكه">🍎 فواكه</option>
+                  <option value="🌾 حبوب">🌾 حبوب</option>
+                </select>
+                <button type="button" class="btn btn-sm btn-mint" style="flex:0 0 auto;" id="addPickyProduceBtn">+ إضافة للتحدي</button>
+              </div>
+              <div id="pickyProduceList" class="check-list"></div>
             </div>
           </div>
         </article>
@@ -3708,6 +3783,7 @@
 
           <div class="herb-pharmacy-grid" id="herbalPharmacyGrid"></div>
         </article>
+
         <!-- Pour-Over Calculator (V60 / Chemex) & Interactive Pour Timer -->
         <article class="glass-card featured span-7" data-subtab="coffee">
           <div class="card-head">
@@ -3770,40 +3846,6 @@
           </div>
         </article>
 
-        <!-- Mood & Sweet Pairing Card -->
-        <article class="glass-card span-5">
-          <div class="card-head">
-            <div class="card-title-wrap">
-              <div class="companion-avatar">
-                <svg width="40" height="40"><use href="#svg-panda"></use></svg>
-              </div>
-              <div>
-                <h2 class="card-title">☕🍫 جلسة المزاج والحلى</h2>
-                <p class="card-sub">Mood & Sweet Pairing • استراحة دافئة 15 دقيقة</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="glass-card-inner mb-12">
-            <div class="flex-between mb-8">
-              <span class="text-muted">مشروبي الحالي:</span>
-              <strong id="pairingDrinkLabel">قهوة مقطرة V60 (15g)</strong>
-            </div>
-            <div class="flex-between">
-              <span class="text-muted">حصة الحلى من مخطط الوجبات:</span>
-              <strong class="text-gold" id="pairingDessertLabel">حصة الحلى اليومية 🍫</strong>
-            </div>
-          </div>
-
-          <button type="button" class="btn btn-primary mb-12" style="width:100%;" id="startMoodSweetBtn">
-            ☕🍫 ابدأ جلسة المزاج والحلى (استراحة دافئة 15 دقيقة)
-          </button>
-
-          <p class="text-muted" style="text-align:center;">
-            تُحتسب تلقائياً ضمن نقاط العناية بالذات والمكافأة اليومية (+8 نقاط ✨) مع الباندا المسترخية 🐼
-          </p>
-        </article>
-
         <!-- Unified Drinks Recipe Book Shortcut + Random Drink Picker -->
         <article class="glass-card span-12" data-subtab="coffee">
           <div class="card-head" style="margin-bottom:0;">
@@ -3817,6 +3859,32 @@
             </div>
           </div>
           <div id="whatToDrinkResult" class="spot-random-banner mt-12 hidden"></div>
+        </article>
+
+        </div>
+      </div>
+      <div class="subtab-view" data-subtab-panel="groceries">
+        <div class="bento-grid">
+        <!-- Smart Checkable Grocery List (Mine & Husband's) -->
+        <article class="glass-card span-12" data-subtab="groceries">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🛒 قائمة المشتريات الذكية</h2>
+              <p class="card-sub">مشترياتي + مشتريات زوجي</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-mint" id="copyGroceriesWhatsappBtn" title="نسخ نواقص المطبخ ومنظفات الشقة ومستلزمات القطة مرتبة للواتساب">📲 نسخ المقاضي مرتبة للواتساب</button>
+          </div>
+
+          <div class="form-row mb-8">
+            <input type="text" id="groceryItemInput" placeholder="أضيفي غرضاً..." />
+            <select id="groceryOwnerSelect" style="flex:0.55 1 95px;">
+              <option value="mine">مشترياتي</option>
+              <option value="husband">مشتريات زوجي</option>
+            </select>
+            <button type="button" class="btn btn-mint" style="flex:0 0 auto;" id="addGroceryBtn">+</button>
+          </div>
+
+          <div id="groceryList" class="check-list" style="max-height:260px; overflow-y:auto;"></div>
         </article>
 
         <!-- Smart Periodic Wardrobe Declutter Reminder (appears only when clothing purchase is near — v64-A) -->
@@ -3986,7 +4054,8 @@
 
           <div id="shoppingWishlistGrid" class="bento-grid" style="gap:12px;"></div>
         </article>
-      
+
+        </div>
       </div>
     </section>
 
@@ -4113,8 +4182,8 @@
         <button type="button" class="sub-tab-btn" data-subtab-target="fitness" role="tab" aria-selected="false">💪 اللياقة والتمارين</button>
         <button type="button" class="sub-tab-btn" data-subtab-target="inbody" role="tab" aria-selected="false">📈 قياسات InBody والمواعيد</button>
       </div>
-      <div class="bento-grid">
-
+      <div class="subtab-view active" data-subtab-panel="supplements">
+        <div class="bento-grid">
         <!-- Time-Slotted Supplements & Products -->
         <article class="glass-card span-6" data-subtab="supplements">
           <div class="card-head">
@@ -4150,6 +4219,7 @@
           </div>
           <div id="sectionSmartTasks-care" class="check-list"></div>
         </article>
+
         <!-- Happy Fitness Specialist Products Warehouse (7 Pre-filled Products) -->
         <article class="glass-card featured span-12 specialist-stock-card" id="healthSpecialistStockCard" data-subtab="supplements">
           <div class="card-head">
@@ -4405,6 +4475,10 @@
           </div>
         </article>
 
+        </div>
+      </div>
+      <div class="subtab-view" data-subtab-panel="skincare">
+        <div class="bento-grid">
         <!-- Therapeutic Skincare & Body Renewal Protocol -->
         <article class="glass-card featured span-12 skincare-protocol-card" id="skincareProtocolCard" data-subtab="skincare">
           <div class="card-head">
@@ -4707,6 +4781,43 @@
           <div id="renewalsList" class="bento-grid" style="gap:10px;"></div>
         </article>
 
+        </div>
+      </div>
+      <div class="subtab-view" data-subtab-panel="fitness">
+        <div class="bento-grid">
+        <!-- v65: Smart Workout Timing Adapted to Today's Weekly Mode -->
+        <article class="glass-card featured span-12 day-mode-schedule-card" id="fitnessDayModeStrip" aria-live="polite"></article>
+
+        <!-- v65: Guided Open-Book Workout Player + Weekly Targeted Sculpting & Posture Plan -->
+        <article class="glass-card featured span-12 svg-workout-library-card" id="svgWorkoutLibraryCard" data-subtab="fitness">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">📖 كتاب التمارين التفاعلي المفتوح والجدول الأسبوعي</h2>
+              <p class="card-sub">جدول أسبوعي مستهدف لكل جزء (مع مراعاة وزن الأحد) + مشغّل الكتاب المفتوح (إحماء ← أساسي ← إطالة)</p>
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <span class="badge badge-plum" id="svgWorkoutProgressBadge">0 / 0 اليوم</span>
+              <button type="button" class="btn btn-primary btn-sm wb-launch-btn" id="openWorkoutBookBtn">▶️ ابدئي تمرين اليوم</button>
+            </div>
+          </div>
+
+          <div id="svgWorkoutCycleNotice" class="workouts-cycle-banner hidden mb-10" aria-live="polite"></div>
+
+          <!-- 7-Day Selector Pills -->
+          <div class="workout-days-bar mb-10" id="workoutDaysBar" role="tablist" aria-label="أيام الجدول الرياضي">
+            <button type="button" class="btn btn-sm" data-wday="sun">الأحد</button>
+            <button type="button" class="btn btn-sm" data-wday="mon">الإثنين</button>
+            <button type="button" class="btn btn-sm" data-wday="tue">الثلاثاء</button>
+            <button type="button" class="btn btn-sm" data-wday="wed">الأربعاء</button>
+            <button type="button" class="btn btn-sm" data-wday="thu">الخميس</button>
+            <button type="button" class="btn btn-sm" data-wday="fri">الجمعة</button>
+            <button type="button" class="btn btn-sm" data-wday="sat">السبت</button>
+          </div>
+
+          <div id="workoutDayHeaderBanner" class="glass-card-inner mb-12"></div>
+          <div id="svgExercisesGrid" class="svg-exercises-grid"></div>
+        </article>
+
         <!-- v64-B: Event Countdown + Fat-Burn Habits (Fitness Sub-tab) -->
         <article class="glass-card featured span-6 event-countdown-card" id="eventCountdownCard" data-subtab="fitness">
           <div class="card-head">
@@ -4844,33 +4955,6 @@
           </div>
         </article>
 
-        <!-- v64-B: Weekly Sculpting & Posture Plan + Offline SVG Animated Exercise Library -->
-        <article class="glass-card featured span-12 svg-workout-library-card" id="svgWorkoutLibraryCard" data-subtab="fitness">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">🤸‍♀️ الجدول الرياضي الأسبوعي ومكتبة التمارين المتحركة (SVG)</h2>
-              <p class="card-sub">نحت الورك والأفخاذ والبطن • رفع الصدر وتعديل القوام والأكتاف • يعمل 100% بدون إنترنت</p>
-            </div>
-            <span class="badge badge-plum" id="svgWorkoutProgressBadge">0 / 0 اليوم</span>
-          </div>
-
-          <div id="svgWorkoutCycleNotice" class="workouts-cycle-banner hidden mb-10" aria-live="polite"></div>
-
-          <!-- 7-Day Selector Pills -->
-          <div class="workout-days-bar mb-10" id="workoutDaysBar" role="tablist" aria-label="أيام الجدول الرياضي">
-            <button type="button" class="btn btn-sm" data-wday="sun">الأحد</button>
-            <button type="button" class="btn btn-sm" data-wday="mon">الإثنين</button>
-            <button type="button" class="btn btn-sm" data-wday="tue">الثلاثاء</button>
-            <button type="button" class="btn btn-sm" data-wday="wed">الأربعاء</button>
-            <button type="button" class="btn btn-sm" data-wday="thu">الخميس</button>
-            <button type="button" class="btn btn-sm" data-wday="fri">الجمعة</button>
-            <button type="button" class="btn btn-sm" data-wday="sat">السبت</button>
-          </div>
-
-          <div id="workoutDayHeaderBanner" class="glass-card-inner mb-12"></div>
-          <div id="svgExercisesGrid" class="svg-exercises-grid"></div>
-        </article>
-
         <!-- v64-B: Fun Cardio (Zumba, Dance, Walk at Home) + Timer -->
         <article class="glass-card featured span-6 fun-cardio-card" id="funCardioCard" data-subtab="fitness">
           <div class="card-head">
@@ -4989,6 +5073,35 @@
           </div>
         </article>
 
+        <!-- Weekly 7-Day Health Trends SVG Chart (Supabase) -->
+        <article class="glass-card featured span-12 weekly-health-chart-card" id="weeklyHealthChartCard" data-subtab="fitness">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">📊 تطور صحتي خلال آخر 7 أيام (Supabase)</h2>
+              <p class="card-sub">متابعة تطور الخطوات، شرب الماء، وساعات النوم برسوم بيانية واضحة</p>
+            </div>
+            <div class="flex-gap">
+              <div class="segmented-control" id="weeklyHealthMetricBtns" role="group" aria-label="اختيار مؤشر الرسم البياني">
+                <button type="button" class="seg-btn active" data-health-metric="steps">👟 الخطوات</button>
+                <button type="button" class="seg-btn" data-health-metric="water_ml">💧 شرب الماء</button>
+                <button type="button" class="seg-btn" data-health-metric="sleep_hours">🌙 ساعات النوم</button>
+              </div>
+              <button type="button" class="btn btn-sm btn-mint" id="refreshWeeklyChartBtn">🔄 تحديث</button>
+            </div>
+          </div>
+
+          <div class="flex-between mb-8" id="weeklyHealthSummaryBar" style="flex-wrap:wrap; gap:8px;">
+            <span class="text-muted" id="weeklyHealthAvgLabel">جاري تحميل بيانات آخر 7 أيام...</span>
+            <span class="badge badge-gold" id="weeklyHealthBestBadge">--</span>
+          </div>
+
+          <div class="chart-box" id="weeklyHealthSvgBox"></div>
+        </article>
+
+        </div>
+      </div>
+      <div class="subtab-view" data-subtab-panel="inbody">
+        <div class="bento-grid">
         <!-- 3-Color Appointments, Events & Guest Hosting Prep -->
         <article class="glass-card span-12" data-subtab="inbody">
           <div class="card-head">
@@ -5045,6 +5158,7 @@
 
           <div id="appointmentsList" class="bento-grid" style="gap:10px;"></div>
         </article>
+
         <!-- Personal Biometrics & BMI Card (state.profile) -->
         <article class="glass-card featured span-12 biometrics-card" id="biometricsCard" data-subtab="inbody">
           <div class="card-head">
@@ -5394,33 +5508,6 @@
           </div>
         </article>
 
-        
-
-        <!-- Weekly 7-Day Health Trends SVG Chart (Supabase) -->
-        <article class="glass-card featured span-12 weekly-health-chart-card" id="weeklyHealthChartCard" data-subtab="fitness">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">📊 تطور صحتي خلال آخر 7 أيام (Supabase)</h2>
-              <p class="card-sub">متابعة تطور الخطوات، شرب الماء، وساعات النوم برسوم بيانية واضحة</p>
-            </div>
-            <div class="flex-gap">
-              <div class="segmented-control" id="weeklyHealthMetricBtns" role="group" aria-label="اختيار مؤشر الرسم البياني">
-                <button type="button" class="seg-btn active" data-health-metric="steps">👟 الخطوات</button>
-                <button type="button" class="seg-btn" data-health-metric="water_ml">💧 شرب الماء</button>
-                <button type="button" class="seg-btn" data-health-metric="sleep_hours">🌙 ساعات النوم</button>
-              </div>
-              <button type="button" class="btn btn-sm btn-mint" id="refreshWeeklyChartBtn">🔄 تحديث</button>
-            </div>
-          </div>
-
-          <div class="flex-between mb-8" id="weeklyHealthSummaryBar" style="flex-wrap:wrap; gap:8px;">
-            <span class="text-muted" id="weeklyHealthAvgLabel">جاري تحميل بيانات آخر 7 أيام...</span>
-            <span class="badge badge-gold" id="weeklyHealthBestBadge">--</span>
-          </div>
-
-          <div class="chart-box" id="weeklyHealthSvgBox"></div>
-        </article>
-
         <!-- Emergency Medical & Quick Health ID Card (🩺 بطاقة الطوارئ والملف الطبي المختصر — v62) -->
         <article class="glass-card span-12 emergency-medical-card" id="emergencyMedicalCard" data-subtab="inbody">
           <div class="card-head">
@@ -5479,6 +5566,8 @@
             </div>
           </div>
         </article>
+
+        </div>
       </div>
     </section>
 
@@ -6069,6 +6158,115 @@
     </div>
   </div>
 
+  <!-- v65: Guided Open-Book Workout Player Modal (Fullscreen Interactive Spread) -->
+  <div class="modal-backdrop wb-modal-backdrop" id="workoutBookModal" role="dialog" aria-modal="true" aria-label="كتاب التمارين التفاعلي المفتوح">
+    <div class="wb-modal-shell">
+      <!-- Top Header & 3-Phase Stepper -->
+      <div class="wb-top-bar">
+        <div class="wb-top-title-wrap">
+          <strong id="wbSessionTitle">📖 تمرين اليوم</strong>
+          <span class="text-muted" id="wbSessionSub" style="font-size:0.78rem;">إحماء ← التمارين الأساسية ← إطالة وتهدئة</span>
+        </div>
+        <div class="wb-phase-stepper" id="wbPhaseStepper" aria-label="مراحل التمرين الثلاث">
+          <span class="wb-phase-pill" data-wb-phase="warmup">1. 🌡️ الإحماء</span>
+          <span class="wb-phase-arrow">←</span>
+          <span class="wb-phase-pill" data-wb-phase="main">2. 💪 الأساسي</span>
+          <span class="wb-phase-arrow">←</span>
+          <span class="wb-phase-pill" data-wb-phase="cooldown">3. 🧘‍♀️ الإطالة</span>
+        </div>
+        <div class="flex-gap">
+          <span class="badge badge-sky" id="wbPageCounter">1 / 1</span>
+          <button type="button" class="btn btn-icon btn-sm" id="closeWorkoutBookBtn" aria-label="إغلاق كتاب التمارين">✕</button>
+        </div>
+      </div>
+
+      <!-- Open-Book Two-Page Spread -->
+      <div class="wb-book-spread" id="wbBookSpread">
+        <!-- Right Page: Visual Display + Glowing Target Muscle Animated SVG -->
+        <section class="wb-page wb-page-visual" aria-label="صفحة العرض البصري">
+          <div class="wb-page-meta-row">
+            <span class="badge badge-plum" id="wbPhaseBadge">💪 التمارين الأساسية</span>
+            <span class="badge badge-gold" id="wbMuscleBadge">🎯 العضلة المستهدفة</span>
+          </div>
+          <h3 class="wb-ex-title" id="wbExTitle">اسم التمرين</h3>
+          <div class="ex-tools-row mb-10" id="wbExTools"></div>
+
+          <div class="wb-svg-stage" id="wbSvgStage" aria-live="polite"></div>
+
+          <div class="wb-visual-caption" id="wbVisualCaption"></div>
+        </section>
+
+        <div class="wb-book-spine" aria-hidden="true"></div>
+
+        <!-- Left Page: Numbered Steps + Common Mistakes Warnings + Long Exhale Breath Reminder -->
+        <section class="wb-page wb-page-guide" aria-label="صفحة التعليمات">
+          <div class="wb-section-block">
+            <h4 class="wb-sec-heading">📋 خطوات الأداء الصحيح</h4>
+            <ol class="wb-steps-list" id="wbStepsList"></ol>
+          </div>
+
+          <div class="wb-warning-box" id="wbWarningBox">
+            <div class="wb-warning-title">⚠️ تحذيرات وأخطاء شائعة تجنّبيها:</div>
+            <ul class="wb-warnings-list" id="wbWarningsList"></ul>
+          </div>
+
+          <div class="wb-breath-box" id="wbBreathBox">
+            <span>🌬️</span>
+            <div>
+              <strong>تذكير الزفير الطويل (لمنع انقطاع النفس):</strong>
+              <p id="wbBreathTip">ازفري ببطء وطول (4 ثوانٍ) أثناء لحظة المجهود أو الشد، ولا تحبسي نفسكِ أبداً.</p>
+            </div>
+          </div>
+
+          <div class="wb-adapt-note hidden" id="wbAdaptNote"></div>
+        </section>
+      </div>
+
+      <!-- Completion Celebration View (Shown after finishing the last exercise) -->
+      <div class="wb-complete-screen hidden" id="wbCompleteScreen">
+        <div class="wb-complete-icon">🏆✨</div>
+        <h3 id="wbCompleteTitle">أبدعتِ يا بطلة! أتممتِ تمرين اليوم بالكامل 🤍</h3>
+        <p class="text-muted" id="wbCompleteSub">تم تسجيل جميع التمارين في سجل اليوم — اشربي ماءً وإلكتروليتات واستمتعي بإنجازكِ!</p>
+        <div class="flex-gap" style="justify-content:center; flex-wrap:wrap; margin-top:14px;">
+          <button type="button" class="btn btn-mint" id="wbRestartSessionBtn">↺ إعادة التمرين</button>
+          <button type="button" class="btn btn-primary" id="wbFinishCloseBtn">✓ إغلاق والعودة للياقة</button>
+        </div>
+      </div>
+
+      <!-- Unified Bottom Control Bar -->
+      <div class="wb-bottom-bar" id="wbBottomBar">
+        <div class="wb-bottom-left">
+          <div class="wb-reps-pill">
+            <span class="text-muted" style="font-size:0.74rem;">المجموعات × العدّات:</span>
+            <strong id="wbRepsText">3 × 15</strong>
+          </div>
+          <div class="wb-timer-cluster">
+            <span class="wb-timer-mode-tag" id="wbTimerModeTag">⏱️ تمرين</span>
+            <span class="timer-pill wb-timer-display" id="wbTimerDisplay">00:45</span>
+            <button type="button" class="btn btn-sm btn-sky" id="wbTimerToggleBtn">▶ ابدئي</button>
+            <button type="button" class="btn btn-sm" id="wbTimerResetBtn" title="إعادة المؤقت">↺</button>
+            <button type="button" class="btn btn-sm btn-peach" id="wbRest30Btn" title="مؤقت راحة 30 ثانية">راحة 30ث</button>
+            <button type="button" class="btn btn-sm btn-peach" id="wbRest45Btn" title="مؤقت راحة 45 ثانية">راحة 45ث</button>
+          </div>
+        </div>
+
+        <div class="wb-bottom-mid">
+          <span class="text-muted" style="font-size:0.74rem;">تقييم الصعوبة:</span>
+          <div class="wb-diff-group" role="group" aria-label="تقييم صعوبة التمرين">
+            <button type="button" class="btn btn-sm wb-diff-btn" data-wb-diff="easy">😊 سهل</button>
+            <button type="button" class="btn btn-sm wb-diff-btn" data-wb-diff="ok">💪 مناسب</button>
+            <button type="button" class="btn btn-sm wb-diff-btn" data-wb-diff="hard">🥵 صعب علي</button>
+          </div>
+        </div>
+
+        <div class="wb-bottom-nav">
+          <button type="button" class="btn btn-sm" id="wbPrevBtn">◀ السابق</button>
+          <button type="button" class="btn btn-primary" id="wbNextBtn">✓ أتممت التمرين ← التالي</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Mobile Bottom Navigation Bar (< 768px) -->
   <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="التنقل السريع للجوال">
     <button type="button" class="mobile-nav-btn active" data-mobile-tab="dashboard">
@@ -6103,7 +6301,6 @@
       <div class="mobile-more-grid">
         <button type="button" class="btn" data-more-tab="library">📚 مكتبتي</button>
         <button type="button" class="btn" data-more-tab="home">🏡 بيتي وقطتي</button>
-        <button type="button" class="btn" data-more-tab="devices">🔌 أجهزتي</button>
         <button type="button" class="btn" data-more-tab="finance">💰 ماليتي</button>
         <button type="button" class="btn work-only" data-more-tab="academy">🎓 أكاديميتي وتطويري</button>
       </div>
@@ -6160,14 +6357,13 @@
   <script src="./js/health-lifestyle.js"></script>
 </body>
 </html>
-
 ```
 
 ## 2. styles.css
 
 - **المسار:** `styles.css`
-- **الوصف:** تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات v64-C/v64-B/v64-A الكاملة
-- **عدد الأسطر:** 10816 سطر | **الحجم:** 238.22 KB
+- **الوصف:** تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات v65 لحاويات .subtab-view وكتاب التمارين التفاعلي المفتوح وتوهّج العضلات المستهدفة وأشرطة التوقيت الذكي
+- **عدد الأسطر:** 11239 سطر | **الحجم:** 246.2 KB
 
 ```css
 /* ==========================================================================
@@ -15951,6 +16147,15 @@ body.family-visit-mode #healthSpecialistStockCard {
   display: none !important;
 }
 
+/* v65: Completely isolated subtab-view containers */
+.subtab-view {
+  display: none !important;
+}
+
+.subtab-view.active {
+  display: block !important;
+}
+
 /* Compact Cycle Calendar (#cycleCalendarGrid — Half Height, 32-36px cells) */
 #cycleCalendarGrid {
   max-width: 440px;
@@ -16986,13 +17191,426 @@ body.family-visit-mode #healthSpecialistStockCard {
   }
 }
 
+/* =========================================================================
+   v65: Guided Open-Book Workout Player Modal & Day-Mode Schedule Strips
+   ========================================================================= */
+.day-mode-schedule-card {
+  padding: 14px 16px;
+}
+
+.dms-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.dms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dms-box {
+  padding: 10px 12px;
+}
+
+.dms-label {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.dms-value {
+  font-size: 0.94rem;
+  display: block;
+}
+
+.dms-meals-mini {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.dms-meal-chip {
+  font-size: 0.76rem;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--glass-subtle, rgba(255, 255, 255, 0.36));
+  border: 1px solid var(--border-subtle, rgba(160, 140, 175, 0.22));
+}
+
+.dms-meals-timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 8px;
+}
+
+.dms-meal-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 11px;
+}
+
+.dms-meal-icon {
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.dms-fit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 12px;
+}
+
+/* Open-Book Workout Modal (Fullscreen Spread) */
+.wb-modal-backdrop {
+  padding: 12px;
+  z-index: 1400;
+}
+
+.wb-modal-shell {
+  width: min(1140px, 98vw);
+  max-height: 94vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  background: var(--glass-bg-strong, rgba(255, 252, 248, 0.95));
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--border-glass, rgba(255, 255, 255, 0.55));
+  box-shadow: 0 24px 70px rgba(20, 15, 35, 0.34);
+  overflow: hidden;
+}
+
+[data-theme="dark"] .wb-modal-shell {
+  background: rgba(20, 28, 42, 0.96);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.wb-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-subtle, rgba(160, 140, 175, 0.2));
+}
+
+.wb-top-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wb-phase-stepper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.wb-phase-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--glass-subtle, rgba(255, 255, 255, 0.3));
+  border: 1px solid var(--border-subtle, rgba(160, 140, 175, 0.22));
+  transition: all 0.2s ease;
+}
+
+.wb-phase-pill.active {
+  background: var(--accent-plum-soft, rgba(168, 132, 201, 0.22));
+  color: var(--text-primary);
+  border-color: var(--accent-plum, #9f7cc0);
+  box-shadow: 0 2px 10px rgba(159, 124, 192, 0.22);
+}
+
+.wb-phase-pill.done {
+  background: var(--accent-mint-soft, rgba(107, 184, 156, 0.2));
+  color: var(--text-primary);
+  border-color: var(--accent-mint, #6bb89c);
+}
+
+.wb-phase-arrow {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.wb-book-spread {
+  display: grid;
+  grid-template-columns: 1fr 12px 1fr;
+  flex: 1;
+  overflow-y: auto;
+  min-height: 360px;
+}
+
+.wb-page {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wb-page-visual {
+  background: linear-gradient(135deg, rgba(255, 248, 242, 0.45), rgba(242, 236, 252, 0.32));
+}
+
+[data-theme="dark"] .wb-page-visual {
+  background: linear-gradient(135deg, rgba(34, 42, 62, 0.55), rgba(44, 34, 60, 0.45));
+}
+
+.wb-book-spine {
+  background: linear-gradient(90deg, rgba(120, 100, 140, 0.06), rgba(120, 100, 140, 0.22), rgba(120, 100, 140, 0.06));
+}
+
+.wb-page-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wb-ex-title {
+  font-size: 1.22rem;
+  font-weight: 800;
+  margin: 2px 0;
+  line-height: 1.4;
+}
+
+.wb-svg-stage {
+  background: var(--glass-subtle, rgba(255, 255, 255, 0.52));
+  border: 1px solid var(--border-subtle, rgba(160, 140, 175, 0.24));
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 210px;
+}
+
+[data-theme="dark"] .wb-svg-stage {
+  background: rgba(15, 22, 34, 0.6);
+}
+
+.wb-svg-stage .ex-svg-anim {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+}
+
+.wb-muscle-glow-outer {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wbMusclePulseOuter 1.9s ease-in-out infinite;
+}
+
+.wb-muscle-glow-inner {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wbMusclePulseInner 1.9s ease-in-out infinite;
+}
+
+@keyframes wbMusclePulseOuter {
+  0%, 100% { transform: scale(0.92); opacity: 0.22; }
+  50% { transform: scale(1.22); opacity: 0.55; }
+}
+
+@keyframes wbMusclePulseInner {
+  0%, 100% { transform: scale(0.95); opacity: 0.45; }
+  50% { transform: scale(1.1); opacity: 0.85; }
+}
+
+.wb-visual-caption {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.wb-sec-heading {
+  font-size: 0.94rem;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+.wb-steps-list {
+  margin: 0;
+  padding-inline-start: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.89rem;
+  line-height: 1.6;
+}
+
+.wb-warning-box {
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: rgba(235, 130, 130, 0.12);
+  border: 1px solid rgba(235, 130, 130, 0.35);
+}
+
+.wb-warning-title {
+  font-weight: 800;
+  font-size: 0.86rem;
+  margin-bottom: 6px;
+  color: #c75b6b;
+}
+
+[data-theme="dark"] .wb-warning-title {
+  color: #f497a4;
+}
+
+.wb-warnings-list {
+  margin: 0;
+  padding-inline-start: 18px;
+  font-size: 0.83rem;
+  line-height: 1.55;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wb-breath-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border-radius: 14px;
+  padding: 11px 14px;
+  background: rgba(107, 184, 156, 0.14);
+  border: 1px solid rgba(107, 184, 156, 0.35);
+  font-size: 0.83rem;
+}
+
+.wb-breath-box span {
+  font-size: 1.25rem;
+}
+
+.wb-breath-box p {
+  margin: 3px 0 0;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.wb-adapt-note {
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 0.8rem;
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.wb-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--border-subtle, rgba(160, 140, 175, 0.22));
+  background: var(--glass-subtle, rgba(255, 255, 255, 0.45));
+}
+
+[data-theme="dark"] .wb-bottom-bar {
+  background: rgba(14, 20, 32, 0.72);
+}
+
+.wb-bottom-left,
+.wb-bottom-mid,
+.wb-bottom-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wb-reps-pill {
+  display: flex;
+  flex-direction: column;
+  padding: 5px 11px;
+  border-radius: 12px;
+  background: var(--glass-bg, rgba(255, 255, 255, 0.5));
+  border: 1px solid var(--border-subtle, rgba(160, 140, 175, 0.22));
+}
+
+.wb-timer-cluster {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.wb-timer-mode-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(107, 184, 156, 0.18);
+}
+
+.wb-timer-mode-tag.is-rest {
+  background: rgba(235, 168, 120, 0.24);
+}
+
+.wb-timer-display {
+  font-size: 1rem;
+  font-weight: 800;
+  min-width: 58px;
+  text-align: center;
+}
+
+.wb-diff-group {
+  display: flex;
+  gap: 5px;
+}
+
+.wb-complete-screen {
+  padding: 40px 24px;
+  text-align: center;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.wb-complete-icon {
+  font-size: 3.2rem;
+}
+
+@media (max-width: 860px) {
+  .dms-grid {
+    grid-template-columns: 1fr;
+  }
+  .wb-book-spread {
+    grid-template-columns: 1fr;
+  }
+  .wb-book-spine {
+    height: 6px;
+  }
+  .wb-page {
+    padding: 14px 16px;
+  }
+}
 ```
 
 ## 3. js/core.js
 
 - **المسار:** `js/core.js`
-- **الوصف:** النواة الأساسية للتطبيق، الحالة الافتراضية v64-C (إعدادات مُحضّر الإلكتروليتات، مستويات سُلّم البوش أب والبلانك، وعادات قبل/أثناء/بعد التمرين)
-- **عدد الأسطر:** 4762 سطر | **الحجم:** 214.87 KB
+- **الوصف:** النواة الأساسية للتطبيق، إدارة التبويبات الـ 8 وحاويات subtab-view المستقلة، تحويل مسار devices إلى بيتي وقطتي، وربط applyModes بجدولة التمرين والوجبات حسب وضع اليوم
+- **عدد الأسطر:** 4783 سطر | **الحجم:** 215.73 KB
 
 ```javascript
 /* ==========================================================================
@@ -18775,6 +19393,11 @@ window.AuraApp = (() => {
         }
       }
     }
+
+    // v65: Sync Day-Mode Workout & Meal Schedule Strips across Dashboard, Kitchen & Fitness
+    if (App.renderDayModeSchedules) {
+      App.renderDayModeSchedules();
+    }
   };
   App.applyModes = applyModes;
 
@@ -18797,7 +19420,8 @@ window.AuraApp = (() => {
     fitness: 'health',
     career: 'academy',
     vault: 'daily',
-    wardrobe: 'kitchen'
+    wardrobe: 'kitchen',
+    devices: 'home'
   };
   const ALIAS_DEFAULT_SUBTAB = {
     spiritual: 'worship',
@@ -18805,7 +19429,8 @@ window.AuraApp = (() => {
     shopping: 'groceries',
     fitness: 'fitness',
     vault: 'goals',
-    wardrobe: 'groceries'
+    wardrobe: 'groceries',
+    devices: 'devices'
   };
 
   let navStateCache = { activeTab: 'dashboard', activeSubTabs: { ...DEFAULT_SUBTABS } };
@@ -18845,9 +19470,23 @@ window.AuraApp = (() => {
       btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
     });
 
-    $$(`#tab-${targetTab} [data-subtab]`).forEach((el) => {
-      el.classList.toggle('subtab-hidden', el.dataset.subtab !== chosen);
-    });
+    // v65: Isolated <div class="subtab-view" data-subtab-panel="..."> containers (zero bleed/duplication)
+    const panels = $$(`#tab-${targetTab} > .subtab-view[data-subtab-panel]`);
+    if (panels.length) {
+      panels.forEach((panel) => {
+        const isAct = panel.dataset.subtabPanel === chosen;
+        panel.classList.toggle('active', isAct);
+        panel.setAttribute('aria-hidden', isAct ? 'false' : 'true');
+      });
+      // Ensure no stale subtab-hidden class hides cards inside active panel
+      $$(`#tab-${targetTab} .subtab-view [data-subtab]`).forEach((el) => {
+        el.classList.remove('subtab-hidden');
+      });
+    } else {
+      $$(`#tab-${targetTab} [data-subtab]`).forEach((el) => {
+        el.classList.toggle('subtab-hidden', el.dataset.subtab !== chosen);
+      });
+    }
 
     navStateCache.activeSubTabs[targetTab] = chosen;
     if (persist) saveNavState();
@@ -21756,13 +22395,12 @@ window.AuraApp = (() => {
 
   return App;
 })();
-
 ```
 
 ## 4. js/planner-spiritual.js
 
 - **المسار:** `js/planner-spiritual.js`
-- **الوصف:** المخطط اليومي والأسبوعي والعبادات والفقه الجعفري وأكاديميتي ومسارات التطوير
+- **الوصف:** المخطط اليومي والأسبوعي والعبادات والفقه الجعفري وأكاديميتي ومسارات التطوير المتوافقة مع حاويات subtab-view
 - **عدد الأسطر:** 4503 سطر | **الحجم:** 204.92 KB
 
 ```javascript
@@ -23145,8 +23783,8 @@ window.AuraApp = (() => {
       const activeMeta = STUDY_TRACK_META[studyState.activeTrack] || STUDY_TRACK_META.all;
       $('#studyTrackDescStrip').innerHTML = `<span>${activeMeta.icon} <strong>${escapeHtml(activeMeta.label)}:</strong> ${escapeHtml(activeMeta.desc)}</span>`;
     }
-    $$('#studyBentoGrid > [data-study-track]').forEach((card) => {
-      // v64-A: Sub-tabs control visibility in #tab-academy; never conflict with study-card-hidden
+    $$('#tab-academy [data-study-track]').forEach((card) => {
+      // v65: Sub-tab views control visibility in #tab-academy; never conflict with study-card-hidden
       card.classList.remove('study-card-hidden');
     });
 
@@ -26274,8 +26912,8 @@ window.AuraApp = (() => {
 ## 5. js/home-finance.js
 
 - **المسار:** `js/home-finance.js`
-- **الوصف:** إدارة البيت والقطة والمالية، وتبويب أجهزتي #tab-devices، ولوحة التنظيف الشاملة #cleaningScheduleCard، وتذكير جرد الملابس الذكي
-- **عدد الأسطر:** 5095 سطر | **الحجم:** 237.63 KB
+- **الوصف:** إدارة البيت والقطة والمالية، وأجهزتي وصيانتها داخل بيتي وقطتي، وربط مهام صيانة الأجهزة المستحقة اليوم بتبويب يومي وروحي (#dailyDevicesDueCard)
+- **عدد الأسطر:** 5149 سطر | **الحجم:** 240.27 KB
 
 ```javascript
 /* ==========================================================================
@@ -30790,6 +31428,44 @@ window.AuraApp = (() => {
         </div>
       `;
     }).join('');
+
+    renderDailyDevicesDue();
+  };
+
+  // v65: Sync due device cleaning/maintenance tasks into Daily -> Routine (#dailyDevicesDueCard)
+  const renderDailyDevicesDue = () => {
+    const dueListEl = $('#dailyDevicesDueList');
+    if (!dueListEl) return;
+    const list = ensureDevicesState();
+    const dueItems = list
+      .map((dev) => ({ dev, maint: getDeviceMaintStatus(dev) }))
+      .filter(({ maint }) => maint.state === 'overdue' || maint.state === 'soon' || maint.state === 'pending');
+
+    if ($('#dailyDevicesDueBadge')) {
+      $('#dailyDevicesDueBadge').textContent = dueItems.length > 0 ? `${dueItems.length} مستحقة` : 'الكل نظيف ومنتظم ✨';
+      $('#dailyDevicesDueBadge').className = `badge ${dueItems.length > 0 ? 'badge-peach' : 'badge-mint'}`;
+    }
+
+    if (!dueItems.length) {
+      dueListEl.innerHTML = '<div class="glass-card-inner text-muted" style="text-align:center; padding:12px;">✨ جميع أجهزتكِ المنزلية والشخصية منتظمة ولا توجد صيانة مستحقة اليوم!</div>';
+      return;
+    }
+
+    dueListEl.innerHTML = dueItems.map(({ dev, maint }) => {
+      const badgeCls = maint.state === 'overdue' ? 'badge-rose' : maint.state === 'soon' ? 'badge-peach' : 'badge-sky';
+      return `
+        <div class="check-item" style="justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div style="flex:1 1 200px;">
+            <strong>🔌 ${escapeHtml(dev.name)}</strong>
+            <div class="text-muted" style="font-size:0.8rem;">${escapeHtml(dev.maintenanceTask || 'تنظيف وصيانة دورية')}</div>
+          </div>
+          <div class="flex-gap" style="flex-wrap:wrap;">
+            <span class="badge ${badgeCls}" style="font-size:0.72rem;">🫧 ${escapeHtml(maint.label)}</span>
+            <button type="button" class="btn btn-sm btn-mint" data-daily-device-done="${escapeHtml(dev.id)}">✓ تم اليوم</button>
+          </div>
+        </div>
+      `;
+    }).join('');
   };
 
   const bindDevicesEvents = () => {
@@ -30870,6 +31546,22 @@ window.AuraApp = (() => {
         activeDeviceFilter = btn.dataset.deviceFilter || 'all';
         $$('#devicesFilterBar [data-device-filter]').forEach((b) => b.classList.toggle('active-state', b === btn));
         renderDevices();
+      });
+    }
+
+    if ($('#dailyDevicesDueList')) {
+      $('#dailyDevicesDueList').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-daily-device-done]');
+        if (!btn) return;
+        const list = ensureDevicesState();
+        const dev = list.find((d) => String(d.id) === String(btn.dataset.dailyDeviceDone));
+        if (dev) {
+          dev.lastMaintDate = todayISO();
+          const nextDate = addDaysISO(dev.lastMaintDate, Math.max(1, Number(dev.maintenanceIntervalDays) || 30));
+          saveState();
+          renderDevices();
+          showToast(`✨ تم تسجيل صيانة "${dev.name}" اليوم — الموعد القادم: ${nextDate}`);
+        }
       });
     }
 
@@ -38948,8 +39640,8 @@ window.AuraApp = (() => {
 ## 7. js/health-lifestyle.js
 
 - **المسار:** `js/health-lifestyle.js`
-- **الوصف:** الصحة والمكملات والعناية واللياقة — ترقية v64-C: مُحضّر مشروب الإلكتروليتات الذكي مع الحساب النسبي والنسخ والإضافة لمكتبتي (مشروباتي)، سُلّم التدرّج (4 مراحل) للبوش أب والبلانك، وعادات قبل/أثناء/بعد التمرين
-- **عدد الأسطر:** 8143 سطر | **الحجم:** 395.72 KB
+- **الوصف:** الصحة والمكملات والعناية واللياقة — ترقية v65: كتاب التمارين التفاعلي المفتوح (إحماء ← أساسي ← إطالة) بتوهّج العضلة المستهدفة ومؤقت الراحة وتقييم الصعوبة الذكي، والجدول الأسبوعي المستهدف لكل جزء، وجدولة التمرين والوجبات حسب وضع اليوم
+- **عدد الأسطر:** 8993 سطر | **الحجم:** 443.78 KB
 
 ```javascript
 /* ==========================================================================
@@ -45965,130 +46657,472 @@ window.AuraApp = (() => {
   // Fun Cardio + Timer, Fat-Burn Habits, Smartwatch Activity Logger)
   // =========================================================================
   const WORKOUT_DAY_META = {
-    sun: { label: 'الأحد', jsDay: 0, title: '🍑 نحت الورك والأفخاذ وتقوية قاع الحوض', sub: 'تركيز لطيف على شد الورك والفخذ الداخلي وتثبيت الحوض بأدواتكِ' },
-    mon: { label: 'الإثنين', jsDay: 1, title: '✨ رفع الصدر وفتح وتعديل الأكتاف', sub: 'تقوية عضلات الصدر والظهر العلوي وفتح الأكتاف المنحنية' },
-    tue: { label: 'الثلاثاء', jsDay: 2, title: '🌬️ شد البطن العميق ونحت الخصر (بيلاتس)', sub: 'تفعيل العضلة العميقة للبطن (الفاكيوم) وتحديد الخصر بلطف' },
-    wed: { label: 'الأربعاء', jsDay: 3, title: '🌸 نحت شامل + شد الوجه والرقبة + الوصول للظهر', sub: 'تناسق القوام والوجه واليدين ومرونة الكتفين' },
-    thu: { label: 'الخميس', jsDay: 4, title: '🦋 الجزء السفلي وتوازن الحوض', sub: 'نحت الأرداف وتوازن عضلات الحوض وتخفيف الشد الأمامي' },
-    fri: { label: 'الجمعة', jsDay: 5, title: '🟣 بيلاتس استشفاء وإطالة القوام', sub: 'تمدد عميق للعمود الفقري والأكتاف بطوبة اليوجا والعصا' },
-    sat: { label: 'السبت', jsDay: 6, title: '🌿 راحة نشطة ومشي خفيف', sub: 'استشفاء لطيف لتجديد الطاقة بدون أي إجهاد' }
+    sun: { label: 'الأحد', jsDay: 0, title: '🍑 نحت الورك والأفخاذ وتوازن الحوض', sub: 'باند قماشي + أداة الفخذين والحوض — يوم الوزن الصباحي ثم انطلاقة قوية' },
+    mon: { label: 'الإثنين', jsDay: 1, title: '🦋 رفع الصدر وفتح وتعديل الأكتاف', sub: 'أثقال 1.5 كجم + طوبة اليوجا + العصا — شد الجزء العلوي وتعديل القوام' },
+    tue: { label: 'الثلاثاء', jsDay: 2, title: '⏳ شد البطن العميق ونحت الخصر بيلاتس', sub: 'الفاكيوم + العصا + تدرّج البلانك — تفعيل العضلة العميقة وتحديد الخصر' },
+    wed: { label: 'الأربعاء', jsDay: 3, title: '🌸 شد الوجه والرقبة + مرونة الظهر والذراعين', sub: 'تحدي الوصول للظهر + الباند المطاطي ومقابض اليد — تناسق علوي ووجه مشدود' },
+    thu: { label: 'الخميس', jsDay: 4, title: '🦵 الجزء السفلي كامل (الأفخاذ والمؤخرة والحوض)', sub: 'نحت شامل للجزء السفلي وتوازن عضلات الحوض وتخفيف الشد الأمامي' },
+    fri: { label: 'الجمعة', jsDay: 5, title: '🧘‍♀️ استشفاء وإطالة القوام الكامل', sub: 'طوبة اليوجا والعصا — تمدد عميق للعمود الفقري والأكتاف وتجديد المرونة' },
+    sat: { label: 'السبت', jsDay: 6, title: '🌿 تهدئة وتصريف السوائل (قبل وزن الأحد بيوم)', sub: 'إطالات لطيفة على الفرشة والطوبة + مشي خفيف 10–15 د + شد الوجه والرقبة (بدون مقاومة ثقيلة لمنع احتباس الماء قبل الميزان)' }
   };
+
+  // v65: Warm-up & Cool-down Guided Sequences + Family Visit Light Routine
+  const WARMUP_EXERCISES = [
+    {
+      id: 'wu-breath-shoulders', phase: 'warmup', name: 'تدوير الأكتاف وتنفس الإحماء العميق',
+      tools: [], defaultSec: 45, reps: '10 دوائر للخلف + 5 أنفاس عميقة', easyReps: '6 دوائر بطيئة + 4 أنفاس',
+      targetMuscle: 'مفاصل الأكتاف والرقبة والقفص الصدري',
+      cue: 'حرّكي الكتفين بدوائر واسعة وبطيئة للخلف مع شهيق من الأنف وزفير طويل لتهيئة المفاصل.',
+      steps: [
+        'قفي أو اجلسي بظهر مستقيم وذراعين مسترخيتين على الجانبين.',
+        'ارفعي الكتفين نحو الأذنين مع الشهيق ثم أرجعيهما للخلف والأسفل مع الزفير.',
+        'أميلي الرأس بلطف يميناً ثم يساراً لمدة 5 ثوانٍ لكل جهة لفك شد الرقبة.'
+      ],
+      warnings: [
+        'تجنّبي شدّ الرقبة أو رفع الذقن بقوة للأعلى.',
+        'لا تستعجلي الحركة — الهدف تليين المفصل وتدفق الدم.'
+      ],
+      breath: 'شهيق هادئ 3 ثوانٍ من الأنف، ثم زفير طويل ومريح 4–5 ثوانٍ من الفم.',
+      anim: 'stickrot'
+    },
+    {
+      id: 'wu-hip-mobility', phase: 'warmup', name: 'تليين الحوض والمشي الخفيف في المكان',
+      tools: ['mat'], defaultSec: 45, reps: '45 ثانية حركة لطيفة', easyReps: '30 ثانية حركة لطيفة',
+      targetMuscle: 'مفصل الحوض وأسفل الظهر والدورة الدموية',
+      cue: 'اركضي بخفة أو امشي في المكان مع تدوير الحوض بلطف لرفع حرارة الجسم تدريجياً.',
+      steps: [
+        'ابدئي بالمشي في المكان مع رفع الركبتين بارتفاع مريح وتحريك الذراعين.',
+        'قفي بثبات وضعي يديكِ على الخصر وحرّكي الحوض بدوائر ناعمة يميناً ويساراً.',
+        'خذي نفساً عميقاً لتشعري بدفء لطيف قبل الدخول في التمارين الأساسية.'
+      ],
+      warnings: [
+        'لا تقفزي بقوة في الإحماء — حافظي على هبوط ناعم لحماية الركبتين.',
+        'توقفي عن الدوران الواسع إذا شعرتِ بشد في أسفل الظهر.'
+      ],
+      breath: 'حافظي على تنفس منتظم وغير متقطع طوال فترة الإحماء.',
+      anim: 'walk'
+    }
+  ];
+
+  const COOLDOWN_EXERCISES = [
+    {
+      id: 'cd-child-pose', phase: 'cooldown', name: 'وضعية الطفل وتمدد أسفل الظهر (Child Pose)',
+      tools: ['mat'], defaultSec: 60, reps: 'ثبات هادئ 60 ثانية', easyReps: 'ثبات هادئ 40 ثانية',
+      targetMuscle: 'أسفل الظهر والوركين والكتفين',
+      cue: 'اجلسي على الكعبين ومدّي ذراعيكِ للأمام على الفرشة لإرخاء العمود الفقري وتهدئة النبض.',
+      steps: [
+        'اركعي على الفرشة وباعدي بين الركبتين قليلاً مع تقريب أصابع القدمين.',
+        'انحني بجذعكِ للأمام ومدّي يديكِ على الفرشة مع إرخاء الجبهة للأسفل.',
+        'اتركي كتفيكِ وظهركِ يذوبان في الفرشة مع كل زفير طويل.'
+      ],
+      warnings: [
+        'لا تضغطي بقوة على الركبتين — يمكنكِ وضع وسادة أو طوبة تحت الحوض.',
+        'تجنّبي حبس النفس؛ الإطالة تعمل مع الزفير البطيء.'
+      ],
+      breath: 'زفير طويل جداً (5 ثوانٍ) لإرسال إشارة استرخاء للجهاز العصبي وخفض النبض.',
+      anim: 'bridge'
+    },
+    {
+      id: 'cd-chest-neck', phase: 'cooldown', name: 'تهدئة النبض وفتح الصدر والرقبة',
+      tools: ['mat', 'yoga_block'], defaultSec: 45, reps: '45 ثانية استرخاء عميق', easyReps: '30 ثانية استرخاء',
+      targetMuscle: 'عضلات الصدر والرقبة والأكتاف',
+      cue: 'افتحي صدركِ بلطف مع إرخاء الكتفين والرقبة لإغلاق التمرين بسلام ومرونة.',
+      steps: [
+        'استلقي بظهركِ على الفرشة (أو اجلسي مريحة) وافتحي ذراعيكِ للجانبين.',
+        'أرخي الفك والرقبة تماماً وأغلقي عينيكِ لثوانٍ قليلة.',
+        'خذي 4 أنفاس بطنية عميقة واشكري جسمكِ على مجهود اليوم 🤍.'
+      ],
+      warnings: [
+        'لا تقومي فجأة بعد الاستلقاء؛ استديري على جانبكِ أولاً ثم انهضي بهدوء.'
+      ],
+      breath: 'شهيق عميق يملأ البطن، وزفير بطيء يُخرج كل التوتر.',
+      anim: 'blockopen'
+    }
+  ];
+
+  const FAMILY_VISIT_EXERCISES = [
+    {
+      id: 'ex-fv-walk', day: 'visit', name: 'مشي منزلي خفيف (بدون أدوات)',
+      tools: [], defaultSec: 60, reps: '10–15 دقيقة مشي خفيف', easyReps: '8 دقائق مشي هادئ',
+      targetMuscle: 'القلب والدورة الدموية والساقين',
+      cue: 'مشي لطيف في الغرفة أو الحوش لتنشيط الحرق والمزاج في يوم زيارة أهلكِ بدون أي أدوات.',
+      steps: [
+        'ابدئي بخطوات مريحة مع تحريك الذراعين بتناغم طبيعي.',
+        'حافظي على استقامة الظهر ورفع الصدر قليلاً للأمام.',
+        'يمكنكِ تقسيمها لجولتين × 10 دقائق على مدار اليوم.'
+      ],
+      warnings: ['لا تجهدي نفسكِ بالسرعة؛ الهدف حركة لطيفة ومستمرة.'],
+      breath: 'تنفس منتظم ومريح يسمح لكِ بالحديث بسلاسة أثناء المشي.',
+      anim: 'walk'
+    },
+    {
+      id: 'ex-fv-face', day: 'visit', name: 'شد الوجه والرقبة وإطالة الأكتاف (بدون أدوات)',
+      tools: [], defaultSec: 60, reps: '5 دقائق هادئة', easyReps: '3 دقائق هادئة',
+      targetMuscle: 'عضلات الفك والرقبة والأكتاف العلوية',
+      cue: 'تمارين ناعمة لرفع خط الفك وإرخاء الرقبة وفتح الكتفين في أي مكان وبكل خصوصية.',
+      steps: [
+        'ارفعي الذقن بلطف نحو السقف مع إطباق الشفتين بابتسامة خفيفة لمدة 10 ثوانٍ.',
+        'أميلي الرأس يميناً ثم يساراً مع إنزال الكتف المقابل للأسفل.',
+        'شبّكي أصابعكِ خلف الظهر وافتحي صدركِ لثوانٍ مع زفير مريح.'
+      ],
+      warnings: ['تجنّبي شدّ الفك بقوة أو الضغط على فقرات الرقبة الخلفية.'],
+      breath: 'زفير طويل وناعم عند كل إطالة لتهدئة عضلات الوجه والرقبة.',
+      anim: 'stickrot'
+    }
+  ];
 
   const SVG_EXERCISES_DB = [
     // Sunday: Hips, thighs, pelvic floor
     {
       id: 'ex-bridge', day: 'sun', name: 'جسر الأرداف بالباند القماشي (Glute Bridge)',
-      tools: ['mat', 'fabric_band'], defaultSec: 45, reps: '3 × 15 تكرار',
+      tools: ['mat', 'fabric_band'], defaultSec: 45, reps: '3 × 15 تكرار', easyReps: '2 × 10 تكرار',
+      targetMuscle: 'الأرداف والورك + قاع الحوض',
       cue: 'اسحبي السرة للداخل، ارفعي الحوض ببطء مع فتح الركبتين قليلاً ضد الباند القماشي دون تقويس أسفل الظهر.',
+      steps: [
+        'استلقي على الفرشة وضعي الباند القماشي فوق الركبتين، وثبّتي قدميكِ بعرض الحوض.',
+        'ازفري وارفعي الحوض للأعلى مع دفع الكعبين في الأرض وشد الأرداف في الأعلى لثانية.',
+        'انزلي ببطء وتحكّم فقرة بعد فقرة دون ترك الركبتين تنضمان للداخل.'
+      ],
+      warnings: [
+        'تجنّبي تقويس أسفل الظهر والمبالغة في الرفع — الحركة من الأرداف وليس الظهر.',
+        'لا تتركي الركبتين تنهاران للداخل ضد الباند.'
+      ],
+      breath: 'زفير طويل أثناء رفع الحوض للأعلى، وشهيق هادئ عند النزول.',
       anim: 'bridge'
     },
     {
       id: 'ex-sidelift', day: 'sun', name: 'إبعاد الساق الجانبي بالباند (Side Leg Lift)',
-      tools: ['mat', 'fabric_band'], defaultSec: 45, reps: '3 × 15 لكل جانب',
+      tools: ['mat', 'fabric_band'], defaultSec: 45, reps: '3 × 15 لكل جانب', easyReps: '2 × 10 لكل جانب',
+      targetMuscle: 'عضلة الورك الجانبية والأفخاذ الخارجية',
       cue: 'استلقي على جانبكِ بعمود فقري مستقيم، ارفعي الساق العليا ببطء مع شد الورك الجانبي.',
+      steps: [
+        'استلقي على جانبكِ على خط مستقيم واسندي رأسكِ بيدكِ السفلية.',
+        'ضعي الباند القماشي فوق الركبتين وارفعي الساق العليا ببطء بزاوية 35–45 درجة.',
+        'ثبّتي ثانية في الأعلى ثم انزلي ببطء قبل تبديل الجانب.'
+      ],
+      warnings: [
+        'لا تميلي بالحوض للخلف أثناء الرفع — حافظي على ثبات الورك عمودياً.',
+        'تجنّبي رفع الساق بسرعة وباندفاع.'
+      ],
+      breath: 'ازفري ببطء عند رفع الساق، وتنفسي بشهيق هادئ عند خفضها.',
       anim: 'sidelift'
     },
     {
       id: 'ex-thighmaster', day: 'sun', name: 'ضغط أداة الفخذين وقاع الحوض (Thigh Master)',
-      tools: ['mat', 'thigh_master'], defaultSec: 45, reps: '3 × 20 ضغطة مع ثبات 2 ثانية',
+      tools: ['mat', 'thigh_master'], defaultSec: 45, reps: '3 × 20 ضغطة مع ثبات 2 ثانية', easyReps: '2 × 12 ضغطة لطيفة',
+      targetMuscle: 'الفخذ الداخلي + عضلات قاع الحوض',
       cue: 'ضعي الأداة بين الفخذين واضغطي مع الزفير وتفعيل عضلات قاع الحوض بلطف.',
+      steps: [
+        'استلقي على ظهركِ بثني الركبتين (أو اجلسي باستقامة) وضعي الأداة بين الفخذين.',
+        'اضغطي على الأداة ببطء مع سحب قاع الحوض والبطن السفلي للداخل.',
+        'ثبّتي الضغط لمدة ثانيتين ثم حرّريه ببطء وتحكّم.'
+      ],
+      warnings: [
+        'لا تحبسي نفسكِ أثناء الضغط — الزفير أساسي لحماية قاع الحوض.',
+        'تجنّبي شدّ الكتفين أو الرقبة أثناء التركيز على الفخذين.'
+      ],
+      breath: 'زفير طويل مع كل ضغطة، وشهيق مريح عند إرخاء الأداة.',
       anim: 'thighsqueeze'
     },
     // Monday: Chest lift & shoulder opening
     {
       id: 'ex-chestfly', day: 'mon', name: 'تجميع وفتح الصدر بأثقال 1.5 كجم (Chest Fly)',
-      tools: ['mat', 'dumbbells'], defaultSec: 45, reps: '3 × 15 تكرار',
+      tools: ['mat', 'dumbbells'], defaultSec: 45, reps: '3 × 15 تكرار', easyReps: '2 × 10 تكرار',
+      targetMuscle: 'عضلات الصدر والكتف الأمامي',
       cue: 'استلقي على الفرشة مع ثني خفيف بالمرفقين، افتحي الذراعين واجمعيها فوق الصدر مع الزفير.',
+      steps: [
+        'استلقي على ظهركِ وأمسكي الأثقال (1.5 كجم) فوق الصدر مع ثني لطيف في المرفقين.',
+        'افتحي ذراعيكِ للجانبين ببطء حتى يقترب المرفقان من الفرشة دون لمسها بقوة.',
+        'اجمعي الذراعين للأعلى فوق الصدر بعصر لطيف لعضلة الصدر.'
+      ],
+      warnings: [
+        'لا تفردي المرفقين بشكل مستقيم تماماً لحماية المفصل.',
+        'ثبّتي أسفل الظهر على الفرشة وتجنّبي تقويسه.'
+      ],
+      breath: 'شهيق عند فتح الذراعين، وزفير طويل عند تجميعهما للأعلى.',
       anim: 'chestfly'
     },
     {
       id: 'ex-blockopen', day: 'mon', name: 'إطالة الصدر والأكتاف العميقة على طوبة اليوجا',
-      tools: ['mat', 'yoga_block'], defaultSec: 60, reps: 'ثبات هادئ 60 ثانية × 2',
+      tools: ['mat', 'yoga_block'], defaultSec: 60, reps: 'ثبات هادئ 60 ثانية × 2', easyReps: 'ثبات هادئ 40 ثانية × 2',
+      targetMuscle: 'عضلات الصدر وأعلى الظهر والأكتاف',
       cue: 'ضعي طوبة اليوجا أسفل لوحي الكتف، افتحي ذراعيكِ للجانبين وتنفسي بعمق لفتح الصدر.',
+      steps: [
+        'ضعي طوبة اليوجا عرضياً أسفل لوحي الكتف (وليس أسفل الظهر).',
+        'استلقي ببطء واسندي رأسكِ براحة وافتحي ذراعيكِ على شكل حرف T أو W.',
+        'تنفسي بعمق واتركي الأكتاف ترتخي للأسفل نحو الفرشة.'
+      ],
+      warnings: [
+        'لا تضعي الطوبة تحت الفقرات القطنية (أسفل الظهر).',
+        'إذا شعرتِ بشد قوي بالرقبة، ضعي وسادة صغيرة تحت الرأس.'
+      ],
+      breath: 'شهيق عميق يوسّع القفص الصدري، وزفير بطيء يُرخي الكتفين.',
       anim: 'blockopen'
     },
     {
       id: 'ex-stickrot', day: 'mon', name: 'تدوير وفتح الأكتاف بالعصا (Stick Pass-Through)',
-      tools: ['stick'], defaultSec: 45, reps: '3 × 12 حركة بطيئة',
+      tools: ['stick'], defaultSec: 45, reps: '3 × 12 حركة بطيئة', easyReps: '2 × 8 حركات بطيئة',
+      targetMuscle: 'مفصل الأكتاف والظهر العلوي والقوام',
       cue: 'أمسكي العصا بقبضة واسعة وارفعيها فوق الرأس وخلف الكتفين ببطء لتعديل تحدّب الأكتاف.',
+      steps: [
+        'قفي باستقامة وأمسكي العصا بقبضة واسعة ومريحة أمام الفخذين.',
+        'ارفعي العصا ببطء فوق الرأس مع إبقاء المرفقين مفرودين بلطف.',
+        'مرّريها للخلف بقدر مرونتكِ المريحة ثم عودي للأمام بتحكّم.'
+      ],
+      warnings: [
+        'لا تضغطي بالعصا إذا شعرتِ بألم حاد في الكتف — وسّعي قبضتكِ أكثر.',
+        'حافظي على شدّ البطن حتى لا يتقوّس أسفل الظهر.'
+      ],
+      breath: 'شهيق عند رفع العصا للأعلى، وزفير طويل عند إنزالها.',
       anim: 'stickrot'
     },
-    // Tuesday: Deep core & waist Pilates
+    // Tuesday: Deep core & waist Pilates + Plank progression
     {
       id: 'ex-vacuum', day: 'tue', name: 'التنفس البطني العميق / الفاكيوم (Stomach Vacuum)',
-      tools: ['mat'], defaultSec: 30, reps: '4 جولات × 20–30 ثانية',
+      tools: ['mat'], defaultSec: 30, reps: '4 جولات × 20–30 ثانية', easyReps: '3 جولات × 15 ثانية',
+      targetMuscle: 'العضلة المستعرضة العميقة للبطن والخصر',
       cue: 'أخرجي الهواء تماماً ثم اسحبي البطن للداخل والأعلى مع إبقاء الصدر مرتفعاً والظهر مستقيماً.',
+      steps: [
+        'استلقي بثني الركبتين أو قفي باستقامة وخذي شهيقاً هادئاً.',
+        'أخرجي الهواء بالكامل بزفير طويل ثم اسحبي السرة نحو العمود الفقري بلطف.',
+        'حافظي على الشدّ الخفيف دون توتير الرقبة ثم استرخي وتنفسي طبيعياً.'
+      ],
+      warnings: [
+        'لا تبالغي في حبس النفس لدرجة الدوخة — توقفي فور الحاجة للشهيق.',
+        'يُفضّل أداؤه على معدة خفيفة وليس بعد وجبة دسمة.'
+      ],
+      breath: 'زفير كامل ثم سحب لطيف، يليها تنفس هادئ ومنتظم.',
       anim: 'vacuum'
     },
     {
       id: 'ex-heeltaps', day: 'tue', name: 'لمس الكعبين بيلاتس (Pilates Heel Taps)',
-      tools: ['mat'], defaultSec: 45, reps: '3 × 16 تبادل',
+      tools: ['mat'], defaultSec: 45, reps: '3 × 16 تبادل', easyReps: '2 × 10 تبادل',
+      targetMuscle: 'أسفل البطن والعضلات العميقة للجذع',
       cue: 'ثبّتي أسفل الظهر على الفرشة، انزلي بكعب واحد نحو الأرض ببطء مع شد البطن العميق.',
+      steps: [
+        'استلقي على ظهركِ وارفعي ساقيكِ بزاوية 90 درجة (وضعية الطاولة).',
+        'ألصقي أسفل الظهر بالفرشة، وانزلي بكعب واحد نحو الأرض ببطء دون فرد الركبة.',
+        'أعيدي الساق للأعلى وبدّلي للساق الأخرى بتحكّم تام.'
+      ],
+      warnings: [
+        'إذا ارتفع أسفل ظهركِ عن الفرشة، قلّلي مدى نزول الكعب.',
+        'لا تشدّي الرقبة — الرأس يبقى مسترخياً على الفرشة.'
+      ],
+      breath: 'زفير طويل أثناء إنزال الكعب، وشهيق عند إعادته.',
       anim: 'heeltaps'
     },
     {
       id: 'ex-sticktwist', day: 'tue', name: 'لف الخصر بالعصا (Posture Stick Waist Twist)',
-      tools: ['stick'], defaultSec: 45, reps: '3 × 20 لفة متحكم بها',
+      tools: ['stick'], defaultSec: 45, reps: '3 × 20 لفة متحكم بها', easyReps: '2 × 12 لفة بطيئة',
+      targetMuscle: 'عضلات الخصر الجانبية (Obliques) والظهر',
       cue: 'ضعي العصا على الكتفين خلف الرقبة، ثبّتي الحوض ولفّي الجزء العلوي يميناً ويساراً بسلاسة.',
+      steps: [
+        'قفي بثبات وضعي العصا برفق على الكتفين مع شدّ البطن قليلاً.',
+        'ثبّتي الحوض للأمام ولفّي الصدر والأكتاف يميناً بتحكّم.',
+        'عودي للمنتصف ثم لفّي يساراً بإيقاع هادئ دون اندفاع.'
+      ],
+      warnings: [
+        'لا تلفّي الحوض أو الركبتين مع الجذع — العزل في الخصر فقط.',
+        'تجنّبي اللف السريع المفاجئ لحماية العمود الفقري.'
+      ],
+      breath: 'زفير عند كل التفاف للجانب، وشهيق عند العودة للمنتصف.',
       anim: 'sticktwist'
     },
-    // Wednesday: Full sculpt + Face/Neck + Back Reach + Grippers
     {
-      id: 'ex-bandpull', day: 'wed', name: 'شد الحزام المطاطي للظهر والذراعين (Band Pull-Apart)',
-      tools: ['elastic_band'], defaultSec: 45, reps: '3 × 15 تكرار',
-      cue: 'اسحبي الحزام المطاطي أمام الصدر مع تقريب لوحي الكتف لتقوية الظهر العلوي وشد الذراعين.',
-      anim: 'bandpull'
+      id: 'ex-plank-grad', day: 'tue', name: 'تدرّج البلانك لشد البطن الكامل (Guided Plank)',
+      tools: ['mat'], defaultSec: 30, reps: '3 جولات × 20–30 ثانية', easyReps: '2 جولات × 15 ثانية (على الركبتين)',
+      targetMuscle: 'البطن العميق والأكتاف والظهر الكامل',
+      cue: 'حافظي على خط مستقيم من الرأس حتى الكعبين (أو الركبتين) مع سحب البطن للداخل والزفير المنتظم.',
+      steps: [
+        'ارتكزي على الساعدين والركبتين (أو أطراف الأصابع) على الفرشة.',
+        'ادفعي الأرض بساعديكِ وارفعي البطن بعيداً عن الفرشة دون هبوط الحوض.',
+        'حافظي على نظر متجه للفرشة وتنفس بطيء حتى نهاية المؤقت.'
+      ],
+      warnings: [
+        'تجنّبي هبوط أسفل الظهر أو رفع الحوض عالياً جداً.',
+        'لا تحبسي نفسكِ أثناء البلانك — زفير متواصل كل 3 ثوانٍ.'
+      ],
+      breath: 'شهيق قصير من الأنف وزفير طويل 4 ثوانٍ مع شدّ البطن في كل زفير.',
+      anim: 'vacuum'
     },
+    // Wednesday: Face/Neck + Back Reach + Elastic Band & Grippers
     {
       id: 'ex-faceneck', day: 'wed', name: 'روتين شد الوجه والرقبة + تحدي الوصول للظهر',
-      tools: ['stick'], defaultSec: 60, reps: '5 دقائق هادئة',
+      tools: ['stick'], defaultSec: 60, reps: '5 دقائق هادئة', easyReps: '3 دقائق هادئة',
+      targetMuscle: 'عضلات الفك والرقبة ومرونة الكتفين والظهر',
       cue: 'إطالة جانبي الرقبة ورفع الفك بلطف، ثم إمساك العصا خلف الظهر لتقريب اليدين تدريجياً.',
+      steps: [
+        'ارفعي الذقن بلطف للأعلى وشدّي عضلة الرقبة الأمامية 10 ثوانٍ × 3 مرات.',
+        'أمسكي العصا خلف ظهركِ بيد من الأعلى ويد من الأسفل.',
+        'قرّبي اليدين تدريجياً على العصا بقدر مرونتكِ المريحة ثم بدّلي الجهة.'
+      ],
+      warnings: [
+        'لا تجبري الكتف على التقارب بالقوة — المرونة تزيد أسبوعياً.',
+        'أبقي الفك والأسنان مسترخية أثناء إطالة الرقبة.'
+      ],
+      breath: 'زفير بطيء وعميق عند كل ثبات لإرخاء عضلات الكتفين والرقبة.',
       anim: 'stickrot'
     },
     {
+      id: 'ex-bandpull', day: 'wed', name: 'شد الحزام المطاطي للظهر والذراعين (Band Pull-Apart)',
+      tools: ['elastic_band'], defaultSec: 45, reps: '3 × 15 تكرار', easyReps: '2 × 10 تكرار',
+      targetMuscle: 'أعلى الظهر والذراعين وخلفية الأكتاف',
+      cue: 'اسحبي الحزام المطاطي أمام الصدر مع تقريب لوحي الكتف لتقوية الظهر العلوي وشد الذراعين.',
+      steps: [
+        'أمسكي الحزام المطاطي أمامكِ بارتفاع الصدر وبذراعين ممدودتين.',
+        'اسحبي الحزام للجانبين مع عصر لوحي الكتف معاً للخلف.',
+        'عودي للأمام ببطء دون ترك الحزام يرتدّ فجأة.'
+      ],
+      warnings: [
+        'لا ترفعي كتفيكِ نحو الأذنين أثناء السحب.',
+        'حافظي على ثبات المعصمين على خط مستقيم مع الساعد.'
+      ],
+      breath: 'زفير طويل عند سحب الحزام للخارج، وشهيق عند العودة.',
+      anim: 'bandpull'
+    },
+    {
       id: 'ex-grippers', day: 'wed', name: 'تقوية القبضة والساعدين بمقابض اليد (Hand Grippers)',
-      tools: ['grippers'], defaultSec: 30, reps: '3 × 15 ضغطة لكل يد',
+      tools: ['grippers'], defaultSec: 30, reps: '3 × 15 ضغطة لكل يد', easyReps: '2 × 10 ضغطات لكل يد',
+      targetMuscle: 'عضلات الساعدين واليدين والقبضة',
       cue: 'اضغطي بمقبض اليد ببطء وثبّتي ثانية واحدة لتقوية الساعدين ودعم تمارين الأثقال.',
+      steps: [
+        'أمسكي مقبض اليد براحة اليد مع استقامة المعصم.',
+        'اضغطي ببطء حتى يتقارب المقبضان وثبّتي ثانية واحدة.',
+        'حرّري الضغط تدريجياً وكرّري ثم بدّلي لليد الأخرى.'
+      ],
+      warnings: [
+        'تجنّبي ثني المعصم بقوة أثناء الضغط.',
+        'لا تضغطي بسرعة متتالية دون تحكّم.'
+      ],
+      breath: 'زفير خفيف عند الضغط، وشهيق هادئ عند الفتح.',
       anim: 'grippers'
     },
-    // Thursday: Lower body & pelvic balance
+    // Thursday: Full Lower Body (Thighs, Glutes, Pelvis)
     {
       id: 'ex-squatband', day: 'thu', name: 'سكوات بالباند القماشي (Banded Squat)',
-      tools: ['fabric_band'], defaultSec: 45, reps: '3 × 15 تكرار',
+      tools: ['fabric_band'], defaultSec: 45, reps: '3 × 15 تكرار', easyReps: '2 × 10 تكرار',
+      targetMuscle: 'الأفخاذ الأمامية والأرداف والحوض',
       cue: 'ضعي الباند فوق الركبتين، انزلي بالحوض للخلف مع دفع الركبتين للخارج وصدر مرفوع.',
+      steps: [
+        'قفي بقدمين أوسع قليلاً من الحوض مع وضع الباند فوق الركبتين.',
+        'ارجعي بالحوض للخلف وكأنكِ تجلسين على كرسي مع إبقاء الصدر مرفوعاً.',
+        'ادفعي بالكعبين للوقوف مع شد الأرداف في الأعلى.'
+      ],
+      warnings: [
+        'لا تتركي الركبتين تنضمان للداخل — ادفعيهما للخارج ضد الباند.',
+        'وزّعي الوزن على منتصف القدم والكعبين وليس على أصابع القدم.'
+      ],
+      breath: 'شهيق عند النزول، وزفير قوي وطويل عند الصعود للوقوف.',
       anim: 'squat'
     },
     {
       id: 'ex-clamshell', day: 'thu', name: 'تمرين الصدفة لنحت الورك (Clamshell)',
-      tools: ['mat', 'fabric_band'], defaultSec: 45, reps: '3 × 15 لكل جانب',
+      tools: ['mat', 'fabric_band'], defaultSec: 45, reps: '3 × 15 لكل جانب', easyReps: '2 × 10 لكل جانب',
+      targetMuscle: 'الورك الجانبي والأرداف العلوية',
       cue: 'استلقي على جانبكِ مع ثني الركبتين وافتحي الركبة العليا مثل الصدفة دون ميلان الحوض للخلف.',
+      steps: [
+        'استلقي على جانبكِ مع ثني الركبتين بزاوية 45 درجة وإبقاء القدمين متلاصقتين.',
+        'افتحي الركبة العليا للأعلى ضد الباند مع ثبات القدمين معاً.',
+        'انزلي ببطء وتحكّم ثم بدّلي للجانب الآخر.'
+      ],
+      warnings: [
+        'تجنّبي دحرجة الحوض للخلف لرفع الركبة أكثر.',
+        'ركّزي على الشعور بالشد في جانب الأرداف وليس أسفل الظهر.'
+      ],
+      breath: 'زفير عند فتح الركبة للأعلى، وشهيق عند إغلاقها.',
       anim: 'sidelift'
     },
     {
       id: 'ex-hipstretch', day: 'thu', name: 'إطالة عضلة الحوض الأمامية (Hip Flexor Stretch)',
-      tools: ['mat', 'yoga_block'], defaultSec: 45, reps: '45 ثانية لكل جانب',
+      tools: ['mat', 'yoga_block'], defaultSec: 45, reps: '45 ثانية لكل جانب', easyReps: '30 ثانية لكل جانب',
+      targetMuscle: 'العضلة القابضة للحوض وأمامية الفخذ',
       cue: 'ارتكزي بركبة على الفرشة وسندي يدكِ على طوبة اليوجا، ادفعي الحوض للأمام بلطف لتعديل ميلان الحوض.',
+      steps: [
+        'ارتكزي بركبة خلفية على الفرشة وضعي القدم الأخرى أمامكِ بزاوية قائمة.',
+        'اسندي يدكِ على طوبة اليوجا للتوازن وشدّي الأرداف قليلاً.',
+        'ادفعي الحوض للأمام ببطء حتى تشعري بإطالة لطيفة في مقدمة الفخذ الخلفي.'
+      ],
+      warnings: [
+        'لا تقوّسي أسفل الظهر — اسحبي البطن للداخل بلطف.',
+        'ضعي منشفة مطوية تحت الركبة إذا شعرتِ بضغط.'
+      ],
+      breath: 'زفير طويل وهادئ يسمح لعضلة الحوض بالاسترخاء التدريجي.',
       anim: 'hipstretch'
     },
-    // Friday: Restorative Pilates & Posture
+    // Friday: Full Posture Recovery & Stretch
     {
       id: 'ex-catcow', day: 'fri', name: 'تمدد العمود الفقري بيلاتس (Cat-Cow + Child Pose)',
-      tools: ['mat'], defaultSec: 60, reps: 'حركة بطيئة مع التنفس',
+      tools: ['mat'], defaultSec: 60, reps: 'حركة بطيئة 10 تكرارات + استرخاء', easyReps: '6 تكرارات بطيئة',
+      targetMuscle: 'العمود الفقري وأسفل الظهر والحوض',
       cue: 'قوّسي وافردي العمود الفقري بسلاسة مع الشهيق والزفير لفك شد الظهر والحوض.',
+      steps: [
+        'ارتكزي على اليدين والركبتين على الفرشة بظهر محايد.',
+        'مع الشهيق أرخي البطن قليلاً وافتحي الصدر للأمام (وضعية البقرة).',
+        'مع الزفير قوّسي الظهر للأعلى واسحبي السرة للداخل (وضعية القطة).'
+      ],
+      warnings: ['حرّكي العمود الفقري بسلاسة دون الضغط على الرقبة أو المعصمين.'],
+      breath: 'اربطي كل حركة بنَفَس كامل: شهيق للفتح وزفير للتقويس.',
       anim: 'bridge'
     },
     {
       id: 'ex-blockrest', day: 'fri', name: 'فتح الأكتاف وإطالة القوام بالطوبة والعصا',
-      tools: ['mat', 'yoga_block', 'stick'], defaultSec: 60, reps: 'جولتان مريحتان',
+      tools: ['mat', 'yoga_block', 'stick'], defaultSec: 60, reps: 'جولتان مريحتان', easyReps: 'جولة واحدة مريحة',
+      targetMuscle: 'الصدر والأكتاف واستقامة القوام الكامل',
       cue: 'إطالة هادئة للصدر والأكتاف على الطوبة متبوعة بتدوير خفيف بالعصا.',
+      steps: [
+        'استلقي على طوبة اليوجا أسفل لوحي الكتف لمدة 40 ثانية مع فتح الذراعين.',
+        'انهضي ببطء وأمسكي العصا بقبضة واسعة.',
+        'قومي بـ 6 تدوير خفيف للأكتاف لتثبيت استقامة القوام.'
+      ],
+      warnings: ['لا تستعجلي؛ الجمعة يوم استشفاء عميق ومرونة هادئة.'],
+      breath: 'أنفاس بطيئة وعميقة تفتح القفص الصدري بالكامل.',
       anim: 'blockopen'
     },
-    // Saturday: Active recovery
+    // Saturday: Pre-Sunday Weigh-in Gentle Drainage, Stretching, Light Walk & Face/Neck
     {
-      id: 'ex-walklight', day: 'sat', name: 'مشي منزلي خفيف وتنفس استشفائي',
-      tools: [], defaultSec: 60, reps: '10–15 دقيقة لطيفة',
-      cue: 'مشي هادئ في المكان مع تحريك الذراعين وتنفس عميق لتنشيط الدورة الدموية بدون إجهاد.',
+      id: 'ex-sat-stretch', day: 'sat', name: 'إطالات لطيفة وتصريف السوائل على الفرشة والطوبة',
+      tools: ['mat', 'yoga_block'], defaultSec: 60, reps: '5 دقائق إطالة هادئة', easyReps: '3 دقائق إطالة هادئة',
+      targetMuscle: 'الساقين والظهر وتصريف السوائل قبل ميزان الأحد',
+      cue: 'إطالات ناعمة ورفع الساقين قليلاً للاسترخاء وتقليل احتباس السوائل بدون أي مقاومة ثقيلة.',
+      steps: [
+        'استلقي على الفرشة وضعي طوبة اليوجا تحت الحوض (جسر مدعوم هادئ) لمدة 30 ثانية.',
+        'ارفعي ساقيكِ للأعلى بلطف (أو اسنديهما على الجدار) لتنشيط التصريف اللمفاوي.',
+        'انهي بإطالة خفيفة للصدر والظهر دون أي إجهاد عضلي.'
+      ],
+      warnings: [
+        'تجنّبي تمارين المقاومة الثقيلة اليوم لتفادي احتباس الماء العضلي قبل وزن الأحد!',
+        'اشربي ماءً كافياً بعد الإطالة لتصريف السوائل.'
+      ],
+      breath: 'تنفس بطني هادئ مع زفير طويل لتقليل الكورتيزول واحتباس الماء.',
+      anim: 'blockopen'
+    },
+    {
+      id: 'ex-walklight', day: 'sat', name: 'مشي منزلي خفيف (10–15 دقيقة) قبل يوم الميزان',
+      tools: [], defaultSec: 60, reps: '10–15 دقيقة مشي لطيف', easyReps: '8–10 دقائق مشي لطيف',
+      targetMuscle: 'الدورة الدموية وتصريف السوائل بلطف',
+      cue: 'مشي هادئ في المكان مع تحريك الذراعين وتنفس عميق لتنشيط الدورة الدموية بدون إجهاد عضلي.',
+      steps: [
+        'ابدئي بالمشي المريح في المكان أو الغرفة بوتيرة هادئة ومستمرة.',
+        'حرّكي ذراعيكِ بلطف مع كل خطوة لتنشيط الدورة الدموية.',
+        'اختمي بدقيقة مشي أبطأ وتنفس عميق.'
+      ],
+      warnings: ['لا تحوّلي المشي لقفز أو جري قوي اليوم — الهدوء سرّ نتيجة الأحد الحلوة!'],
+      breath: 'تنفس منتظم وهادئ طوال المشي.',
       anim: 'walk'
+    },
+    {
+      id: 'ex-sat-face', day: 'sat', name: 'شد الوجه والرقبة وتصريف انتفاخ الوجه',
+      tools: [], defaultSec: 45, reps: '4 دقائق ناعمة', easyReps: '2–3 دقائق ناعمة',
+      targetMuscle: 'عضلات الوجه والفك والرقبة',
+      cue: 'إطالات ناعمة للرقبة وخط الفك مع تدليك لطيف لتنشيط النضارة وتقليل الانتفاخ.',
+      steps: [
+        'ارفعي الذقن بلطف للأعلى وشدّي الرقبة الأمامية لـ 10 ثوانٍ × 3.',
+        'حرّكي الفك بلطف يميناً ويساراً لإرخاء عضلات التوتر.',
+        'مرّري أطراف أصابعكِ بلطف من منتصف الوجه للأذنين ثم أسفل الرقبة.'
+      ],
+      warnings: ['كوني لطيفة جداً على بشرة الوجه والرقبة بدون شدّ قاسٍ.'],
+      breath: 'زفير مريح يرافق كل حركة إرخاء.',
+      anim: 'stickrot'
     }
   ];
 
@@ -46284,6 +47318,7 @@ window.AuraApp = (() => {
     if (!Array.isArray(f.funCardioVideos)) f.funCardioVideos = def.funCardioVideos.map((x) => ({ ...x }));
     if (!Array.isArray(f.fatBurnHabits) || !f.fatBurnHabits.length) f.fatBurnHabits = def.fatBurnHabits.map((x) => ({ ...x }));
     if (!Array.isArray(f.watchLogs)) f.watchLogs = [];
+    if (!f.exerciseDifficulty || typeof f.exerciseDifficulty !== 'object') f.exerciseDifficulty = {};
     return f;
   };
 
@@ -47073,6 +48108,511 @@ window.AuraApp = (() => {
     }
   };
 
+  // =========================================================================
+  // v65: GUIDED OPEN-BOOK WORKOUT PLAYER (Warm-up -> Main -> Cool-down)
+  //      + DAY-MODE WORKOUT & MEAL TIMING SCHEDULER
+  // =========================================================================
+  const MUSCLE_GLOW_COORDS = {
+    bridge: [{ cx: 98, cy: 62, r: 16 }],
+    sidelift: [{ cx: 112, cy: 70, r: 15 }],
+    thighsqueeze: [{ cx: 90, cy: 76, r: 16 }],
+    chestfly: [{ cx: 90, cy: 78, r: 17 }],
+    blockopen: [{ cx: 76, cy: 74, r: 18 }],
+    stickrot: [{ cx: 90, cy: 48, r: 16 }],
+    vacuum: [{ cx: 90, cy: 60, r: 18 }],
+    heeltaps: [{ cx: 84, cy: 82, r: 15 }],
+    sticktwist: [{ cx: 90, cy: 62, r: 16 }],
+    bandpull: [{ cx: 90, cy: 52, r: 17 }],
+    squat: [{ cx: 92, cy: 70, r: 17 }],
+    hipstretch: [{ cx: 94, cy: 68, r: 16 }],
+    grippers: [{ cx: 90, cy: 54, r: 16 }],
+    walk: [{ cx: 90, cy: 76, r: 16 }]
+  };
+
+  const buildGlowingWorkoutSvg = (animType) => {
+    const base = buildExerciseSvg(animType);
+    const pts = MUSCLE_GLOW_COORDS[animType] || [{ cx: 90, cy: 64, r: 16 }];
+    const glowMarkup = pts
+      .map(
+        (p) =>
+          `<circle class="wb-muscle-glow-outer" cx="${p.cx}" cy="${p.cy}" r="${p.r + 7}" fill="rgba(232,126,148,0.22)"/>` +
+          `<circle class="wb-muscle-glow-inner" cx="${p.cx}" cy="${p.cy}" r="${p.r}" fill="rgba(232,126,148,0.42)" stroke="#e86f8c" stroke-width="2"/>`
+      )
+      .join('');
+    return base.replace('<text ', `${glowMarkup}<text `);
+  };
+
+  const getTodayWorkoutDayKey = () => {
+    const dayKeys = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+    return dayKeys[new Date().getDay()] || 'sun';
+  };
+
+  const getActiveWeekModeKey = () => {
+    if (App.state && App.state.familyVisitMode) return 'family_visit';
+    if (App.state && App.state.weekMode === 'husband') return 'husband';
+    return 'achieve';
+  };
+
+  const DAY_MODE_SCHEDULE_CONFIG = {
+    husband: {
+      badge: '🤍 وضع تواجد زوجي',
+      badgeClass: 'badge-peach',
+      workoutTitle: '🌅 تمرين مبكر (صباحاً: 8:30 – 9:30 ص)',
+      workoutDesc: 'نُنجز حصة التمرين صباحاً قبل بدء جدول اليوم المشترك مع زوجكِ لتستمتعي ببقية يومكِ بحرية وهدوء.',
+      mealIntro: 'توقيت الوجبات متكيّف مع التمرين الصباحي المبكر والوجبات المشتركة:',
+      meals: [
+        { icon: '☕', time: '8:00 ص', label: 'قهوة/ماء قبل التمرين المبكر' },
+        { icon: '🍳', time: '9:45 ص', label: 'فطور بروتيني مشترك بعد التمرين' },
+        { icon: '🍽️', time: '2:30 م', label: 'غداء مشترك متوازن' },
+        { icon: '🍰', time: '5:30 م', label: 'سناك أو حلى الويكند بدون تأنيب' },
+        { icon: '🥗', time: '8:30 م', label: 'عشاء مشترك خفيف' }
+      ]
+    },
+    achieve: {
+      badge: '✨ وضع الإنجاز',
+      badgeClass: 'badge-mint',
+      workoutTitle: '☀️/🌇 عصر أو مساء (4:30 – 6:00 م)',
+      workoutDesc: 'توقيت التمرين المرن المعتاد في العصر أو المساء بعد إنهاء مهامكِ الأساسية مع كوب الإلكتروليتات.',
+      mealIntro: 'توقيت وجباتكِ المعتادة وفق خطة الأخصائية وتوقيت التمرين المسائي:',
+      meals: [
+        { icon: '🍳', time: '9:30 ص', label: 'فطور متوازن + مكملات الصباح' },
+        { icon: '🍽️', time: '1:30 م', label: 'غداء الخطة (بروتين + خضار)' },
+        { icon: '⚡', time: '4:00 م', label: 'سناك خفيف/قهوة قبل التمرين بـ 30 د' },
+        { icon: '💧', time: '4:30 – 6:00 م', label: 'حصة التمرين + مشروب الإلكتروليتات' },
+        { icon: '🥗', time: '7:30 م', label: 'عشاء بروتيني خفيف للاستشفاء' }
+      ]
+    },
+    family_visit: {
+      badge: '🏡 وضع زيارة أهلي',
+      badgeClass: 'badge-plum',
+      workoutTitle: '🏡 حصة خفيفة بدون أدوات / شد الوجه والرقبة أو مشي (20 دقيقة)',
+      workoutDesc: 'حركة لطيفة بدون أي أدوات (مشي منزلي 15–20 د أو شد الوجه والرقبة) لتحافظي على نشاطكِ بكل خصوصية وراحة.',
+      mealIntro: 'توقيت وجبات مرن ومتكيّف مع يوم زيارة أهلكِ وتوصيات الأخصائية:',
+      meals: [
+        { icon: '💧', time: 'صباحاً', label: 'ماء + فطور خفيف قبل التجمع' },
+        { icon: '🍽️', time: 'الغداء', label: 'التركيز على البروتين والسلطة أولاً بحصة معتدلة' },
+        { icon: '🚶‍♀️', time: 'بعد العصر', label: 'مشي خفيف 20 دقيقة + شاي أخضر/أعشاب' },
+        { icon: '🥗', time: 'المساء', label: 'عشاء خفيف جداً + ماء كافٍ + التزام المكملات' }
+      ]
+    }
+  };
+
+  const renderDayModeSchedules = () => {
+    const modeKey = getActiveWeekModeKey();
+    const cfg = DAY_MODE_SCHEDULE_CONFIG[modeKey] || DAY_MODE_SCHEDULE_CONFIG.achieve;
+    const todayKey = getTodayWorkoutDayKey();
+    const dayMeta = WORKOUT_DAY_META[todayKey] || WORKOUT_DAY_META.sun;
+    const workoutFocusLabel = modeKey === 'family_visit'
+      ? '🏡 حصة خفيفة بدون أدوات (مشي + شد الوجه والرقبة)'
+      : `${dayMeta.label}: ${dayMeta.title}`;
+
+    // 1. Dashboard Strip (#dashboardDayModeStrip)
+    const dashEl = $('#dashboardDayModeStrip');
+    if (dashEl) {
+      dashEl.innerHTML = `
+        <div class="dms-head">
+          <div class="flex-gap" style="flex-wrap:wrap;">
+            <span class="badge ${cfg.badgeClass}">${cfg.badge}</span>
+            <strong>🗓️ جدولة التمرين والوجبات لليوم</strong>
+          </div>
+          <div class="flex-gap" style="flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-primary" data-launch-workout-book="today">▶️ ابدئي تمرين اليوم</button>
+            <button type="button" class="btn btn-sm btn-mint" data-goto="kitchen" data-goto-subtab="meals">🍽️ جدول الوجبات</button>
+          </div>
+        </div>
+        <div class="dms-grid">
+          <div class="dms-box glass-card-inner">
+            <div class="dms-label">💪 وقت التمرين اليوم</div>
+            <strong class="dms-value">${cfg.workoutTitle}</strong>
+            <div class="text-muted" style="font-size:0.78rem; margin-top:3px;">${escapeHtml(workoutFocusLabel)}</div>
+          </div>
+          <div class="dms-box glass-card-inner">
+            <div class="dms-label">🍽️ إيقاع الوجبات اليوم</div>
+            <div class="dms-meals-mini">
+              ${cfg.meals.slice(0, 4).map((m) => `<span class="dms-meal-chip">${m.icon} <strong>${m.time}</strong>: ${escapeHtml(m.label)}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 2. Kitchen -> Meals Strip (#kitchenDayModeStrip)
+    const kitEl = $('#kitchenDayModeStrip');
+    if (kitEl) {
+      kitEl.innerHTML = `
+        <div class="dms-head">
+          <div class="flex-gap" style="flex-wrap:wrap;">
+            <span class="badge ${cfg.badgeClass}">${cfg.badge}</span>
+            <strong>⏰ التوقيت الذكي للوجبات حسب وضع اليوم</strong>
+          </div>
+          <span class="badge badge-sky">${cfg.workoutTitle}</span>
+        </div>
+        <p class="text-muted mb-8" style="font-size:0.81rem;">${cfg.mealIntro}</p>
+        <div class="dms-meals-timeline">
+          ${cfg.meals.map((m) => `
+            <div class="dms-meal-step glass-card-inner">
+              <span class="dms-meal-icon">${m.icon}</span>
+              <div>
+                <strong>${m.time}</strong>
+                <div class="text-muted" style="font-size:0.78rem;">${escapeHtml(m.label)}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // 3. Fitness Strip (#fitnessDayModeStrip)
+    const fitEl = $('#fitnessDayModeStrip');
+    if (fitEl) {
+      fitEl.innerHTML = `
+        <div class="dms-head">
+          <div class="flex-gap" style="flex-wrap:wrap;">
+            <span class="badge ${cfg.badgeClass}">${cfg.badge}</span>
+            <strong>⏰ توقيت تمرين اليوم الموصى به</strong>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" data-launch-workout-book="today">▶️ ابدئي تمرين اليوم الآن</button>
+        </div>
+        <div class="dms-fit-row glass-card-inner">
+          <div>
+            <strong style="font-size:0.96rem;">${cfg.workoutTitle}</strong>
+            <div class="text-muted" style="font-size:0.81rem; margin-top:3px;">${cfg.workoutDesc}</div>
+          </div>
+          <span class="badge badge-plum">${escapeHtml(workoutFocusLabel)}</span>
+        </div>
+      `;
+    }
+  };
+  App.renderDayModeSchedules = renderDayModeSchedules;
+
+  // ---- Guided Open-Book Workout Player State & Controls ----
+  let wbSession = {
+    dayKey: 'sun',
+    items: [],
+    index: 0,
+    timerSec: 45,
+    timerDefault: 45,
+    timerMode: 'work', // 'work' | 'rest'
+    intervalId: null
+  };
+
+  const stopWbTimer = () => {
+    if (wbSession.intervalId) {
+      clearInterval(wbSession.intervalId);
+      wbSession.intervalId = null;
+    }
+    if ($('#wbTimerToggleBtn')) $('#wbTimerToggleBtn').textContent = '▶ ابدئي';
+  };
+
+  const updateWbTimerUI = () => {
+    if ($('#wbTimerDisplay')) $('#wbTimerDisplay').textContent = formatTimer(wbSession.timerSec);
+    if ($('#wbTimerModeTag')) {
+      $('#wbTimerModeTag').textContent = wbSession.timerMode === 'rest' ? '😮‍💨 راحة بين المجموعات' : '⏱️ تمرين';
+      $('#wbTimerModeTag').classList.toggle('is-rest', wbSession.timerMode === 'rest');
+    }
+  };
+
+  const startWbCountdown = (seconds, mode = 'work') => {
+    stopWbTimer();
+    wbSession.timerMode = mode;
+    wbSession.timerSec = Math.max(1, Number(seconds) || 30);
+    updateWbTimerUI();
+    if ($('#wbTimerToggleBtn')) $('#wbTimerToggleBtn').textContent = '⏸️ إيقاف';
+    wbSession.intervalId = setInterval(() => {
+      wbSession.timerSec -= 1;
+      if (wbSession.timerSec <= 0) {
+        stopWbTimer();
+        wbSession.timerSec = 0;
+        updateWbTimerUI();
+        if (App.playSoftChime) App.playSoftChime();
+        if (wbSession.timerMode === 'work') {
+          showToast('✨ انتهت المجموعة! يبدأ مؤقت الراحة التلقائي (35 ثانية) 💧');
+          startWbCountdown(35, 'rest');
+        } else {
+          showToast('💪 انتهت الراحة — جاهزة للمجموعة أو التمرين التالي!');
+        }
+        return;
+      }
+      updateWbTimerUI();
+    }, 1000);
+  };
+
+  const buildWbSessionItems = (dayKey) => {
+    const f = ensureFitnessHubState();
+    const todayKey = getTodayWorkoutDayKey();
+    const cycleDay = getCycleDayNumber();
+    const isPeriodGentle = cycleDay !== null && cycleDay >= 1 && cycleDay <= 3 && dayKey === todayKey;
+    const isFamilyVisit = getActiveWeekModeKey() === 'family_visit';
+    const enabledTools = new Set(f.homeEquipment.filter((e) => e.enabled).map((e) => e.id));
+
+    let mainRaw = [];
+    if (isFamilyVisit) {
+      mainRaw = FAMILY_VISIT_EXERCISES;
+    } else if (isPeriodGentle) {
+      mainRaw = GENTLE_CYCLE_EXERCISES;
+    } else {
+      const dayAll = SVG_EXERCISES_DB.filter((ex) => ex.day === dayKey);
+      const compat = dayAll.filter((ex) => !ex.tools.length || ex.tools.every((t) => enabledTools.has(t)));
+      mainRaw = compat.length ? compat : dayAll;
+    }
+
+    const warmups = WARMUP_EXERCISES.map((ex) => ({ ...ex, phase: 'warmup' }));
+    const mains = mainRaw.map((ex) => ({ ...ex, phase: 'main' }));
+    const cooldowns = COOLDOWN_EXERCISES.map((ex) => ({ ...ex, phase: 'cooldown' }));
+    return [...warmups, ...mains, ...cooldowns];
+  };
+
+  const renderWorkoutBookPage = () => {
+    const modal = $('#workoutBookModal');
+    if (!modal) return;
+    const spread = $('#wbBookSpread');
+    const completeEl = $('#wbCompleteScreen');
+    const bottomBar = $('#wbBottomBar');
+    const items = wbSession.items;
+
+    if (!items.length) return;
+
+    if (wbSession.index >= items.length) {
+      stopWbTimer();
+      if (spread) spread.classList.add('hidden');
+      if (bottomBar) bottomBar.classList.add('hidden');
+      if (completeEl) completeEl.classList.remove('hidden');
+      $$('#wbPhaseStepper [data-wb-phase]').forEach((p) => {
+        p.classList.remove('active');
+        p.classList.add('done');
+      });
+      if ($('#wbPageCounter')) $('#wbPageCounter').textContent = 'مكتمل 🏆';
+      return;
+    }
+
+    if (spread) spread.classList.remove('hidden');
+    if (bottomBar) bottomBar.classList.remove('hidden');
+    if (completeEl) completeEl.classList.add('hidden');
+
+    const ex = items[wbSession.index];
+    const f = ensureFitnessHubState();
+    const diff = (f.exerciseDifficulty && f.exerciseDifficulty[ex.id]) || '';
+    const isHard = diff === 'hard';
+    const toolNameMap = new Map(f.homeEquipment.map((e) => [e.id, `${e.icon || ''} ${e.name}`]));
+
+    const phaseMeta = {
+      warmup: { label: '🌡️ المرحلة 1: الإحماء', order: 0 },
+      main: { label: '💪 المرحلة 2: التمارين الأساسية', order: 1 },
+      cooldown: { label: '🧘‍♀️ المرحلة 3: الإطالة والتهدئة', order: 2 }
+    };
+    const curPhase = phaseMeta[ex.phase] || phaseMeta.main;
+
+    $$('#wbPhaseStepper [data-wb-phase]').forEach((pill) => {
+      const pOrder = (phaseMeta[pill.dataset.wbPhase] || { order: 1 }).order;
+      pill.classList.toggle('active', pill.dataset.wbPhase === ex.phase);
+      pill.classList.toggle('done', pOrder < curPhase.order);
+    });
+
+    if ($('#wbPageCounter')) $('#wbPageCounter').textContent = `${wbSession.index + 1} / ${items.length}`;
+    if ($('#wbPhaseBadge')) $('#wbPhaseBadge').textContent = curPhase.label;
+    if ($('#wbMuscleBadge')) $('#wbMuscleBadge').textContent = `🎯 ${ex.targetMuscle || 'تناسق القوام والمرونة'}`;
+    if ($('#wbExTitle')) $('#wbExTitle').textContent = ex.name;
+
+    if ($('#wbExTools')) {
+      const tools = Array.isArray(ex.tools) ? ex.tools : [];
+      $('#wbExTools').innerHTML = tools.length
+        ? tools.map((tid) => `<span class="ex-tool-pill">${escapeHtml((toolNameMap.get(tid) || tid).split('(')[0].trim())}</span>`).join('')
+        : '<span class="ex-tool-pill">🌿 بدون أدوات</span>';
+    }
+
+    if ($('#wbSvgStage')) {
+      $('#wbSvgStage').innerHTML = buildGlowingWorkoutSvg(ex.anim || 'walk');
+    }
+    if ($('#wbVisualCaption')) {
+      $('#wbVisualCaption').textContent = ex.cue || '';
+    }
+
+    const steps = Array.isArray(ex.steps) && ex.steps.length
+      ? ex.steps
+      : [
+          ex.cue || 'اضبطي استقامة الظهر وشدّ البطن بلطف قبل البدء.',
+          'أدّي الحركة ببطء وتحكّم كامل دون اندفاع.',
+          'حافظي على الزفير الطويل في لحظة المجهود.'
+        ];
+    if ($('#wbStepsList')) {
+      $('#wbStepsList').innerHTML = steps.map((st) => `<li>${escapeHtml(st)}</li>`).join('');
+    }
+
+    const warnings = Array.isArray(ex.warnings) && ex.warnings.length
+      ? ex.warnings
+      : ['تجنّبي حبس النفس أو تقويس أسفل الظهر أثناء الأداء.', 'توقفي فوراً عند الشعور بأي ألم حاد بالمفصل.'];
+    if ($('#wbWarningsList')) {
+      $('#wbWarningsList').innerHTML = warnings.map((w) => `<li>${escapeHtml(w)}</li>`).join('');
+    }
+
+    if ($('#wbBreathTip')) {
+      $('#wbBreathTip').textContent = ex.breath || 'ازفري ببطء وطول (4 ثوانٍ) أثناء لحظة المجهود لمنع انقطاع النفس.';
+    }
+
+    const shownReps = isHard ? (ex.easyReps || `نسخة مخففة من (${ex.reps})`) : (ex.reps || '3 × 12');
+    if ($('#wbRepsText')) $('#wbRepsText').textContent = shownReps;
+
+    const adaptEl = $('#wbAdaptNote');
+    if (adaptEl) {
+      adaptEl.classList.toggle('hidden', !isHard);
+      if (isHard) {
+        adaptEl.textContent = '🤍 لأنكِ قيّمتِ هذا التمرين سابقاً بـ «صعب علي»، خفّفنا العدّات والمدة تلقائياً لراحتكِ وتدرّجكِ الآمن.';
+      }
+    }
+
+    $$('.wb-diff-btn').forEach((btn) => {
+      btn.classList.toggle('active-state', btn.dataset.wbDiff === diff);
+    });
+
+    if ($('#wbPrevBtn')) $('#wbPrevBtn').disabled = wbSession.index === 0;
+    if ($('#wbNextBtn')) {
+      $('#wbNextBtn').textContent = wbSession.index === items.length - 1
+        ? '🏆 إنهاء تمرين اليوم'
+        : '✓ أتممت التمرين ← التالي';
+    }
+
+    stopWbTimer();
+    const baseSec = Number(ex.defaultSec) || 45;
+    wbSession.timerDefault = isHard ? Math.max(20, Math.round(baseSec * 0.7)) : baseSec;
+    wbSession.timerSec = wbSession.timerDefault;
+    wbSession.timerMode = 'work';
+    updateWbTimerUI();
+  };
+
+  const openWorkoutBookPlayer = (dayKeyArg = null) => {
+    const f = ensureFitnessHubState();
+    const todayKey = getTodayWorkoutDayKey();
+    const resolvedDay = dayKeyArg && dayKeyArg !== 'today' && WORKOUT_DAY_META[dayKeyArg]
+      ? dayKeyArg
+      : (f.selectedWorkoutDay && WORKOUT_DAY_META[f.selectedWorkoutDay] && dayKeyArg !== 'today' ? f.selectedWorkoutDay : todayKey);
+
+    wbSession.dayKey = resolvedDay;
+    wbSession.items = buildWbSessionItems(resolvedDay);
+    wbSession.index = 0;
+
+    const modeKey = getActiveWeekModeKey();
+    const meta = WORKOUT_DAY_META[resolvedDay] || WORKOUT_DAY_META.sun;
+    if ($('#wbSessionTitle')) {
+      $('#wbSessionTitle').textContent = modeKey === 'family_visit'
+        ? '📖 تمرين اليوم (وضع زيارة أهلي — بدون أدوات)'
+        : `📖 تمرين ${meta.label}: ${meta.title}`;
+    }
+    if ($('#wbSessionSub')) {
+      const cfg = DAY_MODE_SCHEDULE_CONFIG[modeKey] || DAY_MODE_SCHEDULE_CONFIG.achieve;
+      $('#wbSessionSub').textContent = `${cfg.workoutTitle} • إحماء ← أساسي ← إطالة`;
+    }
+
+    const modal = $('#workoutBookModal');
+    if (modal) {
+      modal.classList.add('open');
+      renderWorkoutBookPage();
+    }
+  };
+  App.openWorkoutBook = openWorkoutBookPlayer;
+
+  const bindWorkoutBookEvents = () => {
+    const closeModal = () => {
+      stopWbTimer();
+      if ($('#workoutBookModal')) $('#workoutBookModal').classList.remove('open');
+    };
+
+    if ($('#openWorkoutBookBtn')) {
+      $('#openWorkoutBookBtn').addEventListener('click', () => {
+        const f = ensureFitnessHubState();
+        openWorkoutBookPlayer(f.selectedWorkoutDay || getTodayWorkoutDayKey());
+      });
+    }
+
+    // Delegated launch button (from Dashboard & Fitness Day-Mode Strips)
+    document.addEventListener('click', (e) => {
+      const launchBtn = e.target.closest('[data-launch-workout-book]');
+      if (!launchBtn) return;
+      openWorkoutBookPlayer(launchBtn.dataset.launchWorkoutBook || 'today');
+    });
+
+    if ($('#closeWorkoutBookBtn')) $('#closeWorkoutBookBtn').addEventListener('click', closeModal);
+    if ($('#wbFinishCloseBtn')) $('#wbFinishCloseBtn').addEventListener('click', closeModal);
+    if ($('#workoutBookModal')) {
+      $('#workoutBookModal').addEventListener('click', (e) => {
+        if (e.target === $('#workoutBookModal')) closeModal();
+      });
+    }
+
+    if ($('#wbRestartSessionBtn')) {
+      $('#wbRestartSessionBtn').addEventListener('click', () => {
+        wbSession.index = 0;
+        renderWorkoutBookPage();
+      });
+    }
+
+    if ($('#wbTimerToggleBtn')) {
+      $('#wbTimerToggleBtn').addEventListener('click', () => {
+        if (wbSession.intervalId) {
+          stopWbTimer();
+        } else {
+          startWbCountdown(wbSession.timerSec > 0 ? wbSession.timerSec : wbSession.timerDefault, wbSession.timerMode);
+        }
+      });
+    }
+    if ($('#wbTimerResetBtn')) {
+      $('#wbTimerResetBtn').addEventListener('click', () => {
+        stopWbTimer();
+        wbSession.timerMode = 'work';
+        wbSession.timerSec = wbSession.timerDefault;
+        updateWbTimerUI();
+      });
+    }
+    if ($('#wbRest30Btn')) {
+      $('#wbRest30Btn').addEventListener('click', () => startWbCountdown(30, 'rest'));
+    }
+    if ($('#wbRest45Btn')) {
+      $('#wbRest45Btn').addEventListener('click', () => startWbCountdown(45, 'rest'));
+    }
+
+    $$('.wb-diff-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const ex = wbSession.items[wbSession.index];
+        if (!ex) return;
+        const f = ensureFitnessHubState();
+        const level = btn.dataset.wbDiff || 'ok';
+        f.exerciseDifficulty[ex.id] = level;
+        saveState();
+        if (level === 'hard') {
+          showToast('🤍 تم حفظ تقييمكِ — سيُخفف النظام العدّات والمدة تلقائياً في المرات القادمة!');
+        } else if (level === 'easy') {
+          showToast('😊 رائع! لياقتكِ في تصاعد جميل ✨');
+        } else {
+          showToast('💪 ممتاز! شدة مناسبة تماماً لهدفكِ');
+        }
+        renderWorkoutBookPage();
+      });
+    });
+
+    if ($('#wbPrevBtn')) {
+      $('#wbPrevBtn').addEventListener('click', () => {
+        if (wbSession.index > 0) {
+          wbSession.index -= 1;
+          renderWorkoutBookPage();
+        }
+      });
+    }
+
+    if ($('#wbNextBtn')) {
+      $('#wbNextBtn').addEventListener('click', () => {
+        const ex = wbSession.items[wbSession.index];
+        if (ex) {
+          const f = ensureFitnessHubState();
+          const today = todayISO();
+          f.completedExercises[`${today}|${ex.id}`] = true;
+          saveState();
+          renderSvgWorkoutLibrary();
+        }
+        wbSession.index += 1;
+        renderWorkoutBookPage();
+      });
+    }
+  };
+
   App.renderWardrobe = renderWardrobe;
   App.renderOutfitEvents = renderOutfitEvents;
   App.renderEmergencyMedical = renderEmergencyMedical;
@@ -47085,6 +48625,7 @@ window.AuraApp = (() => {
   App.registerRenderer(renderHealth);
   App.registerRenderer(renderFitness);
   App.registerRenderer(renderFitnessHubV64B);
+  App.registerRenderer(renderDayModeSchedules);
   App.registerRenderer(renderWardrobe);
   App.registerRenderer(renderOutfitEvents);
   App.registerRenderer(renderEmergencyMedical);
@@ -47094,6 +48635,7 @@ window.AuraApp = (() => {
   App.registerBinder(bindOutfitEvents);
   App.registerBinder(bindEmergencyMedicalEvents);
   App.registerBinder(bindFitnessHubV64BEvents);
+  App.registerBinder(bindWorkoutBookEvents);
 })();
 ```
 
@@ -48062,13 +49604,12 @@ window.AuraSpiritual = (() => {
     isFiqhHaramFood
   };
 })();
-
 ```
 
 ## 9. sync.js
 
 - **المسار:** `sync.js`
-- **الوصف:** طبقة التخزين المحلي والمزامنة مع Supabase (SCHEMA_VERSION = 18 محفوظة بالكامل) مع دمج غير إتلافي لكافة حقول v64-C/v64-B/v64-A
+- **الوصف:** طبقة التخزين المحلي والمزامنة مع Supabase (SCHEMA_VERSION = 18 محفوظة بالكامل 100%) مع دمج غير إتلافي لكافة الحقول
 - **عدد الأسطر:** 1962 سطر | **الحجم:** 91.8 KB
 
 ```javascript
@@ -50033,17 +51574,16 @@ window.AuraSync = (() => {
     onStatusChange
   };
 })();
-
 ```
 
 ## 10. sw.js
 
 - **المسار:** `sw.js`
-- **الوصف:** ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v64-C)
+- **الوصف:** ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v65)
 - **عدد الأسطر:** 59 سطر | **الحجم:** 1.48 KB
 
 ```javascript
-const CACHE_NAME = 'auraflow-cache-v64-C';
+const CACHE_NAME = 'auraflow-cache-v65';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -50101,20 +51641,19 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
-
 ```
 
 ## 11. manifest.json
 
 - **المسار:** `manifest.json`
-- **الوصف:** إعدادات تطبيق الويب التقدمي (PWA Manifest) والأيقونات (الإصدار v64-C)
+- **الوصف:** إعدادات تطبيق الويب التقدمي (PWA Manifest) والأيقونات (الإصدار v65)
 - **عدد الأسطر:** 28 سطر | **الحجم:** 0.8 KB
 
 ```json
 {
   "name": "AuraFlow",
   "short_name": "AuraFlow",
-  "version": "v64-C",
+  "version": "v65",
   "description": "لوحة تحكم شخصية تفاعلية بنظام الزجاج السائل (Liquid Glass) باللغة العربية لإدارة اليوم، الأهداف، القطة، المالية، المطبخ، الصحة، الأجهزة، واللياقة.",
   "start_url": "./index.html",
   "display": "standalone",
@@ -50138,5 +51677,4 @@ self.addEventListener('fetch', (event) => {
     }
   ]
 }
-
 ```

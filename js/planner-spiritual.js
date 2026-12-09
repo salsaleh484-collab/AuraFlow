@@ -1377,8 +1377,8 @@
       const activeMeta = STUDY_TRACK_META[studyState.activeTrack] || STUDY_TRACK_META.all;
       $('#studyTrackDescStrip').innerHTML = `<span>${activeMeta.icon} <strong>${escapeHtml(activeMeta.label)}:</strong> ${escapeHtml(activeMeta.desc)}</span>`;
     }
-    $$('#studyBentoGrid > [data-study-track]').forEach((card) => {
-      // v64-A: Sub-tabs control visibility in #tab-academy; never conflict with study-card-hidden
+    $$('#tab-academy [data-study-track]').forEach((card) => {
+      // v65: Sub-tab views control visibility in #tab-academy; never conflict with study-card-hidden
       card.classList.remove('study-card-hidden');
     });
 

@@ -1778,6 +1778,11 @@ window.AuraApp = (() => {
         }
       }
     }
+
+    // v65: Sync Day-Mode Workout & Meal Schedule Strips across Dashboard, Kitchen & Fitness
+    if (App.renderDayModeSchedules) {
+      App.renderDayModeSchedules();
+    }
   };
   App.applyModes = applyModes;
 
@@ -1800,7 +1805,8 @@ window.AuraApp = (() => {
     fitness: 'health',
     career: 'academy',
     vault: 'daily',
-    wardrobe: 'kitchen'
+    wardrobe: 'kitchen',
+    devices: 'home'
   };
   const ALIAS_DEFAULT_SUBTAB = {
     spiritual: 'worship',
@@ -1808,7 +1814,8 @@ window.AuraApp = (() => {
     shopping: 'groceries',
     fitness: 'fitness',
     vault: 'goals',
-    wardrobe: 'groceries'
+    wardrobe: 'groceries',
+    devices: 'devices'
   };
 
   let navStateCache = { activeTab: 'dashboard', activeSubTabs: { ...DEFAULT_SUBTABS } };
@@ -1848,9 +1855,23 @@ window.AuraApp = (() => {
       btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
     });
 
-    $$(`#tab-${targetTab} [data-subtab]`).forEach((el) => {
-      el.classList.toggle('subtab-hidden', el.dataset.subtab !== chosen);
-    });
+    // v65: Isolated <div class="subtab-view" data-subtab-panel="..."> containers (zero bleed/duplication)
+    const panels = $$(`#tab-${targetTab} > .subtab-view[data-subtab-panel]`);
+    if (panels.length) {
+      panels.forEach((panel) => {
+        const isAct = panel.dataset.subtabPanel === chosen;
+        panel.classList.toggle('active', isAct);
+        panel.setAttribute('aria-hidden', isAct ? 'false' : 'true');
+      });
+      // Ensure no stale subtab-hidden class hides cards inside active panel
+      $$(`#tab-${targetTab} .subtab-view [data-subtab]`).forEach((el) => {
+        el.classList.remove('subtab-hidden');
+      });
+    } else {
+      $$(`#tab-${targetTab} [data-subtab]`).forEach((el) => {
+        el.classList.toggle('subtab-hidden', el.dataset.subtab !== chosen);
+      });
+    }
 
     navStateCache.activeSubTabs[targetTab] = chosen;
     if (persist) saveNavState();

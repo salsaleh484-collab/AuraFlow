@@ -1,7 +1,7 @@
 {
   "name": "AuraFlow",
   "short_name": "AuraFlow",
-  "version": "v64-C",
+  "version": "v65",
   "description": "لوحة تحكم شخصية تفاعلية بنظام الزجاج السائل (Liquid Glass) باللغة العربية لإدارة اليوم، الأهداف، القطة، المالية، المطبخ، الصحة، الأجهزة، واللياقة.",
   "start_url": "./index.html",
   "display": "standalone",

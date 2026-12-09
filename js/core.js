@@ -228,7 +228,13 @@ window.AuraApp = (() => {
         { id: 'gb-2', text: 'شاحن الآيباد والسلك 🔌', done: false },
         { id: 'gb-3', text: 'مرطب اليدين والشفاه 🧴', done: false },
         { id: 'gb-4', text: 'مغلفات منتجات الرشاقة السعيدة 🌿', done: false }
-      ]
+      ],
+      warrantiesData: {
+        acLastCleaned: '',
+        acNextDue: '',
+        warranties: [],
+        technicians: []
+      }
     },
 
     // Flexible Daily Routine, Supplements & Pinned Medical Reminders
@@ -326,6 +332,7 @@ window.AuraApp = (() => {
 
     // Finance: Dual Wallet (SAR) & Reverse Tamara (4-Month Pre-Saving)
     finance: {
+      showHouseholdBudget: false, // مخفية افتراضياً لإظهار محفظتي الخاصة فقط مع زر تبديل سريع
       pctEssentials: 50,
       pctSavings: 30,
       pctTreat: 20,
@@ -378,10 +385,30 @@ window.AuraApp = (() => {
         ],
         envelopes: [
           { id: 'env-groceries', name: '🥗 المقاضي', limit: 1500, spent: 0 },
-          { id: 'env-cleaning', name: '🧴 المنظفات', limit: 300, spent: 0 },
           { id: 'env-outing', name: '☕🍽️ المطاعم والترفيه المشترك', limit: 800, spent: 0 },
-          { id: 'env-guests', name: '🫖🎁 الضيافة', limit: 400, spent: 0 }
-        ]
+          { id: 'env-cleaning', name: '🧴🫖 المنظفات والضيافة', limit: 500, spent: 0 },
+          { id: 'env-savings', name: '🛡️ الادخار والطوارئ', limit: 500, spent: 0 }
+        ],
+        installments: [],
+        jameyaList: []
+      },
+      personalWallet: {
+        allowanceBalance: 0,
+        allowanceReceivedMonth: '',
+        personalIncomeBalance: 0,
+        personalIncomeLog: [],
+        cashVaultBalance: 0,
+        cashVaultLog: [],
+        wardrobeFund: {
+          balance: 0,
+          reserved: 0,
+          log: []
+        },
+        socialEventsFund: {
+          balance: 0,
+          spent: 0,
+          log: []
+        }
       }
     },
 
@@ -881,7 +908,16 @@ window.AuraApp = (() => {
           available: true
         }
       ],
-      specialistPlansArchive: []
+      specialistPlansArchive: [],
+      emergencyMedical: {
+        bloodType: '',
+        urticariaMeds: 'مضاد الهيستامين المعتمد عند اللزوم',
+        eczemaMeds: 'مرطب حاجز البشرة الطبي الخالي من العطور',
+        avoidances: 'العطور القوية (Fragrance/Parfum)، الكحول المجفف، الصابون القلوي (SLS)',
+        emergencyContactName: '',
+        emergencyContactPhone: '',
+        notes: ''
+      }
     },
 
     // Art & DIY Crafts Studio (Passion Revival)
@@ -937,9 +973,10 @@ window.AuraApp = (() => {
       appointments: []
     },
 
-    // Wardrobe & Makeup Shopping/Renewal, Closet Audit & Weekend Bag
+    // Wardrobe & Makeup Shopping/Renewal, Outfit Events Planner, Closet Audit & Weekend Bag
     wardrobe: {
       outfits: [],
+      outfitEvents: [],
       shoppingRenewals: [],
       closetAudit: [],
       weekendBag: [
@@ -1071,7 +1108,92 @@ window.AuraApp = (() => {
         { id: 'mom-v56-6', text: '🎨 تصميم كرت العناية وكرت الإهداء وبوستر الإطلاق في مصمم الإعلانات (20 د)', category: '📸 التصوير والمحتوى البصري', axis: 'photo', dayOrTime: '20 د', minutes: 20, done: false },
         { id: 'mom-v56-7', text: '🧪 إجراء اختبار طلب تجريبي كامل (سلة ← إدارة ← ورشة) قبل الإطلاق الرسمي (15 د)', category: '🚀 المراجعة النهائية والإطلاق', axis: 'launch', dayOrTime: '15 د', minutes: 15, done: false }
       ],
-      coursesList: []
+      coursesList: [
+        {
+          id: 'cr-1-reels-canva',
+          title: 'التصوير والمونتاج التجاري للمنتجات (Reels & Canva)',
+          track: 'momStore',
+          platform: 'YouTube / منصات حرة',
+          url: '',
+          duration: 'المرحلة 1 • أثر فوري للمتجر',
+          strategyStage: 'free_flow',
+          trialStartDate: '',
+          progress: 0,
+          createdAt: ''
+        },
+        {
+          id: 'cr-2-excel-cogs',
+          title: 'تحليل التكاليف والمبيعات بـ Excel المتقدم',
+          track: 'momStore',
+          platform: 'Coursera',
+          url: '',
+          duration: 'المرحلة 1 • حساب COGS وهوامش الربح',
+          strategyStage: 'audit',
+          trialStartDate: '',
+          progress: 0,
+          createdAt: ''
+        },
+        {
+          id: 'cr-3-powerbi-sql',
+          title: 'تحليل البيانات وبناء لوحات المؤشرات (Power BI & SQL)',
+          track: 'certificates',
+          platform: 'Coursera',
+          url: '',
+          duration: 'المرحلة 2 • التحليل والبيانات',
+          strategyStage: 'audit',
+          trialStartDate: '',
+          progress: 0,
+          createdAt: ''
+        },
+        {
+          id: 'cr-4-python-data',
+          title: 'أساسيات Python لتحليل البيانات',
+          track: 'certificates',
+          platform: 'DataCamp / W3Schools / MDN',
+          url: '',
+          duration: 'المرحلة 2 • أتمتة التقارير والتحليل',
+          strategyStage: 'audit',
+          trialStartDate: '',
+          progress: 0,
+          createdAt: ''
+        },
+        {
+          id: 'cr-5-pmp-hadaf',
+          title: 'شهادة إدارة المشاريع الاحترافية (PMP — مدعومة من هدف)',
+          track: 'certificates',
+          platform: 'هدف / طاقات',
+          url: '',
+          duration: 'المرحلة 3 • 35 ساعة تدريبية',
+          strategyStage: 'hadaf_exam',
+          trialStartDate: '',
+          progress: 0,
+          createdAt: ''
+        },
+        {
+          id: 'cr-6-cognitive-qiyas',
+          title: 'الاستعداد لاختبار القدرات المعرفية (كمي ولفظي واستدلالي)',
+          track: 'certificates',
+          platform: 'قياس / تجميعات القدرات',
+          url: '',
+          duration: 'المرحلة 3 • رفع نقاط جدارات',
+          strategyStage: 'exam_prep',
+          trialStartDate: '',
+          progress: 0,
+          createdAt: ''
+        },
+        {
+          id: 'cr-7-english-step',
+          title: 'تطوير التحدث والكتابة بالإنجليزية + اختبار STEP',
+          track: 'languages',
+          platform: 'قياس / تجميعات القدرات',
+          url: '',
+          duration: 'المرحلة 3 • اللغات والممارسة',
+          strategyStage: 'free_flow',
+          trialStartDate: '',
+          progress: 0,
+          createdAt: ''
+        }
+      ]
     },
 
     // Husband Corner & Weekly Touches of Care
@@ -1106,6 +1228,9 @@ window.AuraApp = (() => {
 
     // End-of-Day Reflection Reviews
     endOfDayReviews: [],
+
+    // Milestones & Achievements Archive (v62)
+    milestonesArchive: [],
 
     // Smart Collapsible Cards State
     collapsedCards: {}
@@ -2327,7 +2452,13 @@ window.AuraApp = (() => {
     'babyFoundBoxCard',
     'husbandCornerCard',
     'goBagCard',
-    'householdBudgetCard'
+    'householdBudgetCard',
+    'personalWalletCard',
+    'outfitEventsCard',
+    'emergencyMedicalCard',
+    'homeWarrantiesCard',
+    'milestonesArchiveCard',
+    'careerRoadmapCard'
   ];
 
   const ensureCollapsedCardsState = () => {
@@ -2671,6 +2802,81 @@ window.AuraApp = (() => {
           ${catTxt ? `<span class="badge badge-plum">${catTxt}</span>` : ''}
           ${surplusHtml}
           <span class="fold-summary-text">صرف الأظرف: ${envSpent.toLocaleString('ar-SA')} / ${envLimit.toLocaleString('ar-SA')} ر.س</span>
+        </div>`;
+    }
+
+    if (cardId === 'personalWalletCard') {
+      const pw = (App.state.finance && App.state.finance.personalWallet) || {};
+      const allow = Math.max(0, Number(pw.allowanceBalance) || 0);
+      const pers = Math.max(0, Number(pw.personalIncomeBalance) || 0);
+      const cash = Math.max(0, Number(pw.cashVaultBalance) || 0);
+      const ward = Math.max(0, Number(pw.wardrobeFund && pw.wardrobeFund.balance) || 0);
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-peach">🌸 مصروفي: ${allow.toLocaleString('ar-SA')} ر.س</span>
+          <span class="badge badge-plum">💎 دخلي الخاص: ${pers.toLocaleString('ar-SA')} ر.س</span>
+          <span class="badge badge-mint">💵 الكاش الورقي: ${cash.toLocaleString('ar-SA')} ر.س</span>
+          <span class="badge badge-gold">👗 صندوق الملابس: ${ward.toLocaleString('ar-SA')} ر.س</span>
+        </div>`;
+    }
+
+    if (cardId === 'outfitEventsCard') {
+      const evs = (App.state.wardrobe && Array.isArray(App.state.wardrobe.outfitEvents)) ? App.state.wardrobe.outfitEvents : [];
+      const upcoming = evs.filter((e) => e && e.date).sort((a, b) => a.date.localeCompare(b.date));
+      const next = upcoming[0] || evs[0];
+      if (!next) {
+        return `<div class="fold-summary-main"><span class="badge badge-plum">👗✨ 0 مناسبات قادمة</span><span class="fold-summary-text">أضيفي مناسبتكِ القادمة لتنسيق الأوتفيت وحساب القطع الناقصة</span></div>`;
+      }
+      const missingPieces = (next.pieces || []).filter((p) => p && p.status === 'buy');
+      const missingCost = missingPieces.reduce((s, p) => s + Math.max(0, Number(p.price) || 0), 0);
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-plum">${evs.length} مناسبات</span>
+          <span class="fold-summary-text"><strong>القادمة:</strong> ${escapeHtml(next.title)} (${escapeHtml(next.date || 'قريباً')})</span>
+          <span class="badge ${missingPieces.length ? 'badge-gold' : 'badge-mint'}">${missingPieces.length ? `${missingPieces.length} قطع ناقصة (${missingCost.toLocaleString('ar-SA')} ر.س)` : '✅ الأوتفيت مكتمل'}</span>
+        </div>`;
+    }
+
+    if (cardId === 'emergencyMedicalCard') {
+      const em = (App.state.health && App.state.health.emergencyMedical) || {};
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-rose">🩸 الفصيلة: ${escapeHtml(em.bloodType || 'غير محددة')}</span>
+          <span class="fold-summary-text">${escapeHtml(em.urticariaMeds || 'أدوية الأرتيكاريا والإكزيما المعتمدة')}</span>
+          ${em.emergencyContactPhone ? `<span class="badge badge-sky">📞 ${escapeHtml(em.emergencyContactPhone)}</span>` : ''}
+        </div>`;
+    }
+
+    if (cardId === 'homeWarrantiesCard') {
+      const wd = (App.state.home && App.state.home.warrantiesData) || {};
+      const wCount = Array.isArray(wd.warranties) ? wd.warranties.length : 0;
+      const tCount = Array.isArray(wd.technicians) ? wd.technicians.length : 0;
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-sky">🛡️ ${wCount} ضمانات</span>
+          <span class="badge badge-mint">🔧 ${tCount} فنيون موثوقون</span>
+          ${wd.acLastCleaned ? `<span class="fold-summary-text">❄️ آخر تنظيف مكيفات: ${escapeHtml(wd.acLastCleaned)}</span>` : '<span class="fold-summary-text">مرجع صامت للضمانات وصيانة البيت</span>'}
+        </div>`;
+    }
+
+    if (cardId === 'milestonesArchiveCard') {
+      const ms = Array.isArray(App.state.milestonesArchive) ? App.state.milestonesArchive : [];
+      const latest = ms[0];
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-gold">🏆 ${ms.length} محطة وإنجاز</span>
+          ${latest ? `<span class="fold-summary-text"><strong>آخر محطة:</strong> ${escapeHtml(latest.title)}</span>` : '<span class="fold-summary-text">أرشيف دافئ لمحطاتكِ الجميلة وإنجازات العام ✨</span>'}
+        </div>`;
+    }
+
+    if (cardId === 'careerRoadmapCard') {
+      const courses = (App.state.study && Array.isArray(App.state.study.coursesList)) ? App.state.study.coursesList : [];
+      const completed = courses.filter((c) => c && (c.strategyStage === 'completed' || Number(c.progress) >= 100)).length;
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-gold">🗺️ 3 مراحل متدرجة</span>
+          <span class="fold-summary-text">المتجر (Reels & Excel) ← البيانات (Power BI & Python) ← الشهادات (PMP، القدرات، STEP)</span>
+          <span class="badge badge-mint">${completed} / ${courses.length} دورة مكتملة</span>
         </div>`;
     }
 

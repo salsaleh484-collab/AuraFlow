@@ -1121,7 +1121,43 @@
     if (!Array.isArray(hb.envelopes)) {
       hb.envelopes = defHb.envelopes.map((env) => ({ ...env }));
     }
+    if (!Array.isArray(hb.installments)) {
+      hb.installments = [];
+    }
+    if (!Array.isArray(hb.jameyaList)) {
+      hb.jameyaList = [];
+    }
     return hb;
+  };
+
+  const ensurePersonalWalletState = () => {
+    if (!App.state.finance || typeof App.state.finance !== 'object') {
+      App.state.finance = defaultState().finance;
+    }
+    const defPw = defaultState().finance.personalWallet;
+    if (!App.state.finance.personalWallet || typeof App.state.finance.personalWallet !== 'object') {
+      App.state.finance.personalWallet = JSON.parse(JSON.stringify(defPw));
+    }
+    const pw = App.state.finance.personalWallet;
+    pw.allowanceBalance = Math.max(0, Number(pw.allowanceBalance) || 0);
+    pw.allowanceReceivedMonth = typeof pw.allowanceReceivedMonth === 'string' ? pw.allowanceReceivedMonth : '';
+    pw.personalIncomeBalance = Math.max(0, Number(pw.personalIncomeBalance) || 0);
+    if (!Array.isArray(pw.personalIncomeLog)) pw.personalIncomeLog = [];
+    pw.cashVaultBalance = Math.max(0, Number(pw.cashVaultBalance) || 0);
+    if (!Array.isArray(pw.cashVaultLog)) pw.cashVaultLog = [];
+    if (!pw.wardrobeFund || typeof pw.wardrobeFund !== 'object') {
+      pw.wardrobeFund = { balance: 0, reserved: 0, log: [] };
+    }
+    pw.wardrobeFund.balance = Math.max(0, Number(pw.wardrobeFund.balance) || 0);
+    pw.wardrobeFund.reserved = Math.max(0, Number(pw.wardrobeFund.reserved) || 0);
+    if (!Array.isArray(pw.wardrobeFund.log)) pw.wardrobeFund.log = [];
+    if (!pw.socialEventsFund || typeof pw.socialEventsFund !== 'object') {
+      pw.socialEventsFund = { balance: 0, spent: 0, log: [] };
+    }
+    pw.socialEventsFund.balance = Math.max(0, Number(pw.socialEventsFund.balance) || 0);
+    pw.socialEventsFund.spent = Math.max(0, Number(pw.socialEventsFund.spent) || 0);
+    if (!Array.isArray(pw.socialEventsFund.log)) pw.socialEventsFund.log = [];
+    return pw;
   };
 
   const getPeriodicCareMonthlyTotal = () => {
@@ -1170,7 +1206,34 @@
 
     const periodicCare = getPeriodicCareMonthlyTotal();
     const periodicTotal = sinkingMonthlyTotal + periodicCare.total;
-    const fixedAndPeriodicTotal = fixedTotal + periodicTotal;
+
+    // Active Installments (exclude completed where paidCount >= totalCount)
+    const installments = hb.installments || [];
+    let activeInstallmentsTotal = 0;
+    let activeInstallmentsCount = 0;
+    installments.forEach((inst) => {
+      const totalC = Math.max(1, parseInt(inst.totalCount, 10) || 1);
+      const paidC = Math.max(0, parseInt(inst.paidCount, 10) || 0);
+      if (paidC < totalC) {
+        activeInstallmentsTotal += Math.max(0, Number(inst.monthlyAmount) || 0);
+        activeInstallmentsCount += 1;
+      }
+    });
+
+    // Active Jameya (payment continues until paidMonths >= totalMonths even if payout received!)
+    const jameyaList = hb.jameyaList || [];
+    let activeJameyaTotal = 0;
+    let activeJameyaCount = 0;
+    jameyaList.forEach((jm) => {
+      const totalM = Math.max(1, parseInt(jm.totalMonths, 10) || 1);
+      const paidM = Math.max(0, parseInt(jm.paidMonths, 10) || 0);
+      if (paidM < totalM) {
+        activeJameyaTotal += Math.max(0, Number(jm.monthlyAmount) || 0);
+        activeJameyaCount += 1;
+      }
+    });
+
+    const fixedAndPeriodicTotal = fixedTotal + periodicTotal + activeInstallmentsTotal + activeJameyaTotal;
 
     const envs = hb.envelopes || [];
     const envelopesLimitTotal = envs.reduce((s, e) => s + Math.max(0, Number(e.limit) || 0), 0);
@@ -1179,6 +1242,7 @@
     const wifeAllowance = Math.max(0, Number(hb.wifeAllowance) || 0);
     const allowanceAndEnvelopesTotal = envelopesLimitTotal + wifeAllowance;
 
+    const netForEnvelopes = Math.max(0, Math.round(totalIncome - fixedAndPeriodicTotal - wifeAllowance));
     const freeSurplus = Math.round(totalIncome - fixedAndPeriodicTotal - allowanceAndEnvelopesTotal);
 
     return {
@@ -1193,11 +1257,16 @@
       sinkingMonthlyTotal,
       periodicCare,
       periodicTotal,
+      activeInstallmentsTotal,
+      activeInstallmentsCount,
+      activeJameyaTotal,
+      activeJameyaCount,
       fixedAndPeriodicTotal,
       envelopesLimitTotal,
       envelopesSpentTotal,
       wifeAllowance,
       allowanceAndEnvelopesTotal,
+      netForEnvelopes,
       freeSurplus
     };
   };
@@ -1205,7 +1274,7 @@
   const updateHouseholdBudgetKpis = () => {
     if (!$('#householdBudgetCard')) return;
     const m = computeHouseholdBudgetMetrics();
-    const fmt = (n) => `${Math.round(n).toLocaleString('ar-SA')} ر.س`;
+    const fmt = (n) => `${Math.max(0, Math.round(n)).toLocaleString('ar-SA')} ر.س`;
 
     if ($('#hbTotalIncomeSub')) {
       $('#hbTotalIncomeSub').textContent =
@@ -1224,7 +1293,7 @@
 
     if ($('#hbFixedAndPeriodicVal')) $('#hbFixedAndPeriodicVal').textContent = fmt(m.fixedAndPeriodicTotal);
     if ($('#hbFixedAndPeriodicSub')) {
-      $('#hbFixedAndPeriodicSub').textContent = `ثابتة: ${Math.round(m.fixedTotal).toLocaleString('ar-SA')} (${m.fixedPaidCount}/${m.fixedTotalCount}) + دورية: ${Math.round(m.periodicTotal).toLocaleString('ar-SA')} ر.س`;
+      $('#hbFixedAndPeriodicSub').textContent = `أقساط: ${Math.round(m.activeInstallmentsTotal).toLocaleString('ar-SA')} • جمعيات: ${Math.round(m.activeJameyaTotal).toLocaleString('ar-SA')} • فواتير ودوري: ${Math.round(m.fixedTotal + m.periodicTotal).toLocaleString('ar-SA')} ر.س`;
     }
 
     if ($('#hbAllowanceAndEnvelopesVal')) $('#hbAllowanceAndEnvelopesVal').textContent = fmt(m.allowanceAndEnvelopesTotal);
@@ -1232,12 +1301,18 @@
       $('#hbAllowanceAndEnvelopesSub').textContent = `مصروفي: ${Math.round(m.wifeAllowance).toLocaleString('ar-SA')} + أظرف: ${Math.round(m.envelopesLimitTotal).toLocaleString('ar-SA')} ر.س`;
     }
 
+    if ($('#hbNetForEnvelopesVal')) {
+      $('#hbNetForEnvelopesVal').textContent = m.baseSalary === 0 && m.sideIncome === 0
+        ? 'بانتظار إدخال الراتب'
+        : fmt(m.netForEnvelopes);
+    }
+
     const surplusValEl = $('#hbFreeSurplusVal');
     const surplusTile = $('#hbSurplusTile');
     const surplusBadge = $('#hbFreeSurplusBadge');
     if (m.baseSalary === 0) {
       if (surplusValEl) {
-        surplusValEl.textContent = '✨ أدخلي راتب زوجكِ الأساسي لحساب المتبقي';
+        surplusValEl.textContent = '✨ أدخلي راتب زوجكِ لحساب التوزيع تلقائياً';
         surplusValEl.classList.add('is-calm-msg');
       }
       if (surplusTile) {
@@ -1249,28 +1324,28 @@
         surplusBadge.textContent = 'بانتظار الراتب الأساسي 🤍';
       }
     } else {
+      // Zero scary negative numbers: show calm non-negative net or gentle guidance
       if (surplusValEl) {
-        surplusValEl.textContent = fmt(m.freeSurplus);
+        surplusValEl.textContent = m.freeSurplus >= 0 ? fmt(m.freeSurplus) : fmt(m.netForEnvelopes);
         surplusValEl.classList.remove('is-calm-msg');
       }
       if (surplusTile) {
-        surplusTile.classList.remove('is-calm');
-        surplusTile.classList.toggle('is-positive', m.freeSurplus >= 0);
-        surplusTile.classList.toggle('is-negative', m.freeSurplus < 0);
+        surplusTile.classList.remove('is-calm', 'is-negative');
+        surplusTile.classList.add('is-positive');
       }
       if (surplusBadge) {
         if (m.freeSurplus >= 0) {
           surplusBadge.className = 'badge badge-mint';
-          surplusBadge.textContent = 'متبقي إيجابي للادخار ✨';
+          surplusBadge.textContent = 'فائض إيجابي للادخار ✨';
         } else {
-          surplusBadge.className = 'badge badge-rose';
-          surplusBadge.textContent = `تجاوز الدخل بـ ${Math.abs(m.freeSurplus).toLocaleString('ar-SA')} ر.س 🤍`;
+          surplusBadge.className = 'badge badge-gold';
+          surplusBadge.textContent = `اضغطي التوزيع التلقائي لضبط السقوف (${Math.abs(m.freeSurplus).toLocaleString('ar-SA')} ر.س) 🤍`;
         }
       }
     }
 
     if ($('#hbGroupsSummaryBadge')) {
-      $('#hbGroupsSummaryBadge').textContent = `إجمالي الالتزامات والمخصصات: ${fmt(m.fixedAndPeriodicTotal)}`;
+      $('#hbGroupsSummaryBadge').textContent = `إجمالي الالتزامات النشطة: ${fmt(m.fixedAndPeriodicTotal)}`;
     }
     if ($('#hbEnvelopesSummaryBadge')) {
       $('#hbEnvelopesSummaryBadge').textContent = `المصروف: ${Math.round(m.envelopesSpentTotal).toLocaleString('ar-SA')} / السقف: ${Math.round(m.envelopesLimitTotal).toLocaleString('ar-SA')} ر.س`;
@@ -1510,7 +1585,138 @@
           </div>
         </details>`;
 
-      groupsContainer.innerHTML = fixedGroupsHtml + periodicGroupHtml;
+      // Group 0a: Smart Installments (`hb.installments`)
+      const instList = hb.installments || [];
+      const instOpen = hbOpenGroups.has('hb-group-installments');
+      const instItemsHtml = instList.length
+        ? instList
+            .map((inst) => {
+              const totalC = Math.max(1, parseInt(inst.totalCount, 10) || 1);
+              const paidC = Math.max(0, parseInt(inst.paidCount, 10) || 0);
+              const done = paidC >= totalC;
+              const remainC = Math.max(0, totalC - paidC);
+              const pct = Math.min(100, Math.round((paidC / totalC) * 100));
+              return `
+          <div class="hb-sf-card ${done ? 'is-ready' : ''}">
+            <div class="flex-between" style="gap:8px; flex-wrap:wrap;">
+              <strong>💳 ${escapeHtml(inst.name)}</strong>
+              <div class="flex-gap">
+                <span class="badge ${done ? 'badge-mint' : 'badge-gold'}">${done ? '🎉 مكتمل (مستبعد من الالتزامات)' : `${Number(inst.monthlyAmount || 0).toLocaleString('ar-SA')} ر.س / شهر`}</span>
+                <button type="button" class="btn btn-sm" data-hb-del-inst="${escapeHtml(String(inst.id))}" title="حذف القسط">✕</button>
+              </div>
+            </div>
+            <div class="flex-between" style="font-size:0.8rem;">
+              <span class="text-muted">المسدد: <strong>${paidC}</strong> / ${totalC} أقساط ${done ? '' : `(متبقي ${remainC})`}</span>
+              <strong>${pct}%</strong>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              ${
+                done
+                  ? '<span class="badge badge-mint">🎉 تم سداد جميع الأقساط بنجاح!</span>'
+                  : `<button type="button" class="btn btn-sm btn-mint" data-hb-pay-inst="${escapeHtml(String(inst.id))}">✓ سداد قسط الشهر</button>`
+              }
+            </div>
+          </div>`;
+            })
+            .join('')
+        : '<p class="text-muted" style="font-size:0.82rem;">لا توجد أقساط مسجلة حالياً — أضيفي أي قسط شهري لتتبّع عدّاده الذكي 💳</p>';
+
+      const installmentsGroupHtml = `
+        <details class="hb-group-details" data-hb-group-key="hb-group-installments" ${instOpen ? 'open' : ''}>
+          <summary class="hb-group-summary">
+            <div class="hb-group-summary-title">
+              <span class="hb-group-chevron" aria-hidden="true">▾</span>
+              <strong>💳 الأقساط بعدّاد ذكي</strong>
+            </div>
+            <div class="hb-group-summary-meta">
+              <span class="badge badge-gold">${Math.round(m.activeInstallmentsTotal).toLocaleString('ar-SA')} ر.س / شهر</span>
+              <span class="badge badge-sky">${m.activeInstallmentsCount} نشط / ${instList.length} إجمالي</span>
+            </div>
+          </summary>
+          <div class="hb-group-body">
+            <div class="hb-sinking-list mb-10">${instItemsHtml}</div>
+            <div class="hb-add-row">
+              <input type="text" placeholder="اسم القسط (مثلاً: سيارة، جوال...)" data-hb-new-inst-name />
+              <input type="number" min="1" step="50" placeholder="القسط الشهري" class="hb-mini-num" data-hb-new-inst-amt />
+              <input type="number" min="1" max="120" placeholder="إجمالي الأقساط" class="hb-mini-num" data-hb-new-inst-total />
+              <input type="number" min="0" max="120" value="0" placeholder="المسدد" class="hb-micro-num" data-hb-new-inst-paid title="عدد الأقساط المسددة سابقاً" />
+              <button type="button" class="btn btn-sm btn-primary" data-hb-add-inst>+ إضافة قسط</button>
+            </div>
+          </div>
+        </details>`;
+
+      // Group 0b: Jameya Full Cycle (`hb.jameyaList`)
+      const jmList = hb.jameyaList || [];
+      const jmOpen = hbOpenGroups.has('hb-group-jameya');
+      const jmItemsHtml = jmList.length
+        ? jmList
+            .map((jm) => {
+              const totalM = Math.max(1, parseInt(jm.totalMonths, 10) || 1);
+              const paidM = Math.max(0, parseInt(jm.paidMonths, 10) || 0);
+              const finished = paidM >= totalM;
+              const remainM = Math.max(0, totalM - paidM);
+              const pct = Math.min(100, Math.round((paidM / totalM) * 100));
+              return `
+          <div class="hb-sf-card ${finished ? 'is-ready' : ''}">
+            <div class="flex-between" style="gap:8px; flex-wrap:wrap;">
+              <strong>🤝 ${escapeHtml(jm.name)}</strong>
+              <div class="flex-gap" style="flex-wrap:wrap;">
+                ${jm.received ? '<span class="badge badge-mint">🎉 تم الاستلام</span>' : ''}
+                <span class="badge ${finished ? 'badge-mint' : 'badge-plum'}">${finished ? '✓ مكتملة الدورة' : `${Number(jm.monthlyAmount || 0).toLocaleString('ar-SA')} ر.س / شهر`}</span>
+                <button type="button" class="btn btn-sm" data-hb-del-jm="${escapeHtml(String(jm.id))}" title="حذف الجمعية">✕</button>
+              </div>
+            </div>
+            <div class="text-muted" style="font-size:0.79rem;">
+              مبلغ الاستلام: <strong class="text-gold">${Number(jm.payoutAmount || 0).toLocaleString('ar-SA')} ر.س</strong>${jm.payoutMonth ? ` • شهر الاستلام: <strong>${escapeHtml(jm.payoutMonth)}</strong>` : ''}
+            </div>
+            <div class="flex-between" style="font-size:0.8rem;">
+              <span class="text-muted">المدفوع: <strong>${paidM}</strong> / ${totalM} أشهر ${finished ? '(انتهت الدورة بالكامل)' : `(متبقي ${remainM} شهر${jm.received ? ' — يستمر القسط حتى نهاية الدورة' : ''})`}</span>
+              <strong>${pct}%</strong>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              ${
+                finished
+                  ? '<span class="badge badge-mint">🎉 اكتملت جميع دفعات الجمعية!</span>'
+                  : `<button type="button" class="btn btn-sm btn-mint" data-hb-pay-jm="${escapeHtml(String(jm.id))}">✓ سداد شهر جديد</button>`
+              }
+              <button type="button" class="btn btn-sm ${jm.received ? 'btn-sky' : 'btn-gold'}" data-hb-receive-jm="${escapeHtml(String(jm.id))}">
+                ${jm.received ? '↺ إلغاء علامة الاستلام' : '🎉 تم الاستلام'}
+              </button>
+            </div>
+          </div>`;
+            })
+            .join('')
+        : '<p class="text-muted" style="font-size:0.82rem;">لا توجد جمعيات مسجلة حالياً — أضيفي جمعيتكِ لمتابعة الأشهر المدفوعة وشهر الاستلام 🤝</p>';
+
+      const jameyaGroupHtml = `
+        <details class="hb-group-details" data-hb-group-key="hb-group-jameya" ${jmOpen ? 'open' : ''}>
+          <summary class="hb-group-summary">
+            <div class="hb-group-summary-title">
+              <span class="hb-group-chevron" aria-hidden="true">▾</span>
+              <strong>🤝 الجمعيات بدورة كاملة</strong>
+            </div>
+            <div class="hb-group-summary-meta">
+              <span class="badge badge-plum">${Math.round(m.activeJameyaTotal).toLocaleString('ar-SA')} ر.س / شهر</span>
+              <span class="badge badge-sky">${m.activeJameyaCount} جارية / ${jmList.length} إجمالي</span>
+            </div>
+          </summary>
+          <div class="hb-group-body">
+            <div class="hb-sinking-list mb-10">${jmItemsHtml}</div>
+            <div class="hb-add-row">
+              <input type="text" placeholder="اسم الجمعية (مثلاً: جمعية الأهل)" data-hb-new-jm-name />
+              <input type="number" min="1" step="50" placeholder="القسط الشهري" class="hb-mini-num" data-hb-new-jm-amt />
+              <input type="number" min="1" max="60" placeholder="المدة (أشهر)" class="hb-micro-num" data-hb-new-jm-months />
+              <input type="number" min="0" max="60" value="0" placeholder="المدفوع" class="hb-micro-num" data-hb-new-jm-paid title="الأشهر المدفوعة سابقاً" />
+              <input type="number" min="0" step="100" placeholder="مبلغ الاستلام" class="hb-mini-num" data-hb-new-jm-payout />
+              <input type="text" placeholder="شهر الاستلام (مثلاً: رمضان)" class="hb-mini-num" data-hb-new-jm-pmonth />
+              <button type="button" class="btn btn-sm btn-primary" data-hb-add-jm>+ إضافة جمعية</button>
+            </div>
+          </div>
+        </details>`;
+
+      groupsContainer.innerHTML = installmentsGroupHtml + jameyaGroupHtml + fixedGroupsHtml + periodicGroupHtml;
     }
 
     // Section 3: Shared Household Envelopes (inline editable name & limit)
@@ -1560,8 +1766,125 @@
     }
   };
 
+  const renderPersonalWallet = () => {
+    if (!$('#personalWalletCard')) return;
+    const pw = ensurePersonalWalletState();
+    const hb = ensureHouseholdBudgetState();
+    const fmt = (n) => `${Math.max(0, Math.round(n)).toLocaleString('ar-SA')} ر.س`;
+
+    const totalPersonal =
+      pw.allowanceBalance +
+      pw.personalIncomeBalance +
+      pw.cashVaultBalance +
+      pw.wardrobeFund.balance +
+      pw.socialEventsFund.balance;
+
+    if ($('#pwTotalPersonalBadge')) $('#pwTotalPersonalBadge').textContent = `إجمالي رصيدي المستقل: ${fmt(totalPersonal)}`;
+    if ($('#pwAllowanceConfiguredBadge')) $('#pwAllowanceConfiguredBadge').textContent = `المخصص: ${fmt(hb.wifeAllowance)}`;
+    if ($('#pwAllowanceBalanceVal')) $('#pwAllowanceBalanceVal').textContent = fmt(pw.allowanceBalance);
+    if ($('#pwAllowanceStatusSub')) {
+      const curYM = todayISO().slice(0, 7);
+      $('#pwAllowanceStatusSub').textContent =
+        pw.allowanceReceivedMonth === curYM
+          ? '✓ تم استلام مصروف هذا الشهر بنجاح 🌸'
+          : 'اضغطي استلام مصروفي الشهري لإضافته لرصيدكِ';
+    }
+    if ($('#pwPersonalIncomeVal')) $('#pwPersonalIncomeVal').textContent = fmt(pw.personalIncomeBalance);
+    if ($('#pwCashVaultVal')) $('#pwCashVaultVal').textContent = fmt(pw.cashVaultBalance);
+
+    // Wardrobe Fund & Linked Outfit Events
+    if ($('#pwWardrobeBalBadge')) $('#pwWardrobeBalBadge').textContent = `المتاح: ${fmt(pw.wardrobeFund.balance)}`;
+    if ($('#pwWardrobeResBadge')) $('#pwWardrobeResBadge').textContent = `محجوز: ${fmt(pw.wardrobeFund.reserved)}`;
+    const linkedEvEl = $('#pwWardrobeLinkedEvents');
+    if (linkedEvEl) {
+      const evs = (App.state.wardrobe && Array.isArray(App.state.wardrobe.outfitEvents)) ? App.state.wardrobe.outfitEvents : [];
+      const upcomingWithCost = evs
+        .map((ev) => {
+          const cost = (ev.pieces || []).filter((p) => p && p.status === 'buy').reduce((s, p) => s + Math.max(0, Number(p.price) || 0), 0);
+          return { title: ev.title, date: ev.date, cost, reserved: Math.max(0, Number(ev.reservedAmount) || 0) };
+        })
+        .filter((x) => x.cost > 0);
+      linkedEvEl.innerHTML = upcomingWithCost.length
+        ? `<div class="pw-linked-strip">${upcomingWithCost
+            .slice(0, 3)
+            .map((x) => `<span class="badge badge-sky">👗 ${escapeHtml(x.title)}: ناقص ${x.cost.toLocaleString('ar-SA')} ر.س${x.reserved > 0 ? ` (محجوز ${x.reserved.toLocaleString('ar-SA')})` : ''}</span>`)
+            .join('')}</div>`
+        : '<div class="text-muted" style="font-size:0.76rem;">لا توجد قطع ناقصة بمناسبات قادمة حالياً ✨</div>';
+    }
+    const wfLogEl = $('#pwWardrobeLog');
+    if (wfLogEl) {
+      const log = pw.wardrobeFund.log || [];
+      wfLogEl.innerHTML = log.length
+        ? log
+            .slice()
+            .reverse()
+            .slice(0, 6)
+            .map(
+              (item) => `
+          <div class="check-item" style="padding:6px 10px;">
+            <span style="font-size:0.8rem;">${item.type === 'add' ? '➕' : item.type === 'reserve' ? '🔒' : '🛍️'} ${escapeHtml(item.note || 'عملية')}</span>
+            <strong style="font-size:0.8rem;">${Number(item.amount || 0).toLocaleString('ar-SA')} ر.س</strong>
+          </div>`
+            )
+            .join('')
+        : '';
+    }
+
+    // Social Events & Gifts Fund
+    if ($('#pwSocialBalBadge')) $('#pwSocialBalBadge').textContent = `المتاح: ${fmt(pw.socialEventsFund.balance)}`;
+    if ($('#pwSocialSpentBadge')) $('#pwSocialSpentBadge').textContent = `المصروف: ${fmt(pw.socialEventsFund.spent)}`;
+    const sfLogEl = $('#pwSocialLog');
+    if (sfLogEl) {
+      const log = pw.socialEventsFund.log || [];
+      sfLogEl.innerHTML = log.length
+        ? log
+            .slice()
+            .reverse()
+            .slice(0, 6)
+            .map(
+              (item) => `
+          <div class="check-item" style="padding:6px 10px;">
+            <span style="font-size:0.8rem;">${item.type === 'add' ? '➕' : '🎁'} ${escapeHtml(item.note || 'قطّة / هدية')}</span>
+            <strong style="font-size:0.8rem;">${Number(item.amount || 0).toLocaleString('ar-SA')} ر.س</strong>
+          </div>`
+            )
+            .join('')
+        : '<span class="text-muted" style="font-size:0.78rem;">لا توجد قطّات أو هدايا مسجلة بعد 🎁☕</span>';
+    }
+  };
+
+  const renderFinanceViewToggle = () => {
+    if (!App.state.finance || typeof App.state.finance !== 'object') {
+      App.state.finance = defaultState().finance;
+    }
+    const show = Boolean(App.state.finance.showHouseholdBudget);
+    const hbCard = $('#householdBudgetCard');
+    const hbBanner = $('#finHouseholdSectionBanner');
+    const toggleBtn = $('#toggleHouseholdBudgetBtn');
+    const statusBadge = $('#financeViewStatusBadge');
+
+    if (hbCard) hbCard.classList.toggle('hidden', !show);
+    if (hbBanner) hbBanner.classList.toggle('hidden', !show);
+    if (toggleBtn) {
+      toggleBtn.textContent = show
+        ? '🙈 الاكتفاء بمحفظتي الخاصة فقط'
+        : '👁️ إظهار ميزانية البيت والتزامات زوجي';
+      toggleBtn.setAttribute('aria-pressed', show ? 'true' : 'false');
+      toggleBtn.classList.toggle('btn-gold', !show);
+      toggleBtn.classList.toggle('btn-plum', show);
+    }
+    if (statusBadge) {
+      statusBadge.textContent = show
+        ? '🏡👑 الميزانيتين معاً (البيت + محفظتي)'
+        : '👑 محفظتي الخاصة فقط';
+      statusBadge.className = show ? 'badge badge-sky' : 'badge badge-plum';
+    }
+  };
+
   const renderFinance = () => {
+    renderFinanceViewToggle();
     renderHouseholdBudget();
+    renderPersonalWallet();
     renderMonthlyInsights();
     const f = App.state.finance;
     $('#pctEssentials').value = f.pctEssentials;
@@ -1706,6 +2029,25 @@
       renderHome();
       showToast('🐱 تم تحديث مخزون قطتكِ الصغيرة!');
     });
+
+    // ---- Quick Finance View Toggle (Personal Wallet Only vs Household + Personal) ----
+    if ($('#toggleHouseholdBudgetBtn')) {
+      $('#toggleHouseholdBudgetBtn').addEventListener('click', () => {
+        if (!App.state.finance || typeof App.state.finance !== 'object') {
+          App.state.finance = defaultState().finance;
+        }
+        App.state.finance.showHouseholdBudget = !Boolean(App.state.finance.showHouseholdBudget);
+        saveState();
+        renderFinanceViewToggle();
+        if (App.state.finance.showHouseholdBudget) {
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast('👁️ تم إظهار ميزانية البيت والتزامات زوجي بجانب محفظتكِ الخاصة');
+        } else {
+          showToast('👑 تم الاكتفاء بعرض محفظتكِ الخاصة المستقلة فقط');
+        }
+      });
+    }
 
     // ---- v54: Comprehensive Household Monthly Budget Events (Husband Income + Side Income + Collapsible Groups + Wife Allowance) ----
     if ($('#hbHusbandBaseSalaryInput')) {
@@ -1898,11 +2240,433 @@
     if ($('#hbNewMonthResetBtn')) $('#hbNewMonthResetBtn').addEventListener('click', resetHouseholdNewMonth);
     if ($('#hbBannerResetBtn')) $('#hbBannerResetBtn').addEventListener('click', resetHouseholdNewMonth);
 
+    // Auto-Allocator: Distribute Net Remaining automatically (45% Groceries, 25% Outing, 15% Cleaning & Guests, 15% Savings & Emergency)
+    if ($('#hbAutoAllocateBtn')) {
+      $('#hbAutoAllocateBtn').addEventListener('click', (e) => {
+        const m = computeHouseholdBudgetMetrics();
+        if (m.totalIncome <= 0) {
+          return showToast('✨ أدخلي راتب زوجكِ الأساسي أولاً لحساب التوزيع التلقائي');
+        }
+        const net = m.netForEnvelopes;
+        if (net <= 0) {
+          return showToast('الالتزامات الحالية تغطي كامل الدخل — راجعي الالتزامات أو أضيفي دخل التوصيل 🤍');
+        }
+        const hb = m.hb;
+        const prevEnvs = JSON.parse(JSON.stringify(hb.envelopes || []));
+        const targets = [
+          { id: 'env-groceries', name: '🥗 المقاضي', pct: 0.45 },
+          { id: 'env-outing', name: '☕🍽️ المطاعم والترفيه المشترك', pct: 0.25 },
+          { id: 'env-cleaning', name: '🧴🫖 المنظفات والضيافة', pct: 0.15 },
+          { id: 'env-savings', name: '🛡️ الادخار والطوارئ', pct: 0.15 }
+        ];
+        const allocated = targets.map((t) => ({ ...t, limit: Math.round(net * t.pct) }));
+        // Adjust rounding difference on first envelope
+        const diff = net - allocated.reduce((s, x) => s + x.limit, 0);
+        allocated[0].limit = Math.max(0, allocated[0].limit + diff);
+
+        const nextEnvs = allocated.map((t) => {
+          const existing = (hb.envelopes || []).find((ev) => ev.id === t.id || ev.name === t.name);
+          return {
+            id: t.id,
+            name: t.name,
+            limit: t.limit,
+            spent: existing ? Math.max(0, Number(existing.spent) || 0) : 0
+          };
+        });
+        // Preserve any custom envelopes the user added beyond the 4 standard ones
+        const stdIds = new Set(targets.map((t) => t.id));
+        (hb.envelopes || []).forEach((ev) => {
+          if (!stdIds.has(ev.id) && ev.id !== 'env-guests') {
+            nextEnvs.push(ev);
+          }
+        });
+        hb.envelopes = nextEnvs;
+        burstSparkles(e.clientX, e.clientY);
+        saveState();
+        renderHouseholdBudget();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast(`✨ تم توزيع الصافي (${net.toLocaleString('ar-SA')} ر.س) تلقائياً بأفضل نسبة (45% • 25% • 15% • 15%)!`, {
+          onUndo: () => {
+            hb.envelopes = prevEnvs;
+            saveState();
+            renderHouseholdBudget();
+            if (App.renderCollapsedCards) App.renderCollapsedCards();
+          }
+        });
+      });
+    }
+
+    // ---- v62: Personal Independent Wallet Events (#personalWalletCard) ----
+    const receiveMonthlyAllowance = (e) => {
+      const hb = ensureHouseholdBudgetState();
+      const pw = ensurePersonalWalletState();
+      const amt = Math.max(0, Number(hb.wifeAllowance) || 0);
+      if (amt <= 0) return showToast('حدّدي مبلغ مصروفكِ الشهري في القسم الأول أولاً 🌸');
+      const prevBal = pw.allowanceBalance;
+      const prevMonth = pw.allowanceReceivedMonth;
+      pw.allowanceBalance = prevBal + amt;
+      pw.allowanceReceivedMonth = todayISO().slice(0, 7);
+      if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      saveState();
+      renderPersonalWallet();
+      if (App.renderCollapsedCards) App.renderCollapsedCards();
+      showToast(`🌸💸 تم استلام مصروفكِ الشهري (+${amt.toLocaleString('ar-SA')} ر.س) في محفظتكِ المستقلة!`, {
+        onUndo: () => {
+          pw.allowanceBalance = prevBal;
+          pw.allowanceReceivedMonth = prevMonth;
+          saveState();
+          renderPersonalWallet();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+        }
+      });
+    };
+    if ($('#pwReceiveAllowanceBtn')) $('#pwReceiveAllowanceBtn').addEventListener('click', receiveMonthlyAllowance);
+    if ($('#pwSpendAllowanceBtn')) {
+      $('#pwSpendAllowanceBtn').addEventListener('click', () => {
+        const pw = ensurePersonalWalletState();
+        const entered = window.prompt('أدخلي مبلغ الصرف من مصروفكِ الشهري (ر.س):', '');
+        if (entered === null) return;
+        const amt = Number(entered);
+        if (!amt || amt <= 0 || Number.isNaN(amt)) return showToast('أدخلي مبلغاً صحيحاً');
+        const prev = pw.allowanceBalance;
+        pw.allowanceBalance = Math.max(0, prev - amt);
+        saveState();
+        renderPersonalWallet();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast(`🌸 تم خصم ${amt.toLocaleString('ar-SA')} ر.س من مصروفكِ الشهري`, {
+          onUndo: () => {
+            pw.allowanceBalance = prev;
+            saveState();
+            renderPersonalWallet();
+            if (App.renderCollapsedCards) App.renderCollapsedCards();
+          }
+        });
+      });
+    }
+
+    const handlePersonalIncomeTx = (mode, e) => {
+      const pw = ensurePersonalWalletState();
+      const amtEl = $('#pwPersonalAmtInput');
+      const noteEl = $('#pwPersonalNoteInput');
+      const amt = Math.max(0, Number(amtEl && amtEl.value) || 0);
+      if (amt <= 0) return showToast('أدخلي مبلغاً صحيحاً بالريال 💎');
+      const note = (noteEl && noteEl.value.trim()) || (mode === 'add' ? 'دخل خاص' : 'سحب خاص');
+      const prev = pw.personalIncomeBalance;
+      pw.personalIncomeBalance = mode === 'add' ? prev + amt : Math.max(0, prev - amt);
+      const logId = `pil-${Date.now()}`;
+      pw.personalIncomeLog.push({ id: logId, type: mode, amount: amt, note, date: todayISO() });
+      if (amtEl) amtEl.value = '';
+      if (noteEl) noteEl.value = '';
+      if (mode === 'add' && e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      saveState();
+      renderPersonalWallet();
+      if (App.renderCollapsedCards) App.renderCollapsedCards();
+      showToast(mode === 'add' ? `💎✨ تم إيداع +${amt.toLocaleString('ar-SA')} ر.س في دخلكِ الخاص` : `💎 تم سحب ${amt.toLocaleString('ar-SA')} ر.س من دخلكِ الخاص`, {
+        onUndo: () => {
+          pw.personalIncomeBalance = prev;
+          pw.personalIncomeLog = pw.personalIncomeLog.filter((x) => x.id !== logId);
+          saveState();
+          renderPersonalWallet();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+        }
+      });
+    };
+    if ($('#pwAddPersonalIncomeBtn')) $('#pwAddPersonalIncomeBtn').addEventListener('click', (e) => handlePersonalIncomeTx('add', e));
+    if ($('#pwDeductPersonalIncomeBtn')) $('#pwDeductPersonalIncomeBtn').addEventListener('click', (e) => handlePersonalIncomeTx('deduct', e));
+
+    const handleCashVaultTx = (mode, e) => {
+      const pw = ensurePersonalWalletState();
+      const amtEl = $('#pwCashAmtInput');
+      const noteEl = $('#pwCashNoteInput');
+      const amt = Math.max(0, Number(amtEl && amtEl.value) || 0);
+      if (amt <= 0) return showToast('أدخلي مبلغ الكاش الورقي بالريال 💵');
+      const note = (noteEl && noteEl.value.trim()) || (mode === 'add' ? 'كاش ورقي' : 'سحب كاش');
+      const prev = pw.cashVaultBalance;
+      pw.cashVaultBalance = mode === 'add' ? prev + amt : Math.max(0, prev - amt);
+      const logId = `cvl-${Date.now()}`;
+      pw.cashVaultLog.push({ id: logId, type: mode, amount: amt, note, date: todayISO() });
+      if (amtEl) amtEl.value = '';
+      if (noteEl) noteEl.value = '';
+      if (mode === 'add' && e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      saveState();
+      renderPersonalWallet();
+      if (App.renderCollapsedCards) App.renderCollapsedCards();
+      showToast(mode === 'add' ? `💵🌿 تم حفظ +${amt.toLocaleString('ar-SA')} ر.س في خزنة الكاش الورقي` : `💵 تم سحب ${amt.toLocaleString('ar-SA')} ر.س من خزنة الكاش`, {
+        onUndo: () => {
+          pw.cashVaultBalance = prev;
+          pw.cashVaultLog = pw.cashVaultLog.filter((x) => x.id !== logId);
+          saveState();
+          renderPersonalWallet();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+        }
+      });
+    };
+    if ($('#pwAddCashVaultBtn')) $('#pwAddCashVaultBtn').addEventListener('click', (e) => handleCashVaultTx('add', e));
+    if ($('#pwDeductCashVaultBtn')) $('#pwDeductCashVaultBtn').addEventListener('click', (e) => handleCashVaultTx('deduct', e));
+
+    const handleWardrobeFundTx = (mode, e) => {
+      const pw = ensurePersonalWalletState();
+      const wf = pw.wardrobeFund;
+      const amtEl = $('#pwWardrobeAmtInput');
+      const noteEl = $('#pwWardrobeNoteInput');
+      const amt = Math.max(0, Number(amtEl && amtEl.value) || 0);
+      if (amt <= 0) return showToast('أدخلي مبلغاً صحيحاً بالريال 👗');
+      const note = (noteEl && noteEl.value.trim()) || (mode === 'add' ? 'تغذية صندوق الملابس' : 'شراء أوتفيت / قطعة');
+      const prevBal = wf.balance;
+      const prevRes = wf.reserved;
+      if (mode === 'add') {
+        wf.balance = prevBal + amt;
+      } else {
+        if (wf.reserved >= amt) {
+          wf.reserved = prevRes - amt;
+        } else {
+          const rem = amt - wf.reserved;
+          wf.reserved = 0;
+          wf.balance = Math.max(0, prevBal - rem);
+        }
+      }
+      const logId = `wfl-${Date.now()}`;
+      wf.log.push({ id: logId, type: mode, amount: amt, note, date: todayISO() });
+      if (amtEl) amtEl.value = '';
+      if (noteEl) noteEl.value = '';
+      if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      saveState();
+      renderPersonalWallet();
+      if (App.renderCollapsedCards) App.renderCollapsedCards();
+      showToast(mode === 'add' ? `👗✨ تمت تغذية صندوق الملابس بـ +${amt.toLocaleString('ar-SA')} ر.س` : `🛍️ تم تسجيل شراء ${amt.toLocaleString('ar-SA')} ر.س (${note})`, {
+        onUndo: () => {
+          wf.balance = prevBal;
+          wf.reserved = prevRes;
+          wf.log = wf.log.filter((x) => x.id !== logId);
+          saveState();
+          renderPersonalWallet();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+        }
+      });
+    };
+    if ($('#pwAddWardrobeBtn')) $('#pwAddWardrobeBtn').addEventListener('click', (e) => handleWardrobeFundTx('add', e));
+    if ($('#pwSpendWardrobeBtn')) $('#pwSpendWardrobeBtn').addEventListener('click', (e) => handleWardrobeFundTx('spend', e));
+
+    const handleSocialFundTx = (mode, e) => {
+      const pw = ensurePersonalWalletState();
+      const sf = pw.socialEventsFund;
+      const amtEl = $('#pwSocialAmtInput');
+      const noteEl = $('#pwSocialNoteInput');
+      const amt = Math.max(0, Number(amtEl && amtEl.value) || 0);
+      if (amt <= 0) return showToast('أدخلي مبلغاً صحيحاً بالريال 🎁');
+      const note = (noteEl && noteEl.value.trim()) || (mode === 'add' ? 'تغذية صندوق القطّات' : 'قطّة / هدية');
+      const prevBal = sf.balance;
+      const prevSpent = sf.spent;
+      if (mode === 'add') {
+        sf.balance = prevBal + amt;
+      } else {
+        sf.balance = Math.max(0, prevBal - amt);
+        sf.spent = prevSpent + amt;
+      }
+      const logId = `sfl-${Date.now()}`;
+      sf.log.push({ id: logId, type: mode, amount: amt, note, date: todayISO() });
+      if (amtEl) amtEl.value = '';
+      if (noteEl) noteEl.value = '';
+      if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      saveState();
+      renderPersonalWallet();
+      if (App.renderCollapsedCards) App.renderCollapsedCards();
+      showToast(mode === 'add' ? `🎁✨ تمت تغذية صندوق القطّات والهدايا بـ +${amt.toLocaleString('ar-SA')} ر.س` : `🎁☕ تم تسجيل قطّة / هدية (${amt.toLocaleString('ar-SA')} ر.س)`, {
+        onUndo: () => {
+          sf.balance = prevBal;
+          sf.spent = prevSpent;
+          sf.log = sf.log.filter((x) => x.id !== logId);
+          saveState();
+          renderPersonalWallet();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+        }
+      });
+    };
+    if ($('#pwAddSocialBtn')) $('#pwAddSocialBtn').addEventListener('click', (e) => handleSocialFundTx('add', e));
+    if ($('#pwSpendSocialBtn')) $('#pwSpendSocialBtn').addEventListener('click', (e) => handleSocialFundTx('spend', e));
+
     // Delegated Clicks inside #householdBudgetCard
     document.addEventListener('click', (e) => {
       const hbCard = e.target.closest('#householdBudgetCard');
       if (!hbCard) return;
       const hb = ensureHouseholdBudgetState();
+
+      // Add Smart Installment
+      const addInstBtn = e.target.closest('[data-hb-add-inst]');
+      if (addInstBtn) {
+        const detailsEl = addInstBtn.closest('details.hb-group-details');
+        const nameEl = detailsEl && detailsEl.querySelector('[data-hb-new-inst-name]');
+        const amtEl = detailsEl && detailsEl.querySelector('[data-hb-new-inst-amt]');
+        const totEl = detailsEl && detailsEl.querySelector('[data-hb-new-inst-total]');
+        const paidEl = detailsEl && detailsEl.querySelector('[data-hb-new-inst-paid]');
+        const name = nameEl ? nameEl.value.trim() : '';
+        const monthlyAmount = Math.max(0, Number(amtEl && amtEl.value) || 0);
+        const totalCount = Math.max(1, parseInt(totEl && totEl.value, 10) || 1);
+        const paidCount = Math.max(0, parseInt(paidEl && paidEl.value, 10) || 0);
+        if (!name || monthlyAmount <= 0) return showToast('أدخلي اسم القسط ومبلغه الشهري 💳');
+        hb.installments.push({ id: `inst-${Date.now()}`, name, monthlyAmount, totalCount, paidCount });
+        hbOpenGroups.add('hb-group-installments');
+        burstSparkles(e.clientX, e.clientY);
+        saveState();
+        renderHouseholdBudget();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast(`💳 تمت إضافة قسط "${name}" (${paidCount}/${totalCount})`);
+        return;
+      }
+
+      // Pay 1 Installment Month
+      const payInstBtn = e.target.closest('[data-hb-pay-inst]');
+      if (payInstBtn) {
+        const inst = (hb.installments || []).find((x) => String(x.id) === String(payInstBtn.dataset.hbPayInst));
+        if (inst) {
+          const prev = Math.max(0, parseInt(inst.paidCount, 10) || 0);
+          const totalC = Math.max(1, parseInt(inst.totalCount, 10) || 1);
+          inst.paidCount = Math.min(totalC, prev + 1);
+          hbOpenGroups.add('hb-group-installments');
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          const doneNow = inst.paidCount >= totalC;
+          showToast(doneNow ? `🎉 مبارك! اكتمل قسط "${inst.name}" وتم استبعاده من الالتزامات القادمة!` : `✓ تم سداد قسط الشهر لـ "${inst.name}" (${inst.paidCount}/${totalC})`, {
+            onUndo: () => {
+              inst.paidCount = prev;
+              saveState();
+              renderHouseholdBudget();
+              if (App.renderCollapsedCards) App.renderCollapsedCards();
+            }
+          });
+        }
+        return;
+      }
+
+      // Delete Installment
+      const delInstBtn = e.target.closest('[data-hb-del-inst]');
+      if (delInstBtn) {
+        const idx = (hb.installments || []).findIndex((x) => String(x.id) === String(delInstBtn.dataset.hbDelInst));
+        if (idx >= 0) {
+          const [removed] = hb.installments.splice(idx, 1);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(`🗑️ تم حذف القسط "${removed.name}"`, {
+            onUndo: () => {
+              hb.installments.splice(idx, 0, removed);
+              saveState();
+              renderHouseholdBudget();
+              if (App.renderCollapsedCards) App.renderCollapsedCards();
+            }
+          });
+        }
+        return;
+      }
+
+      // Add Jameya
+      const addJmBtn = e.target.closest('[data-hb-add-jm]');
+      if (addJmBtn) {
+        const detailsEl = addJmBtn.closest('details.hb-group-details');
+        const nameEl = detailsEl && detailsEl.querySelector('[data-hb-new-jm-name]');
+        const amtEl = detailsEl && detailsEl.querySelector('[data-hb-new-jm-amt]');
+        const monthsEl = detailsEl && detailsEl.querySelector('[data-hb-new-jm-months]');
+        const paidEl = detailsEl && detailsEl.querySelector('[data-hb-new-jm-paid]');
+        const payoutEl = detailsEl && detailsEl.querySelector('[data-hb-new-jm-payout]');
+        const pmonthEl = detailsEl && detailsEl.querySelector('[data-hb-new-jm-pmonth]');
+        const name = nameEl ? nameEl.value.trim() : '';
+        const monthlyAmount = Math.max(0, Number(amtEl && amtEl.value) || 0);
+        const totalMonths = Math.max(1, parseInt(monthsEl && monthsEl.value, 10) || 10);
+        const paidMonths = Math.max(0, parseInt(paidEl && paidEl.value, 10) || 0);
+        const payoutAmount = Math.max(0, Number(payoutEl && payoutEl.value) || monthlyAmount * totalMonths);
+        const payoutMonth = pmonthEl ? pmonthEl.value.trim() : '';
+        if (!name || monthlyAmount <= 0) return showToast('أدخلي اسم الجمعية والقسط الشهري 🤝');
+        hb.jameyaList.push({
+          id: `jm-${Date.now()}`,
+          name,
+          monthlyAmount,
+          totalMonths,
+          paidMonths,
+          payoutAmount,
+          payoutMonth,
+          received: false
+        });
+        hbOpenGroups.add('hb-group-jameya');
+        burstSparkles(e.clientX, e.clientY);
+        saveState();
+        renderHouseholdBudget();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast(`🤝 تمت إضافة جمعية "${name}" (${totalMonths} أشهر)`);
+        return;
+      }
+
+      // Pay 1 Jameya Month
+      const payJmBtn = e.target.closest('[data-hb-pay-jm]');
+      if (payJmBtn) {
+        const jm = (hb.jameyaList || []).find((x) => String(x.id) === String(payJmBtn.dataset.hbPayJm));
+        if (jm) {
+          const prev = Math.max(0, parseInt(jm.paidMonths, 10) || 0);
+          const totalM = Math.max(1, parseInt(jm.totalMonths, 10) || 1);
+          jm.paidMonths = Math.min(totalM, prev + 1);
+          hbOpenGroups.add('hb-group-jameya');
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(
+            jm.paidMonths >= totalM
+              ? `🎉 اكتملت جميع دفعات جمعية "${jm.name}" بنجاح!`
+              : `✓ تم سداد شهر جديد لجمعية "${jm.name}" (${jm.paidMonths}/${totalM})`,
+            {
+              onUndo: () => {
+                jm.paidMonths = prev;
+                saveState();
+                renderHouseholdBudget();
+                if (App.renderCollapsedCards) App.renderCollapsedCards();
+              }
+            }
+          );
+        }
+        return;
+      }
+
+      // Mark Jameya Received (does NOT stop monthly payment!)
+      const recJmBtn = e.target.closest('[data-hb-receive-jm]');
+      if (recJmBtn) {
+        const jm = (hb.jameyaList || []).find((x) => String(x.id) === String(recJmBtn.dataset.hbReceiveJm));
+        if (jm) {
+          jm.received = !jm.received;
+          hbOpenGroups.add('hb-group-jameya');
+          if (jm.received) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(
+            jm.received
+              ? `🎉 مبارك استلام جمعية "${jm.name}"! سيستمر احتساب القسط الشهري تلقائياً حتى نهاية المدة`
+              : `↺ تم إلغاء علامة الاستلام لجمعية "${jm.name}"`
+          );
+        }
+        return;
+      }
+
+      // Delete Jameya
+      const delJmBtn = e.target.closest('[data-hb-del-jm]');
+      if (delJmBtn) {
+        const idx = (hb.jameyaList || []).findIndex((x) => String(x.id) === String(delJmBtn.dataset.hbDelJm));
+        if (idx >= 0) {
+          const [removed] = hb.jameyaList.splice(idx, 1);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(`🗑️ تم حذف جمعية "${removed.name}"`, {
+            onUndo: () => {
+              hb.jameyaList.splice(idx, 0, removed);
+              saveState();
+              renderHouseholdBudget();
+              if (App.renderCollapsedCards) App.renderCollapsedCards();
+            }
+          });
+        }
+        return;
+      }
 
       // Delete side income entry
       const delSide = e.target.closest('[data-hb-del-side]');
@@ -3406,12 +4170,210 @@
     });
   };
 
+  // =========================================================================
+  // v62: Home Warranties & Maintenance Reference (`state.home.warrantiesData`)
+  // =========================================================================
+  const ensureWarrantiesState = () => {
+    if (!App.state.home || typeof App.state.home !== 'object') {
+      App.state.home = defaultState().home;
+    }
+    if (!App.state.home.warrantiesData || typeof App.state.home.warrantiesData !== 'object') {
+      App.state.home.warrantiesData = { acLastCleaned: '', acNextDue: '', warranties: [], technicians: [] };
+    }
+    const wd = App.state.home.warrantiesData;
+    if (!Array.isArray(wd.warranties)) wd.warranties = [];
+    if (!Array.isArray(wd.technicians)) wd.technicians = [];
+    return wd;
+  };
+
+  const renderHomeWarranties = () => {
+    if (!$('#homeWarrantiesCard')) return;
+    const wd = ensureWarrantiesState();
+    if ($('#hwAcLastInput') && document.activeElement !== $('#hwAcLastInput')) {
+      $('#hwAcLastInput').value = wd.acLastCleaned || '';
+    }
+    if ($('#hwAcNextInput') && document.activeElement !== $('#hwAcNextInput')) {
+      $('#hwAcNextInput').value = wd.acNextDue || '';
+    }
+    if ($('#hwWarrantiesCountBadge')) $('#hwWarrantiesCountBadge').textContent = `${wd.warranties.length} ضمان`;
+    if ($('#hwTechsCountBadge')) $('#hwTechsCountBadge').textContent = `${wd.technicians.length} فني`;
+
+    const wListEl = $('#hwWarrantiesList');
+    if (wListEl) {
+      wListEl.innerHTML = wd.warranties.length
+        ? wd.warranties
+            .map((w) => {
+              const d = w.expiryDate ? daysUntil(w.expiryDate) : null;
+              const badgeCls = d === null ? 'badge-sky' : d < 0 ? 'badge-rose' : d <= 30 ? 'badge-gold' : 'badge-mint';
+              const badgeTxt =
+                d === null ? 'ساري' : d < 0 ? 'منتهي' : d === 0 ? 'ينتهي اليوم' : `متبقي ${d} يوم`;
+              return `
+          <div class="check-item">
+            <div>
+              <strong>🧾 ${escapeHtml(w.device)}</strong>
+              <div class="text-muted" style="font-size:0.76rem;">
+                ${w.store ? `${escapeHtml(w.store)} • ` : ''}${w.expiryDate ? `ينتهي: ${escapeHtml(w.expiryDate)}` : 'بدون تاريخ انتهاء'}${w.note ? ` • ${escapeHtml(w.note)}` : ''}
+              </div>
+            </div>
+            <div class="flex-gap" style="flex-shrink:0;">
+              <span class="badge ${badgeCls}">${badgeTxt}</span>
+              <button type="button" class="btn btn-sm" data-hw-del-war="${escapeHtml(String(w.id))}" title="حذف">✕</button>
+            </div>
+          </div>`;
+            })
+            .join('')
+        : '<p class="text-muted" style="font-size:0.8rem;">لا توجد ضمانات مسجلة بعد — أضيفي ضمانات الأجهزة المهمة هنا 🛡️</p>';
+    }
+
+    const tListEl = $('#hwTechsList');
+    if (tListEl) {
+      tListEl.innerHTML = wd.technicians.length
+        ? wd.technicians
+            .map(
+              (t) => `
+          <div class="check-item">
+            <div>
+              <strong>🔧 ${escapeHtml(t.name)}</strong>${t.specialty ? ` <span class="badge badge-sky">${escapeHtml(t.specialty)}</span>` : ''}
+              ${t.note ? `<div class="text-muted" style="font-size:0.76rem;">${escapeHtml(t.note)}</div>` : ''}
+            </div>
+            <div class="flex-gap" style="flex-shrink:0;">
+              ${t.phone ? `<a href="tel:${escapeHtml(t.phone)}" class="btn btn-sm btn-mint">📞 ${escapeHtml(t.phone)}</a>` : ''}
+              <button type="button" class="btn btn-sm" data-hw-del-tech="${escapeHtml(String(t.id))}" title="حذف">✕</button>
+            </div>
+          </div>`
+            )
+            .join('')
+        : '<p class="text-muted" style="font-size:0.8rem;">أضيفي أرقام فنيي الصيانة الموثوقين للوصول السريع عند الحاجة 🔧</p>';
+    }
+  };
+
+  const bindHomeWarrantiesEvents = () => {
+    if ($('#hwAcLastInput')) {
+      $('#hwAcLastInput').addEventListener('change', (e) => {
+        const wd = ensureWarrantiesState();
+        wd.acLastCleaned = e.target.value;
+        saveState();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast('❄️ تم حفظ تاريخ آخر تنظيف للمكيفات');
+      });
+    }
+    if ($('#hwAcNextInput')) {
+      $('#hwAcNextInput').addEventListener('change', (e) => {
+        const wd = ensureWarrantiesState();
+        wd.acNextDue = e.target.value;
+        saveState();
+        showToast('❄️ تم حفظ الموعد القادم لتنظيف المكيفات');
+      });
+    }
+    if ($('#hwAddWarrantyBtn')) {
+      $('#hwAddWarrantyBtn').addEventListener('click', (e) => {
+        const devEl = $('#hwDeviceInput');
+        const storeEl = $('#hwStoreInput');
+        const expEl = $('#hwExpiryInput');
+        const noteEl = $('#hwWarNoteInput');
+        const device = devEl ? devEl.value.trim() : '';
+        if (!device) return showToast('اكتبي اسم الجهاز أولاً 🛡️');
+        const wd = ensureWarrantiesState();
+        wd.warranties.unshift({
+          id: `war-${Date.now()}`,
+          device,
+          store: storeEl ? storeEl.value.trim() : '',
+          purchaseDate: todayISO(),
+          expiryDate: expEl ? expEl.value : '',
+          note: noteEl ? noteEl.value.trim() : ''
+        });
+        if (devEl) devEl.value = '';
+        if (storeEl) storeEl.value = '';
+        if (expEl) expEl.value = '';
+        if (noteEl) noteEl.value = '';
+        burstSparkles(e.clientX, e.clientY);
+        saveState();
+        renderHomeWarranties();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast(`🛡️ تم حفظ ضمان "${device}"`);
+      });
+    }
+    if ($('#hwAddTechBtn')) {
+      $('#hwAddTechBtn').addEventListener('click', (e) => {
+        const nameEl = $('#hwTechNameInput');
+        const specEl = $('#hwTechSpecInput');
+        const phoneEl = $('#hwTechPhoneInput');
+        const noteEl = $('#hwTechNoteInput');
+        const name = nameEl ? nameEl.value.trim() : '';
+        if (!name) return showToast('اكتبي اسم الفني أو الشركة أولاً 🔧');
+        const wd = ensureWarrantiesState();
+        wd.technicians.unshift({
+          id: `tech-${Date.now()}`,
+          name,
+          specialty: specEl ? specEl.value.trim() : '',
+          phone: phoneEl ? phoneEl.value.trim() : '',
+          note: noteEl ? noteEl.value.trim() : ''
+        });
+        if (nameEl) nameEl.value = '';
+        if (specEl) specEl.value = '';
+        if (phoneEl) phoneEl.value = '';
+        if (noteEl) noteEl.value = '';
+        burstSparkles(e.clientX, e.clientY);
+        saveState();
+        renderHomeWarranties();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast(`🔧 تم حفظ الفني "${name}"`);
+      });
+    }
+    document.addEventListener('click', (e) => {
+      const card = e.target.closest('#homeWarrantiesCard');
+      if (!card) return;
+      const wd = ensureWarrantiesState();
+      const delWar = e.target.closest('[data-hw-del-war]');
+      if (delWar) {
+        const idx = wd.warranties.findIndex((x) => String(x.id) === String(delWar.dataset.hwDelWar));
+        if (idx >= 0) {
+          const [removed] = wd.warranties.splice(idx, 1);
+          saveState();
+          renderHomeWarranties();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(`🗑️ تم حذف ضمان "${removed.device}"`, {
+            onUndo: () => {
+              wd.warranties.splice(idx, 0, removed);
+              saveState();
+              renderHomeWarranties();
+              if (App.renderCollapsedCards) App.renderCollapsedCards();
+            }
+          });
+        }
+        return;
+      }
+      const delTech = e.target.closest('[data-hw-del-tech]');
+      if (delTech) {
+        const idx = wd.technicians.findIndex((x) => String(x.id) === String(delTech.dataset.hwDelTech));
+        if (idx >= 0) {
+          const [removed] = wd.technicians.splice(idx, 1);
+          saveState();
+          renderHomeWarranties();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(`🗑️ تم حذف "${removed.name}"`, {
+            onUndo: () => {
+              wd.technicians.splice(idx, 0, removed);
+              saveState();
+              renderHomeWarranties();
+              if (App.renderCollapsedCards) App.renderCollapsedCards();
+            }
+          });
+        }
+      }
+    });
+  };
+
   App.renderHome = renderHome;
+  App.renderHomeWarranties = renderHomeWarranties;
   App.renderFinance = renderFinance;
   App.renderHouseholdBudget = renderHouseholdBudget;
+  App.renderPersonalWallet = renderPersonalWallet;
   App.renderMonthlyInsights = renderMonthlyInsights;
 
   App.registerRenderer(renderHome);
+  App.registerRenderer(renderHomeWarranties);
   App.registerRenderer(renderFinance);
   App.registerBinder(bindHomeFinanceEvents);
+  App.registerBinder(bindHomeWarrantiesEvents);
 })();

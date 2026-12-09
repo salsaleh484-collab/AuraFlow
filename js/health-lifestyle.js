@@ -6323,6 +6323,409 @@
     }
   };
 
+  // =========================================================================
+  // v62: Outfit & Upcoming Events Planner (`state.wardrobe.outfitEvents`)
+  // =========================================================================
+  const OUTFIT_EVENT_TEMPLATES = {
+    camp: [
+      { name: 'جاكيت دافئ', status: 'buy', price: 180 },
+      { name: 'بلوفر / توب دافئ', status: 'owned', price: 0 },
+      { name: 'بنطلون مريح', status: 'owned', price: 0 },
+      { name: 'شوز / بوت مناسب للرمل والبرد', status: 'buy', price: 220 },
+      { name: 'شنطة كروس عملية', status: 'owned', price: 0 },
+      { name: 'شال / قبعة شتوية', status: 'buy', price: 65 },
+      { name: 'مرطب مكياج وعناية للبرد (آمن للأرتيكاريا)', status: 'owned', price: 0 }
+    ],
+    evening: [
+      { name: 'فستان / طقم سهرة أنيق', status: 'buy', price: 320 },
+      { name: 'حذاء كعب أو مريح للسهرة', status: 'owned', price: 0 },
+      { name: 'شنطة سهرة ناعمة', status: 'owned', price: 0 },
+      { name: 'إكسسوارات هادئة', status: 'owned', price: 0 },
+      { name: 'عباية مناسبة للسهرة', status: 'owned', price: 0 },
+      { name: 'مستلزمات مكياج وعناية قبل السهرة', status: 'owned', price: 0 }
+    ],
+    dayout: [
+      { name: 'توب / بلوزة نهارية ناعمة', status: 'owned', price: 0 },
+      { name: 'بنطلون / تنورة مريحة', status: 'owned', price: 0 },
+      { name: 'شوز مريح للمشي', status: 'owned', price: 0 },
+      { name: 'شنطة كروس يومية', status: 'owned', price: 0 },
+      { name: 'نظارة شمسية + واقي شمس', status: 'owned', price: 0 }
+    ],
+    formal: [
+      { name: 'طقم / فستان رسمي مرتب', status: 'buy', price: 280 },
+      { name: 'عباية رسمية أنيقة', status: 'owned', price: 0 },
+      { name: 'شوز كلاسيكي مريح', status: 'owned', price: 0 },
+      { name: 'شنطة كلاسيكية', status: 'owned', price: 0 }
+    ],
+    custom: [
+      { name: 'القطعة الأساسية (فستان / توب)', status: 'owned', price: 0 },
+      { name: 'الشوز المناسب', status: 'owned', price: 0 },
+      { name: 'الشنطة والإكسسوارات', status: 'owned', price: 0 }
+    ]
+  };
+
+  const ensureOutfitEventsState = () => {
+    if (!App.state.wardrobe || typeof App.state.wardrobe !== 'object') {
+      App.state.wardrobe = defaultState().wardrobe;
+    }
+    if (!Array.isArray(App.state.wardrobe.outfitEvents)) {
+      App.state.wardrobe.outfitEvents = [];
+    }
+    return App.state.wardrobe.outfitEvents;
+  };
+
+  const renderOutfitEvents = () => {
+    const container = $('#outfitEventsList');
+    if (!container) return;
+    const events = ensureOutfitEventsState();
+
+    const totalMissingCostAll = events.reduce((acc, ev) => {
+      const m = (ev.pieces || []).filter((p) => p && p.status === 'buy');
+      return acc + m.reduce((s, p) => s + Math.max(0, Number(p.price) || 0), 0);
+    }, 0);
+
+    if ($('#outfitEventsCountBadge')) {
+      $('#outfitEventsCountBadge').textContent = `${events.length} مناسبات قادمة`;
+    }
+    if ($('#outfitEventsMissingCostBadge')) {
+      $('#outfitEventsMissingCostBadge').textContent = `الناقص: ${totalMissingCostAll.toLocaleString('ar-SA')} ر.س`;
+    }
+
+    if (!events.length) {
+      container.innerHTML = `
+        <div class="glass-card-inner oe-empty-box">
+          <div style="font-size:1.4rem; margin-bottom:6px;">👗✨</div>
+          <strong>لا توجد مناسبات مضافة بعد</strong>
+          <p class="text-muted mt-4" style="font-size:0.83rem;">أضيفي مناسبتكِ القادمة (مثل: 🏕️ مخيم شتوي، ✨ سهرة، ☕ طلعة نهارية) وسيجهّز لكِ التطبيق قائمة قطع اللوك الكامل، عدّاد الشحن الذكي، وحجز المبلغ من صندوق الملابس في ماليتي 🤍</p>
+        </div>`;
+      return;
+    }
+
+    const sorted = [...events].sort((a, b) => (a.date || '9999-12-31').localeCompare(b.date || '9999-12-31'));
+
+    container.innerHTML = sorted
+      .map((ev) => {
+        const d = ev.date ? daysUntil(ev.date) : null;
+        const pieces = Array.isArray(ev.pieces) ? ev.pieces : [];
+        const missingPieces = pieces.filter((p) => p && p.status === 'buy');
+        const ownedPieces = pieces.filter((p) => p && p.status === 'owned');
+        const missingCost = missingPieces.reduce((s, p) => s + Math.max(0, Number(p.price) || 0), 0);
+        const reserved = Math.max(0, Number(ev.reservedAmount) || 0);
+        const showShippingAlert = d !== null && d >= 0 && d < 12 && missingPieces.length > 0;
+        const cdLabel =
+          d === null
+            ? 'بدون تاريخ محدد'
+            : d === 0
+              ? 'اليوم! ✨'
+              : d > 0
+                ? `متبقي ${d} يوم`
+                : `مضى ${Math.abs(d)} يوم`;
+        const catIcon = ev.category === 'camp' ? '🏕️' : ev.category === 'evening' ? '✨' : ev.category === 'dayout' ? '☕' : ev.category === 'formal' ? '🎀' : '👗';
+
+        return `
+      <div class="glass-card-inner oe-event-card ${showShippingAlert ? 'is-shipping-urgent' : ''}" data-oe-id="${escapeHtml(String(ev.id))}">
+        <div class="flex-between mb-8" style="gap:8px; flex-wrap:wrap;">
+          <div>
+            <strong style="font-size:1rem;">${catIcon} ${escapeHtml(ev.title)}</strong>
+            <div class="text-muted" style="font-size:0.79rem;">
+              ${ev.date ? `📅 ${escapeHtml(ev.date)} • ` : ''}${escapeHtml(ev.vibe || 'كاجوال')} • ✅ ${ownedPieces.length} متوفر • 🛍️ ${missingPieces.length} ناقص
+            </div>
+          </div>
+          <div class="flex-gap" style="flex-wrap:wrap;">
+            <span class="badge ${showShippingAlert ? 'badge-rose' : d !== null && d <= 20 && d >= 0 ? 'badge-gold' : 'badge-sky'}">${cdLabel}</span>
+            <button type="button" class="btn btn-sm" data-oe-gen-template="${escapeHtml(String(ev.id))}" title="توليد قالب قطع جاهز حسب نوع المناسبة">⚡ قالب جاهز</button>
+            <button type="button" class="btn btn-sm" data-oe-del-event="${escapeHtml(String(ev.id))}" title="حذف المناسبة">✕</button>
+          </div>
+        </div>
+
+        ${
+          showShippingAlert
+            ? `<div class="oe-shipping-alert mb-10">⏰ يُنصح بإتمام طلب القطع الناقصة الآن لضمان وصول الشحن قبل الموعد</div>`
+            : ''
+        }
+
+        <div class="oe-pieces-list mb-10">
+          ${
+            pieces.length
+              ? pieces
+                  .map(
+                    (p) => `
+              <div class="oe-piece-row ${p.status === 'owned' ? 'is-owned' : 'is-buy'}">
+                <button type="button" class="btn btn-sm oe-status-toggle ${p.status === 'owned' ? 'btn-mint' : 'btn-peach'}" data-oe-toggle-piece="${escapeHtml(String(ev.id))}:${escapeHtml(String(p.id))}" title="تبديل الحالة بين متوفر في دولابي وأحتاج شراءه">
+                  ${p.status === 'owned' ? '✅ متوفر في دولابي' : '🛍️ أحتاج شراءه'}
+                </button>
+                <span class="oe-piece-name">${escapeHtml(p.name)}</span>
+                <div class="flex-gap" style="flex-shrink:0;">
+                  ${p.status === 'buy' && Number(p.price) > 0 ? `<span class="badge badge-gold">${Number(p.price).toLocaleString('ar-SA')} ر.س</span>` : ''}
+                  ${p.url ? `<a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-sky">🔗 المتجر</a>` : ''}
+                  <button type="button" class="btn btn-sm" data-oe-del-piece="${escapeHtml(String(ev.id))}:${escapeHtml(String(p.id))}" title="حذف القطعة">✕</button>
+                </div>
+              </div>`
+                  )
+                  .join('')
+              : '<p class="text-muted" style="font-size:0.8rem;">لا توجد قطع بعد — أضيفي قطع الأوتفيت أدناه أو اضغطي «⚡ قالب جاهز» ✨</p>'
+          }
+        </div>
+
+        <div class="oe-add-piece-row mb-10">
+          <input type="text" placeholder="اسم القطعة (مثلاً: جاكيت بيج، بوت شتوي...)" data-oe-piece-name="${escapeHtml(String(ev.id))}" />
+          <select data-oe-piece-status="${escapeHtml(String(ev.id))}" style="flex:0.55 1 130px;">
+            <option value="buy">🛍️ أحتاج شراءه</option>
+            <option value="owned">✅ متوفر في دولابي</option>
+          </select>
+          <input type="number" min="0" step="10" placeholder="السعر (ر.س)" class="hb-mini-num" data-oe-piece-price="${escapeHtml(String(ev.id))}" />
+          <input type="url" placeholder="رابط اختياري (شي إن / المتجر)" data-oe-piece-url="${escapeHtml(String(ev.id))}" />
+          <button type="button" class="btn btn-sm btn-primary" data-oe-add-piece="${escapeHtml(String(ev.id))}">+ قطعة</button>
+        </div>
+
+        <div class="oe-footer-bar">
+          <div class="flex-gap" style="flex-wrap:wrap;">
+            <span class="badge ${missingCost > 0 ? 'badge-gold' : 'badge-mint'}">
+              ${missingCost > 0 ? `إجمالي تكلفة القطع الناقصة فقط: ${missingCost.toLocaleString('ar-SA')} ر.س` : '✨ لا توجد تكلفة قطع ناقصة'}
+            </span>
+            ${reserved > 0 ? `<span class="badge badge-mint">✓ محجوز من صندوق الملابس: ${reserved.toLocaleString('ar-SA')} ر.س</span>` : ''}
+          </div>
+          ${
+            missingCost > 0
+              ? `<button type="button" class="btn btn-sm btn-gold" data-oe-reserve-fund="${escapeHtml(String(ev.id))}">💸 حجز المبلغ من صندوق الملابس في ماليتي</button>`
+              : ''
+          }
+        </div>
+      </div>`;
+      })
+      .join('');
+  };
+
+  const bindOutfitEvents = () => {
+    const addBtn = $('#addOutfitEventBtn');
+    if (addBtn) {
+      addBtn.addEventListener('click', (e) => {
+        const titleEl = $('#oeTitleInput');
+        const dateEl = $('#oeDateInput');
+        const catEl = $('#oeCategorySelect');
+        const vibeEl = $('#oeVibeSelect');
+        const tplEl = $('#oeAutoTemplateCheck');
+        const title = titleEl ? titleEl.value.trim() : '';
+        if (!title) return showToast('اكتبي اسم المناسبة القادمة أولاً 👗✨');
+        const category = catEl ? catEl.value : 'custom';
+        const vibe = vibeEl ? vibeEl.value : 'كاجوال';
+        const date = dateEl ? dateEl.value : '';
+        const useTemplate = tplEl ? tplEl.checked : true;
+        const pieces = useTemplate
+          ? (OUTFIT_EVENT_TEMPLATES[category] || OUTFIT_EVENT_TEMPLATES.custom).map((t, idx) => ({
+              id: `op-${Date.now()}-${idx}`,
+              name: t.name,
+              status: t.status,
+              price: t.price,
+              url: ''
+            }))
+          : [];
+        const events = ensureOutfitEventsState();
+        events.unshift({
+          id: `oe-${Date.now()}`,
+          title,
+          date,
+          category,
+          vibe,
+          reservedAmount: 0,
+          pieces
+        });
+        if (titleEl) titleEl.value = '';
+        if (dateEl) dateEl.value = '';
+        burstSparkles(e.clientX, e.clientY);
+        saveState();
+        renderOutfitEvents();
+        if (App.renderOverview) App.renderOverview();
+        if (App.renderFinance) App.renderFinance();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast(`👗✨ تمت إضافة مناسبة "${title}" بنجاح!`);
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const card = e.target.closest('#outfitEventsCard');
+      if (!card) return;
+      const events = ensureOutfitEventsState();
+
+      // Generate template pieces for an event
+      const genBtn = e.target.closest('[data-oe-gen-template]');
+      if (genBtn) {
+        const ev = events.find((x) => String(x.id) === String(genBtn.dataset.oeGenTemplate));
+        if (!ev) return;
+        const tpl = OUTFIT_EVENT_TEMPLATES[ev.category] || OUTFIT_EVENT_TEMPLATES.custom;
+        const existingNames = new Set((ev.pieces || []).map((p) => String(p.name || '').trim()));
+        let added = 0;
+        tpl.forEach((t, idx) => {
+          if (!existingNames.has(t.name)) {
+            ev.pieces.push({ id: `op-${Date.now()}-${idx}`, name: t.name, status: t.status, price: t.price, url: '' });
+            added += 1;
+          }
+        });
+        saveState();
+        renderOutfitEvents();
+        if (App.renderOverview) App.renderOverview();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast(added > 0 ? `⚡ تمت إضافة ${added} قطع من قالب المناسبة!` : 'جميع قطع القالب مضافة بالفعل ✨');
+        return;
+      }
+
+      // Delete event
+      const delEvBtn = e.target.closest('[data-oe-del-event]');
+      if (delEvBtn) {
+        const idx = events.findIndex((x) => String(x.id) === String(delEvBtn.dataset.oeDelEvent));
+        if (idx >= 0) {
+          const [removed] = events.splice(idx, 1);
+          saveState();
+          renderOutfitEvents();
+          if (App.renderOverview) App.renderOverview();
+          if (App.renderFinance) App.renderFinance();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(`🗑️ تم حذف مناسبة "${removed.title}"`, {
+            onUndo: () => {
+              events.splice(idx, 0, removed);
+              saveState();
+              renderOutfitEvents();
+              if (App.renderOverview) App.renderOverview();
+              if (App.renderFinance) App.renderFinance();
+              if (App.renderCollapsedCards) App.renderCollapsedCards();
+            }
+          });
+        }
+        return;
+      }
+
+      // Add piece to event
+      const addPieceBtn = e.target.closest('[data-oe-add-piece]');
+      if (addPieceBtn) {
+        const evId = addPieceBtn.dataset.oeAddPiece;
+        const ev = events.find((x) => String(x.id) === String(evId));
+        if (!ev) return;
+        const evCard = addPieceBtn.closest('.oe-event-card');
+        const nameEl = evCard && evCard.querySelector(`[data-oe-piece-name="${CSS.escape(String(evId))}"]`);
+        const statusEl = evCard && evCard.querySelector(`[data-oe-piece-status="${CSS.escape(String(evId))}"]`);
+        const priceEl = evCard && evCard.querySelector(`[data-oe-piece-price="${CSS.escape(String(evId))}"]`);
+        const urlEl = evCard && evCard.querySelector(`[data-oe-piece-url="${CSS.escape(String(evId))}"]`);
+        const name = nameEl ? nameEl.value.trim() : '';
+        if (!name) return showToast('اكتبي اسم القطعة أولاً 👗');
+        const status = statusEl && statusEl.value === 'owned' ? 'owned' : 'buy';
+        const price = Math.max(0, Number(priceEl && priceEl.value) || 0);
+        const url = urlEl ? urlEl.value.trim() : '';
+        ev.pieces = Array.isArray(ev.pieces) ? ev.pieces : [];
+        ev.pieces.push({ id: `op-${Date.now()}`, name, status, price, url });
+        burstSparkles(e.clientX, e.clientY);
+        saveState();
+        renderOutfitEvents();
+        if (App.renderOverview) App.renderOverview();
+        if (App.renderFinance) App.renderFinance();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast(`✨ تمت إضافة "${name}" إلى ${ev.title}`);
+        return;
+      }
+
+      // Toggle piece status (owned <-> buy)
+      const togglePieceBtn = e.target.closest('[data-oe-toggle-piece]');
+      if (togglePieceBtn) {
+        const [evId, pId] = String(togglePieceBtn.dataset.oeTogglePiece || '').split(':');
+        const ev = events.find((x) => String(x.id) === evId);
+        const piece = ev && (ev.pieces || []).find((p) => String(p.id) === pId);
+        if (piece) {
+          piece.status = piece.status === 'owned' ? 'buy' : 'owned';
+          if (piece.status === 'owned') burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderOutfitEvents();
+          if (App.renderOverview) App.renderOverview();
+          if (App.renderFinance) App.renderFinance();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+        }
+        return;
+      }
+
+      // Delete piece
+      const delPieceBtn = e.target.closest('[data-oe-del-piece]');
+      if (delPieceBtn) {
+        const [evId, pId] = String(delPieceBtn.dataset.oeDelPiece || '').split(':');
+        const ev = events.find((x) => String(x.id) === evId);
+        if (ev && Array.isArray(ev.pieces)) {
+          const idx = ev.pieces.findIndex((p) => String(p.id) === pId);
+          if (idx >= 0) {
+            const [removed] = ev.pieces.splice(idx, 1);
+            saveState();
+            renderOutfitEvents();
+            if (App.renderOverview) App.renderOverview();
+            if (App.renderFinance) App.renderFinance();
+            if (App.renderCollapsedCards) App.renderCollapsedCards();
+            showToast(`🗑️ تم حذف "${removed.name}"`, {
+              onUndo: () => {
+                ev.pieces.splice(idx, 0, removed);
+                saveState();
+                renderOutfitEvents();
+                if (App.renderOverview) App.renderOverview();
+                if (App.renderFinance) App.renderFinance();
+                if (App.renderCollapsedCards) App.renderCollapsedCards();
+              }
+            });
+          }
+        }
+        return;
+      }
+
+      // Reserve missing pieces cost from Wardrobe Fund in Finance
+      const reserveBtn = e.target.closest('[data-oe-reserve-fund]');
+      if (reserveBtn) {
+        const ev = events.find((x) => String(x.id) === String(reserveBtn.dataset.oeReserveFund));
+        if (!ev) return;
+        const missingCost = (ev.pieces || [])
+          .filter((p) => p && p.status === 'buy')
+          .reduce((s, p) => s + Math.max(0, Number(p.price) || 0), 0);
+        if (missingCost <= 0) return showToast('لا توجد قطع ناقصة بتكلفة لحجزها ✨');
+        if (!App.state.finance) App.state.finance = defaultState().finance;
+        if (!App.state.finance.personalWallet) App.state.finance.personalWallet = defaultState().finance.personalWallet;
+        const wf = App.state.finance.personalWallet.wardrobeFund;
+        const prevBal = Math.max(0, Number(wf.balance) || 0);
+        const prevRes = Math.max(0, Number(wf.reserved) || 0);
+        const prevEvRes = Math.max(0, Number(ev.reservedAmount) || 0);
+        const deltaNeed = Math.max(0, missingCost - prevEvRes);
+        if (deltaNeed <= 0) {
+          return showToast('تم حجز كامل تكلفة القطع الناقصة لهذه المناسبة بالفعل ✅');
+        }
+        const reserveNow = prevBal > 0 ? Math.min(prevBal, deltaNeed) : deltaNeed;
+        wf.balance = Math.max(0, prevBal - reserveNow);
+        wf.reserved = prevRes + reserveNow;
+        ev.reservedAmount = prevEvRes + reserveNow;
+        const logId = `wfl-${Date.now()}`;
+        wf.log = Array.isArray(wf.log) ? wf.log : [];
+        wf.log.push({
+          id: logId,
+          type: 'reserve',
+          amount: reserveNow,
+          note: `حجز أوتفيت: ${ev.title}`,
+          date: todayISO()
+        });
+        burstSparkles(e.clientX, e.clientY);
+        saveState();
+        renderOutfitEvents();
+        if (App.renderFinance) App.renderFinance();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        const msg =
+          prevBal >= deltaNeed
+            ? `💸✨ تم حجز ${reserveNow.toLocaleString('ar-SA')} ر.س من صندوق الملابس لمناسبة "${ev.title}"!`
+            : `💸 تم تسجيل حجز ${reserveNow.toLocaleString('ar-SA')} ر.س لمناسبة "${ev.title}" في صندوق الملابس (يمكنكِ تغذية الصندوق في تبويب ماليتي) ✨`;
+        showToast(msg, {
+          onUndo: () => {
+            wf.balance = prevBal;
+            wf.reserved = prevRes;
+            ev.reservedAmount = prevEvRes;
+            wf.log = (wf.log || []).filter((l) => l.id !== logId);
+            saveState();
+            renderOutfitEvents();
+            if (App.renderFinance) App.renderFinance();
+            if (App.renderCollapsedCards) App.renderCollapsedCards();
+          }
+        });
+      }
+    });
+  };
+
   App.renderSpecialistStock = renderSpecialistStock;
   App.renderPeriodicHealthCare = renderPeriodicHealthCare;
   App.renderUnifiedPlansArchive = renderUnifiedPlansArchive;
@@ -6335,7 +6738,91 @@
   App.renderInbodyChart = renderInbodyChart;
   App.renderWeeklyHealthChart = renderWeeklyHealthChart;
   App.renderFitness = renderFitness;
+  // =========================================================================
+  // v62: Emergency Medical & Quick Health ID Card (`state.health.emergencyMedical`)
+  // =========================================================================
+  const ensureEmergencyMedicalState = () => {
+    if (!App.state.health || typeof App.state.health !== 'object') {
+      App.state.health = defaultState().health;
+    }
+    const defEm = defaultState().health.emergencyMedical;
+    if (!App.state.health.emergencyMedical || typeof App.state.health.emergencyMedical !== 'object') {
+      App.state.health.emergencyMedical = { ...defEm };
+    }
+    return App.state.health.emergencyMedical;
+  };
+
+  const renderEmergencyMedical = () => {
+    if (!$('#emergencyMedicalCard')) return;
+    const em = ensureEmergencyMedicalState();
+    const setIdle = (sel, val) => {
+      const el = $(sel);
+      if (el && document.activeElement !== el) el.value = val || '';
+    };
+    setIdle('#emBloodInput', em.bloodType);
+    setIdle('#emContactNameInput', em.emergencyContactName);
+    setIdle('#emContactPhoneInput', em.emergencyContactPhone);
+    setIdle('#emUrticariaMedsInput', em.urticariaMeds);
+    setIdle('#emEczemaMedsInput', em.eczemaMeds);
+    setIdle('#emAvoidancesInput', em.avoidances);
+    setIdle('#emNotesInput', em.notes);
+    if ($('#emBloodBadge')) {
+      $('#emBloodBadge').textContent = `🩸 الفصيلة: ${em.bloodType || 'غير محددة'}`;
+    }
+  };
+
+  const bindEmergencyMedicalEvents = () => {
+    const fieldMap = [
+      ['#emBloodInput', 'bloodType'],
+      ['#emContactNameInput', 'emergencyContactName'],
+      ['#emContactPhoneInput', 'emergencyContactPhone'],
+      ['#emUrticariaMedsInput', 'urticariaMeds'],
+      ['#emEczemaMedsInput', 'eczemaMeds'],
+      ['#emAvoidancesInput', 'avoidances'],
+      ['#emNotesInput', 'notes']
+    ];
+    fieldMap.forEach(([sel, key]) => {
+      const el = $(sel);
+      if (!el) return;
+      const evType = el.tagName === 'SELECT' ? 'change' : 'input';
+      el.addEventListener(evType, () => {
+        const em = ensureEmergencyMedicalState();
+        em[key] = el.value.trim();
+        if (key === 'bloodType' && $('#emBloodBadge')) {
+          $('#emBloodBadge').textContent = `🩸 الفصيلة: ${em.bloodType || 'غير محددة'}`;
+        }
+        saveState();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+      });
+    });
+
+    if ($('#emCopySummaryBtn')) {
+      $('#emCopySummaryBtn').addEventListener('click', () => {
+        const em = ensureEmergencyMedicalState();
+        const lines = [
+          '🩺 البطاقة الطبية المختصرة (AuraFlow)',
+          `• فصيلة الدم: ${em.bloodType || 'غير محددة'}`,
+          `• أدوية الأرتيكاريا المعتمدة: ${em.urticariaMeds || '-'}`,
+          `• أدوية الإكزيما المعتمدة: ${em.eczemaMeds || '-'}`,
+          `• الممنوعات الطبية والحساسيات: ${em.avoidances || '-'}`,
+          `• رقم الطوارئ: ${em.emergencyContactName ? `${em.emergencyContactName} - ` : ''}${em.emergencyContactPhone || '-'}`,
+          em.notes ? `• ملاحظات: ${em.notes}` : ''
+        ].filter(Boolean).join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lines).then(
+            () => showToast('📋 تم نسخ البطاقة الطبية المختصرة للحافظة ✨'),
+            () => showToast('تعذر النسخ التلقائي — يمكنكِ نسخها يدوياً')
+          );
+        } else {
+          showToast('📋 البطاقة جاهزة للعرض السريع ✨');
+        }
+      });
+    }
+  };
+
   App.renderWardrobe = renderWardrobe;
+  App.renderOutfitEvents = renderOutfitEvents;
+  App.renderEmergencyMedical = renderEmergencyMedical;
   App.renderVault = renderVault;
   App.renderSyncModal = renderSyncModal;
   App.fetchHealthFromSupabase = fetchHealthFromSupabase;
@@ -6344,7 +6831,11 @@
   App.registerRenderer(renderHealth);
   App.registerRenderer(renderFitness);
   App.registerRenderer(renderWardrobe);
+  App.registerRenderer(renderOutfitEvents);
+  App.registerRenderer(renderEmergencyMedical);
   App.registerRenderer(renderVault);
   App.registerBinder(bindHealthLifestyleEvents);
   App.registerBinder(bindUnifiedPlansArchiveEvents);
+  App.registerBinder(bindOutfitEvents);
+  App.registerBinder(bindEmergencyMedicalEvents);
 })();

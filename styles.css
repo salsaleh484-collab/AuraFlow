@@ -570,6 +570,7 @@ body {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 16px;
+  align-items: stretch;
 }
 
 .span-12 { grid-column: span 12; }
@@ -9328,4 +9329,240 @@ body.focus-mode .unified-date-bar {
   background: var(--gold) !important;
   color: #fffdf8 !important;
   border-color: var(--gold) !important;
+}
+
+/* ==========================================================================
+   v62: Finance Two-Section Rebuild, Outfit Events Planner, Medical, Warranties & Milestones
+   ========================================================================== */
+.fin-section-banner {
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border-strong);
+  background: var(--glass-bg-soft);
+  box-shadow: var(--glass-specular);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.fin-section-household {
+  border-right: 4px solid var(--sky, #7bb8e0);
+}
+
+.fin-section-personal {
+  border-right: 4px solid var(--plum, #b48bc7);
+}
+
+.hb-allocator-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px dashed rgba(212, 175, 55, 0.45);
+  font-size: 0.85rem;
+}
+
+.pw-sources-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+.pw-source-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.pw-source-val {
+  font-size: 1.32rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.pw-linked-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Outfit & Upcoming Events Planner (v62) */
+.oe-template-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.oe-events-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.oe-event-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid var(--glass-border);
+}
+
+.oe-event-card.is-shipping-urgent {
+  border-color: rgba(224, 132, 150, 0.55);
+}
+
+.oe-shipping-alert {
+  padding: 8px 11px;
+  border-radius: 11px;
+  background: rgba(235, 148, 162, 0.15);
+  border: 1px solid rgba(224, 132, 150, 0.45);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.oe-pieces-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.oe-piece-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 7px 10px;
+  border-radius: 11px;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+}
+
+.oe-piece-row.is-owned {
+  opacity: 0.88;
+}
+
+.oe-piece-name {
+  flex: 1 1 160px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.oe-add-piece-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.oe-add-piece-row > input[type="text"],
+.oe-add-piece-row > input[type="url"] {
+  flex: 1 1 140px;
+}
+
+.oe-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px dashed var(--glass-border);
+}
+
+.oe-empty-box {
+  text-align: center;
+  padding: 18px 14px;
+}
+
+/* Emergency Medical Card (v62) */
+.em-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+
+.em-span-2 {
+  grid-column: span 2;
+}
+
+/* Home Warranties Card (v62) */
+.hw-date-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+}
+
+/* Milestones Archive Card (v62) */
+.ms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+
+.ms-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Ensure top-left fold button clearance on v62/v63 collapsible cards */
+#outfitEventsCard > .card-head,
+#personalWalletCard > .card-head,
+#emergencyMedicalCard > .card-head,
+#homeWarrantiesCard > .card-head,
+#milestonesArchiveCard > .card-head,
+#careerRoadmapCard > .card-head {
+  padding-left: 38px;
+}
+
+/* v63: Career & Development Progressive Roadmap Grid */
+.cr-phases-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+.cr-phase-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cr-phase-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cr-phase-item {
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+}
+
+@media (max-width: 900px) {
+  .pw-sources-grid,
+  .em-grid,
+  .ms-grid,
+  .cr-phases-grid {
+    grid-template-columns: 1fr;
+  }
+  .em-span-2 {
+    grid-column: span 1;
+  }
 }

@@ -1,26 +1,26 @@
 # الكود المصدري الكامل لمشروع AuraFlow
 
-يحتوي هذا الملف المرجعي الموحّد على **الكود المصدري الكامل والمحدّث** لجميع ملفات مشروع **AuraFlow** بصيغته الحية الحالية (الإصدار **v60** / `SCHEMA_VERSION = 15`) بعد جميع الترقيات والتعديلات (بما في ذلك ترقية v60: تصغير كبسولة الصلاة `#nextPrayerStrip` بعرض مدمج (`flex: 0 0 auto; max-width: 260px`) وزر أيقونة مختصر (`←`) وتوسيع شريط **«⚡ الخطوة القادمة الآن»** (`#nextStepNowBar`) في سطر واحد نظيف، ودعم **تعدد المناطق المستهدفة (`targetAreas: []`)** بـ 13 منطقة شاملة + منطقة مخصصة حرة مع التوافق التلقائي مع `targetArea` القديمة، ودالة الاكتشاف التلقائي المتعدد `detectProductTargetAreas(productText)` بجانب `detectProductTreatmentCategory(productText)`، وشريط فلتر المناطق الذكي `#skincareAreaFilterBar` الذي يعرض المنتجات المخصصة ومتعددة الاستخدامات، ومحرر مدمج **«+ / ✎ تعديل المناطق والهدف»** على كل بطاقة منتج، وتحديث الكاش إلى `auraflow-cache-v60`) دون أي اختصار أو حذف.
+يحتوي هذا الملف المرجعي الموحّد على **الكود المصدري الكامل والمحدّث** لجميع ملفات مشروع **AuraFlow** بصيغته الحية الحالية (الإصدار **v63** / `SCHEMA_VERSION = 18`) بعد تحديث وترتيب **«🗺️ خارطة مساري المهني والتطويري»** (`#careerRoadmapCard`) داخل تبويب **«🎓 أكاديميتي»** بـ 3 مراحل متدرجة (المتجر ← التحليل والبيانات والاقتصاد التطبيقي الزراعي ← القيادة والشهادات المدعومة من هدف والقدرات واللغات)، وإضافة الدورات التأسيسية الـ 7 المرتبة في `study.coursesList` مع زر **«✨ تعبئة خارطة التعلم المقترحة»** غير الإتلافي، وتحديث الكاش إلى `auraflow-cache-v63` دون أي اختصار أو حذف.
 
 - **عدد ملفات الكود المضمّنة:** 11 ملفاً
-- **إجمالي عدد الأسطر:** 43119 سطر
-- **الحجم الإجمالي للأكواد:** 1902.9 كيلوبايت (حوالي 1903 كيلوبايت)
+- **إجمالي عدد الأسطر:** 45802 سطر
+- **الحجم الإجمالي للأكواد:** 2035.1 كيلوبايت
 - **ملاحظة:** الملفات الرسومية الثنائية (`icon-192.png`، `icon-512.png`، `icon-light.png`) وملف إعدادات Git (`.gitattributes`) غير مضمّنة كنص برمجي.
 
 ## فهرس المحتويات
 
 | # | اسم الملف ومساره | الوصف | عدد الأسطر | الحجم |
 |---:|---|---|---:|---:|
-| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق (ترقية v60: تصغير كبسولة الصلاة #nextPrayerStrip بزر أيقونة مختصر وتوسيع شريط «⚡ الخطوة القادمة الآن» #nextStepNowBar في سطر واحد نظيف، وإضافة شريط فلتر المناطق المستهدفة المتعددة #skincareAreaFilterBar بـ 13 منطقة + مخصصة، مع جميع ترقيات v59 وv58 وv57 السابقة) | 5443 | 343.29 KB |
-| 2 | [`styles.css`](#2-stylescss) | تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات v60: تخطيط flex مرن للشريط المزدوج (توسيع #nextStepNowBar وتصغير #nextPrayerStrip بعرض مدمج max-width: 260px)، وتنسيقات شريط فلتر المناطق الـ 13 ومحرر المناطق المتعددة .skin-multi-editor | 9332 | 205.52 KB |
-| 3 | [`js/core.js`](#3-jscorejs) | النواة الأساسية للتطبيق، الحالة الافتراضية v60 (إضافة skincareProtocol.activeAreaFilter وcustomTargetAreas بجانب activeStatusFilter وinciInboxPending وurticariaTriggers/eczemaTriggers/avoidedProducts وحالة صندوق البيبي babyFoundBox) | 4172 | 188.02 KB |
-| 4 | [`js/planner-spiritual.js`](#4-jsplanner-spiritualjs) | المخطط اليومي والأسبوعي، نظام أكاديميتي ومسارات التطوير، ربط شريط التواريخ الموحد والمؤشر الفلكي #moonScorpioBadge و#eveningSummaryCard الحي، مواقيت صلاة الأحساء، والتقويم الهجري الجعفري (-1 يوم) | 4255 | 193.08 KB |
-| 5 | [`js/home-finance.js`](#5-jshome-financejs) | إدارة البيت، العناية بالقطة والطبيعة، المحفظة المزدوجة، بطاقة ميزانية البيت ودخل زوجي (مع الربط المشروط لحصالة صندوق البيبي داخل المخصصات الدورية)، وتقرير التقدم الشهري | 3417 | 156.54 KB |
+| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق (ترقية v63: إضافة بطاقة «🗺️ خارطة مساري المهني والتطويري» #careerRoadmapCard القابلة للطيّ مع زر تعبئة خارطة التعلم المقترحة #seedCareerRoadmapCoursesBtn وخيار حالة شهادة مدعومة من هدف في تبويب أكاديميتي، مع جميع ترقيات v62: زر تبديل ميزانية البيت، مخطط الأوتفيت، المحفظة المستقلة، البطاقة الطبية، الضمانات، وأرشيف المحطات) | 5819 | 368.42 KB |
+| 2 | [`styles.css`](#2-stylescss) | تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات v63/v62: شبكة المراحل الثلاث المتدرجة .cr-phases-grid ومسافة أيقونة الطيّ العلوية اليسرى لـ #careerRoadmapCard، توحيد ارتفاعات البطاقات align-items: stretch، تنسيقات قسمي المالية المتوازنين، مخطط الأوتفيت، البطاقة الطبية، الضمانات، وأرشيف المحطات | 9569 | 209.97 KB |
+| 3 | [`js/core.js`](#3-jscorejs) | النواة الأساسية للتطبيق، الحالة الافتراضية v63 (إضافة الدورات التأسيسية الـ 7 المرتبة حسب الأولوية داخل study.coursesList وتسجيل #careerRoadmapCard في COLLAPSIBLE_CARD_IDS وملخصات الطيّ الحية، بجانب جميع حالات v62) | 4378 | 197.44 KB |
+| 4 | [`js/planner-spiritual.js`](#4-jsplanner-spiritualjs) | المخطط اليومي والأسبوعي وأكاديميتي — ترقية v63: بناء خارطة المسار المهني والتطويري المتدرجة بـ 3 مراحل (المتجر ← البيانات والاقتصاد التطبيقي الزراعي ← القيادة وهدف والقدرات واللغات) مع زر «✨ تعبئة خارطة التعلم المقترحة» غير الإتلافي وحالة شهادة مدعومة من هدف hadaf_exam، بجانب أرشيف المحطات ومواقيت الصلاة | 4507 | 205.03 KB |
+| 5 | [`js/home-finance.js`](#5-jshome-financejs) | إدارة البيت والقطة والمالية — زر التبديل السريع لإظهار محفظتي الخاصة فقط أو الميزانيتين معاً، عدّادات الأقساط الذكية والجمعيات بدورة كاملة والموزّع الذكي التلقائي Auto-Allocator بدون أرقام سالبة، المحفظة الخاصة المستقلة، وسجل الضمانات وصيانة البيت #homeWarrantiesCard | 4379 | 204.45 KB |
 | 6 | [`js/kitchen-coffee.js`](#6-jskitchen-coffeejs) | المطبخ، جداول الوجبات، منظّم خطة الأخصائي والتجهيز المسبق، مكتبتي التفاعلية، فاحص المكونات الذكي المزدوج ضد مهيّجات الأرتيكاريا والإكزيما كلٌ على حدة، وعرض شارات الأمان في قائمة المقاضي | 7400 | 345.65 KB |
-| 7 | [`js/health-lifestyle.js`](#7-jshealth-lifestylejs) | الصحة والمكملات، ترقية v60: دعم تعدد المناطق المستهدفة targetAreas[] بـ 13 منطقة شاملة + منطقة مخصصة حرة، دالة الاكتشاف التلقائي المتعدد detectProductTargetAreas بجانب detectProductTreatmentCategory في INCI Beauty والإضافة اليدوية، شريط تصفية ذكي يضم المنتجات متعددة الاستخدامات، ومحرر مدمج «+ / ✎ تعديل المناطق والهدف» على كل بطاقة منتج | 6350 | 301.36 KB |
+| 7 | [`js/health-lifestyle.js`](#7-jshealth-lifestylejs) | الصحة والمكملات والعناية — مخطط الأوتفيت وتنسيق المناسبات القادمة #outfitEventsCard (قوالب جاهزة، عدّاد الشحن الذكي، حساب القطع الناقصة فقط، والحجز من صندوق الملابس)، وبطاقة الطوارئ والملف الطبي المختصر #emergencyMedicalCard | 6841 | 325.55 KB |
 | 8 | [`spiritual-data.js`](#8-spiritual-datajs) | بيانات التقويم الهجري الثلاثي، الأدعية والزيارات والأذكار، السور القصيرة، الدليل الفقهي الجعفري المختصر، والمناسبات الدينية | 959 | 90.07 KB |
-| 9 | [`sync.js`](#9-syncjs) | طبقة التخزين المحلي (SCHEMA_VERSION = 15)، حفظ ومزامنة وترحيل targetAreas[] (مع التوافق التلقائي مع targetArea المفردة القديمة) وactiveAreaFilter وcustomTargetAreas وجميع حقول skincareProtocol وhealth.babyFoundBox بأمان دون حذف أي بيانات سابقة | 1705 | 77.18 KB |
-| 10 | [`sw.js`](#10-swjs) | ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v60) | 59 | 1.48 KB |
+| 9 | [`sync.js`](#9-syncjs) | طبقة التخزين المحلي والمزامنة (SCHEMA_VERSION = 18)، دعم تهيئة الدورات التأسيسية الـ 7 تلقائياً عند فراغ coursesList وحفظ حالة hadaf_exam وجميع حقول v63/v62 بأمان تام دون حذف أي سجل قديم | 1864 | 86.33 KB |
+| 10 | [`sw.js`](#10-swjs) | ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v63) | 59 | 1.48 KB |
 | 11 | [`manifest.json`](#11-manifestjson) | إعدادات تطبيق الويب التقدمي (PWA Manifest) والأيقونات | 27 | 0.76 KB |
 
 ---
@@ -28,8 +28,8 @@
 ## 1. index.html
 
 - **المسار:** `index.html`
-- **الوصف:** الهيكل الرئيسي وواجهات التطبيق (ترقية v60: تصغير كبسولة الصلاة #nextPrayerStrip بزر أيقونة مختصر وتوسيع شريط «⚡ الخطوة القادمة الآن» #nextStepNowBar في سطر واحد نظيف، وإضافة شريط فلتر المناطق المستهدفة المتعددة #skincareAreaFilterBar بـ 13 منطقة + مخصصة، مع جميع ترقيات v59 وv58 وv57 السابقة)
-- **عدد الأسطر:** 5443 سطر | **الحجم:** 343.29 KB
+- **الوصف:** الهيكل الرئيسي وواجهات التطبيق (ترقية v63: إضافة بطاقة «🗺️ خارطة مساري المهني والتطويري» #careerRoadmapCard القابلة للطيّ مع زر تعبئة خارطة التعلم المقترحة #seedCareerRoadmapCoursesBtn وخيار حالة شهادة مدعومة من هدف في تبويب أكاديميتي، مع جميع ترقيات v62: زر تبديل ميزانية البيت، مخطط الأوتفيت، المحفظة المستقلة، البطاقة الطبية، الضمانات، وأرشيف المحطات)
+- **عدد الأسطر:** 5819 سطر | **الحجم:** 368.42 KB
 
 ```html
 <!DOCTYPE html>
@@ -615,17 +615,20 @@
         <article class="glass-card span-6 focus-secondary" data-overview-widget="wardrobe">
           <div class="card-head">
             <div>
-              <h2 class="card-title">🛍️💄 مواعيد الملابس والمكياج</h2>
-              <p class="card-sub">متابعة مواعيد الشراء والتجديد بدون تشتت</p>
+              <h2 class="card-title">👗✨ مخطط الأوتفيت والمناسبات القادمة</h2>
+              <p class="card-sub">تنسيق اللوك الكامل، عدّاد الشحن الذكي، وحساب القطع الناقصة</p>
             </div>
-            <button type="button" class="btn btn-sm" data-goto="vault">التفاصيل ←</button>
+            <button type="button" class="btn btn-sm" data-goto="health">المخطط الكامل ←</button>
           </div>
           <div class="glass-card-inner mb-8" id="overviewShopRenewBox">
-            لا توجد مواعيد شراء أو تجديد قريبة بعد — أضيفي أول عنصر من قسم الملابس والمكياج 🛍️
+            لا توجد مناسبات قادمة بعد — أضيفي مناسبتكِ القادمة لتنسيق الأوتفيت وحساب القطع الناقصة 👗✨
           </div>
-          <div class="flex-between">
-            <button type="button" class="btn btn-sm btn-gold" data-goto="vault">+ إضافة موعد شراء / تجديد</button>
-            <span class="badge badge-plum" id="overviewWardrobeSummary">0 موعد شراء • 0 للجرد</span>
+          <div class="flex-between" style="flex-wrap:wrap; gap:6px;">
+            <div class="flex-gap">
+              <button type="button" class="btn btn-sm btn-gold" data-goto="health" data-focus-card="outfitEventsCard">+ إضافة مناسبة وأوتفيت</button>
+              <button type="button" class="btn btn-sm" data-goto="vault">🛍️ خزنتي</button>
+            </div>
+            <span class="badge badge-plum" id="overviewWardrobeSummary">0 مناسبات • 0 قطع ناقصة</span>
           </div>
         </article>
 
@@ -1136,6 +1139,44 @@
           <div id="winJarHighlight" class="glass-card-inner mb-12 hidden"></div>
           <div id="winJarList" class="flex-gap"></div>
         </article>
+
+        <!-- Milestones & Achievements Archive (🏆 أرشيف المحطات والإنجازات الجميلة — v62) -->
+        <article class="glass-card featured span-12 milestones-archive-card" id="milestonesArchiveCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🏆 أرشيف المحطات والإنجازات الجميلة</h2>
+              <p class="card-sub">مساحة دافئة لحفظ محطاتكِ الجميلة وإنجازات العام (الشهادات، إطلاق متجر أوراد البنفسج، تطورات الصحة) ✨</p>
+            </div>
+            <span class="badge badge-gold" id="milestonesCountBadge">0 محطة محفوظة</span>
+          </div>
+
+          <div class="glass-card-inner mb-12">
+            <div class="form-row mb-8">
+              <input type="text" id="msTitleInput" placeholder="عنوان المحطة أو الإنجاز (مثلاً: إطلاق متجر أوراد البنفسج 🕯️، اجتياز اختبار STEP...)" />
+              <select id="msCategorySelect" style="flex:0.6 1 160px;">
+                <option value="إنجاز شخصي">✨ إنجاز شخصي</option>
+                <option value="متجر أوراد البنفسج">🕯️ متجر أوراد البنفسج</option>
+                <option value="شهادة">🎓 شهادة وتطوير</option>
+                <option value="صحة وعافية">🌸 صحة وعافية</option>
+              </select>
+              <input type="date" id="msDateInput" style="flex:0.45 1 135px;" />
+            </div>
+            <div class="form-row">
+              <input type="text" id="msNoteInput" placeholder="شعوركِ أو تفاصيل جميلة تودّين تذكّرها حول هذه المحطة (اختياري)..." />
+              <button type="button" class="btn btn-gold" style="flex:0 0 auto;" id="addMilestoneBtn">+ حفظ في الأرشيف 🏆</button>
+            </div>
+          </div>
+
+          <div class="flex-gap mb-10" id="milestonesFilterBar" style="flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm active-state" data-ms-filter="all">الكل</button>
+            <button type="button" class="btn btn-sm" data-ms-filter="متجر أوراد البنفسج">🕯️ أوراد البنفسج</button>
+            <button type="button" class="btn btn-sm" data-ms-filter="شهادة">🎓 شهادات</button>
+            <button type="button" class="btn btn-sm" data-ms-filter="صحة وعافية">🌸 صحة وعافية</button>
+            <button type="button" class="btn btn-sm" data-ms-filter="إنجاز شخصي">✨ شخصي</button>
+          </div>
+
+          <div id="milestonesArchiveList" class="ms-grid"></div>
+        </article>
       </div>
     </section>
 
@@ -1185,6 +1226,22 @@
 
       <div class="bento-grid" id="studyBentoGrid">
 
+        <!-- Career & Development Progressive Roadmap Card (🗺️ خارطة مساري المهني والتطويري — v63) -->
+        <article class="glass-card featured span-12 career-roadmap-card" id="careerRoadmapCard" data-study-track="all-tracks">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🗺️ خارطة مساري المهني والتطويري</h2>
+              <p class="card-sub">تدرّج ذكي من المهارات ذات الأثر الفوري في متجر أوراد البنفسج إلى تحليل البيانات ثم القيادة والشهادات المهنية 🌿</p>
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <span class="badge badge-gold">3 مراحل متدرجة</span>
+              <button type="button" class="btn btn-sm btn-gold" id="seedCareerRoadmapCoursesBtn">✨ تعبئة خارطة التعلم المقترحة</button>
+            </div>
+          </div>
+
+          <div id="careerRoadmapGrid" class="cr-phases-grid"></div>
+        </article>
+
         <!-- Interactive Courses, Certifications & Free Learning Plan Card (v56) -->
         <article class="glass-card featured span-12 rest-deferrable" id="coursesPlanCard" data-study-track="all-tracks">
           <div class="card-head">
@@ -1233,7 +1290,8 @@
               <select id="coursePlanStageSelect" style="flex:1.3 1 240px;">
                 <option value="audit">📚 مرحلة التعلم والمشاهدة المجانية (Audit)</option>
                 <option value="trial7">⚡ أسبوع التجربة المجانية 7 أيام (اجتياز الاختبارات)</option>
-                <option value="exam_prep">🧠 التحضير لاختبار قياس / هدف (القدرات المعرفية أو شهادة مهنية)</option>
+                <option value="hadaf_exam">🏛️ التحضير لاختبار شهادة مدعومة من هدف</option>
+                <option value="exam_prep">🧠 التحضير لاختبار قياس (القدرات المعرفية)</option>
                 <option value="free_flow">🌱 تعلم حر بدون ضغط (على راحتي)</option>
                 <option value="completed">🎓 مكتملة ومجتازة بنجاح</option>
               </select>
@@ -1256,9 +1314,10 @@
             </div>
             <select id="coursesStageFilterSelect" class="study-stage-filter-select" aria-label="تصفية حسب الحالة">
               <option value="all">كل الحالات</option>
-              <option value="audit">📚 التعلم المجاني (Audit)</option>
+              <option value="audit">📚 التعلم والمشاهدة (Audit)</option>
               <option value="trial7">⚡ أسبوع التجربة 7 أيام</option>
-              <option value="exam_prep">🧠 التحضير لاختبار قياس / هدف</option>
+              <option value="hadaf_exam">🏛️ شهادة مدعومة من هدف</option>
+              <option value="exam_prep">🧠 التحضير لاختبار قياس</option>
               <option value="free_flow">🌱 تعلم حر بدون ضغط</option>
               <option value="completed">🎓 مكتملة</option>
             </select>
@@ -1805,20 +1864,111 @@
 
           <div id="fishList" class="check-list"></div>
         </article>
+
+        <!-- Home Warranties & Maintenance Reference (🛡️ سجل الضمانات وصيانة البيت — v62) -->
+        <article class="glass-card span-12 home-warranties-card" id="homeWarrantiesCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🛡️ سجل الضمانات وصيانة البيت</h2>
+              <p class="card-sub">مرجع صامت قابل للطيّ لضمانات الأجهزة المهمة، مواعيد تنظيف المكيفات، وأرقام الفنيين الموثوقين</p>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-sky" id="hwWarrantiesCountBadge">0 ضمان</span>
+              <span class="badge badge-mint" id="hwTechsCountBadge">0 فني</span>
+            </div>
+          </div>
+
+          <!-- AC Cleaning Tracker Strip -->
+          <div class="glass-card-inner mb-12">
+            <div class="flex-between" style="flex-wrap:wrap; gap:10px;">
+              <div>
+                <strong style="font-size:0.93rem;">❄️ متابعة تنظيف المكيفات الدوري</strong>
+                <div class="text-muted" style="font-size:0.77rem;">سجّلي آخر تنظيف وموعد التنظيف القادم</div>
+              </div>
+              <div class="flex-gap" style="flex-wrap:wrap;">
+                <label class="hw-date-field">
+                  <span class="text-muted">آخر تنظيف:</span>
+                  <input type="date" id="hwAcLastInput" />
+                </label>
+                <label class="hw-date-field">
+                  <span class="text-muted">الموعد القادم:</span>
+                  <input type="date" id="hwAcNextInput" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="hb-two-col">
+            <!-- Appliance Warranties -->
+            <div class="glass-card-inner">
+              <strong style="font-size:0.94rem; display:block; margin-bottom:8px;">🧾 ضمانات الأجهزة المهمة</strong>
+              <div class="form-row mb-8">
+                <input type="text" id="hwDeviceInput" placeholder="اسم الجهاز (مثلاً: مكنسة تيفال، غسالة...)" />
+                <input type="text" id="hwStoreInput" placeholder="المتجر / الوكيل" style="flex:0.7 1 120px;" />
+              </div>
+              <div class="form-row mb-10">
+                <input type="date" id="hwExpiryInput" title="تاريخ انتهاء الضمان" style="flex:0.65 1 130px;" />
+                <input type="text" id="hwWarNoteInput" placeholder="رقم الفاتورة أو ملاحظة..." />
+                <button type="button" class="btn btn-sm btn-primary" style="flex:0 0 auto;" id="hwAddWarrantyBtn">+ ضمان</button>
+              </div>
+              <div id="hwWarrantiesList" class="check-list"></div>
+            </div>
+
+            <!-- Trusted Maintenance Technicians -->
+            <div class="glass-card-inner">
+              <strong style="font-size:0.94rem; display:block; margin-bottom:8px;">🔧 أرقام فنيي الصيانة الموثوقين</strong>
+              <div class="form-row mb-8">
+                <input type="text" id="hwTechNameInput" placeholder="اسم الفني / الشركة" />
+                <input type="text" id="hwTechSpecInput" placeholder="التخصص (مكيفات، سباكة، كهرباء...)" style="flex:0.8 1 130px;" />
+              </div>
+              <div class="form-row mb-10">
+                <input type="tel" id="hwTechPhoneInput" placeholder="رقم الجوال (05xxxxxxxx)" style="flex:0.7 1 135px;" />
+                <input type="text" id="hwTechNoteInput" placeholder="ملاحظة (سريع، سعر ممتاز...)" />
+                <button type="button" class="btn btn-sm btn-mint" style="flex:0 0 auto;" id="hwAddTechBtn">+ فني</button>
+              </div>
+              <div id="hwTechsList" class="check-list"></div>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
     <!-- ==================== TAB 4: FINANCIAL ADVISOR & DUAL WALLET ==================== -->
+    <!-- ==================== TAB 4: FINANCIAL ADVISOR & DUAL WALLET (v62) ==================== -->
     <section class="section-view" id="tab-finance">
       <div class="bento-grid">
-        <!-- Comprehensive Household Monthly Budget Card (🏡💳 ميزانية البيت ودخل زوجي — v54) -->
-        <article class="glass-card featured span-12 household-budget-card" id="householdBudgetCard">
+        <!-- Quick Finance View Switcher Bar (Personal Only vs Both Household + Personal) -->
+        <div class="span-12 fin-section-banner" id="financeViewToggleBar">
+          <div class="flex-between" style="flex-wrap:wrap; gap:10px;">
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <strong style="font-size:0.96rem;">💰 عرض «ماليتي»</strong>
+              <span class="badge badge-plum" id="financeViewStatusBadge">👑 محفظتي الخاصة فقط</span>
+            </div>
+            <button type="button" class="btn btn-sm btn-gold" id="toggleHouseholdBudgetBtn" aria-pressed="false">
+              👁️ إظهار ميزانية البيت والتزامات زوجي
+            </button>
+          </div>
+        </div>
+
+        <!-- Section 1 Divider Banner -->
+        <div class="span-12 fin-section-banner fin-section-household hidden" id="finHouseholdSectionBanner">
+          <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+            <div>
+              <strong>🏡💳 القسم الأول: ميزانية البيت والتزامات زوجي</strong>
+              <div class="text-muted" style="font-size:0.79rem;">الراتب الأساسي + إضافات التوصيل، الأقساط والجمعيات، الفواتير ومخصص القطة، والموزّع الذكي للأظرف</div>
+            </div>
+            <span class="badge badge-sky">حسابات البيت المشتركة 🤍</span>
+          </div>
+        </div>
+
+        <!-- Comprehensive Household Monthly Budget Card (🏡💳 ميزانية البيت والتزامات زوجي — v62) -->
+        <article class="glass-card featured span-12 household-budget-card hidden" id="householdBudgetCard">
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="hb-emblem">🏡</div>
               <div>
-                <h2 class="card-title">🏡💳 ميزانية البيت ودخل زوجي</h2>
-                <p class="card-sub">دخل زوجي وإضافاته يغطي البيت ومصروفي، مع مجموعات ملمومة قابلة للطيّ وأظرف مرنة 🤍</p>
+                <h2 class="card-title">🏡💳 ميزانية البيت والتزامات زوجي</h2>
+                <p class="card-sub">توزيع هادئ وذكي للراتب وإضافات التوصيل مع عدّادات الأقساط والجمعيات بدون أي أرقام سالبة مزعجة 🤍</p>
               </div>
             </div>
             <div class="flex-gap" style="flex-wrap:wrap;">
@@ -1829,7 +1979,7 @@
 
           <!-- Independence Badge -->
           <div class="hb-independence-badge mb-12" id="hbIndependenceBadge">
-            ✨ دخلكِ الخاص في المحفظة الأولى مستقل تماماً ولكِ وحدكِ 100%
+            ✨ محفظتكِ الخاصة في القسم الثاني مفصولة 100% عن حسابات البيت ولكِ وحدكِ
           </div>
 
           <!-- Smart New-Month Reminder Banner -->
@@ -1838,7 +1988,7 @@
             <button type="button" class="btn btn-sm btn-gold" id="hbBannerResetBtn">↺ تصفير الشهر الآن</button>
           </div>
 
-          <!-- 1. Top Financial Summary Strip (5 Instant KPIs in SAR) -->
+          <!-- 1. Top Financial Summary Strip (5 Instant KPIs in SAR — Calm & Non-Negative) -->
           <div class="hb-kpi-grid mb-12" id="hbKpiGrid">
             <div class="glass-card-inner hb-kpi-tile hb-kpi-income">
               <span class="text-muted hb-kpi-label">💼 راتب زوجي الأساسي</span>
@@ -1850,15 +2000,15 @@
             </div>
 
             <div class="glass-card-inner hb-kpi-tile hb-kpi-side">
-              <span class="text-muted hb-kpi-label">🚗 إضافات جانبية (توصيل)</span>
+              <span class="text-muted hb-kpi-label">🚗 إضافات التوصيل الجانبية</span>
               <strong class="hb-kpi-val text-gold" id="hbSideIncomeTotalVal">0 ر.س</strong>
               <span class="hb-kpi-sub" id="hbSideIncomeCountSub">توصيل أو أي دخل إضافي 🚗</span>
             </div>
 
             <div class="glass-card-inner hb-kpi-tile">
-              <span class="text-muted hb-kpi-label">🗂️ الالتزامات والمخصصات</span>
+              <span class="text-muted hb-kpi-label">🗂️ الالتزامات والعدّادات النشطة</span>
               <strong class="hb-kpi-val" id="hbFixedAndPeriodicVal">0 ر.س</strong>
-              <span class="hb-kpi-sub" id="hbFixedAndPeriodicSub">ثابتة + دورية (القطة والعناية)</span>
+              <span class="hb-kpi-sub" id="hbFixedAndPeriodicSub">أقساط + جمعيات + فواتير + القطة</span>
             </div>
 
             <div class="glass-card-inner hb-kpi-tile">
@@ -1868,8 +2018,8 @@
             </div>
 
             <div class="glass-card-inner hb-kpi-tile hb-kpi-surplus is-calm" id="hbSurplusTile">
-              <span class="text-muted hb-kpi-label">✨ المتبقي / الفائض الشهري</span>
-              <strong class="hb-kpi-val is-calm-msg" id="hbFreeSurplusVal">✨ أدخلي راتب زوجكِ الأساسي لحساب المتبقي</strong>
+              <span class="text-muted hb-kpi-label">✨ الصافي المتبقي للتوزيع</span>
+              <strong class="hb-kpi-val is-calm-msg" id="hbFreeSurplusVal">✨ أدخلي راتب زوجكِ لحساب التوزيع تلقائياً</strong>
               <span class="badge badge-sky" id="hbFreeSurplusBadge">بانتظار الراتب الأساسي 🤍</span>
             </div>
           </div>
@@ -1880,14 +2030,14 @@
             <div class="glass-card-inner hb-side-income-bar">
               <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
                 <div>
-                  <strong style="font-size:0.94rem;">🚗 سجل الإضافات الجانبية خلال الشهر (توصيل وغيره)</strong>
-                  <div class="text-muted" style="font-size:0.77rem;">تُضاف فوراً لإجمالي دخل زوجي المتاح لهذا الشهر</div>
+                  <strong style="font-size:0.94rem;">🚗 سجل إضافات التوصيل الجانبية</strong>
+                  <div class="text-muted" style="font-size:0.77rem;">تُضاف فوراً لإجمالي الدخل المتاح للبيت لهذا الشهر</div>
                 </div>
               </div>
               <div class="hb-add-row mb-8">
                 <input type="number" id="hbSideAmountInput" min="1" step="10" placeholder="المبلغ (مثلاً 120)" class="hb-mini-num" aria-label="مبلغ الدخل الجانبي بالريال" />
                 <input type="text" id="hbSideNoteInput" placeholder="المصدر (مثلاً: توصيل 🚗)" aria-label="مصدر الدخل الجانبي" />
-                <button type="button" class="btn btn-sm btn-gold" id="hbAddSideIncomeBtn">+ إضافة دخل توصيل/جانبي</button>
+                <button type="button" class="btn btn-sm btn-gold" id="hbAddSideIncomeBtn">+ إضافة دخل توصيل 🚗</button>
               </div>
               <div class="hb-side-chips-wrap" id="hbSideIncomeLogList"></div>
             </div>
@@ -1896,8 +2046,8 @@
             <div class="glass-card-inner hb-allowance-section">
               <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
                 <div>
-                  <strong style="font-size:0.94rem;">🌸 مصروفي الشخصي الشهري (من ميزانية البيت)</strong>
-                  <div class="text-muted" style="font-size:0.77rem;">حوليه بضغطة زر لمحفظتكِ الخاصة (حسب نسب تقسيمكِ) ✨</div>
+                  <strong style="font-size:0.94rem;">🌸 مصروفي الشهري المخصص من البيت</strong>
+                  <div class="text-muted" style="font-size:0.77rem;">يُخصم تلقائياً قبل توزيع الصافي، ويمكنكِ استلامه في محفظتكِ الخاصة ✨</div>
                 </div>
                 <span class="badge badge-peach">لكِ وحدكِ 🤍</span>
               </div>
@@ -1906,32 +2056,40 @@
                   <input type="number" id="hbWifeAllowanceInput" min="0" step="50" value="500" aria-label="مصروفي الشخصي الشهري بالريال" />
                   <span class="text-muted">ر.س / شهر</span>
                 </div>
-                <button type="button" class="btn btn-sm btn-mint" id="hbTransferAllowanceBtn">💸 تحويل مصروفي لمحفظتي الخاصة</button>
+                <button type="button" class="btn btn-sm btn-mint" id="hbTransferAllowanceBtn">💸 استلام في محفظتي الخاصة</button>
               </div>
             </div>
           </div>
 
-          <!-- 3. Collapsible Fixed Commitments & Periodic Allocations Groups -->
+          <!-- 3. Collapsible Commitments, Smart Installments, Jameya & Periodic Allocations -->
           <div class="glass-card-inner hb-section mb-12">
             <div class="flex-between mb-10" style="flex-wrap:wrap; gap:8px;">
               <div>
-                <strong style="font-size:0.96rem;">🗂️ المجموعات الثابتة والمخصصات الدورية (قابلة للطيّ)</strong>
-                <div class="text-muted" style="font-size:0.78rem;">اضغطي على أي مجموعة لفتح بنودها الفرعية وتعديل الأسماء والمبالغ أو الإضافة والحذف — محفوظة كقالب ثابت للأشهر القادمة ✨</div>
+                <strong style="font-size:0.96rem;">🗂️ الالتزامات والعدّادات الذكية (ملمومة وقابلة للطيّ)</strong>
+                <div class="text-muted" style="font-size:0.78rem;">الأقساط بعدّاد ذكي، الجمعيات بدورة كاملة، الفواتير، ومخصص القطة كل 4 أشهر ✨</div>
               </div>
-              <span class="badge badge-sky" id="hbGroupsSummaryBadge">إجمالي الالتزامات والمخصصات: 0 ر.س</span>
+              <span class="badge badge-sky" id="hbGroupsSummaryBadge">إجمالي الالتزامات النشطة: 0 ر.س</span>
             </div>
 
             <div id="hbFixedGroupsList" class="hb-groups-stack"></div>
           </div>
 
-          <!-- 4. Flexible Household Envelopes -->
+          <!-- 4. Smart Auto-Allocator + Flexible Household Envelopes -->
           <div class="glass-card-inner hb-section">
             <div class="flex-between mb-10" style="flex-wrap:wrap; gap:8px;">
               <div>
-                <strong style="font-size:0.96rem;">🛍️ أظرف مصروف البيت اليومي (مرنة وقابلة للتعديل)</strong>
-                <div class="text-muted" style="font-size:0.78rem;">عدّلي الاسم أو السقف مباشرة — وأي صرف تسجّلينه يُربط تلقائياً بسجل <strong>مصروف البيت</strong> ✨</div>
+                <strong style="font-size:0.96rem;">✨ الموزّع الذكي التلقائي وأظرف البيت</strong>
+                <div class="text-muted" style="font-size:0.78rem;">يوزّع الصافي المتبقي تلقائياً (المقاضي 45%، المطاعم والترفيه 25%، المنظفات والضيافة 15%، الادخار والطوارئ 15%) مع إمكانية التعديل ✨</div>
               </div>
-              <span class="badge badge-gold" id="hbEnvelopesSummaryBadge">المصروف: 0 / السقف: 0 ر.س</span>
+              <div class="flex-gap" style="flex-wrap:wrap;">
+                <span class="badge badge-gold" id="hbEnvelopesSummaryBadge">المصروف: 0 / السقف: 0 ر.س</span>
+                <button type="button" class="btn btn-sm btn-gold" id="hbAutoAllocateBtn">✨ توزيع الصافي تلقائياً بأفضل نسبة</button>
+              </div>
+            </div>
+
+            <div class="hb-allocator-strip mb-10" id="hbAutoAllocatorStrip">
+              <span>✨ الصافي المتاح للتوزيع على أظرف البيت: <strong class="text-gold" id="hbNetForEnvelopesVal">0 ر.س</strong></span>
+              <span class="text-muted" style="font-size:0.77rem;">45% مقاضي • 25% مطاعم وترفيه • 15% منظفات وضيافة • 15% ادخار وطوارئ</span>
             </div>
 
             <div id="hbEnvelopesList" class="hb-envelopes-grid mb-10"></div>
@@ -1940,6 +2098,123 @@
               <input type="text" id="hbNewEnvNameInput" placeholder="ظرف بيت جديد (مثلاً: قهوة البيت، صيدلية...)" />
               <input type="number" id="hbNewEnvLimitInput" min="0" step="50" placeholder="السقف الشهري (ر.س)" class="hb-mini-num" />
               <button type="button" class="btn btn-sm btn-primary" id="hbAddEnvBtn">+ إضافة ظرف</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Section 2 Divider Banner -->
+        <div class="span-12 fin-section-banner fin-section-personal">
+          <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+            <div>
+              <strong>👑👛 القسم الثاني: محفظتي الخاصة المستقلة</strong>
+              <div class="text-muted" style="font-size:0.79rem;">مفصولة 100% عن حسابات البيت — مصروفي الشهري، دخلي الخاص المستقل، خزنة الكاش الورقي، وصناديق احتياجاتي ومناسباتي</div>
+            </div>
+            <span class="badge badge-plum">مستقلة 100% لكِ وحدكِ 👑</span>
+          </div>
+        </div>
+
+        <!-- Personal Independent Wallet Card (👑👛 محفظتي الخاصة المستقلة — v62) -->
+        <article class="glass-card featured span-12 personal-wallet-card" id="personalWalletCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">👑👛 محفظتي الخاصة المستقلة وصناديق احتياجاتي</h2>
+              <p class="card-sub">فصل واضح بين مصروفكِ الشهري من البيت، دخلكِ الخاص المستقل، وخزنة الكاش الورقي الصامتة ✨</p>
+            </div>
+            <span class="badge badge-gold" id="pwTotalPersonalBadge">إجمالي رصيدي المستقل: 0 ر.س</span>
+          </div>
+
+          <!-- Top 3 Separated Sources -->
+          <div class="pw-sources-grid mb-12">
+            <!-- Source 1: Monthly Allowance from Household -->
+            <div class="glass-card-inner pw-source-tile pw-source-allowance">
+              <div class="flex-between mb-6">
+                <span class="text-muted" style="font-size:0.8rem; font-weight:700;">🌸 مصروفي الشهري (من البيت)</span>
+                <span class="badge badge-peach" id="pwAllowanceConfiguredBadge">المخصص: 500 ر.س</span>
+              </div>
+              <strong class="pw-source-val" id="pwAllowanceBalanceVal">0 ر.س</strong>
+              <div class="text-muted mb-8" style="font-size:0.75rem;" id="pwAllowanceStatusSub">مخصص شهري منفصل لكِ</div>
+              <div class="flex-gap" style="flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-mint" id="pwReceiveAllowanceBtn">💸 استلام مصروفي الشهري</button>
+                <button type="button" class="btn btn-sm btn-peach" id="pwSpendAllowanceBtn">- صرف</button>
+              </div>
+            </div>
+
+            <!-- Source 2: Independent Personal Income -->
+            <div class="glass-card-inner pw-source-tile pw-source-income">
+              <div class="flex-between mb-6">
+                <span class="text-muted" style="font-size:0.8rem; font-weight:700;">💎 دخلي الخاص المستقل (غير مصروفي)</span>
+                <span class="badge badge-plum">خزنة مستقلة 100%</span>
+              </div>
+              <strong class="pw-source-val text-gold" id="pwPersonalIncomeVal">0 ر.س</strong>
+              <div class="text-muted mb-8" style="font-size:0.75rem;">أرباحكِ ومكافآتكِ ودخلكِ الخاص</div>
+              <div class="hb-add-row">
+                <input type="number" id="pwPersonalAmtInput" min="1" step="10" placeholder="المبلغ" class="hb-mini-num" />
+                <input type="text" id="pwPersonalNoteInput" placeholder="الوصف (متجر، هدية...)" />
+                <button type="button" class="btn btn-sm btn-primary" id="pwAddPersonalIncomeBtn">+ إيداع</button>
+                <button type="button" class="btn btn-sm" id="pwDeductPersonalIncomeBtn">- سحب</button>
+              </div>
+            </div>
+
+            <!-- Source 3: Paper Cash Vault (Silent Savings) -->
+            <div class="glass-card-inner pw-source-tile pw-source-cash">
+              <div class="flex-between mb-6">
+                <span class="text-muted" style="font-size:0.8rem; font-weight:700;">💵 خزنة الكاش الورقي</span>
+                <span class="badge badge-mint">ادخار صامت 🌿</span>
+              </div>
+              <strong class="pw-source-val" id="pwCashVaultVal">0 ر.س</strong>
+              <div class="text-muted mb-8" style="font-size:0.75rem;">الكاش الورقي المحفوظ بعيداً عن الصرف اليومي</div>
+              <div class="hb-add-row">
+                <input type="number" id="pwCashAmtInput" min="1" step="10" placeholder="المبلغ" class="hb-mini-num" />
+                <input type="text" id="pwCashNoteInput" placeholder="ملاحظة (عيدية، فائض...)" />
+                <button type="button" class="btn btn-sm btn-mint" id="pwAddCashVaultBtn">+ حفظ كاش</button>
+                <button type="button" class="btn btn-sm" id="pwDeductCashVaultBtn">- سحب</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Personal Funds Row: Wardrobe/Outfit Fund + Social Events/Gifts Fund -->
+          <div class="hb-two-col">
+            <!-- Wardrobe & Seasons Fund (Linked to Outfit Events) -->
+            <div class="glass-card-inner pw-fund-box">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+                <div>
+                  <strong style="font-size:0.95rem;">👗👠 صندوق الاحتياجات والأوتفيت والمواسم</strong>
+                  <div class="text-muted" style="font-size:0.76rem;">مرتبط مباشرة بمخطط الأوتفيت والمناسبات القادمة ✨</div>
+                </div>
+                <div class="flex-gap">
+                  <span class="badge badge-gold" id="pwWardrobeBalBadge">المتاح: 0 ر.س</span>
+                  <span class="badge badge-plum" id="pwWardrobeResBadge">محجوز: 0 ر.س</span>
+                </div>
+              </div>
+              <div class="hb-add-row mb-8">
+                <input type="number" id="pwWardrobeAmtInput" min="1" step="10" placeholder="المبلغ (ر.س)" class="hb-mini-num" />
+                <input type="text" id="pwWardrobeNoteInput" placeholder="الوصف (جاكيت، شوز، تغذية...)" />
+                <button type="button" class="btn btn-sm btn-mint" id="pwAddWardrobeBtn">+ تغذية</button>
+                <button type="button" class="btn btn-sm btn-peach" id="pwSpendWardrobeBtn">- شراء</button>
+              </div>
+              <div id="pwWardrobeLinkedEvents" class="mb-8"></div>
+              <div id="pwWardrobeLog" class="check-list" style="max-height:130px; overflow-y:auto;"></div>
+            </div>
+
+            <!-- Social Events, Gatherings & Gifts Fund -->
+            <div class="glass-card-inner pw-fund-box">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+                <div>
+                  <strong style="font-size:0.95rem;">🎁☕ صندوق القطّات والجمعات والهدايا</strong>
+                  <div class="text-muted" style="font-size:0.76rem;">مخصص سريع لأي قطّة أو هدية أو جمعة بدون إرباك ميزانيتكِ</div>
+                </div>
+                <div class="flex-gap">
+                  <span class="badge badge-mint" id="pwSocialBalBadge">المتاح: 0 ر.س</span>
+                  <span class="badge badge-peach" id="pwSocialSpentBadge">المصروف: 0 ر.س</span>
+                </div>
+              </div>
+              <div class="hb-add-row mb-8">
+                <input type="number" id="pwSocialAmtInput" min="1" step="10" placeholder="المبلغ (ر.س)" class="hb-mini-num" />
+                <input type="text" id="pwSocialNoteInput" placeholder="الوصف (قطّة طلعة، هدية صديقة...)" />
+                <button type="button" class="btn btn-sm btn-mint" id="pwAddSocialBtn">+ تغذية</button>
+                <button type="button" class="btn btn-sm btn-gold" id="pwSpendSocialBtn">+ تسجيل قطّة / هدية</button>
+              </div>
+              <div id="pwSocialLog" class="check-list" style="max-height:150px; overflow-y:auto;"></div>
             </div>
           </div>
         </article>
@@ -4553,6 +4828,48 @@
           </div>
         </article>
 
+        <!-- Outfit & Upcoming Events Planner (👗✨ مخطط الأوتفيت وتنسيق المناسبات القادمة — v62) -->
+        <article class="glass-card featured span-12 outfit-events-card" id="outfitEventsCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">👗✨ مخطط الأوتفيت وتنسيق المناسبات القادمة</h2>
+              <p class="card-sub">رتّبي مناسباتكِ القادمة بقطع اللوك الكامل، عدّاد الشحن الذكي، وربط مباشر بصندوق الملابس في ماليتي</p>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-plum" id="outfitEventsCountBadge">0 مناسبات قادمة</span>
+              <span class="badge badge-gold" id="outfitEventsMissingCostBadge">الناقص: 0 ر.س</span>
+            </div>
+          </div>
+
+          <div class="glass-card-inner mb-12">
+            <div class="form-row mb-8">
+              <input type="text" id="oeTitleInput" placeholder="اسم المناسبة (مثلاً: 🏕️ مخيم شتوي، ✨ عزومة عائلية، ☕ طلعة نهارية...)" />
+              <input type="date" id="oeDateInput" style="flex:0.55 1 140px;" title="تاريخ المناسبة" />
+            </div>
+            <div class="form-row">
+              <select id="oeCategorySelect" style="flex:0.7 1 150px;">
+                <option value="camp">🏕️ مخيم شتوي</option>
+                <option value="evening">✨ سهرة / عزومة</option>
+                <option value="dayout">☕ طلعة نهارية</option>
+                <option value="formal">🎀 مناسبة رسمية</option>
+                <option value="custom">👗 مناسبة خاصة</option>
+              </select>
+              <select id="oeVibeSelect" style="flex:0.65 1 140px;">
+                <option value="شتوي / مفتوح">❄️ شتوي / مفتوح</option>
+                <option value="رسمي">✨ رسمي</option>
+                <option value="كاجوال">🌿 كاجوال</option>
+              </select>
+              <label class="oe-template-check">
+                <input type="checkbox" id="oeAutoTemplateCheck" checked />
+                <span>توليد قالب قطع جاهز تلقائياً</span>
+              </label>
+              <button type="button" class="btn btn-primary" style="flex:0 0 auto;" id="addOutfitEventBtn">+ إضافة مناسبة 👗</button>
+            </div>
+          </div>
+
+          <div id="outfitEventsList" class="oe-events-grid"></div>
+        </article>
+
         <!-- Weekly 7-Day Health Trends SVG Chart (Supabase) -->
         <article class="glass-card featured span-12 weekly-health-chart-card" id="weeklyHealthChartCard">
           <div class="card-head">
@@ -4576,6 +4893,65 @@
           </div>
 
           <div class="chart-box" id="weeklyHealthSvgBox"></div>
+        </article>
+
+        <!-- Emergency Medical & Quick Health ID Card (🩺 بطاقة الطوارئ والملف الطبي المختصر — v62) -->
+        <article class="glass-card span-12 emergency-medical-card" id="emergencyMedicalCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🩺 بطاقة الطوارئ والملف الطبي المختصر</h2>
+              <p class="card-sub">مرجع فوري قابل للطيّ لفصيلة الدم، أدوية الأرتيكاريا والإكزيما المعتمدة، الممنوعات، ورقم الطوارئ عند زيارة العيادات أو السفر</p>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-rose" id="emBloodBadge">🩸 الفصيلة: --</span>
+              <button type="button" class="btn btn-sm btn-sky" id="emCopySummaryBtn">📋 نسخ البطاقة الطبية</button>
+            </div>
+          </div>
+
+          <div class="em-grid">
+            <div class="glass-card-inner">
+              <label class="text-muted" for="emBloodInput" style="font-size:0.78rem; font-weight:700;">🩸 فصيلة الدم</label>
+              <select id="emBloodInput" class="mt-4">
+                <option value="">غير محددة</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+              </select>
+            </div>
+
+            <div class="glass-card-inner">
+              <label class="text-muted" for="emContactNameInput" style="font-size:0.78rem; font-weight:700;">📞 جهة الاتصال للطوارئ</label>
+              <div class="form-row mt-4">
+                <input type="text" id="emContactNameInput" placeholder="الاسم (مثلاً: زوجي)" />
+                <input type="tel" id="emContactPhoneInput" placeholder="رقم الجوال" />
+              </div>
+            </div>
+
+            <div class="glass-card-inner">
+              <label class="text-muted" for="emUrticariaMedsInput" style="font-size:0.78rem; font-weight:700;">💊 أدوية الأرتيكاريا المعتمدة</label>
+              <input type="text" id="emUrticariaMedsInput" class="mt-4" placeholder="مضاد الهيستامين المعتمد والجرعة..." />
+            </div>
+
+            <div class="glass-card-inner">
+              <label class="text-muted" for="emEczemaMedsInput" style="font-size:0.78rem; font-weight:700;">🧴 أدوية ومرطبات الإكزيما المعتمدة</label>
+              <input type="text" id="emEczemaMedsInput" class="mt-4" placeholder="الكريم الطبي / مرطب الحاجز المعتمد..." />
+            </div>
+
+            <div class="glass-card-inner em-span-2">
+              <label class="text-muted" for="emAvoidancesInput" style="font-size:0.78rem; font-weight:700;">⚠️ الممنوعات الطبية والحساسيات</label>
+              <input type="text" id="emAvoidancesInput" class="mt-4" placeholder="الأدوية أو المواد الممنوعة والمسببة للتهيّج..." />
+            </div>
+
+            <div class="glass-card-inner em-span-2">
+              <label class="text-muted" for="emNotesInput" style="font-size:0.78rem; font-weight:700;">📝 ملاحظات طبية سريعة للعيادة أو السفر</label>
+              <input type="text" id="emNotesInput" class="mt-4" placeholder="أي ملاحظة مهمة للطبيب أو الطوارئ..." />
+            </div>
+          </div>
         </article>
       </div>
     </section>
@@ -5474,16 +5850,13 @@
   <script src="./js/health-lifestyle.js"></script>
 </body>
 </html>
-
 ```
-
----
 
 ## 2. styles.css
 
 - **المسار:** `styles.css`
-- **الوصف:** تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات v60: تخطيط flex مرن للشريط المزدوج (توسيع #nextStepNowBar وتصغير #nextPrayerStrip بعرض مدمج max-width: 260px)، وتنسيقات شريط فلتر المناطق الـ 13 ومحرر المناطق المتعددة .skin-multi-editor
-- **عدد الأسطر:** 9332 سطر | **الحجم:** 205.52 KB
+- **الوصف:** تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات v63/v62: شبكة المراحل الثلاث المتدرجة .cr-phases-grid ومسافة أيقونة الطيّ العلوية اليسرى لـ #careerRoadmapCard، توحيد ارتفاعات البطاقات align-items: stretch، تنسيقات قسمي المالية المتوازنين، مخطط الأوتفيت، البطاقة الطبية، الضمانات، وأرشيف المحطات
+- **عدد الأسطر:** 9569 سطر | **الحجم:** 209.97 KB
 
 ```css
 /* ==========================================================================
@@ -6058,6 +6431,7 @@ body {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 16px;
+  align-items: stretch;
 }
 
 .span-12 { grid-column: span 12; }
@@ -14818,15 +15192,248 @@ body.focus-mode .unified-date-bar {
   border-color: var(--gold) !important;
 }
 
-```
+/* ==========================================================================
+   v62: Finance Two-Section Rebuild, Outfit Events Planner, Medical, Warranties & Milestones
+   ========================================================================== */
+.fin-section-banner {
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border-strong);
+  background: var(--glass-bg-soft);
+  box-shadow: var(--glass-specular);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
 
----
+.fin-section-household {
+  border-right: 4px solid var(--sky, #7bb8e0);
+}
+
+.fin-section-personal {
+  border-right: 4px solid var(--plum, #b48bc7);
+}
+
+.hb-allocator-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px dashed rgba(212, 175, 55, 0.45);
+  font-size: 0.85rem;
+}
+
+.pw-sources-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+.pw-source-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.pw-source-val {
+  font-size: 1.32rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.pw-linked-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Outfit & Upcoming Events Planner (v62) */
+.oe-template-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.oe-events-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.oe-event-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid var(--glass-border);
+}
+
+.oe-event-card.is-shipping-urgent {
+  border-color: rgba(224, 132, 150, 0.55);
+}
+
+.oe-shipping-alert {
+  padding: 8px 11px;
+  border-radius: 11px;
+  background: rgba(235, 148, 162, 0.15);
+  border: 1px solid rgba(224, 132, 150, 0.45);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.oe-pieces-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.oe-piece-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 7px 10px;
+  border-radius: 11px;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+}
+
+.oe-piece-row.is-owned {
+  opacity: 0.88;
+}
+
+.oe-piece-name {
+  flex: 1 1 160px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.oe-add-piece-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.oe-add-piece-row > input[type="text"],
+.oe-add-piece-row > input[type="url"] {
+  flex: 1 1 140px;
+}
+
+.oe-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px dashed var(--glass-border);
+}
+
+.oe-empty-box {
+  text-align: center;
+  padding: 18px 14px;
+}
+
+/* Emergency Medical Card (v62) */
+.em-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+
+.em-span-2 {
+  grid-column: span 2;
+}
+
+/* Home Warranties Card (v62) */
+.hw-date-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+}
+
+/* Milestones Archive Card (v62) */
+.ms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+
+.ms-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Ensure top-left fold button clearance on v62/v63 collapsible cards */
+#outfitEventsCard > .card-head,
+#personalWalletCard > .card-head,
+#emergencyMedicalCard > .card-head,
+#homeWarrantiesCard > .card-head,
+#milestonesArchiveCard > .card-head,
+#careerRoadmapCard > .card-head {
+  padding-left: 38px;
+}
+
+/* v63: Career & Development Progressive Roadmap Grid */
+.cr-phases-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+.cr-phase-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cr-phase-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cr-phase-item {
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+}
+
+@media (max-width: 900px) {
+  .pw-sources-grid,
+  .em-grid,
+  .ms-grid,
+  .cr-phases-grid {
+    grid-template-columns: 1fr;
+  }
+  .em-span-2 {
+    grid-column: span 1;
+  }
+}
+```
 
 ## 3. js/core.js
 
 - **المسار:** `js/core.js`
-- **الوصف:** النواة الأساسية للتطبيق، الحالة الافتراضية v60 (إضافة skincareProtocol.activeAreaFilter وcustomTargetAreas بجانب activeStatusFilter وinciInboxPending وurticariaTriggers/eczemaTriggers/avoidedProducts وحالة صندوق البيبي babyFoundBox)
-- **عدد الأسطر:** 4172 سطر | **الحجم:** 188.02 KB
+- **الوصف:** النواة الأساسية للتطبيق، الحالة الافتراضية v63 (إضافة الدورات التأسيسية الـ 7 المرتبة حسب الأولوية داخل study.coursesList وتسجيل #careerRoadmapCard في COLLAPSIBLE_CARD_IDS وملخصات الطيّ الحية، بجانب جميع حالات v62)
+- **عدد الأسطر:** 4378 سطر | **الحجم:** 197.44 KB
 
 ```javascript
 /* ==========================================================================
@@ -15059,7 +15666,13 @@ window.AuraApp = (() => {
         { id: 'gb-2', text: 'شاحن الآيباد والسلك 🔌', done: false },
         { id: 'gb-3', text: 'مرطب اليدين والشفاه 🧴', done: false },
         { id: 'gb-4', text: 'مغلفات منتجات الرشاقة السعيدة 🌿', done: false }
-      ]
+      ],
+      warrantiesData: {
+        acLastCleaned: '',
+        acNextDue: '',
+        warranties: [],
+        technicians: []
+      }
     },
 
     // Flexible Daily Routine, Supplements & Pinned Medical Reminders
@@ -15157,6 +15770,7 @@ window.AuraApp = (() => {
 
     // Finance: Dual Wallet (SAR) & Reverse Tamara (4-Month Pre-Saving)
     finance: {
+      showHouseholdBudget: false, // مخفية افتراضياً لإظهار محفظتي الخاصة فقط مع زر تبديل سريع
       pctEssentials: 50,
       pctSavings: 30,
       pctTreat: 20,
@@ -15209,10 +15823,30 @@ window.AuraApp = (() => {
         ],
         envelopes: [
           { id: 'env-groceries', name: '🥗 المقاضي', limit: 1500, spent: 0 },
-          { id: 'env-cleaning', name: '🧴 المنظفات', limit: 300, spent: 0 },
           { id: 'env-outing', name: '☕🍽️ المطاعم والترفيه المشترك', limit: 800, spent: 0 },
-          { id: 'env-guests', name: '🫖🎁 الضيافة', limit: 400, spent: 0 }
-        ]
+          { id: 'env-cleaning', name: '🧴🫖 المنظفات والضيافة', limit: 500, spent: 0 },
+          { id: 'env-savings', name: '🛡️ الادخار والطوارئ', limit: 500, spent: 0 }
+        ],
+        installments: [],
+        jameyaList: []
+      },
+      personalWallet: {
+        allowanceBalance: 0,
+        allowanceReceivedMonth: '',
+        personalIncomeBalance: 0,
+        personalIncomeLog: [],
+        cashVaultBalance: 0,
+        cashVaultLog: [],
+        wardrobeFund: {
+          balance: 0,
+          reserved: 0,
+          log: []
+        },
+        socialEventsFund: {
+          balance: 0,
+          spent: 0,
+          log: []
+        }
       }
     },
 
@@ -15712,7 +16346,16 @@ window.AuraApp = (() => {
           available: true
         }
       ],
-      specialistPlansArchive: []
+      specialistPlansArchive: [],
+      emergencyMedical: {
+        bloodType: '',
+        urticariaMeds: 'مضاد الهيستامين المعتمد عند اللزوم',
+        eczemaMeds: 'مرطب حاجز البشرة الطبي الخالي من العطور',
+        avoidances: 'العطور القوية (Fragrance/Parfum)، الكحول المجفف، الصابون القلوي (SLS)',
+        emergencyContactName: '',
+        emergencyContactPhone: '',
+        notes: ''
+      }
     },
 
     // Art & DIY Crafts Studio (Passion Revival)
@@ -15768,9 +16411,10 @@ window.AuraApp = (() => {
       appointments: []
     },
 
-    // Wardrobe & Makeup Shopping/Renewal, Closet Audit & Weekend Bag
+    // Wardrobe & Makeup Shopping/Renewal, Outfit Events Planner, Closet Audit & Weekend Bag
     wardrobe: {
       outfits: [],
+      outfitEvents: [],
       shoppingRenewals: [],
       closetAudit: [],
       weekendBag: [
@@ -15902,7 +16546,92 @@ window.AuraApp = (() => {
         { id: 'mom-v56-6', text: '🎨 تصميم كرت العناية وكرت الإهداء وبوستر الإطلاق في مصمم الإعلانات (20 د)', category: '📸 التصوير والمحتوى البصري', axis: 'photo', dayOrTime: '20 د', minutes: 20, done: false },
         { id: 'mom-v56-7', text: '🧪 إجراء اختبار طلب تجريبي كامل (سلة ← إدارة ← ورشة) قبل الإطلاق الرسمي (15 د)', category: '🚀 المراجعة النهائية والإطلاق', axis: 'launch', dayOrTime: '15 د', minutes: 15, done: false }
       ],
-      coursesList: []
+      coursesList: [
+        {
+          id: 'cr-1-reels-canva',
+          title: 'التصوير والمونتاج التجاري للمنتجات (Reels & Canva)',
+          track: 'momStore',
+          platform: 'YouTube / منصات حرة',
+          url: '',
+          duration: 'المرحلة 1 • أثر فوري للمتجر',
+          strategyStage: 'free_flow',
+          trialStartDate: '',
+          progress: 0,
+          createdAt: ''
+        },
+        {
+          id: 'cr-2-excel-cogs',
+          title: 'تحليل التكاليف والمبيعات بـ Excel المتقدم',
+          track: 'momStore',
+          platform: 'Coursera',
+          url: '',
+          duration: 'المرحلة 1 • حساب COGS وهوامش الربح',
+          strategyStage: 'audit',
+          trialStartDate: '',
+          progress: 0,
+          createdAt: ''
+        },
+        {
+          id: 'cr-3-powerbi-sql',
+          title: 'تحليل البيانات وبناء لوحات المؤشرات (Power BI & SQL)',
+          track: 'certificates',
+          platform: 'Coursera',
+          url: '',
+          duration: 'المرحلة 2 • التحليل والبيانات',
+          strategyStage: 'audit',
+          trialStartDate: '',
+          progress: 0,
+          createdAt: ''
+        },
+        {
+          id: 'cr-4-python-data',
+          title: 'أساسيات Python لتحليل البيانات',
+          track: 'certificates',
+          platform: 'DataCamp / W3Schools / MDN',
+          url: '',
+          duration: 'المرحلة 2 • أتمتة التقارير والتحليل',
+          strategyStage: 'audit',
+          trialStartDate: '',
+          progress: 0,
+          createdAt: ''
+        },
+        {
+          id: 'cr-5-pmp-hadaf',
+          title: 'شهادة إدارة المشاريع الاحترافية (PMP — مدعومة من هدف)',
+          track: 'certificates',
+          platform: 'هدف / طاقات',
+          url: '',
+          duration: 'المرحلة 3 • 35 ساعة تدريبية',
+          strategyStage: 'hadaf_exam',
+          trialStartDate: '',
+          progress: 0,
+          createdAt: ''
+        },
+        {
+          id: 'cr-6-cognitive-qiyas',
+          title: 'الاستعداد لاختبار القدرات المعرفية (كمي ولفظي واستدلالي)',
+          track: 'certificates',
+          platform: 'قياس / تجميعات القدرات',
+          url: '',
+          duration: 'المرحلة 3 • رفع نقاط جدارات',
+          strategyStage: 'exam_prep',
+          trialStartDate: '',
+          progress: 0,
+          createdAt: ''
+        },
+        {
+          id: 'cr-7-english-step',
+          title: 'تطوير التحدث والكتابة بالإنجليزية + اختبار STEP',
+          track: 'languages',
+          platform: 'قياس / تجميعات القدرات',
+          url: '',
+          duration: 'المرحلة 3 • اللغات والممارسة',
+          strategyStage: 'free_flow',
+          trialStartDate: '',
+          progress: 0,
+          createdAt: ''
+        }
+      ]
     },
 
     // Husband Corner & Weekly Touches of Care
@@ -15937,6 +16666,9 @@ window.AuraApp = (() => {
 
     // End-of-Day Reflection Reviews
     endOfDayReviews: [],
+
+    // Milestones & Achievements Archive (v62)
+    milestonesArchive: [],
 
     // Smart Collapsible Cards State
     collapsedCards: {}
@@ -17158,7 +17890,13 @@ window.AuraApp = (() => {
     'babyFoundBoxCard',
     'husbandCornerCard',
     'goBagCard',
-    'householdBudgetCard'
+    'householdBudgetCard',
+    'personalWalletCard',
+    'outfitEventsCard',
+    'emergencyMedicalCard',
+    'homeWarrantiesCard',
+    'milestonesArchiveCard',
+    'careerRoadmapCard'
   ];
 
   const ensureCollapsedCardsState = () => {
@@ -17502,6 +18240,81 @@ window.AuraApp = (() => {
           ${catTxt ? `<span class="badge badge-plum">${catTxt}</span>` : ''}
           ${surplusHtml}
           <span class="fold-summary-text">صرف الأظرف: ${envSpent.toLocaleString('ar-SA')} / ${envLimit.toLocaleString('ar-SA')} ر.س</span>
+        </div>`;
+    }
+
+    if (cardId === 'personalWalletCard') {
+      const pw = (App.state.finance && App.state.finance.personalWallet) || {};
+      const allow = Math.max(0, Number(pw.allowanceBalance) || 0);
+      const pers = Math.max(0, Number(pw.personalIncomeBalance) || 0);
+      const cash = Math.max(0, Number(pw.cashVaultBalance) || 0);
+      const ward = Math.max(0, Number(pw.wardrobeFund && pw.wardrobeFund.balance) || 0);
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-peach">🌸 مصروفي: ${allow.toLocaleString('ar-SA')} ر.س</span>
+          <span class="badge badge-plum">💎 دخلي الخاص: ${pers.toLocaleString('ar-SA')} ر.س</span>
+          <span class="badge badge-mint">💵 الكاش الورقي: ${cash.toLocaleString('ar-SA')} ر.س</span>
+          <span class="badge badge-gold">👗 صندوق الملابس: ${ward.toLocaleString('ar-SA')} ر.س</span>
+        </div>`;
+    }
+
+    if (cardId === 'outfitEventsCard') {
+      const evs = (App.state.wardrobe && Array.isArray(App.state.wardrobe.outfitEvents)) ? App.state.wardrobe.outfitEvents : [];
+      const upcoming = evs.filter((e) => e && e.date).sort((a, b) => a.date.localeCompare(b.date));
+      const next = upcoming[0] || evs[0];
+      if (!next) {
+        return `<div class="fold-summary-main"><span class="badge badge-plum">👗✨ 0 مناسبات قادمة</span><span class="fold-summary-text">أضيفي مناسبتكِ القادمة لتنسيق الأوتفيت وحساب القطع الناقصة</span></div>`;
+      }
+      const missingPieces = (next.pieces || []).filter((p) => p && p.status === 'buy');
+      const missingCost = missingPieces.reduce((s, p) => s + Math.max(0, Number(p.price) || 0), 0);
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-plum">${evs.length} مناسبات</span>
+          <span class="fold-summary-text"><strong>القادمة:</strong> ${escapeHtml(next.title)} (${escapeHtml(next.date || 'قريباً')})</span>
+          <span class="badge ${missingPieces.length ? 'badge-gold' : 'badge-mint'}">${missingPieces.length ? `${missingPieces.length} قطع ناقصة (${missingCost.toLocaleString('ar-SA')} ر.س)` : '✅ الأوتفيت مكتمل'}</span>
+        </div>`;
+    }
+
+    if (cardId === 'emergencyMedicalCard') {
+      const em = (App.state.health && App.state.health.emergencyMedical) || {};
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-rose">🩸 الفصيلة: ${escapeHtml(em.bloodType || 'غير محددة')}</span>
+          <span class="fold-summary-text">${escapeHtml(em.urticariaMeds || 'أدوية الأرتيكاريا والإكزيما المعتمدة')}</span>
+          ${em.emergencyContactPhone ? `<span class="badge badge-sky">📞 ${escapeHtml(em.emergencyContactPhone)}</span>` : ''}
+        </div>`;
+    }
+
+    if (cardId === 'homeWarrantiesCard') {
+      const wd = (App.state.home && App.state.home.warrantiesData) || {};
+      const wCount = Array.isArray(wd.warranties) ? wd.warranties.length : 0;
+      const tCount = Array.isArray(wd.technicians) ? wd.technicians.length : 0;
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-sky">🛡️ ${wCount} ضمانات</span>
+          <span class="badge badge-mint">🔧 ${tCount} فنيون موثوقون</span>
+          ${wd.acLastCleaned ? `<span class="fold-summary-text">❄️ آخر تنظيف مكيفات: ${escapeHtml(wd.acLastCleaned)}</span>` : '<span class="fold-summary-text">مرجع صامت للضمانات وصيانة البيت</span>'}
+        </div>`;
+    }
+
+    if (cardId === 'milestonesArchiveCard') {
+      const ms = Array.isArray(App.state.milestonesArchive) ? App.state.milestonesArchive : [];
+      const latest = ms[0];
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-gold">🏆 ${ms.length} محطة وإنجاز</span>
+          ${latest ? `<span class="fold-summary-text"><strong>آخر محطة:</strong> ${escapeHtml(latest.title)}</span>` : '<span class="fold-summary-text">أرشيف دافئ لمحطاتكِ الجميلة وإنجازات العام ✨</span>'}
+        </div>`;
+    }
+
+    if (cardId === 'careerRoadmapCard') {
+      const courses = (App.state.study && Array.isArray(App.state.study.coursesList)) ? App.state.study.coursesList : [];
+      const completed = courses.filter((c) => c && (c.strategyStage === 'completed' || Number(c.progress) >= 100)).length;
+      return `
+        <div class="fold-summary-main">
+          <span class="badge badge-gold">🗺️ 3 مراحل متدرجة</span>
+          <span class="fold-summary-text">المتجر (Reels & Excel) ← البيانات (Power BI & Python) ← الشهادات (PMP، القدرات، STEP)</span>
+          <span class="badge badge-mint">${completed} / ${courses.length} دورة مكتملة</span>
         </div>`;
     }
 
@@ -19000,16 +19813,13 @@ window.AuraApp = (() => {
 
   return App;
 })();
-
 ```
-
----
 
 ## 4. js/planner-spiritual.js
 
 - **المسار:** `js/planner-spiritual.js`
-- **الوصف:** المخطط اليومي والأسبوعي، نظام أكاديميتي ومسارات التطوير، ربط شريط التواريخ الموحد والمؤشر الفلكي #moonScorpioBadge و#eveningSummaryCard الحي، مواقيت صلاة الأحساء، والتقويم الهجري الجعفري (-1 يوم)
-- **عدد الأسطر:** 4255 سطر | **الحجم:** 193.08 KB
+- **الوصف:** المخطط اليومي والأسبوعي وأكاديميتي — ترقية v63: بناء خارطة المسار المهني والتطويري المتدرجة بـ 3 مراحل (المتجر ← البيانات والاقتصاد التطبيقي الزراعي ← القيادة وهدف والقدرات واللغات) مع زر «✨ تعبئة خارطة التعلم المقترحة» غير الإتلافي وحالة شهادة مدعومة من هدف hadaf_exam، بجانب أرشيف المحطات ومواقيت الصلاة
+- **عدد الأسطر:** 4507 سطر | **الحجم:** 205.03 KB
 
 ```javascript
 /* ==========================================================================
@@ -19261,31 +20071,67 @@ window.AuraApp = (() => {
           .join('')
       : '<span class="text-muted">اضغطي (+ فكرة سريعة) لتدوين أفكارك العابرة.</span>';
 
-    // Wardrobe & Makeup Shopping/Renewal summary
+    // Wardrobe & Upcoming Outfit Events Planner Summary (v62)
     const wardBadge = $('#overviewWardrobeSummary');
     const shopRenewBox = $('#overviewShopRenewBox');
     if (App.state.wardrobe) {
+      const outfitEvents = Array.isArray(App.state.wardrobe.outfitEvents) ? App.state.wardrobe.outfitEvents : [];
       const renewals = (App.state.wardrobe.shoppingRenewals || []).filter((r) => !r.purchased);
-      const pendingAudit = (App.state.wardrobe.closetAudit || []).filter((x) => !x.done).length;
+      const allMissingPieces = outfitEvents.reduce((sum, ev) => {
+        return sum + ((ev && Array.isArray(ev.pieces)) ? ev.pieces.filter((p) => p && p.status === 'buy').length : 0);
+      }, 0);
+
       if (wardBadge) {
-        wardBadge.textContent = `${renewals.length} موعد شراء • ${pendingAudit} للجرد`;
-      }
-      if (shopRenewBox) {
-        const sorted = [...renewals].sort((a, b) => (a.date || '9999-12-31').localeCompare(b.date || '9999-12-31'));
-        const next = sorted[0];
-        if (next) {
-          const d = next.date ? daysUntil(next.date) : null;
-          const cd = d === null ? 'قريباً' : d === 0 ? 'اليوم!' : d > 0 ? `بعد ${d} يوم` : `حان وقت التجديد ✨`;
-          shopRenewBox.innerHTML = `
-            <div class="flex-between">
-              <div>
-                <strong>🛍️ ${escapeHtml(next.name)}</strong>
-                <div class="text-muted" style="font-size:0.8rem;">${escapeHtml(next.category)}${next.note ? ` • ${escapeHtml(next.note)}` : ''}</div>
-              </div>
-              <span class="badge badge-gold">${cd}</span>
-            </div>`;
+        if (outfitEvents.length > 0) {
+          wardBadge.textContent = `${outfitEvents.length} مناسبات • ${allMissingPieces} قطع ناقصة`;
         } else {
-          shopRenewBox.textContent = 'لا توجد مواعيد شراء أو تجديد قريبة بعد — أضيفي أول عنصر من قسم الملابس والمكياج 🛍️';
+          const pendingAudit = (App.state.wardrobe.closetAudit || []).filter((x) => !x.done).length;
+          wardBadge.textContent = `${renewals.length} موعد شراء • ${pendingAudit} للجرد`;
+        }
+      }
+
+      if (shopRenewBox) {
+        if (outfitEvents.length > 0) {
+          const sortedEvents = [...outfitEvents].sort((a, b) => (a.date || '9999-12-31').localeCompare(b.date || '9999-12-31'));
+          const upcoming = sortedEvents.find((ev) => !ev.date || daysUntil(ev.date) >= 0) || sortedEvents[0];
+          const d = upcoming.date ? daysUntil(upcoming.date) : null;
+          const cd = d === null ? 'بدون تاريخ' : d === 0 ? 'اليوم! ✨' : d > 0 ? `بعد ${d} يوم` : `منذ ${Math.abs(d)} يوم`;
+          const missingList = (upcoming.pieces || []).filter((p) => p && p.status === 'buy');
+          const ownedCount = (upcoming.pieces || []).filter((p) => p && p.status === 'owned').length;
+          const missingCost = missingList.reduce((s, p) => s + Math.max(0, Number(p.price) || 0), 0);
+          const showShippingWarn = d !== null && d >= 0 && d < 12 && missingList.length > 0;
+          shopRenewBox.innerHTML = `
+            <div class="flex-between" style="gap:8px; flex-wrap:wrap;">
+              <div>
+                <strong>${escapeHtml(upcoming.title)}</strong>
+                <div class="text-muted" style="font-size:0.8rem;">
+                  ${escapeHtml(upcoming.vibe || 'كاجوال')} • ✅ ${ownedCount} متوفر • 🛍️ ${missingList.length} ناقص${missingCost > 0 ? ` (${missingCost.toLocaleString('ar-SA')} ر.س)` : ''}
+                </div>
+              </div>
+              <span class="badge ${showShippingWarn ? 'badge-rose' : 'badge-gold'}">${cd}</span>
+            </div>
+            ${
+              showShippingWarn
+                ? '<div class="oe-shipping-alert mt-8">⏰ يُنصح بإتمام طلب القطع الناقصة الآن لضمان وصول الشحن قبل الموعد</div>'
+                : ''
+            }`;
+        } else {
+          const sorted = [...renewals].sort((a, b) => (a.date || '9999-12-31').localeCompare(b.date || '9999-12-31'));
+          const next = sorted[0];
+          if (next) {
+            const d = next.date ? daysUntil(next.date) : null;
+            const cd = d === null ? 'قريباً' : d === 0 ? 'اليوم!' : d > 0 ? `بعد ${d} يوم` : `حان وقت التجديد ✨`;
+            shopRenewBox.innerHTML = `
+              <div class="flex-between">
+                <div>
+                  <strong>🛍️ ${escapeHtml(next.name)}</strong>
+                  <div class="text-muted" style="font-size:0.8rem;">${escapeHtml(next.category)}${next.note ? ` • ${escapeHtml(next.note)}` : ''}</div>
+                </div>
+                <span class="badge badge-gold">${cd}</span>
+              </div>`;
+          } else {
+            shopRenewBox.textContent = 'لا توجد مناسبات قادمة بعد — أضيفي مناسبتكِ القادمة لتنسيق الأوتفيت وحساب القطع الناقصة 👗✨';
+          }
         }
       }
     }
@@ -20221,12 +21067,86 @@ window.AuraApp = (() => {
     };
 
     const COURSE_STAGE_META = {
-      audit: { label: '📚 مرحلة التعلم والمشاهدة المجانية (Audit)', badge: 'badge-sky' },
-      trial7: { label: '⚡ أسبوع التجربة المجانية 7 أيام (اجتياز الاختبارات)', badge: 'badge-peach' },
-      exam_prep: { label: '🧠 التحضير لاختبار قياس / هدف', badge: 'badge-gold' },
-      free_flow: { label: '🌱 تعلم حر بدون ضغط (على راحتي)', badge: 'badge-mint' },
+      audit: { label: '📚 مرحلة التعلم والمشاهدة', badge: 'badge-sky' },
+      trial7: { label: '⚡ أسبوع التجربة المجانية 7 أيام', badge: 'badge-peach' },
+      hadaf_exam: { label: '🏛️ التحضير لاختبار شهادة مدعومة من هدف', badge: 'badge-gold' },
+      exam_prep: { label: '🧠 التحضير لاختبار قياس', badge: 'badge-gold' },
+      free_flow: { label: '🌱 تعلم حر بدون ضغط', badge: 'badge-mint' },
       completed: { label: '🎓 مكتملة ومجتازة بنجاح', badge: 'badge-mint' }
     };
+
+    // v63: Progressive Career & Development Roadmap (`careerRoadmap`)
+    const CAREER_ROADMAP_PHASES = [
+      {
+        num: 'المرحلة 1',
+        badge: 'الآن — أثر فوري في متجر أوراد البنفسج',
+        badgeCls: 'badge-peach',
+        items: [
+          {
+            title: '📸 التصوير والمحتوى البصري (Reels & Canva)',
+            desc: 'تصوير المنتجات ومونتاج مقاطع قصيرة للتسويق وإبراز هوية المتجر.'
+          },
+          {
+            title: '📊 تنظيم تكاليف ومبيعات المتجر بـ Excel',
+            desc: 'حساب التكلفة الفعلية (COGS) وهوامش الربح والتسعير الذكي.'
+          }
+        ]
+      },
+      {
+        num: 'المرحلة 2',
+        badge: 'التحليل والبيانات — ربط المتجر والاقتصاد التطبيقي الزراعي',
+        badgeCls: 'badge-sky',
+        items: [
+          {
+            title: '📈 Power BI & SQL',
+            desc: 'بناء لوحات مؤشرات لمبيعات المتجر وبيانات القطاع الاقتصادي والغذائي.'
+          },
+          {
+            title: '🐍 Python لتحليل البيانات',
+            desc: 'أتمتة التقارير والتحليل المتقدم للبيانات.'
+          }
+        ]
+      },
+      {
+        num: 'المرحلة 3',
+        badge: 'القيادة، الشهادات، والاختبارات الحكومية/المهنية',
+        badgeCls: 'badge-gold',
+        items: [
+          {
+            title: '🏆 إدارة المشاريع (PMP) + 🏛️ دعم الشهادات المهنية في هدف',
+            desc: 'الاستفادة من برنامج دعم هدف لاسترداد رسوم الشهادات المهنية المعتمدة.'
+          },
+          {
+            title: '🧠 اختبار القدرات المعرفية + 🌍 اللغات (STEP، الإنجليزية، التركية)',
+            desc: 'رفع نقاط المفاضلة في جدارات والجهات الحكومية وشبه الحكومية.'
+          }
+        ]
+      }
+    ];
+
+    const roadmapGrid = $('#careerRoadmapGrid');
+    if (roadmapGrid) {
+      roadmapGrid.innerHTML = CAREER_ROADMAP_PHASES.map(
+        (ph) => `
+        <div class="glass-card-inner cr-phase-card">
+          <div class="flex-between mb-8" style="gap:6px; flex-wrap:wrap;">
+            <strong style="font-size:0.95rem;">🧭 ${escapeHtml(ph.num)}</strong>
+            <span class="badge ${ph.badgeCls}">${escapeHtml(ph.badge)}</span>
+          </div>
+          <div class="cr-phase-items">
+            ${ph.items
+              .map(
+                (it) => `
+              <div class="cr-phase-item">
+                <strong style="font-size:0.86rem; display:block;">${escapeHtml(it.title)}</strong>
+                <span class="text-muted" style="font-size:0.78rem;">${escapeHtml(it.desc)}</span>
+              </div>`
+              )
+              .join('')}
+          </div>
+        </div>`
+      ).join('');
+    }
 
     const inferMomAxis = (task) => {
       if (task && task.axis && ['catalog', 'molds', 'photo', 'social', 'launch'].includes(task.axis)) {
@@ -20447,9 +21367,10 @@ window.AuraApp = (() => {
 
             <div class="study-course-stage-row">
               <select data-cp-stage-change="${escapeHtml(c.id)}" aria-label="تحديث استراتيجية الدورة">
-                <option value="audit" ${c.strategyStage === 'audit' ? 'selected' : ''}>📚 التعلم والمشاهدة المجانية (Audit)</option>
+                <option value="audit" ${c.strategyStage === 'audit' ? 'selected' : ''}>📚 مرحلة التعلم والمشاهدة</option>
                 <option value="trial7" ${c.strategyStage === 'trial7' ? 'selected' : ''}>⚡ أسبوع التجربة المجانية 7 أيام</option>
-                <option value="exam_prep" ${c.strategyStage === 'exam_prep' ? 'selected' : ''}>🧠 التحضير لاختبار قياس / هدف</option>
+                <option value="hadaf_exam" ${c.strategyStage === 'hadaf_exam' ? 'selected' : ''}>🏛️ التحضير لاختبار شهادة مدعومة من هدف</option>
+                <option value="exam_prep" ${c.strategyStage === 'exam_prep' ? 'selected' : ''}>🧠 التحضير لاختبار قياس</option>
                 <option value="free_flow" ${c.strategyStage === 'free_flow' ? 'selected' : ''}>🌱 تعلم حر بدون ضغط</option>
                 <option value="completed" ${c.strategyStage === 'completed' ? 'selected' : ''}>🎓 مكتملة ومجتازة بنجاح</option>
               </select>
@@ -23248,8 +24169,147 @@ window.AuraApp = (() => {
     });
   };
 
+  // =========================================================================
+  // v62: Milestones & Achievements Archive (`state.milestonesArchive`)
+  // =========================================================================
+  let selectedMilestoneFilter = 'all';
+
+  const ensureMilestonesState = () => {
+    if (!Array.isArray(App.state.milestonesArchive)) {
+      App.state.milestonesArchive = [];
+    }
+    return App.state.milestonesArchive;
+  };
+
+  const renderMilestonesArchive = () => {
+    const box = $('#milestonesArchiveList');
+    if (!box) return;
+    const list = ensureMilestonesState();
+    if ($('#milestonesCountBadge')) {
+      $('#milestonesCountBadge').textContent = `${list.length} محطة محفوظة`;
+    }
+    const filtered = list
+      .filter((m) => selectedMilestoneFilter === 'all' || m.category === selectedMilestoneFilter)
+      .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+    box.innerHTML = filtered.length
+      ? filtered
+          .map((m) => {
+            const catIcon = m.category === 'متجر أوراد البنفسج' ? '🕯️' : m.category === 'شهادة' ? '🎓' : m.category === 'صحة وعافية' ? '🌸' : '✨';
+            return `
+        <div class="glass-card-inner ms-card">
+          <div class="flex-between mb-6" style="gap:6px;">
+            <span class="badge badge-gold">${catIcon} ${escapeHtml(m.category)}</span>
+            <div class="flex-gap">
+              ${m.date ? `<span class="text-muted" style="font-size:0.75rem;">📅 ${escapeHtml(m.date)}</span>` : ''}
+              <button type="button" class="btn btn-sm" data-del-ms="${escapeHtml(String(m.id))}" title="حذف">✕</button>
+            </div>
+          </div>
+          <strong style="font-size:0.96rem; display:block;">🏆 ${escapeHtml(m.title)}</strong>
+          ${m.note ? `<p class="text-muted mt-4" style="font-size:0.8rem;">${escapeHtml(m.note)}</p>` : ''}
+        </div>`;
+          })
+          .join('')
+      : '<p class="text-muted" style="font-size:0.83rem;">سجّلي أول محطة جميلة أو إنجاز هذا العام ليبقى ذكرى دافئة تفخرين بها دائماً 🏆✨</p>';
+  };
+
+  const bindMilestonesArchiveEvents = () => {
+    // v63: Seed Career Roadmap Foundational Courses non-destructively (no duplicates, keeps existing courses)
+    if ($('#seedCareerRoadmapCoursesBtn')) {
+      $('#seedCareerRoadmapCoursesBtn').addEventListener('click', (e) => {
+        if (!App.state.study || typeof App.state.study !== 'object') {
+          App.state.study = defaultState().study;
+        }
+        if (!Array.isArray(App.state.study.coursesList)) {
+          App.state.study.coursesList = [];
+        }
+        const defaults = (defaultState().study && defaultState().study.coursesList) || [];
+        const existingTitles = new Set(App.state.study.coursesList.map((c) => String((c && c.title) || '').trim()));
+        const existingIds = new Set(App.state.study.coursesList.map((c) => String((c && c.id) || '').trim()));
+        let addedCount = 0;
+        defaults.forEach((course) => {
+          if (!existingIds.has(course.id) && !existingTitles.has(course.title.trim())) {
+            App.state.study.coursesList.push({ ...course, createdAt: todayISO() });
+            addedCount += 1;
+          }
+        });
+        App.state.study.coursesSeededV63 = true;
+        if (addedCount > 0) {
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderCareer();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(`🗺️✨ تمت إضافة ${addedCount} دورات من خارطة التعلم المقترحة بدون مساس بدوراتكِ الحالية!`);
+        } else {
+          showToast('✅ جميع دورات خارطة التعلم المقترحة مضافة بالفعل في قائمتكِ ✨');
+        }
+      });
+    }
+
+    if ($('#addMilestoneBtn')) {
+      $('#addMilestoneBtn').addEventListener('click', (e) => {
+        const titleEl = $('#msTitleInput');
+        const catEl = $('#msCategorySelect');
+        const dateEl = $('#msDateInput');
+        const noteEl = $('#msNoteInput');
+        const title = titleEl ? titleEl.value.trim() : '';
+        if (!title) return showToast('اكتبي عنوان المحطة أو الإنجاز أولاً 🏆');
+        const list = ensureMilestonesState();
+        list.unshift({
+          id: `ms-${Date.now()}`,
+          title,
+          category: catEl ? catEl.value : 'إنجاز شخصي',
+          date: (dateEl && dateEl.value) || todayISO(),
+          note: noteEl ? noteEl.value.trim() : ''
+        });
+        if (titleEl) titleEl.value = '';
+        if (dateEl) dateEl.value = '';
+        if (noteEl) noteEl.value = '';
+        burstSparkles(e.clientX, e.clientY);
+        saveState();
+        renderMilestonesArchive();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast(`🏆✨ تم حفظ "${title}" في أرشيف المحطات الجميلة!`);
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const card = e.target.closest('#milestonesArchiveCard');
+      if (!card) return;
+      const filterBtn = e.target.closest('[data-ms-filter]');
+      if (filterBtn) {
+        selectedMilestoneFilter = filterBtn.dataset.msFilter || 'all';
+        $$('#milestonesFilterBar [data-ms-filter]').forEach((b) =>
+          b.classList.toggle('active-state', b.dataset.msFilter === selectedMilestoneFilter)
+        );
+        renderMilestonesArchive();
+        return;
+      }
+      const delBtn = e.target.closest('[data-del-ms]');
+      if (delBtn) {
+        const list = ensureMilestonesState();
+        const idx = list.findIndex((x) => String(x.id) === String(delBtn.dataset.delMs));
+        if (idx >= 0) {
+          const [removed] = list.splice(idx, 1);
+          saveState();
+          renderMilestonesArchive();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(`🗑️ تم حذف المحطة "${removed.title}"`, {
+            onUndo: () => {
+              list.splice(idx, 0, removed);
+              saveState();
+              renderMilestonesArchive();
+              if (App.renderCollapsedCards) App.renderCollapsedCards();
+            }
+          });
+        }
+      }
+    });
+  };
+
   App.renderOverview = renderOverview;
   App.renderPlanner = renderPlanner;
+  App.renderMilestonesArchive = renderMilestonesArchive;
   App.renderWeeklySchedulePreview = renderWeeklySchedulePreview;
   App.renderCareer = renderCareer;
   App.renderArtStudio = renderArtStudio;
@@ -23264,18 +24324,18 @@ window.AuraApp = (() => {
   App.registerRenderer(renderOverview);
   App.registerRenderer(renderNextStepNow);
   App.registerRenderer(renderPlanner);
+  App.registerRenderer(renderMilestonesArchive);
   App.registerRenderer(renderCareer);
   App.registerBinder(bindPlannerSpiritualEvents);
+  App.registerBinder(bindMilestonesArchiveEvents);
 })();
 ```
-
----
 
 ## 5. js/home-finance.js
 
 - **المسار:** `js/home-finance.js`
-- **الوصف:** إدارة البيت، العناية بالقطة والطبيعة، المحفظة المزدوجة، بطاقة ميزانية البيت ودخل زوجي (مع الربط المشروط لحصالة صندوق البيبي داخل المخصصات الدورية)، وتقرير التقدم الشهري
-- **عدد الأسطر:** 3417 سطر | **الحجم:** 156.54 KB
+- **الوصف:** إدارة البيت والقطة والمالية — زر التبديل السريع لإظهار محفظتي الخاصة فقط أو الميزانيتين معاً، عدّادات الأقساط الذكية والجمعيات بدورة كاملة والموزّع الذكي التلقائي Auto-Allocator بدون أرقام سالبة، المحفظة الخاصة المستقلة، وسجل الضمانات وصيانة البيت #homeWarrantiesCard
+- **عدد الأسطر:** 4379 سطر | **الحجم:** 204.45 KB
 
 ```javascript
 /* ==========================================================================
@@ -24401,7 +25461,43 @@ window.AuraApp = (() => {
     if (!Array.isArray(hb.envelopes)) {
       hb.envelopes = defHb.envelopes.map((env) => ({ ...env }));
     }
+    if (!Array.isArray(hb.installments)) {
+      hb.installments = [];
+    }
+    if (!Array.isArray(hb.jameyaList)) {
+      hb.jameyaList = [];
+    }
     return hb;
+  };
+
+  const ensurePersonalWalletState = () => {
+    if (!App.state.finance || typeof App.state.finance !== 'object') {
+      App.state.finance = defaultState().finance;
+    }
+    const defPw = defaultState().finance.personalWallet;
+    if (!App.state.finance.personalWallet || typeof App.state.finance.personalWallet !== 'object') {
+      App.state.finance.personalWallet = JSON.parse(JSON.stringify(defPw));
+    }
+    const pw = App.state.finance.personalWallet;
+    pw.allowanceBalance = Math.max(0, Number(pw.allowanceBalance) || 0);
+    pw.allowanceReceivedMonth = typeof pw.allowanceReceivedMonth === 'string' ? pw.allowanceReceivedMonth : '';
+    pw.personalIncomeBalance = Math.max(0, Number(pw.personalIncomeBalance) || 0);
+    if (!Array.isArray(pw.personalIncomeLog)) pw.personalIncomeLog = [];
+    pw.cashVaultBalance = Math.max(0, Number(pw.cashVaultBalance) || 0);
+    if (!Array.isArray(pw.cashVaultLog)) pw.cashVaultLog = [];
+    if (!pw.wardrobeFund || typeof pw.wardrobeFund !== 'object') {
+      pw.wardrobeFund = { balance: 0, reserved: 0, log: [] };
+    }
+    pw.wardrobeFund.balance = Math.max(0, Number(pw.wardrobeFund.balance) || 0);
+    pw.wardrobeFund.reserved = Math.max(0, Number(pw.wardrobeFund.reserved) || 0);
+    if (!Array.isArray(pw.wardrobeFund.log)) pw.wardrobeFund.log = [];
+    if (!pw.socialEventsFund || typeof pw.socialEventsFund !== 'object') {
+      pw.socialEventsFund = { balance: 0, spent: 0, log: [] };
+    }
+    pw.socialEventsFund.balance = Math.max(0, Number(pw.socialEventsFund.balance) || 0);
+    pw.socialEventsFund.spent = Math.max(0, Number(pw.socialEventsFund.spent) || 0);
+    if (!Array.isArray(pw.socialEventsFund.log)) pw.socialEventsFund.log = [];
+    return pw;
   };
 
   const getPeriodicCareMonthlyTotal = () => {
@@ -24450,7 +25546,34 @@ window.AuraApp = (() => {
 
     const periodicCare = getPeriodicCareMonthlyTotal();
     const periodicTotal = sinkingMonthlyTotal + periodicCare.total;
-    const fixedAndPeriodicTotal = fixedTotal + periodicTotal;
+
+    // Active Installments (exclude completed where paidCount >= totalCount)
+    const installments = hb.installments || [];
+    let activeInstallmentsTotal = 0;
+    let activeInstallmentsCount = 0;
+    installments.forEach((inst) => {
+      const totalC = Math.max(1, parseInt(inst.totalCount, 10) || 1);
+      const paidC = Math.max(0, parseInt(inst.paidCount, 10) || 0);
+      if (paidC < totalC) {
+        activeInstallmentsTotal += Math.max(0, Number(inst.monthlyAmount) || 0);
+        activeInstallmentsCount += 1;
+      }
+    });
+
+    // Active Jameya (payment continues until paidMonths >= totalMonths even if payout received!)
+    const jameyaList = hb.jameyaList || [];
+    let activeJameyaTotal = 0;
+    let activeJameyaCount = 0;
+    jameyaList.forEach((jm) => {
+      const totalM = Math.max(1, parseInt(jm.totalMonths, 10) || 1);
+      const paidM = Math.max(0, parseInt(jm.paidMonths, 10) || 0);
+      if (paidM < totalM) {
+        activeJameyaTotal += Math.max(0, Number(jm.monthlyAmount) || 0);
+        activeJameyaCount += 1;
+      }
+    });
+
+    const fixedAndPeriodicTotal = fixedTotal + periodicTotal + activeInstallmentsTotal + activeJameyaTotal;
 
     const envs = hb.envelopes || [];
     const envelopesLimitTotal = envs.reduce((s, e) => s + Math.max(0, Number(e.limit) || 0), 0);
@@ -24459,6 +25582,7 @@ window.AuraApp = (() => {
     const wifeAllowance = Math.max(0, Number(hb.wifeAllowance) || 0);
     const allowanceAndEnvelopesTotal = envelopesLimitTotal + wifeAllowance;
 
+    const netForEnvelopes = Math.max(0, Math.round(totalIncome - fixedAndPeriodicTotal - wifeAllowance));
     const freeSurplus = Math.round(totalIncome - fixedAndPeriodicTotal - allowanceAndEnvelopesTotal);
 
     return {
@@ -24473,11 +25597,16 @@ window.AuraApp = (() => {
       sinkingMonthlyTotal,
       periodicCare,
       periodicTotal,
+      activeInstallmentsTotal,
+      activeInstallmentsCount,
+      activeJameyaTotal,
+      activeJameyaCount,
       fixedAndPeriodicTotal,
       envelopesLimitTotal,
       envelopesSpentTotal,
       wifeAllowance,
       allowanceAndEnvelopesTotal,
+      netForEnvelopes,
       freeSurplus
     };
   };
@@ -24485,7 +25614,7 @@ window.AuraApp = (() => {
   const updateHouseholdBudgetKpis = () => {
     if (!$('#householdBudgetCard')) return;
     const m = computeHouseholdBudgetMetrics();
-    const fmt = (n) => `${Math.round(n).toLocaleString('ar-SA')} ر.س`;
+    const fmt = (n) => `${Math.max(0, Math.round(n)).toLocaleString('ar-SA')} ر.س`;
 
     if ($('#hbTotalIncomeSub')) {
       $('#hbTotalIncomeSub').textContent =
@@ -24504,7 +25633,7 @@ window.AuraApp = (() => {
 
     if ($('#hbFixedAndPeriodicVal')) $('#hbFixedAndPeriodicVal').textContent = fmt(m.fixedAndPeriodicTotal);
     if ($('#hbFixedAndPeriodicSub')) {
-      $('#hbFixedAndPeriodicSub').textContent = `ثابتة: ${Math.round(m.fixedTotal).toLocaleString('ar-SA')} (${m.fixedPaidCount}/${m.fixedTotalCount}) + دورية: ${Math.round(m.periodicTotal).toLocaleString('ar-SA')} ر.س`;
+      $('#hbFixedAndPeriodicSub').textContent = `أقساط: ${Math.round(m.activeInstallmentsTotal).toLocaleString('ar-SA')} • جمعيات: ${Math.round(m.activeJameyaTotal).toLocaleString('ar-SA')} • فواتير ودوري: ${Math.round(m.fixedTotal + m.periodicTotal).toLocaleString('ar-SA')} ر.س`;
     }
 
     if ($('#hbAllowanceAndEnvelopesVal')) $('#hbAllowanceAndEnvelopesVal').textContent = fmt(m.allowanceAndEnvelopesTotal);
@@ -24512,12 +25641,18 @@ window.AuraApp = (() => {
       $('#hbAllowanceAndEnvelopesSub').textContent = `مصروفي: ${Math.round(m.wifeAllowance).toLocaleString('ar-SA')} + أظرف: ${Math.round(m.envelopesLimitTotal).toLocaleString('ar-SA')} ر.س`;
     }
 
+    if ($('#hbNetForEnvelopesVal')) {
+      $('#hbNetForEnvelopesVal').textContent = m.baseSalary === 0 && m.sideIncome === 0
+        ? 'بانتظار إدخال الراتب'
+        : fmt(m.netForEnvelopes);
+    }
+
     const surplusValEl = $('#hbFreeSurplusVal');
     const surplusTile = $('#hbSurplusTile');
     const surplusBadge = $('#hbFreeSurplusBadge');
     if (m.baseSalary === 0) {
       if (surplusValEl) {
-        surplusValEl.textContent = '✨ أدخلي راتب زوجكِ الأساسي لحساب المتبقي';
+        surplusValEl.textContent = '✨ أدخلي راتب زوجكِ لحساب التوزيع تلقائياً';
         surplusValEl.classList.add('is-calm-msg');
       }
       if (surplusTile) {
@@ -24529,28 +25664,28 @@ window.AuraApp = (() => {
         surplusBadge.textContent = 'بانتظار الراتب الأساسي 🤍';
       }
     } else {
+      // Zero scary negative numbers: show calm non-negative net or gentle guidance
       if (surplusValEl) {
-        surplusValEl.textContent = fmt(m.freeSurplus);
+        surplusValEl.textContent = m.freeSurplus >= 0 ? fmt(m.freeSurplus) : fmt(m.netForEnvelopes);
         surplusValEl.classList.remove('is-calm-msg');
       }
       if (surplusTile) {
-        surplusTile.classList.remove('is-calm');
-        surplusTile.classList.toggle('is-positive', m.freeSurplus >= 0);
-        surplusTile.classList.toggle('is-negative', m.freeSurplus < 0);
+        surplusTile.classList.remove('is-calm', 'is-negative');
+        surplusTile.classList.add('is-positive');
       }
       if (surplusBadge) {
         if (m.freeSurplus >= 0) {
           surplusBadge.className = 'badge badge-mint';
-          surplusBadge.textContent = 'متبقي إيجابي للادخار ✨';
+          surplusBadge.textContent = 'فائض إيجابي للادخار ✨';
         } else {
-          surplusBadge.className = 'badge badge-rose';
-          surplusBadge.textContent = `تجاوز الدخل بـ ${Math.abs(m.freeSurplus).toLocaleString('ar-SA')} ر.س 🤍`;
+          surplusBadge.className = 'badge badge-gold';
+          surplusBadge.textContent = `اضغطي التوزيع التلقائي لضبط السقوف (${Math.abs(m.freeSurplus).toLocaleString('ar-SA')} ر.س) 🤍`;
         }
       }
     }
 
     if ($('#hbGroupsSummaryBadge')) {
-      $('#hbGroupsSummaryBadge').textContent = `إجمالي الالتزامات والمخصصات: ${fmt(m.fixedAndPeriodicTotal)}`;
+      $('#hbGroupsSummaryBadge').textContent = `إجمالي الالتزامات النشطة: ${fmt(m.fixedAndPeriodicTotal)}`;
     }
     if ($('#hbEnvelopesSummaryBadge')) {
       $('#hbEnvelopesSummaryBadge').textContent = `المصروف: ${Math.round(m.envelopesSpentTotal).toLocaleString('ar-SA')} / السقف: ${Math.round(m.envelopesLimitTotal).toLocaleString('ar-SA')} ر.س`;
@@ -24790,7 +25925,138 @@ window.AuraApp = (() => {
           </div>
         </details>`;
 
-      groupsContainer.innerHTML = fixedGroupsHtml + periodicGroupHtml;
+      // Group 0a: Smart Installments (`hb.installments`)
+      const instList = hb.installments || [];
+      const instOpen = hbOpenGroups.has('hb-group-installments');
+      const instItemsHtml = instList.length
+        ? instList
+            .map((inst) => {
+              const totalC = Math.max(1, parseInt(inst.totalCount, 10) || 1);
+              const paidC = Math.max(0, parseInt(inst.paidCount, 10) || 0);
+              const done = paidC >= totalC;
+              const remainC = Math.max(0, totalC - paidC);
+              const pct = Math.min(100, Math.round((paidC / totalC) * 100));
+              return `
+          <div class="hb-sf-card ${done ? 'is-ready' : ''}">
+            <div class="flex-between" style="gap:8px; flex-wrap:wrap;">
+              <strong>💳 ${escapeHtml(inst.name)}</strong>
+              <div class="flex-gap">
+                <span class="badge ${done ? 'badge-mint' : 'badge-gold'}">${done ? '🎉 مكتمل (مستبعد من الالتزامات)' : `${Number(inst.monthlyAmount || 0).toLocaleString('ar-SA')} ر.س / شهر`}</span>
+                <button type="button" class="btn btn-sm" data-hb-del-inst="${escapeHtml(String(inst.id))}" title="حذف القسط">✕</button>
+              </div>
+            </div>
+            <div class="flex-between" style="font-size:0.8rem;">
+              <span class="text-muted">المسدد: <strong>${paidC}</strong> / ${totalC} أقساط ${done ? '' : `(متبقي ${remainC})`}</span>
+              <strong>${pct}%</strong>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              ${
+                done
+                  ? '<span class="badge badge-mint">🎉 تم سداد جميع الأقساط بنجاح!</span>'
+                  : `<button type="button" class="btn btn-sm btn-mint" data-hb-pay-inst="${escapeHtml(String(inst.id))}">✓ سداد قسط الشهر</button>`
+              }
+            </div>
+          </div>`;
+            })
+            .join('')
+        : '<p class="text-muted" style="font-size:0.82rem;">لا توجد أقساط مسجلة حالياً — أضيفي أي قسط شهري لتتبّع عدّاده الذكي 💳</p>';
+
+      const installmentsGroupHtml = `
+        <details class="hb-group-details" data-hb-group-key="hb-group-installments" ${instOpen ? 'open' : ''}>
+          <summary class="hb-group-summary">
+            <div class="hb-group-summary-title">
+              <span class="hb-group-chevron" aria-hidden="true">▾</span>
+              <strong>💳 الأقساط بعدّاد ذكي</strong>
+            </div>
+            <div class="hb-group-summary-meta">
+              <span class="badge badge-gold">${Math.round(m.activeInstallmentsTotal).toLocaleString('ar-SA')} ر.س / شهر</span>
+              <span class="badge badge-sky">${m.activeInstallmentsCount} نشط / ${instList.length} إجمالي</span>
+            </div>
+          </summary>
+          <div class="hb-group-body">
+            <div class="hb-sinking-list mb-10">${instItemsHtml}</div>
+            <div class="hb-add-row">
+              <input type="text" placeholder="اسم القسط (مثلاً: سيارة، جوال...)" data-hb-new-inst-name />
+              <input type="number" min="1" step="50" placeholder="القسط الشهري" class="hb-mini-num" data-hb-new-inst-amt />
+              <input type="number" min="1" max="120" placeholder="إجمالي الأقساط" class="hb-mini-num" data-hb-new-inst-total />
+              <input type="number" min="0" max="120" value="0" placeholder="المسدد" class="hb-micro-num" data-hb-new-inst-paid title="عدد الأقساط المسددة سابقاً" />
+              <button type="button" class="btn btn-sm btn-primary" data-hb-add-inst>+ إضافة قسط</button>
+            </div>
+          </div>
+        </details>`;
+
+      // Group 0b: Jameya Full Cycle (`hb.jameyaList`)
+      const jmList = hb.jameyaList || [];
+      const jmOpen = hbOpenGroups.has('hb-group-jameya');
+      const jmItemsHtml = jmList.length
+        ? jmList
+            .map((jm) => {
+              const totalM = Math.max(1, parseInt(jm.totalMonths, 10) || 1);
+              const paidM = Math.max(0, parseInt(jm.paidMonths, 10) || 0);
+              const finished = paidM >= totalM;
+              const remainM = Math.max(0, totalM - paidM);
+              const pct = Math.min(100, Math.round((paidM / totalM) * 100));
+              return `
+          <div class="hb-sf-card ${finished ? 'is-ready' : ''}">
+            <div class="flex-between" style="gap:8px; flex-wrap:wrap;">
+              <strong>🤝 ${escapeHtml(jm.name)}</strong>
+              <div class="flex-gap" style="flex-wrap:wrap;">
+                ${jm.received ? '<span class="badge badge-mint">🎉 تم الاستلام</span>' : ''}
+                <span class="badge ${finished ? 'badge-mint' : 'badge-plum'}">${finished ? '✓ مكتملة الدورة' : `${Number(jm.monthlyAmount || 0).toLocaleString('ar-SA')} ر.س / شهر`}</span>
+                <button type="button" class="btn btn-sm" data-hb-del-jm="${escapeHtml(String(jm.id))}" title="حذف الجمعية">✕</button>
+              </div>
+            </div>
+            <div class="text-muted" style="font-size:0.79rem;">
+              مبلغ الاستلام: <strong class="text-gold">${Number(jm.payoutAmount || 0).toLocaleString('ar-SA')} ر.س</strong>${jm.payoutMonth ? ` • شهر الاستلام: <strong>${escapeHtml(jm.payoutMonth)}</strong>` : ''}
+            </div>
+            <div class="flex-between" style="font-size:0.8rem;">
+              <span class="text-muted">المدفوع: <strong>${paidM}</strong> / ${totalM} أشهر ${finished ? '(انتهت الدورة بالكامل)' : `(متبقي ${remainM} شهر${jm.received ? ' — يستمر القسط حتى نهاية الدورة' : ''})`}</span>
+              <strong>${pct}%</strong>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              ${
+                finished
+                  ? '<span class="badge badge-mint">🎉 اكتملت جميع دفعات الجمعية!</span>'
+                  : `<button type="button" class="btn btn-sm btn-mint" data-hb-pay-jm="${escapeHtml(String(jm.id))}">✓ سداد شهر جديد</button>`
+              }
+              <button type="button" class="btn btn-sm ${jm.received ? 'btn-sky' : 'btn-gold'}" data-hb-receive-jm="${escapeHtml(String(jm.id))}">
+                ${jm.received ? '↺ إلغاء علامة الاستلام' : '🎉 تم الاستلام'}
+              </button>
+            </div>
+          </div>`;
+            })
+            .join('')
+        : '<p class="text-muted" style="font-size:0.82rem;">لا توجد جمعيات مسجلة حالياً — أضيفي جمعيتكِ لمتابعة الأشهر المدفوعة وشهر الاستلام 🤝</p>';
+
+      const jameyaGroupHtml = `
+        <details class="hb-group-details" data-hb-group-key="hb-group-jameya" ${jmOpen ? 'open' : ''}>
+          <summary class="hb-group-summary">
+            <div class="hb-group-summary-title">
+              <span class="hb-group-chevron" aria-hidden="true">▾</span>
+              <strong>🤝 الجمعيات بدورة كاملة</strong>
+            </div>
+            <div class="hb-group-summary-meta">
+              <span class="badge badge-plum">${Math.round(m.activeJameyaTotal).toLocaleString('ar-SA')} ر.س / شهر</span>
+              <span class="badge badge-sky">${m.activeJameyaCount} جارية / ${jmList.length} إجمالي</span>
+            </div>
+          </summary>
+          <div class="hb-group-body">
+            <div class="hb-sinking-list mb-10">${jmItemsHtml}</div>
+            <div class="hb-add-row">
+              <input type="text" placeholder="اسم الجمعية (مثلاً: جمعية الأهل)" data-hb-new-jm-name />
+              <input type="number" min="1" step="50" placeholder="القسط الشهري" class="hb-mini-num" data-hb-new-jm-amt />
+              <input type="number" min="1" max="60" placeholder="المدة (أشهر)" class="hb-micro-num" data-hb-new-jm-months />
+              <input type="number" min="0" max="60" value="0" placeholder="المدفوع" class="hb-micro-num" data-hb-new-jm-paid title="الأشهر المدفوعة سابقاً" />
+              <input type="number" min="0" step="100" placeholder="مبلغ الاستلام" class="hb-mini-num" data-hb-new-jm-payout />
+              <input type="text" placeholder="شهر الاستلام (مثلاً: رمضان)" class="hb-mini-num" data-hb-new-jm-pmonth />
+              <button type="button" class="btn btn-sm btn-primary" data-hb-add-jm>+ إضافة جمعية</button>
+            </div>
+          </div>
+        </details>`;
+
+      groupsContainer.innerHTML = installmentsGroupHtml + jameyaGroupHtml + fixedGroupsHtml + periodicGroupHtml;
     }
 
     // Section 3: Shared Household Envelopes (inline editable name & limit)
@@ -24840,8 +26106,125 @@ window.AuraApp = (() => {
     }
   };
 
+  const renderPersonalWallet = () => {
+    if (!$('#personalWalletCard')) return;
+    const pw = ensurePersonalWalletState();
+    const hb = ensureHouseholdBudgetState();
+    const fmt = (n) => `${Math.max(0, Math.round(n)).toLocaleString('ar-SA')} ر.س`;
+
+    const totalPersonal =
+      pw.allowanceBalance +
+      pw.personalIncomeBalance +
+      pw.cashVaultBalance +
+      pw.wardrobeFund.balance +
+      pw.socialEventsFund.balance;
+
+    if ($('#pwTotalPersonalBadge')) $('#pwTotalPersonalBadge').textContent = `إجمالي رصيدي المستقل: ${fmt(totalPersonal)}`;
+    if ($('#pwAllowanceConfiguredBadge')) $('#pwAllowanceConfiguredBadge').textContent = `المخصص: ${fmt(hb.wifeAllowance)}`;
+    if ($('#pwAllowanceBalanceVal')) $('#pwAllowanceBalanceVal').textContent = fmt(pw.allowanceBalance);
+    if ($('#pwAllowanceStatusSub')) {
+      const curYM = todayISO().slice(0, 7);
+      $('#pwAllowanceStatusSub').textContent =
+        pw.allowanceReceivedMonth === curYM
+          ? '✓ تم استلام مصروف هذا الشهر بنجاح 🌸'
+          : 'اضغطي استلام مصروفي الشهري لإضافته لرصيدكِ';
+    }
+    if ($('#pwPersonalIncomeVal')) $('#pwPersonalIncomeVal').textContent = fmt(pw.personalIncomeBalance);
+    if ($('#pwCashVaultVal')) $('#pwCashVaultVal').textContent = fmt(pw.cashVaultBalance);
+
+    // Wardrobe Fund & Linked Outfit Events
+    if ($('#pwWardrobeBalBadge')) $('#pwWardrobeBalBadge').textContent = `المتاح: ${fmt(pw.wardrobeFund.balance)}`;
+    if ($('#pwWardrobeResBadge')) $('#pwWardrobeResBadge').textContent = `محجوز: ${fmt(pw.wardrobeFund.reserved)}`;
+    const linkedEvEl = $('#pwWardrobeLinkedEvents');
+    if (linkedEvEl) {
+      const evs = (App.state.wardrobe && Array.isArray(App.state.wardrobe.outfitEvents)) ? App.state.wardrobe.outfitEvents : [];
+      const upcomingWithCost = evs
+        .map((ev) => {
+          const cost = (ev.pieces || []).filter((p) => p && p.status === 'buy').reduce((s, p) => s + Math.max(0, Number(p.price) || 0), 0);
+          return { title: ev.title, date: ev.date, cost, reserved: Math.max(0, Number(ev.reservedAmount) || 0) };
+        })
+        .filter((x) => x.cost > 0);
+      linkedEvEl.innerHTML = upcomingWithCost.length
+        ? `<div class="pw-linked-strip">${upcomingWithCost
+            .slice(0, 3)
+            .map((x) => `<span class="badge badge-sky">👗 ${escapeHtml(x.title)}: ناقص ${x.cost.toLocaleString('ar-SA')} ر.س${x.reserved > 0 ? ` (محجوز ${x.reserved.toLocaleString('ar-SA')})` : ''}</span>`)
+            .join('')}</div>`
+        : '<div class="text-muted" style="font-size:0.76rem;">لا توجد قطع ناقصة بمناسبات قادمة حالياً ✨</div>';
+    }
+    const wfLogEl = $('#pwWardrobeLog');
+    if (wfLogEl) {
+      const log = pw.wardrobeFund.log || [];
+      wfLogEl.innerHTML = log.length
+        ? log
+            .slice()
+            .reverse()
+            .slice(0, 6)
+            .map(
+              (item) => `
+          <div class="check-item" style="padding:6px 10px;">
+            <span style="font-size:0.8rem;">${item.type === 'add' ? '➕' : item.type === 'reserve' ? '🔒' : '🛍️'} ${escapeHtml(item.note || 'عملية')}</span>
+            <strong style="font-size:0.8rem;">${Number(item.amount || 0).toLocaleString('ar-SA')} ر.س</strong>
+          </div>`
+            )
+            .join('')
+        : '';
+    }
+
+    // Social Events & Gifts Fund
+    if ($('#pwSocialBalBadge')) $('#pwSocialBalBadge').textContent = `المتاح: ${fmt(pw.socialEventsFund.balance)}`;
+    if ($('#pwSocialSpentBadge')) $('#pwSocialSpentBadge').textContent = `المصروف: ${fmt(pw.socialEventsFund.spent)}`;
+    const sfLogEl = $('#pwSocialLog');
+    if (sfLogEl) {
+      const log = pw.socialEventsFund.log || [];
+      sfLogEl.innerHTML = log.length
+        ? log
+            .slice()
+            .reverse()
+            .slice(0, 6)
+            .map(
+              (item) => `
+          <div class="check-item" style="padding:6px 10px;">
+            <span style="font-size:0.8rem;">${item.type === 'add' ? '➕' : '🎁'} ${escapeHtml(item.note || 'قطّة / هدية')}</span>
+            <strong style="font-size:0.8rem;">${Number(item.amount || 0).toLocaleString('ar-SA')} ر.س</strong>
+          </div>`
+            )
+            .join('')
+        : '<span class="text-muted" style="font-size:0.78rem;">لا توجد قطّات أو هدايا مسجلة بعد 🎁☕</span>';
+    }
+  };
+
+  const renderFinanceViewToggle = () => {
+    if (!App.state.finance || typeof App.state.finance !== 'object') {
+      App.state.finance = defaultState().finance;
+    }
+    const show = Boolean(App.state.finance.showHouseholdBudget);
+    const hbCard = $('#householdBudgetCard');
+    const hbBanner = $('#finHouseholdSectionBanner');
+    const toggleBtn = $('#toggleHouseholdBudgetBtn');
+    const statusBadge = $('#financeViewStatusBadge');
+
+    if (hbCard) hbCard.classList.toggle('hidden', !show);
+    if (hbBanner) hbBanner.classList.toggle('hidden', !show);
+    if (toggleBtn) {
+      toggleBtn.textContent = show
+        ? '🙈 الاكتفاء بمحفظتي الخاصة فقط'
+        : '👁️ إظهار ميزانية البيت والتزامات زوجي';
+      toggleBtn.setAttribute('aria-pressed', show ? 'true' : 'false');
+      toggleBtn.classList.toggle('btn-gold', !show);
+      toggleBtn.classList.toggle('btn-plum', show);
+    }
+    if (statusBadge) {
+      statusBadge.textContent = show
+        ? '🏡👑 الميزانيتين معاً (البيت + محفظتي)'
+        : '👑 محفظتي الخاصة فقط';
+      statusBadge.className = show ? 'badge badge-sky' : 'badge badge-plum';
+    }
+  };
+
   const renderFinance = () => {
+    renderFinanceViewToggle();
     renderHouseholdBudget();
+    renderPersonalWallet();
     renderMonthlyInsights();
     const f = App.state.finance;
     $('#pctEssentials').value = f.pctEssentials;
@@ -24986,6 +26369,25 @@ window.AuraApp = (() => {
       renderHome();
       showToast('🐱 تم تحديث مخزون قطتكِ الصغيرة!');
     });
+
+    // ---- Quick Finance View Toggle (Personal Wallet Only vs Household + Personal) ----
+    if ($('#toggleHouseholdBudgetBtn')) {
+      $('#toggleHouseholdBudgetBtn').addEventListener('click', () => {
+        if (!App.state.finance || typeof App.state.finance !== 'object') {
+          App.state.finance = defaultState().finance;
+        }
+        App.state.finance.showHouseholdBudget = !Boolean(App.state.finance.showHouseholdBudget);
+        saveState();
+        renderFinanceViewToggle();
+        if (App.state.finance.showHouseholdBudget) {
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast('👁️ تم إظهار ميزانية البيت والتزامات زوجي بجانب محفظتكِ الخاصة');
+        } else {
+          showToast('👑 تم الاكتفاء بعرض محفظتكِ الخاصة المستقلة فقط');
+        }
+      });
+    }
 
     // ---- v54: Comprehensive Household Monthly Budget Events (Husband Income + Side Income + Collapsible Groups + Wife Allowance) ----
     if ($('#hbHusbandBaseSalaryInput')) {
@@ -25178,11 +26580,433 @@ window.AuraApp = (() => {
     if ($('#hbNewMonthResetBtn')) $('#hbNewMonthResetBtn').addEventListener('click', resetHouseholdNewMonth);
     if ($('#hbBannerResetBtn')) $('#hbBannerResetBtn').addEventListener('click', resetHouseholdNewMonth);
 
+    // Auto-Allocator: Distribute Net Remaining automatically (45% Groceries, 25% Outing, 15% Cleaning & Guests, 15% Savings & Emergency)
+    if ($('#hbAutoAllocateBtn')) {
+      $('#hbAutoAllocateBtn').addEventListener('click', (e) => {
+        const m = computeHouseholdBudgetMetrics();
+        if (m.totalIncome <= 0) {
+          return showToast('✨ أدخلي راتب زوجكِ الأساسي أولاً لحساب التوزيع التلقائي');
+        }
+        const net = m.netForEnvelopes;
+        if (net <= 0) {
+          return showToast('الالتزامات الحالية تغطي كامل الدخل — راجعي الالتزامات أو أضيفي دخل التوصيل 🤍');
+        }
+        const hb = m.hb;
+        const prevEnvs = JSON.parse(JSON.stringify(hb.envelopes || []));
+        const targets = [
+          { id: 'env-groceries', name: '🥗 المقاضي', pct: 0.45 },
+          { id: 'env-outing', name: '☕🍽️ المطاعم والترفيه المشترك', pct: 0.25 },
+          { id: 'env-cleaning', name: '🧴🫖 المنظفات والضيافة', pct: 0.15 },
+          { id: 'env-savings', name: '🛡️ الادخار والطوارئ', pct: 0.15 }
+        ];
+        const allocated = targets.map((t) => ({ ...t, limit: Math.round(net * t.pct) }));
+        // Adjust rounding difference on first envelope
+        const diff = net - allocated.reduce((s, x) => s + x.limit, 0);
+        allocated[0].limit = Math.max(0, allocated[0].limit + diff);
+
+        const nextEnvs = allocated.map((t) => {
+          const existing = (hb.envelopes || []).find((ev) => ev.id === t.id || ev.name === t.name);
+          return {
+            id: t.id,
+            name: t.name,
+            limit: t.limit,
+            spent: existing ? Math.max(0, Number(existing.spent) || 0) : 0
+          };
+        });
+        // Preserve any custom envelopes the user added beyond the 4 standard ones
+        const stdIds = new Set(targets.map((t) => t.id));
+        (hb.envelopes || []).forEach((ev) => {
+          if (!stdIds.has(ev.id) && ev.id !== 'env-guests') {
+            nextEnvs.push(ev);
+          }
+        });
+        hb.envelopes = nextEnvs;
+        burstSparkles(e.clientX, e.clientY);
+        saveState();
+        renderHouseholdBudget();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast(`✨ تم توزيع الصافي (${net.toLocaleString('ar-SA')} ر.س) تلقائياً بأفضل نسبة (45% • 25% • 15% • 15%)!`, {
+          onUndo: () => {
+            hb.envelopes = prevEnvs;
+            saveState();
+            renderHouseholdBudget();
+            if (App.renderCollapsedCards) App.renderCollapsedCards();
+          }
+        });
+      });
+    }
+
+    // ---- v62: Personal Independent Wallet Events (#personalWalletCard) ----
+    const receiveMonthlyAllowance = (e) => {
+      const hb = ensureHouseholdBudgetState();
+      const pw = ensurePersonalWalletState();
+      const amt = Math.max(0, Number(hb.wifeAllowance) || 0);
+      if (amt <= 0) return showToast('حدّدي مبلغ مصروفكِ الشهري في القسم الأول أولاً 🌸');
+      const prevBal = pw.allowanceBalance;
+      const prevMonth = pw.allowanceReceivedMonth;
+      pw.allowanceBalance = prevBal + amt;
+      pw.allowanceReceivedMonth = todayISO().slice(0, 7);
+      if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      saveState();
+      renderPersonalWallet();
+      if (App.renderCollapsedCards) App.renderCollapsedCards();
+      showToast(`🌸💸 تم استلام مصروفكِ الشهري (+${amt.toLocaleString('ar-SA')} ر.س) في محفظتكِ المستقلة!`, {
+        onUndo: () => {
+          pw.allowanceBalance = prevBal;
+          pw.allowanceReceivedMonth = prevMonth;
+          saveState();
+          renderPersonalWallet();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+        }
+      });
+    };
+    if ($('#pwReceiveAllowanceBtn')) $('#pwReceiveAllowanceBtn').addEventListener('click', receiveMonthlyAllowance);
+    if ($('#pwSpendAllowanceBtn')) {
+      $('#pwSpendAllowanceBtn').addEventListener('click', () => {
+        const pw = ensurePersonalWalletState();
+        const entered = window.prompt('أدخلي مبلغ الصرف من مصروفكِ الشهري (ر.س):', '');
+        if (entered === null) return;
+        const amt = Number(entered);
+        if (!amt || amt <= 0 || Number.isNaN(amt)) return showToast('أدخلي مبلغاً صحيحاً');
+        const prev = pw.allowanceBalance;
+        pw.allowanceBalance = Math.max(0, prev - amt);
+        saveState();
+        renderPersonalWallet();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast(`🌸 تم خصم ${amt.toLocaleString('ar-SA')} ر.س من مصروفكِ الشهري`, {
+          onUndo: () => {
+            pw.allowanceBalance = prev;
+            saveState();
+            renderPersonalWallet();
+            if (App.renderCollapsedCards) App.renderCollapsedCards();
+          }
+        });
+      });
+    }
+
+    const handlePersonalIncomeTx = (mode, e) => {
+      const pw = ensurePersonalWalletState();
+      const amtEl = $('#pwPersonalAmtInput');
+      const noteEl = $('#pwPersonalNoteInput');
+      const amt = Math.max(0, Number(amtEl && amtEl.value) || 0);
+      if (amt <= 0) return showToast('أدخلي مبلغاً صحيحاً بالريال 💎');
+      const note = (noteEl && noteEl.value.trim()) || (mode === 'add' ? 'دخل خاص' : 'سحب خاص');
+      const prev = pw.personalIncomeBalance;
+      pw.personalIncomeBalance = mode === 'add' ? prev + amt : Math.max(0, prev - amt);
+      const logId = `pil-${Date.now()}`;
+      pw.personalIncomeLog.push({ id: logId, type: mode, amount: amt, note, date: todayISO() });
+      if (amtEl) amtEl.value = '';
+      if (noteEl) noteEl.value = '';
+      if (mode === 'add' && e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      saveState();
+      renderPersonalWallet();
+      if (App.renderCollapsedCards) App.renderCollapsedCards();
+      showToast(mode === 'add' ? `💎✨ تم إيداع +${amt.toLocaleString('ar-SA')} ر.س في دخلكِ الخاص` : `💎 تم سحب ${amt.toLocaleString('ar-SA')} ر.س من دخلكِ الخاص`, {
+        onUndo: () => {
+          pw.personalIncomeBalance = prev;
+          pw.personalIncomeLog = pw.personalIncomeLog.filter((x) => x.id !== logId);
+          saveState();
+          renderPersonalWallet();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+        }
+      });
+    };
+    if ($('#pwAddPersonalIncomeBtn')) $('#pwAddPersonalIncomeBtn').addEventListener('click', (e) => handlePersonalIncomeTx('add', e));
+    if ($('#pwDeductPersonalIncomeBtn')) $('#pwDeductPersonalIncomeBtn').addEventListener('click', (e) => handlePersonalIncomeTx('deduct', e));
+
+    const handleCashVaultTx = (mode, e) => {
+      const pw = ensurePersonalWalletState();
+      const amtEl = $('#pwCashAmtInput');
+      const noteEl = $('#pwCashNoteInput');
+      const amt = Math.max(0, Number(amtEl && amtEl.value) || 0);
+      if (amt <= 0) return showToast('أدخلي مبلغ الكاش الورقي بالريال 💵');
+      const note = (noteEl && noteEl.value.trim()) || (mode === 'add' ? 'كاش ورقي' : 'سحب كاش');
+      const prev = pw.cashVaultBalance;
+      pw.cashVaultBalance = mode === 'add' ? prev + amt : Math.max(0, prev - amt);
+      const logId = `cvl-${Date.now()}`;
+      pw.cashVaultLog.push({ id: logId, type: mode, amount: amt, note, date: todayISO() });
+      if (amtEl) amtEl.value = '';
+      if (noteEl) noteEl.value = '';
+      if (mode === 'add' && e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      saveState();
+      renderPersonalWallet();
+      if (App.renderCollapsedCards) App.renderCollapsedCards();
+      showToast(mode === 'add' ? `💵🌿 تم حفظ +${amt.toLocaleString('ar-SA')} ر.س في خزنة الكاش الورقي` : `💵 تم سحب ${amt.toLocaleString('ar-SA')} ر.س من خزنة الكاش`, {
+        onUndo: () => {
+          pw.cashVaultBalance = prev;
+          pw.cashVaultLog = pw.cashVaultLog.filter((x) => x.id !== logId);
+          saveState();
+          renderPersonalWallet();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+        }
+      });
+    };
+    if ($('#pwAddCashVaultBtn')) $('#pwAddCashVaultBtn').addEventListener('click', (e) => handleCashVaultTx('add', e));
+    if ($('#pwDeductCashVaultBtn')) $('#pwDeductCashVaultBtn').addEventListener('click', (e) => handleCashVaultTx('deduct', e));
+
+    const handleWardrobeFundTx = (mode, e) => {
+      const pw = ensurePersonalWalletState();
+      const wf = pw.wardrobeFund;
+      const amtEl = $('#pwWardrobeAmtInput');
+      const noteEl = $('#pwWardrobeNoteInput');
+      const amt = Math.max(0, Number(amtEl && amtEl.value) || 0);
+      if (amt <= 0) return showToast('أدخلي مبلغاً صحيحاً بالريال 👗');
+      const note = (noteEl && noteEl.value.trim()) || (mode === 'add' ? 'تغذية صندوق الملابس' : 'شراء أوتفيت / قطعة');
+      const prevBal = wf.balance;
+      const prevRes = wf.reserved;
+      if (mode === 'add') {
+        wf.balance = prevBal + amt;
+      } else {
+        if (wf.reserved >= amt) {
+          wf.reserved = prevRes - amt;
+        } else {
+          const rem = amt - wf.reserved;
+          wf.reserved = 0;
+          wf.balance = Math.max(0, prevBal - rem);
+        }
+      }
+      const logId = `wfl-${Date.now()}`;
+      wf.log.push({ id: logId, type: mode, amount: amt, note, date: todayISO() });
+      if (amtEl) amtEl.value = '';
+      if (noteEl) noteEl.value = '';
+      if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      saveState();
+      renderPersonalWallet();
+      if (App.renderCollapsedCards) App.renderCollapsedCards();
+      showToast(mode === 'add' ? `👗✨ تمت تغذية صندوق الملابس بـ +${amt.toLocaleString('ar-SA')} ر.س` : `🛍️ تم تسجيل شراء ${amt.toLocaleString('ar-SA')} ر.س (${note})`, {
+        onUndo: () => {
+          wf.balance = prevBal;
+          wf.reserved = prevRes;
+          wf.log = wf.log.filter((x) => x.id !== logId);
+          saveState();
+          renderPersonalWallet();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+        }
+      });
+    };
+    if ($('#pwAddWardrobeBtn')) $('#pwAddWardrobeBtn').addEventListener('click', (e) => handleWardrobeFundTx('add', e));
+    if ($('#pwSpendWardrobeBtn')) $('#pwSpendWardrobeBtn').addEventListener('click', (e) => handleWardrobeFundTx('spend', e));
+
+    const handleSocialFundTx = (mode, e) => {
+      const pw = ensurePersonalWalletState();
+      const sf = pw.socialEventsFund;
+      const amtEl = $('#pwSocialAmtInput');
+      const noteEl = $('#pwSocialNoteInput');
+      const amt = Math.max(0, Number(amtEl && amtEl.value) || 0);
+      if (amt <= 0) return showToast('أدخلي مبلغاً صحيحاً بالريال 🎁');
+      const note = (noteEl && noteEl.value.trim()) || (mode === 'add' ? 'تغذية صندوق القطّات' : 'قطّة / هدية');
+      const prevBal = sf.balance;
+      const prevSpent = sf.spent;
+      if (mode === 'add') {
+        sf.balance = prevBal + amt;
+      } else {
+        sf.balance = Math.max(0, prevBal - amt);
+        sf.spent = prevSpent + amt;
+      }
+      const logId = `sfl-${Date.now()}`;
+      sf.log.push({ id: logId, type: mode, amount: amt, note, date: todayISO() });
+      if (amtEl) amtEl.value = '';
+      if (noteEl) noteEl.value = '';
+      if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
+      saveState();
+      renderPersonalWallet();
+      if (App.renderCollapsedCards) App.renderCollapsedCards();
+      showToast(mode === 'add' ? `🎁✨ تمت تغذية صندوق القطّات والهدايا بـ +${amt.toLocaleString('ar-SA')} ر.س` : `🎁☕ تم تسجيل قطّة / هدية (${amt.toLocaleString('ar-SA')} ر.س)`, {
+        onUndo: () => {
+          sf.balance = prevBal;
+          sf.spent = prevSpent;
+          sf.log = sf.log.filter((x) => x.id !== logId);
+          saveState();
+          renderPersonalWallet();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+        }
+      });
+    };
+    if ($('#pwAddSocialBtn')) $('#pwAddSocialBtn').addEventListener('click', (e) => handleSocialFundTx('add', e));
+    if ($('#pwSpendSocialBtn')) $('#pwSpendSocialBtn').addEventListener('click', (e) => handleSocialFundTx('spend', e));
+
     // Delegated Clicks inside #householdBudgetCard
     document.addEventListener('click', (e) => {
       const hbCard = e.target.closest('#householdBudgetCard');
       if (!hbCard) return;
       const hb = ensureHouseholdBudgetState();
+
+      // Add Smart Installment
+      const addInstBtn = e.target.closest('[data-hb-add-inst]');
+      if (addInstBtn) {
+        const detailsEl = addInstBtn.closest('details.hb-group-details');
+        const nameEl = detailsEl && detailsEl.querySelector('[data-hb-new-inst-name]');
+        const amtEl = detailsEl && detailsEl.querySelector('[data-hb-new-inst-amt]');
+        const totEl = detailsEl && detailsEl.querySelector('[data-hb-new-inst-total]');
+        const paidEl = detailsEl && detailsEl.querySelector('[data-hb-new-inst-paid]');
+        const name = nameEl ? nameEl.value.trim() : '';
+        const monthlyAmount = Math.max(0, Number(amtEl && amtEl.value) || 0);
+        const totalCount = Math.max(1, parseInt(totEl && totEl.value, 10) || 1);
+        const paidCount = Math.max(0, parseInt(paidEl && paidEl.value, 10) || 0);
+        if (!name || monthlyAmount <= 0) return showToast('أدخلي اسم القسط ومبلغه الشهري 💳');
+        hb.installments.push({ id: `inst-${Date.now()}`, name, monthlyAmount, totalCount, paidCount });
+        hbOpenGroups.add('hb-group-installments');
+        burstSparkles(e.clientX, e.clientY);
+        saveState();
+        renderHouseholdBudget();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast(`💳 تمت إضافة قسط "${name}" (${paidCount}/${totalCount})`);
+        return;
+      }
+
+      // Pay 1 Installment Month
+      const payInstBtn = e.target.closest('[data-hb-pay-inst]');
+      if (payInstBtn) {
+        const inst = (hb.installments || []).find((x) => String(x.id) === String(payInstBtn.dataset.hbPayInst));
+        if (inst) {
+          const prev = Math.max(0, parseInt(inst.paidCount, 10) || 0);
+          const totalC = Math.max(1, parseInt(inst.totalCount, 10) || 1);
+          inst.paidCount = Math.min(totalC, prev + 1);
+          hbOpenGroups.add('hb-group-installments');
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          const doneNow = inst.paidCount >= totalC;
+          showToast(doneNow ? `🎉 مبارك! اكتمل قسط "${inst.name}" وتم استبعاده من الالتزامات القادمة!` : `✓ تم سداد قسط الشهر لـ "${inst.name}" (${inst.paidCount}/${totalC})`, {
+            onUndo: () => {
+              inst.paidCount = prev;
+              saveState();
+              renderHouseholdBudget();
+              if (App.renderCollapsedCards) App.renderCollapsedCards();
+            }
+          });
+        }
+        return;
+      }
+
+      // Delete Installment
+      const delInstBtn = e.target.closest('[data-hb-del-inst]');
+      if (delInstBtn) {
+        const idx = (hb.installments || []).findIndex((x) => String(x.id) === String(delInstBtn.dataset.hbDelInst));
+        if (idx >= 0) {
+          const [removed] = hb.installments.splice(idx, 1);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(`🗑️ تم حذف القسط "${removed.name}"`, {
+            onUndo: () => {
+              hb.installments.splice(idx, 0, removed);
+              saveState();
+              renderHouseholdBudget();
+              if (App.renderCollapsedCards) App.renderCollapsedCards();
+            }
+          });
+        }
+        return;
+      }
+
+      // Add Jameya
+      const addJmBtn = e.target.closest('[data-hb-add-jm]');
+      if (addJmBtn) {
+        const detailsEl = addJmBtn.closest('details.hb-group-details');
+        const nameEl = detailsEl && detailsEl.querySelector('[data-hb-new-jm-name]');
+        const amtEl = detailsEl && detailsEl.querySelector('[data-hb-new-jm-amt]');
+        const monthsEl = detailsEl && detailsEl.querySelector('[data-hb-new-jm-months]');
+        const paidEl = detailsEl && detailsEl.querySelector('[data-hb-new-jm-paid]');
+        const payoutEl = detailsEl && detailsEl.querySelector('[data-hb-new-jm-payout]');
+        const pmonthEl = detailsEl && detailsEl.querySelector('[data-hb-new-jm-pmonth]');
+        const name = nameEl ? nameEl.value.trim() : '';
+        const monthlyAmount = Math.max(0, Number(amtEl && amtEl.value) || 0);
+        const totalMonths = Math.max(1, parseInt(monthsEl && monthsEl.value, 10) || 10);
+        const paidMonths = Math.max(0, parseInt(paidEl && paidEl.value, 10) || 0);
+        const payoutAmount = Math.max(0, Number(payoutEl && payoutEl.value) || monthlyAmount * totalMonths);
+        const payoutMonth = pmonthEl ? pmonthEl.value.trim() : '';
+        if (!name || monthlyAmount <= 0) return showToast('أدخلي اسم الجمعية والقسط الشهري 🤝');
+        hb.jameyaList.push({
+          id: `jm-${Date.now()}`,
+          name,
+          monthlyAmount,
+          totalMonths,
+          paidMonths,
+          payoutAmount,
+          payoutMonth,
+          received: false
+        });
+        hbOpenGroups.add('hb-group-jameya');
+        burstSparkles(e.clientX, e.clientY);
+        saveState();
+        renderHouseholdBudget();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast(`🤝 تمت إضافة جمعية "${name}" (${totalMonths} أشهر)`);
+        return;
+      }
+
+      // Pay 1 Jameya Month
+      const payJmBtn = e.target.closest('[data-hb-pay-jm]');
+      if (payJmBtn) {
+        const jm = (hb.jameyaList || []).find((x) => String(x.id) === String(payJmBtn.dataset.hbPayJm));
+        if (jm) {
+          const prev = Math.max(0, parseInt(jm.paidMonths, 10) || 0);
+          const totalM = Math.max(1, parseInt(jm.totalMonths, 10) || 1);
+          jm.paidMonths = Math.min(totalM, prev + 1);
+          hbOpenGroups.add('hb-group-jameya');
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(
+            jm.paidMonths >= totalM
+              ? `🎉 اكتملت جميع دفعات جمعية "${jm.name}" بنجاح!`
+              : `✓ تم سداد شهر جديد لجمعية "${jm.name}" (${jm.paidMonths}/${totalM})`,
+            {
+              onUndo: () => {
+                jm.paidMonths = prev;
+                saveState();
+                renderHouseholdBudget();
+                if (App.renderCollapsedCards) App.renderCollapsedCards();
+              }
+            }
+          );
+        }
+        return;
+      }
+
+      // Mark Jameya Received (does NOT stop monthly payment!)
+      const recJmBtn = e.target.closest('[data-hb-receive-jm]');
+      if (recJmBtn) {
+        const jm = (hb.jameyaList || []).find((x) => String(x.id) === String(recJmBtn.dataset.hbReceiveJm));
+        if (jm) {
+          jm.received = !jm.received;
+          hbOpenGroups.add('hb-group-jameya');
+          if (jm.received) burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(
+            jm.received
+              ? `🎉 مبارك استلام جمعية "${jm.name}"! سيستمر احتساب القسط الشهري تلقائياً حتى نهاية المدة`
+              : `↺ تم إلغاء علامة الاستلام لجمعية "${jm.name}"`
+          );
+        }
+        return;
+      }
+
+      // Delete Jameya
+      const delJmBtn = e.target.closest('[data-hb-del-jm]');
+      if (delJmBtn) {
+        const idx = (hb.jameyaList || []).findIndex((x) => String(x.id) === String(delJmBtn.dataset.hbDelJm));
+        if (idx >= 0) {
+          const [removed] = hb.jameyaList.splice(idx, 1);
+          saveState();
+          renderHouseholdBudget();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(`🗑️ تم حذف جمعية "${removed.name}"`, {
+            onUndo: () => {
+              hb.jameyaList.splice(idx, 0, removed);
+              saveState();
+              renderHouseholdBudget();
+              if (App.renderCollapsedCards) App.renderCollapsedCards();
+            }
+          });
+        }
+        return;
+      }
 
       // Delete side income entry
       const delSide = e.target.closest('[data-hb-del-side]');
@@ -26686,18 +28510,214 @@ window.AuraApp = (() => {
     });
   };
 
+  // =========================================================================
+  // v62: Home Warranties & Maintenance Reference (`state.home.warrantiesData`)
+  // =========================================================================
+  const ensureWarrantiesState = () => {
+    if (!App.state.home || typeof App.state.home !== 'object') {
+      App.state.home = defaultState().home;
+    }
+    if (!App.state.home.warrantiesData || typeof App.state.home.warrantiesData !== 'object') {
+      App.state.home.warrantiesData = { acLastCleaned: '', acNextDue: '', warranties: [], technicians: [] };
+    }
+    const wd = App.state.home.warrantiesData;
+    if (!Array.isArray(wd.warranties)) wd.warranties = [];
+    if (!Array.isArray(wd.technicians)) wd.technicians = [];
+    return wd;
+  };
+
+  const renderHomeWarranties = () => {
+    if (!$('#homeWarrantiesCard')) return;
+    const wd = ensureWarrantiesState();
+    if ($('#hwAcLastInput') && document.activeElement !== $('#hwAcLastInput')) {
+      $('#hwAcLastInput').value = wd.acLastCleaned || '';
+    }
+    if ($('#hwAcNextInput') && document.activeElement !== $('#hwAcNextInput')) {
+      $('#hwAcNextInput').value = wd.acNextDue || '';
+    }
+    if ($('#hwWarrantiesCountBadge')) $('#hwWarrantiesCountBadge').textContent = `${wd.warranties.length} ضمان`;
+    if ($('#hwTechsCountBadge')) $('#hwTechsCountBadge').textContent = `${wd.technicians.length} فني`;
+
+    const wListEl = $('#hwWarrantiesList');
+    if (wListEl) {
+      wListEl.innerHTML = wd.warranties.length
+        ? wd.warranties
+            .map((w) => {
+              const d = w.expiryDate ? daysUntil(w.expiryDate) : null;
+              const badgeCls = d === null ? 'badge-sky' : d < 0 ? 'badge-rose' : d <= 30 ? 'badge-gold' : 'badge-mint';
+              const badgeTxt =
+                d === null ? 'ساري' : d < 0 ? 'منتهي' : d === 0 ? 'ينتهي اليوم' : `متبقي ${d} يوم`;
+              return `
+          <div class="check-item">
+            <div>
+              <strong>🧾 ${escapeHtml(w.device)}</strong>
+              <div class="text-muted" style="font-size:0.76rem;">
+                ${w.store ? `${escapeHtml(w.store)} • ` : ''}${w.expiryDate ? `ينتهي: ${escapeHtml(w.expiryDate)}` : 'بدون تاريخ انتهاء'}${w.note ? ` • ${escapeHtml(w.note)}` : ''}
+              </div>
+            </div>
+            <div class="flex-gap" style="flex-shrink:0;">
+              <span class="badge ${badgeCls}">${badgeTxt}</span>
+              <button type="button" class="btn btn-sm" data-hw-del-war="${escapeHtml(String(w.id))}" title="حذف">✕</button>
+            </div>
+          </div>`;
+            })
+            .join('')
+        : '<p class="text-muted" style="font-size:0.8rem;">لا توجد ضمانات مسجلة بعد — أضيفي ضمانات الأجهزة المهمة هنا 🛡️</p>';
+    }
+
+    const tListEl = $('#hwTechsList');
+    if (tListEl) {
+      tListEl.innerHTML = wd.technicians.length
+        ? wd.technicians
+            .map(
+              (t) => `
+          <div class="check-item">
+            <div>
+              <strong>🔧 ${escapeHtml(t.name)}</strong>${t.specialty ? ` <span class="badge badge-sky">${escapeHtml(t.specialty)}</span>` : ''}
+              ${t.note ? `<div class="text-muted" style="font-size:0.76rem;">${escapeHtml(t.note)}</div>` : ''}
+            </div>
+            <div class="flex-gap" style="flex-shrink:0;">
+              ${t.phone ? `<a href="tel:${escapeHtml(t.phone)}" class="btn btn-sm btn-mint">📞 ${escapeHtml(t.phone)}</a>` : ''}
+              <button type="button" class="btn btn-sm" data-hw-del-tech="${escapeHtml(String(t.id))}" title="حذف">✕</button>
+            </div>
+          </div>`
+            )
+            .join('')
+        : '<p class="text-muted" style="font-size:0.8rem;">أضيفي أرقام فنيي الصيانة الموثوقين للوصول السريع عند الحاجة 🔧</p>';
+    }
+  };
+
+  const bindHomeWarrantiesEvents = () => {
+    if ($('#hwAcLastInput')) {
+      $('#hwAcLastInput').addEventListener('change', (e) => {
+        const wd = ensureWarrantiesState();
+        wd.acLastCleaned = e.target.value;
+        saveState();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast('❄️ تم حفظ تاريخ آخر تنظيف للمكيفات');
+      });
+    }
+    if ($('#hwAcNextInput')) {
+      $('#hwAcNextInput').addEventListener('change', (e) => {
+        const wd = ensureWarrantiesState();
+        wd.acNextDue = e.target.value;
+        saveState();
+        showToast('❄️ تم حفظ الموعد القادم لتنظيف المكيفات');
+      });
+    }
+    if ($('#hwAddWarrantyBtn')) {
+      $('#hwAddWarrantyBtn').addEventListener('click', (e) => {
+        const devEl = $('#hwDeviceInput');
+        const storeEl = $('#hwStoreInput');
+        const expEl = $('#hwExpiryInput');
+        const noteEl = $('#hwWarNoteInput');
+        const device = devEl ? devEl.value.trim() : '';
+        if (!device) return showToast('اكتبي اسم الجهاز أولاً 🛡️');
+        const wd = ensureWarrantiesState();
+        wd.warranties.unshift({
+          id: `war-${Date.now()}`,
+          device,
+          store: storeEl ? storeEl.value.trim() : '',
+          purchaseDate: todayISO(),
+          expiryDate: expEl ? expEl.value : '',
+          note: noteEl ? noteEl.value.trim() : ''
+        });
+        if (devEl) devEl.value = '';
+        if (storeEl) storeEl.value = '';
+        if (expEl) expEl.value = '';
+        if (noteEl) noteEl.value = '';
+        burstSparkles(e.clientX, e.clientY);
+        saveState();
+        renderHomeWarranties();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast(`🛡️ تم حفظ ضمان "${device}"`);
+      });
+    }
+    if ($('#hwAddTechBtn')) {
+      $('#hwAddTechBtn').addEventListener('click', (e) => {
+        const nameEl = $('#hwTechNameInput');
+        const specEl = $('#hwTechSpecInput');
+        const phoneEl = $('#hwTechPhoneInput');
+        const noteEl = $('#hwTechNoteInput');
+        const name = nameEl ? nameEl.value.trim() : '';
+        if (!name) return showToast('اكتبي اسم الفني أو الشركة أولاً 🔧');
+        const wd = ensureWarrantiesState();
+        wd.technicians.unshift({
+          id: `tech-${Date.now()}`,
+          name,
+          specialty: specEl ? specEl.value.trim() : '',
+          phone: phoneEl ? phoneEl.value.trim() : '',
+          note: noteEl ? noteEl.value.trim() : ''
+        });
+        if (nameEl) nameEl.value = '';
+        if (specEl) specEl.value = '';
+        if (phoneEl) phoneEl.value = '';
+        if (noteEl) noteEl.value = '';
+        burstSparkles(e.clientX, e.clientY);
+        saveState();
+        renderHomeWarranties();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast(`🔧 تم حفظ الفني "${name}"`);
+      });
+    }
+    document.addEventListener('click', (e) => {
+      const card = e.target.closest('#homeWarrantiesCard');
+      if (!card) return;
+      const wd = ensureWarrantiesState();
+      const delWar = e.target.closest('[data-hw-del-war]');
+      if (delWar) {
+        const idx = wd.warranties.findIndex((x) => String(x.id) === String(delWar.dataset.hwDelWar));
+        if (idx >= 0) {
+          const [removed] = wd.warranties.splice(idx, 1);
+          saveState();
+          renderHomeWarranties();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(`🗑️ تم حذف ضمان "${removed.device}"`, {
+            onUndo: () => {
+              wd.warranties.splice(idx, 0, removed);
+              saveState();
+              renderHomeWarranties();
+              if (App.renderCollapsedCards) App.renderCollapsedCards();
+            }
+          });
+        }
+        return;
+      }
+      const delTech = e.target.closest('[data-hw-del-tech]');
+      if (delTech) {
+        const idx = wd.technicians.findIndex((x) => String(x.id) === String(delTech.dataset.hwDelTech));
+        if (idx >= 0) {
+          const [removed] = wd.technicians.splice(idx, 1);
+          saveState();
+          renderHomeWarranties();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(`🗑️ تم حذف "${removed.name}"`, {
+            onUndo: () => {
+              wd.technicians.splice(idx, 0, removed);
+              saveState();
+              renderHomeWarranties();
+              if (App.renderCollapsedCards) App.renderCollapsedCards();
+            }
+          });
+        }
+      }
+    });
+  };
+
   App.renderHome = renderHome;
+  App.renderHomeWarranties = renderHomeWarranties;
   App.renderFinance = renderFinance;
   App.renderHouseholdBudget = renderHouseholdBudget;
+  App.renderPersonalWallet = renderPersonalWallet;
   App.renderMonthlyInsights = renderMonthlyInsights;
 
   App.registerRenderer(renderHome);
+  App.registerRenderer(renderHomeWarranties);
   App.registerRenderer(renderFinance);
   App.registerBinder(bindHomeFinanceEvents);
+  App.registerBinder(bindHomeWarrantiesEvents);
 })();
 ```
-
----
 
 ## 6. js/kitchen-coffee.js
 
@@ -34108,13 +36128,11 @@ window.AuraApp = (() => {
 })();
 ```
 
----
-
 ## 7. js/health-lifestyle.js
 
 - **المسار:** `js/health-lifestyle.js`
-- **الوصف:** الصحة والمكملات، ترقية v60: دعم تعدد المناطق المستهدفة targetAreas[] بـ 13 منطقة شاملة + منطقة مخصصة حرة، دالة الاكتشاف التلقائي المتعدد detectProductTargetAreas بجانب detectProductTreatmentCategory في INCI Beauty والإضافة اليدوية، شريط تصفية ذكي يضم المنتجات متعددة الاستخدامات، ومحرر مدمج «+ / ✎ تعديل المناطق والهدف» على كل بطاقة منتج
-- **عدد الأسطر:** 6350 سطر | **الحجم:** 301.36 KB
+- **الوصف:** الصحة والمكملات والعناية — مخطط الأوتفيت وتنسيق المناسبات القادمة #outfitEventsCard (قوالب جاهزة، عدّاد الشحن الذكي، حساب القطع الناقصة فقط، والحجز من صندوق الملابس)، وبطاقة الطوارئ والملف الطبي المختصر #emergencyMedicalCard
+- **عدد الأسطر:** 6841 سطر | **الحجم:** 325.55 KB
 
 ```javascript
 /* ==========================================================================
@@ -40442,6 +42460,409 @@ window.AuraApp = (() => {
     }
   };
 
+  // =========================================================================
+  // v62: Outfit & Upcoming Events Planner (`state.wardrobe.outfitEvents`)
+  // =========================================================================
+  const OUTFIT_EVENT_TEMPLATES = {
+    camp: [
+      { name: 'جاكيت دافئ', status: 'buy', price: 180 },
+      { name: 'بلوفر / توب دافئ', status: 'owned', price: 0 },
+      { name: 'بنطلون مريح', status: 'owned', price: 0 },
+      { name: 'شوز / بوت مناسب للرمل والبرد', status: 'buy', price: 220 },
+      { name: 'شنطة كروس عملية', status: 'owned', price: 0 },
+      { name: 'شال / قبعة شتوية', status: 'buy', price: 65 },
+      { name: 'مرطب مكياج وعناية للبرد (آمن للأرتيكاريا)', status: 'owned', price: 0 }
+    ],
+    evening: [
+      { name: 'فستان / طقم سهرة أنيق', status: 'buy', price: 320 },
+      { name: 'حذاء كعب أو مريح للسهرة', status: 'owned', price: 0 },
+      { name: 'شنطة سهرة ناعمة', status: 'owned', price: 0 },
+      { name: 'إكسسوارات هادئة', status: 'owned', price: 0 },
+      { name: 'عباية مناسبة للسهرة', status: 'owned', price: 0 },
+      { name: 'مستلزمات مكياج وعناية قبل السهرة', status: 'owned', price: 0 }
+    ],
+    dayout: [
+      { name: 'توب / بلوزة نهارية ناعمة', status: 'owned', price: 0 },
+      { name: 'بنطلون / تنورة مريحة', status: 'owned', price: 0 },
+      { name: 'شوز مريح للمشي', status: 'owned', price: 0 },
+      { name: 'شنطة كروس يومية', status: 'owned', price: 0 },
+      { name: 'نظارة شمسية + واقي شمس', status: 'owned', price: 0 }
+    ],
+    formal: [
+      { name: 'طقم / فستان رسمي مرتب', status: 'buy', price: 280 },
+      { name: 'عباية رسمية أنيقة', status: 'owned', price: 0 },
+      { name: 'شوز كلاسيكي مريح', status: 'owned', price: 0 },
+      { name: 'شنطة كلاسيكية', status: 'owned', price: 0 }
+    ],
+    custom: [
+      { name: 'القطعة الأساسية (فستان / توب)', status: 'owned', price: 0 },
+      { name: 'الشوز المناسب', status: 'owned', price: 0 },
+      { name: 'الشنطة والإكسسوارات', status: 'owned', price: 0 }
+    ]
+  };
+
+  const ensureOutfitEventsState = () => {
+    if (!App.state.wardrobe || typeof App.state.wardrobe !== 'object') {
+      App.state.wardrobe = defaultState().wardrobe;
+    }
+    if (!Array.isArray(App.state.wardrobe.outfitEvents)) {
+      App.state.wardrobe.outfitEvents = [];
+    }
+    return App.state.wardrobe.outfitEvents;
+  };
+
+  const renderOutfitEvents = () => {
+    const container = $('#outfitEventsList');
+    if (!container) return;
+    const events = ensureOutfitEventsState();
+
+    const totalMissingCostAll = events.reduce((acc, ev) => {
+      const m = (ev.pieces || []).filter((p) => p && p.status === 'buy');
+      return acc + m.reduce((s, p) => s + Math.max(0, Number(p.price) || 0), 0);
+    }, 0);
+
+    if ($('#outfitEventsCountBadge')) {
+      $('#outfitEventsCountBadge').textContent = `${events.length} مناسبات قادمة`;
+    }
+    if ($('#outfitEventsMissingCostBadge')) {
+      $('#outfitEventsMissingCostBadge').textContent = `الناقص: ${totalMissingCostAll.toLocaleString('ar-SA')} ر.س`;
+    }
+
+    if (!events.length) {
+      container.innerHTML = `
+        <div class="glass-card-inner oe-empty-box">
+          <div style="font-size:1.4rem; margin-bottom:6px;">👗✨</div>
+          <strong>لا توجد مناسبات مضافة بعد</strong>
+          <p class="text-muted mt-4" style="font-size:0.83rem;">أضيفي مناسبتكِ القادمة (مثل: 🏕️ مخيم شتوي، ✨ سهرة، ☕ طلعة نهارية) وسيجهّز لكِ التطبيق قائمة قطع اللوك الكامل، عدّاد الشحن الذكي، وحجز المبلغ من صندوق الملابس في ماليتي 🤍</p>
+        </div>`;
+      return;
+    }
+
+    const sorted = [...events].sort((a, b) => (a.date || '9999-12-31').localeCompare(b.date || '9999-12-31'));
+
+    container.innerHTML = sorted
+      .map((ev) => {
+        const d = ev.date ? daysUntil(ev.date) : null;
+        const pieces = Array.isArray(ev.pieces) ? ev.pieces : [];
+        const missingPieces = pieces.filter((p) => p && p.status === 'buy');
+        const ownedPieces = pieces.filter((p) => p && p.status === 'owned');
+        const missingCost = missingPieces.reduce((s, p) => s + Math.max(0, Number(p.price) || 0), 0);
+        const reserved = Math.max(0, Number(ev.reservedAmount) || 0);
+        const showShippingAlert = d !== null && d >= 0 && d < 12 && missingPieces.length > 0;
+        const cdLabel =
+          d === null
+            ? 'بدون تاريخ محدد'
+            : d === 0
+              ? 'اليوم! ✨'
+              : d > 0
+                ? `متبقي ${d} يوم`
+                : `مضى ${Math.abs(d)} يوم`;
+        const catIcon = ev.category === 'camp' ? '🏕️' : ev.category === 'evening' ? '✨' : ev.category === 'dayout' ? '☕' : ev.category === 'formal' ? '🎀' : '👗';
+
+        return `
+      <div class="glass-card-inner oe-event-card ${showShippingAlert ? 'is-shipping-urgent' : ''}" data-oe-id="${escapeHtml(String(ev.id))}">
+        <div class="flex-between mb-8" style="gap:8px; flex-wrap:wrap;">
+          <div>
+            <strong style="font-size:1rem;">${catIcon} ${escapeHtml(ev.title)}</strong>
+            <div class="text-muted" style="font-size:0.79rem;">
+              ${ev.date ? `📅 ${escapeHtml(ev.date)} • ` : ''}${escapeHtml(ev.vibe || 'كاجوال')} • ✅ ${ownedPieces.length} متوفر • 🛍️ ${missingPieces.length} ناقص
+            </div>
+          </div>
+          <div class="flex-gap" style="flex-wrap:wrap;">
+            <span class="badge ${showShippingAlert ? 'badge-rose' : d !== null && d <= 20 && d >= 0 ? 'badge-gold' : 'badge-sky'}">${cdLabel}</span>
+            <button type="button" class="btn btn-sm" data-oe-gen-template="${escapeHtml(String(ev.id))}" title="توليد قالب قطع جاهز حسب نوع المناسبة">⚡ قالب جاهز</button>
+            <button type="button" class="btn btn-sm" data-oe-del-event="${escapeHtml(String(ev.id))}" title="حذف المناسبة">✕</button>
+          </div>
+        </div>
+
+        ${
+          showShippingAlert
+            ? `<div class="oe-shipping-alert mb-10">⏰ يُنصح بإتمام طلب القطع الناقصة الآن لضمان وصول الشحن قبل الموعد</div>`
+            : ''
+        }
+
+        <div class="oe-pieces-list mb-10">
+          ${
+            pieces.length
+              ? pieces
+                  .map(
+                    (p) => `
+              <div class="oe-piece-row ${p.status === 'owned' ? 'is-owned' : 'is-buy'}">
+                <button type="button" class="btn btn-sm oe-status-toggle ${p.status === 'owned' ? 'btn-mint' : 'btn-peach'}" data-oe-toggle-piece="${escapeHtml(String(ev.id))}:${escapeHtml(String(p.id))}" title="تبديل الحالة بين متوفر في دولابي وأحتاج شراءه">
+                  ${p.status === 'owned' ? '✅ متوفر في دولابي' : '🛍️ أحتاج شراءه'}
+                </button>
+                <span class="oe-piece-name">${escapeHtml(p.name)}</span>
+                <div class="flex-gap" style="flex-shrink:0;">
+                  ${p.status === 'buy' && Number(p.price) > 0 ? `<span class="badge badge-gold">${Number(p.price).toLocaleString('ar-SA')} ر.س</span>` : ''}
+                  ${p.url ? `<a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-sky">🔗 المتجر</a>` : ''}
+                  <button type="button" class="btn btn-sm" data-oe-del-piece="${escapeHtml(String(ev.id))}:${escapeHtml(String(p.id))}" title="حذف القطعة">✕</button>
+                </div>
+              </div>`
+                  )
+                  .join('')
+              : '<p class="text-muted" style="font-size:0.8rem;">لا توجد قطع بعد — أضيفي قطع الأوتفيت أدناه أو اضغطي «⚡ قالب جاهز» ✨</p>'
+          }
+        </div>
+
+        <div class="oe-add-piece-row mb-10">
+          <input type="text" placeholder="اسم القطعة (مثلاً: جاكيت بيج، بوت شتوي...)" data-oe-piece-name="${escapeHtml(String(ev.id))}" />
+          <select data-oe-piece-status="${escapeHtml(String(ev.id))}" style="flex:0.55 1 130px;">
+            <option value="buy">🛍️ أحتاج شراءه</option>
+            <option value="owned">✅ متوفر في دولابي</option>
+          </select>
+          <input type="number" min="0" step="10" placeholder="السعر (ر.س)" class="hb-mini-num" data-oe-piece-price="${escapeHtml(String(ev.id))}" />
+          <input type="url" placeholder="رابط اختياري (شي إن / المتجر)" data-oe-piece-url="${escapeHtml(String(ev.id))}" />
+          <button type="button" class="btn btn-sm btn-primary" data-oe-add-piece="${escapeHtml(String(ev.id))}">+ قطعة</button>
+        </div>
+
+        <div class="oe-footer-bar">
+          <div class="flex-gap" style="flex-wrap:wrap;">
+            <span class="badge ${missingCost > 0 ? 'badge-gold' : 'badge-mint'}">
+              ${missingCost > 0 ? `إجمالي تكلفة القطع الناقصة فقط: ${missingCost.toLocaleString('ar-SA')} ر.س` : '✨ لا توجد تكلفة قطع ناقصة'}
+            </span>
+            ${reserved > 0 ? `<span class="badge badge-mint">✓ محجوز من صندوق الملابس: ${reserved.toLocaleString('ar-SA')} ر.س</span>` : ''}
+          </div>
+          ${
+            missingCost > 0
+              ? `<button type="button" class="btn btn-sm btn-gold" data-oe-reserve-fund="${escapeHtml(String(ev.id))}">💸 حجز المبلغ من صندوق الملابس في ماليتي</button>`
+              : ''
+          }
+        </div>
+      </div>`;
+      })
+      .join('');
+  };
+
+  const bindOutfitEvents = () => {
+    const addBtn = $('#addOutfitEventBtn');
+    if (addBtn) {
+      addBtn.addEventListener('click', (e) => {
+        const titleEl = $('#oeTitleInput');
+        const dateEl = $('#oeDateInput');
+        const catEl = $('#oeCategorySelect');
+        const vibeEl = $('#oeVibeSelect');
+        const tplEl = $('#oeAutoTemplateCheck');
+        const title = titleEl ? titleEl.value.trim() : '';
+        if (!title) return showToast('اكتبي اسم المناسبة القادمة أولاً 👗✨');
+        const category = catEl ? catEl.value : 'custom';
+        const vibe = vibeEl ? vibeEl.value : 'كاجوال';
+        const date = dateEl ? dateEl.value : '';
+        const useTemplate = tplEl ? tplEl.checked : true;
+        const pieces = useTemplate
+          ? (OUTFIT_EVENT_TEMPLATES[category] || OUTFIT_EVENT_TEMPLATES.custom).map((t, idx) => ({
+              id: `op-${Date.now()}-${idx}`,
+              name: t.name,
+              status: t.status,
+              price: t.price,
+              url: ''
+            }))
+          : [];
+        const events = ensureOutfitEventsState();
+        events.unshift({
+          id: `oe-${Date.now()}`,
+          title,
+          date,
+          category,
+          vibe,
+          reservedAmount: 0,
+          pieces
+        });
+        if (titleEl) titleEl.value = '';
+        if (dateEl) dateEl.value = '';
+        burstSparkles(e.clientX, e.clientY);
+        saveState();
+        renderOutfitEvents();
+        if (App.renderOverview) App.renderOverview();
+        if (App.renderFinance) App.renderFinance();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast(`👗✨ تمت إضافة مناسبة "${title}" بنجاح!`);
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const card = e.target.closest('#outfitEventsCard');
+      if (!card) return;
+      const events = ensureOutfitEventsState();
+
+      // Generate template pieces for an event
+      const genBtn = e.target.closest('[data-oe-gen-template]');
+      if (genBtn) {
+        const ev = events.find((x) => String(x.id) === String(genBtn.dataset.oeGenTemplate));
+        if (!ev) return;
+        const tpl = OUTFIT_EVENT_TEMPLATES[ev.category] || OUTFIT_EVENT_TEMPLATES.custom;
+        const existingNames = new Set((ev.pieces || []).map((p) => String(p.name || '').trim()));
+        let added = 0;
+        tpl.forEach((t, idx) => {
+          if (!existingNames.has(t.name)) {
+            ev.pieces.push({ id: `op-${Date.now()}-${idx}`, name: t.name, status: t.status, price: t.price, url: '' });
+            added += 1;
+          }
+        });
+        saveState();
+        renderOutfitEvents();
+        if (App.renderOverview) App.renderOverview();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast(added > 0 ? `⚡ تمت إضافة ${added} قطع من قالب المناسبة!` : 'جميع قطع القالب مضافة بالفعل ✨');
+        return;
+      }
+
+      // Delete event
+      const delEvBtn = e.target.closest('[data-oe-del-event]');
+      if (delEvBtn) {
+        const idx = events.findIndex((x) => String(x.id) === String(delEvBtn.dataset.oeDelEvent));
+        if (idx >= 0) {
+          const [removed] = events.splice(idx, 1);
+          saveState();
+          renderOutfitEvents();
+          if (App.renderOverview) App.renderOverview();
+          if (App.renderFinance) App.renderFinance();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(`🗑️ تم حذف مناسبة "${removed.title}"`, {
+            onUndo: () => {
+              events.splice(idx, 0, removed);
+              saveState();
+              renderOutfitEvents();
+              if (App.renderOverview) App.renderOverview();
+              if (App.renderFinance) App.renderFinance();
+              if (App.renderCollapsedCards) App.renderCollapsedCards();
+            }
+          });
+        }
+        return;
+      }
+
+      // Add piece to event
+      const addPieceBtn = e.target.closest('[data-oe-add-piece]');
+      if (addPieceBtn) {
+        const evId = addPieceBtn.dataset.oeAddPiece;
+        const ev = events.find((x) => String(x.id) === String(evId));
+        if (!ev) return;
+        const evCard = addPieceBtn.closest('.oe-event-card');
+        const nameEl = evCard && evCard.querySelector(`[data-oe-piece-name="${CSS.escape(String(evId))}"]`);
+        const statusEl = evCard && evCard.querySelector(`[data-oe-piece-status="${CSS.escape(String(evId))}"]`);
+        const priceEl = evCard && evCard.querySelector(`[data-oe-piece-price="${CSS.escape(String(evId))}"]`);
+        const urlEl = evCard && evCard.querySelector(`[data-oe-piece-url="${CSS.escape(String(evId))}"]`);
+        const name = nameEl ? nameEl.value.trim() : '';
+        if (!name) return showToast('اكتبي اسم القطعة أولاً 👗');
+        const status = statusEl && statusEl.value === 'owned' ? 'owned' : 'buy';
+        const price = Math.max(0, Number(priceEl && priceEl.value) || 0);
+        const url = urlEl ? urlEl.value.trim() : '';
+        ev.pieces = Array.isArray(ev.pieces) ? ev.pieces : [];
+        ev.pieces.push({ id: `op-${Date.now()}`, name, status, price, url });
+        burstSparkles(e.clientX, e.clientY);
+        saveState();
+        renderOutfitEvents();
+        if (App.renderOverview) App.renderOverview();
+        if (App.renderFinance) App.renderFinance();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast(`✨ تمت إضافة "${name}" إلى ${ev.title}`);
+        return;
+      }
+
+      // Toggle piece status (owned <-> buy)
+      const togglePieceBtn = e.target.closest('[data-oe-toggle-piece]');
+      if (togglePieceBtn) {
+        const [evId, pId] = String(togglePieceBtn.dataset.oeTogglePiece || '').split(':');
+        const ev = events.find((x) => String(x.id) === evId);
+        const piece = ev && (ev.pieces || []).find((p) => String(p.id) === pId);
+        if (piece) {
+          piece.status = piece.status === 'owned' ? 'buy' : 'owned';
+          if (piece.status === 'owned') burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderOutfitEvents();
+          if (App.renderOverview) App.renderOverview();
+          if (App.renderFinance) App.renderFinance();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+        }
+        return;
+      }
+
+      // Delete piece
+      const delPieceBtn = e.target.closest('[data-oe-del-piece]');
+      if (delPieceBtn) {
+        const [evId, pId] = String(delPieceBtn.dataset.oeDelPiece || '').split(':');
+        const ev = events.find((x) => String(x.id) === evId);
+        if (ev && Array.isArray(ev.pieces)) {
+          const idx = ev.pieces.findIndex((p) => String(p.id) === pId);
+          if (idx >= 0) {
+            const [removed] = ev.pieces.splice(idx, 1);
+            saveState();
+            renderOutfitEvents();
+            if (App.renderOverview) App.renderOverview();
+            if (App.renderFinance) App.renderFinance();
+            if (App.renderCollapsedCards) App.renderCollapsedCards();
+            showToast(`🗑️ تم حذف "${removed.name}"`, {
+              onUndo: () => {
+                ev.pieces.splice(idx, 0, removed);
+                saveState();
+                renderOutfitEvents();
+                if (App.renderOverview) App.renderOverview();
+                if (App.renderFinance) App.renderFinance();
+                if (App.renderCollapsedCards) App.renderCollapsedCards();
+              }
+            });
+          }
+        }
+        return;
+      }
+
+      // Reserve missing pieces cost from Wardrobe Fund in Finance
+      const reserveBtn = e.target.closest('[data-oe-reserve-fund]');
+      if (reserveBtn) {
+        const ev = events.find((x) => String(x.id) === String(reserveBtn.dataset.oeReserveFund));
+        if (!ev) return;
+        const missingCost = (ev.pieces || [])
+          .filter((p) => p && p.status === 'buy')
+          .reduce((s, p) => s + Math.max(0, Number(p.price) || 0), 0);
+        if (missingCost <= 0) return showToast('لا توجد قطع ناقصة بتكلفة لحجزها ✨');
+        if (!App.state.finance) App.state.finance = defaultState().finance;
+        if (!App.state.finance.personalWallet) App.state.finance.personalWallet = defaultState().finance.personalWallet;
+        const wf = App.state.finance.personalWallet.wardrobeFund;
+        const prevBal = Math.max(0, Number(wf.balance) || 0);
+        const prevRes = Math.max(0, Number(wf.reserved) || 0);
+        const prevEvRes = Math.max(0, Number(ev.reservedAmount) || 0);
+        const deltaNeed = Math.max(0, missingCost - prevEvRes);
+        if (deltaNeed <= 0) {
+          return showToast('تم حجز كامل تكلفة القطع الناقصة لهذه المناسبة بالفعل ✅');
+        }
+        const reserveNow = prevBal > 0 ? Math.min(prevBal, deltaNeed) : deltaNeed;
+        wf.balance = Math.max(0, prevBal - reserveNow);
+        wf.reserved = prevRes + reserveNow;
+        ev.reservedAmount = prevEvRes + reserveNow;
+        const logId = `wfl-${Date.now()}`;
+        wf.log = Array.isArray(wf.log) ? wf.log : [];
+        wf.log.push({
+          id: logId,
+          type: 'reserve',
+          amount: reserveNow,
+          note: `حجز أوتفيت: ${ev.title}`,
+          date: todayISO()
+        });
+        burstSparkles(e.clientX, e.clientY);
+        saveState();
+        renderOutfitEvents();
+        if (App.renderFinance) App.renderFinance();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        const msg =
+          prevBal >= deltaNeed
+            ? `💸✨ تم حجز ${reserveNow.toLocaleString('ar-SA')} ر.س من صندوق الملابس لمناسبة "${ev.title}"!`
+            : `💸 تم تسجيل حجز ${reserveNow.toLocaleString('ar-SA')} ر.س لمناسبة "${ev.title}" في صندوق الملابس (يمكنكِ تغذية الصندوق في تبويب ماليتي) ✨`;
+        showToast(msg, {
+          onUndo: () => {
+            wf.balance = prevBal;
+            wf.reserved = prevRes;
+            ev.reservedAmount = prevEvRes;
+            wf.log = (wf.log || []).filter((l) => l.id !== logId);
+            saveState();
+            renderOutfitEvents();
+            if (App.renderFinance) App.renderFinance();
+            if (App.renderCollapsedCards) App.renderCollapsedCards();
+          }
+        });
+      }
+    });
+  };
+
   App.renderSpecialistStock = renderSpecialistStock;
   App.renderPeriodicHealthCare = renderPeriodicHealthCare;
   App.renderUnifiedPlansArchive = renderUnifiedPlansArchive;
@@ -40454,7 +42875,91 @@ window.AuraApp = (() => {
   App.renderInbodyChart = renderInbodyChart;
   App.renderWeeklyHealthChart = renderWeeklyHealthChart;
   App.renderFitness = renderFitness;
+  // =========================================================================
+  // v62: Emergency Medical & Quick Health ID Card (`state.health.emergencyMedical`)
+  // =========================================================================
+  const ensureEmergencyMedicalState = () => {
+    if (!App.state.health || typeof App.state.health !== 'object') {
+      App.state.health = defaultState().health;
+    }
+    const defEm = defaultState().health.emergencyMedical;
+    if (!App.state.health.emergencyMedical || typeof App.state.health.emergencyMedical !== 'object') {
+      App.state.health.emergencyMedical = { ...defEm };
+    }
+    return App.state.health.emergencyMedical;
+  };
+
+  const renderEmergencyMedical = () => {
+    if (!$('#emergencyMedicalCard')) return;
+    const em = ensureEmergencyMedicalState();
+    const setIdle = (sel, val) => {
+      const el = $(sel);
+      if (el && document.activeElement !== el) el.value = val || '';
+    };
+    setIdle('#emBloodInput', em.bloodType);
+    setIdle('#emContactNameInput', em.emergencyContactName);
+    setIdle('#emContactPhoneInput', em.emergencyContactPhone);
+    setIdle('#emUrticariaMedsInput', em.urticariaMeds);
+    setIdle('#emEczemaMedsInput', em.eczemaMeds);
+    setIdle('#emAvoidancesInput', em.avoidances);
+    setIdle('#emNotesInput', em.notes);
+    if ($('#emBloodBadge')) {
+      $('#emBloodBadge').textContent = `🩸 الفصيلة: ${em.bloodType || 'غير محددة'}`;
+    }
+  };
+
+  const bindEmergencyMedicalEvents = () => {
+    const fieldMap = [
+      ['#emBloodInput', 'bloodType'],
+      ['#emContactNameInput', 'emergencyContactName'],
+      ['#emContactPhoneInput', 'emergencyContactPhone'],
+      ['#emUrticariaMedsInput', 'urticariaMeds'],
+      ['#emEczemaMedsInput', 'eczemaMeds'],
+      ['#emAvoidancesInput', 'avoidances'],
+      ['#emNotesInput', 'notes']
+    ];
+    fieldMap.forEach(([sel, key]) => {
+      const el = $(sel);
+      if (!el) return;
+      const evType = el.tagName === 'SELECT' ? 'change' : 'input';
+      el.addEventListener(evType, () => {
+        const em = ensureEmergencyMedicalState();
+        em[key] = el.value.trim();
+        if (key === 'bloodType' && $('#emBloodBadge')) {
+          $('#emBloodBadge').textContent = `🩸 الفصيلة: ${em.bloodType || 'غير محددة'}`;
+        }
+        saveState();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+      });
+    });
+
+    if ($('#emCopySummaryBtn')) {
+      $('#emCopySummaryBtn').addEventListener('click', () => {
+        const em = ensureEmergencyMedicalState();
+        const lines = [
+          '🩺 البطاقة الطبية المختصرة (AuraFlow)',
+          `• فصيلة الدم: ${em.bloodType || 'غير محددة'}`,
+          `• أدوية الأرتيكاريا المعتمدة: ${em.urticariaMeds || '-'}`,
+          `• أدوية الإكزيما المعتمدة: ${em.eczemaMeds || '-'}`,
+          `• الممنوعات الطبية والحساسيات: ${em.avoidances || '-'}`,
+          `• رقم الطوارئ: ${em.emergencyContactName ? `${em.emergencyContactName} - ` : ''}${em.emergencyContactPhone || '-'}`,
+          em.notes ? `• ملاحظات: ${em.notes}` : ''
+        ].filter(Boolean).join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lines).then(
+            () => showToast('📋 تم نسخ البطاقة الطبية المختصرة للحافظة ✨'),
+            () => showToast('تعذر النسخ التلقائي — يمكنكِ نسخها يدوياً')
+          );
+        } else {
+          showToast('📋 البطاقة جاهزة للعرض السريع ✨');
+        }
+      });
+    }
+  };
+
   App.renderWardrobe = renderWardrobe;
+  App.renderOutfitEvents = renderOutfitEvents;
+  App.renderEmergencyMedical = renderEmergencyMedical;
   App.renderVault = renderVault;
   App.renderSyncModal = renderSyncModal;
   App.fetchHealthFromSupabase = fetchHealthFromSupabase;
@@ -40463,13 +42968,15 @@ window.AuraApp = (() => {
   App.registerRenderer(renderHealth);
   App.registerRenderer(renderFitness);
   App.registerRenderer(renderWardrobe);
+  App.registerRenderer(renderOutfitEvents);
+  App.registerRenderer(renderEmergencyMedical);
   App.registerRenderer(renderVault);
   App.registerBinder(bindHealthLifestyleEvents);
   App.registerBinder(bindUnifiedPlansArchiveEvents);
+  App.registerBinder(bindOutfitEvents);
+  App.registerBinder(bindEmergencyMedicalEvents);
 })();
 ```
-
----
 
 ## 8. spiritual-data.js
 
@@ -41436,16 +43943,13 @@ window.AuraSpiritual = (() => {
     isFiqhHaramFood
   };
 })();
-
 ```
-
----
 
 ## 9. sync.js
 
 - **المسار:** `sync.js`
-- **الوصف:** طبقة التخزين المحلي (SCHEMA_VERSION = 15)، حفظ ومزامنة وترحيل targetAreas[] (مع التوافق التلقائي مع targetArea المفردة القديمة) وactiveAreaFilter وcustomTargetAreas وجميع حقول skincareProtocol وhealth.babyFoundBox بأمان دون حذف أي بيانات سابقة
-- **عدد الأسطر:** 1705 سطر | **الحجم:** 77.18 KB
+- **الوصف:** طبقة التخزين المحلي والمزامنة (SCHEMA_VERSION = 18)، دعم تهيئة الدورات التأسيسية الـ 7 تلقائياً عند فراغ coursesList وحفظ حالة hadaf_exam وجميع حقول v63/v62 بأمان تام دون حذف أي سجل قديم
+- **عدد الأسطر:** 1864 سطر | **الحجم:** 86.33 KB
 
 ```javascript
 /* ==========================================================================
@@ -41464,7 +43968,7 @@ window.AuraSync = (() => {
   const SNAPSHOTS_KEY = 'auraflow_auto_snapshots_v1';
   const MAX_SNAPSHOTS = 5;
   const SNAPSHOT_INTERVAL_MS = 6 * 60 * 60 * 1000; // 6 hours
-  const SCHEMA_VERSION = 15;
+  const SCHEMA_VERSION = 18;
   const DEFAULT_SUPABASE_URL = '';
   const DEFAULT_SUPABASE_KEY = '';
   const SUPABASE_BACKUP_TABLE = 'auraflow_backup';
@@ -41654,9 +44158,15 @@ window.AuraSync = (() => {
       merged.shoppingWishlist = [];
     }
 
-    // Ensure Reverse Tamara array stays intact
+    // Ensure Reverse Tamara array & Household Budget visibility toggle stay intact
     if (merged.finance && !Array.isArray(merged.finance.reverseTamara)) {
       merged.finance.reverseTamara = base.finance.reverseTamara;
+    }
+    if (merged.finance) {
+      merged.finance.showHouseholdBudget =
+        parsed.finance && typeof parsed.finance.showHouseholdBudget === 'boolean'
+          ? parsed.finance.showHouseholdBudget
+          : false;
     }
 
     // Ensure Comprehensive Household Monthly Budget (`finance.householdBudget`) stays intact across backups & cloud sync (v54 / SCHEMA v12)
@@ -41778,7 +44288,71 @@ window.AuraSync = (() => {
                 limit: Math.max(0, Number(env.limit) || 0),
                 spent: Math.max(0, Number(env.spent) || 0)
               }))
-          : baseHb.envelopes.map((env) => ({ ...env }))
+          : baseHb.envelopes.map((env) => ({ ...env })),
+        installments: Array.isArray(parsedHb.installments)
+          ? parsedHb.installments
+              .filter((inst) => inst && typeof inst === 'object' && String(inst.name || '').trim())
+              .map((inst, idx) => ({
+                id: inst.id || `inst-${idx + 1}`,
+                name: String(inst.name || '').trim(),
+                monthlyAmount: Math.max(0, Number(inst.monthlyAmount) || 0),
+                totalCount: Math.max(1, parseInt(inst.totalCount, 10) || 1),
+                paidCount: Math.max(0, parseInt(inst.paidCount, 10) || 0)
+              }))
+          : [],
+        jameyaList: Array.isArray(parsedHb.jameyaList)
+          ? parsedHb.jameyaList
+              .filter((jm) => jm && typeof jm === 'object' && String(jm.name || '').trim())
+              .map((jm, idx) => ({
+                id: jm.id || `jm-${idx + 1}`,
+                name: String(jm.name || '').trim(),
+                monthlyAmount: Math.max(0, Number(jm.monthlyAmount) || 0),
+                totalMonths: Math.max(1, parseInt(jm.totalMonths, 10) || 10),
+                paidMonths: Math.max(0, parseInt(jm.paidMonths, 10) || 0),
+                payoutAmount: Math.max(0, Number(jm.payoutAmount) || 0),
+                payoutMonth: typeof jm.payoutMonth === 'string' ? jm.payoutMonth.trim() : '',
+                received: Boolean(jm.received)
+              }))
+          : []
+      };
+    }
+
+    // Ensure Personal Independent Wallet (`finance.personalWallet`) stays intact (v62 / SCHEMA v18)
+    if (base.finance && base.finance.personalWallet) {
+      const parsedPw = (parsed.finance && parsed.finance.personalWallet && typeof parsed.finance.personalWallet === 'object')
+        ? parsed.finance.personalWallet
+        : {};
+      const sanitizeLog = (arr, prefix) =>
+        Array.isArray(arr)
+          ? arr
+              .filter((e) => e && typeof e === 'object' && Number(e.amount) > 0)
+              .map((e, idx) => ({
+                id: e.id || `${prefix}-${idx + 1}`,
+                amount: Math.max(0, Number(e.amount) || 0),
+                note: String(e.note || '').trim(),
+                type: ['add', 'deduct', 'reserve', 'spend'].includes(e.type) ? e.type : 'add',
+                date: typeof e.date === 'string' ? e.date : ''
+              }))
+          : [];
+      const parsedWf = (parsedPw.wardrobeFund && typeof parsedPw.wardrobeFund === 'object') ? parsedPw.wardrobeFund : {};
+      const parsedSf = (parsedPw.socialEventsFund && typeof parsedPw.socialEventsFund === 'object') ? parsedPw.socialEventsFund : {};
+      merged.finance.personalWallet = {
+        allowanceBalance: Math.max(0, Number(parsedPw.allowanceBalance) || 0),
+        allowanceReceivedMonth: typeof parsedPw.allowanceReceivedMonth === 'string' ? parsedPw.allowanceReceivedMonth : '',
+        personalIncomeBalance: Math.max(0, Number(parsedPw.personalIncomeBalance) || 0),
+        personalIncomeLog: sanitizeLog(parsedPw.personalIncomeLog, 'pil'),
+        cashVaultBalance: Math.max(0, Number(parsedPw.cashVaultBalance) || 0),
+        cashVaultLog: sanitizeLog(parsedPw.cashVaultLog, 'cvl'),
+        wardrobeFund: {
+          balance: Math.max(0, Number(parsedWf.balance) || 0),
+          reserved: Math.max(0, Number(parsedWf.reserved) || 0),
+          log: sanitizeLog(parsedWf.log, 'wfl')
+        },
+        socialEventsFund: {
+          balance: Math.max(0, Number(parsedSf.balance) || 0),
+          spent: Math.max(0, Number(parsedSf.spent) || 0),
+          log: sanitizeLog(parsedSf.log, 'sfl')
+        }
       };
     }
 
@@ -41858,11 +44432,36 @@ window.AuraSync = (() => {
       };
     }
 
-    // Ensure wardrobe arrays (including weekendBag) stay intact
+    // Ensure wardrobe arrays (including outfitEvents & weekendBag) stay intact (v62 / SCHEMA v18)
     if (base.wardrobe) {
       if (!Array.isArray(merged.wardrobe.outfits)) merged.wardrobe.outfits = base.wardrobe.outfits;
       if (!Array.isArray(merged.wardrobe.closetAudit)) merged.wardrobe.closetAudit = base.wardrobe.closetAudit;
       if (!Array.isArray(merged.wardrobe.weekendBag)) merged.wardrobe.weekendBag = base.wardrobe.weekendBag;
+      if (!Array.isArray(merged.wardrobe.outfitEvents)) {
+        merged.wardrobe.outfitEvents = [];
+      } else {
+        merged.wardrobe.outfitEvents = merged.wardrobe.outfitEvents
+          .filter((ev) => ev && typeof ev === 'object' && String(ev.title || '').trim())
+          .map((ev, eIdx) => ({
+            id: ev.id || `oe-${eIdx + 1}`,
+            title: String(ev.title || '').trim(),
+            date: typeof ev.date === 'string' ? ev.date : '',
+            category: ['camp', 'evening', 'dayout', 'formal', 'custom'].includes(ev.category) ? ev.category : 'custom',
+            vibe: typeof ev.vibe === 'string' ? ev.vibe.trim() : 'كاجوال',
+            reservedAmount: Math.max(0, Number(ev.reservedAmount) || 0),
+            pieces: Array.isArray(ev.pieces)
+              ? ev.pieces
+                  .filter((p) => p && typeof p === 'object' && String(p.name || '').trim())
+                  .map((p, pIdx) => ({
+                    id: p.id || `op-${eIdx + 1}-${pIdx + 1}`,
+                    name: String(p.name || '').trim(),
+                    status: p.status === 'owned' ? 'owned' : 'buy',
+                    price: Math.max(0, Number(p.price) || 0),
+                    url: typeof p.url === 'string' ? p.url.trim() : ''
+                  }))
+              : []
+          }));
+      }
     }
 
     // Ensure Coffee & Tea and Home Nature arrays stay intact
@@ -41930,10 +44529,24 @@ window.AuraSync = (() => {
             }));
     }
 
-    // Ensure Unified Specialist Plans Archive (health.specialistPlansArchive) stays intact across backups & cloud sync (v52 / SCHEMA v10)
+    // Ensure Unified Specialist Plans Archive (health.specialistPlansArchive) & Emergency Medical Card (health.emergencyMedical) stay intact (v62 / SCHEMA v18)
     if (base.health && Array.isArray(base.health.specialistPlansArchive)) {
       const parsedArchive = parsed.health && parsed.health.specialistPlansArchive;
       merged.health.specialistPlansArchive = Array.isArray(parsedArchive) ? parsedArchive : [];
+    }
+    if (base.health && base.health.emergencyMedical) {
+      const parsedEm = (parsed.health && parsed.health.emergencyMedical && typeof parsed.health.emergencyMedical === 'object')
+        ? parsed.health.emergencyMedical
+        : {};
+      merged.health.emergencyMedical = {
+        bloodType: typeof parsedEm.bloodType === 'string' ? parsedEm.bloodType : base.health.emergencyMedical.bloodType,
+        urticariaMeds: typeof parsedEm.urticariaMeds === 'string' ? parsedEm.urticariaMeds : base.health.emergencyMedical.urticariaMeds,
+        eczemaMeds: typeof parsedEm.eczemaMeds === 'string' ? parsedEm.eczemaMeds : base.health.emergencyMedical.eczemaMeds,
+        avoidances: typeof parsedEm.avoidances === 'string' ? parsedEm.avoidances : base.health.emergencyMedical.avoidances,
+        emergencyContactName: typeof parsedEm.emergencyContactName === 'string' ? parsedEm.emergencyContactName : '',
+        emergencyContactPhone: typeof parsedEm.emergencyContactPhone === 'string' ? parsedEm.emergencyContactPhone : '',
+        notes: typeof parsedEm.notes === 'string' ? parsedEm.notes : ''
+      };
     }
     if (base.homeNature) {
       if (!Array.isArray(merged.homeNature.plants)) merged.homeNature.plants = base.homeNature.plants;
@@ -42427,6 +45040,36 @@ window.AuraSync = (() => {
           }))
           .filter((x) => x.text);
       }
+
+      // Ensure Home Warranties & Maintenance (`home.warrantiesData`) stays intact (v62 / SCHEMA v18)
+      const parsedWd = (parsedHome.warrantiesData && typeof parsedHome.warrantiesData === 'object') ? parsedHome.warrantiesData : {};
+      merged.home.warrantiesData = {
+        acLastCleaned: typeof parsedWd.acLastCleaned === 'string' ? parsedWd.acLastCleaned : '',
+        acNextDue: typeof parsedWd.acNextDue === 'string' ? parsedWd.acNextDue : '',
+        warranties: Array.isArray(parsedWd.warranties)
+          ? parsedWd.warranties
+              .filter((w) => w && typeof w === 'object' && String(w.device || '').trim())
+              .map((w, idx) => ({
+                id: w.id || `war-${idx + 1}`,
+                device: String(w.device || '').trim(),
+                store: typeof w.store === 'string' ? w.store.trim() : '',
+                purchaseDate: typeof w.purchaseDate === 'string' ? w.purchaseDate : '',
+                expiryDate: typeof w.expiryDate === 'string' ? w.expiryDate : '',
+                note: typeof w.note === 'string' ? w.note.trim() : ''
+              }))
+          : [],
+        technicians: Array.isArray(parsedWd.technicians)
+          ? parsedWd.technicians
+              .filter((t) => t && typeof t === 'object' && String(t.name || '').trim())
+              .map((t, idx) => ({
+                id: t.id || `tech-${idx + 1}`,
+                name: String(t.name || '').trim(),
+                specialty: typeof t.specialty === 'string' ? t.specialty.trim() : '',
+                phone: typeof t.phone === 'string' ? t.phone.trim() : '',
+                note: typeof t.note === 'string' ? t.note.trim() : ''
+              }))
+          : []
+      };
     }
 
     // Preserve `lastCleaned` date on every room task in `roomsSchedule`
@@ -42624,8 +45267,8 @@ window.AuraSync = (() => {
       // Keep legacy reference in sync for backward compatibility
       merged.momStoreTasks = combinedMom;
 
-      if (!Array.isArray(merged.study.coursesList)) {
-        merged.study.coursesList = [];
+      if (!Array.isArray(merged.study.coursesList) || (!merged.study.coursesList.length && !parsedStudy.coursesSeededV63)) {
+        merged.study.coursesList = (base.study.coursesList || []).map((c) => ({ ...c }));
       } else {
         merged.study.coursesList = merged.study.coursesList
           .filter((c) => c && typeof c === 'object' && c.title)
@@ -42636,12 +45279,13 @@ window.AuraSync = (() => {
             platform: String(c.platform || 'أخرى'),
             url: String(c.url || ''),
             duration: String(c.duration || ''),
-            strategyStage: ['audit', 'trial7', 'exam_prep', 'free_flow', 'completed'].includes(c.strategyStage) ? c.strategyStage : 'free_flow',
+            strategyStage: ['audit', 'trial7', 'exam_prep', 'hadaf_exam', 'free_flow', 'completed'].includes(c.strategyStage) ? c.strategyStage : 'free_flow',
             trialStartDate: String(c.trialStartDate || ''),
             progress: Math.max(0, Math.min(100, Number(c.progress) || 0)),
             createdAt: String(c.createdAt || '')
           }));
       }
+      merged.study.coursesSeededV63 = true;
       if (typeof merged.study.coursesTrackFilter !== 'string') merged.study.coursesTrackFilter = 'all';
       if (typeof merged.study.coursesStageFilter !== 'string') merged.study.coursesStageFilter = 'all';
       if (typeof merged.study.momStoreCategoryFilter !== 'string') merged.study.momStoreCategoryFilter = 'all';
@@ -42727,6 +45371,21 @@ window.AuraSync = (() => {
       merged.lateWakeupDate = '';
     }
 
+    // Ensure Milestones & Achievements Archive (`milestonesArchive`) stays intact (v62 / SCHEMA v18)
+    if (!Array.isArray(merged.milestonesArchive)) {
+      merged.milestonesArchive = [];
+    } else {
+      merged.milestonesArchive = merged.milestonesArchive
+        .filter((m) => m && typeof m === 'object' && String(m.title || '').trim())
+        .map((m, idx) => ({
+          id: m.id || `ms-${idx + 1}`,
+          title: String(m.title || '').trim(),
+          date: typeof m.date === 'string' ? m.date : '',
+          category: typeof m.category === 'string' && m.category.trim() ? m.category.trim() : 'إنجاز شخصي',
+          note: typeof m.note === 'string' ? m.note.trim() : ''
+        }));
+    }
+
     merged.v34DataSeeded = true;
     merged.v36DataMigrated = true;
     merged.v39DataMigrated = true;
@@ -42765,13 +45424,17 @@ window.AuraSync = (() => {
     if (st.kitchen && Number(st.kitchen.waterMl) > 0) score += 2;
     if (st.finance && Array.isArray(st.finance.transactions)) score += st.finance.transactions.length * 2;
     if (st.finance && st.finance.householdBudget && typeof st.finance.householdBudget === 'object') {
-      if (Number(st.finance.householdBudget.monthlyIncome) > 0) score += 3;
+      if (Number(st.finance.householdBudget.monthlyIncome) > 0 || Number(st.finance.householdBudget.husbandBaseSalary) > 0) score += 3;
+      if (Array.isArray(st.finance.householdBudget.installments)) score += st.finance.householdBudget.installments.length * 2;
+      if (Array.isArray(st.finance.householdBudget.jameyaList)) score += st.finance.householdBudget.jameyaList.length * 2;
       if (Array.isArray(st.finance.householdBudget.sinkingFunds)) {
         st.finance.householdBudget.sinkingFunds.forEach((sf) => {
           if (sf && Number(sf.savedAmount) > 0) score += 2;
         });
       }
     }
+    if (st.wardrobe && Array.isArray(st.wardrobe.outfitEvents)) score += st.wardrobe.outfitEvents.length * 2;
+    if (Array.isArray(st.milestonesArchive)) score += st.milestonesArchive.length * 2;
     if (st.finance && st.finance.spendingByDay && typeof st.finance.spendingByDay === 'object') {
       score += Object.keys(st.finance.spendingByDay).length * 2;
     }
@@ -43152,19 +45815,16 @@ window.AuraSync = (() => {
     onStatusChange
   };
 })();
-
 ```
-
----
 
 ## 10. sw.js
 
 - **المسار:** `sw.js`
-- **الوصف:** ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v60)
+- **الوصف:** ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v63)
 - **عدد الأسطر:** 59 سطر | **الحجم:** 1.48 KB
 
 ```javascript
-const CACHE_NAME = 'auraflow-cache-v60';
+const CACHE_NAME = 'auraflow-cache-v63';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -43222,10 +45882,7 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
-
 ```
-
----
 
 ## 11. manifest.json
 
@@ -43260,8 +45917,5 @@ self.addEventListener('fetch', (event) => {
     }
   ]
 }
-
 ```
-
----
 

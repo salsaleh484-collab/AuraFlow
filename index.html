@@ -581,17 +581,20 @@
         <article class="glass-card span-6 focus-secondary" data-overview-widget="wardrobe">
           <div class="card-head">
             <div>
-              <h2 class="card-title">🛍️💄 مواعيد الملابس والمكياج</h2>
-              <p class="card-sub">متابعة مواعيد الشراء والتجديد بدون تشتت</p>
+              <h2 class="card-title">👗✨ مخطط الأوتفيت والمناسبات القادمة</h2>
+              <p class="card-sub">تنسيق اللوك الكامل، عدّاد الشحن الذكي، وحساب القطع الناقصة</p>
             </div>
-            <button type="button" class="btn btn-sm" data-goto="vault">التفاصيل ←</button>
+            <button type="button" class="btn btn-sm" data-goto="health">المخطط الكامل ←</button>
           </div>
           <div class="glass-card-inner mb-8" id="overviewShopRenewBox">
-            لا توجد مواعيد شراء أو تجديد قريبة بعد — أضيفي أول عنصر من قسم الملابس والمكياج 🛍️
+            لا توجد مناسبات قادمة بعد — أضيفي مناسبتكِ القادمة لتنسيق الأوتفيت وحساب القطع الناقصة 👗✨
           </div>
-          <div class="flex-between">
-            <button type="button" class="btn btn-sm btn-gold" data-goto="vault">+ إضافة موعد شراء / تجديد</button>
-            <span class="badge badge-plum" id="overviewWardrobeSummary">0 موعد شراء • 0 للجرد</span>
+          <div class="flex-between" style="flex-wrap:wrap; gap:6px;">
+            <div class="flex-gap">
+              <button type="button" class="btn btn-sm btn-gold" data-goto="health" data-focus-card="outfitEventsCard">+ إضافة مناسبة وأوتفيت</button>
+              <button type="button" class="btn btn-sm" data-goto="vault">🛍️ خزنتي</button>
+            </div>
+            <span class="badge badge-plum" id="overviewWardrobeSummary">0 مناسبات • 0 قطع ناقصة</span>
           </div>
         </article>
 
@@ -1102,6 +1105,44 @@
           <div id="winJarHighlight" class="glass-card-inner mb-12 hidden"></div>
           <div id="winJarList" class="flex-gap"></div>
         </article>
+
+        <!-- Milestones & Achievements Archive (🏆 أرشيف المحطات والإنجازات الجميلة — v62) -->
+        <article class="glass-card featured span-12 milestones-archive-card" id="milestonesArchiveCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🏆 أرشيف المحطات والإنجازات الجميلة</h2>
+              <p class="card-sub">مساحة دافئة لحفظ محطاتكِ الجميلة وإنجازات العام (الشهادات، إطلاق متجر أوراد البنفسج، تطورات الصحة) ✨</p>
+            </div>
+            <span class="badge badge-gold" id="milestonesCountBadge">0 محطة محفوظة</span>
+          </div>
+
+          <div class="glass-card-inner mb-12">
+            <div class="form-row mb-8">
+              <input type="text" id="msTitleInput" placeholder="عنوان المحطة أو الإنجاز (مثلاً: إطلاق متجر أوراد البنفسج 🕯️، اجتياز اختبار STEP...)" />
+              <select id="msCategorySelect" style="flex:0.6 1 160px;">
+                <option value="إنجاز شخصي">✨ إنجاز شخصي</option>
+                <option value="متجر أوراد البنفسج">🕯️ متجر أوراد البنفسج</option>
+                <option value="شهادة">🎓 شهادة وتطوير</option>
+                <option value="صحة وعافية">🌸 صحة وعافية</option>
+              </select>
+              <input type="date" id="msDateInput" style="flex:0.45 1 135px;" />
+            </div>
+            <div class="form-row">
+              <input type="text" id="msNoteInput" placeholder="شعوركِ أو تفاصيل جميلة تودّين تذكّرها حول هذه المحطة (اختياري)..." />
+              <button type="button" class="btn btn-gold" style="flex:0 0 auto;" id="addMilestoneBtn">+ حفظ في الأرشيف 🏆</button>
+            </div>
+          </div>
+
+          <div class="flex-gap mb-10" id="milestonesFilterBar" style="flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm active-state" data-ms-filter="all">الكل</button>
+            <button type="button" class="btn btn-sm" data-ms-filter="متجر أوراد البنفسج">🕯️ أوراد البنفسج</button>
+            <button type="button" class="btn btn-sm" data-ms-filter="شهادة">🎓 شهادات</button>
+            <button type="button" class="btn btn-sm" data-ms-filter="صحة وعافية">🌸 صحة وعافية</button>
+            <button type="button" class="btn btn-sm" data-ms-filter="إنجاز شخصي">✨ شخصي</button>
+          </div>
+
+          <div id="milestonesArchiveList" class="ms-grid"></div>
+        </article>
       </div>
     </section>
 
@@ -1151,6 +1192,22 @@
 
       <div class="bento-grid" id="studyBentoGrid">
 
+        <!-- Career & Development Progressive Roadmap Card (🗺️ خارطة مساري المهني والتطويري — v63) -->
+        <article class="glass-card featured span-12 career-roadmap-card" id="careerRoadmapCard" data-study-track="all-tracks">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🗺️ خارطة مساري المهني والتطويري</h2>
+              <p class="card-sub">تدرّج ذكي من المهارات ذات الأثر الفوري في متجر أوراد البنفسج إلى تحليل البيانات ثم القيادة والشهادات المهنية 🌿</p>
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <span class="badge badge-gold">3 مراحل متدرجة</span>
+              <button type="button" class="btn btn-sm btn-gold" id="seedCareerRoadmapCoursesBtn">✨ تعبئة خارطة التعلم المقترحة</button>
+            </div>
+          </div>
+
+          <div id="careerRoadmapGrid" class="cr-phases-grid"></div>
+        </article>
+
         <!-- Interactive Courses, Certifications & Free Learning Plan Card (v56) -->
         <article class="glass-card featured span-12 rest-deferrable" id="coursesPlanCard" data-study-track="all-tracks">
           <div class="card-head">
@@ -1199,7 +1256,8 @@
               <select id="coursePlanStageSelect" style="flex:1.3 1 240px;">
                 <option value="audit">📚 مرحلة التعلم والمشاهدة المجانية (Audit)</option>
                 <option value="trial7">⚡ أسبوع التجربة المجانية 7 أيام (اجتياز الاختبارات)</option>
-                <option value="exam_prep">🧠 التحضير لاختبار قياس / هدف (القدرات المعرفية أو شهادة مهنية)</option>
+                <option value="hadaf_exam">🏛️ التحضير لاختبار شهادة مدعومة من هدف</option>
+                <option value="exam_prep">🧠 التحضير لاختبار قياس (القدرات المعرفية)</option>
                 <option value="free_flow">🌱 تعلم حر بدون ضغط (على راحتي)</option>
                 <option value="completed">🎓 مكتملة ومجتازة بنجاح</option>
               </select>
@@ -1222,9 +1280,10 @@
             </div>
             <select id="coursesStageFilterSelect" class="study-stage-filter-select" aria-label="تصفية حسب الحالة">
               <option value="all">كل الحالات</option>
-              <option value="audit">📚 التعلم المجاني (Audit)</option>
+              <option value="audit">📚 التعلم والمشاهدة (Audit)</option>
               <option value="trial7">⚡ أسبوع التجربة 7 أيام</option>
-              <option value="exam_prep">🧠 التحضير لاختبار قياس / هدف</option>
+              <option value="hadaf_exam">🏛️ شهادة مدعومة من هدف</option>
+              <option value="exam_prep">🧠 التحضير لاختبار قياس</option>
               <option value="free_flow">🌱 تعلم حر بدون ضغط</option>
               <option value="completed">🎓 مكتملة</option>
             </select>
@@ -1771,20 +1830,111 @@
 
           <div id="fishList" class="check-list"></div>
         </article>
+
+        <!-- Home Warranties & Maintenance Reference (🛡️ سجل الضمانات وصيانة البيت — v62) -->
+        <article class="glass-card span-12 home-warranties-card" id="homeWarrantiesCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🛡️ سجل الضمانات وصيانة البيت</h2>
+              <p class="card-sub">مرجع صامت قابل للطيّ لضمانات الأجهزة المهمة، مواعيد تنظيف المكيفات، وأرقام الفنيين الموثوقين</p>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-sky" id="hwWarrantiesCountBadge">0 ضمان</span>
+              <span class="badge badge-mint" id="hwTechsCountBadge">0 فني</span>
+            </div>
+          </div>
+
+          <!-- AC Cleaning Tracker Strip -->
+          <div class="glass-card-inner mb-12">
+            <div class="flex-between" style="flex-wrap:wrap; gap:10px;">
+              <div>
+                <strong style="font-size:0.93rem;">❄️ متابعة تنظيف المكيفات الدوري</strong>
+                <div class="text-muted" style="font-size:0.77rem;">سجّلي آخر تنظيف وموعد التنظيف القادم</div>
+              </div>
+              <div class="flex-gap" style="flex-wrap:wrap;">
+                <label class="hw-date-field">
+                  <span class="text-muted">آخر تنظيف:</span>
+                  <input type="date" id="hwAcLastInput" />
+                </label>
+                <label class="hw-date-field">
+                  <span class="text-muted">الموعد القادم:</span>
+                  <input type="date" id="hwAcNextInput" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="hb-two-col">
+            <!-- Appliance Warranties -->
+            <div class="glass-card-inner">
+              <strong style="font-size:0.94rem; display:block; margin-bottom:8px;">🧾 ضمانات الأجهزة المهمة</strong>
+              <div class="form-row mb-8">
+                <input type="text" id="hwDeviceInput" placeholder="اسم الجهاز (مثلاً: مكنسة تيفال، غسالة...)" />
+                <input type="text" id="hwStoreInput" placeholder="المتجر / الوكيل" style="flex:0.7 1 120px;" />
+              </div>
+              <div class="form-row mb-10">
+                <input type="date" id="hwExpiryInput" title="تاريخ انتهاء الضمان" style="flex:0.65 1 130px;" />
+                <input type="text" id="hwWarNoteInput" placeholder="رقم الفاتورة أو ملاحظة..." />
+                <button type="button" class="btn btn-sm btn-primary" style="flex:0 0 auto;" id="hwAddWarrantyBtn">+ ضمان</button>
+              </div>
+              <div id="hwWarrantiesList" class="check-list"></div>
+            </div>
+
+            <!-- Trusted Maintenance Technicians -->
+            <div class="glass-card-inner">
+              <strong style="font-size:0.94rem; display:block; margin-bottom:8px;">🔧 أرقام فنيي الصيانة الموثوقين</strong>
+              <div class="form-row mb-8">
+                <input type="text" id="hwTechNameInput" placeholder="اسم الفني / الشركة" />
+                <input type="text" id="hwTechSpecInput" placeholder="التخصص (مكيفات، سباكة، كهرباء...)" style="flex:0.8 1 130px;" />
+              </div>
+              <div class="form-row mb-10">
+                <input type="tel" id="hwTechPhoneInput" placeholder="رقم الجوال (05xxxxxxxx)" style="flex:0.7 1 135px;" />
+                <input type="text" id="hwTechNoteInput" placeholder="ملاحظة (سريع، سعر ممتاز...)" />
+                <button type="button" class="btn btn-sm btn-mint" style="flex:0 0 auto;" id="hwAddTechBtn">+ فني</button>
+              </div>
+              <div id="hwTechsList" class="check-list"></div>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
     <!-- ==================== TAB 4: FINANCIAL ADVISOR & DUAL WALLET ==================== -->
+    <!-- ==================== TAB 4: FINANCIAL ADVISOR & DUAL WALLET (v62) ==================== -->
     <section class="section-view" id="tab-finance">
       <div class="bento-grid">
-        <!-- Comprehensive Household Monthly Budget Card (🏡💳 ميزانية البيت ودخل زوجي — v54) -->
-        <article class="glass-card featured span-12 household-budget-card" id="householdBudgetCard">
+        <!-- Quick Finance View Switcher Bar (Personal Only vs Both Household + Personal) -->
+        <div class="span-12 fin-section-banner" id="financeViewToggleBar">
+          <div class="flex-between" style="flex-wrap:wrap; gap:10px;">
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <strong style="font-size:0.96rem;">💰 عرض «ماليتي»</strong>
+              <span class="badge badge-plum" id="financeViewStatusBadge">👑 محفظتي الخاصة فقط</span>
+            </div>
+            <button type="button" class="btn btn-sm btn-gold" id="toggleHouseholdBudgetBtn" aria-pressed="false">
+              👁️ إظهار ميزانية البيت والتزامات زوجي
+            </button>
+          </div>
+        </div>
+
+        <!-- Section 1 Divider Banner -->
+        <div class="span-12 fin-section-banner fin-section-household hidden" id="finHouseholdSectionBanner">
+          <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+            <div>
+              <strong>🏡💳 القسم الأول: ميزانية البيت والتزامات زوجي</strong>
+              <div class="text-muted" style="font-size:0.79rem;">الراتب الأساسي + إضافات التوصيل، الأقساط والجمعيات، الفواتير ومخصص القطة، والموزّع الذكي للأظرف</div>
+            </div>
+            <span class="badge badge-sky">حسابات البيت المشتركة 🤍</span>
+          </div>
+        </div>
+
+        <!-- Comprehensive Household Monthly Budget Card (🏡💳 ميزانية البيت والتزامات زوجي — v62) -->
+        <article class="glass-card featured span-12 household-budget-card hidden" id="householdBudgetCard">
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="hb-emblem">🏡</div>
               <div>
-                <h2 class="card-title">🏡💳 ميزانية البيت ودخل زوجي</h2>
-                <p class="card-sub">دخل زوجي وإضافاته يغطي البيت ومصروفي، مع مجموعات ملمومة قابلة للطيّ وأظرف مرنة 🤍</p>
+                <h2 class="card-title">🏡💳 ميزانية البيت والتزامات زوجي</h2>
+                <p class="card-sub">توزيع هادئ وذكي للراتب وإضافات التوصيل مع عدّادات الأقساط والجمعيات بدون أي أرقام سالبة مزعجة 🤍</p>
               </div>
             </div>
             <div class="flex-gap" style="flex-wrap:wrap;">
@@ -1795,7 +1945,7 @@
 
           <!-- Independence Badge -->
           <div class="hb-independence-badge mb-12" id="hbIndependenceBadge">
-            ✨ دخلكِ الخاص في المحفظة الأولى مستقل تماماً ولكِ وحدكِ 100%
+            ✨ محفظتكِ الخاصة في القسم الثاني مفصولة 100% عن حسابات البيت ولكِ وحدكِ
           </div>
 
           <!-- Smart New-Month Reminder Banner -->
@@ -1804,7 +1954,7 @@
             <button type="button" class="btn btn-sm btn-gold" id="hbBannerResetBtn">↺ تصفير الشهر الآن</button>
           </div>
 
-          <!-- 1. Top Financial Summary Strip (5 Instant KPIs in SAR) -->
+          <!-- 1. Top Financial Summary Strip (5 Instant KPIs in SAR — Calm & Non-Negative) -->
           <div class="hb-kpi-grid mb-12" id="hbKpiGrid">
             <div class="glass-card-inner hb-kpi-tile hb-kpi-income">
               <span class="text-muted hb-kpi-label">💼 راتب زوجي الأساسي</span>
@@ -1816,15 +1966,15 @@
             </div>
 
             <div class="glass-card-inner hb-kpi-tile hb-kpi-side">
-              <span class="text-muted hb-kpi-label">🚗 إضافات جانبية (توصيل)</span>
+              <span class="text-muted hb-kpi-label">🚗 إضافات التوصيل الجانبية</span>
               <strong class="hb-kpi-val text-gold" id="hbSideIncomeTotalVal">0 ر.س</strong>
               <span class="hb-kpi-sub" id="hbSideIncomeCountSub">توصيل أو أي دخل إضافي 🚗</span>
             </div>
 
             <div class="glass-card-inner hb-kpi-tile">
-              <span class="text-muted hb-kpi-label">🗂️ الالتزامات والمخصصات</span>
+              <span class="text-muted hb-kpi-label">🗂️ الالتزامات والعدّادات النشطة</span>
               <strong class="hb-kpi-val" id="hbFixedAndPeriodicVal">0 ر.س</strong>
-              <span class="hb-kpi-sub" id="hbFixedAndPeriodicSub">ثابتة + دورية (القطة والعناية)</span>
+              <span class="hb-kpi-sub" id="hbFixedAndPeriodicSub">أقساط + جمعيات + فواتير + القطة</span>
             </div>
 
             <div class="glass-card-inner hb-kpi-tile">
@@ -1834,8 +1984,8 @@
             </div>
 
             <div class="glass-card-inner hb-kpi-tile hb-kpi-surplus is-calm" id="hbSurplusTile">
-              <span class="text-muted hb-kpi-label">✨ المتبقي / الفائض الشهري</span>
-              <strong class="hb-kpi-val is-calm-msg" id="hbFreeSurplusVal">✨ أدخلي راتب زوجكِ الأساسي لحساب المتبقي</strong>
+              <span class="text-muted hb-kpi-label">✨ الصافي المتبقي للتوزيع</span>
+              <strong class="hb-kpi-val is-calm-msg" id="hbFreeSurplusVal">✨ أدخلي راتب زوجكِ لحساب التوزيع تلقائياً</strong>
               <span class="badge badge-sky" id="hbFreeSurplusBadge">بانتظار الراتب الأساسي 🤍</span>
             </div>
           </div>
@@ -1846,14 +1996,14 @@
             <div class="glass-card-inner hb-side-income-bar">
               <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
                 <div>
-                  <strong style="font-size:0.94rem;">🚗 سجل الإضافات الجانبية خلال الشهر (توصيل وغيره)</strong>
-                  <div class="text-muted" style="font-size:0.77rem;">تُضاف فوراً لإجمالي دخل زوجي المتاح لهذا الشهر</div>
+                  <strong style="font-size:0.94rem;">🚗 سجل إضافات التوصيل الجانبية</strong>
+                  <div class="text-muted" style="font-size:0.77rem;">تُضاف فوراً لإجمالي الدخل المتاح للبيت لهذا الشهر</div>
                 </div>
               </div>
               <div class="hb-add-row mb-8">
                 <input type="number" id="hbSideAmountInput" min="1" step="10" placeholder="المبلغ (مثلاً 120)" class="hb-mini-num" aria-label="مبلغ الدخل الجانبي بالريال" />
                 <input type="text" id="hbSideNoteInput" placeholder="المصدر (مثلاً: توصيل 🚗)" aria-label="مصدر الدخل الجانبي" />
-                <button type="button" class="btn btn-sm btn-gold" id="hbAddSideIncomeBtn">+ إضافة دخل توصيل/جانبي</button>
+                <button type="button" class="btn btn-sm btn-gold" id="hbAddSideIncomeBtn">+ إضافة دخل توصيل 🚗</button>
               </div>
               <div class="hb-side-chips-wrap" id="hbSideIncomeLogList"></div>
             </div>
@@ -1862,8 +2012,8 @@
             <div class="glass-card-inner hb-allowance-section">
               <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
                 <div>
-                  <strong style="font-size:0.94rem;">🌸 مصروفي الشخصي الشهري (من ميزانية البيت)</strong>
-                  <div class="text-muted" style="font-size:0.77rem;">حوليه بضغطة زر لمحفظتكِ الخاصة (حسب نسب تقسيمكِ) ✨</div>
+                  <strong style="font-size:0.94rem;">🌸 مصروفي الشهري المخصص من البيت</strong>
+                  <div class="text-muted" style="font-size:0.77rem;">يُخصم تلقائياً قبل توزيع الصافي، ويمكنكِ استلامه في محفظتكِ الخاصة ✨</div>
                 </div>
                 <span class="badge badge-peach">لكِ وحدكِ 🤍</span>
               </div>
@@ -1872,32 +2022,40 @@
                   <input type="number" id="hbWifeAllowanceInput" min="0" step="50" value="500" aria-label="مصروفي الشخصي الشهري بالريال" />
                   <span class="text-muted">ر.س / شهر</span>
                 </div>
-                <button type="button" class="btn btn-sm btn-mint" id="hbTransferAllowanceBtn">💸 تحويل مصروفي لمحفظتي الخاصة</button>
+                <button type="button" class="btn btn-sm btn-mint" id="hbTransferAllowanceBtn">💸 استلام في محفظتي الخاصة</button>
               </div>
             </div>
           </div>
 
-          <!-- 3. Collapsible Fixed Commitments & Periodic Allocations Groups -->
+          <!-- 3. Collapsible Commitments, Smart Installments, Jameya & Periodic Allocations -->
           <div class="glass-card-inner hb-section mb-12">
             <div class="flex-between mb-10" style="flex-wrap:wrap; gap:8px;">
               <div>
-                <strong style="font-size:0.96rem;">🗂️ المجموعات الثابتة والمخصصات الدورية (قابلة للطيّ)</strong>
-                <div class="text-muted" style="font-size:0.78rem;">اضغطي على أي مجموعة لفتح بنودها الفرعية وتعديل الأسماء والمبالغ أو الإضافة والحذف — محفوظة كقالب ثابت للأشهر القادمة ✨</div>
+                <strong style="font-size:0.96rem;">🗂️ الالتزامات والعدّادات الذكية (ملمومة وقابلة للطيّ)</strong>
+                <div class="text-muted" style="font-size:0.78rem;">الأقساط بعدّاد ذكي، الجمعيات بدورة كاملة، الفواتير، ومخصص القطة كل 4 أشهر ✨</div>
               </div>
-              <span class="badge badge-sky" id="hbGroupsSummaryBadge">إجمالي الالتزامات والمخصصات: 0 ر.س</span>
+              <span class="badge badge-sky" id="hbGroupsSummaryBadge">إجمالي الالتزامات النشطة: 0 ر.س</span>
             </div>
 
             <div id="hbFixedGroupsList" class="hb-groups-stack"></div>
           </div>
 
-          <!-- 4. Flexible Household Envelopes -->
+          <!-- 4. Smart Auto-Allocator + Flexible Household Envelopes -->
           <div class="glass-card-inner hb-section">
             <div class="flex-between mb-10" style="flex-wrap:wrap; gap:8px;">
               <div>
-                <strong style="font-size:0.96rem;">🛍️ أظرف مصروف البيت اليومي (مرنة وقابلة للتعديل)</strong>
-                <div class="text-muted" style="font-size:0.78rem;">عدّلي الاسم أو السقف مباشرة — وأي صرف تسجّلينه يُربط تلقائياً بسجل <strong>مصروف البيت</strong> ✨</div>
+                <strong style="font-size:0.96rem;">✨ الموزّع الذكي التلقائي وأظرف البيت</strong>
+                <div class="text-muted" style="font-size:0.78rem;">يوزّع الصافي المتبقي تلقائياً (المقاضي 45%، المطاعم والترفيه 25%، المنظفات والضيافة 15%، الادخار والطوارئ 15%) مع إمكانية التعديل ✨</div>
               </div>
-              <span class="badge badge-gold" id="hbEnvelopesSummaryBadge">المصروف: 0 / السقف: 0 ر.س</span>
+              <div class="flex-gap" style="flex-wrap:wrap;">
+                <span class="badge badge-gold" id="hbEnvelopesSummaryBadge">المصروف: 0 / السقف: 0 ر.س</span>
+                <button type="button" class="btn btn-sm btn-gold" id="hbAutoAllocateBtn">✨ توزيع الصافي تلقائياً بأفضل نسبة</button>
+              </div>
+            </div>
+
+            <div class="hb-allocator-strip mb-10" id="hbAutoAllocatorStrip">
+              <span>✨ الصافي المتاح للتوزيع على أظرف البيت: <strong class="text-gold" id="hbNetForEnvelopesVal">0 ر.س</strong></span>
+              <span class="text-muted" style="font-size:0.77rem;">45% مقاضي • 25% مطاعم وترفيه • 15% منظفات وضيافة • 15% ادخار وطوارئ</span>
             </div>
 
             <div id="hbEnvelopesList" class="hb-envelopes-grid mb-10"></div>
@@ -1906,6 +2064,123 @@
               <input type="text" id="hbNewEnvNameInput" placeholder="ظرف بيت جديد (مثلاً: قهوة البيت، صيدلية...)" />
               <input type="number" id="hbNewEnvLimitInput" min="0" step="50" placeholder="السقف الشهري (ر.س)" class="hb-mini-num" />
               <button type="button" class="btn btn-sm btn-primary" id="hbAddEnvBtn">+ إضافة ظرف</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Section 2 Divider Banner -->
+        <div class="span-12 fin-section-banner fin-section-personal">
+          <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+            <div>
+              <strong>👑👛 القسم الثاني: محفظتي الخاصة المستقلة</strong>
+              <div class="text-muted" style="font-size:0.79rem;">مفصولة 100% عن حسابات البيت — مصروفي الشهري، دخلي الخاص المستقل، خزنة الكاش الورقي، وصناديق احتياجاتي ومناسباتي</div>
+            </div>
+            <span class="badge badge-plum">مستقلة 100% لكِ وحدكِ 👑</span>
+          </div>
+        </div>
+
+        <!-- Personal Independent Wallet Card (👑👛 محفظتي الخاصة المستقلة — v62) -->
+        <article class="glass-card featured span-12 personal-wallet-card" id="personalWalletCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">👑👛 محفظتي الخاصة المستقلة وصناديق احتياجاتي</h2>
+              <p class="card-sub">فصل واضح بين مصروفكِ الشهري من البيت، دخلكِ الخاص المستقل، وخزنة الكاش الورقي الصامتة ✨</p>
+            </div>
+            <span class="badge badge-gold" id="pwTotalPersonalBadge">إجمالي رصيدي المستقل: 0 ر.س</span>
+          </div>
+
+          <!-- Top 3 Separated Sources -->
+          <div class="pw-sources-grid mb-12">
+            <!-- Source 1: Monthly Allowance from Household -->
+            <div class="glass-card-inner pw-source-tile pw-source-allowance">
+              <div class="flex-between mb-6">
+                <span class="text-muted" style="font-size:0.8rem; font-weight:700;">🌸 مصروفي الشهري (من البيت)</span>
+                <span class="badge badge-peach" id="pwAllowanceConfiguredBadge">المخصص: 500 ر.س</span>
+              </div>
+              <strong class="pw-source-val" id="pwAllowanceBalanceVal">0 ر.س</strong>
+              <div class="text-muted mb-8" style="font-size:0.75rem;" id="pwAllowanceStatusSub">مخصص شهري منفصل لكِ</div>
+              <div class="flex-gap" style="flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-mint" id="pwReceiveAllowanceBtn">💸 استلام مصروفي الشهري</button>
+                <button type="button" class="btn btn-sm btn-peach" id="pwSpendAllowanceBtn">- صرف</button>
+              </div>
+            </div>
+
+            <!-- Source 2: Independent Personal Income -->
+            <div class="glass-card-inner pw-source-tile pw-source-income">
+              <div class="flex-between mb-6">
+                <span class="text-muted" style="font-size:0.8rem; font-weight:700;">💎 دخلي الخاص المستقل (غير مصروفي)</span>
+                <span class="badge badge-plum">خزنة مستقلة 100%</span>
+              </div>
+              <strong class="pw-source-val text-gold" id="pwPersonalIncomeVal">0 ر.س</strong>
+              <div class="text-muted mb-8" style="font-size:0.75rem;">أرباحكِ ومكافآتكِ ودخلكِ الخاص</div>
+              <div class="hb-add-row">
+                <input type="number" id="pwPersonalAmtInput" min="1" step="10" placeholder="المبلغ" class="hb-mini-num" />
+                <input type="text" id="pwPersonalNoteInput" placeholder="الوصف (متجر، هدية...)" />
+                <button type="button" class="btn btn-sm btn-primary" id="pwAddPersonalIncomeBtn">+ إيداع</button>
+                <button type="button" class="btn btn-sm" id="pwDeductPersonalIncomeBtn">- سحب</button>
+              </div>
+            </div>
+
+            <!-- Source 3: Paper Cash Vault (Silent Savings) -->
+            <div class="glass-card-inner pw-source-tile pw-source-cash">
+              <div class="flex-between mb-6">
+                <span class="text-muted" style="font-size:0.8rem; font-weight:700;">💵 خزنة الكاش الورقي</span>
+                <span class="badge badge-mint">ادخار صامت 🌿</span>
+              </div>
+              <strong class="pw-source-val" id="pwCashVaultVal">0 ر.س</strong>
+              <div class="text-muted mb-8" style="font-size:0.75rem;">الكاش الورقي المحفوظ بعيداً عن الصرف اليومي</div>
+              <div class="hb-add-row">
+                <input type="number" id="pwCashAmtInput" min="1" step="10" placeholder="المبلغ" class="hb-mini-num" />
+                <input type="text" id="pwCashNoteInput" placeholder="ملاحظة (عيدية، فائض...)" />
+                <button type="button" class="btn btn-sm btn-mint" id="pwAddCashVaultBtn">+ حفظ كاش</button>
+                <button type="button" class="btn btn-sm" id="pwDeductCashVaultBtn">- سحب</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Personal Funds Row: Wardrobe/Outfit Fund + Social Events/Gifts Fund -->
+          <div class="hb-two-col">
+            <!-- Wardrobe & Seasons Fund (Linked to Outfit Events) -->
+            <div class="glass-card-inner pw-fund-box">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+                <div>
+                  <strong style="font-size:0.95rem;">👗👠 صندوق الاحتياجات والأوتفيت والمواسم</strong>
+                  <div class="text-muted" style="font-size:0.76rem;">مرتبط مباشرة بمخطط الأوتفيت والمناسبات القادمة ✨</div>
+                </div>
+                <div class="flex-gap">
+                  <span class="badge badge-gold" id="pwWardrobeBalBadge">المتاح: 0 ر.س</span>
+                  <span class="badge badge-plum" id="pwWardrobeResBadge">محجوز: 0 ر.س</span>
+                </div>
+              </div>
+              <div class="hb-add-row mb-8">
+                <input type="number" id="pwWardrobeAmtInput" min="1" step="10" placeholder="المبلغ (ر.س)" class="hb-mini-num" />
+                <input type="text" id="pwWardrobeNoteInput" placeholder="الوصف (جاكيت، شوز، تغذية...)" />
+                <button type="button" class="btn btn-sm btn-mint" id="pwAddWardrobeBtn">+ تغذية</button>
+                <button type="button" class="btn btn-sm btn-peach" id="pwSpendWardrobeBtn">- شراء</button>
+              </div>
+              <div id="pwWardrobeLinkedEvents" class="mb-8"></div>
+              <div id="pwWardrobeLog" class="check-list" style="max-height:130px; overflow-y:auto;"></div>
+            </div>
+
+            <!-- Social Events, Gatherings & Gifts Fund -->
+            <div class="glass-card-inner pw-fund-box">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+                <div>
+                  <strong style="font-size:0.95rem;">🎁☕ صندوق القطّات والجمعات والهدايا</strong>
+                  <div class="text-muted" style="font-size:0.76rem;">مخصص سريع لأي قطّة أو هدية أو جمعة بدون إرباك ميزانيتكِ</div>
+                </div>
+                <div class="flex-gap">
+                  <span class="badge badge-mint" id="pwSocialBalBadge">المتاح: 0 ر.س</span>
+                  <span class="badge badge-peach" id="pwSocialSpentBadge">المصروف: 0 ر.س</span>
+                </div>
+              </div>
+              <div class="hb-add-row mb-8">
+                <input type="number" id="pwSocialAmtInput" min="1" step="10" placeholder="المبلغ (ر.س)" class="hb-mini-num" />
+                <input type="text" id="pwSocialNoteInput" placeholder="الوصف (قطّة طلعة، هدية صديقة...)" />
+                <button type="button" class="btn btn-sm btn-mint" id="pwAddSocialBtn">+ تغذية</button>
+                <button type="button" class="btn btn-sm btn-gold" id="pwSpendSocialBtn">+ تسجيل قطّة / هدية</button>
+              </div>
+              <div id="pwSocialLog" class="check-list" style="max-height:150px; overflow-y:auto;"></div>
             </div>
           </div>
         </article>
@@ -4519,6 +4794,48 @@
           </div>
         </article>
 
+        <!-- Outfit & Upcoming Events Planner (👗✨ مخطط الأوتفيت وتنسيق المناسبات القادمة — v62) -->
+        <article class="glass-card featured span-12 outfit-events-card" id="outfitEventsCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">👗✨ مخطط الأوتفيت وتنسيق المناسبات القادمة</h2>
+              <p class="card-sub">رتّبي مناسباتكِ القادمة بقطع اللوك الكامل، عدّاد الشحن الذكي، وربط مباشر بصندوق الملابس في ماليتي</p>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-plum" id="outfitEventsCountBadge">0 مناسبات قادمة</span>
+              <span class="badge badge-gold" id="outfitEventsMissingCostBadge">الناقص: 0 ر.س</span>
+            </div>
+          </div>
+
+          <div class="glass-card-inner mb-12">
+            <div class="form-row mb-8">
+              <input type="text" id="oeTitleInput" placeholder="اسم المناسبة (مثلاً: 🏕️ مخيم شتوي، ✨ عزومة عائلية، ☕ طلعة نهارية...)" />
+              <input type="date" id="oeDateInput" style="flex:0.55 1 140px;" title="تاريخ المناسبة" />
+            </div>
+            <div class="form-row">
+              <select id="oeCategorySelect" style="flex:0.7 1 150px;">
+                <option value="camp">🏕️ مخيم شتوي</option>
+                <option value="evening">✨ سهرة / عزومة</option>
+                <option value="dayout">☕ طلعة نهارية</option>
+                <option value="formal">🎀 مناسبة رسمية</option>
+                <option value="custom">👗 مناسبة خاصة</option>
+              </select>
+              <select id="oeVibeSelect" style="flex:0.65 1 140px;">
+                <option value="شتوي / مفتوح">❄️ شتوي / مفتوح</option>
+                <option value="رسمي">✨ رسمي</option>
+                <option value="كاجوال">🌿 كاجوال</option>
+              </select>
+              <label class="oe-template-check">
+                <input type="checkbox" id="oeAutoTemplateCheck" checked />
+                <span>توليد قالب قطع جاهز تلقائياً</span>
+              </label>
+              <button type="button" class="btn btn-primary" style="flex:0 0 auto;" id="addOutfitEventBtn">+ إضافة مناسبة 👗</button>
+            </div>
+          </div>
+
+          <div id="outfitEventsList" class="oe-events-grid"></div>
+        </article>
+
         <!-- Weekly 7-Day Health Trends SVG Chart (Supabase) -->
         <article class="glass-card featured span-12 weekly-health-chart-card" id="weeklyHealthChartCard">
           <div class="card-head">
@@ -4542,6 +4859,65 @@
           </div>
 
           <div class="chart-box" id="weeklyHealthSvgBox"></div>
+        </article>
+
+        <!-- Emergency Medical & Quick Health ID Card (🩺 بطاقة الطوارئ والملف الطبي المختصر — v62) -->
+        <article class="glass-card span-12 emergency-medical-card" id="emergencyMedicalCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🩺 بطاقة الطوارئ والملف الطبي المختصر</h2>
+              <p class="card-sub">مرجع فوري قابل للطيّ لفصيلة الدم، أدوية الأرتيكاريا والإكزيما المعتمدة، الممنوعات، ورقم الطوارئ عند زيارة العيادات أو السفر</p>
+            </div>
+            <div class="flex-gap">
+              <span class="badge badge-rose" id="emBloodBadge">🩸 الفصيلة: --</span>
+              <button type="button" class="btn btn-sm btn-sky" id="emCopySummaryBtn">📋 نسخ البطاقة الطبية</button>
+            </div>
+          </div>
+
+          <div class="em-grid">
+            <div class="glass-card-inner">
+              <label class="text-muted" for="emBloodInput" style="font-size:0.78rem; font-weight:700;">🩸 فصيلة الدم</label>
+              <select id="emBloodInput" class="mt-4">
+                <option value="">غير محددة</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+              </select>
+            </div>
+
+            <div class="glass-card-inner">
+              <label class="text-muted" for="emContactNameInput" style="font-size:0.78rem; font-weight:700;">📞 جهة الاتصال للطوارئ</label>
+              <div class="form-row mt-4">
+                <input type="text" id="emContactNameInput" placeholder="الاسم (مثلاً: زوجي)" />
+                <input type="tel" id="emContactPhoneInput" placeholder="رقم الجوال" />
+              </div>
+            </div>
+
+            <div class="glass-card-inner">
+              <label class="text-muted" for="emUrticariaMedsInput" style="font-size:0.78rem; font-weight:700;">💊 أدوية الأرتيكاريا المعتمدة</label>
+              <input type="text" id="emUrticariaMedsInput" class="mt-4" placeholder="مضاد الهيستامين المعتمد والجرعة..." />
+            </div>
+
+            <div class="glass-card-inner">
+              <label class="text-muted" for="emEczemaMedsInput" style="font-size:0.78rem; font-weight:700;">🧴 أدوية ومرطبات الإكزيما المعتمدة</label>
+              <input type="text" id="emEczemaMedsInput" class="mt-4" placeholder="الكريم الطبي / مرطب الحاجز المعتمد..." />
+            </div>
+
+            <div class="glass-card-inner em-span-2">
+              <label class="text-muted" for="emAvoidancesInput" style="font-size:0.78rem; font-weight:700;">⚠️ الممنوعات الطبية والحساسيات</label>
+              <input type="text" id="emAvoidancesInput" class="mt-4" placeholder="الأدوية أو المواد الممنوعة والمسببة للتهيّج..." />
+            </div>
+
+            <div class="glass-card-inner em-span-2">
+              <label class="text-muted" for="emNotesInput" style="font-size:0.78rem; font-weight:700;">📝 ملاحظات طبية سريعة للعيادة أو السفر</label>
+              <input type="text" id="emNotesInput" class="mt-4" placeholder="أي ملاحظة مهمة للطبيب أو الطوارئ..." />
+            </div>
+          </div>
         </article>
       </div>
     </section>

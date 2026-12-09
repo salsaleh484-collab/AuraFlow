@@ -14,7 +14,7 @@ window.AuraSync = (() => {
   const SNAPSHOTS_KEY = 'auraflow_auto_snapshots_v1';
   const MAX_SNAPSHOTS = 5;
   const SNAPSHOT_INTERVAL_MS = 6 * 60 * 60 * 1000; // 6 hours
-  const SCHEMA_VERSION = 15;
+  const SCHEMA_VERSION = 18;
   const DEFAULT_SUPABASE_URL = '';
   const DEFAULT_SUPABASE_KEY = '';
   const SUPABASE_BACKUP_TABLE = 'auraflow_backup';
@@ -204,9 +204,15 @@ window.AuraSync = (() => {
       merged.shoppingWishlist = [];
     }
 
-    // Ensure Reverse Tamara array stays intact
+    // Ensure Reverse Tamara array & Household Budget visibility toggle stay intact
     if (merged.finance && !Array.isArray(merged.finance.reverseTamara)) {
       merged.finance.reverseTamara = base.finance.reverseTamara;
+    }
+    if (merged.finance) {
+      merged.finance.showHouseholdBudget =
+        parsed.finance && typeof parsed.finance.showHouseholdBudget === 'boolean'
+          ? parsed.finance.showHouseholdBudget
+          : false;
     }
 
     // Ensure Comprehensive Household Monthly Budget (`finance.householdBudget`) stays intact across backups & cloud sync (v54 / SCHEMA v12)
@@ -328,7 +334,71 @@ window.AuraSync = (() => {
                 limit: Math.max(0, Number(env.limit) || 0),
                 spent: Math.max(0, Number(env.spent) || 0)
               }))
-          : baseHb.envelopes.map((env) => ({ ...env }))
+          : baseHb.envelopes.map((env) => ({ ...env })),
+        installments: Array.isArray(parsedHb.installments)
+          ? parsedHb.installments
+              .filter((inst) => inst && typeof inst === 'object' && String(inst.name || '').trim())
+              .map((inst, idx) => ({
+                id: inst.id || `inst-${idx + 1}`,
+                name: String(inst.name || '').trim(),
+                monthlyAmount: Math.max(0, Number(inst.monthlyAmount) || 0),
+                totalCount: Math.max(1, parseInt(inst.totalCount, 10) || 1),
+                paidCount: Math.max(0, parseInt(inst.paidCount, 10) || 0)
+              }))
+          : [],
+        jameyaList: Array.isArray(parsedHb.jameyaList)
+          ? parsedHb.jameyaList
+              .filter((jm) => jm && typeof jm === 'object' && String(jm.name || '').trim())
+              .map((jm, idx) => ({
+                id: jm.id || `jm-${idx + 1}`,
+                name: String(jm.name || '').trim(),
+                monthlyAmount: Math.max(0, Number(jm.monthlyAmount) || 0),
+                totalMonths: Math.max(1, parseInt(jm.totalMonths, 10) || 10),
+                paidMonths: Math.max(0, parseInt(jm.paidMonths, 10) || 0),
+                payoutAmount: Math.max(0, Number(jm.payoutAmount) || 0),
+                payoutMonth: typeof jm.payoutMonth === 'string' ? jm.payoutMonth.trim() : '',
+                received: Boolean(jm.received)
+              }))
+          : []
+      };
+    }
+
+    // Ensure Personal Independent Wallet (`finance.personalWallet`) stays intact (v62 / SCHEMA v18)
+    if (base.finance && base.finance.personalWallet) {
+      const parsedPw = (parsed.finance && parsed.finance.personalWallet && typeof parsed.finance.personalWallet === 'object')
+        ? parsed.finance.personalWallet
+        : {};
+      const sanitizeLog = (arr, prefix) =>
+        Array.isArray(arr)
+          ? arr
+              .filter((e) => e && typeof e === 'object' && Number(e.amount) > 0)
+              .map((e, idx) => ({
+                id: e.id || `${prefix}-${idx + 1}`,
+                amount: Math.max(0, Number(e.amount) || 0),
+                note: String(e.note || '').trim(),
+                type: ['add', 'deduct', 'reserve', 'spend'].includes(e.type) ? e.type : 'add',
+                date: typeof e.date === 'string' ? e.date : ''
+              }))
+          : [];
+      const parsedWf = (parsedPw.wardrobeFund && typeof parsedPw.wardrobeFund === 'object') ? parsedPw.wardrobeFund : {};
+      const parsedSf = (parsedPw.socialEventsFund && typeof parsedPw.socialEventsFund === 'object') ? parsedPw.socialEventsFund : {};
+      merged.finance.personalWallet = {
+        allowanceBalance: Math.max(0, Number(parsedPw.allowanceBalance) || 0),
+        allowanceReceivedMonth: typeof parsedPw.allowanceReceivedMonth === 'string' ? parsedPw.allowanceReceivedMonth : '',
+        personalIncomeBalance: Math.max(0, Number(parsedPw.personalIncomeBalance) || 0),
+        personalIncomeLog: sanitizeLog(parsedPw.personalIncomeLog, 'pil'),
+        cashVaultBalance: Math.max(0, Number(parsedPw.cashVaultBalance) || 0),
+        cashVaultLog: sanitizeLog(parsedPw.cashVaultLog, 'cvl'),
+        wardrobeFund: {
+          balance: Math.max(0, Number(parsedWf.balance) || 0),
+          reserved: Math.max(0, Number(parsedWf.reserved) || 0),
+          log: sanitizeLog(parsedWf.log, 'wfl')
+        },
+        socialEventsFund: {
+          balance: Math.max(0, Number(parsedSf.balance) || 0),
+          spent: Math.max(0, Number(parsedSf.spent) || 0),
+          log: sanitizeLog(parsedSf.log, 'sfl')
+        }
       };
     }
 
@@ -408,11 +478,36 @@ window.AuraSync = (() => {
       };
     }
 
-    // Ensure wardrobe arrays (including weekendBag) stay intact
+    // Ensure wardrobe arrays (including outfitEvents & weekendBag) stay intact (v62 / SCHEMA v18)
     if (base.wardrobe) {
       if (!Array.isArray(merged.wardrobe.outfits)) merged.wardrobe.outfits = base.wardrobe.outfits;
       if (!Array.isArray(merged.wardrobe.closetAudit)) merged.wardrobe.closetAudit = base.wardrobe.closetAudit;
       if (!Array.isArray(merged.wardrobe.weekendBag)) merged.wardrobe.weekendBag = base.wardrobe.weekendBag;
+      if (!Array.isArray(merged.wardrobe.outfitEvents)) {
+        merged.wardrobe.outfitEvents = [];
+      } else {
+        merged.wardrobe.outfitEvents = merged.wardrobe.outfitEvents
+          .filter((ev) => ev && typeof ev === 'object' && String(ev.title || '').trim())
+          .map((ev, eIdx) => ({
+            id: ev.id || `oe-${eIdx + 1}`,
+            title: String(ev.title || '').trim(),
+            date: typeof ev.date === 'string' ? ev.date : '',
+            category: ['camp', 'evening', 'dayout', 'formal', 'custom'].includes(ev.category) ? ev.category : 'custom',
+            vibe: typeof ev.vibe === 'string' ? ev.vibe.trim() : 'كاجوال',
+            reservedAmount: Math.max(0, Number(ev.reservedAmount) || 0),
+            pieces: Array.isArray(ev.pieces)
+              ? ev.pieces
+                  .filter((p) => p && typeof p === 'object' && String(p.name || '').trim())
+                  .map((p, pIdx) => ({
+                    id: p.id || `op-${eIdx + 1}-${pIdx + 1}`,
+                    name: String(p.name || '').trim(),
+                    status: p.status === 'owned' ? 'owned' : 'buy',
+                    price: Math.max(0, Number(p.price) || 0),
+                    url: typeof p.url === 'string' ? p.url.trim() : ''
+                  }))
+              : []
+          }));
+      }
     }
 
     // Ensure Coffee & Tea and Home Nature arrays stay intact
@@ -480,10 +575,24 @@ window.AuraSync = (() => {
             }));
     }
 
-    // Ensure Unified Specialist Plans Archive (health.specialistPlansArchive) stays intact across backups & cloud sync (v52 / SCHEMA v10)
+    // Ensure Unified Specialist Plans Archive (health.specialistPlansArchive) & Emergency Medical Card (health.emergencyMedical) stay intact (v62 / SCHEMA v18)
     if (base.health && Array.isArray(base.health.specialistPlansArchive)) {
       const parsedArchive = parsed.health && parsed.health.specialistPlansArchive;
       merged.health.specialistPlansArchive = Array.isArray(parsedArchive) ? parsedArchive : [];
+    }
+    if (base.health && base.health.emergencyMedical) {
+      const parsedEm = (parsed.health && parsed.health.emergencyMedical && typeof parsed.health.emergencyMedical === 'object')
+        ? parsed.health.emergencyMedical
+        : {};
+      merged.health.emergencyMedical = {
+        bloodType: typeof parsedEm.bloodType === 'string' ? parsedEm.bloodType : base.health.emergencyMedical.bloodType,
+        urticariaMeds: typeof parsedEm.urticariaMeds === 'string' ? parsedEm.urticariaMeds : base.health.emergencyMedical.urticariaMeds,
+        eczemaMeds: typeof parsedEm.eczemaMeds === 'string' ? parsedEm.eczemaMeds : base.health.emergencyMedical.eczemaMeds,
+        avoidances: typeof parsedEm.avoidances === 'string' ? parsedEm.avoidances : base.health.emergencyMedical.avoidances,
+        emergencyContactName: typeof parsedEm.emergencyContactName === 'string' ? parsedEm.emergencyContactName : '',
+        emergencyContactPhone: typeof parsedEm.emergencyContactPhone === 'string' ? parsedEm.emergencyContactPhone : '',
+        notes: typeof parsedEm.notes === 'string' ? parsedEm.notes : ''
+      };
     }
     if (base.homeNature) {
       if (!Array.isArray(merged.homeNature.plants)) merged.homeNature.plants = base.homeNature.plants;
@@ -977,6 +1086,36 @@ window.AuraSync = (() => {
           }))
           .filter((x) => x.text);
       }
+
+      // Ensure Home Warranties & Maintenance (`home.warrantiesData`) stays intact (v62 / SCHEMA v18)
+      const parsedWd = (parsedHome.warrantiesData && typeof parsedHome.warrantiesData === 'object') ? parsedHome.warrantiesData : {};
+      merged.home.warrantiesData = {
+        acLastCleaned: typeof parsedWd.acLastCleaned === 'string' ? parsedWd.acLastCleaned : '',
+        acNextDue: typeof parsedWd.acNextDue === 'string' ? parsedWd.acNextDue : '',
+        warranties: Array.isArray(parsedWd.warranties)
+          ? parsedWd.warranties
+              .filter((w) => w && typeof w === 'object' && String(w.device || '').trim())
+              .map((w, idx) => ({
+                id: w.id || `war-${idx + 1}`,
+                device: String(w.device || '').trim(),
+                store: typeof w.store === 'string' ? w.store.trim() : '',
+                purchaseDate: typeof w.purchaseDate === 'string' ? w.purchaseDate : '',
+                expiryDate: typeof w.expiryDate === 'string' ? w.expiryDate : '',
+                note: typeof w.note === 'string' ? w.note.trim() : ''
+              }))
+          : [],
+        technicians: Array.isArray(parsedWd.technicians)
+          ? parsedWd.technicians
+              .filter((t) => t && typeof t === 'object' && String(t.name || '').trim())
+              .map((t, idx) => ({
+                id: t.id || `tech-${idx + 1}`,
+                name: String(t.name || '').trim(),
+                specialty: typeof t.specialty === 'string' ? t.specialty.trim() : '',
+                phone: typeof t.phone === 'string' ? t.phone.trim() : '',
+                note: typeof t.note === 'string' ? t.note.trim() : ''
+              }))
+          : []
+      };
     }
 
     // Preserve `lastCleaned` date on every room task in `roomsSchedule`
@@ -1174,8 +1313,8 @@ window.AuraSync = (() => {
       // Keep legacy reference in sync for backward compatibility
       merged.momStoreTasks = combinedMom;
 
-      if (!Array.isArray(merged.study.coursesList)) {
-        merged.study.coursesList = [];
+      if (!Array.isArray(merged.study.coursesList) || (!merged.study.coursesList.length && !parsedStudy.coursesSeededV63)) {
+        merged.study.coursesList = (base.study.coursesList || []).map((c) => ({ ...c }));
       } else {
         merged.study.coursesList = merged.study.coursesList
           .filter((c) => c && typeof c === 'object' && c.title)
@@ -1186,12 +1325,13 @@ window.AuraSync = (() => {
             platform: String(c.platform || 'أخرى'),
             url: String(c.url || ''),
             duration: String(c.duration || ''),
-            strategyStage: ['audit', 'trial7', 'exam_prep', 'free_flow', 'completed'].includes(c.strategyStage) ? c.strategyStage : 'free_flow',
+            strategyStage: ['audit', 'trial7', 'exam_prep', 'hadaf_exam', 'free_flow', 'completed'].includes(c.strategyStage) ? c.strategyStage : 'free_flow',
             trialStartDate: String(c.trialStartDate || ''),
             progress: Math.max(0, Math.min(100, Number(c.progress) || 0)),
             createdAt: String(c.createdAt || '')
           }));
       }
+      merged.study.coursesSeededV63 = true;
       if (typeof merged.study.coursesTrackFilter !== 'string') merged.study.coursesTrackFilter = 'all';
       if (typeof merged.study.coursesStageFilter !== 'string') merged.study.coursesStageFilter = 'all';
       if (typeof merged.study.momStoreCategoryFilter !== 'string') merged.study.momStoreCategoryFilter = 'all';
@@ -1277,6 +1417,21 @@ window.AuraSync = (() => {
       merged.lateWakeupDate = '';
     }
 
+    // Ensure Milestones & Achievements Archive (`milestonesArchive`) stays intact (v62 / SCHEMA v18)
+    if (!Array.isArray(merged.milestonesArchive)) {
+      merged.milestonesArchive = [];
+    } else {
+      merged.milestonesArchive = merged.milestonesArchive
+        .filter((m) => m && typeof m === 'object' && String(m.title || '').trim())
+        .map((m, idx) => ({
+          id: m.id || `ms-${idx + 1}`,
+          title: String(m.title || '').trim(),
+          date: typeof m.date === 'string' ? m.date : '',
+          category: typeof m.category === 'string' && m.category.trim() ? m.category.trim() : 'إنجاز شخصي',
+          note: typeof m.note === 'string' ? m.note.trim() : ''
+        }));
+    }
+
     merged.v34DataSeeded = true;
     merged.v36DataMigrated = true;
     merged.v39DataMigrated = true;
@@ -1315,13 +1470,17 @@ window.AuraSync = (() => {
     if (st.kitchen && Number(st.kitchen.waterMl) > 0) score += 2;
     if (st.finance && Array.isArray(st.finance.transactions)) score += st.finance.transactions.length * 2;
     if (st.finance && st.finance.householdBudget && typeof st.finance.householdBudget === 'object') {
-      if (Number(st.finance.householdBudget.monthlyIncome) > 0) score += 3;
+      if (Number(st.finance.householdBudget.monthlyIncome) > 0 || Number(st.finance.householdBudget.husbandBaseSalary) > 0) score += 3;
+      if (Array.isArray(st.finance.householdBudget.installments)) score += st.finance.householdBudget.installments.length * 2;
+      if (Array.isArray(st.finance.householdBudget.jameyaList)) score += st.finance.householdBudget.jameyaList.length * 2;
       if (Array.isArray(st.finance.householdBudget.sinkingFunds)) {
         st.finance.householdBudget.sinkingFunds.forEach((sf) => {
           if (sf && Number(sf.savedAmount) > 0) score += 2;
         });
       }
     }
+    if (st.wardrobe && Array.isArray(st.wardrobe.outfitEvents)) score += st.wardrobe.outfitEvents.length * 2;
+    if (Array.isArray(st.milestonesArchive)) score += st.milestonesArchive.length * 2;
     if (st.finance && st.finance.spendingByDay && typeof st.finance.spendingByDay === 'object') {
       score += Object.keys(st.finance.spendingByDay).length * 2;
     }

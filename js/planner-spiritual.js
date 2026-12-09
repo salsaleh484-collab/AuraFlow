@@ -247,31 +247,67 @@
           .join('')
       : '<span class="text-muted">اضغطي (+ فكرة سريعة) لتدوين أفكارك العابرة.</span>';
 
-    // Wardrobe & Makeup Shopping/Renewal summary
+    // Wardrobe & Upcoming Outfit Events Planner Summary (v62)
     const wardBadge = $('#overviewWardrobeSummary');
     const shopRenewBox = $('#overviewShopRenewBox');
     if (App.state.wardrobe) {
+      const outfitEvents = Array.isArray(App.state.wardrobe.outfitEvents) ? App.state.wardrobe.outfitEvents : [];
       const renewals = (App.state.wardrobe.shoppingRenewals || []).filter((r) => !r.purchased);
-      const pendingAudit = (App.state.wardrobe.closetAudit || []).filter((x) => !x.done).length;
+      const allMissingPieces = outfitEvents.reduce((sum, ev) => {
+        return sum + ((ev && Array.isArray(ev.pieces)) ? ev.pieces.filter((p) => p && p.status === 'buy').length : 0);
+      }, 0);
+
       if (wardBadge) {
-        wardBadge.textContent = `${renewals.length} موعد شراء • ${pendingAudit} للجرد`;
-      }
-      if (shopRenewBox) {
-        const sorted = [...renewals].sort((a, b) => (a.date || '9999-12-31').localeCompare(b.date || '9999-12-31'));
-        const next = sorted[0];
-        if (next) {
-          const d = next.date ? daysUntil(next.date) : null;
-          const cd = d === null ? 'قريباً' : d === 0 ? 'اليوم!' : d > 0 ? `بعد ${d} يوم` : `حان وقت التجديد ✨`;
-          shopRenewBox.innerHTML = `
-            <div class="flex-between">
-              <div>
-                <strong>🛍️ ${escapeHtml(next.name)}</strong>
-                <div class="text-muted" style="font-size:0.8rem;">${escapeHtml(next.category)}${next.note ? ` • ${escapeHtml(next.note)}` : ''}</div>
-              </div>
-              <span class="badge badge-gold">${cd}</span>
-            </div>`;
+        if (outfitEvents.length > 0) {
+          wardBadge.textContent = `${outfitEvents.length} مناسبات • ${allMissingPieces} قطع ناقصة`;
         } else {
-          shopRenewBox.textContent = 'لا توجد مواعيد شراء أو تجديد قريبة بعد — أضيفي أول عنصر من قسم الملابس والمكياج 🛍️';
+          const pendingAudit = (App.state.wardrobe.closetAudit || []).filter((x) => !x.done).length;
+          wardBadge.textContent = `${renewals.length} موعد شراء • ${pendingAudit} للجرد`;
+        }
+      }
+
+      if (shopRenewBox) {
+        if (outfitEvents.length > 0) {
+          const sortedEvents = [...outfitEvents].sort((a, b) => (a.date || '9999-12-31').localeCompare(b.date || '9999-12-31'));
+          const upcoming = sortedEvents.find((ev) => !ev.date || daysUntil(ev.date) >= 0) || sortedEvents[0];
+          const d = upcoming.date ? daysUntil(upcoming.date) : null;
+          const cd = d === null ? 'بدون تاريخ' : d === 0 ? 'اليوم! ✨' : d > 0 ? `بعد ${d} يوم` : `منذ ${Math.abs(d)} يوم`;
+          const missingList = (upcoming.pieces || []).filter((p) => p && p.status === 'buy');
+          const ownedCount = (upcoming.pieces || []).filter((p) => p && p.status === 'owned').length;
+          const missingCost = missingList.reduce((s, p) => s + Math.max(0, Number(p.price) || 0), 0);
+          const showShippingWarn = d !== null && d >= 0 && d < 12 && missingList.length > 0;
+          shopRenewBox.innerHTML = `
+            <div class="flex-between" style="gap:8px; flex-wrap:wrap;">
+              <div>
+                <strong>${escapeHtml(upcoming.title)}</strong>
+                <div class="text-muted" style="font-size:0.8rem;">
+                  ${escapeHtml(upcoming.vibe || 'كاجوال')} • ✅ ${ownedCount} متوفر • 🛍️ ${missingList.length} ناقص${missingCost > 0 ? ` (${missingCost.toLocaleString('ar-SA')} ر.س)` : ''}
+                </div>
+              </div>
+              <span class="badge ${showShippingWarn ? 'badge-rose' : 'badge-gold'}">${cd}</span>
+            </div>
+            ${
+              showShippingWarn
+                ? '<div class="oe-shipping-alert mt-8">⏰ يُنصح بإتمام طلب القطع الناقصة الآن لضمان وصول الشحن قبل الموعد</div>'
+                : ''
+            }`;
+        } else {
+          const sorted = [...renewals].sort((a, b) => (a.date || '9999-12-31').localeCompare(b.date || '9999-12-31'));
+          const next = sorted[0];
+          if (next) {
+            const d = next.date ? daysUntil(next.date) : null;
+            const cd = d === null ? 'قريباً' : d === 0 ? 'اليوم!' : d > 0 ? `بعد ${d} يوم` : `حان وقت التجديد ✨`;
+            shopRenewBox.innerHTML = `
+              <div class="flex-between">
+                <div>
+                  <strong>🛍️ ${escapeHtml(next.name)}</strong>
+                  <div class="text-muted" style="font-size:0.8rem;">${escapeHtml(next.category)}${next.note ? ` • ${escapeHtml(next.note)}` : ''}</div>
+                </div>
+                <span class="badge badge-gold">${cd}</span>
+              </div>`;
+          } else {
+            shopRenewBox.textContent = 'لا توجد مناسبات قادمة بعد — أضيفي مناسبتكِ القادمة لتنسيق الأوتفيت وحساب القطع الناقصة 👗✨';
+          }
         }
       }
     }
@@ -1207,12 +1243,86 @@
     };
 
     const COURSE_STAGE_META = {
-      audit: { label: '📚 مرحلة التعلم والمشاهدة المجانية (Audit)', badge: 'badge-sky' },
-      trial7: { label: '⚡ أسبوع التجربة المجانية 7 أيام (اجتياز الاختبارات)', badge: 'badge-peach' },
-      exam_prep: { label: '🧠 التحضير لاختبار قياس / هدف', badge: 'badge-gold' },
-      free_flow: { label: '🌱 تعلم حر بدون ضغط (على راحتي)', badge: 'badge-mint' },
+      audit: { label: '📚 مرحلة التعلم والمشاهدة', badge: 'badge-sky' },
+      trial7: { label: '⚡ أسبوع التجربة المجانية 7 أيام', badge: 'badge-peach' },
+      hadaf_exam: { label: '🏛️ التحضير لاختبار شهادة مدعومة من هدف', badge: 'badge-gold' },
+      exam_prep: { label: '🧠 التحضير لاختبار قياس', badge: 'badge-gold' },
+      free_flow: { label: '🌱 تعلم حر بدون ضغط', badge: 'badge-mint' },
       completed: { label: '🎓 مكتملة ومجتازة بنجاح', badge: 'badge-mint' }
     };
+
+    // v63: Progressive Career & Development Roadmap (`careerRoadmap`)
+    const CAREER_ROADMAP_PHASES = [
+      {
+        num: 'المرحلة 1',
+        badge: 'الآن — أثر فوري في متجر أوراد البنفسج',
+        badgeCls: 'badge-peach',
+        items: [
+          {
+            title: '📸 التصوير والمحتوى البصري (Reels & Canva)',
+            desc: 'تصوير المنتجات ومونتاج مقاطع قصيرة للتسويق وإبراز هوية المتجر.'
+          },
+          {
+            title: '📊 تنظيم تكاليف ومبيعات المتجر بـ Excel',
+            desc: 'حساب التكلفة الفعلية (COGS) وهوامش الربح والتسعير الذكي.'
+          }
+        ]
+      },
+      {
+        num: 'المرحلة 2',
+        badge: 'التحليل والبيانات — ربط المتجر والاقتصاد التطبيقي الزراعي',
+        badgeCls: 'badge-sky',
+        items: [
+          {
+            title: '📈 Power BI & SQL',
+            desc: 'بناء لوحات مؤشرات لمبيعات المتجر وبيانات القطاع الاقتصادي والغذائي.'
+          },
+          {
+            title: '🐍 Python لتحليل البيانات',
+            desc: 'أتمتة التقارير والتحليل المتقدم للبيانات.'
+          }
+        ]
+      },
+      {
+        num: 'المرحلة 3',
+        badge: 'القيادة، الشهادات، والاختبارات الحكومية/المهنية',
+        badgeCls: 'badge-gold',
+        items: [
+          {
+            title: '🏆 إدارة المشاريع (PMP) + 🏛️ دعم الشهادات المهنية في هدف',
+            desc: 'الاستفادة من برنامج دعم هدف لاسترداد رسوم الشهادات المهنية المعتمدة.'
+          },
+          {
+            title: '🧠 اختبار القدرات المعرفية + 🌍 اللغات (STEP، الإنجليزية، التركية)',
+            desc: 'رفع نقاط المفاضلة في جدارات والجهات الحكومية وشبه الحكومية.'
+          }
+        ]
+      }
+    ];
+
+    const roadmapGrid = $('#careerRoadmapGrid');
+    if (roadmapGrid) {
+      roadmapGrid.innerHTML = CAREER_ROADMAP_PHASES.map(
+        (ph) => `
+        <div class="glass-card-inner cr-phase-card">
+          <div class="flex-between mb-8" style="gap:6px; flex-wrap:wrap;">
+            <strong style="font-size:0.95rem;">🧭 ${escapeHtml(ph.num)}</strong>
+            <span class="badge ${ph.badgeCls}">${escapeHtml(ph.badge)}</span>
+          </div>
+          <div class="cr-phase-items">
+            ${ph.items
+              .map(
+                (it) => `
+              <div class="cr-phase-item">
+                <strong style="font-size:0.86rem; display:block;">${escapeHtml(it.title)}</strong>
+                <span class="text-muted" style="font-size:0.78rem;">${escapeHtml(it.desc)}</span>
+              </div>`
+              )
+              .join('')}
+          </div>
+        </div>`
+      ).join('');
+    }
 
     const inferMomAxis = (task) => {
       if (task && task.axis && ['catalog', 'molds', 'photo', 'social', 'launch'].includes(task.axis)) {
@@ -1433,9 +1543,10 @@
 
             <div class="study-course-stage-row">
               <select data-cp-stage-change="${escapeHtml(c.id)}" aria-label="تحديث استراتيجية الدورة">
-                <option value="audit" ${c.strategyStage === 'audit' ? 'selected' : ''}>📚 التعلم والمشاهدة المجانية (Audit)</option>
+                <option value="audit" ${c.strategyStage === 'audit' ? 'selected' : ''}>📚 مرحلة التعلم والمشاهدة</option>
                 <option value="trial7" ${c.strategyStage === 'trial7' ? 'selected' : ''}>⚡ أسبوع التجربة المجانية 7 أيام</option>
-                <option value="exam_prep" ${c.strategyStage === 'exam_prep' ? 'selected' : ''}>🧠 التحضير لاختبار قياس / هدف</option>
+                <option value="hadaf_exam" ${c.strategyStage === 'hadaf_exam' ? 'selected' : ''}>🏛️ التحضير لاختبار شهادة مدعومة من هدف</option>
+                <option value="exam_prep" ${c.strategyStage === 'exam_prep' ? 'selected' : ''}>🧠 التحضير لاختبار قياس</option>
                 <option value="free_flow" ${c.strategyStage === 'free_flow' ? 'selected' : ''}>🌱 تعلم حر بدون ضغط</option>
                 <option value="completed" ${c.strategyStage === 'completed' ? 'selected' : ''}>🎓 مكتملة ومجتازة بنجاح</option>
               </select>
@@ -4234,8 +4345,147 @@
     });
   };
 
+  // =========================================================================
+  // v62: Milestones & Achievements Archive (`state.milestonesArchive`)
+  // =========================================================================
+  let selectedMilestoneFilter = 'all';
+
+  const ensureMilestonesState = () => {
+    if (!Array.isArray(App.state.milestonesArchive)) {
+      App.state.milestonesArchive = [];
+    }
+    return App.state.milestonesArchive;
+  };
+
+  const renderMilestonesArchive = () => {
+    const box = $('#milestonesArchiveList');
+    if (!box) return;
+    const list = ensureMilestonesState();
+    if ($('#milestonesCountBadge')) {
+      $('#milestonesCountBadge').textContent = `${list.length} محطة محفوظة`;
+    }
+    const filtered = list
+      .filter((m) => selectedMilestoneFilter === 'all' || m.category === selectedMilestoneFilter)
+      .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+    box.innerHTML = filtered.length
+      ? filtered
+          .map((m) => {
+            const catIcon = m.category === 'متجر أوراد البنفسج' ? '🕯️' : m.category === 'شهادة' ? '🎓' : m.category === 'صحة وعافية' ? '🌸' : '✨';
+            return `
+        <div class="glass-card-inner ms-card">
+          <div class="flex-between mb-6" style="gap:6px;">
+            <span class="badge badge-gold">${catIcon} ${escapeHtml(m.category)}</span>
+            <div class="flex-gap">
+              ${m.date ? `<span class="text-muted" style="font-size:0.75rem;">📅 ${escapeHtml(m.date)}</span>` : ''}
+              <button type="button" class="btn btn-sm" data-del-ms="${escapeHtml(String(m.id))}" title="حذف">✕</button>
+            </div>
+          </div>
+          <strong style="font-size:0.96rem; display:block;">🏆 ${escapeHtml(m.title)}</strong>
+          ${m.note ? `<p class="text-muted mt-4" style="font-size:0.8rem;">${escapeHtml(m.note)}</p>` : ''}
+        </div>`;
+          })
+          .join('')
+      : '<p class="text-muted" style="font-size:0.83rem;">سجّلي أول محطة جميلة أو إنجاز هذا العام ليبقى ذكرى دافئة تفخرين بها دائماً 🏆✨</p>';
+  };
+
+  const bindMilestonesArchiveEvents = () => {
+    // v63: Seed Career Roadmap Foundational Courses non-destructively (no duplicates, keeps existing courses)
+    if ($('#seedCareerRoadmapCoursesBtn')) {
+      $('#seedCareerRoadmapCoursesBtn').addEventListener('click', (e) => {
+        if (!App.state.study || typeof App.state.study !== 'object') {
+          App.state.study = defaultState().study;
+        }
+        if (!Array.isArray(App.state.study.coursesList)) {
+          App.state.study.coursesList = [];
+        }
+        const defaults = (defaultState().study && defaultState().study.coursesList) || [];
+        const existingTitles = new Set(App.state.study.coursesList.map((c) => String((c && c.title) || '').trim()));
+        const existingIds = new Set(App.state.study.coursesList.map((c) => String((c && c.id) || '').trim()));
+        let addedCount = 0;
+        defaults.forEach((course) => {
+          if (!existingIds.has(course.id) && !existingTitles.has(course.title.trim())) {
+            App.state.study.coursesList.push({ ...course, createdAt: todayISO() });
+            addedCount += 1;
+          }
+        });
+        App.state.study.coursesSeededV63 = true;
+        if (addedCount > 0) {
+          burstSparkles(e.clientX, e.clientY);
+          saveState();
+          renderCareer();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(`🗺️✨ تمت إضافة ${addedCount} دورات من خارطة التعلم المقترحة بدون مساس بدوراتكِ الحالية!`);
+        } else {
+          showToast('✅ جميع دورات خارطة التعلم المقترحة مضافة بالفعل في قائمتكِ ✨');
+        }
+      });
+    }
+
+    if ($('#addMilestoneBtn')) {
+      $('#addMilestoneBtn').addEventListener('click', (e) => {
+        const titleEl = $('#msTitleInput');
+        const catEl = $('#msCategorySelect');
+        const dateEl = $('#msDateInput');
+        const noteEl = $('#msNoteInput');
+        const title = titleEl ? titleEl.value.trim() : '';
+        if (!title) return showToast('اكتبي عنوان المحطة أو الإنجاز أولاً 🏆');
+        const list = ensureMilestonesState();
+        list.unshift({
+          id: `ms-${Date.now()}`,
+          title,
+          category: catEl ? catEl.value : 'إنجاز شخصي',
+          date: (dateEl && dateEl.value) || todayISO(),
+          note: noteEl ? noteEl.value.trim() : ''
+        });
+        if (titleEl) titleEl.value = '';
+        if (dateEl) dateEl.value = '';
+        if (noteEl) noteEl.value = '';
+        burstSparkles(e.clientX, e.clientY);
+        saveState();
+        renderMilestonesArchive();
+        if (App.renderCollapsedCards) App.renderCollapsedCards();
+        showToast(`🏆✨ تم حفظ "${title}" في أرشيف المحطات الجميلة!`);
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const card = e.target.closest('#milestonesArchiveCard');
+      if (!card) return;
+      const filterBtn = e.target.closest('[data-ms-filter]');
+      if (filterBtn) {
+        selectedMilestoneFilter = filterBtn.dataset.msFilter || 'all';
+        $$('#milestonesFilterBar [data-ms-filter]').forEach((b) =>
+          b.classList.toggle('active-state', b.dataset.msFilter === selectedMilestoneFilter)
+        );
+        renderMilestonesArchive();
+        return;
+      }
+      const delBtn = e.target.closest('[data-del-ms]');
+      if (delBtn) {
+        const list = ensureMilestonesState();
+        const idx = list.findIndex((x) => String(x.id) === String(delBtn.dataset.delMs));
+        if (idx >= 0) {
+          const [removed] = list.splice(idx, 1);
+          saveState();
+          renderMilestonesArchive();
+          if (App.renderCollapsedCards) App.renderCollapsedCards();
+          showToast(`🗑️ تم حذف المحطة "${removed.title}"`, {
+            onUndo: () => {
+              list.splice(idx, 0, removed);
+              saveState();
+              renderMilestonesArchive();
+              if (App.renderCollapsedCards) App.renderCollapsedCards();
+            }
+          });
+        }
+      }
+    });
+  };
+
   App.renderOverview = renderOverview;
   App.renderPlanner = renderPlanner;
+  App.renderMilestonesArchive = renderMilestonesArchive;
   App.renderWeeklySchedulePreview = renderWeeklySchedulePreview;
   App.renderCareer = renderCareer;
   App.renderArtStudio = renderArtStudio;
@@ -4250,6 +4500,8 @@
   App.registerRenderer(renderOverview);
   App.registerRenderer(renderNextStepNow);
   App.registerRenderer(renderPlanner);
+  App.registerRenderer(renderMilestonesArchive);
   App.registerRenderer(renderCareer);
   App.registerBinder(bindPlannerSpiritualEvents);
+  App.registerBinder(bindMilestonesArchiveEvents);
 })();

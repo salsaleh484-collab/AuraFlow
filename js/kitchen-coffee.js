@@ -5254,8 +5254,17 @@
       if (el) el.textContent = v;
     });
 
+    const hideUnsuitable = App.state.kitchen ? App.state.kitchen.hideUnsuitableShopping !== false : true;
+    if ($('#toggleHideUnsuitableShopBtn')) {
+      const btn = $('#toggleHideUnsuitableShopBtn');
+      btn.classList.toggle('active-state', hideUnsuitable);
+      btn.setAttribute('aria-pressed', hideUnsuitable ? 'true' : 'false');
+      btn.textContent = hideUnsuitable ? '🛡️ إخفاء غير المناسب لي: مفعّل' : '🛡️ إخفاء غير المناسب لي: متوقف';
+    }
+
     const filtered = groceries
       .filter((g) => activeShopCatFilter === 'all' || inferGroceryCategory(g) === activeShopCatFilter)
+      .filter((g) => !hideUnsuitable || !checkFoodExclusionV64B(g.text))
       .sort((a, b) => (a.done === b.done ? 0 : a.done ? 1 : -1));
 
     listEl.innerHTML = filtered.length
@@ -5278,6 +5287,7 @@
                 <div class="check-text">${escapeHtml(g.text)}</div>
                 <div class="flex-gap mt-4" style="flex-wrap:wrap;">
                   <span class="badge badge-sky" style="font-size:0.72rem;">${catLabel}</span>
+                  ${g.subCat ? `<span class="badge badge-mint" style="font-size:0.7rem;">${escapeHtml(g.subCat)}</span>` : ''}
                   <span class="badge ${g.owner === 'husband' ? 'badge-gold' : 'badge-plum'}" style="font-size:0.72rem;">${ownerLabel}</span>
                   ${safetyInfo ? `<span class="badge ${safetyInfo.cls}" style="font-size:0.72rem;">${safetyInfo.label}</span>` : ''}
                 </div>
@@ -5395,39 +5405,190 @@
     }
   };
 
+  // v64-B: Smart Exclusion Filter (Disliked + Ja'fari Jurisprudence Prohibited) & Smart Auto-Category
+  const EXCLUSION_RULES_V64B = [
+    // Disliked items
+    { re: /(كبد|كبدة)/i, reason: 'من الأصناف التي لا تفضّلينها (الكبدة)', type: 'dislike' },
+    { re: /(شبنت|شبت)/i, reason: 'من الأصناف التي لا تفضّلينها (الشبنت)', type: 'dislike' },
+    { re: /(بازلاء|بازلا|بزاليا)/i, reason: 'من الأصناف التي لا تفضّلينها (البازلاء)', type: 'dislike' },
+    // Ja'fari Jurisprudence Prohibited
+    { re: /(حبار|كاليماري|كلماري|squid|calamari)/i, reason: '⚖️ ممنوع وفق الفقه الجعفري (الحبار / الكاليماري)', type: 'jafari' },
+    { re: /(أخطبوط|اخطبوط|octopus)/i, reason: '⚖️ ممنوع وفق الفقه الجعفري (الأخطبوط)', type: 'jafari' },
+    { re: /(سلطعون|قبقب|كابوريا|سرطان البحر|crab)/i, reason: '⚖️ ممنوع وفق الفقه الجعفري (السلطعون / القبقب)', type: 'jafari' },
+    { re: /(محار|oyster|بلح البحر|mussel)/i, reason: '⚖️ ممنوع وفق الفقه الجعفري (المحار)', type: 'jafari' },
+    { re: /(سمك الجري|الجري|قرموط|سلور|catfish|بدون فلس)/i, reason: '⚖️ ممنوع وفق الفقه الجعفري (سمك الجري / بلا فلس)', type: 'jafari' },
+    { re: /(طحال)/i, reason: '⚖️ ممنوع وفق الفقه الجعفري (الطحال)', type: 'jafari' },
+    { re: /(كلى|كلاوي|كلية)/i, reason: '⚖️ ممنوع وفق الفقه الجعفري (الكلى)', type: 'jafari' },
+    { re: /(أرنب|ارنب|rabbit)/i, reason: '⚖️ ممنوع وفق الفقه الجعفري (لحم الأرنب)', type: 'jafari' },
+    { re: /(فانيليا سائلة|فانيلا سائلة|فانيليا كحول|vanilla extract)/i, reason: '⚖️ ممنوع وفق الفقه الجعفري (الفانيليا السائلة الكحولية)', type: 'jafari' },
+    { re: /(جيلاتين حيواني|جيلاتين غير مذكى|جيلاتين|gelatin)/i, reason: '⚖️ تنبيه فقهي جعفري: الجيلاتين الحيواني غير المذكى ممنوع (تأكدي أنه نباتي/حلال)', type: 'jafari' }
+  ];
+
+  const checkFoodExclusionV64B = (text) => {
+    const clean = String(text || '').trim();
+    if (!clean) return null;
+    for (const rule of EXCLUSION_RULES_V64B) {
+      if (rule.re.test(clean)) return rule;
+    }
+    return null;
+  };
+
+  const detectSmartShopCategoryV64B = (text) => {
+    const t = String(text || '').trim();
+    if (!t) return null;
+    if (/(قطة|قطتي|تراب القطة|رمل|دراي فود|ويت فود|تريت|ليتر|مكافآت قط)/.test(t)) {
+      return { shopCat: 'cat', subLabel: '🐱 مستلزمات القطة' };
+    }
+    if (/(مناديل|معقم|مطهر|كلور|صابون|فيري|منظف|سائل غسيل|ممسحة|اسفنج|ملمع|معطر جو|أكياس قمامة)/.test(t)) {
+      return { shopCat: 'cleaning', subLabel: '🧴 منظفات' };
+    }
+    if (/(صيدلية|بانثينول|كريم|سيروم|غسول وجه|واقي شمس|فيتامين|مكمل|شامبو|مرطب|دواء|مضاد|كمامة|لاصق)/.test(t)) {
+      return { shopCat: 'pharmacy', subLabel: '💊 صيدلية وعناية' };
+    }
+    if (/(قهوة|بن|شاي|ماتشا|أعشاب|بابونج|نعناع|كركديه|عصير|ماء|مياه|سيروب|اسبريسو)/.test(t)) {
+      return { shopCat: 'kitchen', subLabel: '☕ قهوة ومشروبات' };
+    }
+    if (/(دجاج|صدر دجاج|لحم|ستيك|بيض|سلمون|سمك|روبيان|تونة|بروتين|ديك رومي|مفروم)/.test(t)) {
+      return { shopCat: 'kitchen', subLabel: '🍗 بروتين وبحريات' };
+    }
+    if (/(حليب|زبادي|لبنة|جبن|قريش|قشطة|زبدة|كريمة|شيدر|موزاريلا|لبن)/.test(t)) {
+      return { shopCat: 'kitchen', subLabel: '🥛 ألبان' };
+    }
+    if (/(خضار|ورقية|خس|جرجير|سبانخ|خيار|طماطم|بصل|ثوم|بطاطس|جزر|ليمون|فلفل|تفاح|موز|توت|فراولة|أفوكادو|مانجو|فاكهة)/.test(t)) {
+      return { shopCat: 'kitchen', subLabel: '🥬 خضار وفواكه' };
+    }
+    return { shopCat: 'kitchen', subLabel: '🥗 مقاضي المطبخ' };
+  };
+
   const bindShoppingEvents = () => {
-    const addQuickShopItem = (e) => {
+    const showExclusionBanner = (rule, itemText) => {
+      const alertEl = $('#shopExclusionAlert');
+      if (alertEl) {
+        alertEl.innerHTML = `
+          <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+            <div><strong>🚫 تم إيقاف إضافة «${escapeHtml(itemText)}»:</strong> ${escapeHtml(rule.reason)}</div>
+            <button type="button" class="btn btn-sm" id="closeShopExclusionAlertBtn">إغلاق</button>
+          </div>`;
+        alertEl.classList.remove('hidden');
+        const closeBtn = $('#closeShopExclusionAlertBtn');
+        if (closeBtn) closeBtn.addEventListener('click', () => alertEl.classList.add('hidden'));
+      }
+      showToast(`🚫 ${rule.reason}`);
+    };
+
+    const addQuickShopItem = (e, override = null) => {
       const inp = $('#shopQuickItemInput');
-      const text = inp ? inp.value.trim() : '';
+      const text = override ? String(override.text || '').trim() : (inp ? inp.value.trim() : '');
       if (!text) return showToast('🛒 اكتبي اسم الغرض أولاً');
-      const category = ($('#shopQuickCatSelect') && $('#shopQuickCatSelect').value) || 'kitchen';
+
+      const excluded = checkFoodExclusionV64B(text);
+      const hideUnsuitable = App.state.kitchen ? App.state.kitchen.hideUnsuitableShopping !== false : true;
+      if (excluded && hideUnsuitable) {
+        showExclusionBanner(excluded, text);
+        return;
+      }
+
+      const detected = detectSmartShopCategoryV64B(text);
+      const category = (override && override.category) || (detected && detected.shopCat) || ($('#shopQuickCatSelect') && $('#shopQuickCatSelect').value) || 'kitchen';
+      const subCat = (override && override.subCat) || (detected && detected.subLabel) || '';
       const owner = ($('#shopQuickOwnerSelect') && $('#shopQuickOwnerSelect').value) || 'mine';
+
       App.state.kitchen.groceries = App.state.kitchen.groceries || [];
       App.state.kitchen.groceries.unshift({
         id: Date.now() + Math.random(),
         text,
         owner,
         category,
+        subCat,
         done: false
       });
-      if (inp) inp.value = '';
+      if (!override && inp) inp.value = '';
+      if ($('#shopExclusionAlert')) $('#shopExclusionAlert').classList.add('hidden');
+      if ($('#shopAutoCatHint')) $('#shopAutoCatHint').textContent = '✨ التصنيف التلقائي الذكي جاهز: بروتين وبحريات • ألبان • خضار وفواكه • قهوة ومشروبات • القطة • منظفات';
       saveState();
       renderKitchen();
       renderShopping();
       if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
-      showToast(`🛒 تمت إضافة "${text}" إلى المقاضي!`);
+      showToast(`🛒 تمت إضافة "${text}" (${subCat || 'المقاضي'})!`);
     };
 
     if ($('#shopQuickAddBtn')) {
-      $('#shopQuickAddBtn').addEventListener('click', addQuickShopItem);
+      $('#shopQuickAddBtn').addEventListener('click', (e) => addQuickShopItem(e));
     }
     if ($('#shopQuickItemInput')) {
+      $('#shopQuickItemInput').addEventListener('input', (e) => {
+        const val = e.target.value.trim();
+        const hint = $('#shopAutoCatHint');
+        const alertEl = $('#shopExclusionAlert');
+        if (!val) {
+          if (hint) hint.textContent = '✨ التصنيف التلقائي الذكي جاهز: بروتين وبحريات • ألبان • خضار وفواكه • قهوة ومشروبات • القطة • منظفات';
+          if (alertEl) alertEl.classList.add('hidden');
+          return;
+        }
+        const excluded = checkFoodExclusionV64B(val);
+        if (excluded) {
+          if (alertEl) {
+            alertEl.innerHTML = `<strong>⚠️ تنبيه استبعاد فوري:</strong> ${escapeHtml(excluded.reason)}`;
+            alertEl.classList.remove('hidden');
+          }
+        } else if (alertEl) {
+          alertEl.classList.add('hidden');
+        }
+        const det = detectSmartShopCategoryV64B(val);
+        if (det) {
+          if ($('#shopQuickCatSelect')) $('#shopQuickCatSelect').value = det.shopCat;
+          if (hint) hint.textContent = `✨ تم التصنيف تلقائياً: ${det.subLabel}`;
+        }
+      });
       $('#shopQuickItemInput').addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
           e.preventDefault();
           addQuickShopItem(e);
         }
       });
+    }
+
+    // 1-Tap Quick-Add Chips Bar
+    if ($('#shopQuickChipsBar')) {
+      $('#shopQuickChipsBar').addEventListener('click', (e) => {
+        const chip = e.target.closest('[data-quick-shop]');
+        if (!chip) return;
+        const [text, category, subCat] = String(chip.dataset.quickShop).split('|');
+        addQuickShopItem(e, { text, category, subCat });
+      });
+    }
+
+    // Toggle "Hide Unsuitable for Me" Filter
+    if ($('#toggleHideUnsuitableShopBtn')) {
+      $('#toggleHideUnsuitableShopBtn').addEventListener('click', () => {
+        if (!App.state.kitchen) App.state.kitchen = defaultState().kitchen;
+        App.state.kitchen.hideUnsuitableShopping = App.state.kitchen.hideUnsuitableShopping === false;
+        saveState();
+        renderShopping();
+        showToast(
+          App.state.kitchen.hideUnsuitableShopping
+            ? '🛡️ تم تفعيل فلتر «إخفاء غير المناسب لي» (ما تكرهينه + الممنوع في الفقه الجعفري)'
+            : '🔓 تم إيقاف فلتر الإخفاء مؤقتاً'
+        );
+      });
+    }
+
+    // Also guard Pantry Free-Text Auto-Add with Ja'fari/Disliked Exclusion Check
+    if ($('#pantryAutoAddBtn')) {
+      $('#pantryAutoAddBtn').addEventListener('click', (e) => {
+        const inp = $('#pantryAutoInput');
+        const raw = (inp && inp.value || '').trim();
+        if (!raw) return;
+        const hideUnsuitable = App.state.kitchen ? App.state.kitchen.hideUnsuitableShopping !== false : true;
+        if (!hideUnsuitable) return;
+        const parts = raw.split(/[،,]+/).map((s) => s.trim()).filter(Boolean);
+        const blocked = parts.find((p) => checkFoodExclusionV64B(p));
+        if (blocked) {
+          const rule = checkFoodExclusionV64B(blocked);
+          e.stopImmediatePropagation();
+          showToast(`🚫 تم منع إضافة «${blocked}» للمخزون: ${rule.reason}`);
+        }
+      }, true);
     }
 
     if ($('#shopCategoryFilterBar')) {

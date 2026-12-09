@@ -1,35 +1,35 @@
 # الكود المصدري الكامل لمشروع AuraFlow
 
-يحتوي هذا الملف المرجعي الموحّد على **الكود المصدري الكامل والمحدّث** لجميع ملفات مشروع **AuraFlow** بصيغته الحية الحالية (الإصدار **v63** / `SCHEMA_VERSION = 18`) بعد تحديث وترتيب **«🗺️ خارطة مساري المهني والتطويري»** (`#careerRoadmapCard`) داخل تبويب **«🎓 أكاديميتي»** بـ 3 مراحل متدرجة (المتجر ← التحليل والبيانات والاقتصاد التطبيقي الزراعي ← القيادة والشهادات المدعومة من هدف والقدرات واللغات)، وإضافة الدورات التأسيسية الـ 7 المرتبة في `study.coursesList` مع زر **«✨ تعبئة خارطة التعلم المقترحة»** غير الإتلافي، وتحديث الكاش إلى `auraflow-cache-v63` دون أي اختصار أو حذف.
+يحتوي هذا الملف المرجعي الموحّد على **الكود المصدري الكامل والمحدّث** لجميع ملفات مشروع **AuraFlow** بصيغته الحية الحالية (الإصدار **v64-C** / `SCHEMA_VERSION = 18`) بعد إضافة **«🥤 مُحضّر مشروب الإلكتروليتات الذكي»** بحجم قارورة مرن (350 / 500 / 750 / 1000 مل + إدخال حر) وحساب تلقائي للملح الخشن والأعشاب والليمون والعسل والبدائل مع زر النسخ والإضافة لمكتبتي (مشروباتي)، وإضافة **«🪜 سُلّم التدرّج (4 مراحل) للبلانك والبوش أب»** مع قاعدة التنفس لمنع انقطاع النفس، وتقسيم بطاقة **«🔥 عادات تسريع الحرق»** إلى 3 مراحل تفاعلية (**قبل / أثناء / بعد التمرين**)، وتحديث الكاش إلى `auraflow-cache-v64-C`.
 
 - **عدد ملفات الكود المضمّنة:** 11 ملفاً
-- **إجمالي عدد الأسطر:** 45802 سطر
-- **الحجم الإجمالي للأكواد:** 2035.1 كيلوبايت
+- **إجمالي عدد الأسطر:** 50017 سطر
+- **الحجم الإجمالي للأكواد:** 2224.8 كيلوبايت
 - **ملاحظة:** الملفات الرسومية الثنائية (`icon-192.png`، `icon-512.png`، `icon-light.png`) وملف إعدادات Git (`.gitattributes`) غير مضمّنة كنص برمجي.
 
 ## فهرس المحتويات
 
 | # | اسم الملف ومساره | الوصف | عدد الأسطر | الحجم |
 |---:|---|---|---:|---:|
-| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق (ترقية v63: إضافة بطاقة «🗺️ خارطة مساري المهني والتطويري» #careerRoadmapCard القابلة للطيّ مع زر تعبئة خارطة التعلم المقترحة #seedCareerRoadmapCoursesBtn وخيار حالة شهادة مدعومة من هدف في تبويب أكاديميتي، مع جميع ترقيات v62: زر تبديل ميزانية البيت، مخطط الأوتفيت، المحفظة المستقلة، البطاقة الطبية، الضمانات، وأرشيف المحطات) | 5819 | 368.42 KB |
-| 2 | [`styles.css`](#2-stylescss) | تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات v63/v62: شبكة المراحل الثلاث المتدرجة .cr-phases-grid ومسافة أيقونة الطيّ العلوية اليسرى لـ #careerRoadmapCard، توحيد ارتفاعات البطاقات align-items: stretch، تنسيقات قسمي المالية المتوازنين، مخطط الأوتفيت، البطاقة الطبية، الضمانات، وأرشيف المحطات | 9569 | 209.97 KB |
-| 3 | [`js/core.js`](#3-jscorejs) | النواة الأساسية للتطبيق، الحالة الافتراضية v63 (إضافة الدورات التأسيسية الـ 7 المرتبة حسب الأولوية داخل study.coursesList وتسجيل #careerRoadmapCard في COLLAPSIBLE_CARD_IDS وملخصات الطيّ الحية، بجانب جميع حالات v62) | 4378 | 197.44 KB |
-| 4 | [`js/planner-spiritual.js`](#4-jsplanner-spiritualjs) | المخطط اليومي والأسبوعي وأكاديميتي — ترقية v63: بناء خارطة المسار المهني والتطويري المتدرجة بـ 3 مراحل (المتجر ← البيانات والاقتصاد التطبيقي الزراعي ← القيادة وهدف والقدرات واللغات) مع زر «✨ تعبئة خارطة التعلم المقترحة» غير الإتلافي وحالة شهادة مدعومة من هدف hadaf_exam، بجانب أرشيف المحطات ومواقيت الصلاة | 4507 | 205.03 KB |
-| 5 | [`js/home-finance.js`](#5-jshome-financejs) | إدارة البيت والقطة والمالية — زر التبديل السريع لإظهار محفظتي الخاصة فقط أو الميزانيتين معاً، عدّادات الأقساط الذكية والجمعيات بدورة كاملة والموزّع الذكي التلقائي Auto-Allocator بدون أرقام سالبة، المحفظة الخاصة المستقلة، وسجل الضمانات وصيانة البيت #homeWarrantiesCard | 4379 | 204.45 KB |
-| 6 | [`js/kitchen-coffee.js`](#6-jskitchen-coffeejs) | المطبخ، جداول الوجبات، منظّم خطة الأخصائي والتجهيز المسبق، مكتبتي التفاعلية، فاحص المكونات الذكي المزدوج ضد مهيّجات الأرتيكاريا والإكزيما كلٌ على حدة، وعرض شارات الأمان في قائمة المقاضي | 7400 | 345.65 KB |
-| 7 | [`js/health-lifestyle.js`](#7-jshealth-lifestylejs) | الصحة والمكملات والعناية — مخطط الأوتفيت وتنسيق المناسبات القادمة #outfitEventsCard (قوالب جاهزة، عدّاد الشحن الذكي، حساب القطع الناقصة فقط، والحجز من صندوق الملابس)، وبطاقة الطوارئ والملف الطبي المختصر #emergencyMedicalCard | 6841 | 325.55 KB |
+| 1 | [`index.html`](#1-indexhtml) | الهيكل الرئيسي وواجهات التطبيق (ترقية v64-C: مُحضّر مشروب الإلكتروليتات الذكي #electrolyteMixerCard بحجم قارورة مرن والبدائل، سُلّم التدرّج 4 مراحل للبلانك والبوش أب #pushupPlankLadderCard مع قاعدة التنفس، وتقسيم عادات تسريع الحرق إلى قبل وأثناء وبعد التمرين) | 6129 | 393.78 KB |
+| 2 | [`styles.css`](#2-stylescss) | تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات v64-C/v64-B/v64-A الكاملة | 10816 | 238.22 KB |
+| 3 | [`js/core.js`](#3-jscorejs) | النواة الأساسية للتطبيق، الحالة الافتراضية v64-C (إعدادات مُحضّر الإلكتروليتات، مستويات سُلّم البوش أب والبلانك، وعادات قبل/أثناء/بعد التمرين) | 4762 | 214.87 KB |
+| 4 | [`js/planner-spiritual.js`](#4-jsplanner-spiritualjs) | المخطط اليومي والأسبوعي والعبادات والفقه الجعفري وأكاديميتي ومسارات التطوير | 4503 | 204.92 KB |
+| 5 | [`js/home-finance.js`](#5-jshome-financejs) | إدارة البيت والقطة والمالية، وتبويب أجهزتي #tab-devices، ولوحة التنظيف الشاملة #cleaningScheduleCard، وتذكير جرد الملابس الذكي | 5095 | 237.63 KB |
+| 6 | [`js/kitchen-coffee.js`](#6-jskitchen-coffeejs) | المطبخ، جداول الوجبات، الساوردو والمخزون، القهوة والأعشاب، ومكتبتي التفاعلية، والإضافة السريعة للمقاضي والمخزون مع التصنيف التلقائي وفلتر الاستبعاد | 7561 | 355.52 KB |
+| 7 | [`js/health-lifestyle.js`](#7-jshealth-lifestylejs) | الصحة والمكملات والعناية واللياقة — ترقية v64-C: مُحضّر مشروب الإلكتروليتات الذكي مع الحساب النسبي والنسخ والإضافة لمكتبتي (مشروباتي)، سُلّم التدرّج (4 مراحل) للبوش أب والبلانك، وعادات قبل/أثناء/بعد التمرين | 8143 | 395.72 KB |
 | 8 | [`spiritual-data.js`](#8-spiritual-datajs) | بيانات التقويم الهجري الثلاثي، الأدعية والزيارات والأذكار، السور القصيرة، الدليل الفقهي الجعفري المختصر، والمناسبات الدينية | 959 | 90.07 KB |
-| 9 | [`sync.js`](#9-syncjs) | طبقة التخزين المحلي والمزامنة (SCHEMA_VERSION = 18)، دعم تهيئة الدورات التأسيسية الـ 7 تلقائياً عند فراغ coursesList وحفظ حالة hadaf_exam وجميع حقول v63/v62 بأمان تام دون حذف أي سجل قديم | 1864 | 86.33 KB |
-| 10 | [`sw.js`](#10-swjs) | ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v63) | 59 | 1.48 KB |
-| 11 | [`manifest.json`](#11-manifestjson) | إعدادات تطبيق الويب التقدمي (PWA Manifest) والأيقونات | 27 | 0.76 KB |
+| 9 | [`sync.js`](#9-syncjs) | طبقة التخزين المحلي والمزامنة مع Supabase (SCHEMA_VERSION = 18 محفوظة بالكامل) مع دمج غير إتلافي لكافة حقول v64-C/v64-B/v64-A | 1962 | 91.8 KB |
+| 10 | [`sw.js`](#10-swjs) | ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v64-C) | 59 | 1.48 KB |
+| 11 | [`manifest.json`](#11-manifestjson) | إعدادات تطبيق الويب التقدمي (PWA Manifest) والأيقونات (الإصدار v64-C) | 28 | 0.8 KB |
 
 ---
 
 ## 1. index.html
 
 - **المسار:** `index.html`
-- **الوصف:** الهيكل الرئيسي وواجهات التطبيق (ترقية v63: إضافة بطاقة «🗺️ خارطة مساري المهني والتطويري» #careerRoadmapCard القابلة للطيّ مع زر تعبئة خارطة التعلم المقترحة #seedCareerRoadmapCoursesBtn وخيار حالة شهادة مدعومة من هدف في تبويب أكاديميتي، مع جميع ترقيات v62: زر تبديل ميزانية البيت، مخطط الأوتفيت، المحفظة المستقلة، البطاقة الطبية، الضمانات، وأرشيف المحطات)
-- **عدد الأسطر:** 5819 سطر | **الحجم:** 368.42 KB
+- **الوصف:** الهيكل الرئيسي وواجهات التطبيق (ترقية v64-C: مُحضّر مشروب الإلكتروليتات الذكي #electrolyteMixerCard بحجم قارورة مرن والبدائل، سُلّم التدرّج 4 مراحل للبلانك والبوش أب #pushupPlankLadderCard مع قاعدة التنفس، وتقسيم عادات تسريع الحرق إلى قبل وأثناء وبعد التمرين)
+- **عدد الأسطر:** 6129 سطر | **الحجم:** 393.78 KB
 
 ```html
 <!DOCTYPE html>
@@ -121,55 +121,65 @@
   <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
   <div class="app-shell">
-    <!-- ==================== 1. SMART HEADER ==================== -->
+    <!-- ==================== 1. SMART HEADER (v64-A) ==================== -->
     <header class="glass-card featured smart-header">
       <div class="header-top-row">
         <div class="brand-wrap">
           <img src="./icon-light.png" alt="AuraFlow" class="brand-icon" />
           <div>
-            <h1 class="brand-title">AuraFlow</h1>
+            <div class="brand-title-row">
+              <h1 class="brand-title">AuraFlow</h1>
+              <span class="app-version-pill" id="appVersionBadge">v64-C</span>
+            </div>
             <p class="brand-subtitle" id="todayGreeting">مساحتكِ اللطيفة للتوازن والإنجاز بهدوء ✨</p>
           </div>
         </div>
 
+        <!-- 4 Quick Action Icons Only (🔍, 🎯, ☀️/🌒, ⋯ More Menu) -->
         <div class="header-actions header-quick-actions">
-          <!-- Quick Search (Ctrl+K) -->
-          <button type="button" class="btn header-icon-btn btn-gold" id="openQuickSearchBtn" data-tooltip="بحث سريع في التطبيق" aria-label="بحث سريع في التطبيق">
+          <button type="button" class="btn header-icon-btn btn-gold" id="openQuickSearchBtn" data-tooltip="بحث سريع في التطبيق (Ctrl+K)" aria-label="بحث سريع في التطبيق">
             🔍
           </button>
 
-          <!-- Focus Mode Toggle -->
           <button type="button" class="btn header-icon-btn btn-sky" id="focusModeBtn" data-tooltip="وضع التركيز العميق" aria-label="وضع التركيز العميق">
             🎯
           </button>
 
-          <!-- Random 10-Min Step Picker -->
-          <button type="button" class="btn header-icon-btn btn-plum" id="randomStepBtn" data-tooltip="محتارة؟ اختر لي خطوة" aria-label="محتارة؟ اختر لي خطوة">
-            🎲
-          </button>
-
-          <!-- End-of-Day Review Button -->
-          <button type="button" class="btn header-icon-btn btn-peach" id="openEodReviewBtn" data-tooltip="تقييم اليوم والمساء" aria-label="تقييم اليوم والمساء">
-            🌙
-          </button>
-
-          <!-- Dual Theme Switcher (Pastel / Dark Pastel) -->
           <button type="button" class="btn header-icon-btn btn-gold" id="themeToggleBtn" data-tooltip="تبديل المظهر (باستيل / دارك باستيل)" aria-label="تبديل المظهر">
             <span id="themeToggleIcon">☀️</span>
           </button>
 
-          <!-- Compact Al-Ahsa Weather & Atmosphere Pill -->
-          <button type="button" class="btn header-weather-pill btn-sky" id="atmosphereToggleBtn" data-tooltip="طقس الأحساء التلقائي" aria-label="طقس الأحساء التلقائي">
-            <span id="weatherBadge">🌤️ 24°</span>
-          </button>
-
-          <!-- Cloud Sync & Settings -->
-          <button type="button" class="btn header-icon-btn settings-btn-wrap" id="openSyncModalBtn" data-tooltip="الإعدادات والمزامنة السحابية" aria-label="الإعدادات والمزامنة السحابية">
-            <span class="sync-dot" id="syncStatusDot"></span>
-            <span>⚙️</span>
-            <span class="backup-alert-dot hidden" id="backupAlertDot"></span>
-          </button>
-          <button type="button" class="btn header-icon-btn btn-mint hidden" id="installPwaBtn" data-tooltip="تثبيت التطبيق" aria-label="تثبيت التطبيق">📲</button>
+          <!-- Quick More Menu (⋯) -->
+          <div class="header-more-wrap" id="headerMoreMenuWrap">
+            <button type="button" class="btn header-icon-btn settings-btn-wrap" id="headerMoreMenuBtn" data-tooltip="المزيد (خطوة سريعة، المساء، الطقس، الإعدادات)" aria-label="قائمة المزيد" aria-expanded="false" aria-haspopup="menu">
+              <span class="sync-dot" id="syncStatusDot"></span>
+              <span class="more-dots-glyph">⋯</span>
+              <span class="backup-alert-dot hidden" id="backupAlertDot"></span>
+            </button>
+            <div class="header-more-dropdown hidden" id="headerMoreDropdown" role="menu" aria-label="قائمة المزيد السريعة">
+              <button type="button" class="header-more-item" id="randomStepBtn" role="menuitem">
+                <span class="hmi-icon">🎲</span>
+                <span class="hmi-text">اختر لي خطوة (10 د)</span>
+              </button>
+              <button type="button" class="header-more-item" id="openEodReviewBtn" role="menuitem">
+                <span class="hmi-icon">🌙</span>
+                <span class="hmi-text">تقييم المساء واليوم</span>
+              </button>
+              <button type="button" class="header-more-item" id="atmosphereToggleBtn" role="menuitem">
+                <span class="hmi-icon">🌤️</span>
+                <span class="hmi-text">طقس الأحساء: <strong id="weatherBadge">🌤️ 24°</strong></span>
+              </button>
+              <div class="header-more-divider" role="separator"></div>
+              <button type="button" class="header-more-item" id="openSyncModalBtn" role="menuitem">
+                <span class="hmi-icon">⚙️</span>
+                <span class="hmi-text">الإعدادات والمزامنة السحابية</span>
+              </button>
+              <button type="button" class="header-more-item hidden" id="installPwaBtn" role="menuitem">
+                <span class="hmi-icon">📲</span>
+                <span class="hmi-text">تثبيت التطبيق على الجهاز</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -198,30 +208,33 @@
         <span class="udb-item udb-lunar" id="moonScorpioBadge" data-tooltip="الحالة الفلكية اليومية (القمر في العقرب والأيام البيض)">✨ يوم هادئ فلكياً</span>
       </div>
 
-      <div class="header-controls-row">
-        <!-- Weekly Mode Toggle -->
-        <div class="control-group">
-          <div class="segmented-control" role="group" aria-label="الوضع الأسبوعي">
-            <button type="button" class="seg-btn active" id="modeAchievementBtn" data-weekmode="achievement">
-              ✨ وضع الإنجاز (الأحد - الخميس)
-            </button>
-            <button type="button" class="seg-btn" id="modeHusbandBtn" data-weekmode="husband">
-              🤍 وضع تواجد زوجي / الويكند
-            </button>
-          </div>
+      <!-- Row 2: Compact Mode Dropdowns + Energy Indicator -->
+      <div class="header-controls-row header-controls-v64">
+        <div class="header-select-group">
+          <label class="header-select-wrap" for="weekModeSelect" title="الوضع الأسبوعي">
+            <span class="header-select-label">الوضع:</span>
+            <select id="weekModeSelect" class="header-select" aria-label="الوضع الأسبوعي">
+              <option value="achieve">✨ إنجاز</option>
+              <option value="husband">🤍 تواجد زوجي</option>
+              <option value="family_visit">🏡 زيارة أهلي</option>
+            </select>
+          </label>
+
+          <label class="header-select-wrap" for="dailyStatusSelect" title="الحالة اليومية">
+            <span class="header-select-label">الحالة:</span>
+            <select id="dailyStatusSelect" class="header-select" aria-label="الحالة اليومية">
+              <option value="normal">⚡ يوم عادي</option>
+              <option value="rest">🐼 راحة</option>
+              <option value="late_wake">😴 استيقاظ متأخر</option>
+            </select>
+          </label>
         </div>
 
-        <!-- Daily Energy + Compact Daily Mode Pills -->
         <div class="control-group control-group-energy">
-          <span class="text-muted">طاقتي اليوم:</span>
+          <span class="text-muted energy-label">طاقتي:</span>
           <button type="button" class="btn btn-sm energy-btn" data-energy="low">🔋 منخفضة</button>
           <button type="button" class="btn btn-sm energy-btn active-state" data-energy="medium">⚡ متوسطة</button>
           <button type="button" class="btn btn-sm energy-btn" data-energy="high">🔥 عالية</button>
-        </div>
-        <div class="control-group daily-modes-group" role="group" aria-label="الأوضاع اليومية">
-          <button type="button" class="btn btn-sm btn-mint daily-mode-pill" id="restDayBtn">🐼🌿 يوم راحة إجبارية</button>
-          <button type="button" class="btn btn-sm btn-peach daily-mode-pill" id="familyVisitBtn">🏡 زيارة بيت أهلي</button>
-          <button type="button" class="btn btn-sm btn-sky daily-mode-pill" id="lateWakeupBtn">😴 استيقاظ متأخر</button>
         </div>
       </div>
     </header>
@@ -244,9 +257,18 @@
     </div>
 
     <div class="mode-banner family-visit-banner" id="familyVisitBanner">
-      <div class="mode-banner-text">
-        <span>🏡🤍</span>
-        <span>وضع زيارة بيت أهلي مفعّل 🏡🤍 — تم إخفاء مهام تنظيف الشقة والطبخ الثقيل لتستمتعي بوقتكِ مع أهلكِ، مع إبقاء مهامكِ الأساسية (الصلوات، المكملات، الماء، والأسنان).</span>
+      <div class="mode-banner-text" style="flex-direction:column; align-items:flex-start; gap:8px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span>🏡🤍</span>
+          <span>وضع زيارة أهلي مفعّل 🏡🤍 — تم إخفاء تنظيف الشقة وجدول الغرف الـ 7 والطبخ الثقيل، وإبراز أولوياتكِ مع أهلكِ:</span>
+        </div>
+        <div class="family-visit-focus-chips">
+          <button type="button" class="btn btn-sm btn-mint" data-goto="daily" data-goto-subtab="routine">🌸 الروتين الشخصي</button>
+          <button type="button" class="btn btn-sm btn-sky" data-goto="health" data-goto-subtab="supplements">💊 المكملات</button>
+          <button type="button" class="btn btn-sm btn-gold" data-goto="health" data-goto-subtab="fitness">💪 التمارين</button>
+          <button type="button" class="btn btn-sm btn-plum" data-goto="academy" data-goto-subtab="mom_store">🕯️ متجر أوراد البنفسج مع أمي</button>
+          <button type="button" class="btn btn-sm btn-peach" data-goto="health" data-goto-subtab="inbody">🩺 موعد الأخصائية</button>
+        </div>
       </div>
       <button type="button" class="btn btn-sm btn-peach" id="endFamilyVisitBtn">إنهاء وضع الزيارة</button>
     </div>
@@ -277,28 +299,27 @@
       <div class="low-energy-savers-content">
         <div class="flex-between" style="flex-wrap:wrap; gap:8px; width:100%;">
           <strong>🔋⚡ طاقتكِ منخفضة اليوم — إليكِ منقذات الـ 5 دقائق (بديل الأكل الجاهز):</strong>
-          <button type="button" class="btn btn-sm btn-mint" data-goto="kitchen">🧊 فتح دليل التجهيز السريع</button>
+          <button type="button" class="btn btn-sm btn-mint" data-goto="kitchen" data-goto-subtab="meals">🧊 فتح دليل التجهيز السريع</button>
         </div>
         <div class="low-energy-savers-chips" id="lowEnergySaversChips"></div>
       </div>
     </div>
 
-    <!-- ==================== NAVIGATION TABS (9 PRIORITY TABS) ==================== -->
+    <!-- ==================== NAVIGATION TABS (9 MAIN TABS — v64-A) ==================== -->
     <nav class="nav-tabs" id="mainNav" aria-label="أقسام التطبيق">
-      <button type="button" class="nav-tab active" data-tab="overview">✨ لوحتي</button>
-      <button type="button" class="nav-tab" data-tab="planner">🗓️ مخططي وروحي</button>
-      <button type="button" class="nav-tab" data-tab="kitchen">🍽️ مطبخي ومشروباتي</button>
-      <button type="button" class="nav-tab" data-tab="shopping">🛒 مشترياتي والمقاضي</button>
+      <button type="button" class="nav-tab active" data-tab="dashboard">✨ لوحتي</button>
+      <button type="button" class="nav-tab" data-tab="daily">🗓️ يومي وروحي</button>
+      <button type="button" class="nav-tab" data-tab="kitchen">🍽️ مطبخي ومقاضيي</button>
       <button type="button" class="nav-tab" data-tab="library">📚 مكتبتي</button>
       <button type="button" class="nav-tab" data-tab="health">🌸 صحتي وجمالي</button>
       <button type="button" class="nav-tab" data-tab="home">🏡 بيتي وقطتي</button>
-      <button type="button" class="nav-tab work-only" data-tab="career">🎓 أكاديميتي ومسارات التطوير</button>
+      <button type="button" class="nav-tab" data-tab="devices">🔌 أجهزتي</button>
       <button type="button" class="nav-tab" data-tab="finance">💰 ماليتي</button>
-      <button type="button" class="nav-tab" data-tab="vault">✨ خزنتي وأناقتي</button>
+      <button type="button" class="nav-tab work-only" data-tab="academy">🎓 أكاديميتي وتطويري</button>
     </nav>
 
     <!-- ==================== TAB 0: BENTO OVERVIEW ==================== -->
-    <section class="section-view active" id="tab-overview">
+    <section class="section-view active" id="tab-dashboard">
       <!-- 1. Top Command Strip: Wide Next Step Now (Right) + Compact Next Prayer Pill (Left) -->
       <div class="overview-top-command-strip mb-12">
         <article class="next-step-now-bar glass-card featured" id="nextStepNowBar" aria-live="polite">
@@ -601,7 +622,7 @@
         </article>
 
         <!-- Row 4: 2 Equal Columns (Quick Ideas + Wardrobe & Makeup) -->
-        <article class="glass-card span-6 focus-secondary" data-overview-widget="ideas">
+        <article class="glass-card span-12 focus-secondary" data-overview-widget="ideas">
           <div class="card-head">
             <div>
               <h2 class="card-title">💡 أفكاري السريعة المحفوظة</h2>
@@ -612,25 +633,7 @@
           <div id="ideasListPreview" class="flex-gap"></div>
         </article>
 
-        <article class="glass-card span-6 focus-secondary" data-overview-widget="wardrobe">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">👗✨ مخطط الأوتفيت والمناسبات القادمة</h2>
-              <p class="card-sub">تنسيق اللوك الكامل، عدّاد الشحن الذكي، وحساب القطع الناقصة</p>
-            </div>
-            <button type="button" class="btn btn-sm" data-goto="health">المخطط الكامل ←</button>
-          </div>
-          <div class="glass-card-inner mb-8" id="overviewShopRenewBox">
-            لا توجد مناسبات قادمة بعد — أضيفي مناسبتكِ القادمة لتنسيق الأوتفيت وحساب القطع الناقصة 👗✨
-          </div>
-          <div class="flex-between" style="flex-wrap:wrap; gap:6px;">
-            <div class="flex-gap">
-              <button type="button" class="btn btn-sm btn-gold" data-goto="health" data-focus-card="outfitEventsCard">+ إضافة مناسبة وأوتفيت</button>
-              <button type="button" class="btn btn-sm" data-goto="vault">🛍️ خزنتي</button>
-            </div>
-            <span class="badge badge-plum" id="overviewWardrobeSummary">0 مناسبات • 0 قطع ناقصة</span>
-          </div>
-        </article>
+        
 
         <!-- Row 5: Full-Width Bottom Bar (Google AI Mode Hub) -->
         <article class="glass-card featured span-12 ai-bar focus-secondary" data-overview-widget="aiBar">
@@ -663,10 +666,15 @@
     </section>
 
     <!-- ==================== TAB 1: PLANNER & SPIRITUAL (مخططي وروحي) ==================== -->
-    <section class="section-view" id="tab-planner">
+    <section class="section-view" id="tab-daily">
+      <div class="sub-tabs-bar" data-subtabs-for="daily" role="tablist" aria-label="أقسام يومي وروحي">
+        <button type="button" class="sub-tab-btn active" data-subtab-target="routine" role="tab" aria-selected="true">📋 روتيني ومهامي</button>
+        <button type="button" class="sub-tab-btn" data-subtab-target="worship" role="tab" aria-selected="false">🕌 العبادات والأدعية</button>
+        <button type="button" class="sub-tab-btn" data-subtab-target="goals" role="tab" aria-selected="false">🎯 أهدافي وإلهامي</button>
+      </div>
       <div class="bento-grid">
         <!-- Al-Ahsa Prayer Times (Ja'fari) & 5 Daily Prayers Tracker -->
-        <article class="glass-card featured span-12 prayer-times-card" id="prayerTimesCard">
+        <article class="glass-card featured span-12 prayer-times-card" id="prayerTimesCard" data-subtab="worship">
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="spiritual-emblem">🕋</div>
@@ -696,7 +704,7 @@
         </article>
 
         <!-- Spiritual Daily Card: النفحات اليومية والأدعية والمناسبات الدينية (مرتبطة بالتقويم الجعفري) -->
-        <article class="glass-card featured span-12 spiritual-card" id="spiritualDailyCard" data-occasion="normal">
+        <article class="glass-card featured span-12 spiritual-card" id="spiritualDailyCard" data-occasion="normal" data-subtab="worship">
           <div class="card-head spiritual-card-head">
             <div class="card-title-wrap">
               <div class="spiritual-emblem" id="spiritualEmblem">🕌</div>
@@ -779,7 +787,7 @@
         </article>
 
         <!-- Ja'fari Fiqh Guidelines Card: ضوابط الحلال والمكروهات (وفق الفقه الجعفري) -->
-        <article class="glass-card featured span-12 fiqh-card" id="jafariFiqhCard">
+        <article class="glass-card featured span-12 fiqh-card" id="jafariFiqhCard" data-subtab="worship">
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="spiritual-emblem">⚖️</div>
@@ -845,7 +853,7 @@
         </article>
 
         <!-- Weekly Schedule Preview (Sunday - Saturday) -->
-        <article class="glass-card featured span-12 weekly-preview-card" id="weeklySchedulePreviewCard">
+        <article class="glass-card featured span-12 weekly-preview-card" id="weeklySchedulePreviewCard" data-subtab="routine">
           <div class="card-head">
             <div>
               <h2 class="card-title">📅 مستعرض جداول الأسبوع (الأحد – السبت)</h2>
@@ -862,7 +870,7 @@
         </article>
 
         <!-- Flexible Daily Routine, Supplements & Medical Reminders -->
-        <article class="glass-card featured span-12 daily-routine-card" id="dailyRoutineCard">
+        <article class="glass-card featured span-12 daily-routine-card" id="dailyRoutineCard" data-subtab="routine">
           <div class="card-head">
             <div>
               <h2 class="card-title">🌸 روتيني اليومي المرن والمكملات</h2>
@@ -885,6 +893,9 @@
             </div>
             <div class="quick-habit-pills-row" id="quickHabitPillsBar" role="group" aria-label="كبسولات الإنجاز السريع"></div>
           </div>
+
+          <!-- v64-B: Smart Today's Specialist Products Strip (Filtered by Day of Week + Auto -1 Decrement) -->
+          <div class="glass-card-inner mb-12 specialist-today-strip hidden" id="dailySpecialistTodayStrip"></div>
 
           <div class="segmented-control mb-12" style="width:100%;" role="group" aria-label="وضع الروتين اليومي">
             <button type="button" class="seg-btn active" style="flex:1;justify-content:center;" id="routineModeNormalBtn" data-routine-mode="normal">
@@ -944,7 +955,7 @@
         </article>
 
         <!-- 4 Core Goal Cards (2-Tier Anti-Laziness) -->
-        <article class="glass-card featured span-8">
+        <article class="glass-card featured span-8" data-subtab="goals">
           <div class="card-head">
             <div>
               <h2 class="card-title">🎯 الأهداف الأربعة الرئيسية (نظام المستويين)</h2>
@@ -969,7 +980,7 @@
         </article>
 
         <!-- Date Night & Me-Time Deck -->
-        <article class="glass-card span-4 focus-secondary">
+        <article class="glass-card span-4 focus-secondary" data-subtab="goals">
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="companion-avatar">
@@ -995,7 +1006,7 @@
         </article>
 
         <!-- Art & DIY Crafts Studio (Passion Revival) -->
-        <article class="glass-card featured span-12 art-studio-card" id="artStudioCard">
+        <article class="glass-card featured span-12 art-studio-card" id="artStudioCard" data-subtab="goals">
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="studio-emblem">🎨</div>
@@ -1079,7 +1090,7 @@
         </article>
 
         <!-- Smart Recurring Tasks Hub (General + All Sections) -->
-        <article class="glass-card featured span-12" id="smartTasksPlannerCard">
+        <article class="glass-card featured span-12" id="smartTasksPlannerCard" data-subtab="routine">
           <div class="card-head">
             <div>
               <h2 class="card-title">🔄 المهام الذكية والتكرار المرن (Smart Task Recurrence)</h2>
@@ -1110,7 +1121,7 @@
         </article>
 
         <!-- Moved Inspiration Tasks for Today -->
-        <article class="glass-card span-12">
+        <article class="glass-card span-12" data-subtab="routine">
           <div class="card-head">
             <div>
               <h2 class="card-title">⚡ مهام اليوم المنقولة من خزنة الإلهام</h2>
@@ -1122,7 +1133,7 @@
         </article>
 
         <!-- Win Jar (Gratitude & Small Wins) -->
-        <article class="glass-card span-12 focus-secondary">
+        <article class="glass-card span-12 focus-secondary" data-subtab="goals">
           <div class="card-head">
             <div>
               <h2 class="card-title">✨ خزنة الامتنان والانتصارات الصغيرة (Win Jar)</h2>
@@ -1140,50 +1151,134 @@
           <div id="winJarList" class="flex-gap"></div>
         </article>
 
-        <!-- Milestones & Achievements Archive (🏆 أرشيف المحطات والإنجازات الجميلة — v62) -->
-        <article class="glass-card featured span-12 milestones-archive-card" id="milestonesArchiveCard">
-          <div class="card-head">
+        <!-- Moved from Vault: Saved Inspiration & My Spots (v64-A) -->
+        <!-- Header & Sleek Dual Sub-Tabs -->
+        <article class="glass-card featured span-12" data-subtab="goals">
+          <div class="flex-between">
             <div>
-              <h2 class="card-title">🏆 أرشيف المحطات والإنجازات الجميلة</h2>
-              <p class="card-sub">مساحة دافئة لحفظ محطاتكِ الجميلة وإنجازات العام (الشهادات، إطلاق متجر أوراد البنفسج، تطورات الصحة) ✨</p>
+              <h2 class="card-title">✨📍 خزنة الإلهام وتجارب الأماكن</h2>
+              <p class="card-sub">احفظي الروتينات والأفكار الملهمة وقيّمي أفضل المطاعم والمقاهي والأماكن</p>
             </div>
-            <span class="badge badge-gold" id="milestonesCountBadge">0 محطة محفوظة</span>
-          </div>
-
-          <div class="glass-card-inner mb-12">
-            <div class="form-row mb-8">
-              <input type="text" id="msTitleInput" placeholder="عنوان المحطة أو الإنجاز (مثلاً: إطلاق متجر أوراد البنفسج 🕯️، اجتياز اختبار STEP...)" />
-              <select id="msCategorySelect" style="flex:0.6 1 160px;">
-                <option value="إنجاز شخصي">✨ إنجاز شخصي</option>
-                <option value="متجر أوراد البنفسج">🕯️ متجر أوراد البنفسج</option>
-                <option value="شهادة">🎓 شهادة وتطوير</option>
-                <option value="صحة وعافية">🌸 صحة وعافية</option>
-              </select>
-              <input type="date" id="msDateInput" style="flex:0.45 1 135px;" />
-            </div>
-            <div class="form-row">
-              <input type="text" id="msNoteInput" placeholder="شعوركِ أو تفاصيل جميلة تودّين تذكّرها حول هذه المحطة (اختياري)..." />
-              <button type="button" class="btn btn-gold" style="flex:0 0 auto;" id="addMilestoneBtn">+ حفظ في الأرشيف 🏆</button>
+            <div class="subtabs-bar" role="tablist">
+              <button type="button" class="seg-btn active" data-vault-subtab="inspiration">✨ خزنة الإلهام والروتينات</button>
+              <button type="button" class="seg-btn" data-vault-subtab="spots">📍 دليل وتقييم الأماكن</button>
             </div>
           </div>
-
-          <div class="flex-gap mb-10" id="milestonesFilterBar" style="flex-wrap:wrap;">
-            <button type="button" class="btn btn-sm active-state" data-ms-filter="all">الكل</button>
-            <button type="button" class="btn btn-sm" data-ms-filter="متجر أوراد البنفسج">🕯️ أوراد البنفسج</button>
-            <button type="button" class="btn btn-sm" data-ms-filter="شهادة">🎓 شهادات</button>
-            <button type="button" class="btn btn-sm" data-ms-filter="صحة وعافية">🌸 صحة وعافية</button>
-            <button type="button" class="btn btn-sm" data-ms-filter="إنجاز شخصي">✨ شخصي</button>
-          </div>
-
-          <div id="milestonesArchiveList" class="ms-grid"></div>
         </article>
+
+        <!-- SUB-TAB 1: SAVED INSPIRATION -->
+        <div class="span-12 subtab-panel active" id="subtab-inspiration" data-subtab="goals">
+          <div class="bento-grid">
+            <article class="glass-card span-5">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">✨ إضافة فيديو أو روتين ملهم</h3>
+                  <p class="card-sub">احفظيه هنا وانقليه لمهام يومك متى قررتِ تطبيقه</p>
+                </div>
+              </div>
+              <div class="check-list">
+                <input type="text" id="inspTitleInput" placeholder="عنوان الفيديو أو الروتين..." />
+                <input type="text" id="inspUrlInput" placeholder="الرابط (URL) — يوتيوب، تيك توك، إنستغرام..." dir="ltr" />
+                <select id="inspCatSelect">
+                  <option value="تمرين مرونة">🧘‍♀️ تمرين مرونة</option>
+                  <option value="عناية بالبشرة">🌸 عناية بالبشرة</option>
+                  <option value="تنسيق ملابس">👗 تنسيق ملابس</option>
+                  <option value="وصفة حلى وقهوة">☕🍰 وصفة حلى وقهوة</option>
+                  <option value="فكرة لمتجر الشموع">🕯️ فكرة لمتجر الشموع</option>
+                </select>
+                <button type="button" class="btn btn-primary" id="addInspBtn">+ حفظ في خزنة الإلهام ✨</button>
+              </div>
+            </article>
+
+            <article class="glass-card span-7">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">📚 الروتينات المحفوظة (Saved Inspiration)</h3>
+                  <p class="card-sub">اضغطي "نقل إلى مهام اليوم ⚡" أو "أضف للمقاضي 🛒"</p>
+                </div>
+                <select id="inspFilterSelect" style="width:auto; padding:5px 10px;">
+                  <option value="all">الكل</option>
+                  <option value="تمرين مرونة">تمرين مرونة</option>
+                  <option value="عناية بالبشرة">عناية بالبشرة</option>
+                  <option value="تنسيق ملابس">تنسيق ملابس</option>
+                  <option value="وصفة حلى وقهوة">وصفة حلى وقهوة</option>
+                  <option value="فكرة لمتجر الشموع">فكرة لمتجر الشموع</option>
+                </select>
+              </div>
+              <div id="inspirationVaultList" class="bento-grid" style="gap:12px;"></div>
+            </article>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 2: MY SPOTS & REVIEWS -->
+        <div class="span-12 subtab-panel" id="subtab-spots" data-subtab="goals">
+          <div class="bento-grid">
+            <article class="glass-card span-5">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">📍 تسجيل وتقييم مكان جديد</h3>
+                  <p class="card-sub">مطاعم، مقاهي، نزهات، وأماكن مناسبة للقطط</p>
+                </div>
+              </div>
+              <div class="check-list">
+                <input type="text" id="spotNameInput" placeholder="اسم المطعم، المقهى، أو المكان الترفيهي..." />
+                <select id="spotCatSelect">
+                  <option value="مطعم">🍽️ مطعم</option>
+                  <option value="مقهى">☕ مقهى</option>
+                  <option value="نزهة">🌿 نزهة</option>
+                  <option value="مكان مناسب للقطط">🐱 مكان مناسب للقطط</option>
+                </select>
+
+                <div class="glass-card-inner flex-between">
+                  <span class="text-muted">التقييم (نجوم ذهبية):</span>
+                  <div class="star-picker" id="spotStarPicker" aria-label="تقييم من 1 إلى 5 نجوم">
+                    <button type="button" class="star-btn active" data-star="1">★</button>
+                    <button type="button" class="star-btn active" data-star="2">★</button>
+                    <button type="button" class="star-btn active" data-star="3">★</button>
+                    <button type="button" class="star-btn active" data-star="4">★</button>
+                    <button type="button" class="star-btn active" data-star="5">★</button>
+                  </div>
+                </div>
+
+                <textarea id="spotNoteInput" rows="2" placeholder="أفضل طلب جربته / ملاحظتي..."></textarea>
+
+                <div class="segmented-control" style="width:100%;">
+                  <button type="button" class="seg-btn active" style="flex:1;justify-content:center;" data-spot-verdict="return">❤️ يستحق العودة</button>
+                  <button type="button" class="seg-btn" style="flex:1;justify-content:center;" data-spot-verdict="once">✨ تجربة لمرة واحدة</button>
+                </div>
+
+                <button type="button" class="btn btn-primary" id="addSpotBtn">+ حفظ المكان في الدليل 📍</button>
+              </div>
+            </article>
+
+            <article class="glass-card span-7">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">🌟 دليل وتقييم الأماكن (My Spots & Reviews)</h3>
+                  <p class="card-sub">اختاري مكاناً للويكند من الأماكن ذات الـ 5 نجوم</p>
+                </div>
+                <button type="button" class="btn btn-gold" id="whereToGoBtn">🎲 وين نروح اليوم؟</button>
+              </div>
+
+              <div id="whereToGoResult" class="spot-random-banner mb-12 hidden"></div>
+              <div id="spotsReviewsList" class="bento-grid" style="gap:12px;"></div>
+            </article>
+          </div>
+        </div>
+
+        
       </div>
     </section>
 
     <!-- ==================== TAB 2: ACADEMY & DEVELOPMENT TRACKS (v56) ==================== -->
-    <section class="section-view" id="tab-career" data-study-tab="true">
+    <section class="section-view" id="tab-academy" data-study-tab="true">
+      <div class="sub-tabs-bar" data-subtabs-for="academy" role="tablist" aria-label="أقسام أكاديميتي وتطويري">
+        <button type="button" class="sub-tab-btn active" data-subtab-target="roadmap" role="tab" aria-selected="true">🗺️ خارطتي والدورات</button>
+        <button type="button" class="sub-tab-btn" data-subtab-target="languages" role="tab" aria-selected="false">🌍 اللغات وSTEP</button>
+        <button type="button" class="sub-tab-btn" data-subtab-target="mom_store" role="tab" aria-selected="false">🕯️ متجر أوراد البنفسج</button>
+      </div>
       <!-- Top 4-Track Switcher & Weekly Focus Selector -->
-      <article class="glass-card featured mb-16 study-tracks-hub" id="studyTracksFilter">
+      <article class="glass-card featured mb-16 study-tracks-hub" id="studyTracksFilter" data-subtab="roadmap">
         <div class="study-tracks-head">
           <div>
             <h2 class="card-title">🎓 أكاديميتي ومسارات التطوير</h2>
@@ -1227,7 +1322,7 @@
       <div class="bento-grid" id="studyBentoGrid">
 
         <!-- Career & Development Progressive Roadmap Card (🗺️ خارطة مساري المهني والتطويري — v63) -->
-        <article class="glass-card featured span-12 career-roadmap-card" id="careerRoadmapCard" data-study-track="all-tracks">
+        <article class="glass-card featured span-12 career-roadmap-card" id="careerRoadmapCard" data-study-track="all-tracks" data-subtab="roadmap">
           <div class="card-head">
             <div>
               <h2 class="card-title">🗺️ خارطة مساري المهني والتطويري</h2>
@@ -1243,7 +1338,7 @@
         </article>
 
         <!-- Interactive Courses, Certifications & Free Learning Plan Card (v56) -->
-        <article class="glass-card featured span-12 rest-deferrable" id="coursesPlanCard" data-study-track="all-tracks">
+        <article class="glass-card featured span-12 rest-deferrable" id="coursesPlanCard" data-study-track="all-tracks" data-subtab="roadmap">
           <div class="card-head">
             <div>
               <h2 class="card-title">📚 خطة الدورات والشهادات والدورات الحرة</h2>
@@ -1327,7 +1422,7 @@
         </article>
 
         <!-- Track 1: Active Language Practice Lab (Speaking & Writing + STEP + Turkish + Custom Languages) -->
-        <article class="glass-card featured span-6 rest-deferrable" id="activeLangLabCard" data-study-track="languages">
+        <article class="glass-card featured span-6 rest-deferrable" id="activeLangLabCard" data-study-track="languages" data-subtab="languages">
           <div class="card-head">
             <div>
               <h2 class="card-title">🗣️ مختبر تفعيل اللغات (Active Practice)</h2>
@@ -1377,7 +1472,7 @@
         </article>
 
         <!-- Track 1: STEP Readiness Gauge & Mock Scores -->
-        <article class="glass-card featured span-6 rest-deferrable" data-study-track="languages">
+        <article class="glass-card featured span-6 rest-deferrable" data-study-track="languages" data-subtab="languages">
           <div class="card-head">
             <div>
               <h2 class="card-title">📘 مقياس الاستعداد لاختبار STEP</h2>
@@ -1421,7 +1516,7 @@
         </article>
 
         <!-- Track 2: Awrad Violet — Mom's Store (Data Entry, Photography & Launch) -->
-        <article class="glass-card featured span-12 rest-deferrable" id="momStoreCard" data-study-track="momStore">
+        <article class="glass-card featured span-12 rest-deferrable" id="momStoreCard" data-study-track="momStore" data-subtab="mom_store">
           <div class="card-head">
             <div>
               <h2 class="card-title">🛍️🕯️ متجر أوراد البنفسج — متجر أمي (AWRAD VIOLET)</h2>
@@ -1481,7 +1576,7 @@
         </article>
 
         <!-- Track 3: Professional Exams & Certifications Path (Cognitive Ability / PMP / Power BI / Python / Hadaf / Coursera) -->
-        <article class="glass-card featured span-6 rest-deferrable" id="careerPathCard" data-study-track="certificates">
+        <article class="glass-card featured span-6 rest-deferrable" id="careerPathCard" data-study-track="certificates" data-subtab="roadmap">
           <div class="card-head">
             <div>
               <h2 class="card-title">📊🏆 الاختبارات المهنية والشهادات والمسار الوظيفي</h2>
@@ -1524,7 +1619,7 @@
         </article>
 
         <!-- Smart Recurring Study Tasks -->
-        <article class="glass-card span-6 rest-deferrable" data-study-track="all-tracks">
+        <article class="glass-card span-6 rest-deferrable" data-study-track="all-tracks" data-subtab="roadmap">
           <div class="card-head">
             <div>
               <h2 class="card-title">🔄 مهام الدراسة المتكررة والذكية 📘</h2>
@@ -1536,7 +1631,7 @@
         </article>
 
         <!-- Doroob & Pro Courses Tracker (Legacy Preserved) -->
-        <article class="glass-card span-6 rest-deferrable" data-study-track="certificates">
+        <article class="glass-card span-6 rest-deferrable" data-study-track="certificates" data-subtab="roadmap">
           <div class="card-head">
             <div>
               <h2 class="card-title">💻 دورات دروب والمنصات الاحترافية</h2>
@@ -1556,7 +1651,7 @@
         </article>
 
         <!-- Certificates Vault -->
-        <article class="glass-card span-6" data-study-track="certificates">
+        <article class="glass-card span-6" data-study-track="certificates" data-subtab="roadmap">
           <div class="card-head">
             <div>
               <h2 class="card-title">🎓 خزنة الشهادات المهنية المكتملة</h2>
@@ -1571,10 +1666,83 @@
 
     <!-- ==================== TAB 3: HOME CLEANING & 6-MONTH KITTEN ==================== -->
     <section class="section-view" id="tab-home">
+      <div class="sub-tabs-bar" data-subtabs-for="home" role="tablist" aria-label="أقسام بيتي وقطتي">
+        <button type="button" class="sub-tab-btn active" data-subtab-target="kitten" role="tab" aria-selected="true">🐱 قطتي الصغيرة</button>
+        <button type="button" class="sub-tab-btn" data-subtab-target="cleaning" role="tab" aria-selected="false">🫧 التنظيف والمنظفات</button>
+        <button type="button" class="sub-tab-btn" data-subtab-target="home_corner" role="tab" aria-selected="false">🤍 ركن زوجي والبيت</button>
+      </div>
       <div class="bento-grid">
+        <!-- Comprehensive Cleaning Schedule Panel (لوحة التنظيف الشاملة — v64-A) -->
+        <article class="glass-card featured span-12 cleaning-schedule-card family-visit-hide" id="cleaningScheduleCard" data-subtab="cleaning">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="skincare-emblem">🫧</div>
+              <div>
+                <h2 class="card-title">🫧 لوحة التنظيف الشاملة (Cleaning Schedule)</h2>
+                <p class="card-sub">متابعة بصرية ذكية لمهامكِ اليومية، أيام الأسبوع السبعة، والجدول الشهري والموسمي بمربعات التتبع التفاعلية</p>
+              </div>
+            </div>
+            <div class="cleaning-inner-tabs" id="cleaningInnerTabs" role="tablist" aria-label="أقسام لوحة التنظيف">
+              <button type="button" class="btn btn-sm active-state" data-cleaning-view="daily_weekly" role="tab" aria-selected="true">☀️ اليومي والأسبوعي</button>
+              <button type="button" class="btn btn-sm" data-cleaning-view="monthly_seasonal" role="tab" aria-selected="false">🗓️ الشهري والموسمي</button>
+            </div>
+          </div>
+
+          <!-- Inner View 1: Daily & Weekly (Sun-Sat) -->
+          <div class="cleaning-view-pane" id="cleaningViewDailyWeekly">
+            <div class="glass-card-inner mb-12">
+              <div class="flex-between mb-8" style="flex-wrap:wrap; gap:8px;">
+                <div>
+                  <strong style="font-size:0.95rem;">☀️ مهام يومية سريعة (Daily)</strong>
+                  <span class="badge badge-mint" id="cleaningDailyProgressBadge">0 / 0</span>
+                </div>
+                <button type="button" class="btn btn-sm" id="resetCleaningDailyBtn">🔄 تصفير اليومي</button>
+              </div>
+              <div class="form-row mb-8">
+                <input type="text" id="cleaningDailyTaskInput" placeholder="أضيفي مهمة يومية سريعة (مثلاً: تهوية الشقة، ترتيب السرير...)" />
+                <button type="button" class="btn btn-sm btn-primary" style="flex:0 0 auto;" id="addCleaningDailyBtn">+ مهمة يومية</button>
+              </div>
+              <div id="cleaningDailyList" class="cleaning-daily-chips"></div>
+            </div>
+
+            <div class="mb-8 flex-between" style="flex-wrap:wrap; gap:8px;">
+              <strong style="font-size:0.95rem;">📅 جدول أيام الأسبوع (الأحد – السبت)</strong>
+              <span class="text-muted" style="font-size:0.78rem;">اليوم الحالي مميّز تلقائياً — يمكنكِ ربط كل مهمة بأجهزتكِ</span>
+            </div>
+            <div id="cleaningWeeklyDaysGrid" class="cleaning-weekly-grid"></div>
+          </div>
+
+          <!-- Inner View 2: Monthly & Seasonal Interactive Tracking Grids -->
+          <div class="cleaning-view-pane hidden" id="cleaningViewMonthlySeasonal">
+            <div class="glass-card-inner mb-12">
+              <div class="form-row">
+                <input type="text" id="cleaningPeriodicTaskInput" placeholder="أضيفي مهمة تنظيف دورية جديدة..." />
+                <select id="cleaningPeriodicFreqSelect" style="flex:0.55 1 140px;">
+                  <option value="monthly">🗓️ شهري (12 شهراً)</option>
+                  <option value="quarterly">📆 ربع سنوي (كل 3 أشهر)</option>
+                  <option value="semiannual">🌿 نصف سنوي (كل 6 أشهر)</option>
+                  <option value="annual">✨ سنوي (مرة بالسنة)</option>
+                </select>
+                <button type="button" class="btn btn-sm btn-primary" style="flex:0 0 auto;" id="addCleaningPeriodicBtn">+ إضافة مهمة</button>
+              </div>
+            </div>
+
+            <div id="cleaningPeriodicSections" class="cleaning-periodic-sections"></div>
+          </div>
+
+          <!-- Auto-Saved Cleaning Notes -->
+          <div class="glass-card-inner mt-12">
+            <div class="flex-between mb-6">
+              <label for="cleaningNotesTextarea" style="font-weight:700; font-size:0.9rem;">📝 ملاحظات التنظيف (Notes)</label>
+              <span class="text-muted" id="cleaningNotesStatus" style="font-size:0.74rem;">حفظ تلقائي ✨</span>
+            </div>
+            <textarea id="cleaningNotesTextarea" rows="2" placeholder="دوّني أي ملاحظة عن المنظفات، البقع، أو ترتيبات التنظيف الموسمية..."></textarea>
+          </div>
+        </article>
+
 
         <!-- Smart Recurring Cleaning Tasks -->
-        <article class="glass-card span-6 work-only rest-deferrable family-visit-hide">
+        <article class="glass-card span-12 work-only rest-deferrable family-visit-hide" data-subtab="cleaning">
           <div class="card-head">
             <div>
               <h2 class="card-title">🔄 مهام التنظيف المتكررة والذكية 🏡</h2>
@@ -1585,7 +1753,7 @@
           <div id="sectionSmartTasks-cleaning" class="check-list"></div>
         </article>
         <!-- Daily Fixed Kitten & Home Checklist / Pre-Arrival Prep Mode -->
-        <article class="glass-card featured span-6" id="homeCatCard">
+        <article class="glass-card featured span-12" id="homeCatCard" data-subtab="kitten">
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="companion-avatar lg">
@@ -1643,7 +1811,7 @@
         </article>
 
         <!-- Dual-Apartment Cleaning & Moving Organization Card -->
-        <article class="glass-card featured span-12 dual-cleaning-card family-visit-hide" id="dualAptCleaningCard">
+        <article class="glass-card featured span-12 dual-cleaning-card family-visit-hide" id="dualAptCleaningCard" data-subtab="cleaning">
           <div class="card-head">
             <div>
               <h2 class="card-title">✨ جدول التنظيف وتنظيم الشقتين</h2>
@@ -1676,7 +1844,7 @@
         </article>
 
         <!-- Apartment Cleaning Supplies & Detergents Inventory Card -->
-        <article class="glass-card featured span-12 cleaning-supplies-card family-visit-hide" id="cleaningSuppliesCard">
+        <article class="glass-card featured span-12 cleaning-supplies-card family-visit-hide" id="cleaningSuppliesCard" data-subtab="cleaning">
           <div class="card-head">
             <div>
               <h2 class="card-title">🧴🫧 مخزون منظفات الشقة</h2>
@@ -1704,7 +1872,7 @@
         </article>
 
         <!-- Emergency Go-Bag / Outing Bag Card -->
-        <article class="glass-card featured span-12" id="goBagCard">
+        <article class="glass-card featured span-12" id="goBagCard" data-subtab="home_corner">
           <div class="card-head">
             <div>
               <h2 class="card-title">👜 حقيبة الطوارئ / شنطة الخروج (Go-Bag)</h2>
@@ -1725,7 +1893,7 @@
         </article>
 
         <!-- Husband Corner & Touches of Care -->
-        <article class="glass-card featured span-12 husband-corner-card" id="husbandCornerCard">
+        <article class="glass-card featured span-12 husband-corner-card" id="husbandCornerCard" data-subtab="home_corner">
           <div class="card-head">
             <div>
               <h2 class="card-title">🤍 ركن تفضيلات ولمسات الاهتمام بزوجي</h2>
@@ -1795,7 +1963,7 @@
         </article>
 
         <!-- 7 Rooms Distributed Strictly Sun-Wed -->
-        <article class="glass-card span-12 work-only rest-deferrable family-visit-hide">
+        <article class="glass-card span-12 work-only rest-deferrable family-visit-hide" data-subtab="cleaning">
           <div class="card-head">
             <div>
               <h2 class="card-title">🏡 جدول تنظيف الغرف الـ 7 (الأحد إلى الأربعاء فقط)</h2>
@@ -1807,7 +1975,7 @@
         </article>
 
         <!-- Kitten 6-Month Inventory & Health Tracker -->
-        <article class="glass-card span-12">
+        <article class="glass-card span-12" data-subtab="kitten">
           <div class="card-head">
             <div>
               <h2 class="card-title">📦 متتبع مخزون وصحة قطتي (6 شهور)</h2>
@@ -1826,7 +1994,7 @@
         </article>
 
         <!-- My Plants Corner (Bamboo Activated by Default) -->
-        <article class="glass-card featured span-6">
+        <article class="glass-card featured span-6" data-subtab="home_corner">
           <div class="card-head">
             <div>
               <h2 class="card-title">🎍 نباتاتي (نبتة البامبو)</h2>
@@ -1845,7 +2013,7 @@
         </article>
 
         <!-- My Fish & Aquarium Corner (Activatable / Future-Ready) -->
-        <article class="glass-card span-6">
+        <article class="glass-card span-6" data-subtab="home_corner">
           <div class="card-head">
             <div>
               <h2 class="card-title">🐠 أسماكي وأحواضي</h2>
@@ -1863,6 +2031,123 @@
           </div>
 
           <div id="fishList" class="check-list"></div>
+        </article>
+
+        <!-- Milestones & Achievements Archive (🏆 أرشيف المحطات والإنجازات الجميلة — v62) -->
+        <article class="glass-card featured span-12 milestones-archive-card" id="milestonesArchiveCard" data-subtab="home_corner">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🏆 أرشيف المحطات والإنجازات الجميلة</h2>
+              <p class="card-sub">مساحة دافئة لحفظ محطاتكِ الجميلة وإنجازات العام (الشهادات، إطلاق متجر أوراد البنفسج، تطورات الصحة) ✨</p>
+            </div>
+            <span class="badge badge-gold" id="milestonesCountBadge">0 محطة محفوظة</span>
+          </div>
+
+          <div class="glass-card-inner mb-12">
+            <div class="form-row mb-8">
+              <input type="text" id="msTitleInput" placeholder="عنوان المحطة أو الإنجاز (مثلاً: إطلاق متجر أوراد البنفسج 🕯️، اجتياز اختبار STEP...)" />
+              <select id="msCategorySelect" style="flex:0.6 1 160px;">
+                <option value="إنجاز شخصي">✨ إنجاز شخصي</option>
+                <option value="متجر أوراد البنفسج">🕯️ متجر أوراد البنفسج</option>
+                <option value="شهادة">🎓 شهادة وتطوير</option>
+                <option value="صحة وعافية">🌸 صحة وعافية</option>
+              </select>
+              <input type="date" id="msDateInput" style="flex:0.45 1 135px;" />
+            </div>
+            <div class="form-row">
+              <input type="text" id="msNoteInput" placeholder="شعوركِ أو تفاصيل جميلة تودّين تذكّرها حول هذه المحطة (اختياري)..." />
+              <button type="button" class="btn btn-gold" style="flex:0 0 auto;" id="addMilestoneBtn">+ حفظ في الأرشيف 🏆</button>
+            </div>
+          </div>
+
+          <div class="flex-gap mb-10" id="milestonesFilterBar" style="flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm active-state" data-ms-filter="all">الكل</button>
+            <button type="button" class="btn btn-sm" data-ms-filter="متجر أوراد البنفسج">🕯️ أوراد البنفسج</button>
+            <button type="button" class="btn btn-sm" data-ms-filter="شهادة">🎓 شهادات</button>
+            <button type="button" class="btn btn-sm" data-ms-filter="صحة وعافية">🌸 صحة وعافية</button>
+            <button type="button" class="btn btn-sm" data-ms-filter="إنجاز شخصي">✨ شخصي</button>
+          </div>
+
+          <div id="milestonesArchiveList" class="ms-grid"></div>
+        </article>
+
+        
+      </div>
+    </section>
+
+    
+    <!-- ==================== TAB 7: MY DEVICES (🔌 أجهزتي — v64-A) ==================== -->
+    <section class="section-view" id="tab-devices">
+      <div class="bento-grid">
+        <article class="glass-card featured span-12 devices-manager-card" id="devicesManagerCard">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="skincare-emblem">🔌</div>
+              <div>
+                <h2 class="card-title">🔌 أجهزتي المنزلية والشخصية</h2>
+                <p class="card-sub">متابعة الضمانات، جداول التنظيف والصيانة الدورية مع الحساب التلقائي للموعد القادم، وأرقام الفنيين</p>
+              </div>
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <span class="badge badge-sky" id="devicesCountBadge">0 جهاز</span>
+              <span class="badge badge-peach" id="devicesDueBadge">0 بحاجة لصيانة</span>
+              <button type="button" class="btn btn-sm btn-primary" id="toggleAddDeviceFormBtn">+ إضافة جهاز جديد</button>
+            </div>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="flex-gap mb-12" id="devicesFilterBar" style="flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm active-state" data-device-filter="all">الكل</button>
+            <button type="button" class="btn btn-sm" data-device-filter="تنظيف">🧹 تنظيف</button>
+            <button type="button" class="btn btn-sm" data-device-filter="مطبخ وقهوة">☕ مطبخ وقهوة</button>
+            <button type="button" class="btn btn-sm" data-device-filter="تبريد وتكييف">❄️ تبريد وتكييف</button>
+            <button type="button" class="btn btn-sm" data-device-filter="عناية وشخصي">✨ عناية وشخصي</button>
+            <button type="button" class="btn btn-sm" data-device-filter="due">⏰ مستحقة للصيانة</button>
+          </div>
+
+          <!-- Collapsible Add / Edit Device Form -->
+          <div class="glass-card-inner mb-12 hidden" id="deviceFormPanel">
+            <div class="flex-between mb-8">
+              <strong id="deviceFormTitle">➕ إضافة جهاز جديد</strong>
+              <button type="button" class="btn btn-sm" id="cancelDeviceFormBtn">✕ إغلاق</button>
+            </div>
+            <input type="hidden" id="deviceEditId" value="" />
+            <div class="form-row mb-8">
+              <input type="text" id="deviceNameInput" placeholder="اسم الجهاز (مثلاً: مكنسة تيفال، ماكينة القهوة...)" />
+              <select id="deviceCategorySelect" style="flex:0.65 1 145px;">
+                <option value="تنظيف">🧹 تنظيف</option>
+                <option value="مطبخ وقهوة">☕ مطبخ وقهوة</option>
+                <option value="تبريد وتكييف">❄️ تبريد وتكييف</option>
+                <option value="عناية وشخصي">✨ عناية وشخصي</option>
+                <option value="أخرى">🔌 أخرى</option>
+              </select>
+            </div>
+            <div class="form-row mb-8">
+              <label class="hw-date-field" style="flex:1 1 150px;">
+                <span class="text-muted">تاريخ الشراء:</span>
+                <input type="date" id="devicePurchaseDateInput" />
+              </label>
+              <label class="hw-date-field" style="flex:0.7 1 120px;">
+                <span class="text-muted">الضمان (شهور):</span>
+                <input type="number" id="deviceWarrantyMonthsInput" min="0" max="120" value="24" />
+              </label>
+              <label class="hw-date-field" style="flex:0.8 1 135px;">
+                <span class="text-muted">الصيانة كل (يوم):</span>
+                <input type="number" id="deviceMaintDaysInput" min="1" max="365" value="30" />
+              </label>
+            </div>
+            <div class="form-row mb-8">
+              <input type="text" id="deviceMaintTaskInput" placeholder="مهمة الصيانة الدورية (مثلاً: تنظيف الفلتر، إزالة التكلس، غسل الخزان...)" />
+              <input type="text" id="deviceTechInput" placeholder="رقم الفني أو مركز الصيانة (اختياري)" style="flex:0.8 1 160px;" />
+            </div>
+            <div class="form-row">
+              <input type="text" id="deviceNotesInput" placeholder="ملاحظات إضافية (المتجر، رقم الفاتورة، القطع المستهلكة...)" />
+              <button type="button" class="btn btn-primary" style="flex:0 0 auto;" id="saveDeviceBtn">💾 حفظ الجهاز</button>
+            </div>
+          </div>
+
+          <!-- Devices Grid -->
+          <div id="devicesListGrid" class="devices-grid"></div>
         </article>
 
         <!-- Home Warranties & Maintenance Reference (🛡️ سجل الضمانات وصيانة البيت — v62) -->
@@ -1936,9 +2221,14 @@
     <!-- ==================== TAB 4: FINANCIAL ADVISOR & DUAL WALLET ==================== -->
     <!-- ==================== TAB 4: FINANCIAL ADVISOR & DUAL WALLET (v62) ==================== -->
     <section class="section-view" id="tab-finance">
+      <div class="sub-tabs-bar" data-subtabs-for="finance" role="tablist" aria-label="أقسام ماليتي">
+        <button type="button" class="sub-tab-btn active" data-subtab-target="personal" role="tab" aria-selected="true">👑 محفظتي الخاصة</button>
+        <button type="button" class="sub-tab-btn" data-subtab-target="household" role="tab" aria-selected="false">🏡 ميزانية البيت</button>
+        <button type="button" class="sub-tab-btn" data-subtab-target="analytics" role="tab" aria-selected="false">📊 التحليل وتمارا</button>
+      </div>
       <div class="bento-grid">
         <!-- Quick Finance View Switcher Bar (Personal Only vs Both Household + Personal) -->
-        <div class="span-12 fin-section-banner" id="financeViewToggleBar">
+        <div class="span-12 fin-section-banner" id="financeViewToggleBar" data-subtab="household">
           <div class="flex-between" style="flex-wrap:wrap; gap:10px;">
             <div class="flex-gap" style="flex-wrap:wrap;">
               <strong style="font-size:0.96rem;">💰 عرض «ماليتي»</strong>
@@ -1951,7 +2241,7 @@
         </div>
 
         <!-- Section 1 Divider Banner -->
-        <div class="span-12 fin-section-banner fin-section-household hidden" id="finHouseholdSectionBanner">
+        <div class="span-12 fin-section-banner fin-section-household hidden" id="finHouseholdSectionBanner" data-subtab="household">
           <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
             <div>
               <strong>🏡💳 القسم الأول: ميزانية البيت والتزامات زوجي</strong>
@@ -1962,7 +2252,7 @@
         </div>
 
         <!-- Comprehensive Household Monthly Budget Card (🏡💳 ميزانية البيت والتزامات زوجي — v62) -->
-        <article class="glass-card featured span-12 household-budget-card hidden" id="householdBudgetCard">
+        <article class="glass-card featured span-12 household-budget-card hidden" id="householdBudgetCard" data-subtab="household">
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="hb-emblem">🏡</div>
@@ -2114,7 +2404,7 @@
         </div>
 
         <!-- Personal Independent Wallet Card (👑👛 محفظتي الخاصة المستقلة — v62) -->
-        <article class="glass-card featured span-12 personal-wallet-card" id="personalWalletCard">
+        <article class="glass-card featured span-12 personal-wallet-card" id="personalWalletCard" data-subtab="personal">
           <div class="card-head">
             <div>
               <h2 class="card-title">👑👛 محفظتي الخاصة المستقلة وصناديق احتياجاتي</h2>
@@ -2220,7 +2510,7 @@
         </article>
 
         <!-- Monthly Progress & Smart Diagnostics Card (📊 تقرير التقدم الشهري والتحليل الذكي) -->
-        <article class="glass-card featured span-12 monthly-insights-card" id="monthlyInsightsCard">
+        <article class="glass-card featured span-12 monthly-insights-card" id="monthlyInsightsCard" data-subtab="analytics">
           <div class="card-head monthly-report-head">
             <div class="card-title-wrap">
               <div class="insights-emblem">📊</div>
@@ -2308,7 +2598,7 @@
         </article>
 
         <!-- Wallet 1: Personal Income & 3-Bucket Splitter + Savings Jar -->
-        <article class="glass-card featured span-6">
+        <article class="glass-card featured span-7" data-subtab="personal">
           <div class="card-head">
             <div>
               <h2 class="card-title">💳 المحفظة الأولى: دخلي الحر ومكافأتي (SAR)</h2>
@@ -2373,7 +2663,7 @@
         </article>
 
         <!-- Wallet 2: Home & Groceries Allowance from Husband -->
-        <article class="glass-card span-6">
+        <article class="glass-card span-12" data-subtab="household">
           <div class="card-head">
             <div>
               <h2 class="card-title">🏠 المحفظة الثانية: مصروف البيت والمقاضي</h2>
@@ -2396,7 +2686,7 @@
         </article>
 
         <!-- Reverse Tamara (4-Month Pre-Saving Calculator & Tracker) -->
-        <article class="glass-card featured span-12">
+        <article class="glass-card featured span-12" data-subtab="analytics">
           <div class="card-head">
             <div>
               <h2 class="card-title">💳✨ تمارا المعكوسة (ادخار مسبق 4 أشهر)</h2>
@@ -2415,7 +2705,7 @@
         </article>
 
         <!-- Daily Spending Tracker Calendar (SAR Brackets) -->
-        <article class="glass-card span-7">
+        <article class="glass-card span-12" data-subtab="analytics">
           <div class="card-head">
             <div>
               <h2 class="card-title">🗓️ تقويم الصرف اليومي (Spending Tracker)</h2>
@@ -2439,7 +2729,7 @@
         </article>
 
         <!-- 72-Hour Impulse Box -->
-        <article class="glass-card span-5">
+        <article class="glass-card span-5" data-subtab="personal">
           <div class="card-head">
             <div>
               <h2 class="card-title">⏳ صندوق الـ 72 ساعة</h2>
@@ -2460,10 +2750,16 @@
 
     <!-- ==================== TAB 5: SHARED KITCHEN, DESSERT & WATER ==================== -->
     <section class="section-view" id="tab-kitchen">
+      <div class="sub-tabs-bar" data-subtabs-for="kitchen" role="tablist" aria-label="أقسام مطبخي ومقاضيي">
+        <button type="button" class="sub-tab-btn active" data-subtab-target="meals" role="tab" aria-selected="true">🍱 وجباتي والتجهيز</button>
+        <button type="button" class="sub-tab-btn" data-subtab-target="sourdough" role="tab" aria-selected="false">🍞 الساوردو والمخزون</button>
+        <button type="button" class="sub-tab-btn" data-subtab-target="coffee" role="tab" aria-selected="false">☕ القهوة والأعشاب</button>
+        <button type="button" class="sub-tab-btn" data-subtab-target="groceries" role="tab" aria-selected="false">🛒 المقاضي والمشتريات</button>
+      </div>
       <div class="bento-grid">
 
         <!-- Meal Schedules & Husband Meal Prep -->
-        <article class="glass-card featured span-7 family-visit-hide">
+        <article class="glass-card featured span-12 family-visit-hide" data-subtab="meals">
           <div class="card-head">
             <div>
               <h2 class="card-title">🍽️ المطبخ المشترك وتجهيز الوجبات</h2>
@@ -2520,7 +2816,7 @@
         </article>
 
         <!-- Smart Checkable Grocery List (Mine & Husband's) -->
-        <article class="glass-card span-5">
+        <article class="glass-card span-12" data-subtab="groceries">
           <div class="card-head">
             <div>
               <h2 class="card-title">🛒 قائمة المشتريات الذكية</h2>
@@ -2542,7 +2838,7 @@
         </article>
 
         <!-- v52: Specialist Meal Prep Planner (Mine & Husband) + Protein/Soup Variety + AI Image Plan Import -->
-        <article class="glass-card featured span-12 family-visit-hide" id="mealPrepPlannerCard">
+        <article class="glass-card featured span-12 family-visit-hide" id="mealPrepPlannerCard" data-subtab="meals">
           <div class="card-head">
             <div>
               <h2 class="card-title">🍱 منظّم خطة الأخصائي والتجهيز المسبق (لي ولزوجي)</h2>
@@ -2723,7 +3019,7 @@
         </article>
 
         <!-- Smart Hydration Tracker (ml / L + Custom Presets) -->
-        <article class="glass-card span-5">
+        <article class="glass-card span-5" data-subtab="meals">
           <div class="card-head">
             <div>
               <h2 class="card-title">🌊 متتبع شرب الماء الذكي</h2>
@@ -2762,7 +3058,7 @@
         </article>
 
         <!-- Smart Dessert Allowance + Sugar Craving Emergency + Fast Food -->
-        <article class="glass-card span-4">
+        <article class="glass-card span-4" data-subtab="meals">
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="companion-avatar">
@@ -2805,7 +3101,7 @@
         </article>
 
         <!-- Favorite Dishes Archive -->
-        <article class="glass-card span-3">
+        <article class="glass-card span-3" data-subtab="meals">
           <div class="card-head">
             <div>
               <h2 class="card-title">❤️ أرشيف أطباقنا المفضلة</h2>
@@ -2819,13 +3115,13 @@
           <div id="favDishesList" class="flex-gap"></div>
         </article>
         <!-- Daily Calories & Macros Tracker Card (Synced with Fitness Tab) -->
-        <article class="glass-card featured span-12 calories-tracker-card" data-calories-card="kitchen"></article>
+        <article class="glass-card featured span-12 calories-tracker-card" data-calories-card="kitchen" data-subtab="meals"></article>
 
         <!-- Food Wisdom Card: Ahl al-Bayt (AS) Etiquette + Scientific Benefits (Collapsible) -->
-        <article class="glass-card featured span-12 food-wisdom-card" id="foodWisdomCard"></article>
+        <article class="glass-card featured span-12 food-wisdom-card" id="foodWisdomCard" data-subtab="meals"></article>
 
         <!-- Prep & Fast Storage Guide + Freezer Stock Log (Alternative to Fast Food) -->
-        <article class="glass-card featured span-12 prep-storage-card family-visit-hide" id="prepStorageGuideCard">
+        <article class="glass-card featured span-12 prep-storage-card family-visit-hide" id="prepStorageGuideCard" data-subtab="meals">
           <div class="card-head">
             <div>
               <h2 class="card-title">🧊🥡 دليل الحفظ وملصق الفريزر</h2>
@@ -2875,7 +3171,7 @@
         </article>
 
         <!-- Picky Eater Profile Panel (Collapsible • 4 Editable Lists • Quick Food Sorter) -->
-        <article class="glass-card featured span-12" id="pickyEaterCard">
+        <article class="glass-card featured span-12" id="pickyEaterCard" data-subtab="coffee">
           <div class="card-head picky-card-head">
             <div>
               <h2 class="card-title">🍽️ بصمتي في الأكل (Picky Eater)</h2>
@@ -3047,7 +3343,7 @@
         </article>
 
         <!-- Sourdough Bakery, Dough Timer, Protein & Pantry Inventory (2 Sleek Tabs) -->
-        <article class="glass-card featured span-12" id="sourdoughPantryCard">
+        <article class="glass-card featured span-12" id="sourdoughPantryCard" data-subtab="sourdough">
           <div class="card-head sp-card-head">
             <div>
               <h2 class="card-title">🍞🫙 مخبز الساوردو، البروتين، ومخزون المطبخ</h2>
@@ -3309,7 +3605,7 @@
         </article>
 
         <!-- Quick Shortcuts to My Library + Fast Add Recipe Directly to Library -->
-        <article class="glass-card featured span-12 kitchen-library-bridge" id="kitchenLibraryBridgeCard">
+        <article class="glass-card featured span-12 kitchen-library-bridge" id="kitchenLibraryBridgeCard" data-subtab="meals">
           <div class="card-head">
             <div>
               <h2 class="card-title">📚 اختصارات مكتبتي وإضافة وصفة سريعة</h2>
@@ -3350,7 +3646,7 @@
         </article>
 
         <!-- Smart Tea & Herbal Pharmacy (صيدلية الشاي والأعشاب الذكية) -->
-        <article class="glass-card featured span-12 herbal-pharmacy-card" id="herbalPharmacyCard">
+        <article class="glass-card featured span-12 herbal-pharmacy-card" id="herbalPharmacyCard" data-subtab="coffee">
           <div class="card-head">
             <div>
               <h2 class="card-title">🍵🌿 صيدلية الشاي والأعشاب الذكية</h2>
@@ -3413,7 +3709,7 @@
           <div class="herb-pharmacy-grid" id="herbalPharmacyGrid"></div>
         </article>
         <!-- Pour-Over Calculator (V60 / Chemex) & Interactive Pour Timer -->
-        <article class="glass-card featured span-7">
+        <article class="glass-card featured span-7" data-subtab="coffee">
           <div class="card-head">
             <div>
               <h2 class="card-title">☕ حاسبة القهوة المقطرة ومؤقت الصبّات</h2>
@@ -3509,7 +3805,7 @@
         </article>
 
         <!-- Unified Drinks Recipe Book Shortcut + Random Drink Picker -->
-        <article class="glass-card span-12">
+        <article class="glass-card span-12" data-subtab="coffee">
           <div class="card-head" style="margin-bottom:0;">
             <div>
               <h2 class="card-title">☕📖 كتاب القهوة والمشروبات</h2>
@@ -3522,14 +3818,26 @@
           </div>
           <div id="whatToDrinkResult" class="spot-random-banner mt-12 hidden"></div>
         </article>
-      </div>
-    </section>
 
-    <!-- ==================== TAB 4: SHOPPING & GROCERIES HUB (مشترياتي والمقاضي) ==================== -->
-    <section class="section-view" id="tab-shopping">
-      <div class="bento-grid">
+        <!-- Smart Periodic Wardrobe Declutter Reminder (appears only when clothing purchase is near — v64-A) -->
+        <article class="glass-card featured span-12 smart-wardrobe-reminder hidden" id="smartWardrobeDeclutterBanner" data-subtab="groceries">
+          <div class="flex-between" style="flex-wrap:wrap; gap:10px;">
+            <div class="flex-gap" style="align-items:flex-start;">
+              <span style="font-size:1.5rem;">🧺✨</span>
+              <div>
+                <strong style="font-size:0.96rem;">تذكير خفيف: جرد سريع للملابس قبل الشراء الجديد</strong>
+                <p class="text-muted" id="smartWardrobeDeclutterMsg" style="font-size:0.82rem; margin:2px 0 0;">لديكِ خطة شراء ملابس قريبة — جرد 10 دقائق للخزانة يساعدكِ على شراء ما تحتاجينه فعلاً وتجنب التكرار 🤍</p>
+              </div>
+            </div>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-sm btn-mint" id="markWardrobeDeclutterDoneBtn">✓ تم الجرد السريع</button>
+              <button type="button" class="btn btn-sm" id="dismissWardrobeDeclutterBtn">تذكيري لاحقاً</button>
+            </div>
+          </div>
+        </article>
+
         <!-- 1. Fast Supermarket & Pharmacy Groceries Card -->
-        <article class="glass-card featured span-12 shopping-hub-card" id="shoppingHubMainCard">
+        <article class="glass-card featured span-12 shopping-hub-card" id="shoppingHubMainCard" data-subtab="groceries">
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="skincare-emblem">🛒</div>
@@ -3545,10 +3853,29 @@
             </div>
           </div>
 
-          <!-- Quick Add Bar -->
+          <!-- Quick Add Bar (v64-B: 1-Tap Chips + Smart Auto-Category + Ja'fari/Dislike Filter) -->
           <div class="glass-card-inner mb-12">
+            <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+              <strong style="font-size:0.86rem;">⚡ إضافة سريعة بضغطة زر:</strong>
+              <button type="button" class="btn btn-sm btn-mint active-state" id="toggleHideUnsuitableShopBtn" aria-pressed="true" title="إخفاء وتنبيه العناصر التي تكرهينها أو الممنوعة في الفقه الجعفري">🛡️ إخفاء غير المناسب لي: مفعّل</button>
+            </div>
+            <div class="quick-shop-chips mb-10" id="shopQuickChipsBar">
+              <button type="button" class="quick-shop-chip" data-quick-shop="بيض|kitchen|بروتين وبحريات">🥚 بيض</button>
+              <button type="button" class="quick-shop-chip" data-quick-shop="زبادي يوناني|kitchen|ألبان">🥛 زبادي يوناني</button>
+              <button type="button" class="quick-shop-chip" data-quick-shop="صدر دجاج|kitchen|بروتين وبحريات">🍗 صدر دجاج</button>
+              <button type="button" class="quick-shop-chip" data-quick-shop="سلمون|kitchen|بروتين وبحريات">🐟 سلمون</button>
+              <button type="button" class="quick-shop-chip" data-quick-shop="روبيان|kitchen|بروتين وبحريات">🦐 روبيان</button>
+              <button type="button" class="quick-shop-chip" data-quick-shop="خضار ورقية|kitchen|خضار وفواكه">🥬 خضار ورقية</button>
+              <button type="button" class="quick-shop-chip" data-quick-shop="قهوة|kitchen|قهوة ومشروبات">☕ قهوة</button>
+              <button type="button" class="quick-shop-chip" data-quick-shop="حليب|kitchen|ألبان">🥛 حليب</button>
+              <button type="button" class="quick-shop-chip" data-quick-shop="تراب القطة|cat|مستلزمات القطة">🐱 تراب القطة</button>
+              <button type="button" class="quick-shop-chip" data-quick-shop="دراي فود|cat|مستلزمات القطة">🐾 دراي فود</button>
+              <button type="button" class="quick-shop-chip" data-quick-shop="مناديل|cleaning|منظفات">🧻 مناديل</button>
+              <button type="button" class="quick-shop-chip" data-quick-shop="معقم|cleaning|منظفات">🧴 معقم</button>
+            </div>
+
             <div class="form-row">
-              <input type="text" id="shopQuickItemInput" placeholder="أضيفي غرضاً سريعاً (مثلاً: حليب، مطهر أرضيات، بانثينول، رمل قطة...)" />
+              <input type="text" id="shopQuickItemInput" placeholder="اكتبي أي صنف جديد وسيتم تصنيفه تلقائياً (مثلاً: سلمون، حليب، معقم، رمل قطة...)" />
               <select id="shopQuickCatSelect" style="flex:0.65 1 150px;" title="القسم">
                 <option value="kitchen">🥗 مقاضي المطبخ</option>
                 <option value="cleaning">🧴 منظفات البيت</option>
@@ -3563,6 +3890,8 @@
               </select>
               <button type="button" class="btn btn-primary" style="flex:0 0 auto;" id="shopQuickAddBtn">+ إضافة 🛒</button>
             </div>
+            <div class="shop-auto-cat-hint text-muted mt-6" id="shopAutoCatHint" style="font-size:0.76rem;">✨ التصنيف التلقائي الذكي جاهز: بروتين وبحريات • ألبان • خضار وفواكه • قهوة ومشروبات • القطة • منظفات</div>
+            <div class="shop-exclusion-alert hidden mt-8" id="shopExclusionAlert" role="alert"></div>
           </div>
 
           <!-- INCI Beauty Pharmacy Companion Bar (Two-Way Sync) -->
@@ -3596,7 +3925,7 @@
         </article>
 
         <!-- 2. Auto Stock Shortages Strip (Pantry + Cleaning + Specialist Stock) -->
-        <article class="glass-card span-6" id="shoppingAutoShortagesCard">
+        <article class="glass-card span-6" id="shoppingAutoShortagesCard" data-subtab="groceries">
           <div class="card-head">
             <div>
               <h3 class="card-title">⚠️ نواقص المخزون التلقائية</h3>
@@ -3608,7 +3937,7 @@
         </article>
 
         <!-- 3. Upcoming Renewals within 14 Days -->
-        <article class="glass-card span-6" id="shoppingUpcomingRenewalsCard">
+        <article class="glass-card span-6" id="shoppingUpcomingRenewalsCard" data-subtab="groceries">
           <div class="card-head">
             <div>
               <h3 class="card-title">🔄 التجديدات القريبة (خلال 14 يوماً)</h3>
@@ -3620,7 +3949,7 @@
         </article>
 
         <!-- 4. Wishlist: قائمة أخطط لشرائه -->
-        <article class="glass-card featured span-12 shopping-wishlist-card" id="shoppingWishlistCard">
+        <article class="glass-card featured span-12 shopping-wishlist-card" id="shoppingWishlistCard" data-subtab="groceries">
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="skincare-emblem">🎁</div>
@@ -3657,8 +3986,11 @@
 
           <div id="shoppingWishlistGrid" class="bento-grid" style="gap:12px;"></div>
         </article>
+      
       </div>
     </section>
+
+    
 
     <!-- ==================== TAB 4.5: MY LIBRARY (مكتبتي — 5 Open-Book Interactive Books) ==================== -->
     <section class="section-view" id="tab-library">
@@ -3775,10 +4107,16 @@
 
     <!-- ==================== TAB 5: HEALTH, BEAUTY & FITNESS (صحتي وجمالي) ==================== -->
     <section class="section-view" id="tab-health">
+      <div class="sub-tabs-bar" data-subtabs-for="health" role="tablist" aria-label="أقسام صحتي وجمالي">
+        <button type="button" class="sub-tab-btn active" data-subtab-target="supplements" role="tab" aria-selected="true">💊 المكملات والدورة</button>
+        <button type="button" class="sub-tab-btn" data-subtab-target="skincare" role="tab" aria-selected="false">🧴 البشرة والعناية</button>
+        <button type="button" class="sub-tab-btn" data-subtab-target="fitness" role="tab" aria-selected="false">💪 اللياقة والتمارين</button>
+        <button type="button" class="sub-tab-btn" data-subtab-target="inbody" role="tab" aria-selected="false">📈 قياسات InBody والمواعيد</button>
+      </div>
       <div class="bento-grid">
 
         <!-- Time-Slotted Supplements & Products -->
-        <article class="glass-card span-6">
+        <article class="glass-card span-6" data-subtab="supplements">
           <div class="card-head">
             <div>
               <h2 class="card-title">💊 المكملات والمنتجات حسب الوقت</h2>
@@ -3802,7 +4140,7 @@
         </article>
 
         <!-- Smart Recurring Self-Care Tasks -->
-        <article class="glass-card span-6">
+        <article class="glass-card span-6" data-subtab="supplements">
           <div class="card-head">
             <div>
               <h2 class="card-title">🔄 مهام العناية المتكررة والذكية 🌸</h2>
@@ -3813,14 +4151,15 @@
           <div id="sectionSmartTasks-care" class="check-list"></div>
         </article>
         <!-- Happy Fitness Specialist Products Warehouse (7 Pre-filled Products) -->
-        <article class="glass-card featured span-12 specialist-stock-card" id="healthSpecialistStockCard">
+        <article class="glass-card featured span-12 specialist-stock-card" id="healthSpecialistStockCard" data-subtab="supplements">
           <div class="card-head">
             <div>
               <h2 class="card-title">🌿 مستودع منتجات الرشاقة السعيدة (منتجات الأخصائية)</h2>
               <p class="card-sub">تعديل الكميات والحالة وإدراج أو استبدال أي منتج في روتينكِ اليومي مباشرة</p>
             </div>
-            <div class="flex-gap">
+            <div class="flex-gap" style="flex-wrap:wrap;">
               <span class="badge badge-mint" data-specialist-count-badge>7 منتجات</span>
+              <button type="button" class="btn btn-sm btn-sky" id="resetSpecialistWeekPlanBtn" title="تصفير أو تجديد جدول أيام الأسبوع للمنتجات بعد زيارة الوزن">🔄 خطة أسبوع جديد بعد الوزن</button>
               <button type="button" class="btn btn-sm btn-gold" data-open-specialist-summary="stock">📋 ملخص لزيارة الأخصائية</button>
             </div>
           </div>
@@ -3828,7 +4167,7 @@
         </article>
 
         <!-- Cycle, Ovulation & Mood Calendar -->
-        <article class="glass-card featured span-12" id="cyclePregnancyCard">
+        <article class="glass-card featured span-12" id="cyclePregnancyCard" data-subtab="supplements">
           <div class="card-head">
             <div>
               <h2 class="card-title">🌸 الدورة والحمل والخصوبة والمزاج</h2>
@@ -3875,7 +4214,7 @@
         </article>
 
         <!-- Baby Found Box & Newborn Prep (Hidden by default; auto-shown in Pregnant Mode or optional pre-open) -->
-        <article class="glass-card featured span-12 baby-found-box-card" id="babyFoundBoxCard" style="display:none;">
+        <article class="glass-card featured span-12 baby-found-box-card" id="babyFoundBoxCard" style="display:none;" data-subtab="supplements">
           <div class="card-head">
             <div>
               <h2 class="card-title">🍼🤍 صندوق البيبي وتجهيزات المولود (Baby Found Box)</h2>
@@ -4031,7 +4370,7 @@
         </article>
 
         <!-- Pregnancy Preparation & Medical Follow-up Plan -->
-        <article class="glass-card featured span-12 pregnancy-prep-card" id="pregnancyPrepCard">
+        <article class="glass-card featured span-12 pregnancy-prep-card" id="pregnancyPrepCard" data-subtab="supplements">
           <div class="card-head">
             <div>
               <h2 class="card-title">🌸 خطتي للاستعداد للحمل والفحوصات</h2>
@@ -4067,7 +4406,7 @@
         </article>
 
         <!-- Therapeutic Skincare & Body Renewal Protocol -->
-        <article class="glass-card featured span-12 skincare-protocol-card" id="skincareProtocolCard">
+        <article class="glass-card featured span-12 skincare-protocol-card" id="skincareProtocolCard" data-subtab="skincare">
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="skincare-emblem">🧴</div>
@@ -4290,7 +4629,7 @@
         </article>
 
         <!-- DIY Beauty Lab (Natural Homemade Skincare & Haircare Recipes) -->
-        <article class="glass-card featured span-12 diy-beauty-lab-card" id="diyBeautyLabCard">
+        <article class="glass-card featured span-12 diy-beauty-lab-card" id="diyBeautyLabCard" data-subtab="skincare">
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="skincare-emblem">🧪</div>
@@ -4348,10 +4687,10 @@
         </article>
 
         <!-- Periodic Health Labs & Salon/Dental Care Budget Card (Synced with Fitness Tab) -->
-        <article class="glass-card featured span-12 periodic-health-care-card" data-periodic-health-card="health"></article>
+        <article class="glass-card featured span-12 periodic-health-care-card" data-periodic-health-card="health" data-subtab="skincare"></article>
 
         <!-- Periodic Renewal & Expiry Countdowns -->
-        <article class="glass-card span-12">
+        <article class="glass-card span-12" data-subtab="skincare">
           <div class="card-head">
             <div>
               <h2 class="card-title">🔄 التجديد الدوري وتواريخ الصلاحية</h2>
@@ -4368,8 +4707,235 @@
           <div id="renewalsList" class="bento-grid" style="gap:10px;"></div>
         </article>
 
+        <!-- v64-B: Event Countdown + Fat-Burn Habits (Fitness Sub-tab) -->
+        <article class="glass-card featured span-6 event-countdown-card" id="eventCountdownCard" data-subtab="fitness">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">⏳ العدّ التنازلي للمناسبة القادمة</h2>
+              <p class="card-sub">متابعة الأيام والأسابيع المتبقية مع تنبيه ذكي قبل 21–28 يوماً للقياسات والأوتفيت</p>
+            </div>
+            <span class="badge badge-gold" id="eventCountdownBadge">حدّدي مناسبتكِ ✨</span>
+          </div>
+          <div class="form-row mb-10">
+            <input type="text" id="eventCountdownNameInput" placeholder="اسم المناسبة القادمة (مثلاً: زواج، عيد، عزومة...)" />
+            <input type="date" id="eventCountdownDateInput" style="flex:0.65 1 140px;" />
+            <button type="button" class="btn btn-sm btn-primary" style="flex:0 0 auto;" id="saveEventCountdownBtn">💾 حفظ</button>
+          </div>
+          <div id="eventCountdownDisplay" class="glass-card-inner mb-8"></div>
+          <div id="eventCountdownAlert21" class="event-alert-21 hidden"></div>
+        </article>
+
+        <!-- v64-C: Fat-Burn & Workout Habits (Pre / During / Post Workout) -->
+        <article class="glass-card featured span-6 fat-burn-habits-card" id="fatBurnHabitsCard" data-subtab="fitness">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🔥 عادات تسريع الحرق (قبل / أثناء / بعد التمرين)</h2>
+              <p class="card-sub">روتين ذكي لرفع الأيض ومنع انقطاع النفس وتعزيز ترميم العضلات</p>
+            </div>
+            <span class="badge badge-mint" id="fatBurnHabitsBadge">0 / 7 اليوم</span>
+          </div>
+          <div id="fatBurnHabitsList" class="workout-phases-stack"></div>
+        </article>
+
+        <!-- v64-C: Smart Electrolyte Drink Mixer (Flexible Bottle Size + Alternatives) -->
+        <article class="glass-card featured span-12 electrolyte-mixer-card" id="electrolyteMixerCard" data-subtab="fitness">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="skincare-emblem">🥤</div>
+              <div>
+                <h2 class="card-title">🥤 مُحضّر مشروب الإلكتروليتات الذكي</h2>
+                <p class="card-sub">حساب تلقائي دقيق للمقادير حسب حجم قارورتكِ بالمل مع البدائل الطبيعية</p>
+              </div>
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-gold" id="copyElectrolyteRecipeBtn">📋 نسخ الوصفة</button>
+              <button type="button" class="btn btn-sm btn-mint" id="addElectrolyteToLibraryBtn">📚 إضافة لمكتبتي (مشروباتي)</button>
+            </div>
+          </div>
+
+          <!-- Smart Hydration Guidance Strip -->
+          <div class="glass-card-inner mb-10 electrolyte-guidance-strip">
+            💧 <strong>مؤشر ذكي:</strong> الماء العادي يكفي للتمارين الأقل من <strong>40 دقيقة</strong>، بينما يُنصح بمشروب الإلكتروليتات في حصص <strong>الزومبا والكارديو والتعرق الغزير</strong> لتعويض الصوديوم والبوتاسيوم ومنع الهبوط.
+          </div>
+
+          <!-- Bottle Size Quick Buttons + Custom ml Input + Optional Honey Toggle -->
+          <div class="electrolyte-controls-row mb-12">
+            <div class="flex-gap" id="electrolyteSizePresets" style="flex-wrap:wrap;">
+              <span class="text-muted" style="font-size:0.82rem; font-weight:700;">حجم القارورة:</span>
+              <button type="button" class="btn btn-sm" data-bottle-ml="350">350 مل</button>
+              <button type="button" class="btn btn-sm active-state" data-bottle-ml="500">500 مل</button>
+              <button type="button" class="btn btn-sm" data-bottle-ml="750">750 مل</button>
+              <button type="button" class="btn btn-sm" data-bottle-ml="1000">1000 مل</button>
+            </div>
+            <div class="flex-gap" style="flex-wrap:wrap;">
+              <label class="hw-date-field">
+                <span class="text-muted">حجم مخصص (ml):</span>
+                <input type="number" id="electrolyteCustomMlInput" min="100" max="3000" step="50" value="500" style="width:92px;" />
+              </label>
+              <label class="oe-template-check" style="font-weight:700;">
+                <input type="checkbox" id="electrolyteHoneyToggle" />
+                <span>🍯 إضافة عسل (للزومبا والتعرق العالي)</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="electrolyteIngredientsGrid" class="electrolyte-grid"></div>
+        </article>
+
+        <!-- v64-C: 4-Stage Push-up & Plank Progression Ladder + Breathing Rule -->
+        <article class="glass-card featured span-12 progression-ladder-card" id="pushupPlankLadderCard" data-subtab="fitness">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🪜 سُلّم التدرّج (4 مراحل) للبلانك والبوش أب</h2>
+              <p class="card-sub">اختاري مستواكِ الحالي وتدرّجي بثبات وأمان بدون أي إجهاد على المفاصل أو الظهر</p>
+            </div>
+            <span class="badge badge-plum" id="progressionLadderBadge">البوش أب: م1 • البلانك: م1</span>
+          </div>
+
+          <!-- Calm Breathing Rule Banner -->
+          <div class="breathing-rule-banner mb-12" role="note">
+            <span style="font-size:1.35rem;">🌬️🕯️</span>
+            <div>
+              <strong>قاعدة التنفس الذهبية (لمنع انقطاع النفس):</strong>
+              <span>شهيق عميق من الأنف قبل الحركة، وزفير طويل ومسموع من الفم كأنكِ تنفخين شمعة أثناء الشد، مع راحة <strong>30–45 ثانية</strong> بين المجموعات.</span>
+            </div>
+          </div>
+
+          <div class="progression-two-col">
+            <!-- Push-up 4-Stage Ladder -->
+            <div class="glass-card-inner progression-track-box">
+              <div class="flex-between mb-8">
+                <strong>💪 تدرّج البوش أب (Push-up)</strong>
+                <span class="badge badge-gold" id="pushupLevelBadge">المستوى 1 / 4</span>
+              </div>
+              <div class="progress-track mb-10">
+                <div class="progress-fill" id="pushupProgressBar" style="width:25%"></div>
+              </div>
+              <div id="pushupLadderSteps" class="progression-steps-list"></div>
+            </div>
+
+            <!-- Plank 4-Stage Ladder -->
+            <div class="glass-card-inner progression-track-box">
+              <div class="flex-between mb-8">
+                <strong>🧘‍♀️ تدرّج البلانك (Plank)</strong>
+                <span class="badge badge-sky" id="plankLevelBadge">المستوى 1 / 4</span>
+              </div>
+              <div class="progress-track mb-10">
+                <div class="progress-fill" id="plankProgressBar" style="width:25%"></div>
+              </div>
+              <div id="plankLadderSteps" class="progression-steps-list"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- v64-B: Interactive Home Equipment Manager (8 Tools — Planfit Style) -->
+        <article class="glass-card featured span-12 home-equipment-card" id="homeEquipmentCard" data-subtab="fitness">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🏋️‍♀️ مدير أدواتكِ المنزلية (ترشيح ذكي للتمارين)</h2>
+              <p class="card-sub">فعّلي أو عطّلي أي أداة متوفرة لديكِ ليتم ترشيح التمارين المتوافقة معها تلقائياً</p>
+            </div>
+            <span class="badge badge-sky" id="homeEquipmentCountBadge">8 / 8 مفعّلة</span>
+          </div>
+          <div id="homeEquipmentChips" class="equipment-chips-grid mb-10"></div>
+          <div class="form-row">
+            <input type="text" id="newEquipmentNameInput" placeholder="أضيفي أداة تمرين جديدة مستقبلاً (مثلاً: كرة بيلاتس، كيتل بيل...)" />
+            <button type="button" class="btn btn-sm btn-mint" style="flex:0 0 auto;" id="addEquipmentBtn">+ إضافة أداة</button>
+          </div>
+        </article>
+
+        <!-- v64-B: Weekly Sculpting & Posture Plan + Offline SVG Animated Exercise Library -->
+        <article class="glass-card featured span-12 svg-workout-library-card" id="svgWorkoutLibraryCard" data-subtab="fitness">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🤸‍♀️ الجدول الرياضي الأسبوعي ومكتبة التمارين المتحركة (SVG)</h2>
+              <p class="card-sub">نحت الورك والأفخاذ والبطن • رفع الصدر وتعديل القوام والأكتاف • يعمل 100% بدون إنترنت</p>
+            </div>
+            <span class="badge badge-plum" id="svgWorkoutProgressBadge">0 / 0 اليوم</span>
+          </div>
+
+          <div id="svgWorkoutCycleNotice" class="workouts-cycle-banner hidden mb-10" aria-live="polite"></div>
+
+          <!-- 7-Day Selector Pills -->
+          <div class="workout-days-bar mb-10" id="workoutDaysBar" role="tablist" aria-label="أيام الجدول الرياضي">
+            <button type="button" class="btn btn-sm" data-wday="sun">الأحد</button>
+            <button type="button" class="btn btn-sm" data-wday="mon">الإثنين</button>
+            <button type="button" class="btn btn-sm" data-wday="tue">الثلاثاء</button>
+            <button type="button" class="btn btn-sm" data-wday="wed">الأربعاء</button>
+            <button type="button" class="btn btn-sm" data-wday="thu">الخميس</button>
+            <button type="button" class="btn btn-sm" data-wday="fri">الجمعة</button>
+            <button type="button" class="btn btn-sm" data-wday="sat">السبت</button>
+          </div>
+
+          <div id="workoutDayHeaderBanner" class="glass-card-inner mb-12"></div>
+          <div id="svgExercisesGrid" class="svg-exercises-grid"></div>
+        </article>
+
+        <!-- v64-B: Fun Cardio (Zumba, Dance, Walk at Home) + Timer -->
+        <article class="glass-card featured span-6 fun-cardio-card" id="funCardioCard" data-subtab="fitness">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">💃 الكارديو الممتع (رقص، زومبا، ومشي منزلي)</h2>
+              <p class="card-sub">احفظي فيديوهاتكِ المفضلة على يوتيوب وشغّلي مؤقت الحصة بضغطة واحدة</p>
+            </div>
+            <div class="flex-gap">
+              <span class="timer-pill" id="funCardioTimerDisplay">00:00</span>
+              <button type="button" class="btn btn-sm btn-mint" id="funCardioTimerToggleBtn">▶ ابدئي</button>
+              <button type="button" class="btn btn-sm" id="funCardioTimerResetBtn" title="تصفير المؤقت">↺</button>
+            </div>
+          </div>
+
+          <div class="glass-card-inner mb-10">
+            <div class="form-row mb-6">
+              <input type="text" id="funCardioTitleInput" placeholder="عنوان الحصة (مثلاً: زومبا 20 دقيقة، Walk at Home...)" />
+              <select id="funCardioCatSelect" style="flex:0.55 1 120px;">
+                <option value="زومبا">💃 زومبا</option>
+                <option value="رقص">🎶 رقص</option>
+                <option value="مشي منزلي">🚶‍♀️ مشي منزلي</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <input type="url" id="funCardioUrlInput" placeholder="رابط يوتيوب (https://youtube.com/...)" dir="ltr" />
+              <input type="number" id="funCardioMinsInput" min="5" max="120" value="15" style="flex:0.35 1 75px;" title="المدة بالدقائق" />
+              <button type="button" class="btn btn-sm btn-primary" style="flex:0 0 auto;" id="addFunCardioBtn">+ حفظ</button>
+            </div>
+          </div>
+
+          <div id="funCardioList" class="check-list"></div>
+        </article>
+
+        <!-- v64-B: Smartwatch Activity Documentation (Huawei Watch / Smartwatch Photo + Stats) -->
+        <article class="glass-card featured span-6 watch-activity-card" id="watchActivityCard" data-subtab="fitness">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">⌚ توثيق نشاط الساعة الذكية</h2>
+              <p class="card-sub">أرفقي لقطة شاشة نتيجة التمرين من ساعتكِ (تُضغط تلقائياً) وسجّلي المدة والسعرات</p>
+            </div>
+            <span class="badge badge-sky" id="watchLogsSummaryBadge">0 جلسات</span>
+          </div>
+
+          <div class="glass-card-inner mb-10">
+            <div class="form-row mb-8">
+              <input type="text" id="watchWorkoutTypeInput" placeholder="نوع التمرين (مثلاً: بيلاتس، مشي، نحت، زومبا...)" />
+              <input type="number" id="watchMinutesInput" min="1" max="300" placeholder="المدة (دقيقة)" style="flex:0.5 1 95px;" />
+              <input type="number" id="watchCaloriesInput" min="0" max="3000" placeholder="السعرات النشطة" style="flex:0.55 1 110px;" />
+            </div>
+            <div class="form-row" style="align-items:center;">
+              <label class="btn btn-sm btn-sky watch-upload-label" for="watchPhotoInput">
+                📷 إرفاق صورة من الساعة
+                <input type="file" id="watchPhotoInput" accept="image/*" style="display:none;" />
+              </label>
+              <span class="text-muted" id="watchPhotoPreviewName" style="font-size:0.77rem; flex:1;">اختياري — تُضغط تلقائياً للحفظ السلس</span>
+              <button type="button" class="btn btn-sm btn-primary" style="flex:0 0 auto;" id="saveWatchLogBtn">💾 توثيق النشاط</button>
+            </div>
+            <div id="watchPhotoPreviewWrap" class="hidden mt-8"></div>
+          </div>
+
+          <div id="watchLogsList" class="watch-logs-list"></div>
+        </article>
+
         <!-- Planfit Shaping Plan (6 Weeks) + Face/Neck Routine + Back Reach Challenge -->
-        <article class="glass-card featured span-6">
+        <article class="glass-card featured span-12" data-subtab="fitness">
           <div class="card-head">
             <div>
               <h2 class="card-title">💪 التمارين (خطة Planfit وشد الوجه)</h2>
@@ -4424,7 +4990,7 @@
         </article>
 
         <!-- 3-Color Appointments, Events & Guest Hosting Prep -->
-        <article class="glass-card span-6">
+        <article class="glass-card span-12" data-subtab="inbody">
           <div class="card-head">
             <div>
               <h2 class="card-title">📅 المواعيد والمناسبات واستقبال الضيوف</h2>
@@ -4480,7 +5046,7 @@
           <div id="appointmentsList" class="bento-grid" style="gap:10px;"></div>
         </article>
         <!-- Personal Biometrics & BMI Card (state.profile) -->
-        <article class="glass-card featured span-12 biometrics-card" id="biometricsCard">
+        <article class="glass-card featured span-12 biometrics-card" id="biometricsCard" data-subtab="inbody">
           <div class="card-head">
             <div>
               <h2 class="card-title">🧬 بياناتي الحيوية الثابتة والقياسات (العمر، الطول، والهدف)</h2>
@@ -4566,7 +5132,7 @@
         </article>
 
         <!-- InBody Log, Smart Parser, Comparison & Interactive Line Chart -->
-        <article class="glass-card span-12" id="inbodyCard">
+        <article class="glass-card span-12" id="inbodyCard" data-subtab="inbody">
           <div class="card-head">
             <div>
               <h2 class="card-title">📈 سجل قياسات الـ InBody التفصيلي</h2>
@@ -4828,50 +5394,10 @@
           </div>
         </article>
 
-        <!-- Outfit & Upcoming Events Planner (👗✨ مخطط الأوتفيت وتنسيق المناسبات القادمة — v62) -->
-        <article class="glass-card featured span-12 outfit-events-card" id="outfitEventsCard">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">👗✨ مخطط الأوتفيت وتنسيق المناسبات القادمة</h2>
-              <p class="card-sub">رتّبي مناسباتكِ القادمة بقطع اللوك الكامل، عدّاد الشحن الذكي، وربط مباشر بصندوق الملابس في ماليتي</p>
-            </div>
-            <div class="flex-gap">
-              <span class="badge badge-plum" id="outfitEventsCountBadge">0 مناسبات قادمة</span>
-              <span class="badge badge-gold" id="outfitEventsMissingCostBadge">الناقص: 0 ر.س</span>
-            </div>
-          </div>
-
-          <div class="glass-card-inner mb-12">
-            <div class="form-row mb-8">
-              <input type="text" id="oeTitleInput" placeholder="اسم المناسبة (مثلاً: 🏕️ مخيم شتوي، ✨ عزومة عائلية، ☕ طلعة نهارية...)" />
-              <input type="date" id="oeDateInput" style="flex:0.55 1 140px;" title="تاريخ المناسبة" />
-            </div>
-            <div class="form-row">
-              <select id="oeCategorySelect" style="flex:0.7 1 150px;">
-                <option value="camp">🏕️ مخيم شتوي</option>
-                <option value="evening">✨ سهرة / عزومة</option>
-                <option value="dayout">☕ طلعة نهارية</option>
-                <option value="formal">🎀 مناسبة رسمية</option>
-                <option value="custom">👗 مناسبة خاصة</option>
-              </select>
-              <select id="oeVibeSelect" style="flex:0.65 1 140px;">
-                <option value="شتوي / مفتوح">❄️ شتوي / مفتوح</option>
-                <option value="رسمي">✨ رسمي</option>
-                <option value="كاجوال">🌿 كاجوال</option>
-              </select>
-              <label class="oe-template-check">
-                <input type="checkbox" id="oeAutoTemplateCheck" checked />
-                <span>توليد قالب قطع جاهز تلقائياً</span>
-              </label>
-              <button type="button" class="btn btn-primary" style="flex:0 0 auto;" id="addOutfitEventBtn">+ إضافة مناسبة 👗</button>
-            </div>
-          </div>
-
-          <div id="outfitEventsList" class="oe-events-grid"></div>
-        </article>
+        
 
         <!-- Weekly 7-Day Health Trends SVG Chart (Supabase) -->
-        <article class="glass-card featured span-12 weekly-health-chart-card" id="weeklyHealthChartCard">
+        <article class="glass-card featured span-12 weekly-health-chart-card" id="weeklyHealthChartCard" data-subtab="fitness">
           <div class="card-head">
             <div>
               <h2 class="card-title">📊 تطور صحتي خلال آخر 7 أيام (Supabase)</h2>
@@ -4896,7 +5422,7 @@
         </article>
 
         <!-- Emergency Medical & Quick Health ID Card (🩺 بطاقة الطوارئ والملف الطبي المختصر — v62) -->
-        <article class="glass-card span-12 emergency-medical-card" id="emergencyMedicalCard">
+        <article class="glass-card span-12 emergency-medical-card" id="emergencyMedicalCard" data-subtab="inbody">
           <div class="card-head">
             <div>
               <h2 class="card-title">🩺 بطاقة الطوارئ والملف الطبي المختصر</h2>
@@ -4956,222 +5482,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 9: WARDROBE, ELEGANCE, INSPIRATION VAULT & SPOTS (خزنتي وأناقتي) ==================== -->
-    <section class="section-view" id="tab-vault">
-      <div class="bento-grid">
-        <!-- Wardrobe & Makeup Shopping / Renewal Schedule -->
-        <article class="glass-card featured span-7">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">🛍️💄 مواعيد شراء وتجديد الملابس والمكياج</h2>
-              <p class="card-sub">تابعي مواعيد تجديد مستحضرات المكياج وشراء احتياجات الملابس والعبايات بالعدّ التنازلي</p>
-            </div>
-            <span class="badge badge-gold" id="shopRenewCountBadge">0 عنصر قادم</span>
-          </div>
-
-          <div class="glass-card-inner mb-12">
-            <div class="form-row mb-8">
-              <input type="text" id="shopRenewNameInput" placeholder="اسم القطعة أو المنتج (مثلاً: ماسكارا، فاونديشن، عباية، حذاء رياضي...)" />
-              <select id="shopRenewCatSelect" style="flex:0.75 1 150px;">
-                <option value="مكياج وتجميل">💄 مكياج وتجميل</option>
-                <option value="ملابس وعبايات">👗 ملابس وعبايات</option>
-                <option value="أحذية وحقائب">👠 أحذية وحقائب</option>
-                <option value="عطور وإكسسوارات">🧴 عطور وإكسسوارات</option>
-              </select>
-            </div>
-            <div class="form-row">
-              <input type="date" id="shopRenewDateInput" style="flex:0.55 1 135px;" title="موعد الشراء أو التجديد" />
-              <select id="shopRenewUrticariaSelect" style="flex:0.75 1 155px;" title="مستوى أمان المنتج للأرتيكاريا">
-                <option value="safe">🟢 آمن للأرتيكاريا</option>
-                <option value="caution">🟡 يُستخدم بحذر</option>
-                <option value="irritant">🔴 مهيّج / يُتجنب</option>
-              </select>
-              <input type="text" id="shopRenewNoteInput" placeholder="الميزانية / الماركة / ملاحظة (اختياري)..." />
-              <button type="button" class="btn btn-primary" style="flex:0 0 auto;" id="addShopRenewBtn">+ إضافة موعد 🛍️</button>
-            </div>
-          </div>
-
-          <div class="flex-gap mb-12" id="shopRenewFilterBar">
-            <button type="button" class="btn btn-sm active-state" data-shoprenew-filter="all">الكل</button>
-            <button type="button" class="btn btn-sm" data-shoprenew-filter="مكياج وتجميل">💄 مكياج</button>
-            <button type="button" class="btn btn-sm" data-shoprenew-filter="ملابس وعبايات">👗 ملابس وعبايات</button>
-            <button type="button" class="btn btn-sm" data-shoprenew-filter="أحذية وحقائب">👠 أحذية وحقائب</button>
-            <button type="button" class="btn btn-sm" data-shoprenew-filter="عطور وإكسسوارات">🧴 عطور وإكسسوارات</button>
-          </div>
-
-          <div id="shopRenewGrid" class="bento-grid" style="gap:12px;"></div>
-        </article>
-
-        <!-- Weekend Bag Packing Checklist -->
-        <article class="glass-card featured span-5">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">🧳 قائمة 'حقيبة الويكند'</h2>
-              <p class="card-sub">قائمة تجهيز سريعة قابلة للتعديل والتصفير لأساسيات السفر القصير</p>
-            </div>
-            <div class="flex-gap">
-              <span class="badge badge-mint" id="weekendBagCountBadge">0 / 4 جاهز</span>
-              <button type="button" class="btn btn-sm btn-gold" id="resetWeekendBagBtn">🔄 تصفير الحقيبة</button>
-            </div>
-          </div>
-
-          <div class="form-row mb-12">
-            <input type="text" id="weekendBagInput" placeholder="أضيفي غرضاً لحقيبة الويكند (مثلاً: عطر، نظارة شمسية...)" />
-            <button type="button" class="btn btn-primary" style="flex:0 0 auto;" id="addWeekendBagBtn">+ إضافة للحقيبة 🧳</button>
-          </div>
-
-          <div id="weekendBagList" class="bento-grid" style="gap:10px;"></div>
-        </article>
-
-        <!-- Closet Audit & Organization Tracker -->
-        <article class="glass-card span-12">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">🧺 متتبع جرد وتنظيم غرفة الملابس</h2>
-              <p class="card-sub">سجّلي القطع التي تحتاج غسيل جاف أو تعديل أو تبرع لتبقى غرفتك مرتبة دائماً</p>
-            </div>
-          </div>
-
-          <div class="glass-card-inner mb-12">
-            <div class="form-row mb-8">
-              <input type="text" id="auditItemInput" placeholder="اسم القطعة (مثلاً: عباية كريب، بليزر...)" />
-              <select id="auditStatusSelect" style="flex:0.65 1 120px;">
-                <option value="غسيل جاف">🧼 غسيل جاف</option>
-                <option value="تعديل">🧵 تعديل</option>
-                <option value="تبرع">🤍 تبرع</option>
-              </select>
-            </div>
-            <div class="form-row">
-              <input type="text" id="auditNoteInput" placeholder="ملاحظة سريعة (مثلاً: تقصير الكم، مغسلة الحي...)" />
-              <button type="button" class="btn btn-mint" style="flex:0 0 auto;" id="addAuditBtn">+ تسجيل</button>
-            </div>
-          </div>
-
-          <div class="flex-gap mb-12" id="auditFilterBar">
-            <button type="button" class="btn btn-sm active-state" data-audit-filter="all">الكل</button>
-            <button type="button" class="btn btn-sm" data-audit-filter="غسيل جاف">🧼 غسيل جاف</button>
-            <button type="button" class="btn btn-sm" data-audit-filter="تعديل">🧵 تعديل</button>
-            <button type="button" class="btn btn-sm" data-audit-filter="تبرع">🤍 تبرع</button>
-          </div>
-
-          <div id="closetAuditList" class="check-list"></div>
-        </article>
-
-        <!-- Header & Sleek Dual Sub-Tabs -->
-        <article class="glass-card featured span-12">
-          <div class="flex-between">
-            <div>
-              <h2 class="card-title">✨📍 خزنة الإلهام وتجارب الأماكن</h2>
-              <p class="card-sub">احفظي الروتينات والأفكار الملهمة وقيّمي أفضل المطاعم والمقاهي والأماكن</p>
-            </div>
-            <div class="subtabs-bar" role="tablist">
-              <button type="button" class="seg-btn active" data-vault-subtab="inspiration">✨ خزنة الإلهام والروتينات</button>
-              <button type="button" class="seg-btn" data-vault-subtab="spots">📍 دليل وتقييم الأماكن</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- SUB-TAB 1: SAVED INSPIRATION -->
-        <div class="span-12 subtab-panel active" id="subtab-inspiration">
-          <div class="bento-grid">
-            <article class="glass-card span-5">
-              <div class="card-head">
-                <div>
-                  <h3 class="card-title">✨ إضافة فيديو أو روتين ملهم</h3>
-                  <p class="card-sub">احفظيه هنا وانقليه لمهام يومك متى قررتِ تطبيقه</p>
-                </div>
-              </div>
-              <div class="check-list">
-                <input type="text" id="inspTitleInput" placeholder="عنوان الفيديو أو الروتين..." />
-                <input type="text" id="inspUrlInput" placeholder="الرابط (URL) — يوتيوب، تيك توك، إنستغرام..." dir="ltr" />
-                <select id="inspCatSelect">
-                  <option value="تمرين مرونة">🧘‍♀️ تمرين مرونة</option>
-                  <option value="عناية بالبشرة">🌸 عناية بالبشرة</option>
-                  <option value="تنسيق ملابس">👗 تنسيق ملابس</option>
-                  <option value="وصفة حلى وقهوة">☕🍰 وصفة حلى وقهوة</option>
-                  <option value="فكرة لمتجر الشموع">🕯️ فكرة لمتجر الشموع</option>
-                </select>
-                <button type="button" class="btn btn-primary" id="addInspBtn">+ حفظ في خزنة الإلهام ✨</button>
-              </div>
-            </article>
-
-            <article class="glass-card span-7">
-              <div class="card-head">
-                <div>
-                  <h3 class="card-title">📚 الروتينات المحفوظة (Saved Inspiration)</h3>
-                  <p class="card-sub">اضغطي "نقل إلى مهام اليوم ⚡" أو "أضف للمقاضي 🛒"</p>
-                </div>
-                <select id="inspFilterSelect" style="width:auto; padding:5px 10px;">
-                  <option value="all">الكل</option>
-                  <option value="تمرين مرونة">تمرين مرونة</option>
-                  <option value="عناية بالبشرة">عناية بالبشرة</option>
-                  <option value="تنسيق ملابس">تنسيق ملابس</option>
-                  <option value="وصفة حلى وقهوة">وصفة حلى وقهوة</option>
-                  <option value="فكرة لمتجر الشموع">فكرة لمتجر الشموع</option>
-                </select>
-              </div>
-              <div id="inspirationVaultList" class="bento-grid" style="gap:12px;"></div>
-            </article>
-          </div>
-        </div>
-
-        <!-- SUB-TAB 2: MY SPOTS & REVIEWS -->
-        <div class="span-12 subtab-panel" id="subtab-spots">
-          <div class="bento-grid">
-            <article class="glass-card span-5">
-              <div class="card-head">
-                <div>
-                  <h3 class="card-title">📍 تسجيل وتقييم مكان جديد</h3>
-                  <p class="card-sub">مطاعم، مقاهي، نزهات، وأماكن مناسبة للقطط</p>
-                </div>
-              </div>
-              <div class="check-list">
-                <input type="text" id="spotNameInput" placeholder="اسم المطعم، المقهى، أو المكان الترفيهي..." />
-                <select id="spotCatSelect">
-                  <option value="مطعم">🍽️ مطعم</option>
-                  <option value="مقهى">☕ مقهى</option>
-                  <option value="نزهة">🌿 نزهة</option>
-                  <option value="مكان مناسب للقطط">🐱 مكان مناسب للقطط</option>
-                </select>
-
-                <div class="glass-card-inner flex-between">
-                  <span class="text-muted">التقييم (نجوم ذهبية):</span>
-                  <div class="star-picker" id="spotStarPicker" aria-label="تقييم من 1 إلى 5 نجوم">
-                    <button type="button" class="star-btn active" data-star="1">★</button>
-                    <button type="button" class="star-btn active" data-star="2">★</button>
-                    <button type="button" class="star-btn active" data-star="3">★</button>
-                    <button type="button" class="star-btn active" data-star="4">★</button>
-                    <button type="button" class="star-btn active" data-star="5">★</button>
-                  </div>
-                </div>
-
-                <textarea id="spotNoteInput" rows="2" placeholder="أفضل طلب جربته / ملاحظتي..."></textarea>
-
-                <div class="segmented-control" style="width:100%;">
-                  <button type="button" class="seg-btn active" style="flex:1;justify-content:center;" data-spot-verdict="return">❤️ يستحق العودة</button>
-                  <button type="button" class="seg-btn" style="flex:1;justify-content:center;" data-spot-verdict="once">✨ تجربة لمرة واحدة</button>
-                </div>
-
-                <button type="button" class="btn btn-primary" id="addSpotBtn">+ حفظ المكان في الدليل 📍</button>
-              </div>
-            </article>
-
-            <article class="glass-card span-7">
-              <div class="card-head">
-                <div>
-                  <h3 class="card-title">🌟 دليل وتقييم الأماكن (My Spots & Reviews)</h3>
-                  <p class="card-sub">اختاري مكاناً للويكند من الأماكن ذات الـ 5 نجوم</p>
-                </div>
-                <button type="button" class="btn btn-gold" id="whereToGoBtn">🎲 وين نروح اليوم؟</button>
-              </div>
-
-              <div id="whereToGoResult" class="spot-random-banner mb-12 hidden"></div>
-              <div id="spotsReviewsList" class="bento-grid" style="gap:12px;"></div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
+    
   </div>
 
   <!-- ==================== FLOATING QUICK IDEA BUTTON ==================== -->
@@ -5760,21 +6071,21 @@
 
   <!-- Mobile Bottom Navigation Bar (< 768px) -->
   <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="التنقل السريع للجوال">
-    <button type="button" class="mobile-nav-btn active" data-mobile-tab="overview">
+    <button type="button" class="mobile-nav-btn active" data-mobile-tab="dashboard">
       <span class="mobile-nav-icon">✨</span>
       <span>لوحتي</span>
     </button>
-    <button type="button" class="mobile-nav-btn" data-mobile-tab="planner">
+    <button type="button" class="mobile-nav-btn" data-mobile-tab="daily">
       <span class="mobile-nav-icon">🗓️</span>
-      <span>مخططي</span>
+      <span>يومي</span>
     </button>
     <button type="button" class="mobile-nav-btn" data-mobile-tab="kitchen">
       <span class="mobile-nav-icon">🍽️</span>
       <span>مطبخي</span>
     </button>
-    <button type="button" class="mobile-nav-btn" data-mobile-tab="shopping">
-      <span class="mobile-nav-icon">🛒</span>
-      <span>مشترياتي</span>
+    <button type="button" class="mobile-nav-btn" data-mobile-tab="health">
+      <span class="mobile-nav-icon">🌸</span>
+      <span>صحتي</span>
     </button>
     <button type="button" class="mobile-nav-btn" id="mobileMoreBtn">
       <span class="mobile-nav-icon">☰</span>
@@ -5791,11 +6102,10 @@
       </div>
       <div class="mobile-more-grid">
         <button type="button" class="btn" data-more-tab="library">📚 مكتبتي</button>
-        <button type="button" class="btn" data-more-tab="health">🌸 صحتي وجمالي</button>
         <button type="button" class="btn" data-more-tab="home">🏡 بيتي وقطتي</button>
-        <button type="button" class="btn work-only" data-more-tab="career">🎓 أكاديميتي ومسارات التطوير</button>
+        <button type="button" class="btn" data-more-tab="devices">🔌 أجهزتي</button>
         <button type="button" class="btn" data-more-tab="finance">💰 ماليتي</button>
-        <button type="button" class="btn" data-more-tab="vault">✨ خزنتي وأناقتي</button>
+        <button type="button" class="btn work-only" data-more-tab="academy">🎓 أكاديميتي وتطويري</button>
       </div>
     </div>
   </div>
@@ -5850,13 +6160,14 @@
   <script src="./js/health-lifestyle.js"></script>
 </body>
 </html>
+
 ```
 
 ## 2. styles.css
 
 - **المسار:** `styles.css`
-- **الوصف:** تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات v63/v62: شبكة المراحل الثلاث المتدرجة .cr-phases-grid ومسافة أيقونة الطيّ العلوية اليسرى لـ #careerRoadmapCard، توحيد ارتفاعات البطاقات align-items: stretch، تنسيقات قسمي المالية المتوازنين، مخطط الأوتفيت، البطاقة الطبية، الضمانات، وأرشيف المحطات
-- **عدد الأسطر:** 9569 سطر | **الحجم:** 209.97 KB
+- **الوصف:** تنسيقات نظام الزجاج السائل، المظهران (الباستيل النهاري وDark Pastel الليلي)، وتنسيقات v64-C/v64-B/v64-A الكاملة
+- **عدد الأسطر:** 10816 سطر | **الحجم:** 238.22 KB
 
 ```css
 /* ==========================================================================
@@ -15427,13 +15738,1261 @@ body.focus-mode .unified-date-bar {
     grid-column: span 1;
   }
 }
+
+/* ==========================================================================
+   v64-A: Simplified Smart Header, 9 Main Tabs + Sub-Tabs, Compact Cycle Calendar,
+   My Devices Tab (#tab-devices), & Comprehensive Cleaning Schedule
+   ========================================================================== */
+
+/* Brand Version Pill */
+.brand-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.app-version-pill {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--gold-soft, rgba(212, 175, 55, 0.16));
+  color: var(--gold, #b88a1e);
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  letter-spacing: 0.02em;
+}
+
+/* Quick More Menu Dropdown (⋯) */
+.header-more-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.more-dots-glyph {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.header-more-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 225px;
+  padding: 7px;
+  border-radius: 16px;
+  background: var(--glass-bg, rgba(255, 253, 249, 0.96));
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: 0 14px 34px rgba(32, 26, 46, 0.16);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+[data-theme="dark-pastel"] .header-more-dropdown {
+  background: rgba(34, 31, 48, 0.96);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.48);
+}
+
+.header-more-dropdown.hidden {
+  display: none !important;
+}
+
+.header-more-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 11px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: right;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.header-more-item:hover {
+  background: var(--glass-bg-soft);
+  border-color: var(--glass-border);
+}
+
+.header-more-item .hmi-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.header-more-divider {
+  height: 1px;
+  background: var(--glass-border);
+  margin: 3px 6px;
+}
+
+/* Row 2: Compact Mode Dropdowns + Energy Indicator */
+.header-controls-v64 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.header-select-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.header-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  font-size: 0.8rem;
+}
+
+.header-select-label {
+  color: var(--text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.header-select {
+  border: none !important;
+  background: transparent !important;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 3px 6px !important;
+  width: auto !important;
+  min-width: 112px;
+  cursor: pointer;
+  outline: none;
+}
+
+[data-theme="dark-pastel"] .header-select option {
+  background: #232033;
+  color: #f4f1fa;
+}
+
+.family-visit-focus-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+body.family-visit-mode #momStoreCard,
+body.family-visit-mode #healthSpecialistStockCard {
+  border-color: rgba(180, 139, 199, 0.65);
+  box-shadow: 0 0 0 2px rgba(180, 139, 199, 0.22), var(--glass-shadow);
+}
+
+/* Sub-Tabs Bar inside Main Sections */
+.sub-tabs-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding: 6px 8px;
+  border-radius: 16px;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.sub-tab-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.sub-tab-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.45);
+}
+
+[data-theme="dark-pastel"] .sub-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.sub-tab-btn.active {
+  background: var(--accent-mint-soft, rgba(114, 196, 166, 0.22));
+  color: var(--text-primary);
+  border-color: var(--accent-mint, #6bb89c);
+  box-shadow: 0 3px 10px rgba(107, 184, 156, 0.18);
+}
+
+.subtab-hidden {
+  display: none !important;
+}
+
+/* Compact Cycle Calendar (#cycleCalendarGrid — Half Height, 32-36px cells) */
+#cycleCalendarGrid {
+  max-width: 440px;
+  margin: 0 auto 8px;
+  gap: 4px;
+}
+
+#cycleCalendarGrid .cal-day-head {
+  font-size: 0.7rem;
+  padding: 2px 0;
+}
+
+#cycleCalendarGrid .cal-cell {
+  min-height: 34px;
+  height: 34px;
+  padding: 2px 3px;
+  border-radius: 9px;
+  font-size: 0.78rem;
+  gap: 1px;
+  justify-content: center;
+  align-items: center;
+}
+
+#cycleCalendarGrid .cal-cell .cal-num,
+#cycleCalendarGrid .cal-cell strong {
+  font-size: 0.78rem;
+  line-height: 1;
+}
+
+#cycleCalendarGrid .cal-cell small,
+#cycleCalendarGrid .cal-cell .cal-tag {
+  font-size: 0.6rem;
+  line-height: 1;
+}
+
+/* Smart Periodic Wardrobe Declutter Reminder */
+.smart-wardrobe-reminder {
+  border-right: 4px solid var(--accent-peach, #f2aca0);
+  background: linear-gradient(135deg, rgba(255, 246, 240, 0.82), rgba(255, 252, 248, 0.72));
+}
+
+[data-theme="dark-pastel"] .smart-wardrobe-reminder {
+  background: linear-gradient(135deg, rgba(64, 46, 52, 0.7), rgba(40, 36, 54, 0.68));
+}
+
+/* Devices Tab (#tab-devices) */
+.devices-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.device-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--glass-border);
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.device-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--glass-border-strong);
+}
+
+.device-card.device-overdue {
+  border-color: rgba(224, 132, 150, 0.6);
+}
+
+.device-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.device-cat-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.device-name {
+  font-size: 0.96rem;
+  display: block;
+}
+
+.device-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.device-task-line,
+.device-tech-row,
+.device-notes-line {
+  font-size: 0.81rem;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.device-tech-link {
+  color: var(--accent-sky, #4b91c4);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.device-tech-link:hover {
+  text-decoration: underline;
+}
+
+.device-card-actions {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px dashed var(--glass-border);
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Comprehensive Cleaning Schedule (#cleaningScheduleCard) */
+.cleaning-inner-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cleaning-daily-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cleaning-daily-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+  border-radius: 12px;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  max-width: 100%;
+}
+
+.cleaning-daily-chip.checked {
+  opacity: 0.72;
+  background: var(--accent-mint-soft, rgba(114, 196, 166, 0.16));
+  border-color: var(--accent-mint, #6bb89c);
+}
+
+.cleaning-daily-toggle,
+.cleaning-day-task-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.83rem;
+  cursor: pointer;
+  text-align: right;
+  padding: 2px;
+}
+
+.cleaning-daily-chip.checked .check-text,
+.cleaning-day-task-row.checked .check-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.cleaning-mini-del {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 2px 5px;
+  border-radius: 6px;
+}
+
+.cleaning-mini-del:hover {
+  color: var(--accent-rose, #d96b82);
+  background: rgba(217, 107, 130, 0.12);
+}
+
+.cleaning-weekly-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px;
+}
+
+.cleaning-day-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+}
+
+.cleaning-day-card.is-today {
+  border-color: var(--gold, #d4af37);
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+}
+
+.cleaning-day-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 5px;
+  border-bottom: 1px dashed var(--glass-border);
+}
+
+.cleaning-day-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.cleaning-day-task-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  padding: 4px 6px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+[data-theme="dark-pastel"] .cleaning-day-task-row {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.cleaning-day-task-btn {
+  flex: 1 1 120px;
+  font-size: 0.8rem;
+}
+
+.cleaning-device-pill {
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(123, 184, 224, 0.16);
+  border: 1px solid rgba(123, 184, 224, 0.4);
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.cleaning-day-add-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+}
+
+.cl-day-input {
+  flex: 1 1 90px;
+  font-size: 0.77rem !important;
+  padding: 5px 8px !important;
+}
+
+.cl-day-dev-select {
+  flex: 0 1 92px;
+  font-size: 0.72rem !important;
+  padding: 5px 4px !important;
+}
+
+/* Monthly / Quarterly / Semi-Annual / Annual Interactive Tracking Grids */
+.cleaning-periodic-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cleaning-matrix-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cleaning-matrix-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid var(--glass-border);
+}
+
+[data-theme="dark-pastel"] .cleaning-matrix-row {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.cleaning-matrix-task {
+  flex: 1 1 200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.cleaning-matrix-boxes {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.cleaning-matrix-boxes.is-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(26px, 1fr));
+  gap: 4px;
+}
+
+.cleaning-box-btn {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 5px;
+  border-radius: 8px;
+  border: 1px solid var(--glass-border-strong);
+  background: var(--glass-bg-soft);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.cleaning-box-btn:hover {
+  border-color: var(--accent-mint, #6bb89c);
+  transform: scale(1.06);
+}
+
+.cleaning-box-btn.checked {
+  background: var(--accent-mint, #6bb89c);
+  border-color: var(--accent-mint, #6bb89c);
+  color: #ffffff;
+  box-shadow: 0 2px 7px rgba(107, 184, 156, 0.35);
+}
+
+/* Responsive Adjustments (iPad & Mobile) */
+@media (max-width: 900px) {
+  .devices-grid {
+    grid-template-columns: 1fr;
+  }
+  .cleaning-matrix-boxes.is-12 {
+    grid-template-columns: repeat(6, minmax(28px, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .sub-tabs-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .sub-tabs-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .header-select-group {
+    width: 100%;
+  }
+  .header-select-wrap {
+    flex: 1 1 135px;
+    justify-content: space-between;
+  }
+  #cycleCalendarGrid .cal-cell {
+    min-height: 32px;
+    height: 32px;
+    font-size: 0.74rem;
+  }
+}
+
+/* ==========================================================================
+   v64-B: Fitness Hub (8 Tools, Offline SVG Animations, Event Countdown,
+   Watch Activity Logger), Compact Specialist Stock (Weekly Days & -1 Counter),
+   & Quick-Add Shopping Chips + Ja'fari/Disliked Exclusion Filter
+   ========================================================================== */
+
+/* Event Countdown Card */
+.event-cd-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.event-cd-nums {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.event-cd-pill {
+  min-width: 66px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: var(--gold-soft, rgba(212, 175, 55, 0.16));
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+}
+
+.event-cd-pill strong {
+  font-size: 1.15rem;
+  color: var(--gold, #b88a1e);
+}
+
+.event-cd-pill span {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.event-alert-21 {
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, rgba(255, 245, 224, 0.85), rgba(255, 240, 246, 0.78));
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  font-size: 0.83rem;
+}
+
+[data-theme="dark-pastel"] .event-alert-21 {
+  background: linear-gradient(135deg, rgba(64, 54, 34, 0.72), rgba(58, 40, 52, 0.72));
+}
+
+/* 8 Home Equipment Manager */
+.equipment-chips-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.equipment-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-soft);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.equipment-chip.active {
+  background: var(--accent-mint-soft, rgba(114, 196, 166, 0.2));
+  border-color: var(--accent-mint, #6bb89c);
+  color: var(--text-primary);
+}
+
+.equipment-chip .eq-state {
+  font-weight: 800;
+  font-size: 0.76rem;
+}
+
+/* Weekly Sculpting Plan & SVG Animated Exercise Library */
+.workout-days-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.workout-days-bar .is-today-pill {
+  border-color: var(--gold, #d4af37);
+}
+
+.svg-exercises-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 12px;
+}
+
+.svg-ex-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid var(--glass-border);
+  transition: border-color 0.16s ease;
+}
+
+.svg-ex-card.is-done {
+  border-color: var(--accent-mint, #6bb89c);
+  background: var(--accent-mint-soft, rgba(114, 196, 166, 0.1));
+}
+
+.svg-ex-visual {
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--glass-border);
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-theme="dark-pastel"] .svg-ex-visual {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.ex-svg-anim {
+  width: 100%;
+  max-width: 210px;
+  height: 112px;
+  color: var(--text-primary);
+}
+
+.svg-ex-title {
+  font-size: 0.91rem;
+  line-height: 1.35;
+}
+
+.svg-ex-cue {
+  font-size: 0.79rem;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.45;
+}
+
+.ex-tools-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ex-tool-pill {
+  font-size: 0.71rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(180, 139, 199, 0.14);
+  border: 1px solid rgba(180, 139, 199, 0.35);
+}
+
+.ex-timer-bar {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px dashed var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ex-timer-presets {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.ex-preset-btn {
+  padding: 2px 6px !important;
+  font-size: 0.71rem !important;
+}
+
+/* Smooth Offline SVG Keyframes */
+@keyframes animBridge { 0%,100% { transform: translateY(6px); } 50% { transform: translateY(-6px); } }
+@keyframes animLegLift { 0%,100% { transform: rotate(10deg); } 50% { transform: rotate(-12deg); } }
+@keyframes animSqueezeL { 0%,100% { transform: translateX(0); } 50% { transform: translateX(7px); } }
+@keyframes animSqueezeR { 0%,100% { transform: translateX(0); } 50% { transform: translateX(-7px); } }
+@keyframes animButterfly { 0%,100% { transform: scaleX(1); } 50% { transform: scaleX(0.68); } }
+@keyframes animFlyL { 0%,100% { transform: rotate(-18deg); } 50% { transform: rotate(22deg); } }
+@keyframes animFlyR { 0%,100% { transform: rotate(18deg); } 50% { transform: rotate(-22deg); } }
+@keyframes animBreathe { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes animStickArc { 0%,100% { transform: translateY(8px); } 50% { transform: translateY(-6px); } }
+@keyframes animVacuum { 0%,100% { transform: scaleX(1); opacity: 0.55; } 50% { transform: scaleX(0.55); opacity: 0.95; } }
+@keyframes animHeelTap { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(18deg); } }
+@keyframes animWaistTwist { 0%,100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+@keyframes animBandPull { 0%,100% { transform: scaleX(0.84); } 50% { transform: scaleX(1.08); } }
+@keyframes animSquat { 0%,100% { transform: translateY(-6px); } 50% { transform: translateY(8px); } }
+@keyframes animHipLunge { 0%,100% { transform: translateX(-4px); } 50% { transform: translateX(6px); } }
+@keyframes animGripper { 0%,100% { transform: scaleX(1); } 50% { transform: scaleX(0.7); } }
+@keyframes animWalk { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+.anim-bridge-pelvis { transform-box: fill-box; transform-origin: center; animation: animBridge 2.4s ease-in-out infinite; }
+.anim-leg-lift { transform-box: fill-box; transform-origin: left bottom; animation: animLegLift 2.2s ease-in-out infinite; }
+.anim-squeeze-l { transform-box: fill-box; transform-origin: top right; animation: animSqueezeL 2s ease-in-out infinite; }
+.anim-squeeze-r { transform-box: fill-box; transform-origin: top left; animation: animSqueezeR 2s ease-in-out infinite; }
+.anim-butterfly { transform-box: fill-box; transform-origin: center; animation: animButterfly 2s ease-in-out infinite; }
+.anim-fly-l { transform-box: fill-box; transform-origin: right bottom; animation: animFlyL 2.4s ease-in-out infinite; }
+.anim-fly-r { transform-box: fill-box; transform-origin: left bottom; animation: animFlyR 2.4s ease-in-out infinite; }
+.anim-breathe-chest { transform-box: fill-box; transform-origin: center; animation: animBreathe 3.2s ease-in-out infinite; }
+.anim-stick-arc { transform-box: fill-box; transform-origin: center bottom; animation: animStickArc 2.6s ease-in-out infinite; }
+.anim-vacuum-core { transform-box: fill-box; transform-origin: center; animation: animVacuum 3s ease-in-out infinite; }
+.anim-heel-tap { transform-box: fill-box; transform-origin: left bottom; animation: animHeelTap 2.2s ease-in-out infinite; }
+.anim-waist-twist { transform-box: fill-box; transform-origin: center; animation: animWaistTwist 2.2s ease-in-out infinite; }
+.anim-band-pull { transform-box: fill-box; transform-origin: center; animation: animBandPull 2.2s ease-in-out infinite; }
+.anim-squat-body { transform-box: fill-box; transform-origin: center bottom; animation: animSquat 2.4s ease-in-out infinite; }
+.anim-hip-lunge { transform-box: fill-box; transform-origin: center; animation: animHipLunge 2.6s ease-in-out infinite; }
+.anim-gripper { transform-box: fill-box; transform-origin: center top; animation: animGripper 1.8s ease-in-out infinite; }
+.anim-walk-body { transform-box: fill-box; transform-origin: center bottom; animation: animWalk 1.4s ease-in-out infinite; }
+
+/* Smartwatch Activity Documentation */
+.watch-upload-label {
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.watch-preview-img {
+  max-height: 110px;
+  border-radius: 10px;
+  border: 1px solid var(--glass-border);
+  object-fit: cover;
+}
+
+.watch-logs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.watch-log-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+}
+
+.watch-log-thumb {
+  width: 58px;
+  height: 58px;
+  border-radius: 11px;
+  object-fit: cover;
+  border: 1px solid var(--glass-border);
+  flex-shrink: 0;
+}
+
+.watch-log-noimg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  background: var(--glass-bg-soft);
+}
+
+/* Compact Happy Slimness Specialist Stock & Today's Strip */
+.specialist-stock-compact .specialist-item-card.compact {
+  padding: 10px 12px;
+  gap: 7px;
+}
+
+.ss-counter-note-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ss-num-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 5px;
+  border-radius: 10px;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+}
+
+.ss-cnt-btn {
+  padding: 2px 7px !important;
+  font-size: 0.8rem !important;
+  font-weight: 800;
+}
+
+.ss-cnt-input {
+  width: 46px !important;
+  text-align: center;
+  padding: 2px 3px !important;
+  font-size: 0.82rem !important;
+  font-weight: 800;
+  border: none !important;
+  background: transparent !important;
+}
+
+.ss-cnt-unit {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  padding-left: 3px;
+}
+
+.ss-days-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.ss-day-pill {
+  padding: 3px 2px;
+  border-radius: 7px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-soft);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.69rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.14s ease;
+}
+
+.ss-day-pill.active {
+  background: var(--accent-mint-soft, rgba(114, 196, 166, 0.24));
+  border-color: var(--accent-mint, #6bb89c);
+  color: var(--text-primary);
+}
+
+.ss-day-pill.is-today {
+  box-shadow: inset 0 0 0 1px var(--gold, #d4af37);
+}
+
+.ss-low-alert-line {
+  font-size: 0.75rem;
+  padding: 5px 8px;
+  border-radius: 9px;
+  background: rgba(242, 172, 160, 0.18);
+  border: 1px solid rgba(224, 132, 150, 0.45);
+}
+
+.ss-inline-shop-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0 3px;
+}
+
+.specialist-today-strip {
+  border-right: 4px solid var(--accent-mint, #6bb89c);
+}
+
+.specialist-today-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 8px;
+}
+
+.specialist-today-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid var(--glass-border);
+}
+
+[data-theme="dark-pastel"] .specialist-today-pill {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.specialist-today-pill.is-used {
+  opacity: 0.76;
+  border-color: var(--accent-mint, #6bb89c);
+}
+
+.specialist-today-pill.is-low {
+  border-color: rgba(224, 132, 150, 0.55);
+}
+
+/* Quick-Add Shopping Chips & Exclusion Alert */
+.quick-shop-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.quick-shop-chip {
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-soft);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.79rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.quick-shop-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent-mint, #6bb89c);
+  background: var(--accent-mint-soft, rgba(114, 196, 166, 0.18));
+}
+
+.shop-exclusion-alert {
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(235, 148, 162, 0.18);
+  border: 1px solid rgba(217, 107, 130, 0.55);
+  font-size: 0.82rem;
+  color: var(--text-primary);
+}
+
+@media (max-width: 640px) {
+  .svg-exercises-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   v64-C: Smart Electrolyte Mixer, 4-Stage Push-up/Plank Ladder & Breathing Rule,
+   & Pre / During / Post Workout Habits
+   ========================================================================== */
+
+/* Phased Workout Habits */
+.workout-phases-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.workout-phase-group {
+  padding: 9px 10px;
+  border-radius: 13px;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+}
+
+.workout-phase-group.phase-pre { border-right: 3px solid var(--accent-sky, #7bb8e0); }
+.workout-phase-group.phase-during { border-right: 3px solid var(--accent-peach, #f2aca0); }
+.workout-phase-group.phase-post { border-right: 3px solid var(--accent-mint, #6bb89c); }
+
+.workout-phase-title {
+  font-size: 0.83rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+}
+
+/* Smart Electrolyte Mixer */
+.electrolyte-guidance-strip {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  border-right: 4px solid var(--accent-sky, #7bb8e0);
+}
+
+.electrolyte-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.electrolyte-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.electrolyte-ing-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 11px 12px;
+  border-radius: 14px;
+}
+
+.electrolyte-ing-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.electrolyte-amount {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--accent-mint, #4a9c7e);
+  margin-top: 2px;
+}
+
+[data-theme="dark-pastel"] .electrolyte-amount {
+  color: #8fd8bc;
+}
+
+.electrolyte-tip {
+  font-size: 0.77rem;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.electrolyte-alts {
+  font-size: 0.74rem;
+  line-height: 1.4;
+  padding-top: 4px;
+  border-top: 1px dashed var(--glass-border);
+}
+
+/* 4-Stage Push-up & Plank Progression Ladder + Breathing Rule */
+.breathing-rule-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(232, 246, 255, 0.78), rgba(242, 252, 246, 0.78));
+  border: 1px solid rgba(115, 178, 212, 0.45);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+[data-theme="dark-pastel"] .breathing-rule-banner {
+  background: linear-gradient(135deg, rgba(36, 50, 66, 0.7), rgba(34, 56, 48, 0.7));
+}
+
+.progression-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.progression-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.progression-step-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--text-primary);
+  font-family: inherit;
+  text-align: right;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+[data-theme="dark-pastel"] .progression-step-btn {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.progression-step-btn:hover {
+  border-color: var(--gold, #d4af37);
+}
+
+.progression-step-btn.is-current {
+  border-color: var(--gold, #d4af37);
+  background: var(--gold-soft, rgba(212, 175, 55, 0.15));
+  box-shadow: 0 2px 10px rgba(212, 175, 55, 0.16);
+}
+
+.progression-step-btn.is-passed {
+  border-color: var(--accent-mint, #6bb89c);
+  background: var(--accent-mint-soft, rgba(114, 196, 166, 0.14));
+}
+
+.prog-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.progression-step-btn.is-passed .prog-step-num {
+  background: var(--accent-mint, #6bb89c);
+  border-color: var(--accent-mint, #6bb89c);
+  color: #ffffff;
+}
+
+.prog-step-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.prog-step-body strong {
+  font-size: 0.83rem;
+}
+
+.prog-step-body small {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 820px) {
+  .electrolyte-grid,
+  .progression-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
 ```
 
 ## 3. js/core.js
 
 - **المسار:** `js/core.js`
-- **الوصف:** النواة الأساسية للتطبيق، الحالة الافتراضية v63 (إضافة الدورات التأسيسية الـ 7 المرتبة حسب الأولوية داخل study.coursesList وتسجيل #careerRoadmapCard في COLLAPSIBLE_CARD_IDS وملخصات الطيّ الحية، بجانب جميع حالات v62)
-- **عدد الأسطر:** 4378 سطر | **الحجم:** 197.44 KB
+- **الوصف:** النواة الأساسية للتطبيق، الحالة الافتراضية v64-C (إعدادات مُحضّر الإلكتروليتات، مستويات سُلّم البوش أب والبلانك، وعادات قبل/أثناء/بعد التمرين)
+- **عدد الأسطر:** 4762 سطر | **الحجم:** 214.87 KB
 
 ```javascript
 /* ==========================================================================
@@ -16146,6 +17705,10 @@ window.AuraApp = (() => {
           id: 'ss-collagen',
           name: 'كولاجين',
           qty: '6 كراتين - 1 مفتوح والبقية مغلقة',
+          count: 60,
+          unit: 'مغلف',
+          days: ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
+          lastUsedDate: '',
           status: 'abundant', // 'abundant' | 'available' | 'half' | 'low' | 'out'
           timing: 'قبل النوم يومياً',
           routinePhase: 'bedtime'
@@ -16154,6 +17717,10 @@ window.AuraApp = (() => {
           id: 'ss-curvy-coffee',
           name: 'قهوة كيرفي',
           qty: 'كرتونان مغلقان - 40 مغلف',
+          count: 40,
+          unit: 'مغلف',
+          days: ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
+          lastUsedDate: '',
           status: 'abundant',
           timing: 'حسب الخطة الأسبوعية',
           routinePhase: 'morning'
@@ -16162,6 +17729,10 @@ window.AuraApp = (() => {
           id: 'ss-vida-tea',
           name: 'شاي فيدا',
           qty: 'كرتونان - 1 مغلق + 1 مفتوح',
+          count: 30,
+          unit: 'مغلف',
+          days: ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
+          lastUsedDate: '',
           status: 'available',
           timing: 'بعد الوجبات / العصر',
           routinePhase: 'evening'
@@ -16170,6 +17741,10 @@ window.AuraApp = (() => {
           id: 'ss-curvy-juice',
           name: 'عصير كيرفي نكهات',
           qty: '33 مغلف متبقي',
+          count: 33,
+          unit: 'مغلف',
+          days: ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
+          lastUsedDate: '',
           status: 'available',
           timing: 'قبل الوجبات / سناك',
           routinePhase: 'evening'
@@ -16178,6 +17753,10 @@ window.AuraApp = (() => {
           id: 'ss-pineapple',
           name: 'أناناس بيرفكت',
           qty: 'كرتونان مفتوحان - تفقدي العدد',
+          count: 10,
+          unit: 'مغلف',
+          days: ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
+          lastUsedDate: '',
           status: 'low',
           timing: 'قبل الغداء بـ 30 دقيقة',
           routinePhase: 'noon'
@@ -16186,6 +17765,10 @@ window.AuraApp = (() => {
           id: 'ss-micro-coffee',
           name: 'قهوة مايكرو',
           qty: '14 مغلف متبقي',
+          count: 14,
+          unit: 'مغلف',
+          days: ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
+          lastUsedDate: '',
           status: 'available',
           timing: 'قبل الفطور بنصف ساعة (يُفصل عن الحديد ساعتين)',
           routinePhase: 'morning'
@@ -16194,6 +17777,10 @@ window.AuraApp = (() => {
           id: 'ss-manicure-shot',
           name: 'ماني كيور شوت',
           qty: '7 شوت متبقية من 14',
+          count: 7,
+          unit: 'شوت',
+          days: ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
+          lastUsedDate: '',
           status: 'half',
           timing: 'يومياً حسب الخطة',
           routinePhase: 'noon'
@@ -16378,6 +17965,38 @@ window.AuraApp = (() => {
         { id: 'w6', name: 'نسخة الكسل (15 دقيقة مشي) 🐼', done: false }
       ],
       backReachLevel: 'start', // 'start' | 'fingertips' | 'full_palm'
+      eventCountdown: { name: '', date: '' },
+      homeEquipment: [
+        { id: 'mat', name: 'فرشة تمارين (Yoga/Pilates Mat)', icon: '🧘‍♀️', enabled: true },
+        { id: 'dumbbells', name: 'أثقال يد 1.5 كجم (Dumbbells)', icon: '🏋️‍♀️', enabled: true },
+        { id: 'fabric_band', name: 'حزام مقاومة قماشي عريض (Fabric Booty Band)', icon: '🎀', enabled: true },
+        { id: 'elastic_band', name: 'حزام مقاومة مطاطي مرن (Resistance Band)', icon: '🎗️', enabled: true },
+        { id: 'thigh_master', name: 'أداة تمرين الفخذين والحوض (Thigh Master / Pelvic Floor)', icon: '🦋', enabled: true },
+        { id: 'yoga_block', name: 'طوبة يوجا (Yoga Block)', icon: '🟣', enabled: true },
+        { id: 'stick', name: 'عصا تمارين (Pilates/Posture Stick)', icon: '🦯', enabled: true },
+        { id: 'grippers', name: 'مقابض تقوية اليد (Hand Grippers)', icon: '✊', enabled: true }
+      ],
+      selectedWorkoutDay: 'auto',
+      completedExercises: {},
+      funCardioVideos: [
+        { id: 'fc-1', title: 'مشي منزلي ممتع 15 دقيقة (Walk at Home)', category: 'مشي منزلي', durationMin: 15, url: 'https://www.youtube.com/results?search_query=walk+at+home+15+min+workout' },
+        { id: 'fc-2', title: 'حصة زومبا منزلية لحرق السعرات (20 دقيقة)', category: 'زومبا', durationMin: 20, url: 'https://www.youtube.com/results?search_query=zumba+home+workout+20+min' },
+        { id: 'fc-3', title: 'رقص كارديو لطيف وممتع (15 دقيقة)', category: 'رقص', durationMin: 15, url: 'https://www.youtube.com/results?search_query=dance+cardio+fun+workout+15+min' }
+      ],
+      fatBurnHabits: [
+        { id: 'fbh-pre-1', phase: 'pre', text: 'شرب كوب ماء كبير (300–400 مل) لتنشيط الدورة الدموية ومنع انقطاع النفس 💧', doneDate: '' },
+        { id: 'fbh-pre-2', phase: 'pre', text: 'خلع المشدين (العلوي والسفلي) قبل التمرين لتفعيل عضلات البطن العميقة والسماح بالتنفس الكامل (ويمكن لبسهما بعد التمرين) 🌬️', doneDate: '' },
+        { id: 'fbh-pre-3', phase: 'pre', text: 'إحماء مفاصل الرقبة والأكتاف والحوض 3 دقائق بالعصا 🦯', doneDate: '' },
+        { id: 'fbh-dur-1', phase: 'during', text: 'رشفات صغيرة من الماء أو مشروب الإلكتروليتات (النعناع والحبق الجبلي والملح الخشن) عند التعرق 🥤', doneDate: '' },
+        { id: 'fbh-dur-2', phase: 'during', text: 'الالتزام بالزفير الطويل أثناء الشد وعدم حبس النفس 🕯️', doneDate: '' },
+        { id: 'fbh-post-1', phase: 'post', text: 'تناول سكوب البروتين (Whey / Isolate) لترميم العضلات المشدودة، رفع الأيض، وزيادة الشبع 🥛', doneDate: '' },
+        { id: 'fbh-post-2', phase: 'post', text: '5 دقائق إطالة وتهدئة (Cool-down) باستخدام طوبة اليوجا 🟣', doneDate: '' }
+      ],
+      electrolyteBottleMl: 500,
+      electrolyteIncludeHoney: false,
+      pushupLevel: 1,
+      plankLevel: 1,
+      watchLogs: [],
       sleepHours: 0,
       dailySteps: 0,
       healthHistory: [],
@@ -16671,7 +18290,144 @@ window.AuraApp = (() => {
     milestonesArchive: [],
 
     // Smart Collapsible Cards State
-    collapsedCards: {}
+    collapsedCards: {},
+
+    // Smart Periodic Wardrobe Declutter Reminder (v64-A)
+    wardrobeDeclutterDismissedDate: '',
+
+    // My Devices & Appliances Manager (v64-A)
+    devices: [
+      {
+        id: 'dev-tefal-vac',
+        name: 'مكنسة تيفال',
+        category: 'تنظيف',
+        purchaseDate: '',
+        warrantyMonths: 24,
+        maintenanceIntervalDays: 14,
+        maintenanceTask: 'تفريغ الحاوية وتنظيف الفلتر والفرشاة',
+        lastMaintDate: '',
+        technician: '',
+        notes: 'استخدامها في التنظيف الأسبوعي للأرضيات والزوايا'
+      },
+      {
+        id: 'dev-upholstery-washer',
+        name: 'ماكينة غسيل المفروشات بالماء',
+        category: 'تنظيف',
+        purchaseDate: '',
+        warrantyMonths: 24,
+        maintenanceIntervalDays: 30,
+        maintenanceTask: 'شطف خزانات الماء وتنظيف فوهة الشفط وتجفيفها تماماً',
+        lastMaintDate: '',
+        technician: '',
+        notes: 'لغسيل الكنب والسجاد والمراتب بالماء'
+      },
+      {
+        id: 'dev-oven',
+        name: 'الفرن',
+        category: 'مطبخ وقهوة',
+        purchaseDate: '',
+        warrantyMonths: 24,
+        maintenanceIntervalDays: 30,
+        maintenanceTask: 'تنظيف داخلي عميق، الزجاج، والرفوف من الدهون',
+        lastMaintDate: '',
+        technician: '',
+        notes: ''
+      },
+      {
+        id: 'dev-microwave',
+        name: 'الميكروويف',
+        category: 'مطبخ وقهوة',
+        purchaseDate: '',
+        warrantyMonths: 24,
+        maintenanceIntervalDays: 14,
+        maintenanceTask: 'تبخير بكوب ماء وليمون ومسح الداخل والصحن الدوار',
+        lastMaintDate: '',
+        technician: '',
+        notes: ''
+      },
+      {
+        id: 'dev-ac',
+        name: 'المكيفات',
+        category: 'تبريد وتكييف',
+        purchaseDate: '',
+        warrantyMonths: 60,
+        maintenanceIntervalDays: 90,
+        maintenanceTask: 'تنظيف الفلاتر الداخلية وفحص التبريد/غسيل موسمي',
+        lastMaintDate: '',
+        technician: '',
+        notes: 'تنظيف الفلاتر كل 3 أشهر وغسيل شامل قبل الصيف'
+      },
+      {
+        id: 'dev-coffee-machine',
+        name: 'ماكينة القهوة',
+        category: 'مطبخ وقهوة',
+        purchaseDate: '',
+        warrantyMonths: 24,
+        maintenanceIntervalDays: 30,
+        maintenanceTask: 'إزالة التكلس (Descaling) وتنظيف خزان الماء والفلتر',
+        lastMaintDate: '',
+        technician: '',
+        notes: ''
+      }
+    ],
+
+    // Comprehensive Cleaning Schedule (v64-A)
+    cleaningSchedule: {
+      activeView: 'daily_weekly',
+      daily: [
+        { id: 'cl-d1', text: 'تهوية الشقة وفتح الستائر 10 دقائق', done: false },
+        { id: 'cl-d2', text: 'ترتيب السرير وتجميع الملابس في السلة', done: false },
+        { id: 'cl-d3', text: 'مسح أسطح المطبخ وتفريغ الحوض قبل النوم', done: false },
+        { id: 'cl-d4', text: 'تنظيف الليتر بوكس وجولة سريعة على الأرضية', done: false }
+      ],
+      weekly: {
+        sun: [
+          { id: 'cl-w-sun1', text: 'كنس الصالة والممرات', deviceId: 'dev-tefal-vac', done: false },
+          { id: 'cl-w-sun2', text: 'مسح الطاولات والأسطح المكشوفة', deviceId: '', done: false }
+        ],
+        mon: [
+          { id: 'cl-w-mon1', text: 'تنظيف وتغيير مفارش غرفة النوم', deviceId: '', done: false },
+          { id: 'cl-w-mon2', text: 'كنس أرضية غرفة النوم والزوايا', deviceId: 'dev-tefal-vac', done: false }
+        ],
+        tue: [
+          { id: 'cl-w-tue1', text: 'تنظيف المطبخ والميكروويف والأسطح', deviceId: 'dev-microwave', done: false },
+          { id: 'cl-w-tue2', text: 'ترتيب الثلاجة والتخلص من المنتهي', deviceId: '', done: false }
+        ],
+        wed: [
+          { id: 'cl-w-wed1', text: 'غسيل وتطهير دورات المياه والمرايا', deviceId: '', done: false },
+          { id: 'cl-w-wed2', text: 'مسح أرضيات الشقة كاملة', deviceId: '', done: false }
+        ],
+        thu: [
+          { id: 'cl-w-thu1', text: 'ترتيب خفيف وتبخير وتعطير الشقة للويكند', deviceId: '', done: false }
+        ],
+        fri: [
+          { id: 'cl-w-fri1', text: 'استراحة ويكند — ترتيب سطحي لطيف فقط', deviceId: '', done: false }
+        ],
+        sat: [
+          { id: 'cl-w-sat1', text: 'دورة غسيل الملابس وتجهيز الأسبوع القادم', deviceId: '', done: false }
+        ]
+      },
+      monthly: [
+        { id: 'cl-m1', text: 'تنظيف الفرن بعمق ومسح الشفاط', checks: {} },
+        { id: 'cl-m2', text: 'غسيل فلاتر مكنسة تيفال وإزالة تكلس ماكينة القهوة', checks: {} },
+        { id: 'cl-m3', text: 'مسح الأبواب والمقابض ومفاتيح الإضاءة', checks: {} },
+        { id: 'cl-m4', text: 'تنظيف غسالة الملابس بدورة الخل/التعقيم', checks: {} }
+      ],
+      quarterly: [
+        { id: 'cl-q1', text: 'غسيل الكنب أو السجاد بماكينة غسيل المفروشات بالماء', checks: {} },
+        { id: 'cl-q2', text: 'تنظيف فلاتر المكيفات والنوافذ والشبابيك', checks: {} },
+        { id: 'cl-q3', text: 'جرد وتنظيف أدراج المطبخ والبهارات', checks: {} }
+      ],
+      semiannual: [
+        { id: 'cl-s1', text: 'غسيل الستائر وتنظيف المراتب وتقليبها', checks: {} },
+        { id: 'cl-s2', text: 'تنظيف عميق خلف الأجهزة الكبيرة والفريزر', checks: {} }
+      ],
+      annual: [
+        { id: 'cl-a1', text: 'صيانة وغسيل شامل للمكيفات قبل الصيف', checks: {} },
+        { id: 'cl-a2', text: 'جرد سنوي شامل للخزائن والتبرع بالفائض', checks: {} }
+      ],
+      notes: ''
+    }
   });
 
   // Load & save via Cloud-Ready AuraSync layer
@@ -16958,6 +18714,14 @@ window.AuraApp = (() => {
     document.body.classList.toggle('late-wakeup-mode', isLateWakeup);
     document.body.classList.toggle('focus-mode', isFocus);
 
+    // Sync v64-A Header Dropdowns
+    if ($('#weekModeSelect')) {
+      $('#weekModeSelect').value = isFamilyVisit ? 'family_visit' : (isHusband ? 'husband' : 'achieve');
+    }
+    if ($('#dailyStatusSelect')) {
+      $('#dailyStatusSelect').value = App.state.restDay ? 'rest' : (isLateWakeup ? 'late_wake' : 'normal');
+    }
+
     if ($('#modeAchievementBtn')) $('#modeAchievementBtn').classList.toggle('active', !isHusband);
     if ($('#modeHusbandBtn')) $('#modeHusbandBtn').classList.toggle('active', isHusband);
     if ($('#husbandModeBanner')) $('#husbandModeBanner').classList.toggle('visible', isHusband);
@@ -16978,9 +18742,9 @@ window.AuraApp = (() => {
       btn.classList.toggle('active-state', btn.dataset.energy === App.state.energy);
     });
 
-    // If current tab is hidden in husband mode, jump to overview
-    if (isHusband && $('#tab-career') && $('#tab-career').classList.contains('active')) {
-      switchTab('overview');
+    // If current tab is hidden in husband mode, jump to dashboard
+    if (isHusband && $('#tab-academy') && $('#tab-academy').classList.contains('active')) {
+      switchTab('dashboard');
     }
 
     // Update dessert allowance mode text
@@ -17014,19 +18778,95 @@ window.AuraApp = (() => {
   };
   App.applyModes = applyModes;
 
-  const PRIMARY_MOBILE_TABS = new Set(['overview', 'planner', 'kitchen', 'shopping']);
+  const NAV_STORAGE_KEY = 'auraflow_nav_state_v64';
+  const PRIMARY_MOBILE_TABS = new Set(['dashboard', 'daily', 'kitchen', 'health']);
+  const DEFAULT_SUBTABS = {
+    daily: 'routine',
+    kitchen: 'meals',
+    health: 'supplements',
+    home: 'kitten',
+    finance: 'personal',
+    academy: 'roadmap'
+  };
   const TAB_ALIASES = {
-    spiritual: 'planner',
+    overview: 'dashboard',
+    planner: 'daily',
+    spiritual: 'daily',
     coffee: 'kitchen',
+    shopping: 'kitchen',
     fitness: 'health',
-    wardrobe: 'vault'
+    career: 'academy',
+    vault: 'daily',
+    wardrobe: 'kitchen'
+  };
+  const ALIAS_DEFAULT_SUBTAB = {
+    spiritual: 'worship',
+    coffee: 'coffee',
+    shopping: 'groceries',
+    fitness: 'fitness',
+    vault: 'goals',
+    wardrobe: 'groceries'
   };
 
-  const switchTab = (tabName) => {
+  let navStateCache = { activeTab: 'dashboard', activeSubTabs: { ...DEFAULT_SUBTABS } };
+  const loadNavState = () => {
+    try {
+      const raw = localStorage.getItem(NAV_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          navStateCache = {
+            activeTab: parsed.activeTab || 'dashboard',
+            activeSubTabs: { ...DEFAULT_SUBTABS, ...(parsed.activeSubTabs || {}) }
+          };
+        }
+      }
+    } catch {}
+    return navStateCache;
+  };
+  const saveNavState = () => {
+    try {
+      localStorage.setItem(NAV_STORAGE_KEY, JSON.stringify(navStateCache));
+    } catch {}
+  };
+
+  const switchSubTab = (tabName, subTabName, persist = true) => {
     const targetTab = TAB_ALIASES[tabName] || tabName;
+    const section = $(`#tab-${targetTab}`);
+    if (!section) return;
+    const validBtns = $$(`#tab-${targetTab} .sub-tabs-bar .sub-tab-btn`);
+    if (!validBtns.length) return;
+    const validNames = validBtns.map((b) => b.dataset.subtabTarget);
+    const chosen = validNames.includes(subTabName) ? subTabName : (navStateCache.activeSubTabs[targetTab] || DEFAULT_SUBTABS[targetTab] || validNames[0]);
+
+    validBtns.forEach((btn) => {
+      const isAct = btn.dataset.subtabTarget === chosen;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+    });
+
+    $$(`#tab-${targetTab} [data-subtab]`).forEach((el) => {
+      el.classList.toggle('subtab-hidden', el.dataset.subtab !== chosen);
+    });
+
+    navStateCache.activeSubTabs[targetTab] = chosen;
+    if (persist) saveNavState();
+  };
+  App.switchSubTab = switchSubTab;
+
+  const switchTab = (tabName, subTabName = null, persist = true) => {
+    const targetTab = TAB_ALIASES[tabName] || tabName || 'dashboard';
+    const resolvedSub = subTabName || ALIAS_DEFAULT_SUBTAB[tabName] || navStateCache.activeSubTabs[targetTab] || DEFAULT_SUBTABS[targetTab] || null;
     $$('.nav-tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === targetTab));
     $$('.section-view').forEach((s) => s.classList.toggle('active', s.id === `tab-${targetTab}`));
-    document.body.classList.toggle('on-overview-tab', targetTab === 'overview');
+    document.body.classList.toggle('on-overview-tab', targetTab === 'dashboard');
+
+    if (resolvedSub) {
+      switchSubTab(targetTab, resolvedSub, false);
+    }
+
+    navStateCache.activeTab = targetTab;
+    if (persist) saveNavState();
 
     // Sync Mobile Bottom Nav active state
     $$('#mobileBottomNav [data-mobile-tab]').forEach((b) => {
@@ -17138,13 +18978,12 @@ window.AuraApp = (() => {
     { key: 'cards', label: '🃏 بطاقة اليوم وخزنة الامتنان' },
     { key: 'upcoming', label: '📅 المواعيد القادمة وSTEP' },
     { key: 'aiBar', label: '✨🤖 شريط Google AI Mode' },
-    { key: 'ideas', label: '💡 أفكاري السريعة المحفوظة' },
-    { key: 'wardrobe', label: '🛍️💄 مواعيد الملابس والمكياج' }
+    { key: 'ideas', label: '💡 أفكاري السريعة المحفوظة' }
   ];
 
   const applyOverviewWidgets = () => {
     const widgets = App.state.overviewWidgets || defaultState().overviewWidgets;
-    $$('#tab-overview [data-overview-widget]').forEach((el) => {
+    $$('#tab-dashboard [data-overview-widget]').forEach((el) => {
       const key = el.dataset.overviewWidget;
       const visible = widgets[key] !== false;
       el.classList.toggle('overview-widget-hidden', !visible);
@@ -18740,10 +20579,99 @@ window.AuraApp = (() => {
       });
     }
 
-    // Weekly Mode Switcher
+    // Quick More Menu Dropdown (⋯ — v64-A)
+    const moreMenuBtn = $('#headerMoreMenuBtn');
+    const moreDropdown = $('#headerMoreDropdown');
+    if (moreMenuBtn && moreDropdown) {
+      const closeMoreMenu = () => {
+        moreDropdown.classList.add('hidden');
+        moreMenuBtn.setAttribute('aria-expanded', 'false');
+      };
+      moreMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = moreDropdown.classList.contains('hidden');
+        moreDropdown.classList.toggle('hidden', !willOpen);
+        moreMenuBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+      moreDropdown.addEventListener('click', (e) => {
+        if (e.target.closest('.header-more-item')) {
+          closeMoreMenu();
+        }
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#headerMoreMenuWrap')) closeMoreMenu();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMoreMenu();
+      });
+    }
+
+    // Weekly Mode Select Dropdown (✨ إنجاز / 🤍 تواجد زوجي / 🏡 زيارة أهلي — v64-A)
+    if ($('#weekModeSelect')) {
+      $('#weekModeSelect').addEventListener('change', (e) => {
+        const val = e.target.value;
+        if (val === 'family_visit') {
+          App.state.familyVisitMode = true;
+          App.state.weekMode = 'achievement';
+          saveState();
+          renderAll();
+          showToast('🏡🤍 وضع زيارة أهلي مفعّل — أخفينا تنظيف الشقة والطبخ الثقيل وأبرزنا أولوياتكِ مع أهلكِ!');
+        } else if (val === 'husband') {
+          App.state.familyVisitMode = false;
+          App.state.weekMode = 'husband';
+          saveState();
+          renderAll();
+          showToast('🤍 وضع تواجد زوجي / الويكند مفعّل');
+        } else {
+          App.state.familyVisitMode = false;
+          App.state.weekMode = 'achievement';
+          saveState();
+          renderAll();
+          showToast('✨ وضع الإنجاز (الأحد - الخميس) مفعّل');
+        }
+      });
+    }
+
+    // Daily Status Select Dropdown (⚡ يوم عادي / 🐼 راحة / 😴 استيقاظ متأخر — v64-A)
+    if ($('#dailyStatusSelect')) {
+      $('#dailyStatusSelect').addEventListener('change', (e) => {
+        const val = e.target.value;
+        const today = todayISO();
+        const wasLate = App.state.lateWakeupDate === today;
+        if (val === 'rest') {
+          App.state.restDay = true;
+          if (wasLate) {
+            App.state.lateWakeupDate = '';
+            applyLateWakeupReschedule(false);
+          }
+          saveState();
+          renderAll();
+          showToast('🐼🌿 يوم راحة إجبارية — استرخي تماماً بدون أي تأنيب!');
+        } else if (val === 'late_wake') {
+          App.state.restDay = false;
+          App.state.lateWakeupDate = today;
+          applyLateWakeupReschedule(true);
+          saveState();
+          renderAll();
+          showToast('😴✨ تم تفعيل وضع الاستيقاظ المتأخر وإعادة جدولة مهامكِ المتبقية بهدوء!');
+        } else {
+          App.state.restDay = false;
+          if (wasLate) {
+            App.state.lateWakeupDate = '';
+            applyLateWakeupReschedule(false);
+          }
+          saveState();
+          renderAll();
+          showToast('⚡ تم التبديل إلى اليوم العادي بنجاح ✨');
+        }
+      });
+    }
+
+    // Weekly Mode Switcher (Legacy fallback)
     $$('[data-weekmode]').forEach((btn) => {
       btn.addEventListener('click', () => {
         App.state.weekMode = btn.dataset.weekmode;
+        App.state.familyVisitMode = false;
         saveState();
         renderAll();
         showToast(App.state.weekMode === 'husband' ? '🤍 وضع تواجد زوجي / الويكند مفعّل' : '✨ وضع الإنجاز (الأحد - الخميس) مفعّل');
@@ -18838,7 +20766,7 @@ window.AuraApp = (() => {
 
     // Overview Shortcuts to Monthly Progress & Diagnostics Card
     const openMonthlyProgressCard = () => {
-      switchTab('finance');
+      switchTab('finance', 'analytics');
       setTimeout(() => {
         const card = $('#monthlyInsightsCard');
         if (card && typeof card.scrollIntoView === 'function') {
@@ -18849,9 +20777,19 @@ window.AuraApp = (() => {
     if ($('#overviewMonthlyReportBtn')) $('#overviewMonthlyReportBtn').addEventListener('click', openMonthlyProgressCard);
     if ($('#qaMonthlyReportBtn')) $('#qaMonthlyReportBtn').addEventListener('click', openMonthlyProgressCard);
 
-    // Tabs Navigation & Quick Jumps
+    // Tabs Navigation, Sub-Tabs & Quick Jumps
     $$('.nav-tab').forEach((tab) => tab.addEventListener('click', () => switchTab(tab.dataset.tab)));
-    $$('[data-goto]').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.goto)));
+    $$('.sub-tabs-bar').forEach((bar) => {
+      const parentTab = bar.dataset.subtabsFor;
+      bar.addEventListener('click', (e) => {
+        const btn = e.target.closest('.sub-tab-btn');
+        if (!btn) return;
+        switchSubTab(parentTab, btn.dataset.subtabTarget, true);
+      });
+    });
+    $$('[data-goto]').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.goto, btn.dataset.gotoSubtab || null));
+    });
 
     // Fresh Start Without Resetting Streak
     const handleFreshStart = (e) => {
@@ -19745,8 +21683,13 @@ window.AuraApp = (() => {
       console.warn('Initial renderAll error:', err);
     }
 
-    const tabName = $('.section-view.active')?.id?.replace(/^tab-/, '') || 'overview';
-    document.body.classList.toggle('on-overview-tab', tabName === 'overview');
+    // Restore last active main tab & sub-tabs (v64-A)
+    const savedNav = loadNavState();
+    Object.keys(DEFAULT_SUBTABS).forEach((t) => {
+      switchSubTab(t, savedNav.activeSubTabs[t] || DEFAULT_SUBTABS[t], false);
+    });
+    const initTab = savedNav.activeTab || 'dashboard';
+    switchTab(initTab, savedNav.activeSubTabs[initTab] || null, false);
 
     // Show optional 4-digit Privacy PIN Lock Screen if enabled
     try {
@@ -19813,13 +21756,14 @@ window.AuraApp = (() => {
 
   return App;
 })();
+
 ```
 
 ## 4. js/planner-spiritual.js
 
 - **المسار:** `js/planner-spiritual.js`
-- **الوصف:** المخطط اليومي والأسبوعي وأكاديميتي — ترقية v63: بناء خارطة المسار المهني والتطويري المتدرجة بـ 3 مراحل (المتجر ← البيانات والاقتصاد التطبيقي الزراعي ← القيادة وهدف والقدرات واللغات) مع زر «✨ تعبئة خارطة التعلم المقترحة» غير الإتلافي وحالة شهادة مدعومة من هدف hadaf_exam، بجانب أرشيف المحطات ومواقيت الصلاة
-- **عدد الأسطر:** 4507 سطر | **الحجم:** 205.03 KB
+- **الوصف:** المخطط اليومي والأسبوعي والعبادات والفقه الجعفري وأكاديميتي ومسارات التطوير
+- **عدد الأسطر:** 4503 سطر | **الحجم:** 204.92 KB
 
 ```javascript
 /* ==========================================================================
@@ -21202,12 +23146,8 @@ window.AuraApp = (() => {
       $('#studyTrackDescStrip').innerHTML = `<span>${activeMeta.icon} <strong>${escapeHtml(activeMeta.label)}:</strong> ${escapeHtml(activeMeta.desc)}</span>`;
     }
     $$('#studyBentoGrid > [data-study-track]').forEach((card) => {
-      const cardTrack = card.dataset.studyTrack;
-      const visible =
-        studyState.activeTrack === 'all' ||
-        cardTrack === 'all-tracks' ||
-        cardTrack === studyState.activeTrack;
-      card.classList.toggle('study-card-hidden', !visible);
+      // v64-A: Sub-tabs control visibility in #tab-academy; never conflict with study-card-hidden
+      card.classList.remove('study-card-hidden');
     });
 
     // 2. Active Language Practice Lab Render
@@ -24334,8 +26274,8 @@ window.AuraApp = (() => {
 ## 5. js/home-finance.js
 
 - **المسار:** `js/home-finance.js`
-- **الوصف:** إدارة البيت والقطة والمالية — زر التبديل السريع لإظهار محفظتي الخاصة فقط أو الميزانيتين معاً، عدّادات الأقساط الذكية والجمعيات بدورة كاملة والموزّع الذكي التلقائي Auto-Allocator بدون أرقام سالبة، المحفظة الخاصة المستقلة، وسجل الضمانات وصيانة البيت #homeWarrantiesCard
-- **عدد الأسطر:** 4379 سطر | **الحجم:** 204.45 KB
+- **الوصف:** إدارة البيت والقطة والمالية، وتبويب أجهزتي #tab-devices، ولوحة التنظيف الشاملة #cleaningScheduleCard، وتذكير جرد الملابس الذكي
+- **عدد الأسطر:** 5095 سطر | **الحجم:** 237.63 KB
 
 ```javascript
 /* ==========================================================================
@@ -28704,8 +30644,718 @@ window.AuraApp = (() => {
     });
   };
 
+  // =========================================================================
+  // v64-A: MY DEVICES TAB (#tab-devices — أجهزتي المنزلية والشخصية)
+  // =========================================================================
+  let activeDeviceFilter = 'all';
+
+  const ensureDevicesState = () => {
+    if (!Array.isArray(App.state.devices)) {
+      const def = App.defaultState ? App.defaultState().devices : [];
+      App.state.devices = Array.isArray(def) ? def.map((d) => ({ ...d })) : [];
+    }
+    return App.state.devices;
+  };
+
+  const addDaysISO = (isoDate, days) => {
+    if (!isoDate) return '';
+    const d = new Date(`${isoDate}T00:00:00`);
+    if (Number.isNaN(d.getTime())) return '';
+    d.setDate(d.getDate() + (Number(days) || 0));
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+
+  const addMonthsISO = (isoDate, months) => {
+    if (!isoDate || !months) return '';
+    const d = new Date(`${isoDate}T00:00:00`);
+    if (Number.isNaN(d.getTime())) return '';
+    d.setMonth(d.getMonth() + (Number(months) || 0));
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+
+  const diffDaysFromToday = (isoDate) => {
+    if (!isoDate) return null;
+    const today = new Date(`${todayISO()}T00:00:00`);
+    const target = new Date(`${isoDate}T00:00:00`);
+    if (Number.isNaN(target.getTime())) return null;
+    return Math.round((target.getTime() - today.getTime()) / 86400000);
+  };
+
+  const getDeviceMaintStatus = (dev) => {
+    const interval = Math.max(1, Number(dev.maintenanceIntervalDays) || 30);
+    if (!dev.lastMaintDate) {
+      return { nextDate: '', daysLeft: null, state: 'pending', label: `كل ${interval} يوم (لم يُسجّل بعد)` };
+    }
+    const nextDate = addDaysISO(dev.lastMaintDate, interval);
+    const daysLeft = diffDaysFromToday(nextDate);
+    if (daysLeft === null) return { nextDate, daysLeft: null, state: 'ok', label: nextDate };
+    if (daysLeft < 0) return { nextDate, daysLeft, state: 'overdue', label: `مستحق منذ ${Math.abs(daysLeft)} يوم` };
+    if (daysLeft <= 5) return { nextDate, daysLeft, state: 'soon', label: daysLeft === 0 ? 'مستحق اليوم!' : `خلال ${daysLeft} أيام` };
+    return { nextDate, daysLeft, state: 'ok', label: `القادم: ${nextDate} (بعد ${daysLeft} يوم)` };
+  };
+
+  const getDeviceWarrantyStatus = (dev) => {
+    const months = Math.max(0, Number(dev.warrantyMonths) || 0);
+    if (!dev.purchaseDate || !months) {
+      return { endDate: '', state: 'none', label: months ? `ضمان ${months} شهراً (أضيفي تاريخ الشراء)` : 'بدون ضمان مسجّل' };
+    }
+    const endDate = addMonthsISO(dev.purchaseDate, months);
+    const daysLeft = diffDaysFromToday(endDate);
+    if (daysLeft === null) return { endDate, state: 'ok', label: `ينتهي ${endDate}` };
+    if (daysLeft < 0) return { endDate, state: 'expired', label: `انتهى الضمان (${endDate})` };
+    if (daysLeft <= 30) return { endDate, state: 'soon', label: `ينتهي قريباً (${daysLeft} يوم)` };
+    return { endDate, state: 'ok', label: `ساري حتى ${endDate}` };
+  };
+
+  const renderDevices = () => {
+    const grid = $('#devicesListGrid');
+    if (!grid) return;
+    const list = ensureDevicesState();
+
+    const dueCount = list.filter((d) => {
+      const st = getDeviceMaintStatus(d);
+      return st.state === 'overdue' || st.state === 'soon';
+    }).length;
+
+    if ($('#devicesCountBadge')) $('#devicesCountBadge').textContent = `${list.length} جهاز`;
+    if ($('#devicesDueBadge')) {
+      $('#devicesDueBadge').textContent = dueCount > 0 ? `${dueCount} بحاجة لصيانة` : 'جميعها منتظمة ✨';
+      $('#devicesDueBadge').className = `badge ${dueCount > 0 ? 'badge-peach' : 'badge-mint'}`;
+    }
+
+    const filtered = list.filter((d) => {
+      if (activeDeviceFilter === 'all') return true;
+      if (activeDeviceFilter === 'due') {
+        const st = getDeviceMaintStatus(d);
+        return st.state === 'overdue' || st.state === 'soon' || st.state === 'pending';
+      }
+      return d.category === activeDeviceFilter;
+    });
+
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="glass-card-inner text-muted" style="grid-column:1/-1; text-align:center; padding:18px;">لا توجد أجهزة ضمن هذا التصنيف حالياً ✨</div>`;
+      return;
+    }
+
+    const catEmoji = (cat) => {
+      if (cat === 'تنظيف') return '🧹';
+      if (cat === 'مطبخ وقهوة') return '☕';
+      if (cat === 'تبريد وتكييف') return '❄️';
+      if (cat === 'عناية وشخصي') return '✨';
+      return '🔌';
+    };
+
+    grid.innerHTML = filtered.map((dev) => {
+      const maint = getDeviceMaintStatus(dev);
+      const war = getDeviceWarrantyStatus(dev);
+      const maintBadgeClass = maint.state === 'overdue' ? 'badge-rose' : maint.state === 'soon' ? 'badge-peach' : maint.state === 'ok' ? 'badge-mint' : 'badge-sky';
+      const warBadgeClass = war.state === 'expired' ? 'badge-rose' : war.state === 'soon' ? 'badge-gold' : war.state === 'ok' ? 'badge-mint' : '';
+      const techDigits = String(dev.technician || '').replace(/[^0-9+]/g, '');
+      const techHtml = dev.technician
+        ? (techDigits.length >= 7
+          ? `<a href="tel:${escapeHtml(techDigits)}" class="device-tech-link">📞 ${escapeHtml(dev.technician)}</a>`
+          : `<span>🔧 ${escapeHtml(dev.technician)}</span>`)
+        : '<span class="text-muted">لم يُسجّل فني بعد</span>';
+
+      return `
+        <div class="device-card glass-card-inner ${maint.state === 'overdue' ? 'device-overdue' : ''}" data-device-id="${escapeHtml(dev.id)}">
+          <div class="device-card-head">
+            <div class="flex-gap" style="gap:8px;">
+              <span class="device-cat-icon">${catEmoji(dev.category)}</span>
+              <div>
+                <strong class="device-name">${escapeHtml(dev.name)}</strong>
+                <div class="text-muted" style="font-size:0.75rem;">${escapeHtml(dev.category || 'أخرى')} • صيانة كل ${Number(dev.maintenanceIntervalDays) || 30} يوم</div>
+              </div>
+            </div>
+            <div class="flex-gap" style="gap:4px;">
+              <button type="button" class="btn btn-sm" data-device-edit="${escapeHtml(dev.id)}" title="تعديل الجهاز">✏️</button>
+              <button type="button" class="btn btn-sm" data-device-del="${escapeHtml(dev.id)}" title="حذف الجهاز">🗑️</button>
+            </div>
+          </div>
+
+          <div class="device-meta-row">
+            <span class="badge ${warBadgeClass}">🛡️ ${escapeHtml(war.label)}</span>
+            <span class="badge ${maintBadgeClass}">🫧 ${escapeHtml(maint.label)}</span>
+          </div>
+
+          ${dev.maintenanceTask ? `<div class="device-task-line">📋 <strong>الصيانة الدورية:</strong> ${escapeHtml(dev.maintenanceTask)}</div>` : ''}
+          ${dev.lastMaintDate ? `<div class="text-muted" style="font-size:0.76rem;">آخر تنظيف/صيانة: <strong>${escapeHtml(dev.lastMaintDate)}</strong></div>` : ''}
+
+          <div class="device-tech-row">${techHtml}</div>
+          ${dev.notes ? `<div class="device-notes-line">📝 ${escapeHtml(dev.notes)}</div>` : ''}
+
+          <div class="device-card-actions">
+            <button type="button" class="btn btn-sm btn-mint" data-device-maint-done="${escapeHtml(dev.id)}">✓ تم التنظيف/الصيانة اليوم</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  };
+
+  const bindDevicesEvents = () => {
+    const formPanel = $('#deviceFormPanel');
+    const clearForm = () => {
+      if ($('#deviceEditId')) $('#deviceEditId').value = '';
+      if ($('#deviceNameInput')) $('#deviceNameInput').value = '';
+      if ($('#deviceCategorySelect')) $('#deviceCategorySelect').value = 'تنظيف';
+      if ($('#devicePurchaseDateInput')) $('#devicePurchaseDateInput').value = '';
+      if ($('#deviceWarrantyMonthsInput')) $('#deviceWarrantyMonthsInput').value = '24';
+      if ($('#deviceMaintDaysInput')) $('#deviceMaintDaysInput').value = '30';
+      if ($('#deviceMaintTaskInput')) $('#deviceMaintTaskInput').value = '';
+      if ($('#deviceTechInput')) $('#deviceTechInput').value = '';
+      if ($('#deviceNotesInput')) $('#deviceNotesInput').value = '';
+      if ($('#deviceFormTitle')) $('#deviceFormTitle').textContent = '➕ إضافة جهاز جديد';
+    };
+
+    if ($('#toggleAddDeviceFormBtn') && formPanel) {
+      $('#toggleAddDeviceFormBtn').addEventListener('click', () => {
+        clearForm();
+        formPanel.classList.toggle('hidden');
+        if (!formPanel.classList.contains('hidden') && $('#deviceNameInput')) {
+          $('#deviceNameInput').focus();
+        }
+      });
+    }
+    if ($('#cancelDeviceFormBtn') && formPanel) {
+      $('#cancelDeviceFormBtn').addEventListener('click', () => {
+        clearForm();
+        formPanel.classList.add('hidden');
+      });
+    }
+
+    if ($('#saveDeviceBtn')) {
+      $('#saveDeviceBtn').addEventListener('click', () => {
+        const name = ($('#deviceNameInput') && $('#deviceNameInput').value || '').trim();
+        if (!name) {
+          showToast('🔌 اكتبي اسم الجهاز أولاً');
+          return;
+        }
+        const list = ensureDevicesState();
+        const editId = ($('#deviceEditId') && $('#deviceEditId').value || '').trim();
+        const payload = {
+          id: editId || `dev-${Date.now()}`,
+          name,
+          category: ($('#deviceCategorySelect') && $('#deviceCategorySelect').value) || 'أخرى',
+          purchaseDate: ($('#devicePurchaseDateInput') && $('#devicePurchaseDateInput').value) || '',
+          warrantyMonths: Math.max(0, Number($('#deviceWarrantyMonthsInput') && $('#deviceWarrantyMonthsInput').value) || 0),
+          maintenanceIntervalDays: Math.max(1, Number($('#deviceMaintDaysInput') && $('#deviceMaintDaysInput').value) || 30),
+          maintenanceTask: ($('#deviceMaintTaskInput') && $('#deviceMaintTaskInput').value || '').trim(),
+          technician: ($('#deviceTechInput') && $('#deviceTechInput').value || '').trim(),
+          notes: ($('#deviceNotesInput') && $('#deviceNotesInput').value || '').trim()
+        };
+
+        if (editId) {
+          const existing = list.find((d) => String(d.id) === editId);
+          if (existing) {
+            Object.assign(existing, payload);
+          }
+          showToast(`✅ تم تحديث بيانات "${name}"`);
+        } else {
+          list.push({ ...payload, lastMaintDate: '' });
+          showToast(`🔌 تمت إضافة "${name}" إلى أجهزتكِ!`);
+        }
+
+        saveState();
+        clearForm();
+        if (formPanel) formPanel.classList.add('hidden');
+        renderDevices();
+        renderCleaningSchedule();
+      });
+    }
+
+    if ($('#devicesFilterBar')) {
+      $('#devicesFilterBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-device-filter]');
+        if (!btn) return;
+        activeDeviceFilter = btn.dataset.deviceFilter || 'all';
+        $$('#devicesFilterBar [data-device-filter]').forEach((b) => b.classList.toggle('active-state', b === btn));
+        renderDevices();
+      });
+    }
+
+    if ($('#devicesListGrid')) {
+      $('#devicesListGrid').addEventListener('click', (e) => {
+        const list = ensureDevicesState();
+
+        const doneBtn = e.target.closest('[data-device-maint-done]');
+        if (doneBtn) {
+          const dev = list.find((d) => String(d.id) === String(doneBtn.dataset.deviceMaintDone));
+          if (dev) {
+            dev.lastMaintDate = todayISO();
+            const nextDate = addDaysISO(dev.lastMaintDate, Math.max(1, Number(dev.maintenanceIntervalDays) || 30));
+            saveState();
+            renderDevices();
+            showToast(`✨ تم تسجيل صيانة "${dev.name}" اليوم — الموعد القادم: ${nextDate}`);
+          }
+          return;
+        }
+
+        const editBtn = e.target.closest('[data-device-edit]');
+        if (editBtn) {
+          const dev = list.find((d) => String(d.id) === String(editBtn.dataset.deviceEdit));
+          if (dev && formPanel) {
+            if ($('#deviceEditId')) $('#deviceEditId').value = dev.id;
+            if ($('#deviceNameInput')) $('#deviceNameInput').value = dev.name || '';
+            if ($('#deviceCategorySelect')) $('#deviceCategorySelect').value = dev.category || 'أخرى';
+            if ($('#devicePurchaseDateInput')) $('#devicePurchaseDateInput').value = dev.purchaseDate || '';
+            if ($('#deviceWarrantyMonthsInput')) $('#deviceWarrantyMonthsInput').value = String(dev.warrantyMonths ?? 24);
+            if ($('#deviceMaintDaysInput')) $('#deviceMaintDaysInput').value = String(dev.maintenanceIntervalDays ?? 30);
+            if ($('#deviceMaintTaskInput')) $('#deviceMaintTaskInput').value = dev.maintenanceTask || '';
+            if ($('#deviceTechInput')) $('#deviceTechInput').value = dev.technician || '';
+            if ($('#deviceNotesInput')) $('#deviceNotesInput').value = dev.notes || '';
+            if ($('#deviceFormTitle')) $('#deviceFormTitle').textContent = `✏️ تعديل: ${dev.name}`;
+            formPanel.classList.remove('hidden');
+            formPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-device-del]');
+        if (delBtn) {
+          const idx = list.findIndex((d) => String(d.id) === String(delBtn.dataset.deviceDel));
+          if (idx >= 0) {
+            const [removed] = list.splice(idx, 1);
+            saveState();
+            renderDevices();
+            renderCleaningSchedule();
+            showToast(`🗑️ تم حذف "${removed.name}"`, {
+              onUndo: () => {
+                list.splice(idx, 0, removed);
+                saveState();
+                renderDevices();
+                renderCleaningSchedule();
+              }
+            });
+          }
+        }
+      });
+    }
+  };
+
+  // =========================================================================
+  // v64-A: COMPREHENSIVE CLEANING SCHEDULE (#cleaningScheduleCard)
+  // =========================================================================
+  const CLEANING_DAYS = [
+    { key: 'sun', label: 'الأحد', jsDay: 0 },
+    { key: 'mon', label: 'الإثنين', jsDay: 1 },
+    { key: 'tue', label: 'الثلاثاء', jsDay: 2 },
+    { key: 'wed', label: 'الأربعاء', jsDay: 3 },
+    { key: 'thu', label: 'الخميس', jsDay: 4 },
+    { key: 'fri', label: 'الجمعة', jsDay: 5 },
+    { key: 'sat', label: 'السبت', jsDay: 6 }
+  ];
+
+  const MONTHS_AR_SHORT = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+  const ensureCleaningScheduleState = () => {
+    if (!App.state.cleaningSchedule || typeof App.state.cleaningSchedule !== 'object') {
+      const def = App.defaultState ? App.defaultState().cleaningSchedule : {};
+      App.state.cleaningSchedule = JSON.parse(JSON.stringify(def));
+    }
+    const cs = App.state.cleaningSchedule;
+    if (!Array.isArray(cs.daily)) cs.daily = [];
+    if (!cs.weekly || typeof cs.weekly !== 'object') cs.weekly = {};
+    CLEANING_DAYS.forEach((d) => {
+      if (!Array.isArray(cs.weekly[d.key])) cs.weekly[d.key] = [];
+    });
+    ['monthly', 'quarterly', 'semiannual', 'annual'].forEach((k) => {
+      if (!Array.isArray(cs[k])) cs[k] = [];
+    });
+    if (typeof cs.notes !== 'string') cs.notes = '';
+    if (cs.activeView !== 'monthly_seasonal') cs.activeView = 'daily_weekly';
+    return cs;
+  };
+
+  const renderCleaningSchedule = () => {
+    const card = $('#cleaningScheduleCard');
+    if (!card) return;
+    const cs = ensureCleaningScheduleState();
+    const devices = ensureDevicesState();
+    const deviceMap = new Map(devices.map((d) => [String(d.id), d.name]));
+
+    // 1. Inner Tabs Visibility
+    const isMonthlyView = cs.activeView === 'monthly_seasonal';
+    $$('#cleaningInnerTabs [data-cleaning-view]').forEach((btn) => {
+      const act = btn.dataset.cleaningView === cs.activeView;
+      btn.classList.toggle('active-state', act);
+      btn.setAttribute('aria-selected', act ? 'true' : 'false');
+    });
+    if ($('#cleaningViewDailyWeekly')) $('#cleaningViewDailyWeekly').classList.toggle('hidden', isMonthlyView);
+    if ($('#cleaningViewMonthlySeasonal')) $('#cleaningViewMonthlySeasonal').classList.toggle('hidden', !isMonthlyView);
+
+    // 2. Daily Quick Tasks
+    const dailyListEl = $('#cleaningDailyList');
+    if (dailyListEl) {
+      const doneCount = cs.daily.filter((t) => t.done).length;
+      if ($('#cleaningDailyProgressBadge')) {
+        $('#cleaningDailyProgressBadge').textContent = `${doneCount} / ${cs.daily.length}`;
+      }
+      dailyListEl.innerHTML = cs.daily.length
+        ? cs.daily.map((t) => `
+            <div class="cleaning-daily-chip ${t.done ? 'checked' : ''}">
+              <button type="button" class="cleaning-daily-toggle" data-cl-daily-toggle="${escapeHtml(t.id)}">
+                <span class="custom-check">${t.done ? '✓' : ''}</span>
+                <span class="check-text">${escapeHtml(t.text)}</span>
+              </button>
+              <button type="button" class="cleaning-mini-del" data-cl-daily-del="${escapeHtml(t.id)}" title="حذف">✕</button>
+            </div>
+          `).join('')
+        : '<span class="text-muted" style="font-size:0.82rem;">لا توجد مهام يومية بعد — أضيفي أول مهمة ✨</span>';
+    }
+
+    // 3. Weekly 7-Day Grid (Sun - Sat)
+    const weeklyGridEl = $('#cleaningWeeklyDaysGrid');
+    if (weeklyGridEl) {
+      const todayJsDay = new Date().getDay();
+      const deviceOptionsHtml = `<option value="">بدون جهاز</option>` + devices.map((d) => `<option value="${escapeHtml(d.id)}">🔌 ${escapeHtml(d.name)}</option>`).join('');
+      weeklyGridEl.innerHTML = CLEANING_DAYS.map((day) => {
+        const isToday = day.jsDay === todayJsDay;
+        const tasks = cs.weekly[day.key] || [];
+        const doneCnt = tasks.filter((t) => t.done).length;
+        return `
+          <div class="cleaning-day-card glass-card-inner ${isToday ? 'is-today' : ''}" data-cl-day="${day.key}">
+            <div class="cleaning-day-head">
+              <div class="flex-gap" style="gap:6px;">
+                <strong>${day.label}</strong>
+                ${isToday ? '<span class="badge badge-gold">اليوم ✨</span>' : ''}
+              </div>
+              <span class="badge ${doneCnt === tasks.length && tasks.length > 0 ? 'badge-mint' : ''}">${doneCnt}/${tasks.length}</span>
+            </div>
+            <div class="cleaning-day-tasks">
+              ${tasks.length ? tasks.map((t) => {
+                const devName = t.deviceId ? deviceMap.get(String(t.deviceId)) : '';
+                return `
+                  <div class="cleaning-day-task-row ${t.done ? 'checked' : ''}">
+                    <button type="button" class="cleaning-day-task-btn" data-cl-week-toggle="${day.key}|${escapeHtml(t.id)}">
+                      <span class="custom-check">${t.done ? '✓' : ''}</span>
+                      <span class="check-text">${escapeHtml(t.text)}</span>
+                    </button>
+                    ${devName ? `<span class="cleaning-device-pill" title="جهاز مرتبط">🔌 ${escapeHtml(devName)}</span>` : ''}
+                    <button type="button" class="cleaning-mini-del" data-cl-week-del="${day.key}|${escapeHtml(t.id)}" title="حذف">✕</button>
+                  </div>
+                `;
+              }).join('') : '<div class="text-muted" style="font-size:0.76rem; padding:4px 0;">يوم خفيف ✨</div>'}
+            </div>
+            <div class="cleaning-day-add-row">
+              <input type="text" class="cl-day-input" data-cl-day-input="${day.key}" placeholder="+ مهمة ليوم ${day.label}..." />
+              <select class="cl-day-dev-select" data-cl-day-dev="${day.key}" title="ربط بجهاز (اختياري)">${deviceOptionsHtml}</select>
+              <button type="button" class="btn btn-sm btn-mint" data-cl-day-add="${day.key}">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 4. Monthly & Seasonal Interactive Tracking Grids
+    const periodicEl = $('#cleaningPeriodicSections');
+    if (periodicEl) {
+      const year = new Date().getFullYear();
+      const sectionsMeta = [
+        {
+          key: 'monthly',
+          title: '🗓️ شهري (Monthly — 12 شهراً)',
+          cols: MONTHS_AR_SHORT.map((m, idx) => ({ id: `${year}-m${idx + 1}`, label: String(idx + 1), title: `${m} ${year}` }))
+        },
+        {
+          key: 'quarterly',
+          title: '📆 ربع سنوي (Quarterly — كل 3 أشهر)',
+          cols: [
+            { id: `${year}-q1`, label: 'ر1', title: 'الربع الأول' },
+            { id: `${year}-q2`, label: 'ر2', title: 'الربع الثاني' },
+            { id: `${year}-q3`, label: 'ر3', title: 'الربع الثالث' },
+            { id: `${year}-q4`, label: 'ر4', title: 'الربع الرابع' }
+          ]
+        },
+        {
+          key: 'semiannual',
+          title: '🌿 نصف سنوي (Semi-annually — كل 6 أشهر)',
+          cols: [
+            { id: `${year}-s1`, label: 'ن1', title: 'النصف الأول' },
+            { id: `${year}-s2`, label: 'ن2', title: 'النصف الثاني' }
+          ]
+        },
+        {
+          key: 'annual',
+          title: '✨ سنوي (Annually — مرة بالسنة)',
+          cols: [{ id: `${year}-y`, label: String(year), title: `إنجاز سنة ${year}` }]
+        }
+      ];
+
+      periodicEl.innerHTML = sectionsMeta.map((sec) => {
+        const items = cs[sec.key] || [];
+        return `
+          <div class="glass-card-inner cleaning-periodic-block">
+            <div class="flex-between mb-8">
+              <strong style="font-size:0.93rem;">${sec.title}</strong>
+              <span class="badge badge-sky">${items.length} مهام</span>
+            </div>
+            <div class="cleaning-matrix-list">
+              ${items.length ? items.map((item) => {
+                const checks = item.checks && typeof item.checks === 'object' ? item.checks : {};
+                return `
+                  <div class="cleaning-matrix-row">
+                    <div class="cleaning-matrix-task">
+                      <span>${escapeHtml(item.text)}</span>
+                      <button type="button" class="cleaning-mini-del" data-cl-periodic-del="${sec.key}|${escapeHtml(item.id)}" title="حذف المهمة">✕</button>
+                    </div>
+                    <div class="cleaning-matrix-boxes ${sec.key === 'monthly' ? 'is-12' : ''}">
+                      ${sec.cols.map((col) => {
+                        const isDone = Boolean(checks[col.id]);
+                        return `<button type="button" class="cleaning-box-btn ${isDone ? 'checked' : ''}" data-cl-box="${sec.key}|${escapeHtml(item.id)}|${col.id}" title="${escapeHtml(col.title)}">${isDone ? '✓' : escapeHtml(col.label)}</button>`;
+                      }).join('')}
+                    </div>
+                  </div>
+                `;
+              }).join('') : '<div class="text-muted" style="font-size:0.8rem;">لا توجد مهام في هذا القسم بعد</div>'}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 5. Cleaning Notes
+    const notesEl = $('#cleaningNotesTextarea');
+    if (notesEl && document.activeElement !== notesEl) {
+      notesEl.value = cs.notes || '';
+    }
+  };
+
+  const bindCleaningScheduleEvents = () => {
+    const card = $('#cleaningScheduleCard');
+    if (!card) return;
+
+    // Inner Tabs Switcher
+    if ($('#cleaningInnerTabs')) {
+      $('#cleaningInnerTabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cleaning-view]');
+        if (!btn) return;
+        const cs = ensureCleaningScheduleState();
+        cs.activeView = btn.dataset.cleaningView === 'monthly_seasonal' ? 'monthly_seasonal' : 'daily_weekly';
+        saveState();
+        renderCleaningSchedule();
+      });
+    }
+
+    // Add Daily Task
+    const addDailyTask = () => {
+      const inp = $('#cleaningDailyTaskInput');
+      const text = (inp && inp.value || '').trim();
+      if (!text) return;
+      const cs = ensureCleaningScheduleState();
+      cs.daily.push({ id: `cl-d-${Date.now()}`, text, done: false });
+      if (inp) inp.value = '';
+      saveState();
+      renderCleaningSchedule();
+      showToast('☀️ تمت إضافة المهمة اليومية!');
+    };
+    if ($('#addCleaningDailyBtn')) $('#addCleaningDailyBtn').addEventListener('click', addDailyTask);
+    if ($('#cleaningDailyTaskInput')) {
+      $('#cleaningDailyTaskInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); addDailyTask(); }
+      });
+    }
+    if ($('#resetCleaningDailyBtn')) {
+      $('#resetCleaningDailyBtn').addEventListener('click', () => {
+        const cs = ensureCleaningScheduleState();
+        cs.daily.forEach((t) => (t.done = false));
+        saveState();
+        renderCleaningSchedule();
+        showToast('🔄 تم تصفير مهام التنظيف اليومية');
+      });
+    }
+
+    // Add Periodic Task
+    const addPeriodicTask = () => {
+      const inp = $('#cleaningPeriodicTaskInput');
+      const freqSel = $('#cleaningPeriodicFreqSelect');
+      const text = (inp && inp.value || '').trim();
+      const freq = (freqSel && freqSel.value) || 'monthly';
+      if (!text) return;
+      const cs = ensureCleaningScheduleState();
+      if (!Array.isArray(cs[freq])) cs[freq] = [];
+      cs[freq].push({ id: `cl-${freq}-${Date.now()}`, text, checks: {} });
+      if (inp) inp.value = '';
+      saveState();
+      renderCleaningSchedule();
+      showToast('🗓️ تمت إضافة مهمة التنظيف الدورية!');
+    };
+    if ($('#addCleaningPeriodicBtn')) $('#addCleaningPeriodicBtn').addEventListener('click', addPeriodicTask);
+    if ($('#cleaningPeriodicTaskInput')) {
+      $('#cleaningPeriodicTaskInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); addPeriodicTask(); }
+      });
+    }
+
+    // Delegated Clicks inside #cleaningScheduleCard
+    card.addEventListener('click', (e) => {
+      const cs = ensureCleaningScheduleState();
+
+      // Daily toggle
+      const dailyToggle = e.target.closest('[data-cl-daily-toggle]');
+      if (dailyToggle) {
+        const t = cs.daily.find((x) => String(x.id) === String(dailyToggle.dataset.clDailyToggle));
+        if (t) {
+          t.done = !t.done;
+          saveState();
+          renderCleaningSchedule();
+        }
+        return;
+      }
+      // Daily delete
+      const dailyDel = e.target.closest('[data-cl-daily-del]');
+      if (dailyDel) {
+        cs.daily = cs.daily.filter((x) => String(x.id) !== String(dailyDel.dataset.clDailyDel));
+        saveState();
+        renderCleaningSchedule();
+        return;
+      }
+
+      // Weekly task toggle
+      const weekToggle = e.target.closest('[data-cl-week-toggle]');
+      if (weekToggle) {
+        const [dayKey, taskId] = String(weekToggle.dataset.clWeekToggle).split('|');
+        const t = (cs.weekly[dayKey] || []).find((x) => String(x.id) === String(taskId));
+        if (t) {
+          t.done = !t.done;
+          saveState();
+          renderCleaningSchedule();
+        }
+        return;
+      }
+      // Weekly task delete
+      const weekDel = e.target.closest('[data-cl-week-del]');
+      if (weekDel) {
+        const [dayKey, taskId] = String(weekDel.dataset.clWeekDel).split('|');
+        cs.weekly[dayKey] = (cs.weekly[dayKey] || []).filter((x) => String(x.id) !== String(taskId));
+        saveState();
+        renderCleaningSchedule();
+        return;
+      }
+      // Weekly day add
+      const dayAdd = e.target.closest('[data-cl-day-add]');
+      if (dayAdd) {
+        const dayKey = dayAdd.dataset.clDayAdd;
+        const dayCard = card.querySelector(`.cleaning-day-card[data-cl-day="${dayKey}"]`);
+        const inp = dayCard && dayCard.querySelector(`[data-cl-day-input="${dayKey}"]`);
+        const devSel = dayCard && dayCard.querySelector(`[data-cl-day-dev="${dayKey}"]`);
+        const text = (inp && inp.value || '').trim();
+        if (!text) return;
+        cs.weekly[dayKey] = cs.weekly[dayKey] || [];
+        cs.weekly[dayKey].push({
+          id: `cl-w-${dayKey}-${Date.now()}`,
+          text,
+          deviceId: (devSel && devSel.value) || '',
+          done: false
+        });
+        saveState();
+        renderCleaningSchedule();
+        return;
+      }
+
+      // Periodic interactive box toggle
+      const boxBtn = e.target.closest('[data-cl-box]');
+      if (boxBtn) {
+        const [secKey, itemId, colId] = String(boxBtn.dataset.clBox).split('|');
+        const item = (cs[secKey] || []).find((x) => String(x.id) === String(itemId));
+        if (item) {
+          if (!item.checks || typeof item.checks !== 'object') item.checks = {};
+          item.checks[colId] = !item.checks[colId];
+          saveState();
+          renderCleaningSchedule();
+        }
+        return;
+      }
+      // Periodic task delete
+      const perDel = e.target.closest('[data-cl-periodic-del]');
+      if (perDel) {
+        const [secKey, itemId] = String(perDel.dataset.clPeriodicDel).split('|');
+        cs[secKey] = (cs[secKey] || []).filter((x) => String(x.id) !== String(itemId));
+        saveState();
+        renderCleaningSchedule();
+      }
+    });
+
+    // Notes Auto-Save
+    let notesSaveTimer = null;
+    if ($('#cleaningNotesTextarea')) {
+      $('#cleaningNotesTextarea').addEventListener('input', (e) => {
+        const cs = ensureCleaningScheduleState();
+        cs.notes = e.target.value;
+        if ($('#cleaningNotesStatus')) $('#cleaningNotesStatus').textContent = 'جاري الحفظ...';
+        clearTimeout(notesSaveTimer);
+        notesSaveTimer = setTimeout(() => {
+          saveState();
+          if ($('#cleaningNotesStatus')) $('#cleaningNotesStatus').textContent = 'تم الحفظ تلقائياً ✓';
+        }, 450);
+      });
+    }
+  };
+
+  // =========================================================================
+  // v64-A: SMART PERIODIC WARDROBE DECLUTTER REMINDER (#smartWardrobeDeclutterBanner)
+  // Appears ONLY when a clothing purchase is approaching in Wishlist/Shopping/Appointments
+  // =========================================================================
+  const CLOTHING_KEYWORDS = /(ملابس|عباي|فستان|بلوز|بنطلون|تنور|حذاء|شوز|شنط|حقيب|جاكيت|جكيت|معطف|بيجام|لبس|تسوق|مول|بليزر|أوتفيت)/i;
+
+  const renderSmartWardrobeDeclutterReminder = () => {
+    const banner = $('#smartWardrobeDeclutterBanner');
+    if (!banner) return;
+
+    // Respect 14-day cooldown if user already completed or dismissed it
+    const dismissedDate = String(App.state.wardrobeDeclutterDismissedDate || '');
+    if (dismissedDate) {
+      const daysSince = diffDaysFromToday(dismissedDate);
+      if (daysSince !== null && Math.abs(daysSince) < 14) {
+        banner.classList.add('hidden');
+        return;
+      }
+    }
+
+    // Check Wishlist (priority soon), active groceries, and upcoming appointments within 14 days
+    const wishlistMatch = (App.state.shoppingWishlist || []).find(
+      (w) => !w.done && (w.priority === 'soon' || !w.priority) && CLOTHING_KEYWORDS.test(`${w.name || ''} ${w.note || ''} ${w.store || ''}`)
+    );
+    const groceryMatch = ((App.state.kitchen && App.state.kitchen.groceries) || []).find(
+      (g) => !g.done && CLOTHING_KEYWORDS.test(g.text || '')
+    );
+    const apptMatch = (App.state.appointments || []).find((a) => {
+      if (!a || !CLOTHING_KEYWORDS.test(`${a.title || ''} ${a.note || ''}`)) return false;
+      const dLeft = diffDaysFromToday(a.date);
+      return dLeft !== null && dLeft >= 0 && dLeft <= 14;
+    });
+
+    const matchText = (wishlistMatch && wishlistMatch.name) || (groceryMatch && groceryMatch.text) || (apptMatch && apptMatch.title);
+    if (!matchText) {
+      banner.classList.add('hidden');
+      return;
+    }
+
+    if ($('#smartWardrobeDeclutterMsg')) {
+      $('#smartWardrobeDeclutterMsg').textContent = `لاحظنا خطة شراء قريبة («${matchText}») — جرد سريع للخزانة (10 دقائق) يساعدكِ على شراء ما تحتاجينه فعلاً وتجنب التكرار 🤍`;
+    }
+    banner.classList.remove('hidden');
+  };
+
+  const bindSmartWardrobeDeclutterEvents = () => {
+    const markDone = (msg) => {
+      App.state.wardrobeDeclutterDismissedDate = todayISO();
+      saveState();
+      renderSmartWardrobeDeclutterReminder();
+      showToast(msg);
+    };
+    if ($('#markWardrobeDeclutterDoneBtn')) {
+      $('#markWardrobeDeclutterDoneBtn').addEventListener('click', () => markDone('✨ رائعة! تم توثيق جرد الملابس السريع وإخفاء التذكير لـ 14 يوماً.'));
+    }
+    if ($('#dismissWardrobeDeclutterBtn')) {
+      $('#dismissWardrobeDeclutterBtn').addEventListener('click', () => markDone('🤍 تم تأجيل تذكير جرد الملابس بلطف.'));
+    }
+  };
+
   App.renderHome = renderHome;
   App.renderHomeWarranties = renderHomeWarranties;
+  App.renderDevices = renderDevices;
+  App.renderCleaningSchedule = renderCleaningSchedule;
+  App.renderSmartWardrobeDeclutterReminder = renderSmartWardrobeDeclutterReminder;
   App.renderFinance = renderFinance;
   App.renderHouseholdBudget = renderHouseholdBudget;
   App.renderPersonalWallet = renderPersonalWallet;
@@ -28713,17 +31363,23 @@ window.AuraApp = (() => {
 
   App.registerRenderer(renderHome);
   App.registerRenderer(renderHomeWarranties);
+  App.registerRenderer(renderDevices);
+  App.registerRenderer(renderCleaningSchedule);
+  App.registerRenderer(renderSmartWardrobeDeclutterReminder);
   App.registerRenderer(renderFinance);
   App.registerBinder(bindHomeFinanceEvents);
   App.registerBinder(bindHomeWarrantiesEvents);
+  App.registerBinder(bindDevicesEvents);
+  App.registerBinder(bindCleaningScheduleEvents);
+  App.registerBinder(bindSmartWardrobeDeclutterEvents);
 })();
 ```
 
 ## 6. js/kitchen-coffee.js
 
 - **المسار:** `js/kitchen-coffee.js`
-- **الوصف:** المطبخ، جداول الوجبات، منظّم خطة الأخصائي والتجهيز المسبق، مكتبتي التفاعلية، فاحص المكونات الذكي المزدوج ضد مهيّجات الأرتيكاريا والإكزيما كلٌ على حدة، وعرض شارات الأمان في قائمة المقاضي
-- **عدد الأسطر:** 7400 سطر | **الحجم:** 345.65 KB
+- **الوصف:** المطبخ، جداول الوجبات، الساوردو والمخزون، القهوة والأعشاب، ومكتبتي التفاعلية، والإضافة السريعة للمقاضي والمخزون مع التصنيف التلقائي وفلتر الاستبعاد
+- **عدد الأسطر:** 7561 سطر | **الحجم:** 355.52 KB
 
 ```javascript
 /* ==========================================================================
@@ -33982,8 +36638,17 @@ window.AuraApp = (() => {
       if (el) el.textContent = v;
     });
 
+    const hideUnsuitable = App.state.kitchen ? App.state.kitchen.hideUnsuitableShopping !== false : true;
+    if ($('#toggleHideUnsuitableShopBtn')) {
+      const btn = $('#toggleHideUnsuitableShopBtn');
+      btn.classList.toggle('active-state', hideUnsuitable);
+      btn.setAttribute('aria-pressed', hideUnsuitable ? 'true' : 'false');
+      btn.textContent = hideUnsuitable ? '🛡️ إخفاء غير المناسب لي: مفعّل' : '🛡️ إخفاء غير المناسب لي: متوقف';
+    }
+
     const filtered = groceries
       .filter((g) => activeShopCatFilter === 'all' || inferGroceryCategory(g) === activeShopCatFilter)
+      .filter((g) => !hideUnsuitable || !checkFoodExclusionV64B(g.text))
       .sort((a, b) => (a.done === b.done ? 0 : a.done ? 1 : -1));
 
     listEl.innerHTML = filtered.length
@@ -34006,6 +36671,7 @@ window.AuraApp = (() => {
                 <div class="check-text">${escapeHtml(g.text)}</div>
                 <div class="flex-gap mt-4" style="flex-wrap:wrap;">
                   <span class="badge badge-sky" style="font-size:0.72rem;">${catLabel}</span>
+                  ${g.subCat ? `<span class="badge badge-mint" style="font-size:0.7rem;">${escapeHtml(g.subCat)}</span>` : ''}
                   <span class="badge ${g.owner === 'husband' ? 'badge-gold' : 'badge-plum'}" style="font-size:0.72rem;">${ownerLabel}</span>
                   ${safetyInfo ? `<span class="badge ${safetyInfo.cls}" style="font-size:0.72rem;">${safetyInfo.label}</span>` : ''}
                 </div>
@@ -34123,39 +36789,190 @@ window.AuraApp = (() => {
     }
   };
 
+  // v64-B: Smart Exclusion Filter (Disliked + Ja'fari Jurisprudence Prohibited) & Smart Auto-Category
+  const EXCLUSION_RULES_V64B = [
+    // Disliked items
+    { re: /(كبد|كبدة)/i, reason: 'من الأصناف التي لا تفضّلينها (الكبدة)', type: 'dislike' },
+    { re: /(شبنت|شبت)/i, reason: 'من الأصناف التي لا تفضّلينها (الشبنت)', type: 'dislike' },
+    { re: /(بازلاء|بازلا|بزاليا)/i, reason: 'من الأصناف التي لا تفضّلينها (البازلاء)', type: 'dislike' },
+    // Ja'fari Jurisprudence Prohibited
+    { re: /(حبار|كاليماري|كلماري|squid|calamari)/i, reason: '⚖️ ممنوع وفق الفقه الجعفري (الحبار / الكاليماري)', type: 'jafari' },
+    { re: /(أخطبوط|اخطبوط|octopus)/i, reason: '⚖️ ممنوع وفق الفقه الجعفري (الأخطبوط)', type: 'jafari' },
+    { re: /(سلطعون|قبقب|كابوريا|سرطان البحر|crab)/i, reason: '⚖️ ممنوع وفق الفقه الجعفري (السلطعون / القبقب)', type: 'jafari' },
+    { re: /(محار|oyster|بلح البحر|mussel)/i, reason: '⚖️ ممنوع وفق الفقه الجعفري (المحار)', type: 'jafari' },
+    { re: /(سمك الجري|الجري|قرموط|سلور|catfish|بدون فلس)/i, reason: '⚖️ ممنوع وفق الفقه الجعفري (سمك الجري / بلا فلس)', type: 'jafari' },
+    { re: /(طحال)/i, reason: '⚖️ ممنوع وفق الفقه الجعفري (الطحال)', type: 'jafari' },
+    { re: /(كلى|كلاوي|كلية)/i, reason: '⚖️ ممنوع وفق الفقه الجعفري (الكلى)', type: 'jafari' },
+    { re: /(أرنب|ارنب|rabbit)/i, reason: '⚖️ ممنوع وفق الفقه الجعفري (لحم الأرنب)', type: 'jafari' },
+    { re: /(فانيليا سائلة|فانيلا سائلة|فانيليا كحول|vanilla extract)/i, reason: '⚖️ ممنوع وفق الفقه الجعفري (الفانيليا السائلة الكحولية)', type: 'jafari' },
+    { re: /(جيلاتين حيواني|جيلاتين غير مذكى|جيلاتين|gelatin)/i, reason: '⚖️ تنبيه فقهي جعفري: الجيلاتين الحيواني غير المذكى ممنوع (تأكدي أنه نباتي/حلال)', type: 'jafari' }
+  ];
+
+  const checkFoodExclusionV64B = (text) => {
+    const clean = String(text || '').trim();
+    if (!clean) return null;
+    for (const rule of EXCLUSION_RULES_V64B) {
+      if (rule.re.test(clean)) return rule;
+    }
+    return null;
+  };
+
+  const detectSmartShopCategoryV64B = (text) => {
+    const t = String(text || '').trim();
+    if (!t) return null;
+    if (/(قطة|قطتي|تراب القطة|رمل|دراي فود|ويت فود|تريت|ليتر|مكافآت قط)/.test(t)) {
+      return { shopCat: 'cat', subLabel: '🐱 مستلزمات القطة' };
+    }
+    if (/(مناديل|معقم|مطهر|كلور|صابون|فيري|منظف|سائل غسيل|ممسحة|اسفنج|ملمع|معطر جو|أكياس قمامة)/.test(t)) {
+      return { shopCat: 'cleaning', subLabel: '🧴 منظفات' };
+    }
+    if (/(صيدلية|بانثينول|كريم|سيروم|غسول وجه|واقي شمس|فيتامين|مكمل|شامبو|مرطب|دواء|مضاد|كمامة|لاصق)/.test(t)) {
+      return { shopCat: 'pharmacy', subLabel: '💊 صيدلية وعناية' };
+    }
+    if (/(قهوة|بن|شاي|ماتشا|أعشاب|بابونج|نعناع|كركديه|عصير|ماء|مياه|سيروب|اسبريسو)/.test(t)) {
+      return { shopCat: 'kitchen', subLabel: '☕ قهوة ومشروبات' };
+    }
+    if (/(دجاج|صدر دجاج|لحم|ستيك|بيض|سلمون|سمك|روبيان|تونة|بروتين|ديك رومي|مفروم)/.test(t)) {
+      return { shopCat: 'kitchen', subLabel: '🍗 بروتين وبحريات' };
+    }
+    if (/(حليب|زبادي|لبنة|جبن|قريش|قشطة|زبدة|كريمة|شيدر|موزاريلا|لبن)/.test(t)) {
+      return { shopCat: 'kitchen', subLabel: '🥛 ألبان' };
+    }
+    if (/(خضار|ورقية|خس|جرجير|سبانخ|خيار|طماطم|بصل|ثوم|بطاطس|جزر|ليمون|فلفل|تفاح|موز|توت|فراولة|أفوكادو|مانجو|فاكهة)/.test(t)) {
+      return { shopCat: 'kitchen', subLabel: '🥬 خضار وفواكه' };
+    }
+    return { shopCat: 'kitchen', subLabel: '🥗 مقاضي المطبخ' };
+  };
+
   const bindShoppingEvents = () => {
-    const addQuickShopItem = (e) => {
+    const showExclusionBanner = (rule, itemText) => {
+      const alertEl = $('#shopExclusionAlert');
+      if (alertEl) {
+        alertEl.innerHTML = `
+          <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+            <div><strong>🚫 تم إيقاف إضافة «${escapeHtml(itemText)}»:</strong> ${escapeHtml(rule.reason)}</div>
+            <button type="button" class="btn btn-sm" id="closeShopExclusionAlertBtn">إغلاق</button>
+          </div>`;
+        alertEl.classList.remove('hidden');
+        const closeBtn = $('#closeShopExclusionAlertBtn');
+        if (closeBtn) closeBtn.addEventListener('click', () => alertEl.classList.add('hidden'));
+      }
+      showToast(`🚫 ${rule.reason}`);
+    };
+
+    const addQuickShopItem = (e, override = null) => {
       const inp = $('#shopQuickItemInput');
-      const text = inp ? inp.value.trim() : '';
+      const text = override ? String(override.text || '').trim() : (inp ? inp.value.trim() : '');
       if (!text) return showToast('🛒 اكتبي اسم الغرض أولاً');
-      const category = ($('#shopQuickCatSelect') && $('#shopQuickCatSelect').value) || 'kitchen';
+
+      const excluded = checkFoodExclusionV64B(text);
+      const hideUnsuitable = App.state.kitchen ? App.state.kitchen.hideUnsuitableShopping !== false : true;
+      if (excluded && hideUnsuitable) {
+        showExclusionBanner(excluded, text);
+        return;
+      }
+
+      const detected = detectSmartShopCategoryV64B(text);
+      const category = (override && override.category) || (detected && detected.shopCat) || ($('#shopQuickCatSelect') && $('#shopQuickCatSelect').value) || 'kitchen';
+      const subCat = (override && override.subCat) || (detected && detected.subLabel) || '';
       const owner = ($('#shopQuickOwnerSelect') && $('#shopQuickOwnerSelect').value) || 'mine';
+
       App.state.kitchen.groceries = App.state.kitchen.groceries || [];
       App.state.kitchen.groceries.unshift({
         id: Date.now() + Math.random(),
         text,
         owner,
         category,
+        subCat,
         done: false
       });
-      if (inp) inp.value = '';
+      if (!override && inp) inp.value = '';
+      if ($('#shopExclusionAlert')) $('#shopExclusionAlert').classList.add('hidden');
+      if ($('#shopAutoCatHint')) $('#shopAutoCatHint').textContent = '✨ التصنيف التلقائي الذكي جاهز: بروتين وبحريات • ألبان • خضار وفواكه • قهوة ومشروبات • القطة • منظفات';
       saveState();
       renderKitchen();
       renderShopping();
       if (e && e.clientX) burstSparkles(e.clientX, e.clientY);
-      showToast(`🛒 تمت إضافة "${text}" إلى المقاضي!`);
+      showToast(`🛒 تمت إضافة "${text}" (${subCat || 'المقاضي'})!`);
     };
 
     if ($('#shopQuickAddBtn')) {
-      $('#shopQuickAddBtn').addEventListener('click', addQuickShopItem);
+      $('#shopQuickAddBtn').addEventListener('click', (e) => addQuickShopItem(e));
     }
     if ($('#shopQuickItemInput')) {
+      $('#shopQuickItemInput').addEventListener('input', (e) => {
+        const val = e.target.value.trim();
+        const hint = $('#shopAutoCatHint');
+        const alertEl = $('#shopExclusionAlert');
+        if (!val) {
+          if (hint) hint.textContent = '✨ التصنيف التلقائي الذكي جاهز: بروتين وبحريات • ألبان • خضار وفواكه • قهوة ومشروبات • القطة • منظفات';
+          if (alertEl) alertEl.classList.add('hidden');
+          return;
+        }
+        const excluded = checkFoodExclusionV64B(val);
+        if (excluded) {
+          if (alertEl) {
+            alertEl.innerHTML = `<strong>⚠️ تنبيه استبعاد فوري:</strong> ${escapeHtml(excluded.reason)}`;
+            alertEl.classList.remove('hidden');
+          }
+        } else if (alertEl) {
+          alertEl.classList.add('hidden');
+        }
+        const det = detectSmartShopCategoryV64B(val);
+        if (det) {
+          if ($('#shopQuickCatSelect')) $('#shopQuickCatSelect').value = det.shopCat;
+          if (hint) hint.textContent = `✨ تم التصنيف تلقائياً: ${det.subLabel}`;
+        }
+      });
       $('#shopQuickItemInput').addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
           e.preventDefault();
           addQuickShopItem(e);
         }
       });
+    }
+
+    // 1-Tap Quick-Add Chips Bar
+    if ($('#shopQuickChipsBar')) {
+      $('#shopQuickChipsBar').addEventListener('click', (e) => {
+        const chip = e.target.closest('[data-quick-shop]');
+        if (!chip) return;
+        const [text, category, subCat] = String(chip.dataset.quickShop).split('|');
+        addQuickShopItem(e, { text, category, subCat });
+      });
+    }
+
+    // Toggle "Hide Unsuitable for Me" Filter
+    if ($('#toggleHideUnsuitableShopBtn')) {
+      $('#toggleHideUnsuitableShopBtn').addEventListener('click', () => {
+        if (!App.state.kitchen) App.state.kitchen = defaultState().kitchen;
+        App.state.kitchen.hideUnsuitableShopping = App.state.kitchen.hideUnsuitableShopping === false;
+        saveState();
+        renderShopping();
+        showToast(
+          App.state.kitchen.hideUnsuitableShopping
+            ? '🛡️ تم تفعيل فلتر «إخفاء غير المناسب لي» (ما تكرهينه + الممنوع في الفقه الجعفري)'
+            : '🔓 تم إيقاف فلتر الإخفاء مؤقتاً'
+        );
+      });
+    }
+
+    // Also guard Pantry Free-Text Auto-Add with Ja'fari/Disliked Exclusion Check
+    if ($('#pantryAutoAddBtn')) {
+      $('#pantryAutoAddBtn').addEventListener('click', (e) => {
+        const inp = $('#pantryAutoInput');
+        const raw = (inp && inp.value || '').trim();
+        if (!raw) return;
+        const hideUnsuitable = App.state.kitchen ? App.state.kitchen.hideUnsuitableShopping !== false : true;
+        if (!hideUnsuitable) return;
+        const parts = raw.split(/[،,]+/).map((s) => s.trim()).filter(Boolean);
+        const blocked = parts.find((p) => checkFoodExclusionV64B(p));
+        if (blocked) {
+          const rule = checkFoodExclusionV64B(blocked);
+          e.stopImmediatePropagation();
+          showToast(`🚫 تم منع إضافة «${blocked}» للمخزون: ${rule.reason}`);
+        }
+      }, true);
     }
 
     if ($('#shopCategoryFilterBar')) {
@@ -36131,8 +38948,8 @@ window.AuraApp = (() => {
 ## 7. js/health-lifestyle.js
 
 - **المسار:** `js/health-lifestyle.js`
-- **الوصف:** الصحة والمكملات والعناية — مخطط الأوتفيت وتنسيق المناسبات القادمة #outfitEventsCard (قوالب جاهزة، عدّاد الشحن الذكي، حساب القطع الناقصة فقط، والحجز من صندوق الملابس)، وبطاقة الطوارئ والملف الطبي المختصر #emergencyMedicalCard
-- **عدد الأسطر:** 6841 سطر | **الحجم:** 325.55 KB
+- **الوصف:** الصحة والمكملات والعناية واللياقة — ترقية v64-C: مُحضّر مشروب الإلكتروليتات الذكي مع الحساب النسبي والنسخ والإضافة لمكتبتي (مشروباتي)، سُلّم التدرّج (4 مراحل) للبوش أب والبلانك، وعادات قبل/أثناء/بعد التمرين
+- **عدد الأسطر:** 8143 سطر | **الحجم:** 395.72 KB
 
 ```javascript
 /* ==========================================================================
@@ -36154,81 +38971,174 @@ window.AuraApp = (() => {
     out: { label: '🔴 نفد', badgeClass: 'badge-rose' }
   };
 
+  const SS_WEEK_DAYS = [
+    { key: 'sun', label: 'أحد', jsDay: 0 },
+    { key: 'mon', label: 'إثن', jsDay: 1 },
+    { key: 'tue', label: 'ثلا', jsDay: 2 },
+    { key: 'wed', label: 'أرب', jsDay: 3 },
+    { key: 'thu', label: 'خمي', jsDay: 4 },
+    { key: 'fri', label: 'جمع', jsDay: 5 },
+    { key: 'sat', label: 'سبت', jsDay: 6 }
+  ];
+
   const ensureSpecialistStock = () => {
     if (!App.state.health) App.state.health = defaultState().health;
     if (!Array.isArray(App.state.health.specialistStock) || !App.state.health.specialistStock.length) {
       App.state.health.specialistStock = defaultState().health.specialistStock.map((x) => ({ ...x }));
     }
+    const defMap = new Map((defaultState().health.specialistStock || []).map((x) => [x.id, x]));
+    App.state.health.specialistStock.forEach((item) => {
+      const def = defMap.get(item.id);
+      if (typeof item.count !== 'number' || Number.isNaN(item.count)) {
+        const m = String(item.qty || '').match(/(\d+)/);
+        item.count = def && typeof def.count === 'number' ? def.count : (m ? Number(m[1]) : 14);
+      }
+      if (!item.unit) item.unit = (def && def.unit) || 'مغلف';
+      if (!Array.isArray(item.days)) item.days = (def && Array.isArray(def.days)) ? [...def.days] : ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+      if (typeof item.lastUsedDate !== 'string') item.lastUsedDate = '';
+    });
     return App.state.health.specialistStock;
+  };
+
+  const renderDailySpecialistTodayStrip = () => {
+    const strip = $('#dailySpecialistTodayStrip');
+    if (!strip) return;
+    const stock = ensureSpecialistStock();
+    const todayJs = new Date().getDay();
+    const todayObj = SS_WEEK_DAYS.find((d) => d.jsDay === todayJs) || SS_WEEK_DAYS[0];
+    const today = todayISO();
+
+    const todaysItems = stock.filter((item) => Array.isArray(item.days) && item.days.includes(todayObj.key));
+    if (!todaysItems.length) {
+      strip.classList.add('hidden');
+      return;
+    }
+
+    strip.classList.remove('hidden');
+    const usedCnt = todaysItems.filter((i) => i.lastUsedDate === today).length;
+    strip.innerHTML = `
+      <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+        <div>
+          <strong style="font-size:0.9rem;">🌿 منتجات الرشاقة السعيدة المجدولة لليوم (${todayObj.label})</strong>
+          <span class="text-muted" style="font-size:0.76rem; margin-right:6px;">الضغط على «تم الاستخدام ✓» يخصم 1 تلقائياً من المستودع</span>
+        </div>
+        <span class="badge ${usedCnt === todaysItems.length ? 'badge-mint' : 'badge-sky'}">${usedCnt} / ${todaysItems.length}</span>
+      </div>
+      <div class="specialist-today-grid">
+        ${todaysItems.map((item) => {
+          const usedToday = item.lastUsedDate === today;
+          const cnt = Math.max(0, Number(item.count) || 0);
+          const isLow = cnt <= 5;
+          return `
+            <div class="specialist-today-pill ${usedToday ? 'is-used' : ''} ${isLow ? 'is-low' : ''}">
+              <div style="flex:1 1 130px;">
+                <strong style="font-size:0.84rem;">🌿 ${escapeHtml(item.name)}</strong>
+                <div class="text-muted" style="font-size:0.73rem;">⏰ ${escapeHtml(item.timing || 'حسب الخطة')} • المتبقي: <strong>${cnt}</strong> ${escapeHtml(item.unit || 'مغلف')}</div>
+              </div>
+              <div class="flex-gap" style="gap:4px;">
+                ${isLow ? `<button type="button" class="btn btn-sm btn-gold" data-ss-grocery="${escapeHtml(item.id)}" title="قارب على النفاذ — أضيفيه للمقاضي">🛒</button>` : ''}
+                <button type="button" class="btn btn-sm ${usedToday ? 'btn-mint active-state' : 'btn-primary'}" data-ss-use-today="${escapeHtml(item.id)}">${usedToday ? '✓ تم اليوم' : 'تم الاستخدام ✓ (-1)'}</button>
+              </div>
+            </div>`;
+        }).join('')}
+      </div>`;
   };
 
   const renderSpecialistStock = () => {
     const roots = $$('[data-specialist-stock-root]');
-    if (!roots.length) return;
     const stock = ensureSpecialistStock();
     $$('[data-specialist-count-badge]').forEach((b) => {
       b.textContent = `${stock.length} منتجات`;
     });
 
-    const html = `
-      <div class="specialist-stock-grid">
-        ${stock
-          .map((item) => {
-            const st = item.status || 'available';
-            const meta = SPECIALIST_STATUS_META[st] || SPECIALIST_STATUS_META.available;
-            return `
-            <div class="specialist-item-card status-${escapeHtml(st)}">
-              <div class="flex-between" style="align-items:flex-start; gap:8px;">
-                <div>
-                  <strong style="font-size:0.95rem;">🌿 ${escapeHtml(item.name)}</strong>
-                  <div class="text-muted" style="font-size:0.78rem; margin-top:2px;">⏰ ${escapeHtml(item.timing || 'حسب الخطة')}</div>
+    if (roots.length) {
+      const todayJs = new Date().getDay();
+      const todayKey = (SS_WEEK_DAYS.find((d) => d.jsDay === todayJs) || SS_WEEK_DAYS[0]).key;
+      const html = `
+        <div class="specialist-stock-grid specialist-stock-compact">
+          ${stock
+            .map((item) => {
+              const st = item.status || 'available';
+              const cnt = Math.max(0, Number(item.count) || 0);
+              const unit = item.unit || 'مغلف';
+              const isLow = cnt <= 5;
+              const days = Array.isArray(item.days) ? item.days : [];
+              const usedToday = item.lastUsedDate === todayISO();
+              return `
+              <div class="specialist-item-card compact status-${escapeHtml(st)}">
+                <div class="flex-between" style="align-items:flex-start; gap:6px;">
+                  <div>
+                    <strong style="font-size:0.93rem;">🌿 ${escapeHtml(item.name)}</strong>
+                    <div class="text-muted" style="font-size:0.75rem; margin-top:1px;">⏰ ${escapeHtml(item.timing || 'حسب الخطة')}</div>
+                  </div>
+                  <div class="flex-gap" style="gap:4px;">
+                    <select class="specialist-status-select" data-ss-status="${item.id}" aria-label="حالة المنتج">
+                      <option value="abundant" ${st === 'abundant' ? 'selected' : ''}>🟢 متوفر بكثرة</option>
+                      <option value="available" ${st === 'available' ? 'selected' : ''}>🟢 متوفر</option>
+                      <option value="half" ${st === 'half' ? 'selected' : ''}>🟡 نصف الكمية</option>
+                      <option value="low" ${st === 'low' ? 'selected' : ''}>🟡 قارب على النفاد</option>
+                      <option value="out" ${st === 'out' ? 'selected' : ''}>🔴 نفد</option>
+                    </select>
+                    <button type="button" class="btn btn-sm" data-ss-del="${item.id}" title="حذف المنتج">✕</button>
+                  </div>
                 </div>
-                <div class="flex-gap">
-                  <select class="specialist-status-select" data-ss-status="${item.id}" aria-label="حالة المنتج">
-                    <option value="abundant" ${st === 'abundant' ? 'selected' : ''}>🟢 متوفر بكثرة</option>
-                    <option value="available" ${st === 'available' ? 'selected' : ''}>🟢 متوفر</option>
-                    <option value="half" ${st === 'half' ? 'selected' : ''}>🟡 نصف الكمية</option>
-                    <option value="low" ${st === 'low' ? 'selected' : ''}>🟡 قارب على النفاد</option>
-                    <option value="out" ${st === 'out' ? 'selected' : ''}>🔴 نفد</option>
-                  </select>
-                  <button type="button" class="btn btn-sm" data-ss-del="${item.id}" title="حذف المنتج">✕</button>
-                </div>
-              </div>
-              <div>
-                <label class="text-muted" style="font-size:0.75rem; display:block; margin-bottom:3px;">📦 الكمية المتبقية / الملاحظة:</label>
-                <input type="text" class="specialist-qty-input" data-ss-qty="${item.id}" value="${escapeHtml(item.qty || '')}" placeholder="مثلاً: 14 مغلف متبقي..." />
-              </div>
-              <div class="flex-between" style="gap:6px; margin-top:auto; flex-wrap:wrap;">
-                <span class="badge ${meta.badgeClass}">${meta.label}</span>
-                <div class="flex-gap" style="flex-wrap:wrap;">
-                  <button type="button" class="btn btn-sm btn-gold" data-ss-grocery="${item.id}" title="إضافة لقائمة المقاضي">🛒 أضف للمقاضي</button>
-                  <button type="button" class="btn btn-sm btn-sky" data-ss-routine="${item.id}">🔄 إدراج / استبدال في روتيني اليومي</button>
-                </div>
-              </div>
-            </div>`;
-          })
-          .join('')}
-      </div>
-      <div class="glass-card-inner">
-        <div class="mb-8"><strong>➕ إضافة منتج جديد لمستودع الرشاقة السعيدة</strong></div>
-        <div class="form-row">
-          <input type="text" data-ss-new-name placeholder="اسم المنتج (مثلاً: ألياف، شاي أخضر...)" style="flex:1.1 1 160px;" />
-          <input type="text" data-ss-new-qty placeholder="الكمية (مثلاً: كرتون واحد - 20 مغلف)" style="flex:1.1 1 160px;" />
-          <input type="text" data-ss-new-timing placeholder="التوقيت (مثلاً: قبل العشاء بنصف ساعة)" style="flex:1 1 150px;" />
-          <select data-ss-new-status style="flex:0.7 1 130px;">
-            <option value="abundant">🟢 متوفر بكثرة</option>
-            <option value="available" selected>🟢 متوفر</option>
-            <option value="half">🟡 نصف الكمية</option>
-            <option value="low">🟡 قارب على النفاد</option>
-            <option value="out">🔴 نفد</option>
-          </select>
-          <button type="button" class="btn btn-sm btn-mint" data-ss-add-btn style="flex:0 0 auto;">+ إضافة للمستودع</button>
-        </div>
-      </div>`;
 
-    roots.forEach((root) => {
-      root.innerHTML = html;
-    });
+                <!-- Numeric Counter + Preserved Quantity Note -->
+                <div class="ss-counter-note-row">
+                  <div class="ss-num-counter" title="العدّاد الرقمي للكمية المتبقية (يُخصم تلقائياً -1 عند الاستخدام)">
+                    <button type="button" class="btn btn-sm ss-cnt-btn" data-ss-count-delta="${item.id}|-1">−</button>
+                    <input type="number" class="ss-cnt-input" data-ss-count-input="${item.id}" min="0" value="${cnt}" aria-label="العدد المتبقي" />
+                    <span class="ss-cnt-unit">${escapeHtml(unit)}</span>
+                    <button type="button" class="btn btn-sm ss-cnt-btn" data-ss-count-delta="${item.id}|1">+</button>
+                  </div>
+                  <input type="text" class="specialist-qty-input" data-ss-qty="${item.id}" value="${escapeHtml(item.qty || '')}" placeholder="ملاحظة الكمية..." style="flex:1 1 135px;" />
+                </div>
+
+                ${isLow ? `<div class="ss-low-alert-line">⚠️ المتبقي ${cnt} ${escapeHtml(unit)} فقط (قارب على النفاذ) — <button type="button" class="ss-inline-shop-btn" data-ss-grocery="${item.id}">+ أضيفيه للمقاضي 🛒</button></div>` : ''}
+
+                <!-- 7 Weekly Day Pills (Post-Weigh-In Plan) -->
+                <div class="ss-days-row" role="group" aria-label="أيام الاستخدام الأسبوعية">
+                  ${SS_WEEK_DAYS.map((d) => {
+                    const active = days.includes(d.key);
+                    return `<button type="button" class="ss-day-pill ${active ? 'active' : ''} ${d.key === todayKey ? 'is-today' : ''}" data-ss-day="${item.id}|${d.key}" aria-pressed="${active ? 'true' : 'false'}">${d.label}</button>`;
+                  }).join('')}
+                </div>
+
+                <div class="flex-between" style="gap:6px; margin-top:auto; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-sm ${usedToday ? 'btn-mint active-state' : 'btn-primary'}" data-ss-use-today="${item.id}">${usedToday ? '✓ استُخدم اليوم' : 'تم الاستخدام ✓ (-1)'}</button>
+                  <div class="flex-gap" style="gap:4px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm btn-gold" data-ss-grocery="${item.id}" title="إضافة لقائمة المقاضي">🛒 مقاضي</button>
+                    <button type="button" class="btn btn-sm btn-sky" data-ss-routine="${item.id}" title="إدراج أو استبدال في الروتين">🔄 للروتين</button>
+                  </div>
+                </div>
+              </div>`;
+            })
+            .join('')}
+        </div>
+        <div class="glass-card-inner mt-10">
+          <div class="mb-8"><strong>➕ إضافة منتج جديد لمستودع الرشاقة السعيدة</strong></div>
+          <div class="form-row">
+            <input type="text" data-ss-new-name placeholder="اسم المنتج (مثلاً: ألياف، شاي أخضر...)" style="flex:1.1 1 150px;" />
+            <input type="number" data-ss-new-count placeholder="العدد" value="14" min="0" style="flex:0.35 1 75px;" />
+            <input type="text" data-ss-new-qty placeholder="ملاحظة الكمية (مثلاً: كرتون - 14 مغلف)" style="flex:1 1 150px;" />
+            <input type="text" data-ss-new-timing placeholder="التوقيت (مثلاً: قبل العشاء)" style="flex:0.9 1 135px;" />
+            <select data-ss-new-status style="flex:0.65 1 120px;">
+              <option value="abundant">🟢 متوفر بكثرة</option>
+              <option value="available" selected>🟢 متوفر</option>
+              <option value="half">🟡 نصف الكمية</option>
+              <option value="low">🟡 قارب على النفاد</option>
+              <option value="out">🔴 نفد</option>
+            </select>
+            <button type="button" class="btn btn-sm btn-mint" data-ss-add-btn style="flex:0 0 auto;">+ إضافة للمستودع</button>
+          </div>
+        </div>`;
+
+      roots.forEach((root) => {
+        root.innerHTML = html;
+      });
+    }
+
+    renderDailySpecialistTodayStrip();
   };
 
   let activeReplaceProdId = null;
@@ -41675,7 +44585,8 @@ window.AuraApp = (() => {
         const container = ssAddBtn.closest('.specialist-stock-container');
         if (!container) return;
         const name = (container.querySelector('[data-ss-new-name]') && container.querySelector('[data-ss-new-name]').value.trim()) || '';
-        const qty = (container.querySelector('[data-ss-new-qty]') && container.querySelector('[data-ss-new-qty]').value.trim()) || 'متوفر';
+        const countVal = Math.max(0, Number(container.querySelector('[data-ss-new-count]') && container.querySelector('[data-ss-new-count]').value) || 14);
+        const qty = (container.querySelector('[data-ss-new-qty]') && container.querySelector('[data-ss-new-qty]').value.trim()) || `${countVal} مغلف`;
         const timing = (container.querySelector('[data-ss-new-timing]') && container.querySelector('[data-ss-new-timing]').value.trim()) || 'حسب الخطة';
         const status = (container.querySelector('[data-ss-new-status]') && container.querySelector('[data-ss-new-status]').value) || 'available';
         if (!name) return;
@@ -41684,6 +44595,10 @@ window.AuraApp = (() => {
           id: `ss-${Date.now()}`,
           name,
           qty,
+          count: countVal,
+          unit: 'مغلف',
+          days: ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
+          lastUsedDate: '',
           timing,
           status,
           routinePhase: 'noon'
@@ -41720,6 +44635,93 @@ window.AuraApp = (() => {
           renderSpecialistStock();
           showToast(`📦 تم حفظ كمية "${item.name}"!`);
         }
+        return;
+      }
+
+      const cntInp = e.target.closest('[data-ss-count-input]');
+      if (cntInp) {
+        const stock = ensureSpecialistStock();
+        const item = stock.find((x) => String(x.id) === String(cntInp.dataset.ssCountInput));
+        if (item) {
+          item.count = Math.max(0, Number(cntInp.value) || 0);
+          if (item.count === 0) item.status = 'out';
+          else if (item.count <= 5) item.status = 'low';
+          else if (item.status === 'out' || item.status === 'low') item.status = 'available';
+          saveState();
+          renderSpecialistStock();
+          if (App.renderShopping) App.renderShopping();
+        }
+      }
+    });
+
+    // v64-B: Specialist Stock Weekly Days, Counter +/-, Auto-Decrement (-1) & Post-Weigh-In Reset
+    document.addEventListener('click', (e) => {
+      const dayBtn = e.target.closest('[data-ss-day]');
+      if (dayBtn) {
+        const [prodId, dayKey] = String(dayBtn.dataset.ssDay).split('|');
+        const stock = ensureSpecialistStock();
+        const item = stock.find((x) => String(x.id) === String(prodId));
+        if (item) {
+          item.days = Array.isArray(item.days) ? item.days : [];
+          const idx = item.days.indexOf(dayKey);
+          if (idx >= 0) item.days.splice(idx, 1);
+          else item.days.push(dayKey);
+          saveState();
+          renderSpecialistStock();
+        }
+        return;
+      }
+
+      const deltaBtn = e.target.closest('[data-ss-count-delta]');
+      if (deltaBtn) {
+        const [prodId, dStr] = String(deltaBtn.dataset.ssCountDelta).split('|');
+        const stock = ensureSpecialistStock();
+        const item = stock.find((x) => String(x.id) === String(prodId));
+        if (item) {
+          item.count = Math.max(0, (Number(item.count) || 0) + (Number(dStr) || 0));
+          if (item.count === 0) item.status = 'out';
+          else if (item.count <= 5) item.status = 'low';
+          else if (item.status === 'out' || item.status === 'low') item.status = 'available';
+          saveState();
+          renderSpecialistStock();
+          if (App.renderShopping) App.renderShopping();
+        }
+        return;
+      }
+
+      const useBtn = e.target.closest('[data-ss-use-today]');
+      if (useBtn) {
+        const prodId = useBtn.dataset.ssUseToday;
+        const stock = ensureSpecialistStock();
+        const item = stock.find((x) => String(x.id) === String(prodId));
+        if (item) {
+          item.count = Math.max(0, (Number(item.count) || 0) - 1);
+          item.lastUsedDate = todayISO();
+          let lowMsg = '';
+          if (item.count === 0) {
+            item.status = 'out';
+            lowMsg = ' — 🔴 نفد المنتج! أضيفيه للمقاضي 🛒';
+          } else if (item.count <= 5) {
+            item.status = 'low';
+            lowMsg = ` — 🟡 قارب على النفاذ (${item.count} متبقي)! أضيفيه للمقاضي 🛒`;
+          }
+          saveState();
+          renderSpecialistStock();
+          if (App.renderShopping) App.renderShopping();
+          showToast(`🌿 تم استخدام "${item.name}" (المتبقي: ${item.count} ${item.unit || 'مغلف'})${lowMsg}`);
+        }
+        return;
+      }
+
+      if (e.target.closest('#resetSpecialistWeekPlanBtn')) {
+        const stock = ensureSpecialistStock();
+        stock.forEach((item) => {
+          item.days = [];
+          item.lastUsedDate = '';
+        });
+        saveState();
+        renderSpecialistStock();
+        showToast('🔄 تم تصفير جدول أيام الأسبوع — حدّدي الآن أيام كل منتج حسب خطة الأخصائية الجديدة بعد الوزن ✨');
       }
     });
 
@@ -42957,9 +45959,1124 @@ window.AuraApp = (() => {
     }
   };
 
+  // =========================================================================
+  // v64-B: INTERACTIVE HOME FITNESS HUB (Event Countdown, 8 Tools Manager,
+  // Weekly Sculpting & Posture Plan + Offline SVG Animated Library,
+  // Fun Cardio + Timer, Fat-Burn Habits, Smartwatch Activity Logger)
+  // =========================================================================
+  const WORKOUT_DAY_META = {
+    sun: { label: 'الأحد', jsDay: 0, title: '🍑 نحت الورك والأفخاذ وتقوية قاع الحوض', sub: 'تركيز لطيف على شد الورك والفخذ الداخلي وتثبيت الحوض بأدواتكِ' },
+    mon: { label: 'الإثنين', jsDay: 1, title: '✨ رفع الصدر وفتح وتعديل الأكتاف', sub: 'تقوية عضلات الصدر والظهر العلوي وفتح الأكتاف المنحنية' },
+    tue: { label: 'الثلاثاء', jsDay: 2, title: '🌬️ شد البطن العميق ونحت الخصر (بيلاتس)', sub: 'تفعيل العضلة العميقة للبطن (الفاكيوم) وتحديد الخصر بلطف' },
+    wed: { label: 'الأربعاء', jsDay: 3, title: '🌸 نحت شامل + شد الوجه والرقبة + الوصول للظهر', sub: 'تناسق القوام والوجه واليدين ومرونة الكتفين' },
+    thu: { label: 'الخميس', jsDay: 4, title: '🦋 الجزء السفلي وتوازن الحوض', sub: 'نحت الأرداف وتوازن عضلات الحوض وتخفيف الشد الأمامي' },
+    fri: { label: 'الجمعة', jsDay: 5, title: '🟣 بيلاتس استشفاء وإطالة القوام', sub: 'تمدد عميق للعمود الفقري والأكتاف بطوبة اليوجا والعصا' },
+    sat: { label: 'السبت', jsDay: 6, title: '🌿 راحة نشطة ومشي خفيف', sub: 'استشفاء لطيف لتجديد الطاقة بدون أي إجهاد' }
+  };
+
+  const SVG_EXERCISES_DB = [
+    // Sunday: Hips, thighs, pelvic floor
+    {
+      id: 'ex-bridge', day: 'sun', name: 'جسر الأرداف بالباند القماشي (Glute Bridge)',
+      tools: ['mat', 'fabric_band'], defaultSec: 45, reps: '3 × 15 تكرار',
+      cue: 'اسحبي السرة للداخل، ارفعي الحوض ببطء مع فتح الركبتين قليلاً ضد الباند القماشي دون تقويس أسفل الظهر.',
+      anim: 'bridge'
+    },
+    {
+      id: 'ex-sidelift', day: 'sun', name: 'إبعاد الساق الجانبي بالباند (Side Leg Lift)',
+      tools: ['mat', 'fabric_band'], defaultSec: 45, reps: '3 × 15 لكل جانب',
+      cue: 'استلقي على جانبكِ بعمود فقري مستقيم، ارفعي الساق العليا ببطء مع شد الورك الجانبي.',
+      anim: 'sidelift'
+    },
+    {
+      id: 'ex-thighmaster', day: 'sun', name: 'ضغط أداة الفخذين وقاع الحوض (Thigh Master)',
+      tools: ['mat', 'thigh_master'], defaultSec: 45, reps: '3 × 20 ضغطة مع ثبات 2 ثانية',
+      cue: 'ضعي الأداة بين الفخذين واضغطي مع الزفير وتفعيل عضلات قاع الحوض بلطف.',
+      anim: 'thighsqueeze'
+    },
+    // Monday: Chest lift & shoulder opening
+    {
+      id: 'ex-chestfly', day: 'mon', name: 'تجميع وفتح الصدر بأثقال 1.5 كجم (Chest Fly)',
+      tools: ['mat', 'dumbbells'], defaultSec: 45, reps: '3 × 15 تكرار',
+      cue: 'استلقي على الفرشة مع ثني خفيف بالمرفقين، افتحي الذراعين واجمعيها فوق الصدر مع الزفير.',
+      anim: 'chestfly'
+    },
+    {
+      id: 'ex-blockopen', day: 'mon', name: 'إطالة الصدر والأكتاف العميقة على طوبة اليوجا',
+      tools: ['mat', 'yoga_block'], defaultSec: 60, reps: 'ثبات هادئ 60 ثانية × 2',
+      cue: 'ضعي طوبة اليوجا أسفل لوحي الكتف، افتحي ذراعيكِ للجانبين وتنفسي بعمق لفتح الصدر.',
+      anim: 'blockopen'
+    },
+    {
+      id: 'ex-stickrot', day: 'mon', name: 'تدوير وفتح الأكتاف بالعصا (Stick Pass-Through)',
+      tools: ['stick'], defaultSec: 45, reps: '3 × 12 حركة بطيئة',
+      cue: 'أمسكي العصا بقبضة واسعة وارفعيها فوق الرأس وخلف الكتفين ببطء لتعديل تحدّب الأكتاف.',
+      anim: 'stickrot'
+    },
+    // Tuesday: Deep core & waist Pilates
+    {
+      id: 'ex-vacuum', day: 'tue', name: 'التنفس البطني العميق / الفاكيوم (Stomach Vacuum)',
+      tools: ['mat'], defaultSec: 30, reps: '4 جولات × 20–30 ثانية',
+      cue: 'أخرجي الهواء تماماً ثم اسحبي البطن للداخل والأعلى مع إبقاء الصدر مرتفعاً والظهر مستقيماً.',
+      anim: 'vacuum'
+    },
+    {
+      id: 'ex-heeltaps', day: 'tue', name: 'لمس الكعبين بيلاتس (Pilates Heel Taps)',
+      tools: ['mat'], defaultSec: 45, reps: '3 × 16 تبادل',
+      cue: 'ثبّتي أسفل الظهر على الفرشة، انزلي بكعب واحد نحو الأرض ببطء مع شد البطن العميق.',
+      anim: 'heeltaps'
+    },
+    {
+      id: 'ex-sticktwist', day: 'tue', name: 'لف الخصر بالعصا (Posture Stick Waist Twist)',
+      tools: ['stick'], defaultSec: 45, reps: '3 × 20 لفة متحكم بها',
+      cue: 'ضعي العصا على الكتفين خلف الرقبة، ثبّتي الحوض ولفّي الجزء العلوي يميناً ويساراً بسلاسة.',
+      anim: 'sticktwist'
+    },
+    // Wednesday: Full sculpt + Face/Neck + Back Reach + Grippers
+    {
+      id: 'ex-bandpull', day: 'wed', name: 'شد الحزام المطاطي للظهر والذراعين (Band Pull-Apart)',
+      tools: ['elastic_band'], defaultSec: 45, reps: '3 × 15 تكرار',
+      cue: 'اسحبي الحزام المطاطي أمام الصدر مع تقريب لوحي الكتف لتقوية الظهر العلوي وشد الذراعين.',
+      anim: 'bandpull'
+    },
+    {
+      id: 'ex-faceneck', day: 'wed', name: 'روتين شد الوجه والرقبة + تحدي الوصول للظهر',
+      tools: ['stick'], defaultSec: 60, reps: '5 دقائق هادئة',
+      cue: 'إطالة جانبي الرقبة ورفع الفك بلطف، ثم إمساك العصا خلف الظهر لتقريب اليدين تدريجياً.',
+      anim: 'stickrot'
+    },
+    {
+      id: 'ex-grippers', day: 'wed', name: 'تقوية القبضة والساعدين بمقابض اليد (Hand Grippers)',
+      tools: ['grippers'], defaultSec: 30, reps: '3 × 15 ضغطة لكل يد',
+      cue: 'اضغطي بمقبض اليد ببطء وثبّتي ثانية واحدة لتقوية الساعدين ودعم تمارين الأثقال.',
+      anim: 'grippers'
+    },
+    // Thursday: Lower body & pelvic balance
+    {
+      id: 'ex-squatband', day: 'thu', name: 'سكوات بالباند القماشي (Banded Squat)',
+      tools: ['fabric_band'], defaultSec: 45, reps: '3 × 15 تكرار',
+      cue: 'ضعي الباند فوق الركبتين، انزلي بالحوض للخلف مع دفع الركبتين للخارج وصدر مرفوع.',
+      anim: 'squat'
+    },
+    {
+      id: 'ex-clamshell', day: 'thu', name: 'تمرين الصدفة لنحت الورك (Clamshell)',
+      tools: ['mat', 'fabric_band'], defaultSec: 45, reps: '3 × 15 لكل جانب',
+      cue: 'استلقي على جانبكِ مع ثني الركبتين وافتحي الركبة العليا مثل الصدفة دون ميلان الحوض للخلف.',
+      anim: 'sidelift'
+    },
+    {
+      id: 'ex-hipstretch', day: 'thu', name: 'إطالة عضلة الحوض الأمامية (Hip Flexor Stretch)',
+      tools: ['mat', 'yoga_block'], defaultSec: 45, reps: '45 ثانية لكل جانب',
+      cue: 'ارتكزي بركبة على الفرشة وسندي يدكِ على طوبة اليوجا، ادفعي الحوض للأمام بلطف لتعديل ميلان الحوض.',
+      anim: 'hipstretch'
+    },
+    // Friday: Restorative Pilates & Posture
+    {
+      id: 'ex-catcow', day: 'fri', name: 'تمدد العمود الفقري بيلاتس (Cat-Cow + Child Pose)',
+      tools: ['mat'], defaultSec: 60, reps: 'حركة بطيئة مع التنفس',
+      cue: 'قوّسي وافردي العمود الفقري بسلاسة مع الشهيق والزفير لفك شد الظهر والحوض.',
+      anim: 'bridge'
+    },
+    {
+      id: 'ex-blockrest', day: 'fri', name: 'فتح الأكتاف وإطالة القوام بالطوبة والعصا',
+      tools: ['mat', 'yoga_block', 'stick'], defaultSec: 60, reps: 'جولتان مريحتان',
+      cue: 'إطالة هادئة للصدر والأكتاف على الطوبة متبوعة بتدوير خفيف بالعصا.',
+      anim: 'blockopen'
+    },
+    // Saturday: Active recovery
+    {
+      id: 'ex-walklight', day: 'sat', name: 'مشي منزلي خفيف وتنفس استشفائي',
+      tools: [], defaultSec: 60, reps: '10–15 دقيقة لطيفة',
+      cue: 'مشي هادئ في المكان مع تحريك الذراعين وتنفس عميق لتنشيط الدورة الدموية بدون إجهاد.',
+      anim: 'walk'
+    }
+  ];
+
+  const GENTLE_CYCLE_EXERCISES = [
+    {
+      id: 'ex-cycle-1', day: 'cycle', name: 'إطالة القطة والطفل لتخفيف تقلصات الدورة',
+      tools: ['mat'], defaultSec: 60, reps: 'تنفس بطيء ومريح',
+      cue: 'حركة لطيفة جداً على الفرشة لإرخاء أسفل الظهر والحوض أثناء أول 3 أيام من الدورة 🌸',
+      anim: 'bridge'
+    },
+    {
+      id: 'ex-cycle-2', day: 'cycle', name: 'فتح الصدر الهادئ على طوبة اليوجا',
+      tools: ['mat', 'yoga_block'], defaultSec: 60, reps: 'ثبات مريح 60 ثانية',
+      cue: 'استرخاء عميق للصدر والأكتاف مع تنفس بطني هادئ بدون أي ضغط على البطن.',
+      anim: 'blockopen'
+    },
+    {
+      id: 'ex-cycle-3', day: 'cycle', name: 'مشي منزلي خفيف جداً أو إطالة الرقبة',
+      tools: [], defaultSec: 45, reps: '5–10 دقائق حسب طاقتكِ',
+      cue: 'حركة ناعمة تنشط الدورة الدموية وتخفف التوتر بلطف وبدون أي إجهاد 🤍',
+      anim: 'walk'
+    }
+  ];
+
+  const buildExerciseSvg = (animType) => {
+    // Lightweight, 100% offline CSS-animated SVG diagrams showing spine/pelvis/tool posture
+    const commonStart = '<svg class="ex-svg-anim" viewBox="0 0 180 110" aria-hidden="true">';
+    const matLine = '<rect x="14" y="92" width="152" height="6" rx="3" fill="rgba(107,184,156,0.35)"/>';
+    switch (animType) {
+      case 'bridge':
+        return `${commonStart}${matLine}
+          <g class="anim-bridge-pelvis">
+            <circle cx="36" cy="82" r="8" fill="#e8b4bc"/>
+            <line x1="44" y1="84" x2="96" y2="62" stroke="#7d6b8a" stroke-width="6" stroke-linecap="round"/>
+            <line x1="96" y1="62" x2="124" y2="86" stroke="#7d6b8a" stroke-width="6" stroke-linecap="round"/>
+            <rect x="92" y="57" width="14" height="10" rx="4" fill="#d48aa8" opacity="0.85"/>
+          </g>
+          <text x="90" y="20" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.7">رفع الحوض + ثبات العمود الفقري</text>
+        </svg>`;
+      case 'sidelift':
+        return `${commonStart}${matLine}
+          <circle cx="34" cy="78" r="8" fill="#e8b4bc"/>
+          <line x1="42" y1="80" x2="92" y2="82" stroke="#7d6b8a" stroke-width="6" stroke-linecap="round"/>
+          <line x1="92" y1="82" x2="144" y2="84" stroke="#9e92ab" stroke-width="5" stroke-linecap="round"/>
+          <g class="anim-leg-lift">
+            <line x1="92" y1="80" x2="142" y2="54" stroke="#6bb89c" stroke-width="5.5" stroke-linecap="round"/>
+            <rect x="108" y="64" width="12" height="14" rx="3" fill="#d48aa8" opacity="0.8"/>
+          </g>
+          <text x="90" y="20" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.7">رفع جانبي متحكم به بالباند</text>
+        </svg>`;
+      case 'thighsqueeze':
+        return `${commonStart}${matLine}
+          <circle cx="90" cy="24" r="9" fill="#e8b4bc"/>
+          <line x1="90" y1="33" x2="90" y2="66" stroke="#7d6b8a" stroke-width="6" stroke-linecap="round"/>
+          <g class="anim-squeeze-l"><line x1="88" y1="66" x2="64" y2="90" stroke="#7d6b8a" stroke-width="5.5" stroke-linecap="round"/></g>
+          <g class="anim-squeeze-r"><line x1="92" y1="66" x2="116" y2="90" stroke="#7d6b8a" stroke-width="5.5" stroke-linecap="round"/></g>
+          <path class="anim-butterfly" d="M78 76 Q90 68 102 76 Q90 84 78 76 Z" fill="#b48bc7" opacity="0.9"/>
+          <text x="90" y="106" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.7">ضغط الفخذين + قاع الحوض</text>
+        </svg>`;
+      case 'chestfly':
+        return `${commonStart}${matLine}
+          <circle cx="90" cy="76" r="8" fill="#e8b4bc"/>
+          <ellipse cx="90" cy="84" rx="22" ry="7" fill="#7d6b8a"/>
+          <g class="anim-fly-l">
+            <line x1="72" y1="80" x2="46" y2="48" stroke="#6bb89c" stroke-width="5" stroke-linecap="round"/>
+            <rect x="38" y="42" width="14" height="6" rx="3" fill="#d4af37"/>
+          </g>
+          <g class="anim-fly-r">
+            <line x1="108" y1="80" x2="134" y2="48" stroke="#6bb89c" stroke-width="5" stroke-linecap="round"/>
+            <rect x="128" y="42" width="14" height="6" rx="3" fill="#d4af37"/>
+          </g>
+          <text x="90" y="20" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.7">تجميع وفتح الصدر (1.5 كجم)</text>
+        </svg>`;
+      case 'blockopen':
+        return `${commonStart}${matLine}
+          <rect x="64" y="78" width="24" height="14" rx="4" fill="#a884c9" opacity="0.9"/>
+          <g class="anim-breathe-chest">
+            <circle cx="44" cy="76" r="8" fill="#e8b4bc"/>
+            <path d="M52 78 Q76 66 106 82 L144 86" fill="none" stroke="#7d6b8a" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <text x="90" y="22" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.7">فتح الصدر والأكتاف على طوبة اليوجا</text>
+        </svg>`;
+      case 'stickrot':
+        return `${commonStart}
+          <circle cx="90" cy="34" r="9" fill="#e8b4bc"/>
+          <line x1="90" y1="43" x2="90" y2="86" stroke="#7d6b8a" stroke-width="6" stroke-linecap="round"/>
+          <g class="anim-stick-arc">
+            <line x1="42" y1="24" x2="138" y2="24" stroke="#d4af37" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="90" y1="50" x2="54" y2="24" stroke="#6bb89c" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="90" y1="50" x2="126" y2="24" stroke="#6bb89c" stroke-width="4.5" stroke-linecap="round"/>
+          </g>
+          <text x="90" y="102" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.7">تدوير الأكتاف بالعصا</text>
+        </svg>`;
+      case 'vacuum':
+        return `${commonStart}
+          <circle cx="90" cy="24" r="9" fill="#e8b4bc"/>
+          <line x1="90" y1="33" x2="90" y2="84" stroke="#7d6b8a" stroke-width="6" stroke-linecap="round"/>
+          <ellipse class="anim-vacuum-core" cx="90" cy="60" rx="18" ry="12" fill="rgba(107,184,156,0.35)" stroke="#6bb89c" stroke-width="2.5"/>
+          <text x="90" y="102" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.7">سحب البطن العميق للداخل (الفاكيوم)</text>
+        </svg>`;
+      case 'heeltaps':
+        return `${commonStart}${matLine}
+          <circle cx="34" cy="82" r="8" fill="#e8b4bc"/>
+          <line x1="42" y1="84" x2="96" y2="84" stroke="#7d6b8a" stroke-width="6" stroke-linecap="round"/>
+          <g class="anim-heel-tap">
+            <path d="M96 84 L112 58 L136 66" fill="none" stroke="#6bb89c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <text x="90" y="22" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.7">لمس الكعبين مع ثبات أسفل الظهر</text>
+        </svg>`;
+      case 'sticktwist':
+        return `${commonStart}
+          <circle cx="90" cy="28" r="9" fill="#e8b4bc"/>
+          <line x1="90" y1="37" x2="90" y2="86" stroke="#7d6b8a" stroke-width="6" stroke-linecap="round"/>
+          <g class="anim-waist-twist">
+            <line x1="44" y1="46" x2="136" y2="46" stroke="#d4af37" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <text x="90" y="102" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.7">لف الخصر بالعصا + ثبات الحوض</text>
+        </svg>`;
+      case 'bandpull':
+        return `${commonStart}
+          <circle cx="90" cy="28" r="9" fill="#e8b4bc"/>
+          <line x1="90" y1="37" x2="90" y2="86" stroke="#7d6b8a" stroke-width="6" stroke-linecap="round"/>
+          <g class="anim-band-pull">
+            <line x1="46" y1="54" x2="134" y2="54" stroke="#e08496" stroke-width="4.5" stroke-dasharray="6 3" stroke-linecap="round"/>
+            <circle cx="46" cy="54" r="4.5" fill="#6bb89c"/>
+            <circle cx="134" cy="54" r="4.5" fill="#6bb89c"/>
+          </g>
+          <text x="90" y="102" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.7">شد الحزام المطاطي لتقوية الظهر</text>
+        </svg>`;
+      case 'squat':
+        return `${commonStart}${matLine}
+          <g class="anim-squat-body">
+            <circle cx="88" cy="26" r="8.5" fill="#e8b4bc"/>
+            <path d="M88 35 L78 62 L102 72 L96 90" fill="none" stroke="#7d6b8a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="88" y="65" width="14" height="8" rx="3" fill="#d48aa8" opacity="0.85"/>
+          </g>
+          <text x="90" y="16" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.7">سكوات بالباند القماشي</text>
+        </svg>`;
+      case 'hipstretch':
+        return `${commonStart}${matLine}
+          <rect x="116" y="76" width="16" height="16" rx="3" fill="#a884c9" opacity="0.85"/>
+          <g class="anim-hip-lunge">
+            <circle cx="92" cy="34" r="8.5" fill="#e8b4bc"/>
+            <path d="M92 43 L92 68 L116 68 L116 90 M92 68 L62 90" fill="none" stroke="#7d6b8a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <text x="90" y="18" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.7">إطالة عضلة الحوض الأمامية</text>
+        </svg>`;
+      case 'grippers':
+        return `${commonStart}
+          <g class="anim-gripper">
+            <path d="M70 76 L90 36 L110 76" fill="none" stroke="#d4af37" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="90" cy="36" r="7" fill="#6bb89c"/>
+          </g>
+          <text x="90" y="98" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.7">ضغط مقبض اليد لتقوية الساعد</text>
+        </svg>`;
+      default:
+        return `${commonStart}${matLine}
+          <g class="anim-walk-body">
+            <circle cx="90" cy="24" r="8.5" fill="#e8b4bc"/>
+            <line x1="90" y1="33" x2="90" y2="64" stroke="#7d6b8a" stroke-width="6" stroke-linecap="round"/>
+            <line x1="90" y1="64" x2="76" y2="90" stroke="#6bb89c" stroke-width="5" stroke-linecap="round"/>
+            <line x1="90" y1="64" x2="106" y2="88" stroke="#7d6b8a" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <text x="90" y="106" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.7">حركة ومشي استشفائي لطيف</text>
+        </svg>`;
+    }
+  };
+
+  let activeExerciseTimers = {}; // { [exId]: { remaining, duration, intervalId } }
+  let funCardioTimerSec = 0;
+  let funCardioIntervalId = null;
+  let pendingWatchPhotoDataUrl = '';
+
+  const getCycleDayNumber = () => {
+    const lp = App.state.health && App.state.health.lastPeriodDate;
+    if (!lp) return null;
+    const start = new Date(`${lp}T00:00:00`);
+    const now = new Date(`${todayISO()}T00:00:00`);
+    if (Number.isNaN(start.getTime())) return null;
+    const diff = Math.floor((now.getTime() - start.getTime()) / 86400000);
+    if (diff < 0) return null;
+    const len = Math.max(21, Math.min(40, Number(App.state.health.cycleLength) || 28));
+    return (diff % len) + 1;
+  };
+
+  const ensureFitnessHubState = () => {
+    if (!App.state.fitness) App.state.fitness = defaultState().fitness;
+    const f = App.state.fitness;
+    const def = defaultState().fitness;
+    if (!f.eventCountdown || typeof f.eventCountdown !== 'object') f.eventCountdown = { name: '', date: '' };
+    if (!Array.isArray(f.homeEquipment) || !f.homeEquipment.length) f.homeEquipment = def.homeEquipment.map((x) => ({ ...x }));
+    if (!f.completedExercises || typeof f.completedExercises !== 'object') f.completedExercises = {};
+    if (!Array.isArray(f.funCardioVideos)) f.funCardioVideos = def.funCardioVideos.map((x) => ({ ...x }));
+    if (!Array.isArray(f.fatBurnHabits) || !f.fatBurnHabits.length) f.fatBurnHabits = def.fatBurnHabits.map((x) => ({ ...x }));
+    if (!Array.isArray(f.watchLogs)) f.watchLogs = [];
+    return f;
+  };
+
+  const renderEventCountdown = () => {
+    const disp = $('#eventCountdownDisplay');
+    if (!disp) return;
+    const f = ensureFitnessHubState();
+    const ec = f.eventCountdown;
+    if ($('#eventCountdownNameInput') && document.activeElement !== $('#eventCountdownNameInput')) {
+      $('#eventCountdownNameInput').value = ec.name || '';
+    }
+    if ($('#eventCountdownDateInput') && document.activeElement !== $('#eventCountdownDateInput')) {
+      $('#eventCountdownDateInput').value = ec.date || '';
+    }
+    const alert21 = $('#eventCountdownAlert21');
+    if (!ec.date) {
+      disp.innerHTML = '<div class="text-muted" style="font-size:0.84rem; text-align:center;">أدخلي اسم وتاريخ مناسبتكِ القادمة لبدء العدّ التنازلي والتنبيه الذكي للقياسات ✨</div>';
+      if ($('#eventCountdownBadge')) $('#eventCountdownBadge').textContent = 'حدّدي مناسبتكِ ✨';
+      if (alert21) alert21.classList.add('hidden');
+      return;
+    }
+    const target = new Date(`${ec.date}T00:00:00`);
+    const today = new Date(`${todayISO()}T00:00:00`);
+    const daysLeft = Math.round((target.getTime() - today.getTime()) / 86400000);
+    const weeksLeft = (Math.max(0, daysLeft) / 7).toFixed(1);
+    const title = ec.name || 'المناسبة القادمة';
+
+    if (daysLeft < 0) {
+      if ($('#eventCountdownBadge')) $('#eventCountdownBadge').textContent = 'انتهت المناسبة 🤍';
+      disp.innerHTML = `<div class="flex-between"><strong>🎉 ${escapeHtml(title)}</strong><span class="text-muted">مضى عليها ${Math.abs(daysLeft)} يوم</span></div>`;
+      if (alert21) alert21.classList.add('hidden');
+      return;
+    }
+
+    if ($('#eventCountdownBadge')) $('#eventCountdownBadge').textContent = daysLeft === 0 ? 'اليوم 🎉' : `متبقي ${daysLeft} يوم`;
+    disp.innerHTML = `
+      <div class="event-cd-stats">
+        <div>
+          <strong style="font-size:0.98rem;">✨ ${escapeHtml(title)}</strong>
+          <div class="text-muted" style="font-size:0.78rem;">التاريخ: ${escapeHtml(ec.date)}</div>
+        </div>
+        <div class="event-cd-nums">
+          <div class="event-cd-pill"><strong>${daysLeft}</strong><span>يوم</span></div>
+          <div class="event-cd-pill"><strong>${weeksLeft}</strong><span>أسبوع</span></div>
+        </div>
+      </div>`;
+
+    if (alert21) {
+      const inWindow = daysLeft >= 21 && daysLeft <= 28;
+      alert21.classList.toggle('hidden', !inWindow);
+      if (inWindow) {
+        alert21.innerHTML = `
+          <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+            <div>
+              <strong>📏👗 تنبيه ذهبي (${daysLeft} يوماً على «${escapeHtml(title)}»):</strong>
+              <div style="font-size:0.81rem; margin-top:2px;">حان وقت <strong>أخذ القياسات الجديدة وطلب أوتفيت المناسبة + جرد الملابس</strong> لتصلكِ براحة تامة!</div>
+            </div>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-sm btn-gold" data-goto="health" data-goto-subtab="inbody">📏 قياس InBody</button>
+              <button type="button" class="btn btn-sm btn-mint" data-goto="kitchen" data-goto-subtab="groceries">🛒 المقاضي</button>
+            </div>
+          </div>`;
+      }
+    }
+  };
+
+  const renderFatBurnHabits = () => {
+    const list = $('#fatBurnHabitsList');
+    if (!list) return;
+    const f = ensureFitnessHubState();
+    if (!f.fatBurnHabits.some((h) => h && h.phase)) {
+      f.fatBurnHabits = defaultState().fitness.fatBurnHabits.map((h) => ({ ...h }));
+    }
+    const today = todayISO();
+    const doneCnt = f.fatBurnHabits.filter((h) => h.doneDate === today).length;
+    if ($('#fatBurnHabitsBadge')) {
+      $('#fatBurnHabitsBadge').textContent = `${doneCnt} / ${f.fatBurnHabits.length} اليوم`;
+    }
+
+    const phasesMeta = [
+      { key: 'pre', title: '⏱️ قبل التمرين (بـ 30–60 دقيقة)', cls: 'phase-pre' },
+      { key: 'during', title: '🔥 أثناء التمرين', cls: 'phase-during' },
+      { key: 'post', title: '✨ بعد التمرين (خلال 30–60 دقيقة)', cls: 'phase-post' }
+    ];
+
+    list.innerHTML = phasesMeta.map((ph) => {
+      const items = f.fatBurnHabits.filter((h) => (h.phase || 'pre') === ph.key);
+      return `
+        <div class="workout-phase-group ${ph.cls}">
+          <div class="workout-phase-title">${ph.title}</div>
+          <div class="check-list">
+            ${items.map((h) => {
+              const done = h.doneDate === today;
+              return `
+                <div class="check-item ${done ? 'checked' : ''}" data-fbh-toggle="${escapeHtml(h.id)}" style="cursor:pointer;">
+                  <div class="check-left">
+                    <span class="custom-check">${done ? '✓' : ''}</span>
+                    <span class="check-text">${escapeHtml(h.text)}</span>
+                  </div>
+                  <span class="badge ${done ? 'badge-mint' : ''}" style="font-size:0.7rem;">${done ? 'تم ✓' : 'اليوم'}</span>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }).join('');
+  };
+
+  // v64-C: Smart Electrolyte Drink Mixer
+  const formatScaledNum = (val) => {
+    const rounded = Math.round(val * 100) / 100;
+    return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2).replace(/\.?0+$/, '');
+  };
+
+  const buildElectrolyteFormula = (ml, includeHoney) => {
+    const safeMl = Math.max(100, Math.min(3000, Number(ml) || 500));
+    const ratio = safeMl / 500;
+    const saltGrams = formatScaledNum(0.5 * ratio);
+    const herbsTsp = formatScaledNum(1 * ratio);
+    const lemonMl = Math.round(15 * ratio);
+    const lemonHalf = formatScaledNum(0.5 * ratio);
+    const orangeMl = Math.round(30 * ratio);
+    const honeyTsp = formatScaledNum(0.5 * ratio);
+    return {
+      ml: safeMl,
+      includeHoney: Boolean(includeHoney),
+      items: [
+        {
+          icon: '🧂',
+          title: 'الملح (تعويض الصوديوم والمعادن)',
+          amount: `~${saltGrams} جم ملح خشن بحري أو صخري/هيمالايا (${ratio === 1 ? 'أقل من ⅛ ملعقة صغيرة' : `${formatScaledNum(0.12 * ratio)} ملعقة صغيرة`})`,
+          tip: 'يُذاب أولاً في قليل من الماء الدافئ لضمان ذوبان الحبيبات الخشنة.',
+          alts: 'البدائل: ملح هيمالايا ناعم أو ملح بحري ناعم.'
+        },
+        {
+          icon: '🌿',
+          title: 'الأعشاب المنعشة (فتح النفس وتهدئة المعدة)',
+          amount: `${herbsTsp} ملعقة صغيرة خليط النعناع المجفف + الحبق الجبلي`,
+          tip: 'تُنقع في قليل من الماء الدافئ لمدة 5 دقائق وتُصفّى قبل إضافتها للماء البارد.',
+          alts: 'البدائل: أوراق نعناع طازجة، شرائح خيار، أو شرائح زنجبيل طازج.'
+        },
+        {
+          icon: '🍋',
+          title: 'الحمضيات (تعويض البوتاسيوم)',
+          amount: `عصير ${lemonHalf} ليمونة طازجة (~${lemonMl} مل)`,
+          tip: 'يعزز امتصاص المعادن ويعطي انتعاشاً فورياً أثناء التمرين.',
+          alts: `البدائل: عصير برتقال طازج (${orangeMl} مل)، رشة كركديه بارد، أو ماء جوز الهند الطبيعي.`
+        },
+        {
+          icon: '🍯',
+          title: 'الطاقة السريعة (اختياري للزومبا والتعرق العالي)',
+          amount: includeHoney ? `${honeyTsp} ملعقة صغيرة عسل طبيعي` : `بدون مُحلّي (أو ${honeyTsp} م.ص عسل عند التعرق العالي)`,
+          tip: includeHoney ? 'مفعّل — مثالي لحصص الزومبا والكارديو الطويل.' : 'مناسب للتمارين الخفيفة والمشي المنزلي بدون سعرات إضافية.',
+          alts: 'البدائل: بدون مُحلّي للتمارين الخفيفة، أو قطرة ستيفيا.'
+        }
+      ]
+    };
+  };
+
+  const renderElectrolyteMixer = () => {
+    const grid = $('#electrolyteIngredientsGrid');
+    if (!grid) return;
+    const f = ensureFitnessHubState();
+    const ml = Math.max(100, Math.min(3000, Number(f.electrolyteBottleMl) || 500));
+    const includeHoney = Boolean(f.electrolyteIncludeHoney);
+
+    $$('#electrolyteSizePresets [data-bottle-ml]').forEach((btn) => {
+      btn.classList.toggle('active-state', Number(btn.dataset.bottleMl) === ml);
+    });
+    if ($('#electrolyteCustomMlInput') && document.activeElement !== $('#electrolyteCustomMlInput')) {
+      $('#electrolyteCustomMlInput').value = String(ml);
+    }
+    if ($('#electrolyteHoneyToggle')) {
+      $('#electrolyteHoneyToggle').checked = includeHoney;
+    }
+
+    const formula = buildElectrolyteFormula(ml, includeHoney);
+    grid.innerHTML = formula.items.map((it) => `
+      <div class="electrolyte-ing-card glass-card-inner">
+        <div class="flex-gap" style="align-items:flex-start; gap:8px;">
+          <span class="electrolyte-ing-icon">${it.icon}</span>
+          <div>
+            <strong style="font-size:0.88rem;">${escapeHtml(it.title)}</strong>
+            <div class="electrolyte-amount">${escapeHtml(it.amount)}</div>
+          </div>
+        </div>
+        <div class="electrolyte-tip">💡 ${escapeHtml(it.tip)}</div>
+        <div class="electrolyte-alts text-muted">🔄 ${escapeHtml(it.alts)}</div>
+      </div>`).join('');
+  };
+
+  // v64-C: 4-Stage Push-up & Plank Progression Ladder
+  const PUSHUP_LADDER = [
+    { lvl: 1, title: 'المستوى 1: بوش أب على الحائط', desc: 'وقوفاً بزاوية مائلة مع شد البطن — 3 × 12 تكرار' },
+    { lvl: 2, title: 'المستوى 2: بوش أب على حافة مرتفعة', desc: 'حافة الكنب أو السرير الثابتة — 3 × 10–12 تكرار' },
+    { lvl: 3, title: 'المستوى 3: بوش أب على الركبتين فوق الفرشة', desc: 'نزول متحكم به وزفير عند الدفع — 3 × 10 تكرار' },
+    { lvl: 4, title: 'المستوى 4: البوش أب الكامل', desc: 'جسم مستقيم بالكامل من الرأس للكعبين — 3 × 8–12 تكرار' }
+  ];
+
+  const PLANK_LADDER = [
+    { lvl: 1, title: 'المستوى 1: بلانك مرتفع', desc: 'اليدين على حافة الكنب/السرير والقدمين على الأرض — 15–20 ثانية' },
+    { lvl: 2, title: 'المستوى 2: بلانك على الركبتين والساعدين', desc: 'فوق الفرشة مع سحب السرة للداخل — 20 ثانية' },
+    { lvl: 3, title: 'المستوى 3: بلانك كامل متقطع', desc: '15 ثانية تمرين + 15 ثانية راحة × 3 جولات' },
+    { lvl: 4, title: 'المستوى 4: بلانك كامل متواصل', desc: 'ثبات متواصل 30+ ثانية مع تنفس منتظم' }
+  ];
+
+  const renderPushupPlankLadder = () => {
+    const pushBox = $('#pushupLadderSteps');
+    const plankBox = $('#plankLadderSteps');
+    if (!pushBox || !plankBox) return;
+    const f = ensureFitnessHubState();
+    const pLvl = [1, 2, 3, 4].includes(Number(f.pushupLevel)) ? Number(f.pushupLevel) : 1;
+    const plLvl = [1, 2, 3, 4].includes(Number(f.plankLevel)) ? Number(f.plankLevel) : 1;
+
+    if ($('#progressionLadderBadge')) $('#progressionLadderBadge').textContent = `البوش أب: م${pLvl} • البلانك: م${plLvl}`;
+    if ($('#pushupLevelBadge')) $('#pushupLevelBadge').textContent = `المستوى ${pLvl} / 4`;
+    if ($('#plankLevelBadge')) $('#plankLevelBadge').textContent = `المستوى ${plLvl} / 4`;
+    if ($('#pushupProgressBar')) $('#pushupProgressBar').style.width = `${pLvl * 25}%`;
+    if ($('#plankProgressBar')) $('#plankProgressBar').style.width = `${plLvl * 25}%`;
+
+    const renderSteps = (steps, currentLvl, attrName) => steps.map((st) => {
+      const isCurrent = st.lvl === currentLvl;
+      const isPassed = st.lvl < currentLvl;
+      return `
+        <button type="button" class="progression-step-btn ${isCurrent ? 'is-current' : ''} ${isPassed ? 'is-passed' : ''}" ${attrName}="${st.lvl}">
+          <span class="prog-step-num">${isPassed ? '✓' : st.lvl}</span>
+          <span class="prog-step-body">
+            <strong>${escapeHtml(st.title)}</strong>
+            <small>${escapeHtml(st.desc)}</small>
+          </span>
+          ${isCurrent ? '<span class="badge badge-gold" style="font-size:0.68rem;">مستواكِ الحالي</span>' : ''}
+        </button>`;
+    }).join('');
+
+    pushBox.innerHTML = renderSteps(PUSHUP_LADDER, pLvl, 'data-pushup-lvl');
+    plankBox.innerHTML = renderSteps(PLANK_LADDER, plLvl, 'data-plank-lvl');
+  };
+
+  const renderHomeEquipment = () => {
+    const box = $('#homeEquipmentChips');
+    if (!box) return;
+    const f = ensureFitnessHubState();
+    const enabledCount = f.homeEquipment.filter((e) => e.enabled).length;
+    if ($('#homeEquipmentCountBadge')) {
+      $('#homeEquipmentCountBadge').textContent = `${enabledCount} / ${f.homeEquipment.length} مفعّلة`;
+    }
+    box.innerHTML = f.homeEquipment.map((eq) => `
+      <button type="button" class="equipment-chip ${eq.enabled ? 'active' : ''}" data-eq-toggle="${escapeHtml(eq.id)}" aria-pressed="${eq.enabled ? 'true' : 'false'}">
+        <span class="eq-icon">${escapeHtml(eq.icon || '🏋️‍♀️')}</span>
+        <span class="eq-name">${escapeHtml(eq.name)}</span>
+        <span class="eq-state">${eq.enabled ? '✓' : '—'}</span>
+      </button>
+    `).join('');
+  };
+
+  const renderSvgWorkoutLibrary = () => {
+    const grid = $('#svgExercisesGrid');
+    if (!grid) return;
+    const f = ensureFitnessHubState();
+    const today = todayISO();
+    const todayJs = new Date().getDay();
+    const dayKeys = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+    const todayKey = dayKeys[todayJs] || 'sun';
+    const selectedDay = f.selectedWorkoutDay && WORKOUT_DAY_META[f.selectedWorkoutDay] ? f.selectedWorkoutDay : todayKey;
+
+    $$('#workoutDaysBar [data-wday]').forEach((btn) => {
+      const isSel = btn.dataset.wday === selectedDay;
+      const isT = btn.dataset.wday === todayKey;
+      btn.classList.toggle('active-state', isSel);
+      btn.classList.toggle('is-today-pill', isT);
+    });
+
+    const cycleDay = getCycleDayNumber();
+    const isPeriodGentle = cycleDay !== null && cycleDay >= 1 && cycleDay <= 3 && selectedDay === todayKey;
+    const cycleNotice = $('#svgWorkoutCycleNotice');
+    if (cycleNotice) {
+      cycleNotice.classList.toggle('hidden', !isPeriodGentle);
+      if (isPeriodGentle) {
+        cycleNotice.innerHTML = `🌸 <strong>اليوم ${cycleDay} من الدورة الشهرية:</strong> تم تكييف جدول اليوم تلقائياً إلى إطالات لطيفة واستشفاء هادئ بدون أي إجهاد 🤍`;
+      }
+    }
+
+    const enabledTools = new Set(f.homeEquipment.filter((e) => e.enabled).map((e) => e.id));
+    const toolNameMap = new Map(f.homeEquipment.map((e) => [e.id, `${e.icon || ''} ${e.name}`]));
+
+    const rawList = isPeriodGentle
+      ? GENTLE_CYCLE_EXERCISES
+      : SVG_EXERCISES_DB.filter((ex) => ex.day === selectedDay);
+
+    const compatible = rawList.filter((ex) => !ex.tools.length || ex.tools.every((t) => enabledTools.has(t)));
+    const hiddenByTools = rawList.length - compatible.length;
+
+    const meta = WORKOUT_DAY_META[selectedDay];
+    if ($('#workoutDayHeaderBanner')) {
+      $('#workoutDayHeaderBanner').innerHTML = `
+        <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong>${isPeriodGentle ? '🌸 تكييف أيام الدورة (إطالات لطيفة)' : meta.title}</strong>
+            <div class="text-muted" style="font-size:0.8rem;">${isPeriodGentle ? 'حركات ناعمة لإرخاء الحوض وأسفل الظهر وتخفيف التقلصات' : meta.sub}</div>
+          </div>
+          ${hiddenByTools > 0 ? `<span class="badge badge-peach">تم إخفاء ${hiddenByTools} تمرين لعدم تفعيل أداته</span>` : '<span class="badge badge-mint">متوافق مع أدواتكِ المفعّلة ✓</span>'}
+        </div>`;
+    }
+
+    const doneCount = compatible.filter((ex) => Boolean(f.completedExercises[`${today}|${ex.id}`])).length;
+    if ($('#svgWorkoutProgressBadge')) {
+      $('#svgWorkoutProgressBadge').textContent = `${doneCount} / ${compatible.length} منجز اليوم`;
+    }
+
+    if (!compatible.length) {
+      grid.innerHTML = '<div class="glass-card-inner text-muted" style="grid-column:1/-1; text-align:center; padding:18px;">فعّلي الأدوات المطلوبة من «مدير أدواتكِ المنزلية» أعلاه لعرض تمارين هذا اليوم ✨</div>';
+      return;
+    }
+
+    grid.innerHTML = compatible.map((ex) => {
+      const done = Boolean(f.completedExercises[`${today}|${ex.id}`]);
+      const tState = activeExerciseTimers[ex.id];
+      const shownSec = tState ? tState.remaining : ex.defaultSec;
+      const isRunning = Boolean(tState && tState.intervalId);
+      const toolsChips = ex.tools.length
+        ? ex.tools.map((tid) => `<span class="ex-tool-pill">${escapeHtml((toolNameMap.get(tid) || tid).split('(')[0].trim())}</span>`).join('')
+        : '<span class="ex-tool-pill">🌿 بدون أدوات</span>';
+
+      return `
+        <div class="svg-ex-card glass-card-inner ${done ? 'is-done' : ''}" data-ex-card="${escapeHtml(ex.id)}">
+          <div class="svg-ex-visual">
+            ${buildExerciseSvg(ex.anim)}
+          </div>
+          <div class="svg-ex-body">
+            <div class="flex-between" style="align-items:flex-start; gap:6px;">
+              <strong class="svg-ex-title">${escapeHtml(ex.name)}</strong>
+              <span class="badge badge-sky" style="font-size:0.7rem; white-space:nowrap;">${escapeHtml(ex.reps)}</span>
+            </div>
+            <p class="svg-ex-cue">${escapeHtml(ex.cue)}</p>
+            <div class="ex-tools-row">${toolsChips}</div>
+            <div class="ex-timer-bar">
+              <div class="ex-timer-presets">
+                <button type="button" class="btn btn-sm ex-preset-btn" data-ex-preset="${escapeHtml(ex.id)}|30">30ث</button>
+                <button type="button" class="btn btn-sm ex-preset-btn" data-ex-preset="${escapeHtml(ex.id)}|45">45ث</button>
+                <button type="button" class="btn btn-sm ex-preset-btn" data-ex-preset="${escapeHtml(ex.id)}|60">60ث</button>
+              </div>
+              <div class="flex-gap" style="gap:5px;">
+                <span class="timer-pill" id="exTimerDisp-${escapeHtml(ex.id)}">${formatTimer(shownSec)}</span>
+                <button type="button" class="btn btn-sm btn-sky" data-ex-timer-toggle="${escapeHtml(ex.id)}|${ex.defaultSec}">${isRunning ? '⏸️' : '▶'}</button>
+                <button type="button" class="btn btn-sm ${done ? 'btn-mint active-state' : 'btn-gold'}" data-ex-done="${escapeHtml(ex.id)}">${done ? '✓ منجز' : 'تم الإنجاز ✓'}</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  };
+
+  const renderFunCardio = () => {
+    const list = $('#funCardioList');
+    if (!list) return;
+    const f = ensureFitnessHubState();
+    list.innerHTML = f.funCardioVideos.length
+      ? f.funCardioVideos.map((v) => `
+          <div class="check-item fun-cardio-row">
+            <div style="flex:1 1 160px;">
+              <strong>${escapeHtml(v.title)}</strong>
+              <div class="flex-gap mt-4">
+                <span class="badge badge-plum" style="font-size:0.7rem;">${escapeHtml(v.category || 'كارديو')}</span>
+                <span class="badge badge-sky" style="font-size:0.7rem;">⏱️ ${Number(v.durationMin) || 15} د</span>
+              </div>
+            </div>
+            <div class="flex-gap">
+              ${v.url ? `<a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-mint">▶ تشغيل ↗</a>` : ''}
+              <button type="button" class="btn btn-sm" data-fc-del="${escapeHtml(v.id)}" title="حذف">✕</button>
+            </div>
+          </div>`).join('')
+      : '<div class="text-muted" style="font-size:0.82rem;">أضيفي روابط حصص الزومبا والرقص والمشي المنزلي المفضلة لديكِ 💃</div>';
+  };
+
+  const renderWatchLogs = () => {
+    const list = $('#watchLogsList');
+    if (!list) return;
+    const f = ensureFitnessHubState();
+    const logs = f.watchLogs || [];
+    const totalMins = logs.reduce((s, l) => s + (Number(l.minutes) || 0), 0);
+    const totalCal = logs.reduce((s, l) => s + (Number(l.calories) || 0), 0);
+    if ($('#watchLogsSummaryBadge')) {
+      $('#watchLogsSummaryBadge').textContent = `${logs.length} جلسات • ${totalMins} د • ${totalCal} سعرة`;
+    }
+    list.innerHTML = logs.length
+      ? logs.slice(0, 12).map((l) => `
+          <div class="watch-log-card glass-card-inner">
+            ${l.photoDataUrl ? `<img src="${l.photoDataUrl}" alt="نتيجة الساعة" class="watch-log-thumb" loading="lazy" />` : '<div class="watch-log-thumb watch-log-noimg">⌚</div>'}
+            <div style="flex:1 1 140px;">
+              <div class="flex-between">
+                <strong>${escapeHtml(l.type || 'تمرين')}</strong>
+                <button type="button" class="btn btn-sm" data-watch-del="${escapeHtml(l.id)}" title="حذف">✕</button>
+              </div>
+              <div class="text-muted" style="font-size:0.75rem;">📅 ${escapeHtml(l.date || '')}</div>
+              <div class="flex-gap mt-4">
+                <span class="badge badge-sky" style="font-size:0.72rem;">⏱️ ${Number(l.minutes) || 0} دقيقة</span>
+                <span class="badge badge-peach" style="font-size:0.72rem;">🔥 ${Number(l.calories) || 0} سعرة</span>
+              </div>
+            </div>
+          </div>`).join('')
+      : '<div class="text-muted" style="font-size:0.82rem; text-align:center; padding:8px;">لم توثّقي نشاطاً من الساعة بعد — أرفقي لقطة شاشة تمرينكِ القادم ⌚✨</div>';
+  };
+
+  const renderFitnessHubV64B = () => {
+    renderEventCountdown();
+    renderFatBurnHabits();
+    renderElectrolyteMixer();
+    renderPushupPlankLadder();
+    renderHomeEquipment();
+    renderSvgWorkoutLibrary();
+    renderFunCardio();
+    renderWatchLogs();
+  };
+
+  const compressImageToDataUrl = (file, maxDim = 640, quality = 0.72) =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('read_failed'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('img_failed'));
+        img.onload = () => {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+  const bindFitnessHubV64BEvents = () => {
+    // 1. Event Countdown Save
+    if ($('#saveEventCountdownBtn')) {
+      $('#saveEventCountdownBtn').addEventListener('click', () => {
+        const f = ensureFitnessHubState();
+        f.eventCountdown = {
+          name: ($('#eventCountdownNameInput') && $('#eventCountdownNameInput').value || '').trim(),
+          date: ($('#eventCountdownDateInput') && $('#eventCountdownDateInput').value) || ''
+        };
+        saveState();
+        renderEventCountdown();
+        showToast('⏳ تم حفظ العدّ التنازلي للمناسبة القادمة!');
+      });
+    }
+
+    // 2. Fat-Burn Habits Toggle
+    if ($('#fatBurnHabitsList')) {
+      $('#fatBurnHabitsList').addEventListener('click', (e) => {
+        const row = e.target.closest('[data-fbh-toggle]');
+        if (!row) return;
+        const f = ensureFitnessHubState();
+        const h = f.fatBurnHabits.find((x) => String(x.id) === String(row.dataset.fbhToggle));
+        if (!h) return;
+        const today = todayISO();
+        h.doneDate = h.doneDate === today ? '' : today;
+        saveState();
+        renderFatBurnHabits();
+      });
+    }
+
+    // 2B. v64-C: Smart Electrolyte Drink Mixer Events
+    if ($('#electrolyteSizePresets')) {
+      $('#electrolyteSizePresets').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-bottle-ml]');
+        if (!btn) return;
+        const f = ensureFitnessHubState();
+        f.electrolyteBottleMl = Number(btn.dataset.bottleMl) || 500;
+        saveState();
+        renderElectrolyteMixer();
+      });
+    }
+    if ($('#electrolyteCustomMlInput')) {
+      $('#electrolyteCustomMlInput').addEventListener('input', (e) => {
+        const val = Number(e.target.value);
+        if (!val || val < 100) return;
+        const f = ensureFitnessHubState();
+        f.electrolyteBottleMl = Math.min(3000, Math.round(val));
+        saveState();
+        renderElectrolyteMixer();
+      });
+    }
+    if ($('#electrolyteHoneyToggle')) {
+      $('#electrolyteHoneyToggle').addEventListener('change', (e) => {
+        const f = ensureFitnessHubState();
+        f.electrolyteIncludeHoney = Boolean(e.target.checked);
+        saveState();
+        renderElectrolyteMixer();
+      });
+    }
+    if ($('#copyElectrolyteRecipeBtn')) {
+      $('#copyElectrolyteRecipeBtn').addEventListener('click', () => {
+        const f = ensureFitnessHubState();
+        const formula = buildElectrolyteFormula(f.electrolyteBottleMl, f.electrolyteIncludeHoney);
+        const text = [
+          `🥤 وصفة مشروب الإلكتروليتات الذكي (${formula.ml} مل ماء):`,
+          ...formula.items.map((it) => `• ${it.icon} ${it.title}: ${it.amount}\n  (${it.tip})`),
+          '💧 ملاحظة: الماء العادي يكفي للتمارين أقل من 40 دقيقة، والمشروب مثالي للزومبا والتعرق العالي.'
+        ].join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(`📋 تم نسخ وصفة الإلكتروليتات (${formula.ml} مل) للحافظة!`),
+            () => showToast('📋 تم تجهيز الوصفة')
+          );
+        } else {
+          showToast(`📋 وصفة الإلكتروليتات (${formula.ml} مل) جاهزة!`);
+        }
+      });
+    }
+    if ($('#addElectrolyteToLibraryBtn')) {
+      $('#addElectrolyteToLibraryBtn').addEventListener('click', () => {
+        const f = ensureFitnessHubState();
+        const formula = buildElectrolyteFormula(f.electrolyteBottleMl, f.electrolyteIncludeHoney);
+        if (!App.state.kitchen) App.state.kitchen = defaultState().kitchen;
+        if (!App.state.kitchen.recipeBooks) App.state.kitchen.recipeBooks = { migrated: true, diyMigrated: true, meals: [], desserts: [], drinks: [], diyCare: [] };
+        if (!Array.isArray(App.state.kitchen.recipeBooks.drinks)) App.state.kitchen.recipeBooks.drinks = [];
+
+        const title = `🥤 مشروب الإلكتروليتات المنعش (${formula.ml} مل)`;
+        const existing = App.state.kitchen.recipeBooks.drinks.find((r) => r && r.title === title);
+        const ingredients = [
+          `${formula.ml} مل ماء بارد + قليل من الماء الدافئ للإذابة والنقع`,
+          ...formula.items.map((it) => `${it.icon} ${it.amount}`)
+        ];
+        const steps = [
+          'أذيبي الملح الخشن في قليل من الماء الدافئ وانقعي النعناع المجفف والحبق الجبلي 5 دقائق ثم صفّيها.',
+          'أضيفي عصير الليمون الطازج (والعسل الاختياري للزومبا) ثم أكملي القارورة بالماء البارد والثلج.'
+        ];
+
+        if (existing) {
+          existing.ingredients = ingredients;
+          existing.steps = steps;
+        } else {
+          App.state.kitchen.recipeBooks.drinks.unshift({
+            id: `drink-elec-${Date.now()}`,
+            title,
+            category: 'مشروب رياضي وتعويض',
+            servings: 1,
+            ingredients,
+            steps,
+            notes: 'مناسب للزومبا والكارديو والتعرق الغزير — بدائل الملح والحمضيات متوفرة في مُحضّر الإلكتروليتات.',
+            createdAt: todayISO()
+          });
+        }
+        saveState();
+        if (App.renderRecipeBooks) App.renderRecipeBooks();
+        showToast(`📚 تمت إضافة «${title}» إلى مكتبتي (كتاب مشروباتي) ✨`);
+      });
+    }
+
+    // 2C. v64-C: 4-Stage Push-up & Plank Progression Ladder Events
+    if ($('#pushupLadderSteps')) {
+      $('#pushupLadderSteps').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-pushup-lvl]');
+        if (!btn) return;
+        const f = ensureFitnessHubState();
+        f.pushupLevel = Number(btn.dataset.pushupLvl) || 1;
+        saveState();
+        renderPushupPlankLadder();
+        showToast(`💪 تم تحديث مستواكِ في البوش أب إلى المستوى ${f.pushupLevel} / 4 ✨`);
+      });
+    }
+    if ($('#plankLadderSteps')) {
+      $('#plankLadderSteps').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-plank-lvl]');
+        if (!btn) return;
+        const f = ensureFitnessHubState();
+        f.plankLevel = Number(btn.dataset.plankLvl) || 1;
+        saveState();
+        renderPushupPlankLadder();
+        showToast(`🧘‍♀️ تم تحديث مستواكِ في البلانك إلى المستوى ${f.plankLevel} / 4 ✨`);
+      });
+    }
+
+    // 3. Home Equipment Manager Toggle & Add
+    if ($('#homeEquipmentChips')) {
+      $('#homeEquipmentChips').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-eq-toggle]');
+        if (!btn) return;
+        const f = ensureFitnessHubState();
+        const eq = f.homeEquipment.find((x) => String(x.id) === String(btn.dataset.eqToggle));
+        if (!eq) return;
+        eq.enabled = !eq.enabled;
+        saveState();
+        renderHomeEquipment();
+        renderSvgWorkoutLibrary();
+      });
+    }
+    if ($('#addEquipmentBtn')) {
+      $('#addEquipmentBtn').addEventListener('click', () => {
+        const inp = $('#newEquipmentNameInput');
+        const name = (inp && inp.value || '').trim();
+        if (!name) return;
+        const f = ensureFitnessHubState();
+        f.homeEquipment.push({ id: `eq-${Date.now()}`, name, icon: '✨', enabled: true });
+        if (inp) inp.value = '';
+        saveState();
+        renderHomeEquipment();
+        renderSvgWorkoutLibrary();
+        showToast(`🏋️‍♀️ تمت إضافة "${name}" إلى أدواتكِ!`);
+      });
+    }
+
+    // 4. Weekly Workout Day Switcher + Exercise Timers + Done
+    if ($('#workoutDaysBar')) {
+      $('#workoutDaysBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-wday]');
+        if (!btn) return;
+        const f = ensureFitnessHubState();
+        f.selectedWorkoutDay = btn.dataset.wday;
+        saveState();
+        renderSvgWorkoutLibrary();
+      });
+    }
+    if ($('#svgExercisesGrid')) {
+      $('#svgExercisesGrid').addEventListener('click', (e) => {
+        const presetBtn = e.target.closest('[data-ex-preset]');
+        if (presetBtn) {
+          const [exId, secStr] = String(presetBtn.dataset.exPreset).split('|');
+          const sec = Number(secStr) || 45;
+          if (activeExerciseTimers[exId] && activeExerciseTimers[exId].intervalId) {
+            clearInterval(activeExerciseTimers[exId].intervalId);
+          }
+          activeExerciseTimers[exId] = { remaining: sec, duration: sec, intervalId: null };
+          const disp = $(`#exTimerDisp-${exId}`);
+          if (disp) disp.textContent = formatTimer(sec);
+          return;
+        }
+
+        const toggleBtn = e.target.closest('[data-ex-timer-toggle]');
+        if (toggleBtn) {
+          const [exId, defSecStr] = String(toggleBtn.dataset.exTimerToggle).split('|');
+          const defSec = Number(defSecStr) || 45;
+          const st = activeExerciseTimers[exId] || { remaining: defSec, duration: defSec, intervalId: null };
+          if (st.intervalId) {
+            clearInterval(st.intervalId);
+            st.intervalId = null;
+            activeExerciseTimers[exId] = st;
+            toggleBtn.textContent = '▶';
+          } else {
+            if (st.remaining <= 0) st.remaining = st.duration || defSec;
+            toggleBtn.textContent = '⏸️';
+            st.intervalId = setInterval(() => {
+              st.remaining -= 1;
+              const disp = $(`#exTimerDisp-${exId}`);
+              if (disp) disp.textContent = formatTimer(Math.max(0, st.remaining));
+              if (st.remaining <= 0) {
+                clearInterval(st.intervalId);
+                st.intervalId = null;
+                toggleBtn.textContent = '▶';
+                showToast('🎉 أحسنتِ! انتهى مؤقت التمرين ✨');
+              }
+            }, 1000);
+            activeExerciseTimers[exId] = st;
+          }
+          return;
+        }
+
+        const doneBtn = e.target.closest('[data-ex-done]');
+        if (doneBtn) {
+          const exId = doneBtn.dataset.exDone;
+          const f = ensureFitnessHubState();
+          const key = `${todayISO()}|${exId}`;
+          f.completedExercises[key] = !f.completedExercises[key];
+          saveState();
+          renderSvgWorkoutLibrary();
+          if (f.completedExercises[key]) showToast('💪 رائع! تم تسجيل إنجاز التمرين ✨');
+        }
+      });
+    }
+
+    // 5. Fun Cardio Add / Delete / Session Timer
+    if ($('#addFunCardioBtn')) {
+      $('#addFunCardioBtn').addEventListener('click', () => {
+        const title = ($('#funCardioTitleInput') && $('#funCardioTitleInput').value || '').trim();
+        const url = ($('#funCardioUrlInput') && $('#funCardioUrlInput').value || '').trim();
+        const category = ($('#funCardioCatSelect') && $('#funCardioCatSelect').value) || 'زومبا';
+        const durationMin = Math.max(5, Number($('#funCardioMinsInput') && $('#funCardioMinsInput').value) || 15);
+        if (!title) return showToast('💃 اكتبي عنوان حصة الكارديو أولاً');
+        const f = ensureFitnessHubState();
+        f.funCardioVideos.unshift({ id: `fc-${Date.now()}`, title, category, durationMin, url });
+        if ($('#funCardioTitleInput')) $('#funCardioTitleInput').value = '';
+        if ($('#funCardioUrlInput')) $('#funCardioUrlInput').value = '';
+        saveState();
+        renderFunCardio();
+        showToast(`💃 تمت إضافة "${title}" لقائمة الكارديو الممتع!`);
+      });
+    }
+    if ($('#funCardioList')) {
+      $('#funCardioList').addEventListener('click', (e) => {
+        const del = e.target.closest('[data-fc-del]');
+        if (!del) return;
+        const f = ensureFitnessHubState();
+        f.funCardioVideos = f.funCardioVideos.filter((v) => String(v.id) !== String(del.dataset.fcDel));
+        saveState();
+        renderFunCardio();
+      });
+    }
+    if ($('#funCardioTimerToggleBtn')) {
+      $('#funCardioTimerToggleBtn').addEventListener('click', () => {
+        const btn = $('#funCardioTimerToggleBtn');
+        if (funCardioIntervalId) {
+          clearInterval(funCardioIntervalId);
+          funCardioIntervalId = null;
+          btn.textContent = '▶ استكمال';
+        } else {
+          btn.textContent = '⏸️ إيقاف';
+          funCardioIntervalId = setInterval(() => {
+            funCardioTimerSec += 1;
+            if ($('#funCardioTimerDisplay')) $('#funCardioTimerDisplay').textContent = formatTimer(funCardioTimerSec);
+          }, 1000);
+        }
+      });
+    }
+    if ($('#funCardioTimerResetBtn')) {
+      $('#funCardioTimerResetBtn').addEventListener('click', () => {
+        if (funCardioIntervalId) { clearInterval(funCardioIntervalId); funCardioIntervalId = null; }
+        funCardioTimerSec = 0;
+        if ($('#funCardioTimerDisplay')) $('#funCardioTimerDisplay').textContent = '00:00';
+        if ($('#funCardioTimerToggleBtn')) $('#funCardioTimerToggleBtn').textContent = '▶ ابدئي';
+      });
+    }
+
+    // 6. Smartwatch Photo Upload (Auto-Compressed) + Activity Logger
+    if ($('#watchPhotoInput')) {
+      $('#watchPhotoInput').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          pendingWatchPhotoDataUrl = await compressImageToDataUrl(file, 640, 0.72);
+          if ($('#watchPhotoPreviewName')) $('#watchPhotoPreviewName').textContent = `✓ تم ضغط الصورة: ${file.name}`;
+          if ($('#watchPhotoPreviewWrap')) {
+            $('#watchPhotoPreviewWrap').innerHTML = `<img src="${pendingWatchPhotoDataUrl}" alt="معاينة الساعة" class="watch-preview-img" />`;
+            $('#watchPhotoPreviewWrap').classList.remove('hidden');
+          }
+        } catch {
+          pendingWatchPhotoDataUrl = '';
+          showToast('تعذرت قراءة الصورة — جرّبي صورة أخرى');
+        }
+      });
+    }
+    if ($('#saveWatchLogBtn')) {
+      $('#saveWatchLogBtn').addEventListener('click', () => {
+        const type = ($('#watchWorkoutTypeInput') && $('#watchWorkoutTypeInput').value || '').trim() || 'تمرين منزلي';
+        const minutes = Math.max(1, Number($('#watchMinutesInput') && $('#watchMinutesInput').value) || 0);
+        const calories = Math.max(0, Number($('#watchCaloriesInput') && $('#watchCaloriesInput').value) || 0);
+        if (!minutes && !calories && !pendingWatchPhotoDataUrl) {
+          return showToast('⌚ أدخلي المدة أو السعرات أو أرفقي صورة الساعة أولاً');
+        }
+        const f = ensureFitnessHubState();
+        f.watchLogs.unshift({
+          id: `wl-${Date.now()}`,
+          date: todayISO(),
+          type,
+          minutes,
+          calories,
+          photoDataUrl: pendingWatchPhotoDataUrl
+        });
+        pendingWatchPhotoDataUrl = '';
+        if ($('#watchWorkoutTypeInput')) $('#watchWorkoutTypeInput').value = '';
+        if ($('#watchMinutesInput')) $('#watchMinutesInput').value = '';
+        if ($('#watchCaloriesInput')) $('#watchCaloriesInput').value = '';
+        if ($('#watchPhotoInput')) $('#watchPhotoInput').value = '';
+        if ($('#watchPhotoPreviewName')) $('#watchPhotoPreviewName').textContent = 'اختياري — تُضغط تلقائياً للحفظ السلس';
+        if ($('#watchPhotoPreviewWrap')) { $('#watchPhotoPreviewWrap').innerHTML = ''; $('#watchPhotoPreviewWrap').classList.add('hidden'); }
+        saveState();
+        renderWatchLogs();
+        showToast(`⌚ تم توثيق نشاط "${type}" (${minutes} د / ${calories} سعرة) في سجلكِ ✨`);
+      });
+    }
+    if ($('#watchLogsList')) {
+      $('#watchLogsList').addEventListener('click', (e) => {
+        const del = e.target.closest('[data-watch-del]');
+        if (!del) return;
+        const f = ensureFitnessHubState();
+        f.watchLogs = f.watchLogs.filter((l) => String(l.id) !== String(del.dataset.watchDel));
+        saveState();
+        renderWatchLogs();
+      });
+    }
+  };
+
   App.renderWardrobe = renderWardrobe;
   App.renderOutfitEvents = renderOutfitEvents;
   App.renderEmergencyMedical = renderEmergencyMedical;
+  App.renderFitnessHubV64B = renderFitnessHubV64B;
   App.renderVault = renderVault;
   App.renderSyncModal = renderSyncModal;
   App.fetchHealthFromSupabase = fetchHealthFromSupabase;
@@ -42967,6 +47084,7 @@ window.AuraApp = (() => {
 
   App.registerRenderer(renderHealth);
   App.registerRenderer(renderFitness);
+  App.registerRenderer(renderFitnessHubV64B);
   App.registerRenderer(renderWardrobe);
   App.registerRenderer(renderOutfitEvents);
   App.registerRenderer(renderEmergencyMedical);
@@ -42975,6 +47093,7 @@ window.AuraApp = (() => {
   App.registerBinder(bindUnifiedPlansArchiveEvents);
   App.registerBinder(bindOutfitEvents);
   App.registerBinder(bindEmergencyMedicalEvents);
+  App.registerBinder(bindFitnessHubV64BEvents);
 })();
 ```
 
@@ -43943,13 +48062,14 @@ window.AuraSpiritual = (() => {
     isFiqhHaramFood
   };
 })();
+
 ```
 
 ## 9. sync.js
 
 - **المسار:** `sync.js`
-- **الوصف:** طبقة التخزين المحلي والمزامنة (SCHEMA_VERSION = 18)، دعم تهيئة الدورات التأسيسية الـ 7 تلقائياً عند فراغ coursesList وحفظ حالة hadaf_exam وجميع حقول v63/v62 بأمان تام دون حذف أي سجل قديم
-- **عدد الأسطر:** 1864 سطر | **الحجم:** 86.33 KB
+- **الوصف:** طبقة التخزين المحلي والمزامنة مع Supabase (SCHEMA_VERSION = 18 محفوظة بالكامل) مع دمج غير إتلافي لكافة حقول v64-C/v64-B/v64-A
+- **عدد الأسطر:** 1962 سطر | **الحجم:** 91.8 KB
 
 ```javascript
 /* ==========================================================================
@@ -45338,6 +49458,104 @@ window.AuraSync = (() => {
       merged.collapsedCards = { ...(base.collapsedCards || {}) };
     }
 
+    // Ensure v64-B Fitness Hub (Event Countdown, 8 Home Tools, SVG Exercise Logs, Fun Cardio, Fat-Burn Habits, Watch Logs) & Specialist Stock v64-B fields stay intact
+    if (merged.fitness && base.fitness) {
+      if (!merged.fitness.eventCountdown || typeof merged.fitness.eventCountdown !== 'object') {
+        merged.fitness.eventCountdown = { name: '', date: '' };
+      }
+      if (!Array.isArray(merged.fitness.homeEquipment) || !merged.fitness.homeEquipment.length) {
+        merged.fitness.homeEquipment = (base.fitness.homeEquipment || []).map((eq) => ({ ...eq }));
+      }
+      if (!merged.fitness.completedExercises || typeof merged.fitness.completedExercises !== 'object') {
+        merged.fitness.completedExercises = {};
+      }
+      if (!Array.isArray(merged.fitness.funCardioVideos) || !merged.fitness.funCardioVideos.length) {
+        merged.fitness.funCardioVideos = (base.fitness.funCardioVideos || []).map((v) => ({ ...v }));
+      }
+      if (!Array.isArray(merged.fitness.fatBurnHabits) || !merged.fitness.fatBurnHabits.length || !merged.fitness.fatBurnHabits.some((h) => h && h.phase)) {
+        merged.fitness.fatBurnHabits = (base.fitness.fatBurnHabits || []).map((h) => ({ ...h }));
+      }
+      if (typeof merged.fitness.electrolyteBottleMl !== 'number' || merged.fitness.electrolyteBottleMl < 100) {
+        merged.fitness.electrolyteBottleMl = 500;
+      }
+      if (typeof merged.fitness.electrolyteIncludeHoney !== 'boolean') {
+        merged.fitness.electrolyteIncludeHoney = false;
+      }
+      if (![1, 2, 3, 4].includes(Number(merged.fitness.pushupLevel))) {
+        merged.fitness.pushupLevel = 1;
+      }
+      if (![1, 2, 3, 4].includes(Number(merged.fitness.plankLevel))) {
+        merged.fitness.plankLevel = 1;
+      }
+      if (!Array.isArray(merged.fitness.watchLogs)) {
+        merged.fitness.watchLogs = [];
+      }
+    }
+    if (merged.health && Array.isArray(merged.health.specialistStock) && base.health && Array.isArray(base.health.specialistStock)) {
+      const baseMap = new Map(base.health.specialistStock.map((b) => [b.id, b]));
+      merged.health.specialistStock = merged.health.specialistStock.map((item) => {
+        if (!item || typeof item !== 'object') return item;
+        const b = baseMap.get(item.id);
+        const parsedCount = typeof item.count === 'number' && !Number.isNaN(item.count)
+          ? item.count
+          : (b && typeof b.count === 'number' ? b.count : (() => {
+              const m = String(item.qty || '').match(/(\d+)/);
+              return m ? Number(m[1]) : 14;
+            })());
+        return {
+          ...item,
+          count: Math.max(0, parsedCount),
+          unit: item.unit || (b && b.unit) || 'مغلف',
+          days: Array.isArray(item.days) ? item.days : (b && Array.isArray(b.days) ? [...b.days] : ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat']),
+          lastUsedDate: typeof item.lastUsedDate === 'string' ? item.lastUsedDate : ''
+        };
+      });
+    }
+    if (merged.kitchen && typeof merged.kitchen.hideUnsuitableShopping !== 'boolean') {
+      merged.kitchen.hideUnsuitableShopping = true;
+    }
+
+    // Ensure v64-A Smart Wardrobe Declutter Dismissed Date stays intact
+    if (typeof merged.wardrobeDeclutterDismissedDate !== 'string') {
+      merged.wardrobeDeclutterDismissedDate = '';
+    }
+
+    // Ensure v64-A Devices Manager (`devices`) stays intact (seed defaults only if never initialized)
+    if (!Array.isArray(parsed.devices)) {
+      merged.devices = Array.isArray(base.devices) ? base.devices.map((d) => ({ ...d })) : [];
+    } else {
+      merged.devices = parsed.devices
+        .filter((d) => d && typeof d === 'object' && d.name)
+        .map((d, idx) => ({
+          id: d.id ? String(d.id) : `dev-${idx + 1}`,
+          name: String(d.name),
+          category: String(d.category || 'أخرى'),
+          purchaseDate: String(d.purchaseDate || ''),
+          warrantyMonths: Math.max(0, Number(d.warrantyMonths) || 0),
+          maintenanceIntervalDays: Math.max(1, Number(d.maintenanceIntervalDays) || 30),
+          maintenanceTask: String(d.maintenanceTask || ''),
+          lastMaintDate: String(d.lastMaintDate || ''),
+          technician: String(d.technician || ''),
+          notes: String(d.notes || '')
+        }));
+    }
+
+    // Ensure v64-A Comprehensive Cleaning Schedule (`cleaningSchedule`) stays intact
+    if (base.cleaningSchedule) {
+      const parsedCs = (parsed.cleaningSchedule && typeof parsed.cleaningSchedule === 'object') ? parsed.cleaningSchedule : {};
+      const baseCs = base.cleaningSchedule;
+      merged.cleaningSchedule = {
+        activeView: parsedCs.activeView === 'monthly_seasonal' ? 'monthly_seasonal' : 'daily_weekly',
+        daily: Array.isArray(parsedCs.daily) ? parsedCs.daily : baseCs.daily.map((x) => ({ ...x })),
+        weekly: { ...baseCs.weekly, ...(parsedCs.weekly && typeof parsedCs.weekly === 'object' ? parsedCs.weekly : {}) },
+        monthly: Array.isArray(parsedCs.monthly) ? parsedCs.monthly : baseCs.monthly.map((x) => ({ ...x, checks: { ...(x.checks || {}) } })),
+        quarterly: Array.isArray(parsedCs.quarterly) ? parsedCs.quarterly : baseCs.quarterly.map((x) => ({ ...x, checks: { ...(x.checks || {}) } })),
+        semiannual: Array.isArray(parsedCs.semiannual) ? parsedCs.semiannual : baseCs.semiannual.map((x) => ({ ...x, checks: { ...(x.checks || {}) } })),
+        annual: Array.isArray(parsedCs.annual) ? parsedCs.annual : baseCs.annual.map((x) => ({ ...x, checks: { ...(x.checks || {}) } })),
+        notes: typeof parsedCs.notes === 'string' ? parsedCs.notes : ''
+      };
+    }
+
     // Ensure Optional 4-Digit Privacy PIN (`privacyPin`) & Master Password Hash (`masterPasswordHash`) stay intact
     const pinStr = typeof merged.privacyPin === 'string' ? merged.privacyPin : '';
     const isValidPin =
@@ -45815,16 +50033,17 @@ window.AuraSync = (() => {
     onStatusChange
   };
 })();
+
 ```
 
 ## 10. sw.js
 
 - **المسار:** `sw.js`
-- **الوصف:** ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v63)
+- **الوصف:** ملف Service Worker لدعم العمل دون اتصال (PWA) وإدارة الكاش (auraflow-cache-v64-C)
 - **عدد الأسطر:** 59 سطر | **الحجم:** 1.48 KB
 
 ```javascript
-const CACHE_NAME = 'auraflow-cache-v63';
+const CACHE_NAME = 'auraflow-cache-v64-C';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -45882,19 +50101,21 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
 ```
 
 ## 11. manifest.json
 
 - **المسار:** `manifest.json`
-- **الوصف:** إعدادات تطبيق الويب التقدمي (PWA Manifest) والأيقونات
-- **عدد الأسطر:** 27 سطر | **الحجم:** 0.76 KB
+- **الوصف:** إعدادات تطبيق الويب التقدمي (PWA Manifest) والأيقونات (الإصدار v64-C)
+- **عدد الأسطر:** 28 سطر | **الحجم:** 0.8 KB
 
 ```json
 {
   "name": "AuraFlow",
   "short_name": "AuraFlow",
-  "description": "لوحة تحكم شخصية تفاعلية بنظام الزجاج السائل (Liquid Glass) باللغة العربية لإدارة اليوم، الأهداف، القطة، المالية، المطبخ، الصحة، واللياقة.",
+  "version": "v64-C",
+  "description": "لوحة تحكم شخصية تفاعلية بنظام الزجاج السائل (Liquid Glass) باللغة العربية لإدارة اليوم، الأهداف، القطة، المالية، المطبخ، الصحة، الأجهزة، واللياقة.",
   "start_url": "./index.html",
   "display": "standalone",
   "dir": "rtl",
@@ -45917,5 +50138,5 @@ self.addEventListener('fetch', (event) => {
     }
   ]
 }
-```
 
+```

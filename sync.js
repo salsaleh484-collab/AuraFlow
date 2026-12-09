@@ -1384,6 +1384,104 @@ window.AuraSync = (() => {
       merged.collapsedCards = { ...(base.collapsedCards || {}) };
     }
 
+    // Ensure v64-B Fitness Hub (Event Countdown, 8 Home Tools, SVG Exercise Logs, Fun Cardio, Fat-Burn Habits, Watch Logs) & Specialist Stock v64-B fields stay intact
+    if (merged.fitness && base.fitness) {
+      if (!merged.fitness.eventCountdown || typeof merged.fitness.eventCountdown !== 'object') {
+        merged.fitness.eventCountdown = { name: '', date: '' };
+      }
+      if (!Array.isArray(merged.fitness.homeEquipment) || !merged.fitness.homeEquipment.length) {
+        merged.fitness.homeEquipment = (base.fitness.homeEquipment || []).map((eq) => ({ ...eq }));
+      }
+      if (!merged.fitness.completedExercises || typeof merged.fitness.completedExercises !== 'object') {
+        merged.fitness.completedExercises = {};
+      }
+      if (!Array.isArray(merged.fitness.funCardioVideos) || !merged.fitness.funCardioVideos.length) {
+        merged.fitness.funCardioVideos = (base.fitness.funCardioVideos || []).map((v) => ({ ...v }));
+      }
+      if (!Array.isArray(merged.fitness.fatBurnHabits) || !merged.fitness.fatBurnHabits.length || !merged.fitness.fatBurnHabits.some((h) => h && h.phase)) {
+        merged.fitness.fatBurnHabits = (base.fitness.fatBurnHabits || []).map((h) => ({ ...h }));
+      }
+      if (typeof merged.fitness.electrolyteBottleMl !== 'number' || merged.fitness.electrolyteBottleMl < 100) {
+        merged.fitness.electrolyteBottleMl = 500;
+      }
+      if (typeof merged.fitness.electrolyteIncludeHoney !== 'boolean') {
+        merged.fitness.electrolyteIncludeHoney = false;
+      }
+      if (![1, 2, 3, 4].includes(Number(merged.fitness.pushupLevel))) {
+        merged.fitness.pushupLevel = 1;
+      }
+      if (![1, 2, 3, 4].includes(Number(merged.fitness.plankLevel))) {
+        merged.fitness.plankLevel = 1;
+      }
+      if (!Array.isArray(merged.fitness.watchLogs)) {
+        merged.fitness.watchLogs = [];
+      }
+    }
+    if (merged.health && Array.isArray(merged.health.specialistStock) && base.health && Array.isArray(base.health.specialistStock)) {
+      const baseMap = new Map(base.health.specialistStock.map((b) => [b.id, b]));
+      merged.health.specialistStock = merged.health.specialistStock.map((item) => {
+        if (!item || typeof item !== 'object') return item;
+        const b = baseMap.get(item.id);
+        const parsedCount = typeof item.count === 'number' && !Number.isNaN(item.count)
+          ? item.count
+          : (b && typeof b.count === 'number' ? b.count : (() => {
+              const m = String(item.qty || '').match(/(\d+)/);
+              return m ? Number(m[1]) : 14;
+            })());
+        return {
+          ...item,
+          count: Math.max(0, parsedCount),
+          unit: item.unit || (b && b.unit) || 'مغلف',
+          days: Array.isArray(item.days) ? item.days : (b && Array.isArray(b.days) ? [...b.days] : ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat']),
+          lastUsedDate: typeof item.lastUsedDate === 'string' ? item.lastUsedDate : ''
+        };
+      });
+    }
+    if (merged.kitchen && typeof merged.kitchen.hideUnsuitableShopping !== 'boolean') {
+      merged.kitchen.hideUnsuitableShopping = true;
+    }
+
+    // Ensure v64-A Smart Wardrobe Declutter Dismissed Date stays intact
+    if (typeof merged.wardrobeDeclutterDismissedDate !== 'string') {
+      merged.wardrobeDeclutterDismissedDate = '';
+    }
+
+    // Ensure v64-A Devices Manager (`devices`) stays intact (seed defaults only if never initialized)
+    if (!Array.isArray(parsed.devices)) {
+      merged.devices = Array.isArray(base.devices) ? base.devices.map((d) => ({ ...d })) : [];
+    } else {
+      merged.devices = parsed.devices
+        .filter((d) => d && typeof d === 'object' && d.name)
+        .map((d, idx) => ({
+          id: d.id ? String(d.id) : `dev-${idx + 1}`,
+          name: String(d.name),
+          category: String(d.category || 'أخرى'),
+          purchaseDate: String(d.purchaseDate || ''),
+          warrantyMonths: Math.max(0, Number(d.warrantyMonths) || 0),
+          maintenanceIntervalDays: Math.max(1, Number(d.maintenanceIntervalDays) || 30),
+          maintenanceTask: String(d.maintenanceTask || ''),
+          lastMaintDate: String(d.lastMaintDate || ''),
+          technician: String(d.technician || ''),
+          notes: String(d.notes || '')
+        }));
+    }
+
+    // Ensure v64-A Comprehensive Cleaning Schedule (`cleaningSchedule`) stays intact
+    if (base.cleaningSchedule) {
+      const parsedCs = (parsed.cleaningSchedule && typeof parsed.cleaningSchedule === 'object') ? parsed.cleaningSchedule : {};
+      const baseCs = base.cleaningSchedule;
+      merged.cleaningSchedule = {
+        activeView: parsedCs.activeView === 'monthly_seasonal' ? 'monthly_seasonal' : 'daily_weekly',
+        daily: Array.isArray(parsedCs.daily) ? parsedCs.daily : baseCs.daily.map((x) => ({ ...x })),
+        weekly: { ...baseCs.weekly, ...(parsedCs.weekly && typeof parsedCs.weekly === 'object' ? parsedCs.weekly : {}) },
+        monthly: Array.isArray(parsedCs.monthly) ? parsedCs.monthly : baseCs.monthly.map((x) => ({ ...x, checks: { ...(x.checks || {}) } })),
+        quarterly: Array.isArray(parsedCs.quarterly) ? parsedCs.quarterly : baseCs.quarterly.map((x) => ({ ...x, checks: { ...(x.checks || {}) } })),
+        semiannual: Array.isArray(parsedCs.semiannual) ? parsedCs.semiannual : baseCs.semiannual.map((x) => ({ ...x, checks: { ...(x.checks || {}) } })),
+        annual: Array.isArray(parsedCs.annual) ? parsedCs.annual : baseCs.annual.map((x) => ({ ...x, checks: { ...(x.checks || {}) } })),
+        notes: typeof parsedCs.notes === 'string' ? parsedCs.notes : ''
+      };
+    }
+
     // Ensure Optional 4-Digit Privacy PIN (`privacyPin`) & Master Password Hash (`masterPasswordHash`) stay intact
     const pinStr = typeof merged.privacyPin === 'string' ? merged.privacyPin : '';
     const isValidPin =

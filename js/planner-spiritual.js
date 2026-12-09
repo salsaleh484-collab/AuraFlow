@@ -1378,12 +1378,8 @@
       $('#studyTrackDescStrip').innerHTML = `<span>${activeMeta.icon} <strong>${escapeHtml(activeMeta.label)}:</strong> ${escapeHtml(activeMeta.desc)}</span>`;
     }
     $$('#studyBentoGrid > [data-study-track]').forEach((card) => {
-      const cardTrack = card.dataset.studyTrack;
-      const visible =
-        studyState.activeTrack === 'all' ||
-        cardTrack === 'all-tracks' ||
-        cardTrack === studyState.activeTrack;
-      card.classList.toggle('study-card-hidden', !visible);
+      // v64-A: Sub-tabs control visibility in #tab-academy; never conflict with study-card-hidden
+      card.classList.remove('study-card-hidden');
     });
 
     // 2. Active Language Practice Lab Render

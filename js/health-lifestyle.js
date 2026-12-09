@@ -17,81 +17,174 @@
     out: { label: '🔴 نفد', badgeClass: 'badge-rose' }
   };
 
+  const SS_WEEK_DAYS = [
+    { key: 'sun', label: 'أحد', jsDay: 0 },
+    { key: 'mon', label: 'إثن', jsDay: 1 },
+    { key: 'tue', label: 'ثلا', jsDay: 2 },
+    { key: 'wed', label: 'أرب', jsDay: 3 },
+    { key: 'thu', label: 'خمي', jsDay: 4 },
+    { key: 'fri', label: 'جمع', jsDay: 5 },
+    { key: 'sat', label: 'سبت', jsDay: 6 }
+  ];
+
   const ensureSpecialistStock = () => {
     if (!App.state.health) App.state.health = defaultState().health;
     if (!Array.isArray(App.state.health.specialistStock) || !App.state.health.specialistStock.length) {
       App.state.health.specialistStock = defaultState().health.specialistStock.map((x) => ({ ...x }));
     }
+    const defMap = new Map((defaultState().health.specialistStock || []).map((x) => [x.id, x]));
+    App.state.health.specialistStock.forEach((item) => {
+      const def = defMap.get(item.id);
+      if (typeof item.count !== 'number' || Number.isNaN(item.count)) {
+        const m = String(item.qty || '').match(/(\d+)/);
+        item.count = def && typeof def.count === 'number' ? def.count : (m ? Number(m[1]) : 14);
+      }
+      if (!item.unit) item.unit = (def && def.unit) || 'مغلف';
+      if (!Array.isArray(item.days)) item.days = (def && Array.isArray(def.days)) ? [...def.days] : ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+      if (typeof item.lastUsedDate !== 'string') item.lastUsedDate = '';
+    });
     return App.state.health.specialistStock;
+  };
+
+  const renderDailySpecialistTodayStrip = () => {
+    const strip = $('#dailySpecialistTodayStrip');
+    if (!strip) return;
+    const stock = ensureSpecialistStock();
+    const todayJs = new Date().getDay();
+    const todayObj = SS_WEEK_DAYS.find((d) => d.jsDay === todayJs) || SS_WEEK_DAYS[0];
+    const today = todayISO();
+
+    const todaysItems = stock.filter((item) => Array.isArray(item.days) && item.days.includes(todayObj.key));
+    if (!todaysItems.length) {
+      strip.classList.add('hidden');
+      return;
+    }
+
+    strip.classList.remove('hidden');
+    const usedCnt = todaysItems.filter((i) => i.lastUsedDate === today).length;
+    strip.innerHTML = `
+      <div class="flex-between mb-8" style="flex-wrap:wrap; gap:6px;">
+        <div>
+          <strong style="font-size:0.9rem;">🌿 منتجات الرشاقة السعيدة المجدولة لليوم (${todayObj.label})</strong>
+          <span class="text-muted" style="font-size:0.76rem; margin-right:6px;">الضغط على «تم الاستخدام ✓» يخصم 1 تلقائياً من المستودع</span>
+        </div>
+        <span class="badge ${usedCnt === todaysItems.length ? 'badge-mint' : 'badge-sky'}">${usedCnt} / ${todaysItems.length}</span>
+      </div>
+      <div class="specialist-today-grid">
+        ${todaysItems.map((item) => {
+          const usedToday = item.lastUsedDate === today;
+          const cnt = Math.max(0, Number(item.count) || 0);
+          const isLow = cnt <= 5;
+          return `
+            <div class="specialist-today-pill ${usedToday ? 'is-used' : ''} ${isLow ? 'is-low' : ''}">
+              <div style="flex:1 1 130px;">
+                <strong style="font-size:0.84rem;">🌿 ${escapeHtml(item.name)}</strong>
+                <div class="text-muted" style="font-size:0.73rem;">⏰ ${escapeHtml(item.timing || 'حسب الخطة')} • المتبقي: <strong>${cnt}</strong> ${escapeHtml(item.unit || 'مغلف')}</div>
+              </div>
+              <div class="flex-gap" style="gap:4px;">
+                ${isLow ? `<button type="button" class="btn btn-sm btn-gold" data-ss-grocery="${escapeHtml(item.id)}" title="قارب على النفاذ — أضيفيه للمقاضي">🛒</button>` : ''}
+                <button type="button" class="btn btn-sm ${usedToday ? 'btn-mint active-state' : 'btn-primary'}" data-ss-use-today="${escapeHtml(item.id)}">${usedToday ? '✓ تم اليوم' : 'تم الاستخدام ✓ (-1)'}</button>
+              </div>
+            </div>`;
+        }).join('')}
+      </div>`;
   };
 
   const renderSpecialistStock = () => {
     const roots = $$('[data-specialist-stock-root]');
-    if (!roots.length) return;
     const stock = ensureSpecialistStock();
     $$('[data-specialist-count-badge]').forEach((b) => {
       b.textContent = `${stock.length} منتجات`;
     });
 
-    const html = `
-      <div class="specialist-stock-grid">
-        ${stock
-          .map((item) => {
-            const st = item.status || 'available';
-            const meta = SPECIALIST_STATUS_META[st] || SPECIALIST_STATUS_META.available;
-            return `
-            <div class="specialist-item-card status-${escapeHtml(st)}">
-              <div class="flex-between" style="align-items:flex-start; gap:8px;">
-                <div>
-                  <strong style="font-size:0.95rem;">🌿 ${escapeHtml(item.name)}</strong>
-                  <div class="text-muted" style="font-size:0.78rem; margin-top:2px;">⏰ ${escapeHtml(item.timing || 'حسب الخطة')}</div>
+    if (roots.length) {
+      const todayJs = new Date().getDay();
+      const todayKey = (SS_WEEK_DAYS.find((d) => d.jsDay === todayJs) || SS_WEEK_DAYS[0]).key;
+      const html = `
+        <div class="specialist-stock-grid specialist-stock-compact">
+          ${stock
+            .map((item) => {
+              const st = item.status || 'available';
+              const cnt = Math.max(0, Number(item.count) || 0);
+              const unit = item.unit || 'مغلف';
+              const isLow = cnt <= 5;
+              const days = Array.isArray(item.days) ? item.days : [];
+              const usedToday = item.lastUsedDate === todayISO();
+              return `
+              <div class="specialist-item-card compact status-${escapeHtml(st)}">
+                <div class="flex-between" style="align-items:flex-start; gap:6px;">
+                  <div>
+                    <strong style="font-size:0.93rem;">🌿 ${escapeHtml(item.name)}</strong>
+                    <div class="text-muted" style="font-size:0.75rem; margin-top:1px;">⏰ ${escapeHtml(item.timing || 'حسب الخطة')}</div>
+                  </div>
+                  <div class="flex-gap" style="gap:4px;">
+                    <select class="specialist-status-select" data-ss-status="${item.id}" aria-label="حالة المنتج">
+                      <option value="abundant" ${st === 'abundant' ? 'selected' : ''}>🟢 متوفر بكثرة</option>
+                      <option value="available" ${st === 'available' ? 'selected' : ''}>🟢 متوفر</option>
+                      <option value="half" ${st === 'half' ? 'selected' : ''}>🟡 نصف الكمية</option>
+                      <option value="low" ${st === 'low' ? 'selected' : ''}>🟡 قارب على النفاد</option>
+                      <option value="out" ${st === 'out' ? 'selected' : ''}>🔴 نفد</option>
+                    </select>
+                    <button type="button" class="btn btn-sm" data-ss-del="${item.id}" title="حذف المنتج">✕</button>
+                  </div>
                 </div>
-                <div class="flex-gap">
-                  <select class="specialist-status-select" data-ss-status="${item.id}" aria-label="حالة المنتج">
-                    <option value="abundant" ${st === 'abundant' ? 'selected' : ''}>🟢 متوفر بكثرة</option>
-                    <option value="available" ${st === 'available' ? 'selected' : ''}>🟢 متوفر</option>
-                    <option value="half" ${st === 'half' ? 'selected' : ''}>🟡 نصف الكمية</option>
-                    <option value="low" ${st === 'low' ? 'selected' : ''}>🟡 قارب على النفاد</option>
-                    <option value="out" ${st === 'out' ? 'selected' : ''}>🔴 نفد</option>
-                  </select>
-                  <button type="button" class="btn btn-sm" data-ss-del="${item.id}" title="حذف المنتج">✕</button>
-                </div>
-              </div>
-              <div>
-                <label class="text-muted" style="font-size:0.75rem; display:block; margin-bottom:3px;">📦 الكمية المتبقية / الملاحظة:</label>
-                <input type="text" class="specialist-qty-input" data-ss-qty="${item.id}" value="${escapeHtml(item.qty || '')}" placeholder="مثلاً: 14 مغلف متبقي..." />
-              </div>
-              <div class="flex-between" style="gap:6px; margin-top:auto; flex-wrap:wrap;">
-                <span class="badge ${meta.badgeClass}">${meta.label}</span>
-                <div class="flex-gap" style="flex-wrap:wrap;">
-                  <button type="button" class="btn btn-sm btn-gold" data-ss-grocery="${item.id}" title="إضافة لقائمة المقاضي">🛒 أضف للمقاضي</button>
-                  <button type="button" class="btn btn-sm btn-sky" data-ss-routine="${item.id}">🔄 إدراج / استبدال في روتيني اليومي</button>
-                </div>
-              </div>
-            </div>`;
-          })
-          .join('')}
-      </div>
-      <div class="glass-card-inner">
-        <div class="mb-8"><strong>➕ إضافة منتج جديد لمستودع الرشاقة السعيدة</strong></div>
-        <div class="form-row">
-          <input type="text" data-ss-new-name placeholder="اسم المنتج (مثلاً: ألياف، شاي أخضر...)" style="flex:1.1 1 160px;" />
-          <input type="text" data-ss-new-qty placeholder="الكمية (مثلاً: كرتون واحد - 20 مغلف)" style="flex:1.1 1 160px;" />
-          <input type="text" data-ss-new-timing placeholder="التوقيت (مثلاً: قبل العشاء بنصف ساعة)" style="flex:1 1 150px;" />
-          <select data-ss-new-status style="flex:0.7 1 130px;">
-            <option value="abundant">🟢 متوفر بكثرة</option>
-            <option value="available" selected>🟢 متوفر</option>
-            <option value="half">🟡 نصف الكمية</option>
-            <option value="low">🟡 قارب على النفاد</option>
-            <option value="out">🔴 نفد</option>
-          </select>
-          <button type="button" class="btn btn-sm btn-mint" data-ss-add-btn style="flex:0 0 auto;">+ إضافة للمستودع</button>
-        </div>
-      </div>`;
 
-    roots.forEach((root) => {
-      root.innerHTML = html;
-    });
+                <!-- Numeric Counter + Preserved Quantity Note -->
+                <div class="ss-counter-note-row">
+                  <div class="ss-num-counter" title="العدّاد الرقمي للكمية المتبقية (يُخصم تلقائياً -1 عند الاستخدام)">
+                    <button type="button" class="btn btn-sm ss-cnt-btn" data-ss-count-delta="${item.id}|-1">−</button>
+                    <input type="number" class="ss-cnt-input" data-ss-count-input="${item.id}" min="0" value="${cnt}" aria-label="العدد المتبقي" />
+                    <span class="ss-cnt-unit">${escapeHtml(unit)}</span>
+                    <button type="button" class="btn btn-sm ss-cnt-btn" data-ss-count-delta="${item.id}|1">+</button>
+                  </div>
+                  <input type="text" class="specialist-qty-input" data-ss-qty="${item.id}" value="${escapeHtml(item.qty || '')}" placeholder="ملاحظة الكمية..." style="flex:1 1 135px;" />
+                </div>
+
+                ${isLow ? `<div class="ss-low-alert-line">⚠️ المتبقي ${cnt} ${escapeHtml(unit)} فقط (قارب على النفاذ) — <button type="button" class="ss-inline-shop-btn" data-ss-grocery="${item.id}">+ أضيفيه للمقاضي 🛒</button></div>` : ''}
+
+                <!-- 7 Weekly Day Pills (Post-Weigh-In Plan) -->
+                <div class="ss-days-row" role="group" aria-label="أيام الاستخدام الأسبوعية">
+                  ${SS_WEEK_DAYS.map((d) => {
+                    const active = days.includes(d.key);
+                    return `<button type="button" class="ss-day-pill ${active ? 'active' : ''} ${d.key === todayKey ? 'is-today' : ''}" data-ss-day="${item.id}|${d.key}" aria-pressed="${active ? 'true' : 'false'}">${d.label}</button>`;
+                  }).join('')}
+                </div>
+
+                <div class="flex-between" style="gap:6px; margin-top:auto; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-sm ${usedToday ? 'btn-mint active-state' : 'btn-primary'}" data-ss-use-today="${item.id}">${usedToday ? '✓ استُخدم اليوم' : 'تم الاستخدام ✓ (-1)'}</button>
+                  <div class="flex-gap" style="gap:4px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm btn-gold" data-ss-grocery="${item.id}" title="إضافة لقائمة المقاضي">🛒 مقاضي</button>
+                    <button type="button" class="btn btn-sm btn-sky" data-ss-routine="${item.id}" title="إدراج أو استبدال في الروتين">🔄 للروتين</button>
+                  </div>
+                </div>
+              </div>`;
+            })
+            .join('')}
+        </div>
+        <div class="glass-card-inner mt-10">
+          <div class="mb-8"><strong>➕ إضافة منتج جديد لمستودع الرشاقة السعيدة</strong></div>
+          <div class="form-row">
+            <input type="text" data-ss-new-name placeholder="اسم المنتج (مثلاً: ألياف، شاي أخضر...)" style="flex:1.1 1 150px;" />
+            <input type="number" data-ss-new-count placeholder="العدد" value="14" min="0" style="flex:0.35 1 75px;" />
+            <input type="text" data-ss-new-qty placeholder="ملاحظة الكمية (مثلاً: كرتون - 14 مغلف)" style="flex:1 1 150px;" />
+            <input type="text" data-ss-new-timing placeholder="التوقيت (مثلاً: قبل العشاء)" style="flex:0.9 1 135px;" />
+            <select data-ss-new-status style="flex:0.65 1 120px;">
+              <option value="abundant">🟢 متوفر بكثرة</option>
+              <option value="available" selected>🟢 متوفر</option>
+              <option value="half">🟡 نصف الكمية</option>
+              <option value="low">🟡 قارب على النفاد</option>
+              <option value="out">🔴 نفد</option>
+            </select>
+            <button type="button" class="btn btn-sm btn-mint" data-ss-add-btn style="flex:0 0 auto;">+ إضافة للمستودع</button>
+          </div>
+        </div>`;
+
+      roots.forEach((root) => {
+        root.innerHTML = html;
+      });
+    }
+
+    renderDailySpecialistTodayStrip();
   };
 
   let activeReplaceProdId = null;
@@ -5538,7 +5631,8 @@
         const container = ssAddBtn.closest('.specialist-stock-container');
         if (!container) return;
         const name = (container.querySelector('[data-ss-new-name]') && container.querySelector('[data-ss-new-name]').value.trim()) || '';
-        const qty = (container.querySelector('[data-ss-new-qty]') && container.querySelector('[data-ss-new-qty]').value.trim()) || 'متوفر';
+        const countVal = Math.max(0, Number(container.querySelector('[data-ss-new-count]') && container.querySelector('[data-ss-new-count]').value) || 14);
+        const qty = (container.querySelector('[data-ss-new-qty]') && container.querySelector('[data-ss-new-qty]').value.trim()) || `${countVal} مغلف`;
         const timing = (container.querySelector('[data-ss-new-timing]') && container.querySelector('[data-ss-new-timing]').value.trim()) || 'حسب الخطة';
         const status = (container.querySelector('[data-ss-new-status]') && container.querySelector('[data-ss-new-status]').value) || 'available';
         if (!name) return;
@@ -5547,6 +5641,10 @@
           id: `ss-${Date.now()}`,
           name,
           qty,
+          count: countVal,
+          unit: 'مغلف',
+          days: ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
+          lastUsedDate: '',
           timing,
           status,
           routinePhase: 'noon'
@@ -5583,6 +5681,93 @@
           renderSpecialistStock();
           showToast(`📦 تم حفظ كمية "${item.name}"!`);
         }
+        return;
+      }
+
+      const cntInp = e.target.closest('[data-ss-count-input]');
+      if (cntInp) {
+        const stock = ensureSpecialistStock();
+        const item = stock.find((x) => String(x.id) === String(cntInp.dataset.ssCountInput));
+        if (item) {
+          item.count = Math.max(0, Number(cntInp.value) || 0);
+          if (item.count === 0) item.status = 'out';
+          else if (item.count <= 5) item.status = 'low';
+          else if (item.status === 'out' || item.status === 'low') item.status = 'available';
+          saveState();
+          renderSpecialistStock();
+          if (App.renderShopping) App.renderShopping();
+        }
+      }
+    });
+
+    // v64-B: Specialist Stock Weekly Days, Counter +/-, Auto-Decrement (-1) & Post-Weigh-In Reset
+    document.addEventListener('click', (e) => {
+      const dayBtn = e.target.closest('[data-ss-day]');
+      if (dayBtn) {
+        const [prodId, dayKey] = String(dayBtn.dataset.ssDay).split('|');
+        const stock = ensureSpecialistStock();
+        const item = stock.find((x) => String(x.id) === String(prodId));
+        if (item) {
+          item.days = Array.isArray(item.days) ? item.days : [];
+          const idx = item.days.indexOf(dayKey);
+          if (idx >= 0) item.days.splice(idx, 1);
+          else item.days.push(dayKey);
+          saveState();
+          renderSpecialistStock();
+        }
+        return;
+      }
+
+      const deltaBtn = e.target.closest('[data-ss-count-delta]');
+      if (deltaBtn) {
+        const [prodId, dStr] = String(deltaBtn.dataset.ssCountDelta).split('|');
+        const stock = ensureSpecialistStock();
+        const item = stock.find((x) => String(x.id) === String(prodId));
+        if (item) {
+          item.count = Math.max(0, (Number(item.count) || 0) + (Number(dStr) || 0));
+          if (item.count === 0) item.status = 'out';
+          else if (item.count <= 5) item.status = 'low';
+          else if (item.status === 'out' || item.status === 'low') item.status = 'available';
+          saveState();
+          renderSpecialistStock();
+          if (App.renderShopping) App.renderShopping();
+        }
+        return;
+      }
+
+      const useBtn = e.target.closest('[data-ss-use-today]');
+      if (useBtn) {
+        const prodId = useBtn.dataset.ssUseToday;
+        const stock = ensureSpecialistStock();
+        const item = stock.find((x) => String(x.id) === String(prodId));
+        if (item) {
+          item.count = Math.max(0, (Number(item.count) || 0) - 1);
+          item.lastUsedDate = todayISO();
+          let lowMsg = '';
+          if (item.count === 0) {
+            item.status = 'out';
+            lowMsg = ' — 🔴 نفد المنتج! أضيفيه للمقاضي 🛒';
+          } else if (item.count <= 5) {
+            item.status = 'low';
+            lowMsg = ` — 🟡 قارب على النفاذ (${item.count} متبقي)! أضيفيه للمقاضي 🛒`;
+          }
+          saveState();
+          renderSpecialistStock();
+          if (App.renderShopping) App.renderShopping();
+          showToast(`🌿 تم استخدام "${item.name}" (المتبقي: ${item.count} ${item.unit || 'مغلف'})${lowMsg}`);
+        }
+        return;
+      }
+
+      if (e.target.closest('#resetSpecialistWeekPlanBtn')) {
+        const stock = ensureSpecialistStock();
+        stock.forEach((item) => {
+          item.days = [];
+          item.lastUsedDate = '';
+        });
+        saveState();
+        renderSpecialistStock();
+        showToast('🔄 تم تصفير جدول أيام الأسبوع — حدّدي الآن أيام كل منتج حسب خطة الأخصائية الجديدة بعد الوزن ✨');
       }
     });
 
@@ -6820,9 +7005,1124 @@
     }
   };
 
+  // =========================================================================
+  // v64-B: INTERACTIVE HOME FITNESS HUB (Event Countdown, 8 Tools Manager,
+  // Weekly Sculpting & Posture Plan + Offline SVG Animated Library,
+  // Fun Cardio + Timer, Fat-Burn Habits, Smartwatch Activity Logger)
+  // =========================================================================
+  const WORKOUT_DAY_META = {
+    sun: { label: 'الأحد', jsDay: 0, title: '🍑 نحت الورك والأفخاذ وتقوية قاع الحوض', sub: 'تركيز لطيف على شد الورك والفخذ الداخلي وتثبيت الحوض بأدواتكِ' },
+    mon: { label: 'الإثنين', jsDay: 1, title: '✨ رفع الصدر وفتح وتعديل الأكتاف', sub: 'تقوية عضلات الصدر والظهر العلوي وفتح الأكتاف المنحنية' },
+    tue: { label: 'الثلاثاء', jsDay: 2, title: '🌬️ شد البطن العميق ونحت الخصر (بيلاتس)', sub: 'تفعيل العضلة العميقة للبطن (الفاكيوم) وتحديد الخصر بلطف' },
+    wed: { label: 'الأربعاء', jsDay: 3, title: '🌸 نحت شامل + شد الوجه والرقبة + الوصول للظهر', sub: 'تناسق القوام والوجه واليدين ومرونة الكتفين' },
+    thu: { label: 'الخميس', jsDay: 4, title: '🦋 الجزء السفلي وتوازن الحوض', sub: 'نحت الأرداف وتوازن عضلات الحوض وتخفيف الشد الأمامي' },
+    fri: { label: 'الجمعة', jsDay: 5, title: '🟣 بيلاتس استشفاء وإطالة القوام', sub: 'تمدد عميق للعمود الفقري والأكتاف بطوبة اليوجا والعصا' },
+    sat: { label: 'السبت', jsDay: 6, title: '🌿 راحة نشطة ومشي خفيف', sub: 'استشفاء لطيف لتجديد الطاقة بدون أي إجهاد' }
+  };
+
+  const SVG_EXERCISES_DB = [
+    // Sunday: Hips, thighs, pelvic floor
+    {
+      id: 'ex-bridge', day: 'sun', name: 'جسر الأرداف بالباند القماشي (Glute Bridge)',
+      tools: ['mat', 'fabric_band'], defaultSec: 45, reps: '3 × 15 تكرار',
+      cue: 'اسحبي السرة للداخل، ارفعي الحوض ببطء مع فتح الركبتين قليلاً ضد الباند القماشي دون تقويس أسفل الظهر.',
+      anim: 'bridge'
+    },
+    {
+      id: 'ex-sidelift', day: 'sun', name: 'إبعاد الساق الجانبي بالباند (Side Leg Lift)',
+      tools: ['mat', 'fabric_band'], defaultSec: 45, reps: '3 × 15 لكل جانب',
+      cue: 'استلقي على جانبكِ بعمود فقري مستقيم، ارفعي الساق العليا ببطء مع شد الورك الجانبي.',
+      anim: 'sidelift'
+    },
+    {
+      id: 'ex-thighmaster', day: 'sun', name: 'ضغط أداة الفخذين وقاع الحوض (Thigh Master)',
+      tools: ['mat', 'thigh_master'], defaultSec: 45, reps: '3 × 20 ضغطة مع ثبات 2 ثانية',
+      cue: 'ضعي الأداة بين الفخذين واضغطي مع الزفير وتفعيل عضلات قاع الحوض بلطف.',
+      anim: 'thighsqueeze'
+    },
+    // Monday: Chest lift & shoulder opening
+    {
+      id: 'ex-chestfly', day: 'mon', name: 'تجميع وفتح الصدر بأثقال 1.5 كجم (Chest Fly)',
+      tools: ['mat', 'dumbbells'], defaultSec: 45, reps: '3 × 15 تكرار',
+      cue: 'استلقي على الفرشة مع ثني خفيف بالمرفقين، افتحي الذراعين واجمعيها فوق الصدر مع الزفير.',
+      anim: 'chestfly'
+    },
+    {
+      id: 'ex-blockopen', day: 'mon', name: 'إطالة الصدر والأكتاف العميقة على طوبة اليوجا',
+      tools: ['mat', 'yoga_block'], defaultSec: 60, reps: 'ثبات هادئ 60 ثانية × 2',
+      cue: 'ضعي طوبة اليوجا أسفل لوحي الكتف، افتحي ذراعيكِ للجانبين وتنفسي بعمق لفتح الصدر.',
+      anim: 'blockopen'
+    },
+    {
+      id: 'ex-stickrot', day: 'mon', name: 'تدوير وفتح الأكتاف بالعصا (Stick Pass-Through)',
+      tools: ['stick'], defaultSec: 45, reps: '3 × 12 حركة بطيئة',
+      cue: 'أمسكي العصا بقبضة واسعة وارفعيها فوق الرأس وخلف الكتفين ببطء لتعديل تحدّب الأكتاف.',
+      anim: 'stickrot'
+    },
+    // Tuesday: Deep core & waist Pilates
+    {
+      id: 'ex-vacuum', day: 'tue', name: 'التنفس البطني العميق / الفاكيوم (Stomach Vacuum)',
+      tools: ['mat'], defaultSec: 30, reps: '4 جولات × 20–30 ثانية',
+      cue: 'أخرجي الهواء تماماً ثم اسحبي البطن للداخل والأعلى مع إبقاء الصدر مرتفعاً والظهر مستقيماً.',
+      anim: 'vacuum'
+    },
+    {
+      id: 'ex-heeltaps', day: 'tue', name: 'لمس الكعبين بيلاتس (Pilates Heel Taps)',
+      tools: ['mat'], defaultSec: 45, reps: '3 × 16 تبادل',
+      cue: 'ثبّتي أسفل الظهر على الفرشة، انزلي بكعب واحد نحو الأرض ببطء مع شد البطن العميق.',
+      anim: 'heeltaps'
+    },
+    {
+      id: 'ex-sticktwist', day: 'tue', name: 'لف الخصر بالعصا (Posture Stick Waist Twist)',
+      tools: ['stick'], defaultSec: 45, reps: '3 × 20 لفة متحكم بها',
+      cue: 'ضعي العصا على الكتفين خلف الرقبة، ثبّتي الحوض ولفّي الجزء العلوي يميناً ويساراً بسلاسة.',
+      anim: 'sticktwist'
+    },
+    // Wednesday: Full sculpt + Face/Neck + Back Reach + Grippers
+    {
+      id: 'ex-bandpull', day: 'wed', name: 'شد الحزام المطاطي للظهر والذراعين (Band Pull-Apart)',
+      tools: ['elastic_band'], defaultSec: 45, reps: '3 × 15 تكرار',
+      cue: 'اسحبي الحزام المطاطي أمام الصدر مع تقريب لوحي الكتف لتقوية الظهر العلوي وشد الذراعين.',
+      anim: 'bandpull'
+    },
+    {
+      id: 'ex-faceneck', day: 'wed', name: 'روتين شد الوجه والرقبة + تحدي الوصول للظهر',
+      tools: ['stick'], defaultSec: 60, reps: '5 دقائق هادئة',
+      cue: 'إطالة جانبي الرقبة ورفع الفك بلطف، ثم إمساك العصا خلف الظهر لتقريب اليدين تدريجياً.',
+      anim: 'stickrot'
+    },
+    {
+      id: 'ex-grippers', day: 'wed', name: 'تقوية القبضة والساعدين بمقابض اليد (Hand Grippers)',
+      tools: ['grippers'], defaultSec: 30, reps: '3 × 15 ضغطة لكل يد',
+      cue: 'اضغطي بمقبض اليد ببطء وثبّتي ثانية واحدة لتقوية الساعدين ودعم تمارين الأثقال.',
+      anim: 'grippers'
+    },
+    // Thursday: Lower body & pelvic balance
+    {
+      id: 'ex-squatband', day: 'thu', name: 'سكوات بالباند القماشي (Banded Squat)',
+      tools: ['fabric_band'], defaultSec: 45, reps: '3 × 15 تكرار',
+      cue: 'ضعي الباند فوق الركبتين، انزلي بالحوض للخلف مع دفع الركبتين للخارج وصدر مرفوع.',
+      anim: 'squat'
+    },
+    {
+      id: 'ex-clamshell', day: 'thu', name: 'تمرين الصدفة لنحت الورك (Clamshell)',
+      tools: ['mat', 'fabric_band'], defaultSec: 45, reps: '3 × 15 لكل جانب',
+      cue: 'استلقي على جانبكِ مع ثني الركبتين وافتحي الركبة العليا مثل الصدفة دون ميلان الحوض للخلف.',
+      anim: 'sidelift'
+    },
+    {
+      id: 'ex-hipstretch', day: 'thu', name: 'إطالة عضلة الحوض الأمامية (Hip Flexor Stretch)',
+      tools: ['mat', 'yoga_block'], defaultSec: 45, reps: '45 ثانية لكل جانب',
+      cue: 'ارتكزي بركبة على الفرشة وسندي يدكِ على طوبة اليوجا، ادفعي الحوض للأمام بلطف لتعديل ميلان الحوض.',
+      anim: 'hipstretch'
+    },
+    // Friday: Restorative Pilates & Posture
+    {
+      id: 'ex-catcow', day: 'fri', name: 'تمدد العمود الفقري بيلاتس (Cat-Cow + Child Pose)',
+      tools: ['mat'], defaultSec: 60, reps: 'حركة بطيئة مع التنفس',
+      cue: 'قوّسي وافردي العمود الفقري بسلاسة مع الشهيق والزفير لفك شد الظهر والحوض.',
+      anim: 'bridge'
+    },
+    {
+      id: 'ex-blockrest', day: 'fri', name: 'فتح الأكتاف وإطالة القوام بالطوبة والعصا',
+      tools: ['mat', 'yoga_block', 'stick'], defaultSec: 60, reps: 'جولتان مريحتان',
+      cue: 'إطالة هادئة للصدر والأكتاف على الطوبة متبوعة بتدوير خفيف بالعصا.',
+      anim: 'blockopen'
+    },
+    // Saturday: Active recovery
+    {
+      id: 'ex-walklight', day: 'sat', name: 'مشي منزلي خفيف وتنفس استشفائي',
+      tools: [], defaultSec: 60, reps: '10–15 دقيقة لطيفة',
+      cue: 'مشي هادئ في المكان مع تحريك الذراعين وتنفس عميق لتنشيط الدورة الدموية بدون إجهاد.',
+      anim: 'walk'
+    }
+  ];
+
+  const GENTLE_CYCLE_EXERCISES = [
+    {
+      id: 'ex-cycle-1', day: 'cycle', name: 'إطالة القطة والطفل لتخفيف تقلصات الدورة',
+      tools: ['mat'], defaultSec: 60, reps: 'تنفس بطيء ومريح',
+      cue: 'حركة لطيفة جداً على الفرشة لإرخاء أسفل الظهر والحوض أثناء أول 3 أيام من الدورة 🌸',
+      anim: 'bridge'
+    },
+    {
+      id: 'ex-cycle-2', day: 'cycle', name: 'فتح الصدر الهادئ على طوبة اليوجا',
+      tools: ['mat', 'yoga_block'], defaultSec: 60, reps: 'ثبات مريح 60 ثانية',
+      cue: 'استرخاء عميق للصدر والأكتاف مع تنفس بطني هادئ بدون أي ضغط على البطن.',
+      anim: 'blockopen'
+    },
+    {
+      id: 'ex-cycle-3', day: 'cycle', name: 'مشي منزلي خفيف جداً أو إطالة الرقبة',
+      tools: [], defaultSec: 45, reps: '5–10 دقائق حسب طاقتكِ',
+      cue: 'حركة ناعمة تنشط الدورة الدموية وتخفف التوتر بلطف وبدون أي إجهاد 🤍',
+      anim: 'walk'
+    }
+  ];
+
+  const buildExerciseSvg = (animType) => {
+    // Lightweight, 100% offline CSS-animated SVG diagrams showing spine/pelvis/tool posture
+    const commonStart = '<svg class="ex-svg-anim" viewBox="0 0 180 110" aria-hidden="true">';
+    const matLine = '<rect x="14" y="92" width="152" height="6" rx="3" fill="rgba(107,184,156,0.35)"/>';
+    switch (animType) {
+      case 'bridge':
+        return `${commonStart}${matLine}
+          <g class="anim-bridge-pelvis">
+            <circle cx="36" cy="82" r="8" fill="#e8b4bc"/>
+            <line x1="44" y1="84" x2="96" y2="62" stroke="#7d6b8a" stroke-width="6" stroke-linecap="round"/>
+            <line x1="96" y1="62" x2="124" y2="86" stroke="#7d6b8a" stroke-width="6" stroke-linecap="round"/>
+            <rect x="92" y="57" width="14" height="10" rx="4" fill="#d48aa8" opacity="0.85"/>
+          </g>
+          <text x="90" y="20" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.7">رفع الحوض + ثبات العمود الفقري</text>
+        </svg>`;
+      case 'sidelift':
+        return `${commonStart}${matLine}
+          <circle cx="34" cy="78" r="8" fill="#e8b4bc"/>
+          <line x1="42" y1="80" x2="92" y2="82" stroke="#7d6b8a" stroke-width="6" stroke-linecap="round"/>
+          <line x1="92" y1="82" x2="144" y2="84" stroke="#9e92ab" stroke-width="5" stroke-linecap="round"/>
+          <g class="anim-leg-lift">
+            <line x1="92" y1="80" x2="142" y2="54" stroke="#6bb89c" stroke-width="5.5" stroke-linecap="round"/>
+            <rect x="108" y="64" width="12" height="14" rx="3" fill="#d48aa8" opacity="0.8"/>
+          </g>
+          <text x="90" y="20" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.7">رفع جانبي متحكم به بالباند</text>
+        </svg>`;
+      case 'thighsqueeze':
+        return `${commonStart}${matLine}
+          <circle cx="90" cy="24" r="9" fill="#e8b4bc"/>
+          <line x1="90" y1="33" x2="90" y2="66" stroke="#7d6b8a" stroke-width="6" stroke-linecap="round"/>
+          <g class="anim-squeeze-l"><line x1="88" y1="66" x2="64" y2="90" stroke="#7d6b8a" stroke-width="5.5" stroke-linecap="round"/></g>
+          <g class="anim-squeeze-r"><line x1="92" y1="66" x2="116" y2="90" stroke="#7d6b8a" stroke-width="5.5" stroke-linecap="round"/></g>
+          <path class="anim-butterfly" d="M78 76 Q90 68 102 76 Q90 84 78 76 Z" fill="#b48bc7" opacity="0.9"/>
+          <text x="90" y="106" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.7">ضغط الفخذين + قاع الحوض</text>
+        </svg>`;
+      case 'chestfly':
+        return `${commonStart}${matLine}
+          <circle cx="90" cy="76" r="8" fill="#e8b4bc"/>
+          <ellipse cx="90" cy="84" rx="22" ry="7" fill="#7d6b8a"/>
+          <g class="anim-fly-l">
+            <line x1="72" y1="80" x2="46" y2="48" stroke="#6bb89c" stroke-width="5" stroke-linecap="round"/>
+            <rect x="38" y="42" width="14" height="6" rx="3" fill="#d4af37"/>
+          </g>
+          <g class="anim-fly-r">
+            <line x1="108" y1="80" x2="134" y2="48" stroke="#6bb89c" stroke-width="5" stroke-linecap="round"/>
+            <rect x="128" y="42" width="14" height="6" rx="3" fill="#d4af37"/>
+          </g>
+          <text x="90" y="20" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.7">تجميع وفتح الصدر (1.5 كجم)</text>
+        </svg>`;
+      case 'blockopen':
+        return `${commonStart}${matLine}
+          <rect x="64" y="78" width="24" height="14" rx="4" fill="#a884c9" opacity="0.9"/>
+          <g class="anim-breathe-chest">
+            <circle cx="44" cy="76" r="8" fill="#e8b4bc"/>
+            <path d="M52 78 Q76 66 106 82 L144 86" fill="none" stroke="#7d6b8a" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <text x="90" y="22" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.7">فتح الصدر والأكتاف على طوبة اليوجا</text>
+        </svg>`;
+      case 'stickrot':
+        return `${commonStart}
+          <circle cx="90" cy="34" r="9" fill="#e8b4bc"/>
+          <line x1="90" y1="43" x2="90" y2="86" stroke="#7d6b8a" stroke-width="6" stroke-linecap="round"/>
+          <g class="anim-stick-arc">
+            <line x1="42" y1="24" x2="138" y2="24" stroke="#d4af37" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="90" y1="50" x2="54" y2="24" stroke="#6bb89c" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="90" y1="50" x2="126" y2="24" stroke="#6bb89c" stroke-width="4.5" stroke-linecap="round"/>
+          </g>
+          <text x="90" y="102" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.7">تدوير الأكتاف بالعصا</text>
+        </svg>`;
+      case 'vacuum':
+        return `${commonStart}
+          <circle cx="90" cy="24" r="9" fill="#e8b4bc"/>
+          <line x1="90" y1="33" x2="90" y2="84" stroke="#7d6b8a" stroke-width="6" stroke-linecap="round"/>
+          <ellipse class="anim-vacuum-core" cx="90" cy="60" rx="18" ry="12" fill="rgba(107,184,156,0.35)" stroke="#6bb89c" stroke-width="2.5"/>
+          <text x="90" y="102" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.7">سحب البطن العميق للداخل (الفاكيوم)</text>
+        </svg>`;
+      case 'heeltaps':
+        return `${commonStart}${matLine}
+          <circle cx="34" cy="82" r="8" fill="#e8b4bc"/>
+          <line x1="42" y1="84" x2="96" y2="84" stroke="#7d6b8a" stroke-width="6" stroke-linecap="round"/>
+          <g class="anim-heel-tap">
+            <path d="M96 84 L112 58 L136 66" fill="none" stroke="#6bb89c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <text x="90" y="22" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.7">لمس الكعبين مع ثبات أسفل الظهر</text>
+        </svg>`;
+      case 'sticktwist':
+        return `${commonStart}
+          <circle cx="90" cy="28" r="9" fill="#e8b4bc"/>
+          <line x1="90" y1="37" x2="90" y2="86" stroke="#7d6b8a" stroke-width="6" stroke-linecap="round"/>
+          <g class="anim-waist-twist">
+            <line x1="44" y1="46" x2="136" y2="46" stroke="#d4af37" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <text x="90" y="102" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.7">لف الخصر بالعصا + ثبات الحوض</text>
+        </svg>`;
+      case 'bandpull':
+        return `${commonStart}
+          <circle cx="90" cy="28" r="9" fill="#e8b4bc"/>
+          <line x1="90" y1="37" x2="90" y2="86" stroke="#7d6b8a" stroke-width="6" stroke-linecap="round"/>
+          <g class="anim-band-pull">
+            <line x1="46" y1="54" x2="134" y2="54" stroke="#e08496" stroke-width="4.5" stroke-dasharray="6 3" stroke-linecap="round"/>
+            <circle cx="46" cy="54" r="4.5" fill="#6bb89c"/>
+            <circle cx="134" cy="54" r="4.5" fill="#6bb89c"/>
+          </g>
+          <text x="90" y="102" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.7">شد الحزام المطاطي لتقوية الظهر</text>
+        </svg>`;
+      case 'squat':
+        return `${commonStart}${matLine}
+          <g class="anim-squat-body">
+            <circle cx="88" cy="26" r="8.5" fill="#e8b4bc"/>
+            <path d="M88 35 L78 62 L102 72 L96 90" fill="none" stroke="#7d6b8a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="88" y="65" width="14" height="8" rx="3" fill="#d48aa8" opacity="0.85"/>
+          </g>
+          <text x="90" y="16" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.7">سكوات بالباند القماشي</text>
+        </svg>`;
+      case 'hipstretch':
+        return `${commonStart}${matLine}
+          <rect x="116" y="76" width="16" height="16" rx="3" fill="#a884c9" opacity="0.85"/>
+          <g class="anim-hip-lunge">
+            <circle cx="92" cy="34" r="8.5" fill="#e8b4bc"/>
+            <path d="M92 43 L92 68 L116 68 L116 90 M92 68 L62 90" fill="none" stroke="#7d6b8a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <text x="90" y="18" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.7">إطالة عضلة الحوض الأمامية</text>
+        </svg>`;
+      case 'grippers':
+        return `${commonStart}
+          <g class="anim-gripper">
+            <path d="M70 76 L90 36 L110 76" fill="none" stroke="#d4af37" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="90" cy="36" r="7" fill="#6bb89c"/>
+          </g>
+          <text x="90" y="98" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.7">ضغط مقبض اليد لتقوية الساعد</text>
+        </svg>`;
+      default:
+        return `${commonStart}${matLine}
+          <g class="anim-walk-body">
+            <circle cx="90" cy="24" r="8.5" fill="#e8b4bc"/>
+            <line x1="90" y1="33" x2="90" y2="64" stroke="#7d6b8a" stroke-width="6" stroke-linecap="round"/>
+            <line x1="90" y1="64" x2="76" y2="90" stroke="#6bb89c" stroke-width="5" stroke-linecap="round"/>
+            <line x1="90" y1="64" x2="106" y2="88" stroke="#7d6b8a" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <text x="90" y="106" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.7">حركة ومشي استشفائي لطيف</text>
+        </svg>`;
+    }
+  };
+
+  let activeExerciseTimers = {}; // { [exId]: { remaining, duration, intervalId } }
+  let funCardioTimerSec = 0;
+  let funCardioIntervalId = null;
+  let pendingWatchPhotoDataUrl = '';
+
+  const getCycleDayNumber = () => {
+    const lp = App.state.health && App.state.health.lastPeriodDate;
+    if (!lp) return null;
+    const start = new Date(`${lp}T00:00:00`);
+    const now = new Date(`${todayISO()}T00:00:00`);
+    if (Number.isNaN(start.getTime())) return null;
+    const diff = Math.floor((now.getTime() - start.getTime()) / 86400000);
+    if (diff < 0) return null;
+    const len = Math.max(21, Math.min(40, Number(App.state.health.cycleLength) || 28));
+    return (diff % len) + 1;
+  };
+
+  const ensureFitnessHubState = () => {
+    if (!App.state.fitness) App.state.fitness = defaultState().fitness;
+    const f = App.state.fitness;
+    const def = defaultState().fitness;
+    if (!f.eventCountdown || typeof f.eventCountdown !== 'object') f.eventCountdown = { name: '', date: '' };
+    if (!Array.isArray(f.homeEquipment) || !f.homeEquipment.length) f.homeEquipment = def.homeEquipment.map((x) => ({ ...x }));
+    if (!f.completedExercises || typeof f.completedExercises !== 'object') f.completedExercises = {};
+    if (!Array.isArray(f.funCardioVideos)) f.funCardioVideos = def.funCardioVideos.map((x) => ({ ...x }));
+    if (!Array.isArray(f.fatBurnHabits) || !f.fatBurnHabits.length) f.fatBurnHabits = def.fatBurnHabits.map((x) => ({ ...x }));
+    if (!Array.isArray(f.watchLogs)) f.watchLogs = [];
+    return f;
+  };
+
+  const renderEventCountdown = () => {
+    const disp = $('#eventCountdownDisplay');
+    if (!disp) return;
+    const f = ensureFitnessHubState();
+    const ec = f.eventCountdown;
+    if ($('#eventCountdownNameInput') && document.activeElement !== $('#eventCountdownNameInput')) {
+      $('#eventCountdownNameInput').value = ec.name || '';
+    }
+    if ($('#eventCountdownDateInput') && document.activeElement !== $('#eventCountdownDateInput')) {
+      $('#eventCountdownDateInput').value = ec.date || '';
+    }
+    const alert21 = $('#eventCountdownAlert21');
+    if (!ec.date) {
+      disp.innerHTML = '<div class="text-muted" style="font-size:0.84rem; text-align:center;">أدخلي اسم وتاريخ مناسبتكِ القادمة لبدء العدّ التنازلي والتنبيه الذكي للقياسات ✨</div>';
+      if ($('#eventCountdownBadge')) $('#eventCountdownBadge').textContent = 'حدّدي مناسبتكِ ✨';
+      if (alert21) alert21.classList.add('hidden');
+      return;
+    }
+    const target = new Date(`${ec.date}T00:00:00`);
+    const today = new Date(`${todayISO()}T00:00:00`);
+    const daysLeft = Math.round((target.getTime() - today.getTime()) / 86400000);
+    const weeksLeft = (Math.max(0, daysLeft) / 7).toFixed(1);
+    const title = ec.name || 'المناسبة القادمة';
+
+    if (daysLeft < 0) {
+      if ($('#eventCountdownBadge')) $('#eventCountdownBadge').textContent = 'انتهت المناسبة 🤍';
+      disp.innerHTML = `<div class="flex-between"><strong>🎉 ${escapeHtml(title)}</strong><span class="text-muted">مضى عليها ${Math.abs(daysLeft)} يوم</span></div>`;
+      if (alert21) alert21.classList.add('hidden');
+      return;
+    }
+
+    if ($('#eventCountdownBadge')) $('#eventCountdownBadge').textContent = daysLeft === 0 ? 'اليوم 🎉' : `متبقي ${daysLeft} يوم`;
+    disp.innerHTML = `
+      <div class="event-cd-stats">
+        <div>
+          <strong style="font-size:0.98rem;">✨ ${escapeHtml(title)}</strong>
+          <div class="text-muted" style="font-size:0.78rem;">التاريخ: ${escapeHtml(ec.date)}</div>
+        </div>
+        <div class="event-cd-nums">
+          <div class="event-cd-pill"><strong>${daysLeft}</strong><span>يوم</span></div>
+          <div class="event-cd-pill"><strong>${weeksLeft}</strong><span>أسبوع</span></div>
+        </div>
+      </div>`;
+
+    if (alert21) {
+      const inWindow = daysLeft >= 21 && daysLeft <= 28;
+      alert21.classList.toggle('hidden', !inWindow);
+      if (inWindow) {
+        alert21.innerHTML = `
+          <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+            <div>
+              <strong>📏👗 تنبيه ذهبي (${daysLeft} يوماً على «${escapeHtml(title)}»):</strong>
+              <div style="font-size:0.81rem; margin-top:2px;">حان وقت <strong>أخذ القياسات الجديدة وطلب أوتفيت المناسبة + جرد الملابس</strong> لتصلكِ براحة تامة!</div>
+            </div>
+            <div class="flex-gap">
+              <button type="button" class="btn btn-sm btn-gold" data-goto="health" data-goto-subtab="inbody">📏 قياس InBody</button>
+              <button type="button" class="btn btn-sm btn-mint" data-goto="kitchen" data-goto-subtab="groceries">🛒 المقاضي</button>
+            </div>
+          </div>`;
+      }
+    }
+  };
+
+  const renderFatBurnHabits = () => {
+    const list = $('#fatBurnHabitsList');
+    if (!list) return;
+    const f = ensureFitnessHubState();
+    if (!f.fatBurnHabits.some((h) => h && h.phase)) {
+      f.fatBurnHabits = defaultState().fitness.fatBurnHabits.map((h) => ({ ...h }));
+    }
+    const today = todayISO();
+    const doneCnt = f.fatBurnHabits.filter((h) => h.doneDate === today).length;
+    if ($('#fatBurnHabitsBadge')) {
+      $('#fatBurnHabitsBadge').textContent = `${doneCnt} / ${f.fatBurnHabits.length} اليوم`;
+    }
+
+    const phasesMeta = [
+      { key: 'pre', title: '⏱️ قبل التمرين (بـ 30–60 دقيقة)', cls: 'phase-pre' },
+      { key: 'during', title: '🔥 أثناء التمرين', cls: 'phase-during' },
+      { key: 'post', title: '✨ بعد التمرين (خلال 30–60 دقيقة)', cls: 'phase-post' }
+    ];
+
+    list.innerHTML = phasesMeta.map((ph) => {
+      const items = f.fatBurnHabits.filter((h) => (h.phase || 'pre') === ph.key);
+      return `
+        <div class="workout-phase-group ${ph.cls}">
+          <div class="workout-phase-title">${ph.title}</div>
+          <div class="check-list">
+            ${items.map((h) => {
+              const done = h.doneDate === today;
+              return `
+                <div class="check-item ${done ? 'checked' : ''}" data-fbh-toggle="${escapeHtml(h.id)}" style="cursor:pointer;">
+                  <div class="check-left">
+                    <span class="custom-check">${done ? '✓' : ''}</span>
+                    <span class="check-text">${escapeHtml(h.text)}</span>
+                  </div>
+                  <span class="badge ${done ? 'badge-mint' : ''}" style="font-size:0.7rem;">${done ? 'تم ✓' : 'اليوم'}</span>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }).join('');
+  };
+
+  // v64-C: Smart Electrolyte Drink Mixer
+  const formatScaledNum = (val) => {
+    const rounded = Math.round(val * 100) / 100;
+    return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2).replace(/\.?0+$/, '');
+  };
+
+  const buildElectrolyteFormula = (ml, includeHoney) => {
+    const safeMl = Math.max(100, Math.min(3000, Number(ml) || 500));
+    const ratio = safeMl / 500;
+    const saltGrams = formatScaledNum(0.5 * ratio);
+    const herbsTsp = formatScaledNum(1 * ratio);
+    const lemonMl = Math.round(15 * ratio);
+    const lemonHalf = formatScaledNum(0.5 * ratio);
+    const orangeMl = Math.round(30 * ratio);
+    const honeyTsp = formatScaledNum(0.5 * ratio);
+    return {
+      ml: safeMl,
+      includeHoney: Boolean(includeHoney),
+      items: [
+        {
+          icon: '🧂',
+          title: 'الملح (تعويض الصوديوم والمعادن)',
+          amount: `~${saltGrams} جم ملح خشن بحري أو صخري/هيمالايا (${ratio === 1 ? 'أقل من ⅛ ملعقة صغيرة' : `${formatScaledNum(0.12 * ratio)} ملعقة صغيرة`})`,
+          tip: 'يُذاب أولاً في قليل من الماء الدافئ لضمان ذوبان الحبيبات الخشنة.',
+          alts: 'البدائل: ملح هيمالايا ناعم أو ملح بحري ناعم.'
+        },
+        {
+          icon: '🌿',
+          title: 'الأعشاب المنعشة (فتح النفس وتهدئة المعدة)',
+          amount: `${herbsTsp} ملعقة صغيرة خليط النعناع المجفف + الحبق الجبلي`,
+          tip: 'تُنقع في قليل من الماء الدافئ لمدة 5 دقائق وتُصفّى قبل إضافتها للماء البارد.',
+          alts: 'البدائل: أوراق نعناع طازجة، شرائح خيار، أو شرائح زنجبيل طازج.'
+        },
+        {
+          icon: '🍋',
+          title: 'الحمضيات (تعويض البوتاسيوم)',
+          amount: `عصير ${lemonHalf} ليمونة طازجة (~${lemonMl} مل)`,
+          tip: 'يعزز امتصاص المعادن ويعطي انتعاشاً فورياً أثناء التمرين.',
+          alts: `البدائل: عصير برتقال طازج (${orangeMl} مل)، رشة كركديه بارد، أو ماء جوز الهند الطبيعي.`
+        },
+        {
+          icon: '🍯',
+          title: 'الطاقة السريعة (اختياري للزومبا والتعرق العالي)',
+          amount: includeHoney ? `${honeyTsp} ملعقة صغيرة عسل طبيعي` : `بدون مُحلّي (أو ${honeyTsp} م.ص عسل عند التعرق العالي)`,
+          tip: includeHoney ? 'مفعّل — مثالي لحصص الزومبا والكارديو الطويل.' : 'مناسب للتمارين الخفيفة والمشي المنزلي بدون سعرات إضافية.',
+          alts: 'البدائل: بدون مُحلّي للتمارين الخفيفة، أو قطرة ستيفيا.'
+        }
+      ]
+    };
+  };
+
+  const renderElectrolyteMixer = () => {
+    const grid = $('#electrolyteIngredientsGrid');
+    if (!grid) return;
+    const f = ensureFitnessHubState();
+    const ml = Math.max(100, Math.min(3000, Number(f.electrolyteBottleMl) || 500));
+    const includeHoney = Boolean(f.electrolyteIncludeHoney);
+
+    $$('#electrolyteSizePresets [data-bottle-ml]').forEach((btn) => {
+      btn.classList.toggle('active-state', Number(btn.dataset.bottleMl) === ml);
+    });
+    if ($('#electrolyteCustomMlInput') && document.activeElement !== $('#electrolyteCustomMlInput')) {
+      $('#electrolyteCustomMlInput').value = String(ml);
+    }
+    if ($('#electrolyteHoneyToggle')) {
+      $('#electrolyteHoneyToggle').checked = includeHoney;
+    }
+
+    const formula = buildElectrolyteFormula(ml, includeHoney);
+    grid.innerHTML = formula.items.map((it) => `
+      <div class="electrolyte-ing-card glass-card-inner">
+        <div class="flex-gap" style="align-items:flex-start; gap:8px;">
+          <span class="electrolyte-ing-icon">${it.icon}</span>
+          <div>
+            <strong style="font-size:0.88rem;">${escapeHtml(it.title)}</strong>
+            <div class="electrolyte-amount">${escapeHtml(it.amount)}</div>
+          </div>
+        </div>
+        <div class="electrolyte-tip">💡 ${escapeHtml(it.tip)}</div>
+        <div class="electrolyte-alts text-muted">🔄 ${escapeHtml(it.alts)}</div>
+      </div>`).join('');
+  };
+
+  // v64-C: 4-Stage Push-up & Plank Progression Ladder
+  const PUSHUP_LADDER = [
+    { lvl: 1, title: 'المستوى 1: بوش أب على الحائط', desc: 'وقوفاً بزاوية مائلة مع شد البطن — 3 × 12 تكرار' },
+    { lvl: 2, title: 'المستوى 2: بوش أب على حافة مرتفعة', desc: 'حافة الكنب أو السرير الثابتة — 3 × 10–12 تكرار' },
+    { lvl: 3, title: 'المستوى 3: بوش أب على الركبتين فوق الفرشة', desc: 'نزول متحكم به وزفير عند الدفع — 3 × 10 تكرار' },
+    { lvl: 4, title: 'المستوى 4: البوش أب الكامل', desc: 'جسم مستقيم بالكامل من الرأس للكعبين — 3 × 8–12 تكرار' }
+  ];
+
+  const PLANK_LADDER = [
+    { lvl: 1, title: 'المستوى 1: بلانك مرتفع', desc: 'اليدين على حافة الكنب/السرير والقدمين على الأرض — 15–20 ثانية' },
+    { lvl: 2, title: 'المستوى 2: بلانك على الركبتين والساعدين', desc: 'فوق الفرشة مع سحب السرة للداخل — 20 ثانية' },
+    { lvl: 3, title: 'المستوى 3: بلانك كامل متقطع', desc: '15 ثانية تمرين + 15 ثانية راحة × 3 جولات' },
+    { lvl: 4, title: 'المستوى 4: بلانك كامل متواصل', desc: 'ثبات متواصل 30+ ثانية مع تنفس منتظم' }
+  ];
+
+  const renderPushupPlankLadder = () => {
+    const pushBox = $('#pushupLadderSteps');
+    const plankBox = $('#plankLadderSteps');
+    if (!pushBox || !plankBox) return;
+    const f = ensureFitnessHubState();
+    const pLvl = [1, 2, 3, 4].includes(Number(f.pushupLevel)) ? Number(f.pushupLevel) : 1;
+    const plLvl = [1, 2, 3, 4].includes(Number(f.plankLevel)) ? Number(f.plankLevel) : 1;
+
+    if ($('#progressionLadderBadge')) $('#progressionLadderBadge').textContent = `البوش أب: م${pLvl} • البلانك: م${plLvl}`;
+    if ($('#pushupLevelBadge')) $('#pushupLevelBadge').textContent = `المستوى ${pLvl} / 4`;
+    if ($('#plankLevelBadge')) $('#plankLevelBadge').textContent = `المستوى ${plLvl} / 4`;
+    if ($('#pushupProgressBar')) $('#pushupProgressBar').style.width = `${pLvl * 25}%`;
+    if ($('#plankProgressBar')) $('#plankProgressBar').style.width = `${plLvl * 25}%`;
+
+    const renderSteps = (steps, currentLvl, attrName) => steps.map((st) => {
+      const isCurrent = st.lvl === currentLvl;
+      const isPassed = st.lvl < currentLvl;
+      return `
+        <button type="button" class="progression-step-btn ${isCurrent ? 'is-current' : ''} ${isPassed ? 'is-passed' : ''}" ${attrName}="${st.lvl}">
+          <span class="prog-step-num">${isPassed ? '✓' : st.lvl}</span>
+          <span class="prog-step-body">
+            <strong>${escapeHtml(st.title)}</strong>
+            <small>${escapeHtml(st.desc)}</small>
+          </span>
+          ${isCurrent ? '<span class="badge badge-gold" style="font-size:0.68rem;">مستواكِ الحالي</span>' : ''}
+        </button>`;
+    }).join('');
+
+    pushBox.innerHTML = renderSteps(PUSHUP_LADDER, pLvl, 'data-pushup-lvl');
+    plankBox.innerHTML = renderSteps(PLANK_LADDER, plLvl, 'data-plank-lvl');
+  };
+
+  const renderHomeEquipment = () => {
+    const box = $('#homeEquipmentChips');
+    if (!box) return;
+    const f = ensureFitnessHubState();
+    const enabledCount = f.homeEquipment.filter((e) => e.enabled).length;
+    if ($('#homeEquipmentCountBadge')) {
+      $('#homeEquipmentCountBadge').textContent = `${enabledCount} / ${f.homeEquipment.length} مفعّلة`;
+    }
+    box.innerHTML = f.homeEquipment.map((eq) => `
+      <button type="button" class="equipment-chip ${eq.enabled ? 'active' : ''}" data-eq-toggle="${escapeHtml(eq.id)}" aria-pressed="${eq.enabled ? 'true' : 'false'}">
+        <span class="eq-icon">${escapeHtml(eq.icon || '🏋️‍♀️')}</span>
+        <span class="eq-name">${escapeHtml(eq.name)}</span>
+        <span class="eq-state">${eq.enabled ? '✓' : '—'}</span>
+      </button>
+    `).join('');
+  };
+
+  const renderSvgWorkoutLibrary = () => {
+    const grid = $('#svgExercisesGrid');
+    if (!grid) return;
+    const f = ensureFitnessHubState();
+    const today = todayISO();
+    const todayJs = new Date().getDay();
+    const dayKeys = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+    const todayKey = dayKeys[todayJs] || 'sun';
+    const selectedDay = f.selectedWorkoutDay && WORKOUT_DAY_META[f.selectedWorkoutDay] ? f.selectedWorkoutDay : todayKey;
+
+    $$('#workoutDaysBar [data-wday]').forEach((btn) => {
+      const isSel = btn.dataset.wday === selectedDay;
+      const isT = btn.dataset.wday === todayKey;
+      btn.classList.toggle('active-state', isSel);
+      btn.classList.toggle('is-today-pill', isT);
+    });
+
+    const cycleDay = getCycleDayNumber();
+    const isPeriodGentle = cycleDay !== null && cycleDay >= 1 && cycleDay <= 3 && selectedDay === todayKey;
+    const cycleNotice = $('#svgWorkoutCycleNotice');
+    if (cycleNotice) {
+      cycleNotice.classList.toggle('hidden', !isPeriodGentle);
+      if (isPeriodGentle) {
+        cycleNotice.innerHTML = `🌸 <strong>اليوم ${cycleDay} من الدورة الشهرية:</strong> تم تكييف جدول اليوم تلقائياً إلى إطالات لطيفة واستشفاء هادئ بدون أي إجهاد 🤍`;
+      }
+    }
+
+    const enabledTools = new Set(f.homeEquipment.filter((e) => e.enabled).map((e) => e.id));
+    const toolNameMap = new Map(f.homeEquipment.map((e) => [e.id, `${e.icon || ''} ${e.name}`]));
+
+    const rawList = isPeriodGentle
+      ? GENTLE_CYCLE_EXERCISES
+      : SVG_EXERCISES_DB.filter((ex) => ex.day === selectedDay);
+
+    const compatible = rawList.filter((ex) => !ex.tools.length || ex.tools.every((t) => enabledTools.has(t)));
+    const hiddenByTools = rawList.length - compatible.length;
+
+    const meta = WORKOUT_DAY_META[selectedDay];
+    if ($('#workoutDayHeaderBanner')) {
+      $('#workoutDayHeaderBanner').innerHTML = `
+        <div class="flex-between" style="flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong>${isPeriodGentle ? '🌸 تكييف أيام الدورة (إطالات لطيفة)' : meta.title}</strong>
+            <div class="text-muted" style="font-size:0.8rem;">${isPeriodGentle ? 'حركات ناعمة لإرخاء الحوض وأسفل الظهر وتخفيف التقلصات' : meta.sub}</div>
+          </div>
+          ${hiddenByTools > 0 ? `<span class="badge badge-peach">تم إخفاء ${hiddenByTools} تمرين لعدم تفعيل أداته</span>` : '<span class="badge badge-mint">متوافق مع أدواتكِ المفعّلة ✓</span>'}
+        </div>`;
+    }
+
+    const doneCount = compatible.filter((ex) => Boolean(f.completedExercises[`${today}|${ex.id}`])).length;
+    if ($('#svgWorkoutProgressBadge')) {
+      $('#svgWorkoutProgressBadge').textContent = `${doneCount} / ${compatible.length} منجز اليوم`;
+    }
+
+    if (!compatible.length) {
+      grid.innerHTML = '<div class="glass-card-inner text-muted" style="grid-column:1/-1; text-align:center; padding:18px;">فعّلي الأدوات المطلوبة من «مدير أدواتكِ المنزلية» أعلاه لعرض تمارين هذا اليوم ✨</div>';
+      return;
+    }
+
+    grid.innerHTML = compatible.map((ex) => {
+      const done = Boolean(f.completedExercises[`${today}|${ex.id}`]);
+      const tState = activeExerciseTimers[ex.id];
+      const shownSec = tState ? tState.remaining : ex.defaultSec;
+      const isRunning = Boolean(tState && tState.intervalId);
+      const toolsChips = ex.tools.length
+        ? ex.tools.map((tid) => `<span class="ex-tool-pill">${escapeHtml((toolNameMap.get(tid) || tid).split('(')[0].trim())}</span>`).join('')
+        : '<span class="ex-tool-pill">🌿 بدون أدوات</span>';
+
+      return `
+        <div class="svg-ex-card glass-card-inner ${done ? 'is-done' : ''}" data-ex-card="${escapeHtml(ex.id)}">
+          <div class="svg-ex-visual">
+            ${buildExerciseSvg(ex.anim)}
+          </div>
+          <div class="svg-ex-body">
+            <div class="flex-between" style="align-items:flex-start; gap:6px;">
+              <strong class="svg-ex-title">${escapeHtml(ex.name)}</strong>
+              <span class="badge badge-sky" style="font-size:0.7rem; white-space:nowrap;">${escapeHtml(ex.reps)}</span>
+            </div>
+            <p class="svg-ex-cue">${escapeHtml(ex.cue)}</p>
+            <div class="ex-tools-row">${toolsChips}</div>
+            <div class="ex-timer-bar">
+              <div class="ex-timer-presets">
+                <button type="button" class="btn btn-sm ex-preset-btn" data-ex-preset="${escapeHtml(ex.id)}|30">30ث</button>
+                <button type="button" class="btn btn-sm ex-preset-btn" data-ex-preset="${escapeHtml(ex.id)}|45">45ث</button>
+                <button type="button" class="btn btn-sm ex-preset-btn" data-ex-preset="${escapeHtml(ex.id)}|60">60ث</button>
+              </div>
+              <div class="flex-gap" style="gap:5px;">
+                <span class="timer-pill" id="exTimerDisp-${escapeHtml(ex.id)}">${formatTimer(shownSec)}</span>
+                <button type="button" class="btn btn-sm btn-sky" data-ex-timer-toggle="${escapeHtml(ex.id)}|${ex.defaultSec}">${isRunning ? '⏸️' : '▶'}</button>
+                <button type="button" class="btn btn-sm ${done ? 'btn-mint active-state' : 'btn-gold'}" data-ex-done="${escapeHtml(ex.id)}">${done ? '✓ منجز' : 'تم الإنجاز ✓'}</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  };
+
+  const renderFunCardio = () => {
+    const list = $('#funCardioList');
+    if (!list) return;
+    const f = ensureFitnessHubState();
+    list.innerHTML = f.funCardioVideos.length
+      ? f.funCardioVideos.map((v) => `
+          <div class="check-item fun-cardio-row">
+            <div style="flex:1 1 160px;">
+              <strong>${escapeHtml(v.title)}</strong>
+              <div class="flex-gap mt-4">
+                <span class="badge badge-plum" style="font-size:0.7rem;">${escapeHtml(v.category || 'كارديو')}</span>
+                <span class="badge badge-sky" style="font-size:0.7rem;">⏱️ ${Number(v.durationMin) || 15} د</span>
+              </div>
+            </div>
+            <div class="flex-gap">
+              ${v.url ? `<a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-mint">▶ تشغيل ↗</a>` : ''}
+              <button type="button" class="btn btn-sm" data-fc-del="${escapeHtml(v.id)}" title="حذف">✕</button>
+            </div>
+          </div>`).join('')
+      : '<div class="text-muted" style="font-size:0.82rem;">أضيفي روابط حصص الزومبا والرقص والمشي المنزلي المفضلة لديكِ 💃</div>';
+  };
+
+  const renderWatchLogs = () => {
+    const list = $('#watchLogsList');
+    if (!list) return;
+    const f = ensureFitnessHubState();
+    const logs = f.watchLogs || [];
+    const totalMins = logs.reduce((s, l) => s + (Number(l.minutes) || 0), 0);
+    const totalCal = logs.reduce((s, l) => s + (Number(l.calories) || 0), 0);
+    if ($('#watchLogsSummaryBadge')) {
+      $('#watchLogsSummaryBadge').textContent = `${logs.length} جلسات • ${totalMins} د • ${totalCal} سعرة`;
+    }
+    list.innerHTML = logs.length
+      ? logs.slice(0, 12).map((l) => `
+          <div class="watch-log-card glass-card-inner">
+            ${l.photoDataUrl ? `<img src="${l.photoDataUrl}" alt="نتيجة الساعة" class="watch-log-thumb" loading="lazy" />` : '<div class="watch-log-thumb watch-log-noimg">⌚</div>'}
+            <div style="flex:1 1 140px;">
+              <div class="flex-between">
+                <strong>${escapeHtml(l.type || 'تمرين')}</strong>
+                <button type="button" class="btn btn-sm" data-watch-del="${escapeHtml(l.id)}" title="حذف">✕</button>
+              </div>
+              <div class="text-muted" style="font-size:0.75rem;">📅 ${escapeHtml(l.date || '')}</div>
+              <div class="flex-gap mt-4">
+                <span class="badge badge-sky" style="font-size:0.72rem;">⏱️ ${Number(l.minutes) || 0} دقيقة</span>
+                <span class="badge badge-peach" style="font-size:0.72rem;">🔥 ${Number(l.calories) || 0} سعرة</span>
+              </div>
+            </div>
+          </div>`).join('')
+      : '<div class="text-muted" style="font-size:0.82rem; text-align:center; padding:8px;">لم توثّقي نشاطاً من الساعة بعد — أرفقي لقطة شاشة تمرينكِ القادم ⌚✨</div>';
+  };
+
+  const renderFitnessHubV64B = () => {
+    renderEventCountdown();
+    renderFatBurnHabits();
+    renderElectrolyteMixer();
+    renderPushupPlankLadder();
+    renderHomeEquipment();
+    renderSvgWorkoutLibrary();
+    renderFunCardio();
+    renderWatchLogs();
+  };
+
+  const compressImageToDataUrl = (file, maxDim = 640, quality = 0.72) =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('read_failed'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('img_failed'));
+        img.onload = () => {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+  const bindFitnessHubV64BEvents = () => {
+    // 1. Event Countdown Save
+    if ($('#saveEventCountdownBtn')) {
+      $('#saveEventCountdownBtn').addEventListener('click', () => {
+        const f = ensureFitnessHubState();
+        f.eventCountdown = {
+          name: ($('#eventCountdownNameInput') && $('#eventCountdownNameInput').value || '').trim(),
+          date: ($('#eventCountdownDateInput') && $('#eventCountdownDateInput').value) || ''
+        };
+        saveState();
+        renderEventCountdown();
+        showToast('⏳ تم حفظ العدّ التنازلي للمناسبة القادمة!');
+      });
+    }
+
+    // 2. Fat-Burn Habits Toggle
+    if ($('#fatBurnHabitsList')) {
+      $('#fatBurnHabitsList').addEventListener('click', (e) => {
+        const row = e.target.closest('[data-fbh-toggle]');
+        if (!row) return;
+        const f = ensureFitnessHubState();
+        const h = f.fatBurnHabits.find((x) => String(x.id) === String(row.dataset.fbhToggle));
+        if (!h) return;
+        const today = todayISO();
+        h.doneDate = h.doneDate === today ? '' : today;
+        saveState();
+        renderFatBurnHabits();
+      });
+    }
+
+    // 2B. v64-C: Smart Electrolyte Drink Mixer Events
+    if ($('#electrolyteSizePresets')) {
+      $('#electrolyteSizePresets').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-bottle-ml]');
+        if (!btn) return;
+        const f = ensureFitnessHubState();
+        f.electrolyteBottleMl = Number(btn.dataset.bottleMl) || 500;
+        saveState();
+        renderElectrolyteMixer();
+      });
+    }
+    if ($('#electrolyteCustomMlInput')) {
+      $('#electrolyteCustomMlInput').addEventListener('input', (e) => {
+        const val = Number(e.target.value);
+        if (!val || val < 100) return;
+        const f = ensureFitnessHubState();
+        f.electrolyteBottleMl = Math.min(3000, Math.round(val));
+        saveState();
+        renderElectrolyteMixer();
+      });
+    }
+    if ($('#electrolyteHoneyToggle')) {
+      $('#electrolyteHoneyToggle').addEventListener('change', (e) => {
+        const f = ensureFitnessHubState();
+        f.electrolyteIncludeHoney = Boolean(e.target.checked);
+        saveState();
+        renderElectrolyteMixer();
+      });
+    }
+    if ($('#copyElectrolyteRecipeBtn')) {
+      $('#copyElectrolyteRecipeBtn').addEventListener('click', () => {
+        const f = ensureFitnessHubState();
+        const formula = buildElectrolyteFormula(f.electrolyteBottleMl, f.electrolyteIncludeHoney);
+        const text = [
+          `🥤 وصفة مشروب الإلكتروليتات الذكي (${formula.ml} مل ماء):`,
+          ...formula.items.map((it) => `• ${it.icon} ${it.title}: ${it.amount}\n  (${it.tip})`),
+          '💧 ملاحظة: الماء العادي يكفي للتمارين أقل من 40 دقيقة، والمشروب مثالي للزومبا والتعرق العالي.'
+        ].join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(`📋 تم نسخ وصفة الإلكتروليتات (${formula.ml} مل) للحافظة!`),
+            () => showToast('📋 تم تجهيز الوصفة')
+          );
+        } else {
+          showToast(`📋 وصفة الإلكتروليتات (${formula.ml} مل) جاهزة!`);
+        }
+      });
+    }
+    if ($('#addElectrolyteToLibraryBtn')) {
+      $('#addElectrolyteToLibraryBtn').addEventListener('click', () => {
+        const f = ensureFitnessHubState();
+        const formula = buildElectrolyteFormula(f.electrolyteBottleMl, f.electrolyteIncludeHoney);
+        if (!App.state.kitchen) App.state.kitchen = defaultState().kitchen;
+        if (!App.state.kitchen.recipeBooks) App.state.kitchen.recipeBooks = { migrated: true, diyMigrated: true, meals: [], desserts: [], drinks: [], diyCare: [] };
+        if (!Array.isArray(App.state.kitchen.recipeBooks.drinks)) App.state.kitchen.recipeBooks.drinks = [];
+
+        const title = `🥤 مشروب الإلكتروليتات المنعش (${formula.ml} مل)`;
+        const existing = App.state.kitchen.recipeBooks.drinks.find((r) => r && r.title === title);
+        const ingredients = [
+          `${formula.ml} مل ماء بارد + قليل من الماء الدافئ للإذابة والنقع`,
+          ...formula.items.map((it) => `${it.icon} ${it.amount}`)
+        ];
+        const steps = [
+          'أذيبي الملح الخشن في قليل من الماء الدافئ وانقعي النعناع المجفف والحبق الجبلي 5 دقائق ثم صفّيها.',
+          'أضيفي عصير الليمون الطازج (والعسل الاختياري للزومبا) ثم أكملي القارورة بالماء البارد والثلج.'
+        ];
+
+        if (existing) {
+          existing.ingredients = ingredients;
+          existing.steps = steps;
+        } else {
+          App.state.kitchen.recipeBooks.drinks.unshift({
+            id: `drink-elec-${Date.now()}`,
+            title,
+            category: 'مشروب رياضي وتعويض',
+            servings: 1,
+            ingredients,
+            steps,
+            notes: 'مناسب للزومبا والكارديو والتعرق الغزير — بدائل الملح والحمضيات متوفرة في مُحضّر الإلكتروليتات.',
+            createdAt: todayISO()
+          });
+        }
+        saveState();
+        if (App.renderRecipeBooks) App.renderRecipeBooks();
+        showToast(`📚 تمت إضافة «${title}» إلى مكتبتي (كتاب مشروباتي) ✨`);
+      });
+    }
+
+    // 2C. v64-C: 4-Stage Push-up & Plank Progression Ladder Events
+    if ($('#pushupLadderSteps')) {
+      $('#pushupLadderSteps').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-pushup-lvl]');
+        if (!btn) return;
+        const f = ensureFitnessHubState();
+        f.pushupLevel = Number(btn.dataset.pushupLvl) || 1;
+        saveState();
+        renderPushupPlankLadder();
+        showToast(`💪 تم تحديث مستواكِ في البوش أب إلى المستوى ${f.pushupLevel} / 4 ✨`);
+      });
+    }
+    if ($('#plankLadderSteps')) {
+      $('#plankLadderSteps').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-plank-lvl]');
+        if (!btn) return;
+        const f = ensureFitnessHubState();
+        f.plankLevel = Number(btn.dataset.plankLvl) || 1;
+        saveState();
+        renderPushupPlankLadder();
+        showToast(`🧘‍♀️ تم تحديث مستواكِ في البلانك إلى المستوى ${f.plankLevel} / 4 ✨`);
+      });
+    }
+
+    // 3. Home Equipment Manager Toggle & Add
+    if ($('#homeEquipmentChips')) {
+      $('#homeEquipmentChips').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-eq-toggle]');
+        if (!btn) return;
+        const f = ensureFitnessHubState();
+        const eq = f.homeEquipment.find((x) => String(x.id) === String(btn.dataset.eqToggle));
+        if (!eq) return;
+        eq.enabled = !eq.enabled;
+        saveState();
+        renderHomeEquipment();
+        renderSvgWorkoutLibrary();
+      });
+    }
+    if ($('#addEquipmentBtn')) {
+      $('#addEquipmentBtn').addEventListener('click', () => {
+        const inp = $('#newEquipmentNameInput');
+        const name = (inp && inp.value || '').trim();
+        if (!name) return;
+        const f = ensureFitnessHubState();
+        f.homeEquipment.push({ id: `eq-${Date.now()}`, name, icon: '✨', enabled: true });
+        if (inp) inp.value = '';
+        saveState();
+        renderHomeEquipment();
+        renderSvgWorkoutLibrary();
+        showToast(`🏋️‍♀️ تمت إضافة "${name}" إلى أدواتكِ!`);
+      });
+    }
+
+    // 4. Weekly Workout Day Switcher + Exercise Timers + Done
+    if ($('#workoutDaysBar')) {
+      $('#workoutDaysBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-wday]');
+        if (!btn) return;
+        const f = ensureFitnessHubState();
+        f.selectedWorkoutDay = btn.dataset.wday;
+        saveState();
+        renderSvgWorkoutLibrary();
+      });
+    }
+    if ($('#svgExercisesGrid')) {
+      $('#svgExercisesGrid').addEventListener('click', (e) => {
+        const presetBtn = e.target.closest('[data-ex-preset]');
+        if (presetBtn) {
+          const [exId, secStr] = String(presetBtn.dataset.exPreset).split('|');
+          const sec = Number(secStr) || 45;
+          if (activeExerciseTimers[exId] && activeExerciseTimers[exId].intervalId) {
+            clearInterval(activeExerciseTimers[exId].intervalId);
+          }
+          activeExerciseTimers[exId] = { remaining: sec, duration: sec, intervalId: null };
+          const disp = $(`#exTimerDisp-${exId}`);
+          if (disp) disp.textContent = formatTimer(sec);
+          return;
+        }
+
+        const toggleBtn = e.target.closest('[data-ex-timer-toggle]');
+        if (toggleBtn) {
+          const [exId, defSecStr] = String(toggleBtn.dataset.exTimerToggle).split('|');
+          const defSec = Number(defSecStr) || 45;
+          const st = activeExerciseTimers[exId] || { remaining: defSec, duration: defSec, intervalId: null };
+          if (st.intervalId) {
+            clearInterval(st.intervalId);
+            st.intervalId = null;
+            activeExerciseTimers[exId] = st;
+            toggleBtn.textContent = '▶';
+          } else {
+            if (st.remaining <= 0) st.remaining = st.duration || defSec;
+            toggleBtn.textContent = '⏸️';
+            st.intervalId = setInterval(() => {
+              st.remaining -= 1;
+              const disp = $(`#exTimerDisp-${exId}`);
+              if (disp) disp.textContent = formatTimer(Math.max(0, st.remaining));
+              if (st.remaining <= 0) {
+                clearInterval(st.intervalId);
+                st.intervalId = null;
+                toggleBtn.textContent = '▶';
+                showToast('🎉 أحسنتِ! انتهى مؤقت التمرين ✨');
+              }
+            }, 1000);
+            activeExerciseTimers[exId] = st;
+          }
+          return;
+        }
+
+        const doneBtn = e.target.closest('[data-ex-done]');
+        if (doneBtn) {
+          const exId = doneBtn.dataset.exDone;
+          const f = ensureFitnessHubState();
+          const key = `${todayISO()}|${exId}`;
+          f.completedExercises[key] = !f.completedExercises[key];
+          saveState();
+          renderSvgWorkoutLibrary();
+          if (f.completedExercises[key]) showToast('💪 رائع! تم تسجيل إنجاز التمرين ✨');
+        }
+      });
+    }
+
+    // 5. Fun Cardio Add / Delete / Session Timer
+    if ($('#addFunCardioBtn')) {
+      $('#addFunCardioBtn').addEventListener('click', () => {
+        const title = ($('#funCardioTitleInput') && $('#funCardioTitleInput').value || '').trim();
+        const url = ($('#funCardioUrlInput') && $('#funCardioUrlInput').value || '').trim();
+        const category = ($('#funCardioCatSelect') && $('#funCardioCatSelect').value) || 'زومبا';
+        const durationMin = Math.max(5, Number($('#funCardioMinsInput') && $('#funCardioMinsInput').value) || 15);
+        if (!title) return showToast('💃 اكتبي عنوان حصة الكارديو أولاً');
+        const f = ensureFitnessHubState();
+        f.funCardioVideos.unshift({ id: `fc-${Date.now()}`, title, category, durationMin, url });
+        if ($('#funCardioTitleInput')) $('#funCardioTitleInput').value = '';
+        if ($('#funCardioUrlInput')) $('#funCardioUrlInput').value = '';
+        saveState();
+        renderFunCardio();
+        showToast(`💃 تمت إضافة "${title}" لقائمة الكارديو الممتع!`);
+      });
+    }
+    if ($('#funCardioList')) {
+      $('#funCardioList').addEventListener('click', (e) => {
+        const del = e.target.closest('[data-fc-del]');
+        if (!del) return;
+        const f = ensureFitnessHubState();
+        f.funCardioVideos = f.funCardioVideos.filter((v) => String(v.id) !== String(del.dataset.fcDel));
+        saveState();
+        renderFunCardio();
+      });
+    }
+    if ($('#funCardioTimerToggleBtn')) {
+      $('#funCardioTimerToggleBtn').addEventListener('click', () => {
+        const btn = $('#funCardioTimerToggleBtn');
+        if (funCardioIntervalId) {
+          clearInterval(funCardioIntervalId);
+          funCardioIntervalId = null;
+          btn.textContent = '▶ استكمال';
+        } else {
+          btn.textContent = '⏸️ إيقاف';
+          funCardioIntervalId = setInterval(() => {
+            funCardioTimerSec += 1;
+            if ($('#funCardioTimerDisplay')) $('#funCardioTimerDisplay').textContent = formatTimer(funCardioTimerSec);
+          }, 1000);
+        }
+      });
+    }
+    if ($('#funCardioTimerResetBtn')) {
+      $('#funCardioTimerResetBtn').addEventListener('click', () => {
+        if (funCardioIntervalId) { clearInterval(funCardioIntervalId); funCardioIntervalId = null; }
+        funCardioTimerSec = 0;
+        if ($('#funCardioTimerDisplay')) $('#funCardioTimerDisplay').textContent = '00:00';
+        if ($('#funCardioTimerToggleBtn')) $('#funCardioTimerToggleBtn').textContent = '▶ ابدئي';
+      });
+    }
+
+    // 6. Smartwatch Photo Upload (Auto-Compressed) + Activity Logger
+    if ($('#watchPhotoInput')) {
+      $('#watchPhotoInput').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          pendingWatchPhotoDataUrl = await compressImageToDataUrl(file, 640, 0.72);
+          if ($('#watchPhotoPreviewName')) $('#watchPhotoPreviewName').textContent = `✓ تم ضغط الصورة: ${file.name}`;
+          if ($('#watchPhotoPreviewWrap')) {
+            $('#watchPhotoPreviewWrap').innerHTML = `<img src="${pendingWatchPhotoDataUrl}" alt="معاينة الساعة" class="watch-preview-img" />`;
+            $('#watchPhotoPreviewWrap').classList.remove('hidden');
+          }
+        } catch {
+          pendingWatchPhotoDataUrl = '';
+          showToast('تعذرت قراءة الصورة — جرّبي صورة أخرى');
+        }
+      });
+    }
+    if ($('#saveWatchLogBtn')) {
+      $('#saveWatchLogBtn').addEventListener('click', () => {
+        const type = ($('#watchWorkoutTypeInput') && $('#watchWorkoutTypeInput').value || '').trim() || 'تمرين منزلي';
+        const minutes = Math.max(1, Number($('#watchMinutesInput') && $('#watchMinutesInput').value) || 0);
+        const calories = Math.max(0, Number($('#watchCaloriesInput') && $('#watchCaloriesInput').value) || 0);
+        if (!minutes && !calories && !pendingWatchPhotoDataUrl) {
+          return showToast('⌚ أدخلي المدة أو السعرات أو أرفقي صورة الساعة أولاً');
+        }
+        const f = ensureFitnessHubState();
+        f.watchLogs.unshift({
+          id: `wl-${Date.now()}`,
+          date: todayISO(),
+          type,
+          minutes,
+          calories,
+          photoDataUrl: pendingWatchPhotoDataUrl
+        });
+        pendingWatchPhotoDataUrl = '';
+        if ($('#watchWorkoutTypeInput')) $('#watchWorkoutTypeInput').value = '';
+        if ($('#watchMinutesInput')) $('#watchMinutesInput').value = '';
+        if ($('#watchCaloriesInput')) $('#watchCaloriesInput').value = '';
+        if ($('#watchPhotoInput')) $('#watchPhotoInput').value = '';
+        if ($('#watchPhotoPreviewName')) $('#watchPhotoPreviewName').textContent = 'اختياري — تُضغط تلقائياً للحفظ السلس';
+        if ($('#watchPhotoPreviewWrap')) { $('#watchPhotoPreviewWrap').innerHTML = ''; $('#watchPhotoPreviewWrap').classList.add('hidden'); }
+        saveState();
+        renderWatchLogs();
+        showToast(`⌚ تم توثيق نشاط "${type}" (${minutes} د / ${calories} سعرة) في سجلكِ ✨`);
+      });
+    }
+    if ($('#watchLogsList')) {
+      $('#watchLogsList').addEventListener('click', (e) => {
+        const del = e.target.closest('[data-watch-del]');
+        if (!del) return;
+        const f = ensureFitnessHubState();
+        f.watchLogs = f.watchLogs.filter((l) => String(l.id) !== String(del.dataset.watchDel));
+        saveState();
+        renderWatchLogs();
+      });
+    }
+  };
+
   App.renderWardrobe = renderWardrobe;
   App.renderOutfitEvents = renderOutfitEvents;
   App.renderEmergencyMedical = renderEmergencyMedical;
+  App.renderFitnessHubV64B = renderFitnessHubV64B;
   App.renderVault = renderVault;
   App.renderSyncModal = renderSyncModal;
   App.fetchHealthFromSupabase = fetchHealthFromSupabase;
@@ -6830,6 +8130,7 @@
 
   App.registerRenderer(renderHealth);
   App.registerRenderer(renderFitness);
+  App.registerRenderer(renderFitnessHubV64B);
   App.registerRenderer(renderWardrobe);
   App.registerRenderer(renderOutfitEvents);
   App.registerRenderer(renderEmergencyMedical);
@@ -6838,4 +8139,5 @@
   App.registerBinder(bindUnifiedPlansArchiveEvents);
   App.registerBinder(bindOutfitEvents);
   App.registerBinder(bindEmergencyMedicalEvents);
+  App.registerBinder(bindFitnessHubV64BEvents);
 })();

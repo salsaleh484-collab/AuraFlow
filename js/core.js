@@ -708,6 +708,10 @@ window.AuraApp = (() => {
           id: 'ss-collagen',
           name: 'كولاجين',
           qty: '6 كراتين - 1 مفتوح والبقية مغلقة',
+          count: 60,
+          unit: 'مغلف',
+          days: ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
+          lastUsedDate: '',
           status: 'abundant', // 'abundant' | 'available' | 'half' | 'low' | 'out'
           timing: 'قبل النوم يومياً',
           routinePhase: 'bedtime'
@@ -716,6 +720,10 @@ window.AuraApp = (() => {
           id: 'ss-curvy-coffee',
           name: 'قهوة كيرفي',
           qty: 'كرتونان مغلقان - 40 مغلف',
+          count: 40,
+          unit: 'مغلف',
+          days: ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
+          lastUsedDate: '',
           status: 'abundant',
           timing: 'حسب الخطة الأسبوعية',
           routinePhase: 'morning'
@@ -724,6 +732,10 @@ window.AuraApp = (() => {
           id: 'ss-vida-tea',
           name: 'شاي فيدا',
           qty: 'كرتونان - 1 مغلق + 1 مفتوح',
+          count: 30,
+          unit: 'مغلف',
+          days: ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
+          lastUsedDate: '',
           status: 'available',
           timing: 'بعد الوجبات / العصر',
           routinePhase: 'evening'
@@ -732,6 +744,10 @@ window.AuraApp = (() => {
           id: 'ss-curvy-juice',
           name: 'عصير كيرفي نكهات',
           qty: '33 مغلف متبقي',
+          count: 33,
+          unit: 'مغلف',
+          days: ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
+          lastUsedDate: '',
           status: 'available',
           timing: 'قبل الوجبات / سناك',
           routinePhase: 'evening'
@@ -740,6 +756,10 @@ window.AuraApp = (() => {
           id: 'ss-pineapple',
           name: 'أناناس بيرفكت',
           qty: 'كرتونان مفتوحان - تفقدي العدد',
+          count: 10,
+          unit: 'مغلف',
+          days: ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
+          lastUsedDate: '',
           status: 'low',
           timing: 'قبل الغداء بـ 30 دقيقة',
           routinePhase: 'noon'
@@ -748,6 +768,10 @@ window.AuraApp = (() => {
           id: 'ss-micro-coffee',
           name: 'قهوة مايكرو',
           qty: '14 مغلف متبقي',
+          count: 14,
+          unit: 'مغلف',
+          days: ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
+          lastUsedDate: '',
           status: 'available',
           timing: 'قبل الفطور بنصف ساعة (يُفصل عن الحديد ساعتين)',
           routinePhase: 'morning'
@@ -756,6 +780,10 @@ window.AuraApp = (() => {
           id: 'ss-manicure-shot',
           name: 'ماني كيور شوت',
           qty: '7 شوت متبقية من 14',
+          count: 7,
+          unit: 'شوت',
+          days: ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
+          lastUsedDate: '',
           status: 'half',
           timing: 'يومياً حسب الخطة',
           routinePhase: 'noon'
@@ -940,6 +968,38 @@ window.AuraApp = (() => {
         { id: 'w6', name: 'نسخة الكسل (15 دقيقة مشي) 🐼', done: false }
       ],
       backReachLevel: 'start', // 'start' | 'fingertips' | 'full_palm'
+      eventCountdown: { name: '', date: '' },
+      homeEquipment: [
+        { id: 'mat', name: 'فرشة تمارين (Yoga/Pilates Mat)', icon: '🧘‍♀️', enabled: true },
+        { id: 'dumbbells', name: 'أثقال يد 1.5 كجم (Dumbbells)', icon: '🏋️‍♀️', enabled: true },
+        { id: 'fabric_band', name: 'حزام مقاومة قماشي عريض (Fabric Booty Band)', icon: '🎀', enabled: true },
+        { id: 'elastic_band', name: 'حزام مقاومة مطاطي مرن (Resistance Band)', icon: '🎗️', enabled: true },
+        { id: 'thigh_master', name: 'أداة تمرين الفخذين والحوض (Thigh Master / Pelvic Floor)', icon: '🦋', enabled: true },
+        { id: 'yoga_block', name: 'طوبة يوجا (Yoga Block)', icon: '🟣', enabled: true },
+        { id: 'stick', name: 'عصا تمارين (Pilates/Posture Stick)', icon: '🦯', enabled: true },
+        { id: 'grippers', name: 'مقابض تقوية اليد (Hand Grippers)', icon: '✊', enabled: true }
+      ],
+      selectedWorkoutDay: 'auto',
+      completedExercises: {},
+      funCardioVideos: [
+        { id: 'fc-1', title: 'مشي منزلي ممتع 15 دقيقة (Walk at Home)', category: 'مشي منزلي', durationMin: 15, url: 'https://www.youtube.com/results?search_query=walk+at+home+15+min+workout' },
+        { id: 'fc-2', title: 'حصة زومبا منزلية لحرق السعرات (20 دقيقة)', category: 'زومبا', durationMin: 20, url: 'https://www.youtube.com/results?search_query=zumba+home+workout+20+min' },
+        { id: 'fc-3', title: 'رقص كارديو لطيف وممتع (15 دقيقة)', category: 'رقص', durationMin: 15, url: 'https://www.youtube.com/results?search_query=dance+cardio+fun+workout+15+min' }
+      ],
+      fatBurnHabits: [
+        { id: 'fbh-pre-1', phase: 'pre', text: 'شرب كوب ماء كبير (300–400 مل) لتنشيط الدورة الدموية ومنع انقطاع النفس 💧', doneDate: '' },
+        { id: 'fbh-pre-2', phase: 'pre', text: 'خلع المشدين (العلوي والسفلي) قبل التمرين لتفعيل عضلات البطن العميقة والسماح بالتنفس الكامل (ويمكن لبسهما بعد التمرين) 🌬️', doneDate: '' },
+        { id: 'fbh-pre-3', phase: 'pre', text: 'إحماء مفاصل الرقبة والأكتاف والحوض 3 دقائق بالعصا 🦯', doneDate: '' },
+        { id: 'fbh-dur-1', phase: 'during', text: 'رشفات صغيرة من الماء أو مشروب الإلكتروليتات (النعناع والحبق الجبلي والملح الخشن) عند التعرق 🥤', doneDate: '' },
+        { id: 'fbh-dur-2', phase: 'during', text: 'الالتزام بالزفير الطويل أثناء الشد وعدم حبس النفس 🕯️', doneDate: '' },
+        { id: 'fbh-post-1', phase: 'post', text: 'تناول سكوب البروتين (Whey / Isolate) لترميم العضلات المشدودة، رفع الأيض، وزيادة الشبع 🥛', doneDate: '' },
+        { id: 'fbh-post-2', phase: 'post', text: '5 دقائق إطالة وتهدئة (Cool-down) باستخدام طوبة اليوجا 🟣', doneDate: '' }
+      ],
+      electrolyteBottleMl: 500,
+      electrolyteIncludeHoney: false,
+      pushupLevel: 1,
+      plankLevel: 1,
+      watchLogs: [],
       sleepHours: 0,
       dailySteps: 0,
       healthHistory: [],
@@ -1233,7 +1293,144 @@ window.AuraApp = (() => {
     milestonesArchive: [],
 
     // Smart Collapsible Cards State
-    collapsedCards: {}
+    collapsedCards: {},
+
+    // Smart Periodic Wardrobe Declutter Reminder (v64-A)
+    wardrobeDeclutterDismissedDate: '',
+
+    // My Devices & Appliances Manager (v64-A)
+    devices: [
+      {
+        id: 'dev-tefal-vac',
+        name: 'مكنسة تيفال',
+        category: 'تنظيف',
+        purchaseDate: '',
+        warrantyMonths: 24,
+        maintenanceIntervalDays: 14,
+        maintenanceTask: 'تفريغ الحاوية وتنظيف الفلتر والفرشاة',
+        lastMaintDate: '',
+        technician: '',
+        notes: 'استخدامها في التنظيف الأسبوعي للأرضيات والزوايا'
+      },
+      {
+        id: 'dev-upholstery-washer',
+        name: 'ماكينة غسيل المفروشات بالماء',
+        category: 'تنظيف',
+        purchaseDate: '',
+        warrantyMonths: 24,
+        maintenanceIntervalDays: 30,
+        maintenanceTask: 'شطف خزانات الماء وتنظيف فوهة الشفط وتجفيفها تماماً',
+        lastMaintDate: '',
+        technician: '',
+        notes: 'لغسيل الكنب والسجاد والمراتب بالماء'
+      },
+      {
+        id: 'dev-oven',
+        name: 'الفرن',
+        category: 'مطبخ وقهوة',
+        purchaseDate: '',
+        warrantyMonths: 24,
+        maintenanceIntervalDays: 30,
+        maintenanceTask: 'تنظيف داخلي عميق، الزجاج، والرفوف من الدهون',
+        lastMaintDate: '',
+        technician: '',
+        notes: ''
+      },
+      {
+        id: 'dev-microwave',
+        name: 'الميكروويف',
+        category: 'مطبخ وقهوة',
+        purchaseDate: '',
+        warrantyMonths: 24,
+        maintenanceIntervalDays: 14,
+        maintenanceTask: 'تبخير بكوب ماء وليمون ومسح الداخل والصحن الدوار',
+        lastMaintDate: '',
+        technician: '',
+        notes: ''
+      },
+      {
+        id: 'dev-ac',
+        name: 'المكيفات',
+        category: 'تبريد وتكييف',
+        purchaseDate: '',
+        warrantyMonths: 60,
+        maintenanceIntervalDays: 90,
+        maintenanceTask: 'تنظيف الفلاتر الداخلية وفحص التبريد/غسيل موسمي',
+        lastMaintDate: '',
+        technician: '',
+        notes: 'تنظيف الفلاتر كل 3 أشهر وغسيل شامل قبل الصيف'
+      },
+      {
+        id: 'dev-coffee-machine',
+        name: 'ماكينة القهوة',
+        category: 'مطبخ وقهوة',
+        purchaseDate: '',
+        warrantyMonths: 24,
+        maintenanceIntervalDays: 30,
+        maintenanceTask: 'إزالة التكلس (Descaling) وتنظيف خزان الماء والفلتر',
+        lastMaintDate: '',
+        technician: '',
+        notes: ''
+      }
+    ],
+
+    // Comprehensive Cleaning Schedule (v64-A)
+    cleaningSchedule: {
+      activeView: 'daily_weekly',
+      daily: [
+        { id: 'cl-d1', text: 'تهوية الشقة وفتح الستائر 10 دقائق', done: false },
+        { id: 'cl-d2', text: 'ترتيب السرير وتجميع الملابس في السلة', done: false },
+        { id: 'cl-d3', text: 'مسح أسطح المطبخ وتفريغ الحوض قبل النوم', done: false },
+        { id: 'cl-d4', text: 'تنظيف الليتر بوكس وجولة سريعة على الأرضية', done: false }
+      ],
+      weekly: {
+        sun: [
+          { id: 'cl-w-sun1', text: 'كنس الصالة والممرات', deviceId: 'dev-tefal-vac', done: false },
+          { id: 'cl-w-sun2', text: 'مسح الطاولات والأسطح المكشوفة', deviceId: '', done: false }
+        ],
+        mon: [
+          { id: 'cl-w-mon1', text: 'تنظيف وتغيير مفارش غرفة النوم', deviceId: '', done: false },
+          { id: 'cl-w-mon2', text: 'كنس أرضية غرفة النوم والزوايا', deviceId: 'dev-tefal-vac', done: false }
+        ],
+        tue: [
+          { id: 'cl-w-tue1', text: 'تنظيف المطبخ والميكروويف والأسطح', deviceId: 'dev-microwave', done: false },
+          { id: 'cl-w-tue2', text: 'ترتيب الثلاجة والتخلص من المنتهي', deviceId: '', done: false }
+        ],
+        wed: [
+          { id: 'cl-w-wed1', text: 'غسيل وتطهير دورات المياه والمرايا', deviceId: '', done: false },
+          { id: 'cl-w-wed2', text: 'مسح أرضيات الشقة كاملة', deviceId: '', done: false }
+        ],
+        thu: [
+          { id: 'cl-w-thu1', text: 'ترتيب خفيف وتبخير وتعطير الشقة للويكند', deviceId: '', done: false }
+        ],
+        fri: [
+          { id: 'cl-w-fri1', text: 'استراحة ويكند — ترتيب سطحي لطيف فقط', deviceId: '', done: false }
+        ],
+        sat: [
+          { id: 'cl-w-sat1', text: 'دورة غسيل الملابس وتجهيز الأسبوع القادم', deviceId: '', done: false }
+        ]
+      },
+      monthly: [
+        { id: 'cl-m1', text: 'تنظيف الفرن بعمق ومسح الشفاط', checks: {} },
+        { id: 'cl-m2', text: 'غسيل فلاتر مكنسة تيفال وإزالة تكلس ماكينة القهوة', checks: {} },
+        { id: 'cl-m3', text: 'مسح الأبواب والمقابض ومفاتيح الإضاءة', checks: {} },
+        { id: 'cl-m4', text: 'تنظيف غسالة الملابس بدورة الخل/التعقيم', checks: {} }
+      ],
+      quarterly: [
+        { id: 'cl-q1', text: 'غسيل الكنب أو السجاد بماكينة غسيل المفروشات بالماء', checks: {} },
+        { id: 'cl-q2', text: 'تنظيف فلاتر المكيفات والنوافذ والشبابيك', checks: {} },
+        { id: 'cl-q3', text: 'جرد وتنظيف أدراج المطبخ والبهارات', checks: {} }
+      ],
+      semiannual: [
+        { id: 'cl-s1', text: 'غسيل الستائر وتنظيف المراتب وتقليبها', checks: {} },
+        { id: 'cl-s2', text: 'تنظيف عميق خلف الأجهزة الكبيرة والفريزر', checks: {} }
+      ],
+      annual: [
+        { id: 'cl-a1', text: 'صيانة وغسيل شامل للمكيفات قبل الصيف', checks: {} },
+        { id: 'cl-a2', text: 'جرد سنوي شامل للخزائن والتبرع بالفائض', checks: {} }
+      ],
+      notes: ''
+    }
   });
 
   // Load & save via Cloud-Ready AuraSync layer
@@ -1520,6 +1717,14 @@ window.AuraApp = (() => {
     document.body.classList.toggle('late-wakeup-mode', isLateWakeup);
     document.body.classList.toggle('focus-mode', isFocus);
 
+    // Sync v64-A Header Dropdowns
+    if ($('#weekModeSelect')) {
+      $('#weekModeSelect').value = isFamilyVisit ? 'family_visit' : (isHusband ? 'husband' : 'achieve');
+    }
+    if ($('#dailyStatusSelect')) {
+      $('#dailyStatusSelect').value = App.state.restDay ? 'rest' : (isLateWakeup ? 'late_wake' : 'normal');
+    }
+
     if ($('#modeAchievementBtn')) $('#modeAchievementBtn').classList.toggle('active', !isHusband);
     if ($('#modeHusbandBtn')) $('#modeHusbandBtn').classList.toggle('active', isHusband);
     if ($('#husbandModeBanner')) $('#husbandModeBanner').classList.toggle('visible', isHusband);
@@ -1540,9 +1745,9 @@ window.AuraApp = (() => {
       btn.classList.toggle('active-state', btn.dataset.energy === App.state.energy);
     });
 
-    // If current tab is hidden in husband mode, jump to overview
-    if (isHusband && $('#tab-career') && $('#tab-career').classList.contains('active')) {
-      switchTab('overview');
+    // If current tab is hidden in husband mode, jump to dashboard
+    if (isHusband && $('#tab-academy') && $('#tab-academy').classList.contains('active')) {
+      switchTab('dashboard');
     }
 
     // Update dessert allowance mode text
@@ -1576,19 +1781,95 @@ window.AuraApp = (() => {
   };
   App.applyModes = applyModes;
 
-  const PRIMARY_MOBILE_TABS = new Set(['overview', 'planner', 'kitchen', 'shopping']);
+  const NAV_STORAGE_KEY = 'auraflow_nav_state_v64';
+  const PRIMARY_MOBILE_TABS = new Set(['dashboard', 'daily', 'kitchen', 'health']);
+  const DEFAULT_SUBTABS = {
+    daily: 'routine',
+    kitchen: 'meals',
+    health: 'supplements',
+    home: 'kitten',
+    finance: 'personal',
+    academy: 'roadmap'
+  };
   const TAB_ALIASES = {
-    spiritual: 'planner',
+    overview: 'dashboard',
+    planner: 'daily',
+    spiritual: 'daily',
     coffee: 'kitchen',
+    shopping: 'kitchen',
     fitness: 'health',
-    wardrobe: 'vault'
+    career: 'academy',
+    vault: 'daily',
+    wardrobe: 'kitchen'
+  };
+  const ALIAS_DEFAULT_SUBTAB = {
+    spiritual: 'worship',
+    coffee: 'coffee',
+    shopping: 'groceries',
+    fitness: 'fitness',
+    vault: 'goals',
+    wardrobe: 'groceries'
   };
 
-  const switchTab = (tabName) => {
+  let navStateCache = { activeTab: 'dashboard', activeSubTabs: { ...DEFAULT_SUBTABS } };
+  const loadNavState = () => {
+    try {
+      const raw = localStorage.getItem(NAV_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          navStateCache = {
+            activeTab: parsed.activeTab || 'dashboard',
+            activeSubTabs: { ...DEFAULT_SUBTABS, ...(parsed.activeSubTabs || {}) }
+          };
+        }
+      }
+    } catch {}
+    return navStateCache;
+  };
+  const saveNavState = () => {
+    try {
+      localStorage.setItem(NAV_STORAGE_KEY, JSON.stringify(navStateCache));
+    } catch {}
+  };
+
+  const switchSubTab = (tabName, subTabName, persist = true) => {
     const targetTab = TAB_ALIASES[tabName] || tabName;
+    const section = $(`#tab-${targetTab}`);
+    if (!section) return;
+    const validBtns = $$(`#tab-${targetTab} .sub-tabs-bar .sub-tab-btn`);
+    if (!validBtns.length) return;
+    const validNames = validBtns.map((b) => b.dataset.subtabTarget);
+    const chosen = validNames.includes(subTabName) ? subTabName : (navStateCache.activeSubTabs[targetTab] || DEFAULT_SUBTABS[targetTab] || validNames[0]);
+
+    validBtns.forEach((btn) => {
+      const isAct = btn.dataset.subtabTarget === chosen;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+    });
+
+    $$(`#tab-${targetTab} [data-subtab]`).forEach((el) => {
+      el.classList.toggle('subtab-hidden', el.dataset.subtab !== chosen);
+    });
+
+    navStateCache.activeSubTabs[targetTab] = chosen;
+    if (persist) saveNavState();
+  };
+  App.switchSubTab = switchSubTab;
+
+  const switchTab = (tabName, subTabName = null, persist = true) => {
+    const targetTab = TAB_ALIASES[tabName] || tabName || 'dashboard';
+    const resolvedSub = subTabName || ALIAS_DEFAULT_SUBTAB[tabName] || navStateCache.activeSubTabs[targetTab] || DEFAULT_SUBTABS[targetTab] || null;
     $$('.nav-tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === targetTab));
     $$('.section-view').forEach((s) => s.classList.toggle('active', s.id === `tab-${targetTab}`));
-    document.body.classList.toggle('on-overview-tab', targetTab === 'overview');
+    document.body.classList.toggle('on-overview-tab', targetTab === 'dashboard');
+
+    if (resolvedSub) {
+      switchSubTab(targetTab, resolvedSub, false);
+    }
+
+    navStateCache.activeTab = targetTab;
+    if (persist) saveNavState();
 
     // Sync Mobile Bottom Nav active state
     $$('#mobileBottomNav [data-mobile-tab]').forEach((b) => {
@@ -1700,13 +1981,12 @@ window.AuraApp = (() => {
     { key: 'cards', label: '🃏 بطاقة اليوم وخزنة الامتنان' },
     { key: 'upcoming', label: '📅 المواعيد القادمة وSTEP' },
     { key: 'aiBar', label: '✨🤖 شريط Google AI Mode' },
-    { key: 'ideas', label: '💡 أفكاري السريعة المحفوظة' },
-    { key: 'wardrobe', label: '🛍️💄 مواعيد الملابس والمكياج' }
+    { key: 'ideas', label: '💡 أفكاري السريعة المحفوظة' }
   ];
 
   const applyOverviewWidgets = () => {
     const widgets = App.state.overviewWidgets || defaultState().overviewWidgets;
-    $$('#tab-overview [data-overview-widget]').forEach((el) => {
+    $$('#tab-dashboard [data-overview-widget]').forEach((el) => {
       const key = el.dataset.overviewWidget;
       const visible = widgets[key] !== false;
       el.classList.toggle('overview-widget-hidden', !visible);
@@ -3302,10 +3582,99 @@ window.AuraApp = (() => {
       });
     }
 
-    // Weekly Mode Switcher
+    // Quick More Menu Dropdown (⋯ — v64-A)
+    const moreMenuBtn = $('#headerMoreMenuBtn');
+    const moreDropdown = $('#headerMoreDropdown');
+    if (moreMenuBtn && moreDropdown) {
+      const closeMoreMenu = () => {
+        moreDropdown.classList.add('hidden');
+        moreMenuBtn.setAttribute('aria-expanded', 'false');
+      };
+      moreMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = moreDropdown.classList.contains('hidden');
+        moreDropdown.classList.toggle('hidden', !willOpen);
+        moreMenuBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+      moreDropdown.addEventListener('click', (e) => {
+        if (e.target.closest('.header-more-item')) {
+          closeMoreMenu();
+        }
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#headerMoreMenuWrap')) closeMoreMenu();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMoreMenu();
+      });
+    }
+
+    // Weekly Mode Select Dropdown (✨ إنجاز / 🤍 تواجد زوجي / 🏡 زيارة أهلي — v64-A)
+    if ($('#weekModeSelect')) {
+      $('#weekModeSelect').addEventListener('change', (e) => {
+        const val = e.target.value;
+        if (val === 'family_visit') {
+          App.state.familyVisitMode = true;
+          App.state.weekMode = 'achievement';
+          saveState();
+          renderAll();
+          showToast('🏡🤍 وضع زيارة أهلي مفعّل — أخفينا تنظيف الشقة والطبخ الثقيل وأبرزنا أولوياتكِ مع أهلكِ!');
+        } else if (val === 'husband') {
+          App.state.familyVisitMode = false;
+          App.state.weekMode = 'husband';
+          saveState();
+          renderAll();
+          showToast('🤍 وضع تواجد زوجي / الويكند مفعّل');
+        } else {
+          App.state.familyVisitMode = false;
+          App.state.weekMode = 'achievement';
+          saveState();
+          renderAll();
+          showToast('✨ وضع الإنجاز (الأحد - الخميس) مفعّل');
+        }
+      });
+    }
+
+    // Daily Status Select Dropdown (⚡ يوم عادي / 🐼 راحة / 😴 استيقاظ متأخر — v64-A)
+    if ($('#dailyStatusSelect')) {
+      $('#dailyStatusSelect').addEventListener('change', (e) => {
+        const val = e.target.value;
+        const today = todayISO();
+        const wasLate = App.state.lateWakeupDate === today;
+        if (val === 'rest') {
+          App.state.restDay = true;
+          if (wasLate) {
+            App.state.lateWakeupDate = '';
+            applyLateWakeupReschedule(false);
+          }
+          saveState();
+          renderAll();
+          showToast('🐼🌿 يوم راحة إجبارية — استرخي تماماً بدون أي تأنيب!');
+        } else if (val === 'late_wake') {
+          App.state.restDay = false;
+          App.state.lateWakeupDate = today;
+          applyLateWakeupReschedule(true);
+          saveState();
+          renderAll();
+          showToast('😴✨ تم تفعيل وضع الاستيقاظ المتأخر وإعادة جدولة مهامكِ المتبقية بهدوء!');
+        } else {
+          App.state.restDay = false;
+          if (wasLate) {
+            App.state.lateWakeupDate = '';
+            applyLateWakeupReschedule(false);
+          }
+          saveState();
+          renderAll();
+          showToast('⚡ تم التبديل إلى اليوم العادي بنجاح ✨');
+        }
+      });
+    }
+
+    // Weekly Mode Switcher (Legacy fallback)
     $$('[data-weekmode]').forEach((btn) => {
       btn.addEventListener('click', () => {
         App.state.weekMode = btn.dataset.weekmode;
+        App.state.familyVisitMode = false;
         saveState();
         renderAll();
         showToast(App.state.weekMode === 'husband' ? '🤍 وضع تواجد زوجي / الويكند مفعّل' : '✨ وضع الإنجاز (الأحد - الخميس) مفعّل');
@@ -3400,7 +3769,7 @@ window.AuraApp = (() => {
 
     // Overview Shortcuts to Monthly Progress & Diagnostics Card
     const openMonthlyProgressCard = () => {
-      switchTab('finance');
+      switchTab('finance', 'analytics');
       setTimeout(() => {
         const card = $('#monthlyInsightsCard');
         if (card && typeof card.scrollIntoView === 'function') {
@@ -3411,9 +3780,19 @@ window.AuraApp = (() => {
     if ($('#overviewMonthlyReportBtn')) $('#overviewMonthlyReportBtn').addEventListener('click', openMonthlyProgressCard);
     if ($('#qaMonthlyReportBtn')) $('#qaMonthlyReportBtn').addEventListener('click', openMonthlyProgressCard);
 
-    // Tabs Navigation & Quick Jumps
+    // Tabs Navigation, Sub-Tabs & Quick Jumps
     $$('.nav-tab').forEach((tab) => tab.addEventListener('click', () => switchTab(tab.dataset.tab)));
-    $$('[data-goto]').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.goto)));
+    $$('.sub-tabs-bar').forEach((bar) => {
+      const parentTab = bar.dataset.subtabsFor;
+      bar.addEventListener('click', (e) => {
+        const btn = e.target.closest('.sub-tab-btn');
+        if (!btn) return;
+        switchSubTab(parentTab, btn.dataset.subtabTarget, true);
+      });
+    });
+    $$('[data-goto]').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.goto, btn.dataset.gotoSubtab || null));
+    });
 
     // Fresh Start Without Resetting Streak
     const handleFreshStart = (e) => {
@@ -4307,8 +4686,13 @@ window.AuraApp = (() => {
       console.warn('Initial renderAll error:', err);
     }
 
-    const tabName = $('.section-view.active')?.id?.replace(/^tab-/, '') || 'overview';
-    document.body.classList.toggle('on-overview-tab', tabName === 'overview');
+    // Restore last active main tab & sub-tabs (v64-A)
+    const savedNav = loadNavState();
+    Object.keys(DEFAULT_SUBTABS).forEach((t) => {
+      switchSubTab(t, savedNav.activeSubTabs[t] || DEFAULT_SUBTABS[t], false);
+    });
+    const initTab = savedNav.activeTab || 'dashboard';
+    switchTab(initTab, savedNav.activeSubTabs[initTab] || null, false);
 
     // Show optional 4-digit Privacy PIN Lock Screen if enabled
     try {

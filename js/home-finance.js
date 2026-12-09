@@ -4364,8 +4364,718 @@
     });
   };
 
+  // =========================================================================
+  // v64-A: MY DEVICES TAB (#tab-devices — أجهزتي المنزلية والشخصية)
+  // =========================================================================
+  let activeDeviceFilter = 'all';
+
+  const ensureDevicesState = () => {
+    if (!Array.isArray(App.state.devices)) {
+      const def = App.defaultState ? App.defaultState().devices : [];
+      App.state.devices = Array.isArray(def) ? def.map((d) => ({ ...d })) : [];
+    }
+    return App.state.devices;
+  };
+
+  const addDaysISO = (isoDate, days) => {
+    if (!isoDate) return '';
+    const d = new Date(`${isoDate}T00:00:00`);
+    if (Number.isNaN(d.getTime())) return '';
+    d.setDate(d.getDate() + (Number(days) || 0));
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+
+  const addMonthsISO = (isoDate, months) => {
+    if (!isoDate || !months) return '';
+    const d = new Date(`${isoDate}T00:00:00`);
+    if (Number.isNaN(d.getTime())) return '';
+    d.setMonth(d.getMonth() + (Number(months) || 0));
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+
+  const diffDaysFromToday = (isoDate) => {
+    if (!isoDate) return null;
+    const today = new Date(`${todayISO()}T00:00:00`);
+    const target = new Date(`${isoDate}T00:00:00`);
+    if (Number.isNaN(target.getTime())) return null;
+    return Math.round((target.getTime() - today.getTime()) / 86400000);
+  };
+
+  const getDeviceMaintStatus = (dev) => {
+    const interval = Math.max(1, Number(dev.maintenanceIntervalDays) || 30);
+    if (!dev.lastMaintDate) {
+      return { nextDate: '', daysLeft: null, state: 'pending', label: `كل ${interval} يوم (لم يُسجّل بعد)` };
+    }
+    const nextDate = addDaysISO(dev.lastMaintDate, interval);
+    const daysLeft = diffDaysFromToday(nextDate);
+    if (daysLeft === null) return { nextDate, daysLeft: null, state: 'ok', label: nextDate };
+    if (daysLeft < 0) return { nextDate, daysLeft, state: 'overdue', label: `مستحق منذ ${Math.abs(daysLeft)} يوم` };
+    if (daysLeft <= 5) return { nextDate, daysLeft, state: 'soon', label: daysLeft === 0 ? 'مستحق اليوم!' : `خلال ${daysLeft} أيام` };
+    return { nextDate, daysLeft, state: 'ok', label: `القادم: ${nextDate} (بعد ${daysLeft} يوم)` };
+  };
+
+  const getDeviceWarrantyStatus = (dev) => {
+    const months = Math.max(0, Number(dev.warrantyMonths) || 0);
+    if (!dev.purchaseDate || !months) {
+      return { endDate: '', state: 'none', label: months ? `ضمان ${months} شهراً (أضيفي تاريخ الشراء)` : 'بدون ضمان مسجّل' };
+    }
+    const endDate = addMonthsISO(dev.purchaseDate, months);
+    const daysLeft = diffDaysFromToday(endDate);
+    if (daysLeft === null) return { endDate, state: 'ok', label: `ينتهي ${endDate}` };
+    if (daysLeft < 0) return { endDate, state: 'expired', label: `انتهى الضمان (${endDate})` };
+    if (daysLeft <= 30) return { endDate, state: 'soon', label: `ينتهي قريباً (${daysLeft} يوم)` };
+    return { endDate, state: 'ok', label: `ساري حتى ${endDate}` };
+  };
+
+  const renderDevices = () => {
+    const grid = $('#devicesListGrid');
+    if (!grid) return;
+    const list = ensureDevicesState();
+
+    const dueCount = list.filter((d) => {
+      const st = getDeviceMaintStatus(d);
+      return st.state === 'overdue' || st.state === 'soon';
+    }).length;
+
+    if ($('#devicesCountBadge')) $('#devicesCountBadge').textContent = `${list.length} جهاز`;
+    if ($('#devicesDueBadge')) {
+      $('#devicesDueBadge').textContent = dueCount > 0 ? `${dueCount} بحاجة لصيانة` : 'جميعها منتظمة ✨';
+      $('#devicesDueBadge').className = `badge ${dueCount > 0 ? 'badge-peach' : 'badge-mint'}`;
+    }
+
+    const filtered = list.filter((d) => {
+      if (activeDeviceFilter === 'all') return true;
+      if (activeDeviceFilter === 'due') {
+        const st = getDeviceMaintStatus(d);
+        return st.state === 'overdue' || st.state === 'soon' || st.state === 'pending';
+      }
+      return d.category === activeDeviceFilter;
+    });
+
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="glass-card-inner text-muted" style="grid-column:1/-1; text-align:center; padding:18px;">لا توجد أجهزة ضمن هذا التصنيف حالياً ✨</div>`;
+      return;
+    }
+
+    const catEmoji = (cat) => {
+      if (cat === 'تنظيف') return '🧹';
+      if (cat === 'مطبخ وقهوة') return '☕';
+      if (cat === 'تبريد وتكييف') return '❄️';
+      if (cat === 'عناية وشخصي') return '✨';
+      return '🔌';
+    };
+
+    grid.innerHTML = filtered.map((dev) => {
+      const maint = getDeviceMaintStatus(dev);
+      const war = getDeviceWarrantyStatus(dev);
+      const maintBadgeClass = maint.state === 'overdue' ? 'badge-rose' : maint.state === 'soon' ? 'badge-peach' : maint.state === 'ok' ? 'badge-mint' : 'badge-sky';
+      const warBadgeClass = war.state === 'expired' ? 'badge-rose' : war.state === 'soon' ? 'badge-gold' : war.state === 'ok' ? 'badge-mint' : '';
+      const techDigits = String(dev.technician || '').replace(/[^0-9+]/g, '');
+      const techHtml = dev.technician
+        ? (techDigits.length >= 7
+          ? `<a href="tel:${escapeHtml(techDigits)}" class="device-tech-link">📞 ${escapeHtml(dev.technician)}</a>`
+          : `<span>🔧 ${escapeHtml(dev.technician)}</span>`)
+        : '<span class="text-muted">لم يُسجّل فني بعد</span>';
+
+      return `
+        <div class="device-card glass-card-inner ${maint.state === 'overdue' ? 'device-overdue' : ''}" data-device-id="${escapeHtml(dev.id)}">
+          <div class="device-card-head">
+            <div class="flex-gap" style="gap:8px;">
+              <span class="device-cat-icon">${catEmoji(dev.category)}</span>
+              <div>
+                <strong class="device-name">${escapeHtml(dev.name)}</strong>
+                <div class="text-muted" style="font-size:0.75rem;">${escapeHtml(dev.category || 'أخرى')} • صيانة كل ${Number(dev.maintenanceIntervalDays) || 30} يوم</div>
+              </div>
+            </div>
+            <div class="flex-gap" style="gap:4px;">
+              <button type="button" class="btn btn-sm" data-device-edit="${escapeHtml(dev.id)}" title="تعديل الجهاز">✏️</button>
+              <button type="button" class="btn btn-sm" data-device-del="${escapeHtml(dev.id)}" title="حذف الجهاز">🗑️</button>
+            </div>
+          </div>
+
+          <div class="device-meta-row">
+            <span class="badge ${warBadgeClass}">🛡️ ${escapeHtml(war.label)}</span>
+            <span class="badge ${maintBadgeClass}">🫧 ${escapeHtml(maint.label)}</span>
+          </div>
+
+          ${dev.maintenanceTask ? `<div class="device-task-line">📋 <strong>الصيانة الدورية:</strong> ${escapeHtml(dev.maintenanceTask)}</div>` : ''}
+          ${dev.lastMaintDate ? `<div class="text-muted" style="font-size:0.76rem;">آخر تنظيف/صيانة: <strong>${escapeHtml(dev.lastMaintDate)}</strong></div>` : ''}
+
+          <div class="device-tech-row">${techHtml}</div>
+          ${dev.notes ? `<div class="device-notes-line">📝 ${escapeHtml(dev.notes)}</div>` : ''}
+
+          <div class="device-card-actions">
+            <button type="button" class="btn btn-sm btn-mint" data-device-maint-done="${escapeHtml(dev.id)}">✓ تم التنظيف/الصيانة اليوم</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  };
+
+  const bindDevicesEvents = () => {
+    const formPanel = $('#deviceFormPanel');
+    const clearForm = () => {
+      if ($('#deviceEditId')) $('#deviceEditId').value = '';
+      if ($('#deviceNameInput')) $('#deviceNameInput').value = '';
+      if ($('#deviceCategorySelect')) $('#deviceCategorySelect').value = 'تنظيف';
+      if ($('#devicePurchaseDateInput')) $('#devicePurchaseDateInput').value = '';
+      if ($('#deviceWarrantyMonthsInput')) $('#deviceWarrantyMonthsInput').value = '24';
+      if ($('#deviceMaintDaysInput')) $('#deviceMaintDaysInput').value = '30';
+      if ($('#deviceMaintTaskInput')) $('#deviceMaintTaskInput').value = '';
+      if ($('#deviceTechInput')) $('#deviceTechInput').value = '';
+      if ($('#deviceNotesInput')) $('#deviceNotesInput').value = '';
+      if ($('#deviceFormTitle')) $('#deviceFormTitle').textContent = '➕ إضافة جهاز جديد';
+    };
+
+    if ($('#toggleAddDeviceFormBtn') && formPanel) {
+      $('#toggleAddDeviceFormBtn').addEventListener('click', () => {
+        clearForm();
+        formPanel.classList.toggle('hidden');
+        if (!formPanel.classList.contains('hidden') && $('#deviceNameInput')) {
+          $('#deviceNameInput').focus();
+        }
+      });
+    }
+    if ($('#cancelDeviceFormBtn') && formPanel) {
+      $('#cancelDeviceFormBtn').addEventListener('click', () => {
+        clearForm();
+        formPanel.classList.add('hidden');
+      });
+    }
+
+    if ($('#saveDeviceBtn')) {
+      $('#saveDeviceBtn').addEventListener('click', () => {
+        const name = ($('#deviceNameInput') && $('#deviceNameInput').value || '').trim();
+        if (!name) {
+          showToast('🔌 اكتبي اسم الجهاز أولاً');
+          return;
+        }
+        const list = ensureDevicesState();
+        const editId = ($('#deviceEditId') && $('#deviceEditId').value || '').trim();
+        const payload = {
+          id: editId || `dev-${Date.now()}`,
+          name,
+          category: ($('#deviceCategorySelect') && $('#deviceCategorySelect').value) || 'أخرى',
+          purchaseDate: ($('#devicePurchaseDateInput') && $('#devicePurchaseDateInput').value) || '',
+          warrantyMonths: Math.max(0, Number($('#deviceWarrantyMonthsInput') && $('#deviceWarrantyMonthsInput').value) || 0),
+          maintenanceIntervalDays: Math.max(1, Number($('#deviceMaintDaysInput') && $('#deviceMaintDaysInput').value) || 30),
+          maintenanceTask: ($('#deviceMaintTaskInput') && $('#deviceMaintTaskInput').value || '').trim(),
+          technician: ($('#deviceTechInput') && $('#deviceTechInput').value || '').trim(),
+          notes: ($('#deviceNotesInput') && $('#deviceNotesInput').value || '').trim()
+        };
+
+        if (editId) {
+          const existing = list.find((d) => String(d.id) === editId);
+          if (existing) {
+            Object.assign(existing, payload);
+          }
+          showToast(`✅ تم تحديث بيانات "${name}"`);
+        } else {
+          list.push({ ...payload, lastMaintDate: '' });
+          showToast(`🔌 تمت إضافة "${name}" إلى أجهزتكِ!`);
+        }
+
+        saveState();
+        clearForm();
+        if (formPanel) formPanel.classList.add('hidden');
+        renderDevices();
+        renderCleaningSchedule();
+      });
+    }
+
+    if ($('#devicesFilterBar')) {
+      $('#devicesFilterBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-device-filter]');
+        if (!btn) return;
+        activeDeviceFilter = btn.dataset.deviceFilter || 'all';
+        $$('#devicesFilterBar [data-device-filter]').forEach((b) => b.classList.toggle('active-state', b === btn));
+        renderDevices();
+      });
+    }
+
+    if ($('#devicesListGrid')) {
+      $('#devicesListGrid').addEventListener('click', (e) => {
+        const list = ensureDevicesState();
+
+        const doneBtn = e.target.closest('[data-device-maint-done]');
+        if (doneBtn) {
+          const dev = list.find((d) => String(d.id) === String(doneBtn.dataset.deviceMaintDone));
+          if (dev) {
+            dev.lastMaintDate = todayISO();
+            const nextDate = addDaysISO(dev.lastMaintDate, Math.max(1, Number(dev.maintenanceIntervalDays) || 30));
+            saveState();
+            renderDevices();
+            showToast(`✨ تم تسجيل صيانة "${dev.name}" اليوم — الموعد القادم: ${nextDate}`);
+          }
+          return;
+        }
+
+        const editBtn = e.target.closest('[data-device-edit]');
+        if (editBtn) {
+          const dev = list.find((d) => String(d.id) === String(editBtn.dataset.deviceEdit));
+          if (dev && formPanel) {
+            if ($('#deviceEditId')) $('#deviceEditId').value = dev.id;
+            if ($('#deviceNameInput')) $('#deviceNameInput').value = dev.name || '';
+            if ($('#deviceCategorySelect')) $('#deviceCategorySelect').value = dev.category || 'أخرى';
+            if ($('#devicePurchaseDateInput')) $('#devicePurchaseDateInput').value = dev.purchaseDate || '';
+            if ($('#deviceWarrantyMonthsInput')) $('#deviceWarrantyMonthsInput').value = String(dev.warrantyMonths ?? 24);
+            if ($('#deviceMaintDaysInput')) $('#deviceMaintDaysInput').value = String(dev.maintenanceIntervalDays ?? 30);
+            if ($('#deviceMaintTaskInput')) $('#deviceMaintTaskInput').value = dev.maintenanceTask || '';
+            if ($('#deviceTechInput')) $('#deviceTechInput').value = dev.technician || '';
+            if ($('#deviceNotesInput')) $('#deviceNotesInput').value = dev.notes || '';
+            if ($('#deviceFormTitle')) $('#deviceFormTitle').textContent = `✏️ تعديل: ${dev.name}`;
+            formPanel.classList.remove('hidden');
+            formPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-device-del]');
+        if (delBtn) {
+          const idx = list.findIndex((d) => String(d.id) === String(delBtn.dataset.deviceDel));
+          if (idx >= 0) {
+            const [removed] = list.splice(idx, 1);
+            saveState();
+            renderDevices();
+            renderCleaningSchedule();
+            showToast(`🗑️ تم حذف "${removed.name}"`, {
+              onUndo: () => {
+                list.splice(idx, 0, removed);
+                saveState();
+                renderDevices();
+                renderCleaningSchedule();
+              }
+            });
+          }
+        }
+      });
+    }
+  };
+
+  // =========================================================================
+  // v64-A: COMPREHENSIVE CLEANING SCHEDULE (#cleaningScheduleCard)
+  // =========================================================================
+  const CLEANING_DAYS = [
+    { key: 'sun', label: 'الأحد', jsDay: 0 },
+    { key: 'mon', label: 'الإثنين', jsDay: 1 },
+    { key: 'tue', label: 'الثلاثاء', jsDay: 2 },
+    { key: 'wed', label: 'الأربعاء', jsDay: 3 },
+    { key: 'thu', label: 'الخميس', jsDay: 4 },
+    { key: 'fri', label: 'الجمعة', jsDay: 5 },
+    { key: 'sat', label: 'السبت', jsDay: 6 }
+  ];
+
+  const MONTHS_AR_SHORT = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+  const ensureCleaningScheduleState = () => {
+    if (!App.state.cleaningSchedule || typeof App.state.cleaningSchedule !== 'object') {
+      const def = App.defaultState ? App.defaultState().cleaningSchedule : {};
+      App.state.cleaningSchedule = JSON.parse(JSON.stringify(def));
+    }
+    const cs = App.state.cleaningSchedule;
+    if (!Array.isArray(cs.daily)) cs.daily = [];
+    if (!cs.weekly || typeof cs.weekly !== 'object') cs.weekly = {};
+    CLEANING_DAYS.forEach((d) => {
+      if (!Array.isArray(cs.weekly[d.key])) cs.weekly[d.key] = [];
+    });
+    ['monthly', 'quarterly', 'semiannual', 'annual'].forEach((k) => {
+      if (!Array.isArray(cs[k])) cs[k] = [];
+    });
+    if (typeof cs.notes !== 'string') cs.notes = '';
+    if (cs.activeView !== 'monthly_seasonal') cs.activeView = 'daily_weekly';
+    return cs;
+  };
+
+  const renderCleaningSchedule = () => {
+    const card = $('#cleaningScheduleCard');
+    if (!card) return;
+    const cs = ensureCleaningScheduleState();
+    const devices = ensureDevicesState();
+    const deviceMap = new Map(devices.map((d) => [String(d.id), d.name]));
+
+    // 1. Inner Tabs Visibility
+    const isMonthlyView = cs.activeView === 'monthly_seasonal';
+    $$('#cleaningInnerTabs [data-cleaning-view]').forEach((btn) => {
+      const act = btn.dataset.cleaningView === cs.activeView;
+      btn.classList.toggle('active-state', act);
+      btn.setAttribute('aria-selected', act ? 'true' : 'false');
+    });
+    if ($('#cleaningViewDailyWeekly')) $('#cleaningViewDailyWeekly').classList.toggle('hidden', isMonthlyView);
+    if ($('#cleaningViewMonthlySeasonal')) $('#cleaningViewMonthlySeasonal').classList.toggle('hidden', !isMonthlyView);
+
+    // 2. Daily Quick Tasks
+    const dailyListEl = $('#cleaningDailyList');
+    if (dailyListEl) {
+      const doneCount = cs.daily.filter((t) => t.done).length;
+      if ($('#cleaningDailyProgressBadge')) {
+        $('#cleaningDailyProgressBadge').textContent = `${doneCount} / ${cs.daily.length}`;
+      }
+      dailyListEl.innerHTML = cs.daily.length
+        ? cs.daily.map((t) => `
+            <div class="cleaning-daily-chip ${t.done ? 'checked' : ''}">
+              <button type="button" class="cleaning-daily-toggle" data-cl-daily-toggle="${escapeHtml(t.id)}">
+                <span class="custom-check">${t.done ? '✓' : ''}</span>
+                <span class="check-text">${escapeHtml(t.text)}</span>
+              </button>
+              <button type="button" class="cleaning-mini-del" data-cl-daily-del="${escapeHtml(t.id)}" title="حذف">✕</button>
+            </div>
+          `).join('')
+        : '<span class="text-muted" style="font-size:0.82rem;">لا توجد مهام يومية بعد — أضيفي أول مهمة ✨</span>';
+    }
+
+    // 3. Weekly 7-Day Grid (Sun - Sat)
+    const weeklyGridEl = $('#cleaningWeeklyDaysGrid');
+    if (weeklyGridEl) {
+      const todayJsDay = new Date().getDay();
+      const deviceOptionsHtml = `<option value="">بدون جهاز</option>` + devices.map((d) => `<option value="${escapeHtml(d.id)}">🔌 ${escapeHtml(d.name)}</option>`).join('');
+      weeklyGridEl.innerHTML = CLEANING_DAYS.map((day) => {
+        const isToday = day.jsDay === todayJsDay;
+        const tasks = cs.weekly[day.key] || [];
+        const doneCnt = tasks.filter((t) => t.done).length;
+        return `
+          <div class="cleaning-day-card glass-card-inner ${isToday ? 'is-today' : ''}" data-cl-day="${day.key}">
+            <div class="cleaning-day-head">
+              <div class="flex-gap" style="gap:6px;">
+                <strong>${day.label}</strong>
+                ${isToday ? '<span class="badge badge-gold">اليوم ✨</span>' : ''}
+              </div>
+              <span class="badge ${doneCnt === tasks.length && tasks.length > 0 ? 'badge-mint' : ''}">${doneCnt}/${tasks.length}</span>
+            </div>
+            <div class="cleaning-day-tasks">
+              ${tasks.length ? tasks.map((t) => {
+                const devName = t.deviceId ? deviceMap.get(String(t.deviceId)) : '';
+                return `
+                  <div class="cleaning-day-task-row ${t.done ? 'checked' : ''}">
+                    <button type="button" class="cleaning-day-task-btn" data-cl-week-toggle="${day.key}|${escapeHtml(t.id)}">
+                      <span class="custom-check">${t.done ? '✓' : ''}</span>
+                      <span class="check-text">${escapeHtml(t.text)}</span>
+                    </button>
+                    ${devName ? `<span class="cleaning-device-pill" title="جهاز مرتبط">🔌 ${escapeHtml(devName)}</span>` : ''}
+                    <button type="button" class="cleaning-mini-del" data-cl-week-del="${day.key}|${escapeHtml(t.id)}" title="حذف">✕</button>
+                  </div>
+                `;
+              }).join('') : '<div class="text-muted" style="font-size:0.76rem; padding:4px 0;">يوم خفيف ✨</div>'}
+            </div>
+            <div class="cleaning-day-add-row">
+              <input type="text" class="cl-day-input" data-cl-day-input="${day.key}" placeholder="+ مهمة ليوم ${day.label}..." />
+              <select class="cl-day-dev-select" data-cl-day-dev="${day.key}" title="ربط بجهاز (اختياري)">${deviceOptionsHtml}</select>
+              <button type="button" class="btn btn-sm btn-mint" data-cl-day-add="${day.key}">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 4. Monthly & Seasonal Interactive Tracking Grids
+    const periodicEl = $('#cleaningPeriodicSections');
+    if (periodicEl) {
+      const year = new Date().getFullYear();
+      const sectionsMeta = [
+        {
+          key: 'monthly',
+          title: '🗓️ شهري (Monthly — 12 شهراً)',
+          cols: MONTHS_AR_SHORT.map((m, idx) => ({ id: `${year}-m${idx + 1}`, label: String(idx + 1), title: `${m} ${year}` }))
+        },
+        {
+          key: 'quarterly',
+          title: '📆 ربع سنوي (Quarterly — كل 3 أشهر)',
+          cols: [
+            { id: `${year}-q1`, label: 'ر1', title: 'الربع الأول' },
+            { id: `${year}-q2`, label: 'ر2', title: 'الربع الثاني' },
+            { id: `${year}-q3`, label: 'ر3', title: 'الربع الثالث' },
+            { id: `${year}-q4`, label: 'ر4', title: 'الربع الرابع' }
+          ]
+        },
+        {
+          key: 'semiannual',
+          title: '🌿 نصف سنوي (Semi-annually — كل 6 أشهر)',
+          cols: [
+            { id: `${year}-s1`, label: 'ن1', title: 'النصف الأول' },
+            { id: `${year}-s2`, label: 'ن2', title: 'النصف الثاني' }
+          ]
+        },
+        {
+          key: 'annual',
+          title: '✨ سنوي (Annually — مرة بالسنة)',
+          cols: [{ id: `${year}-y`, label: String(year), title: `إنجاز سنة ${year}` }]
+        }
+      ];
+
+      periodicEl.innerHTML = sectionsMeta.map((sec) => {
+        const items = cs[sec.key] || [];
+        return `
+          <div class="glass-card-inner cleaning-periodic-block">
+            <div class="flex-between mb-8">
+              <strong style="font-size:0.93rem;">${sec.title}</strong>
+              <span class="badge badge-sky">${items.length} مهام</span>
+            </div>
+            <div class="cleaning-matrix-list">
+              ${items.length ? items.map((item) => {
+                const checks = item.checks && typeof item.checks === 'object' ? item.checks : {};
+                return `
+                  <div class="cleaning-matrix-row">
+                    <div class="cleaning-matrix-task">
+                      <span>${escapeHtml(item.text)}</span>
+                      <button type="button" class="cleaning-mini-del" data-cl-periodic-del="${sec.key}|${escapeHtml(item.id)}" title="حذف المهمة">✕</button>
+                    </div>
+                    <div class="cleaning-matrix-boxes ${sec.key === 'monthly' ? 'is-12' : ''}">
+                      ${sec.cols.map((col) => {
+                        const isDone = Boolean(checks[col.id]);
+                        return `<button type="button" class="cleaning-box-btn ${isDone ? 'checked' : ''}" data-cl-box="${sec.key}|${escapeHtml(item.id)}|${col.id}" title="${escapeHtml(col.title)}">${isDone ? '✓' : escapeHtml(col.label)}</button>`;
+                      }).join('')}
+                    </div>
+                  </div>
+                `;
+              }).join('') : '<div class="text-muted" style="font-size:0.8rem;">لا توجد مهام في هذا القسم بعد</div>'}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 5. Cleaning Notes
+    const notesEl = $('#cleaningNotesTextarea');
+    if (notesEl && document.activeElement !== notesEl) {
+      notesEl.value = cs.notes || '';
+    }
+  };
+
+  const bindCleaningScheduleEvents = () => {
+    const card = $('#cleaningScheduleCard');
+    if (!card) return;
+
+    // Inner Tabs Switcher
+    if ($('#cleaningInnerTabs')) {
+      $('#cleaningInnerTabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cleaning-view]');
+        if (!btn) return;
+        const cs = ensureCleaningScheduleState();
+        cs.activeView = btn.dataset.cleaningView === 'monthly_seasonal' ? 'monthly_seasonal' : 'daily_weekly';
+        saveState();
+        renderCleaningSchedule();
+      });
+    }
+
+    // Add Daily Task
+    const addDailyTask = () => {
+      const inp = $('#cleaningDailyTaskInput');
+      const text = (inp && inp.value || '').trim();
+      if (!text) return;
+      const cs = ensureCleaningScheduleState();
+      cs.daily.push({ id: `cl-d-${Date.now()}`, text, done: false });
+      if (inp) inp.value = '';
+      saveState();
+      renderCleaningSchedule();
+      showToast('☀️ تمت إضافة المهمة اليومية!');
+    };
+    if ($('#addCleaningDailyBtn')) $('#addCleaningDailyBtn').addEventListener('click', addDailyTask);
+    if ($('#cleaningDailyTaskInput')) {
+      $('#cleaningDailyTaskInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); addDailyTask(); }
+      });
+    }
+    if ($('#resetCleaningDailyBtn')) {
+      $('#resetCleaningDailyBtn').addEventListener('click', () => {
+        const cs = ensureCleaningScheduleState();
+        cs.daily.forEach((t) => (t.done = false));
+        saveState();
+        renderCleaningSchedule();
+        showToast('🔄 تم تصفير مهام التنظيف اليومية');
+      });
+    }
+
+    // Add Periodic Task
+    const addPeriodicTask = () => {
+      const inp = $('#cleaningPeriodicTaskInput');
+      const freqSel = $('#cleaningPeriodicFreqSelect');
+      const text = (inp && inp.value || '').trim();
+      const freq = (freqSel && freqSel.value) || 'monthly';
+      if (!text) return;
+      const cs = ensureCleaningScheduleState();
+      if (!Array.isArray(cs[freq])) cs[freq] = [];
+      cs[freq].push({ id: `cl-${freq}-${Date.now()}`, text, checks: {} });
+      if (inp) inp.value = '';
+      saveState();
+      renderCleaningSchedule();
+      showToast('🗓️ تمت إضافة مهمة التنظيف الدورية!');
+    };
+    if ($('#addCleaningPeriodicBtn')) $('#addCleaningPeriodicBtn').addEventListener('click', addPeriodicTask);
+    if ($('#cleaningPeriodicTaskInput')) {
+      $('#cleaningPeriodicTaskInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); addPeriodicTask(); }
+      });
+    }
+
+    // Delegated Clicks inside #cleaningScheduleCard
+    card.addEventListener('click', (e) => {
+      const cs = ensureCleaningScheduleState();
+
+      // Daily toggle
+      const dailyToggle = e.target.closest('[data-cl-daily-toggle]');
+      if (dailyToggle) {
+        const t = cs.daily.find((x) => String(x.id) === String(dailyToggle.dataset.clDailyToggle));
+        if (t) {
+          t.done = !t.done;
+          saveState();
+          renderCleaningSchedule();
+        }
+        return;
+      }
+      // Daily delete
+      const dailyDel = e.target.closest('[data-cl-daily-del]');
+      if (dailyDel) {
+        cs.daily = cs.daily.filter((x) => String(x.id) !== String(dailyDel.dataset.clDailyDel));
+        saveState();
+        renderCleaningSchedule();
+        return;
+      }
+
+      // Weekly task toggle
+      const weekToggle = e.target.closest('[data-cl-week-toggle]');
+      if (weekToggle) {
+        const [dayKey, taskId] = String(weekToggle.dataset.clWeekToggle).split('|');
+        const t = (cs.weekly[dayKey] || []).find((x) => String(x.id) === String(taskId));
+        if (t) {
+          t.done = !t.done;
+          saveState();
+          renderCleaningSchedule();
+        }
+        return;
+      }
+      // Weekly task delete
+      const weekDel = e.target.closest('[data-cl-week-del]');
+      if (weekDel) {
+        const [dayKey, taskId] = String(weekDel.dataset.clWeekDel).split('|');
+        cs.weekly[dayKey] = (cs.weekly[dayKey] || []).filter((x) => String(x.id) !== String(taskId));
+        saveState();
+        renderCleaningSchedule();
+        return;
+      }
+      // Weekly day add
+      const dayAdd = e.target.closest('[data-cl-day-add]');
+      if (dayAdd) {
+        const dayKey = dayAdd.dataset.clDayAdd;
+        const dayCard = card.querySelector(`.cleaning-day-card[data-cl-day="${dayKey}"]`);
+        const inp = dayCard && dayCard.querySelector(`[data-cl-day-input="${dayKey}"]`);
+        const devSel = dayCard && dayCard.querySelector(`[data-cl-day-dev="${dayKey}"]`);
+        const text = (inp && inp.value || '').trim();
+        if (!text) return;
+        cs.weekly[dayKey] = cs.weekly[dayKey] || [];
+        cs.weekly[dayKey].push({
+          id: `cl-w-${dayKey}-${Date.now()}`,
+          text,
+          deviceId: (devSel && devSel.value) || '',
+          done: false
+        });
+        saveState();
+        renderCleaningSchedule();
+        return;
+      }
+
+      // Periodic interactive box toggle
+      const boxBtn = e.target.closest('[data-cl-box]');
+      if (boxBtn) {
+        const [secKey, itemId, colId] = String(boxBtn.dataset.clBox).split('|');
+        const item = (cs[secKey] || []).find((x) => String(x.id) === String(itemId));
+        if (item) {
+          if (!item.checks || typeof item.checks !== 'object') item.checks = {};
+          item.checks[colId] = !item.checks[colId];
+          saveState();
+          renderCleaningSchedule();
+        }
+        return;
+      }
+      // Periodic task delete
+      const perDel = e.target.closest('[data-cl-periodic-del]');
+      if (perDel) {
+        const [secKey, itemId] = String(perDel.dataset.clPeriodicDel).split('|');
+        cs[secKey] = (cs[secKey] || []).filter((x) => String(x.id) !== String(itemId));
+        saveState();
+        renderCleaningSchedule();
+      }
+    });
+
+    // Notes Auto-Save
+    let notesSaveTimer = null;
+    if ($('#cleaningNotesTextarea')) {
+      $('#cleaningNotesTextarea').addEventListener('input', (e) => {
+        const cs = ensureCleaningScheduleState();
+        cs.notes = e.target.value;
+        if ($('#cleaningNotesStatus')) $('#cleaningNotesStatus').textContent = 'جاري الحفظ...';
+        clearTimeout(notesSaveTimer);
+        notesSaveTimer = setTimeout(() => {
+          saveState();
+          if ($('#cleaningNotesStatus')) $('#cleaningNotesStatus').textContent = 'تم الحفظ تلقائياً ✓';
+        }, 450);
+      });
+    }
+  };
+
+  // =========================================================================
+  // v64-A: SMART PERIODIC WARDROBE DECLUTTER REMINDER (#smartWardrobeDeclutterBanner)
+  // Appears ONLY when a clothing purchase is approaching in Wishlist/Shopping/Appointments
+  // =========================================================================
+  const CLOTHING_KEYWORDS = /(ملابس|عباي|فستان|بلوز|بنطلون|تنور|حذاء|شوز|شنط|حقيب|جاكيت|جكيت|معطف|بيجام|لبس|تسوق|مول|بليزر|أوتفيت)/i;
+
+  const renderSmartWardrobeDeclutterReminder = () => {
+    const banner = $('#smartWardrobeDeclutterBanner');
+    if (!banner) return;
+
+    // Respect 14-day cooldown if user already completed or dismissed it
+    const dismissedDate = String(App.state.wardrobeDeclutterDismissedDate || '');
+    if (dismissedDate) {
+      const daysSince = diffDaysFromToday(dismissedDate);
+      if (daysSince !== null && Math.abs(daysSince) < 14) {
+        banner.classList.add('hidden');
+        return;
+      }
+    }
+
+    // Check Wishlist (priority soon), active groceries, and upcoming appointments within 14 days
+    const wishlistMatch = (App.state.shoppingWishlist || []).find(
+      (w) => !w.done && (w.priority === 'soon' || !w.priority) && CLOTHING_KEYWORDS.test(`${w.name || ''} ${w.note || ''} ${w.store || ''}`)
+    );
+    const groceryMatch = ((App.state.kitchen && App.state.kitchen.groceries) || []).find(
+      (g) => !g.done && CLOTHING_KEYWORDS.test(g.text || '')
+    );
+    const apptMatch = (App.state.appointments || []).find((a) => {
+      if (!a || !CLOTHING_KEYWORDS.test(`${a.title || ''} ${a.note || ''}`)) return false;
+      const dLeft = diffDaysFromToday(a.date);
+      return dLeft !== null && dLeft >= 0 && dLeft <= 14;
+    });
+
+    const matchText = (wishlistMatch && wishlistMatch.name) || (groceryMatch && groceryMatch.text) || (apptMatch && apptMatch.title);
+    if (!matchText) {
+      banner.classList.add('hidden');
+      return;
+    }
+
+    if ($('#smartWardrobeDeclutterMsg')) {
+      $('#smartWardrobeDeclutterMsg').textContent = `لاحظنا خطة شراء قريبة («${matchText}») — جرد سريع للخزانة (10 دقائق) يساعدكِ على شراء ما تحتاجينه فعلاً وتجنب التكرار 🤍`;
+    }
+    banner.classList.remove('hidden');
+  };
+
+  const bindSmartWardrobeDeclutterEvents = () => {
+    const markDone = (msg) => {
+      App.state.wardrobeDeclutterDismissedDate = todayISO();
+      saveState();
+      renderSmartWardrobeDeclutterReminder();
+      showToast(msg);
+    };
+    if ($('#markWardrobeDeclutterDoneBtn')) {
+      $('#markWardrobeDeclutterDoneBtn').addEventListener('click', () => markDone('✨ رائعة! تم توثيق جرد الملابس السريع وإخفاء التذكير لـ 14 يوماً.'));
+    }
+    if ($('#dismissWardrobeDeclutterBtn')) {
+      $('#dismissWardrobeDeclutterBtn').addEventListener('click', () => markDone('🤍 تم تأجيل تذكير جرد الملابس بلطف.'));
+    }
+  };
+
   App.renderHome = renderHome;
   App.renderHomeWarranties = renderHomeWarranties;
+  App.renderDevices = renderDevices;
+  App.renderCleaningSchedule = renderCleaningSchedule;
+  App.renderSmartWardrobeDeclutterReminder = renderSmartWardrobeDeclutterReminder;
   App.renderFinance = renderFinance;
   App.renderHouseholdBudget = renderHouseholdBudget;
   App.renderPersonalWallet = renderPersonalWallet;
@@ -4373,7 +5083,13 @@
 
   App.registerRenderer(renderHome);
   App.registerRenderer(renderHomeWarranties);
+  App.registerRenderer(renderDevices);
+  App.registerRenderer(renderCleaningSchedule);
+  App.registerRenderer(renderSmartWardrobeDeclutterReminder);
   App.registerRenderer(renderFinance);
   App.registerBinder(bindHomeFinanceEvents);
   App.registerBinder(bindHomeWarrantiesEvents);
+  App.registerBinder(bindDevicesEvents);
+  App.registerBinder(bindCleaningScheduleEvents);
+  App.registerBinder(bindSmartWardrobeDeclutterEvents);
 })();
